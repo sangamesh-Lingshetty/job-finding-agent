@@ -1,0 +1,33 @@
+name: Next Offer Engine
+
+on:
+
+  schedule:
+    - cron: '0 4 * * *'
+
+  workflow_dispatch:
+
+jobs:
+
+  run-agent:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run Agent
+        run: node agent.js
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

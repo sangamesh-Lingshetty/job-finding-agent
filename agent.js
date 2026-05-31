@@ -1,461 +1,800 @@
 /**
  * ============================================================
- *  JOB HUNTER AGENT — v1.0
- *  Pulls jobs from 4 FREE APIs, filters by your keywords,
- *  deduplicates, and sends top 10 to Telegram daily.
+ *  NEXT OFFER — CURATED OPPORTUNITY ENGINE v3
+ * ============================================================
  *
- *  Sources:
- *    1. Remotive      — https://remotive.com/api/remote-jobs
- *    2. RemoteOK      — https://remoteok.com/api
- *    3. Arbeitnow     — https://www.arbeitnow.com/api/job-board-api
- *    4. Himalayas     — https://himalayas.app/jobs/api
+ *  FEATURES
  *
- *  Setup: npm install node-cron node-fetch
- *  Run:   node agent.js
+ *  ✅ 4 job APIs
+ *  ✅ smart keyword filtering
+ *  ✅ relaxed remote filtering
+ *  ✅ location scoring
+ *  ✅ salary scoring
+ *  ✅ quality ranking engine
+ *  ✅ duplicate prevention
+ *  ✅ old-job filtering
+ *  ✅ Telegram delivery
+ *  ✅ daily cron automation
+ *  ✅ production-ready structure
+ *
+ * ============================================================
+ *
+ *  INSTALL
+ *
+ *  npm init -y
+ *  npm install dotenv node-fetch node-cron
+ *
+ * ============================================================
+ *
+ *  .env
+ *
+ *  TELEGRAM_TOKEN=YOUR_TOKEN
+ *  TELEGRAM_CHAT_ID=YOUR_CHAT_ID
+ *
+ * ============================================================
+ *
+ *  RUN
+ *
+ *  node agent.js
+ *
  * ============================================================
  */
 
-'use strict';
+"use strict";
 
-require('dotenv').config();
-const cron    = require('node-cron');
-const fetch   = (...a) => import('node-fetch').then(({ default: f }) => f(...a));
-const fs      = require('fs');
-const path    = require('path');
+require("dotenv").config();
 
-// ─────────────────────────────────────────────
-//  CONFIG — edit these to match your profile
-// ─────────────────────────────────────────────
+const cron = require("node-cron");
+const fs = require("fs");
+const path = require("path");
+
+const fetch = (...args) =>
+  import("node-fetch").then(({ default: fetch }) => fetch(...args));
+
+// ============================================================
+// CONFIG
+// ============================================================
+
 const CONFIG = {
-  // Your Telegram bot token from @BotFather
-  TELEGRAM_TOKEN: process.env.TELEGRAM_TOKEN || 'YOUR_BOT_TOKEN_HERE',
+  TELEGRAM_TOKEN: process.env.TELEGRAM_TOKEN,
 
-  // Your Telegram chat ID (send /start to your bot, then visit
-  // https://api.telegram.org/bot<TOKEN>/getUpdates to find it)
-  TELEGRAM_CHAT_ID: process.env.TELEGRAM_CHAT_ID || 'YOUR_CHAT_ID_HERE',
+  TELEGRAM_CHAT_ID: process.env.TELEGRAM_CHAT_ID,
 
-  // Keywords — a job matches if its title OR description contains ANY of these
-  KEYWORDS: [
-    'node.js',
-    'nodejs',
-    'backend',
-    'backend engineer',
-    'software engineer',
-    'typescript',
-    'javascript',
-    'fullstack',
-    'full stack',
-    'api developer',
-  ],
+  MAX_JOBS_PER_RUN: 20,
 
-  // Block these if they show up too often and aren't relevant
-  BLOCKLIST: [
-    'php',
-    'wordpress',
-    'shopify',
-    'ruby on rails',
-    'c++',
-    '.net',
-  ],
-
-  // Max jobs to send per run
-  MAX_JOBS: 10,
-
-  // File to track already-sent job IDs (prevents duplicates across runs)
-  SENT_FILE: path.join(__dirname, 'sent-jobs.json'),
-
-  // Cron schedule — default: every day at 9:00 AM
-  // Format: 'minute hour * * *'
-  CRON_SCHEDULE: '0 9 * * *',
-
-  // Request timeout in ms
   FETCH_TIMEOUT: 12000,
+
+  CRON_SCHEDULE: "0 9 * * *",
+
+  MAX_JOB_AGE_DAYS: 14,
+
+  MIN_SCORE: 10,
+
+  SENT_FILE: path.join(__dirname, "sent-jobs.json"),
+
+  // ==========================================================
+  // STRONG KEYWORDS
+  // ==========================================================
+
+  KEYWORDS: [
+    "node",
+    "node.js",
+    "nodejs",
+
+    "backend",
+    "backend engineer",
+
+    "typescript",
+    "javascript",
+
+    "api",
+
+    "software engineer",
+
+    "full stack",
+    "fullstack",
+
+    "express",
+    "nestjs",
+
+    "microservices",
+  ],
+
+  // ==========================================================
+  // BLOCK BAD JOBS
+  // ==========================================================
+
+  BLOCKLIST: [
+    "wordpress",
+    "shopify",
+
+    "sales",
+    "marketing",
+
+    "ios",
+    "android",
+
+    ".net",
+    "php",
+
+    "customer support",
+
+    "graphic designer",
+
+    "content writer",
+
+    "seo specialist",
+
+    "data entry",
+  ],
+
+  // ==========================================================
+  // REMOTE DETECTION
+  // ==========================================================
+
+  REMOTE_KEYWORDS: [
+    "remote",
+    "worldwide",
+    "anywhere",
+
+    "distributed",
+
+    "work from home",
+
+    "remote-first",
+
+    "remote friendly",
+
+    "global",
+  ],
+
+  // ==========================================================
+  // LOCATION BOOST
+  // ==========================================================
+
+  PREFERRED_LOCATIONS: [
+    "india",
+
+    "bangalore",
+    "bengaluru",
+
+    "hyderabad",
+
+    "pune",
+
+    "remote",
+
+    "asia",
+  ],
 };
 
+// ============================================================
+// STORAGE
+// ============================================================
 
-// ─────────────────────────────────────────────
-//  SENT-JOB STORE  (flat JSON file, no DB needed)
-// ─────────────────────────────────────────────
-function loadSentIds() {
+function loadSentJobs() {
   try {
     if (fs.existsSync(CONFIG.SENT_FILE)) {
-      const raw = fs.readFileSync(CONFIG.SENT_FILE, 'utf8');
-      return new Set(JSON.parse(raw));
+      return new Set(JSON.parse(fs.readFileSync(CONFIG.SENT_FILE, "utf8")));
     }
   } catch (_) {}
+
   return new Set();
 }
 
-function saveSentIds(set) {
-  // Keep only the last 2000 IDs to prevent file bloat
-  const arr = [...set].slice(-2000);
+function saveSentJobs(set) {
+  const arr = [...set].slice(-3000);
+
   fs.writeFileSync(CONFIG.SENT_FILE, JSON.stringify(arr, null, 2));
 }
 
+// ============================================================
+// HELPERS
+// ============================================================
 
-// ─────────────────────────────────────────────
-//  HELPERS
-// ─────────────────────────────────────────────
-function matchesKeywords(job) {
-  const haystack = `${job.title} ${job.description}`.toLowerCase();
-
-  const blocked = CONFIG.BLOCKLIST.some(b => haystack.includes(b.toLowerCase()));
-  if (blocked) return false;
-
-  return CONFIG.KEYWORDS.some(k => haystack.includes(k.toLowerCase()));
-}
-
-function safeText(str = '', maxLen = 100) {
-  return String(str).replace(/\s+/g, ' ').trim().slice(0, maxLen);
+function safeText(str = "", max = 300) {
+  return String(str)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
 }
 
 async function fetchWithTimeout(url, options = {}) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), CONFIG.FETCH_TIMEOUT);
+
+  const timeout = setTimeout(() => controller.abort(), CONFIG.FETCH_TIMEOUT);
+
   try {
-    const res = await fetch(url, {
+    return await fetch(url, {
       ...options,
+
       signal: controller.signal,
+
       headers: {
-        'User-Agent': 'JobHunterAgent/1.0 (personal job alert bot)',
+        "User-Agent": "NextOfferBot/3.0",
+
         ...(options.headers || {}),
       },
     });
-    return res;
   } finally {
-    clearTimeout(timer);
+    clearTimeout(timeout);
   }
 }
 
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
 
-// ─────────────────────────────────────────────
-//  SOURCE 1 — REMOTIVE
-//  Docs: https://github.com/remotive-com/remote-jobs-api
-//  Free, no key, ~500–1000 active remote tech jobs
-// ─────────────────────────────────────────────
+function extractSalary(salaryText = "") {
+  const nums = salaryText.match(/\d+/g);
+
+  if (!nums) return null;
+
+  return Math.max(...nums.map(Number));
+}
+
+function isRecentJob(date) {
+  if (!date) return true;
+
+  try {
+    const posted = new Date(date);
+
+    const now = new Date();
+
+    const diff = (now - posted) / (1000 * 60 * 60 * 24);
+
+    return diff <= CONFIG.MAX_JOB_AGE_DAYS;
+  } catch {
+    return true;
+  }
+}
+
+// ============================================================
+// FILTER ENGINE
+// ============================================================
+
+function matchesJob(job) {
+  const text = `${job.title} ${job.description}`.toLowerCase();
+
+  // BLOCKLIST
+
+  const blocked = CONFIG.BLOCKLIST.some((b) => text.includes(b));
+
+  if (blocked) return false;
+
+  // KEYWORDS
+
+  const keywordMatch = CONFIG.KEYWORDS.some((k) => text.includes(k));
+
+  if (!keywordMatch) return false;
+
+  // OLD JOBS
+
+  if (!isRecentJob(job.posted)) {
+    return false;
+  }
+
+  return true;
+}
+
+// ============================================================
+// SCORING ENGINE
+// ============================================================
+
+function scoreJob(job) {
+  let score = 0;
+
+  const text = `${job.title} ${job.description}`.toLowerCase();
+
+  const location = (job.location || "").toLowerCase();
+
+  // ==========================================================
+  // TITLE POWER
+  // ==========================================================
+
+  if (text.includes("backend")) {
+    score += 8;
+  }
+
+  if (text.includes("node")) {
+    score += 8;
+  }
+
+  if (text.includes("typescript")) {
+    score += 7;
+  }
+
+  if (text.includes("javascript")) {
+    score += 5;
+  }
+
+  if (text.includes("api")) {
+    score += 5;
+  }
+
+  if (text.includes("microservices")) {
+    score += 4;
+  }
+
+  if (text.includes("express")) {
+    score += 3;
+  }
+
+  if (text.includes("nestjs")) {
+    score += 3;
+  }
+
+  // ==========================================================
+  // REMOTE BOOST
+  // ==========================================================
+
+  const isRemote = CONFIG.REMOTE_KEYWORDS.some((r) => location.includes(r));
+
+  if (isRemote) {
+    score += 10;
+  }
+
+  // ==========================================================
+  // LOCATION BOOST
+  // ==========================================================
+
+  const preferred = CONFIG.PREFERRED_LOCATIONS.some((l) =>
+    location.includes(l),
+  );
+
+  if (preferred) {
+    score += 5;
+  }
+
+  // ==========================================================
+  // SALARY BOOST
+  // ==========================================================
+
+  if (job.salary && job.salary !== "-") {
+    const salary = extractSalary(job.salary);
+
+    if (salary) {
+      if (salary >= 150000) score += 10;
+      else if (salary >= 100000) score += 8;
+      else if (salary >= 70000) score += 6;
+      else if (salary >= 40000) score += 4;
+      else score += 2;
+    }
+  }
+
+  // ==========================================================
+  // STARTUP BOOST
+  // ==========================================================
+
+  if (text.includes("startup")) {
+    score += 4;
+  }
+
+  if (text.includes("saas")) {
+    score += 3;
+  }
+
+  if (text.includes("ai")) {
+    score += 2;
+  }
+
+  // ==========================================================
+  // PENALTIES
+  // ==========================================================
+
+  if (text.includes("senior architect")) {
+    score -= 5;
+  }
+
+  if (text.includes("principal")) {
+    score -= 5;
+  }
+
+  return score;
+}
+
+// ============================================================
+// SOURCE 1 — REMOTIVE
+// ============================================================
+
 async function fetchRemotive() {
   const jobs = [];
+
   try {
-    const res  = await fetchWithTimeout(
-      'https://remotive.com/api/remote-jobs?category=software-dev&limit=100'
+    const res = await fetchWithTimeout(
+      "https://remotive.com/api/remote-jobs?category=software-dev",
     );
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
     const data = await res.json();
 
-    for (const j of (data.jobs || [])) {
+    for (const j of data.jobs || []) {
       jobs.push({
-        id:          `remotive-${j.id}`,
-        title:       safeText(j.title),
-        company:     safeText(j.company_name),
-        location:    safeText(j.candidate_required_location || 'Remote'),
-        salary:      safeText(j.salary || ''),
-        url:         j.url,
-        source:      'Remotive',
-        description: safeText(j.description, 300),
-        posted:      j.publication_date?.slice(0, 10) || '',
+        id: `remotive-${j.id}`,
+
+        title: safeText(j.title),
+
+        company: safeText(j.company_name),
+
+        location: safeText(j.candidate_required_location || "Remote"),
+
+        salary: safeText(j.salary),
+
+        url: j.url,
+
+        source: "Remotive",
+
+        description: safeText(j.description, 500),
+
+        posted: j.publication_date?.slice(0, 10),
       });
     }
-    console.log(`  ✅ Remotive: ${jobs.length} jobs fetched`);
+
+    console.log(`✅ Remotive: ${jobs.length}`);
   } catch (err) {
-    console.error(`  ❌ Remotive failed: ${err.message}`);
+    console.error("❌ Remotive:", err.message);
   }
+
   return jobs;
 }
 
+// ============================================================
+// SOURCE 2 — REMOTEOK
+// ============================================================
 
-// ─────────────────────────────────────────────
-//  SOURCE 2 — REMOTEOK
-//  Docs: https://remoteok.com/api
-//  Free, no key, real-time, has salary data
-// ─────────────────────────────────────────────
 async function fetchRemoteOK() {
   const jobs = [];
+
   try {
-    const res  = await fetchWithTimeout('https://remoteok.com/api', {
-      headers: { 'Accept': 'application/json' },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const res = await fetchWithTimeout("https://remoteok.com/api");
+
     const data = await res.json();
 
-    // First item is a legal notice object — skip it
     for (const j of data.slice(1)) {
       if (!j.id || !j.position) continue;
 
-      const salaryParts = [];
-      if (j.salary_min) salaryParts.push(`$${Number(j.salary_min).toLocaleString()}`);
-      if (j.salary_max) salaryParts.push(`$${Number(j.salary_max).toLocaleString()}`);
+      const salary = [];
+
+      if (j.salary_min) {
+        salary.push(`$${j.salary_min}`);
+      }
+
+      if (j.salary_max) {
+        salary.push(`$${j.salary_max}`);
+      }
+
+      let posted = "";
+
+      try {
+        if (j.date) {
+          posted = new Date(j.date * 1000).toISOString().slice(0, 10);
+        }
+      } catch (_) {}
 
       jobs.push({
-        id:          `remoteok-${j.id}`,
-        title:       safeText(j.position),
-        company:     safeText(j.company),
-        location:    safeText(j.location || 'Remote Worldwide'),
-        salary:      salaryParts.join(' – '),
-        url:         j.url,
-        source:      'RemoteOK',
-        description: safeText((j.description || '').replace(/<[^>]*>/g, ' '), 300),
-        posted:      j.date ? new Date(j.date * 1000).toISOString().slice(0, 10) : '',
+        id: `remoteok-${j.id}`,
+
+        title: safeText(j.position),
+
+        company: safeText(j.company),
+
+        location: safeText(j.location || "Remote"),
+
+        salary: salary.join(" - "),
+
+        url: j.url,
+
+        source: "RemoteOK",
+
+        description: safeText(j.description, 500),
+
+        posted,
       });
     }
-    console.log(`  ✅ RemoteOK: ${jobs.length} jobs fetched`);
+
+    console.log(`✅ RemoteOK: ${jobs.length}`);
   } catch (err) {
-    console.error(`  ❌ RemoteOK failed: ${err.message}`);
+    console.error("❌ RemoteOK:", err.message);
   }
+
   return jobs;
 }
 
+// ============================================================
+// SOURCE 3 — ARBEITNOW
+// ============================================================
 
-// ─────────────────────────────────────────────
-//  SOURCE 3 — ARBEITNOW
-//  Docs: https://www.arbeitnow.com/api/job-board-api
-//  Free, no key, EU + Remote, pulls from real ATS systems
-// ─────────────────────────────────────────────
 async function fetchArbeitnow() {
   const jobs = [];
-  try {
-    // Fetch page 1 and 2 to get more variety
-    for (const page of [1, 2]) {
-      const res  = await fetchWithTimeout(
-        `https://www.arbeitnow.com/api/job-board-api?page=${page}`
-      );
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
 
-      for (const j of (data.data || [])) {
-        jobs.push({
-          id:          `arbeitnow-${j.slug}`,
-          title:       safeText(j.title),
-          company:     safeText(j.company_name),
-          location:    safeText(j.location || (j.remote ? 'Remote' : 'Europe')),
-          salary:      '',
-          url:         j.url,
-          source:      'Arbeitnow',
-          description: safeText((j.description || '').replace(/<[^>]*>/g, ' '), 300),
-          posted:      j.created_at ? new Date(j.created_at * 1000).toISOString().slice(0, 10) : '',
-        });
-      }
+  try {
+    const res = await fetchWithTimeout(
+      "https://www.arbeitnow.com/api/job-board-api",
+    );
+
+    const data = await res.json();
+
+    for (const j of data.data || []) {
+      jobs.push({
+        id: `arbeit-${j.slug}`,
+
+        title: safeText(j.title),
+
+        company: safeText(j.company_name),
+
+        location: safeText(j.location || "Remote"),
+
+        salary: "",
+
+        url: j.url,
+
+        source: "Arbeitnow",
+
+        description: safeText(j.description, 500),
+
+        posted: j.created_at
+          ? new Date(j.created_at * 1000).toISOString().slice(0, 10)
+          : "",
+      });
     }
-    console.log(`  ✅ Arbeitnow: ${jobs.length} jobs fetched`);
+
+    console.log(`✅ Arbeitnow: ${jobs.length}`);
   } catch (err) {
-    console.error(`  ❌ Arbeitnow failed: ${err.message}`);
+    console.error("❌ Arbeitnow:", err.message);
   }
+
   return jobs;
 }
 
+// ============================================================
+// SOURCE 4 — HIMALAYAS
+// ============================================================
 
-// ─────────────────────────────────────────────
-//  SOURCE 4 — HIMALAYAS
-//  Docs: https://himalayas.app/jobs/api
-//  Free, no key, filter by keyword + seniority
-// ─────────────────────────────────────────────
 async function fetchHimalayas() {
   const jobs = [];
 
-  // Run one request per high-value keyword to get targeted results
-  const queries = ['nodejs', 'backend', 'typescript'];
+  const queries = ["nodejs", "backend", "typescript"];
 
   for (const q of queries) {
     try {
-      const res  = await fetchWithTimeout(
-        `https://himalayas.app/jobs/api?q=${encodeURIComponent(q)}&limit=50`
+      const res = await fetchWithTimeout(
+        `https://himalayas.app/jobs/api?q=${q}`,
       );
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
       const data = await res.json();
 
-      for (const j of (data.jobs || [])) {
+      for (const j of data.jobs || []) {
         jobs.push({
-          id:          `himalayas-${j.id || j.slug}`,
-          title:       safeText(j.title),
-          company:     safeText(j.companyName || j.company?.name || ''),
-          location:    safeText(j.locationRestrictions?.join(', ') || 'Remote'),
-          salary:      j.minSalary && j.maxSalary
-                         ? `$${Number(j.minSalary).toLocaleString()} – $${Number(j.maxSalary).toLocaleString()}`
-                         : '',
-          url:         `https://himalayas.app/jobs/${j.slug}`,
-          source:      'Himalayas',
-          description: safeText(j.description || '', 300),
-          posted:      j.publicationDate?.slice(0, 10) || '',
+          id: `himalayas-${j.id}`,
+
+          title: safeText(j.title),
+
+          company: safeText(j.companyName),
+
+          location: safeText(j.locationRestrictions?.join(", ") || "Remote"),
+
+          salary:
+            j.minSalary && j.maxSalary
+              ? `$${j.minSalary} - $${j.maxSalary}`
+              : "",
+
+          url: `https://himalayas.app/jobs/${j.slug}`,
+
+          source: "Himalayas",
+
+          description: safeText(j.description, 500),
+
+          posted: j.publicationDate?.slice(0, 10),
         });
       }
     } catch (err) {
-      console.error(`  ❌ Himalayas (${q}) failed: ${err.message}`);
+      console.error(`❌ Himalayas ${q}:`, err.message);
     }
   }
-  console.log(`  ✅ Himalayas: ${jobs.length} jobs fetched`);
+
+  console.log(`✅ Himalayas: ${jobs.length}`);
+
   return jobs;
 }
 
+// ============================================================
+// TELEGRAM
+// ============================================================
 
-// ─────────────────────────────────────────────
-//  TELEGRAM SENDER
-// ─────────────────────────────────────────────
 async function sendTelegram(message) {
   const url = `https://api.telegram.org/bot${CONFIG.TELEGRAM_TOKEN}/sendMessage`;
-  const res = await fetchWithTimeout(url, {
-    method:  'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body:    JSON.stringify({
-      chat_id:                  CONFIG.TELEGRAM_CHAT_ID,
-      text:                     message,
-      parse_mode:               'HTML',
+
+  await fetchWithTimeout(url, {
+    method: "POST",
+
+    headers: {
+      "Content-Type": "application/json",
+    },
+
+    body: JSON.stringify({
+      chat_id: CONFIG.TELEGRAM_CHAT_ID,
+
+      text: message,
+
+      parse_mode: "HTML",
+
       disable_web_page_preview: true,
     }),
   });
-  if (!res.ok) {
-    const err = await res.text();
-    throw new Error(`Telegram error: ${err}`);
-  }
 }
 
-async function sendJobAlert(job) {
-  const salary = job.salary ? `\n💰 <b>Salary:</b> ${job.salary}` : '';
-  const posted = job.posted ? `\n📅 <b>Posted:</b> ${job.posted}` : '';
+async function sendJob(job, score) {
+  const salary = job.salary ? `\n💰 ${job.salary}` : "";
 
-  const msg =
-    `🚀 <b>${job.title}</b>\n` +
-    `🏢 ${job.company}\n` +
-    `📍 ${job.location}` +
-    salary +
-    posted +
-    `\n🔗 <a href="${job.url}">Apply Now</a>\n` +
-    `<i>via ${job.source}</i>`;
+  const posted = job.posted ? `\n📅 ${job.posted}` : "";
+
+  const msg = `🚀 <b>${job.title}</b>
+
+🏢 ${job.company}
+
+📍 ${job.location}${salary}${posted}
+
+⭐ Score: ${score}
+
+🌐 ${job.source}
+
+🔗 <a href="${job.url}">Apply Now</a>`;
 
   await sendTelegram(msg);
 }
 
-async function sendSummary(count, total) {
-  const msg =
-    count > 0
-      ? `✅ <b>Job Hunt Complete</b>\nSent <b>${count}</b> new jobs to you today (filtered from ${total} total matches).`
-      : `😴 <b>No New Jobs Today</b>\nAll ${total} matching jobs were already sent before. Check back tomorrow!`;
+// ============================================================
+// MAIN ENGINE
+// ============================================================
 
-  await sendTelegram(msg);
-}
-
-
-// ─────────────────────────────────────────────
-//  MAIN RUN FUNCTION
-// ─────────────────────────────────────────────
 async function run() {
-  console.log('\n══════════════════════════════════════');
-  console.log(`  JOB HUNTER AGENT — ${new Date().toLocaleString()}`);
-  console.log('══════════════════════════════════════');
+  console.log("\n🚀 NEXT OFFER RUNNING\n");
 
-  // 1. Fetch all sources in parallel
-  console.log('\n📡 Fetching jobs from all 4 sources...');
-  const [remotive, remoteok, arbeitnow, himalayas] = await Promise.allSettled([
+  // ==========================================================
+  // FETCH
+  // ==========================================================
+
+  const results = await Promise.all([
     fetchRemotive(),
+
     fetchRemoteOK(),
+
     fetchArbeitnow(),
+
     fetchHimalayas(),
   ]);
 
-  const allJobs = [
-    ...(remotive.value   || []),
-    ...(remoteok.value   || []),
-    ...(arbeitnow.value  || []),
-    ...(himalayas.value  || []),
-  ];
+  const allJobs = results.flat();
 
-  console.log(`\n📦 Total raw jobs collected: ${allJobs.length}`);
+  console.log(`📦 Raw Jobs: ${allJobs.length}`);
 
-  // 2. Filter by keywords
-  const matched = allJobs.filter(matchesKeywords);
-  console.log(`🎯 Keyword-matched jobs: ${matched.length}`);
+  // ==========================================================
+  // FILTER
+  // ==========================================================
 
-  // 3. Deduplicate by URL
-  const seenUrls = new Set();
-  const unique   = matched.filter(j => {
-    if (!j.url || seenUrls.has(j.url)) return false;
-    seenUrls.add(j.url);
+  const filtered = allJobs.filter(matchesJob);
+
+  console.log(`🎯 Filtered: ${filtered.length}`);
+
+  // ==========================================================
+  // DEDUPE
+  // ==========================================================
+
+  const urls = new Set();
+
+  const unique = filtered.filter((job) => {
+    if (!job.url || urls.has(job.url)) {
+      return false;
+    }
+
+    urls.add(job.url);
+
     return true;
   });
-  console.log(`🧹 After dedup: ${unique.length} unique jobs`);
 
-  // 4. Filter out already-sent jobs
-  const sentIds = loadSentIds();
-  const newJobs = unique.filter(j => !sentIds.has(j.id));
-  console.log(`🆕 New (unsent) jobs: ${newJobs.length}`);
+  console.log(`🧹 Unique: ${unique.length}`);
 
-  // 5. Take top N
-  const toSend = newJobs.slice(0, CONFIG.MAX_JOBS);
+  // ==========================================================
+  // SCORING
+  // ==========================================================
 
-  if (toSend.length === 0) {
-    console.log('\n💤 Nothing new to send today.');
-    await sendSummary(0, unique.length);
-    return;
-  }
+  const scored = unique.map((job) => ({
+    job,
 
-  // 6. Send each job to Telegram with a small delay between messages
-  console.log(`\n📨 Sending ${toSend.length} jobs to Telegram...`);
-  let sent = 0;
+    score: scoreJob(job),
+  }));
 
-  for (const job of toSend) {
+  // ==========================================================
+  // REMOVE LOW QUALITY
+  // ==========================================================
+
+  const quality = scored.filter((x) => x.score >= CONFIG.MIN_SCORE);
+
+  // ==========================================================
+  // SORT BEST FIRST
+  // ==========================================================
+
+  quality.sort((a, b) => b.score - a.score);
+
+  // ==========================================================
+  // REMOVE SENT
+  // ==========================================================
+
+  const sentJobs = loadSentJobs();
+
+  const fresh = quality.filter((x) => !sentJobs.has(x.job.id));
+
+  console.log(`🆕 Fresh: ${fresh.length}`);
+
+  // ==========================================================
+  // LIMIT
+  // ==========================================================
+
+  const finalJobs = fresh.slice(0, CONFIG.MAX_JOBS_PER_RUN);
+
+  // ==========================================================
+  // SEND
+  // ==========================================================
+
+  let sentCount = 0;
+
+  for (const item of finalJobs) {
     try {
-      await sendJobAlert(job);
-      sentIds.add(job.id);
-      sent++;
-      console.log(`  ✅ Sent: ${job.title} @ ${job.company}`);
+      await sendJob(item.job, item.score);
 
-      // Small delay — be nice to Telegram API
-      await new Promise(r => setTimeout(r, 800));
+      sentJobs.add(item.job.id);
+
+      sentCount++;
+
+      console.log(`✅ ${item.job.title}`);
+
+      await sleep(1200);
     } catch (err) {
-      console.error(`  ❌ Failed to send "${job.title}": ${err.message}`);
+      console.error(err.message);
     }
   }
 
-  // 7. Save updated sent IDs
-  saveSentIds(sentIds);
+  // ==========================================================
+  // SAVE
+  // ==========================================================
 
-  // 8. Send daily summary message
-  await sendSummary(sent, unique.length);
+  saveSentJobs(sentJobs);
 
-  console.log(`\n✅ Done. Sent ${sent} jobs.\n`);
+  // ==========================================================
+  // SUMMARY
+  // ==========================================================
+
+  await sendTelegram(
+    `✅ <b>Curated Jobs Complete</b>
+
+📦 Raw Jobs: ${allJobs.length}
+
+🎯 Filtered: ${filtered.length}
+
+⭐ Quality Jobs: ${quality.length}
+
+🆕 Sent Today: ${sentCount}`,
+  );
+
+  console.log("\n✅ COMPLETE\n");
 }
 
+// ============================================================
+// START
+// ============================================================
 
-// ─────────────────────────────────────────────
-//  STARTUP
-// ─────────────────────────────────────────────
-function validateConfig() {
-  const errors = [];
-  if (CONFIG.TELEGRAM_TOKEN === 'YOUR_BOT_TOKEN_HERE')
-    errors.push('TELEGRAM_TOKEN is not set');
-  if (CONFIG.TELEGRAM_CHAT_ID === 'YOUR_CHAT_ID_HERE')
-    errors.push('TELEGRAM_CHAT_ID is not set');
-  if (CONFIG.KEYWORDS.length === 0)
-    errors.push('KEYWORDS array is empty');
-  return errors;
-}
+async function start() {
+  console.log("\n🤖 NEXT OFFER ENGINE STARTED\n");
 
-async function main() {
-  const errors = validateConfig();
-  if (errors.length > 0) {
-    console.error('\n❌ CONFIG ERRORS:');
-    errors.forEach(e => console.error(`   • ${e}`));
-    console.error('\nCreate a .env file with TELEGRAM_TOKEN and TELEGRAM_CHAT_ID.');
-    console.error('See README.md for setup instructions.\n');
-    process.exit(1);
-  }
-
-  console.log('🤖 Job Hunter Agent started');
-  console.log(`⏰ Schedule: ${CONFIG.CRON_SCHEDULE} (daily 9 AM)`);
-  console.log(`🔑 Keywords: ${CONFIG.KEYWORDS.join(', ')}`);
-  console.log(`📩 Max jobs per day: ${CONFIG.MAX_JOBS}`);
-
-  // Run immediately on start
   await run();
 
-  // Then schedule daily
   cron.schedule(CONFIG.CRON_SCHEDULE, async () => {
-    console.log('\n⏰ Cron triggered...');
+    console.log("\n⏰ DAILY RUN\n");
+
     await run();
   });
 
-  console.log('\n✅ Agent is running. Press Ctrl+C to stop.');
+  console.log("✅ Cron Running");
 }
 
-main().catch(err => {
-  console.error('Fatal error:', err);
-  process.exit(1);
-});
+start();

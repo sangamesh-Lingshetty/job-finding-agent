@@ -170,6 +170,46 @@ function extractSalary(salaryText = "") {
   return Math.max(...nums.map(Number));
 }
 
+function extractExperience(job) {
+  const text = `${job.title} ${job.description}`.toLowerCase();
+
+  if (text.includes("entry level") || text.includes("new grad")) {
+    return "Entry level";
+  }
+
+  const range = text.match(
+    /\b(\d{1,2})\s*(?:-|to)\s*(\d{1,2})\s*(?:years|year|yrs|yr)\b/,
+  );
+
+  if (range) {
+    return `${range[1]}-${range[2]} years`;
+  }
+
+  const plus = text.match(/\b(\d{1,2})\s*\+\s*(?:years|year|yrs|yr)\b/);
+
+  if (plus) {
+    return `${plus[1]}+ years`;
+  }
+
+  const minimum = text.match(
+    /\b(?:minimum|min|at least|over)\s+(\d{1,2})\s*(?:years|year|yrs|yr)\b/,
+  );
+
+  if (minimum) {
+    return `${minimum[1]}+ years`;
+  }
+
+  const exact = text.match(
+    /\b(\d{1,2})\s*(?:years|year|yrs|yr)\s+(?:of\s+)?(?:experience|professional|relevant)\b/,
+  );
+
+  if (exact) {
+    return `${exact[1]} years`;
+  }
+
+  return "Not listed";
+}
+
 function isRecentJob(date) {
   if (!date) return true;
 
@@ -483,12 +523,16 @@ async function sendTelegram(chatId, message) {
 }
 
 async function sendJob(user, job, score) {
-  const salary = job.salary ? `\nSalary: ${job.salary}` : "";
-  const posted = job.posted ? `\nPosted: ${job.posted}` : "";
+  const salary = job.salary && job.salary !== "-" ? job.salary : "Not listed";
+  const experience = extractExperience(job);
+  const posted = job.posted || "Not listed";
   const message = `<b>${escapeHtml(job.title)}</b>
 
 Company: ${escapeHtml(job.company)}
-Location: ${escapeHtml(job.location)}${escapeHtml(salary)}${escapeHtml(posted)}
+Location: ${escapeHtml(job.location)}
+Salary: ${escapeHtml(salary)}
+Experience: ${escapeHtml(experience)}
+Posted: ${escapeHtml(posted)}
 Score: ${score}
 Source: ${escapeHtml(job.source)}
 
@@ -575,15 +619,21 @@ async function start() {
     return;
   }
 
-  cron.schedule(CONFIG.CRON_SCHEDULE, async () => {
-    try {
-      await run();
-    } catch (err) {
-      console.error("Scheduled run failed:", err.message);
-    }
-  });
+  cron.schedule(
+    CONFIG.CRON_SCHEDULE,
+    async () => {
+      try {
+        await run();
+      } catch (err) {
+        console.error("Scheduled run failed:", err.message);
+      }
+    },
+    {
+      timezone: "Asia/Kolkata",
+    },
+  );
 
-  console.log(`Cron running: ${CONFIG.CRON_SCHEDULE}`);
+  console.log(`Cron running: ${CONFIG.CRON_SCHEDULE} Asia/Kolkata`);
 }
 
 start().catch((err) => {

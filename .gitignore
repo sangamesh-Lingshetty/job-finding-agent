@@ -1,3 +1,7 @@
 node_modules/
 .env
 sent-jobs.json
+
+frontend/node_modules/
+frontend/.env.local
+frontend/.next/

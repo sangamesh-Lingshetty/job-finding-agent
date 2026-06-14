@@ -533,12 +533,12 @@ async function runForUser(user, jobs) {
     }
   }
 
-  if (sentCount > 0) {
-    await sendTelegram(
-      user.telegram_chat_id,
-      `<b>Next Offer complete</b>\nSent ${sentCount} curated jobs today.`,
-    );
-  }
+  const summary =
+    sentCount > 0
+      ? `<b>Next Offer complete</b>\nSent ${sentCount} curated jobs today.`
+      : `<b>Next Offer complete</b>\nNo fresh matching jobs today.\n\nQuality matches: ${scored.length}\nFresh matches: ${fresh.length}`;
+
+  await sendTelegram(user.telegram_chat_id, summary);
 
   return sentCount;
 }

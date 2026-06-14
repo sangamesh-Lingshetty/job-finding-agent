@@ -63,13 +63,13 @@ export default async function handler(req, res) {
     const botUsername = getBotUsername();
     const signupToken = randomUUID();
 
-    const response = await fetch(`${url}/rest/v1/users`, {
+    const response = await fetch(`${url}/rest/v1/users?on_conflict=email`, {
       method: "POST",
       headers: {
         apikey: key,
         Authorization: `Bearer ${key}`,
         "Content-Type": "application/json",
-        Prefer: "return=representation",
+        Prefer: "resolution=merge-duplicates,return=representation",
       },
       body: JSON.stringify({
         name: validated.name,
@@ -79,6 +79,7 @@ export default async function handler(req, res) {
         location: validated.location,
         signup_token: signupToken,
         active: false,
+        telegram_chat_id: null,
       }),
     });
 

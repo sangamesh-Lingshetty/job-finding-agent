@@ -1,0 +1,577 @@
+import { useEffect, useMemo, useState } from "react";
+
+const emptyEdit = {
+  name: "",
+  email: "",
+  job_role: "",
+  keywords: "",
+  location: "",
+  active: false,
+};
+
+function userToEdit(user) {
+  return {
+    name: user.name || "",
+    email: user.email || "",
+    job_role: user.job_role || "",
+    keywords: Array.isArray(user.keywords) ? user.keywords.join(", ") : "",
+    location: user.location || "",
+    active: Boolean(user.active),
+  };
+}
+
+export default function AdminUsers() {
+  const [token, setToken] = useState("");
+  const [savedToken, setSavedToken] = useState("");
+  const [users, setUsers] = useState([]);
+  const [sentStats, setSentStats] = useState({
+    total: 0,
+    recent: 0,
+    ttlDays: 2,
+  });
+  const [editingId, setEditingId] = useState("");
+  const [editForm, setEditForm] = useState(emptyEdit);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const activeCount = useMemo(
+    () => users.filter((user) => user.active && user.telegram_chat_id).length,
+    [users],
+  );
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem("nextoffer_admin_token") || "";
+    if (stored) {
+      setToken(stored);
+      setSavedToken(stored);
+      loadUsers(stored);
+    }
+  }, []);
+
+  async function apiRequest(path = "", options = {}, authToken = savedToken) {
+    const response = await fetch(`/api/admin/users${path}`, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-token": authToken,
+        ...(options.headers || {}),
+      },
+    });
+    const data = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      throw new Error(data?.error || "Admin request failed.");
+    }
+
+    return data;
+  }
+
+  async function loadUsers(authToken = savedToken) {
+    setLoading(true);
+    setError("");
+
+    try {
+      const data = await apiRequest("", {}, authToken);
+      setUsers(data.users || []);
+      setSentStats(data.sentJobs || { total: 0, recent: 0, ttlDays: 2 });
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function saveToken(event) {
+    event.preventDefault();
+    const cleanToken = token.trim();
+    window.localStorage.setItem("nextoffer_admin_token", cleanToken);
+    setSavedToken(cleanToken);
+    loadUsers(cleanToken);
+  }
+
+  function startEdit(user) {
+    setEditingId(user.id);
+    setEditForm(userToEdit(user));
+  }
+
+  function updateEdit(event) {
+    const { name, type, checked, value } = event.target;
+    setEditForm((current) => ({
+      ...current,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+  }
+
+  async function saveUser(event) {
+    event.preventDefault();
+    setLoading(true);
+    setError("");
+
+    try {
+      const data = await apiRequest(`?id=${encodeURIComponent(editingId)}`, {
+        method: "PATCH",
+        body: JSON.stringify(editForm),
+      });
+
+      setUsers((current) =>
+        current.map((user) =>
+          user.id === editingId
+            ? {
+                ...data.user,
+                sent_jobs_count: user.sent_jobs_count,
+                recent_sent_jobs_count: user.recent_sent_jobs_count,
+                last_sent_at: user.last_sent_at,
+              }
+            : user,
+        ),
+      );
+      setEditingId("");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function deleteUser(user) {
+    const confirmed = window.confirm(`Delete ${user.email || user.id}?`);
+    if (!confirmed) return;
+
+    setLoading(true);
+    setError("");
+
+    try {
+      await apiRequest(`?id=${encodeURIComponent(user.id)}`, {
+        method: "DELETE",
+      });
+      setUsers((current) => current.filter((item) => item.id !== user.id));
+      loadUsers();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <main className="admin-shell">
+      <section className="topbar">
+        <div>
+          <h1>NextOffer Admin</h1>
+          <p>Manage users, activation, and matching preferences.</p>
+        </div>
+        <button type="button" onClick={() => loadUsers()} disabled={!savedToken || loading}>
+          Refresh
+        </button>
+      </section>
+
+      <form className="token-panel" onSubmit={saveToken}>
+        <label htmlFor="token">Admin token</label>
+        <div className="token-row">
+          <input
+            id="token"
+            type="password"
+            value={token}
+            onChange={(event) => setToken(event.target.value)}
+            placeholder="Paste ADMIN_TOKEN"
+          />
+          <button type="submit" disabled={loading}>
+            Load
+          </button>
+        </div>
+      </form>
+
+      {error ? <div className="error">{error}</div> : null}
+
+      <section className="stats">
+        <div>
+          <strong>{users.length}</strong>
+          <span>Total users</span>
+        </div>
+        <div>
+          <strong>{activeCount}</strong>
+          <span>Active Telegram</span>
+        </div>
+        <div>
+          <strong>{users.length - activeCount}</strong>
+          <span>Needs activation</span>
+        </div>
+        <div>
+          <strong>{sentStats.recent}</strong>
+          <span>Sent jobs in {sentStats.ttlDays} days</span>
+        </div>
+        <div>
+          <strong>{sentStats.total}</strong>
+          <span>Stored sent_jobs</span>
+        </div>
+      </section>
+
+      <section className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Role</th>
+              <th>Keywords</th>
+              <th>Location</th>
+              <th>Sent jobs</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {users.map((user) => (
+              <tr key={user.id}>
+                <td>
+                  <div className="name">{user.name || "No name"}</div>
+                  <div className="muted">{user.email}</div>
+                </td>
+                <td>{user.job_role || "-"}</td>
+                <td>
+                  <div className="chips">
+                    {(user.keywords || []).map((keyword) => (
+                      <span key={keyword}>{keyword}</span>
+                    ))}
+                  </div>
+                </td>
+                <td>{user.location || "-"}</td>
+                <td>
+                  <div className="sent-cell">
+                    <strong>{user.recent_sent_jobs_count || 0}</strong>
+                    <span>recent</span>
+                  </div>
+                  <div className="muted">
+                    {user.sent_jobs_count || 0} stored
+                    {user.last_sent_at
+                      ? ` · last ${new Date(user.last_sent_at).toLocaleString()}`
+                      : ""}
+                  </div>
+                </td>
+                <td>
+                  <span className={user.active && user.telegram_chat_id ? "pill on" : "pill"}>
+                    {user.active && user.telegram_chat_id ? "Active" : "Inactive"}
+                  </span>
+                </td>
+                <td>
+                  <div className="actions">
+                    <button type="button" onClick={() => startEdit(user)}>
+                      Edit
+                    </button>
+                    <button type="button" className="danger" onClick={() => deleteUser(user)}>
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      {editingId ? (
+        <section className="modal">
+          <form className="edit-panel" onSubmit={saveUser}>
+            <h2>Edit user</h2>
+            <label>
+              Name
+              <input name="name" value={editForm.name} onChange={updateEdit} />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" value={editForm.email} onChange={updateEdit} />
+            </label>
+            <label>
+              Role
+              <select name="job_role" value={editForm.job_role} onChange={updateEdit}>
+                <option value="Backend Engineer">Backend Engineer</option>
+                <option value="Full Stack Engineer">Full Stack Engineer</option>
+                <option value="Frontend Engineer">Frontend Engineer</option>
+                <option value="DevOps / SRE">DevOps / SRE</option>
+                <option value="Data Engineer">Data Engineer</option>
+                <option value="Mobile Developer">Mobile Developer</option>
+                <option value="Software Engineer">Software Engineer</option>
+              </select>
+            </label>
+            <label>
+              Keywords
+              <input name="keywords" value={editForm.keywords} onChange={updateEdit} />
+            </label>
+            <label>
+              Location
+              <input name="location" value={editForm.location} onChange={updateEdit} />
+            </label>
+            <label className="check">
+              <input
+                name="active"
+                type="checkbox"
+                checked={editForm.active}
+                onChange={updateEdit}
+              />
+              Active
+            </label>
+            <div className="modal-actions">
+              <button type="button" onClick={() => setEditingId("")}>
+                Cancel
+              </button>
+              <button type="submit" disabled={loading}>
+                Save user
+              </button>
+            </div>
+          </form>
+        </section>
+      ) : null}
+
+      <style jsx>{`
+        :global(body) {
+          margin: 0;
+          background: #0b0d10;
+          color: #f4f7fa;
+          font-family: Inter, Arial, sans-serif;
+        }
+
+        .admin-shell {
+          width: min(1180px, calc(100% - 32px));
+          margin: 0 auto;
+          padding: 32px 0;
+        }
+
+        .topbar,
+        .token-row,
+        .stats,
+        .actions,
+        .modal-actions {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .topbar {
+          justify-content: space-between;
+          margin-bottom: 18px;
+        }
+
+        h1,
+        h2,
+        p {
+          margin: 0;
+        }
+
+        h1 {
+          font-size: 28px;
+        }
+
+        p,
+        .muted {
+          color: #8a96a3;
+        }
+
+        button,
+        input,
+        select {
+          min-height: 40px;
+          border: 1px solid #26313d;
+          border-radius: 8px;
+          background: #121820;
+          color: #f4f7fa;
+          font: inherit;
+        }
+
+        button {
+          padding: 0 14px;
+          cursor: pointer;
+          font-weight: 800;
+        }
+
+        button[type="submit"],
+        .topbar button {
+          background: #00c47d;
+          color: #07100c;
+          border-color: #00c47d;
+        }
+
+        button:disabled {
+          cursor: wait;
+          opacity: 0.6;
+        }
+
+        .danger {
+          border-color: rgba(255, 83, 83, 0.45);
+          color: #ff8585;
+        }
+
+        .token-panel,
+        .table-wrap,
+        .edit-panel,
+        .stats > div {
+          border: 1px solid #202a35;
+          border-radius: 8px;
+          background: #111720;
+        }
+
+        .token-panel {
+          display: grid;
+          gap: 8px;
+          padding: 16px;
+          margin-bottom: 16px;
+        }
+
+        .token-row input {
+          flex: 1;
+          padding: 0 12px;
+        }
+
+        .stats {
+          margin: 18px 0;
+          flex-wrap: wrap;
+        }
+
+        .stats > div {
+          flex: 1 1 170px;
+          display: grid;
+          gap: 2px;
+          padding: 16px;
+        }
+
+        .stats strong {
+          color: #00c47d;
+          font-size: 26px;
+        }
+
+        .stats span {
+          color: #8a96a3;
+          font-size: 13px;
+        }
+
+        .table-wrap {
+          overflow-x: auto;
+        }
+
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          min-width: 920px;
+        }
+
+        th,
+        td {
+          padding: 14px;
+          border-bottom: 1px solid #202a35;
+          text-align: left;
+          vertical-align: top;
+        }
+
+        th {
+          color: #8a96a3;
+          font-size: 12px;
+          text-transform: uppercase;
+        }
+
+        .name {
+          font-weight: 900;
+        }
+
+        .sent-cell {
+          display: flex;
+          align-items: baseline;
+          gap: 6px;
+        }
+
+        .sent-cell strong {
+          color: #00c47d;
+          font-size: 20px;
+        }
+
+        .sent-cell span {
+          color: #8a96a3;
+          font-size: 12px;
+          font-weight: 800;
+        }
+
+        .chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+
+        .chips span,
+        .pill {
+          border-radius: 999px;
+          padding: 4px 8px;
+          background: #1b2430;
+          color: #aeb8c3;
+          font-size: 12px;
+          font-weight: 800;
+        }
+
+        .pill.on {
+          background: rgba(0, 196, 125, 0.16);
+          color: #75e2b8;
+        }
+
+        .error {
+          margin: 14px 0;
+          padding: 12px;
+          border: 1px solid rgba(255, 83, 83, 0.35);
+          border-radius: 8px;
+          background: rgba(255, 83, 83, 0.08);
+          color: #ff8585;
+          font-weight: 800;
+        }
+
+        .modal {
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-items: center;
+          padding: 18px;
+          background: rgba(0, 0, 0, 0.68);
+        }
+
+        .edit-panel {
+          width: min(520px, 100%);
+          display: grid;
+          gap: 12px;
+          padding: 20px;
+        }
+
+        .edit-panel label {
+          display: grid;
+          gap: 6px;
+          color: #8a96a3;
+          font-size: 13px;
+          font-weight: 800;
+        }
+
+        .edit-panel input,
+        .edit-panel select {
+          width: 100%;
+          padding: 0 10px;
+        }
+
+        .check {
+          grid-template-columns: auto 1fr;
+          align-items: center;
+        }
+
+        .check input {
+          width: 18px;
+          min-height: 18px;
+        }
+
+        .modal-actions {
+          justify-content: flex-end;
+          margin-top: 6px;
+        }
+
+        @media (max-width: 720px) {
+          .topbar,
+          .stats,
+          .token-row {
+            align-items: stretch;
+            flex-direction: column;
+          }
+        }
+      `}</style>
+    </main>
+  );
+}

@@ -46,6 +46,19 @@ function validateBody(body) {
   return { name, email, jobRole, keywords, location };
 }
 
+function supabaseHeaders(key, prefer) {
+  return {
+    apikey: key,
+    Authorization: `Bearer ${key}`,
+    "Content-Type": "application/json",
+    ...(prefer ? { Prefer: prefer } : {}),
+  };
+}
+
+async function readJson(response) {
+  return response.json().catch(() => null);
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -62,28 +75,55 @@ export default async function handler(req, res) {
     const { url, key } = getSupabaseConfig();
     const botUsername = getBotUsername();
     const signupToken = randomUUID();
+    const encodedEmail = encodeURIComponent(validated.email);
 
-    const response = await fetch(`${url}/rest/v1/users?on_conflict=email`, {
-      method: "POST",
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        "Content-Type": "application/json",
-        Prefer: "resolution=merge-duplicates,return=representation",
-      },
-      body: JSON.stringify({
-        name: validated.name,
-        email: validated.email,
-        job_role: validated.jobRole,
-        keywords: validated.keywords,
-        location: validated.location,
-        signup_token: signupToken,
-        active: false,
-        telegram_chat_id: null,
-      }),
-    });
+    const existingResponse = await fetch(
+      `${url}/rest/v1/users?email=eq.${encodedEmail}&select=id,active,telegram_chat_id`,
+      { headers: supabaseHeaders(key) },
+    );
+    const existingUsers = await readJson(existingResponse);
 
-    const data = await response.json().catch(() => null);
+    if (!existingResponse.ok) {
+      return res.status(existingResponse.status).json({
+        error: existingUsers?.message || "Could not check existing signup.",
+      });
+    }
+
+    const existingUser = existingUsers[0];
+    const payload = {
+      name: validated.name,
+      email: validated.email,
+      job_role: validated.jobRole,
+      keywords: validated.keywords,
+      location: validated.location,
+      signup_token: signupToken,
+    };
+
+    const response = existingUser
+      ? await fetch(
+          `${url}/rest/v1/users?id=eq.${encodeURIComponent(existingUser.id)}`,
+          {
+            method: "PATCH",
+            headers: supabaseHeaders(key, "return=representation"),
+            body: JSON.stringify({
+              ...payload,
+              active: Boolean(
+                existingUser.active && existingUser.telegram_chat_id,
+              ),
+            }),
+          },
+        )
+      : await fetch(`${url}/rest/v1/users`, {
+          method: "POST",
+          headers: supabaseHeaders(key, "return=representation"),
+          body: JSON.stringify({
+            ...payload,
+            active: false,
+            telegram_chat_id: null,
+          }),
+        });
+
+    const data = await readJson(response);
 
     if (!response.ok) {
       return res.status(response.status).json({
@@ -91,8 +131,15 @@ export default async function handler(req, res) {
       });
     }
 
+    if (!Array.isArray(data) || data.length !== 1) {
+      return res.status(500).json({
+        error: "Signup was saved, but the saved user row was not returned.",
+      });
+    }
+
     return res.status(200).json({
       telegramUrl: `https://t.me/${botUsername}?start=${signupToken}`,
+      signupToken,
     });
   } catch (err) {
     return res.status(500).json({ error: err.message });

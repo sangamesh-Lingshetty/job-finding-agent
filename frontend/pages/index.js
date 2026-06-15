@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const initialForm = {
   name: "",
@@ -11,8 +11,37 @@ const initialForm = {
 export default function Home() {
   const [form, setForm] = useState(initialForm);
   const [telegramUrl, setTelegramUrl] = useState("");
+  const [signupToken, setSignupToken] = useState("");
+  const [activationStatus, setActivationStatus] = useState("idle");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!signupToken || activationStatus === "active") return undefined;
+
+    let cancelled = false;
+
+    async function checkActivation() {
+      try {
+        const response = await fetch(
+          `/api/signup-status?token=${encodeURIComponent(signupToken)}`,
+        );
+        const data = await response.json();
+
+        if (!cancelled && response.ok && data.active) {
+          setActivationStatus("active");
+        }
+      } catch (_) {}
+    }
+
+    checkActivation();
+    const intervalId = window.setInterval(checkActivation, 3000);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(intervalId);
+    };
+  }, [activationStatus, signupToken]);
 
   function updateField(event) {
     const { name, value } = event.target;
@@ -23,6 +52,8 @@ export default function Home() {
     event.preventDefault();
     setError("");
     setTelegramUrl("");
+    setSignupToken("");
+    setActivationStatus("idle");
     setLoading(true);
 
     try {
@@ -39,6 +70,8 @@ export default function Home() {
       }
 
       setTelegramUrl(data.telegramUrl);
+      setSignupToken(data.signupToken || "");
+      setActivationStatus("pending");
       setForm(initialForm);
     } catch (err) {
       setError(err.message);
@@ -71,9 +104,9 @@ export default function Home() {
             Get <span className="highlight">real jobs</span> on Telegram.
           </h1>
           <p className="hero-sub">
-            Every morning, we scan job sources most people miss, filter them to
-            your exact stack, and send the best opportunities straight to your
-            Telegram.
+            Every morning, NextOffer scans 9 job sources, matches roles to your
+            role, stack, and location, then sends only the strongest 10-12
+            opportunities to Telegram.
           </p>
           <div className="hero-cta-group">
             <a href="#signup" className="btn-primary">
@@ -85,12 +118,12 @@ export default function Home() {
           </div>
           <div className="hero-stats">
             <div className="stat">
-              <div className="stat-num">4+</div>
+              <div className="stat-num">9</div>
               <div className="stat-label">Job sources</div>
             </div>
             <div className="stat">
-              <div className="stat-num">20</div>
-              <div className="stat-label">Jobs per run</div>
+              <div className="stat-num">10-12</div>
+              <div className="stat-label">Best jobs per run</div>
             </div>
             <div className="stat">
               <div className="stat-num">Daily</div>
@@ -230,7 +263,7 @@ export default function Home() {
               <div className="vs-col-label good">NextOffer</div>
               <div className="vs-item">
                 <span className="icon check">+</span>
-                <p>Fresh roles from direct sources and APIs.</p>
+              <p>Fresh roles from 9 remote boards, ATS feeds, and startup sources.</p>
               </div>
               <div className="vs-item">
                 <span className="icon check">+</span>
@@ -273,7 +306,7 @@ export default function Home() {
               <div className="step-icon">Scan</div>
               <h3>We scan sources</h3>
               <p>
-                The agent pulls fresh roles and scores them against your profile.
+                The agent scans 9 sources and scores roles against your profile.
               </p>
             </article>
             <article className="step">
@@ -281,8 +314,8 @@ export default function Home() {
               <div className="step-icon">Send</div>
               <h3>Jobs land in chat</h3>
               <p>
-                Your best matches arrive with company, score, source, and apply
-                link.
+                Your highest-quality matches arrive with salary, experience,
+                score, source, and apply link.
               </p>
             </article>
           </div>
@@ -333,8 +366,8 @@ export default function Home() {
                 boards and waiting for replies that never came.
               </p>
               <p>
-                The idea is simple: scan better sources, match jobs to your
-                stack, remove repeats, and send the best roles to Telegram.
+                The idea is simple: scan 9 sources, match jobs to your stack,
+                remove repeats, and send only the best roles to Telegram.
               </p>
               <p>
                 This is made for developers who want signal, speed, and direct
@@ -348,7 +381,7 @@ export default function Home() {
 
         <section className="pricing" id="pricing">
           <h2>Simple pricing</h2>
-          <p className="pricing-sub">Start free. Upgrade later if you need more.</p>
+          <p className="pricing-sub">Start free with the full MVP engine.</p>
           <div className="pricing-grid">
             <article className="price-card">
               <div className="price-amount">
@@ -356,30 +389,29 @@ export default function Home() {
               </div>
               <div className="price-desc">Free - no credit card</div>
               <ul className="price-features">
-                <li>Daily Telegram alerts</li>
-                <li>Keyword filtering</li>
-                <li>Location matching</li>
-                <li>Duplicate prevention</li>
+                <li>9 sources: Remotive, RemoteOK, Arbeitnow</li>
+                <li>Himalayas, Jobicy, Greenhouse, Ashby</li>
+                <li>We Work Remotely and JobsCollider</li>
+                <li>Top 10-12 scored jobs in Telegram</li>
+                <li>Duplicate prevention for 2 days</li>
               </ul>
               <a href="#signup" className="price-btn ghost">
                 Get free access
               </a>
             </article>
             <article className="price-card featured">
-              <div className="price-badge">Planned</div>
+              <div className="price-badge">Coming soon</div>
               <div className="price-amount">
-                $9<span>/month</span>
+                Pro<span>/later</span>
               </div>
-              <div className="price-desc">Pro - serious job seekers</div>
+              <div className="price-desc">Not available yet</div>
               <ul className="price-features">
-                <li>More sources</li>
-                <li>Custom score weights</li>
-                <li>Priority roles</li>
+                <li>Custom scoring controls</li>
+                <li>Saved jobs and application tracking</li>
                 <li>Weekly summary report</li>
+                <li>More personalization after MVP feedback</li>
               </ul>
-              <a href="#signup" className="price-btn primary">
-                Start free
-              </a>
+              <span className="price-btn primary disabled">Coming soon</span>
             </article>
           </div>
         </section>
@@ -389,8 +421,8 @@ export default function Home() {
         <section className="signup" id="signup">
           <h2>Get your first jobs in Telegram</h2>
           <p className="signup-sub">
-            Fill this once. Then connect Telegram with the button we generate
-            for your account.
+            Fill this once. We will scan 9 sources and send only your strongest
+            matches to Telegram.
           </p>
 
           <div className="form-card">
@@ -486,17 +518,35 @@ export default function Home() {
               </div>
 
               <button type="submit" className="form-submit" disabled={loading}>
-                {loading ? "Setting you up..." : "Get my daily job drops"}
+                {loading ? "Setting you up..." : "Get my curated job drops"}
               </button>
 
               {error ? <div className="form-error">{error}</div> : null}
 
               {telegramUrl ? (
-                <div className="telegram-success">
-                  <p>Your account is saved. Connect Telegram to activate alerts.</p>
-                  <a href={telegramUrl} target="_blank" rel="noreferrer">
-                    Open Telegram
-                  </a>
+                <div
+                  className={`telegram-success ${
+                    activationStatus === "active" ? "active" : ""
+                  }`}
+                >
+                  {activationStatus === "active" ? (
+                    <>
+                      <p>Your Telegram alerts are active.</p>
+                      <div className="telegram-next">
+                        You are set. The next job drop will arrive in Telegram.
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <p>Your account is saved. Connect Telegram to activate alerts.</p>
+                      <a href={telegramUrl} target="_blank" rel="noreferrer">
+                        Open Telegram
+                      </a>
+                      <div className="telegram-next">
+                        Waiting for Telegram activation...
+                      </div>
+                    </>
+                  )}
                 </div>
               ) : null}
 
@@ -1225,6 +1275,11 @@ export default function Home() {
           color: #ffffff;
         }
 
+        .price-btn.disabled {
+          cursor: not-allowed;
+          opacity: 0.62;
+        }
+
         .signup {
           max-width: 520px;
           padding-bottom: 6rem;
@@ -1325,6 +1380,11 @@ export default function Home() {
           background: rgba(0, 196, 125, 0.08);
         }
 
+        .telegram-success.active {
+          border-color: rgba(0, 196, 125, 0.45);
+          background: rgba(0, 196, 125, 0.12);
+        }
+
         .telegram-success p {
           margin: 0;
           color: #d7f5e8;
@@ -1338,6 +1398,13 @@ export default function Home() {
           align-items: center;
           justify-content: center;
           padding: 0.8rem 1rem;
+        }
+
+        .telegram-next {
+          color: #8bdcbf;
+          font-size: 0.82rem;
+          line-height: 1.5;
+          text-align: center;
         }
 
         .form-note {

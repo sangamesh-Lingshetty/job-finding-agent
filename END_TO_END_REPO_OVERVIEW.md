@@ -48,6 +48,13 @@ SUPABASE_URL=
 SUPABASE_KEY=
 ```
 
+Optional locally for source-only diagnostics:
+
+```bash
+FINDWORK_API_KEY=
+SOURCE_DIAGNOSTICS=true
+```
+
 Required in Vercel for `frontend/`:
 
 ```bash
@@ -55,6 +62,7 @@ TELEGRAM_TOKEN=
 TELEGRAM_BOT_USERNAME=
 SUPABASE_URL=
 SUPABASE_KEY=
+ADMIN_TOKEN=
 ```
 
 Required in GitHub Actions secrets:
@@ -63,6 +71,7 @@ Required in GitHub Actions secrets:
 TELEGRAM_TOKEN
 SUPABASE_URL
 SUPABASE_KEY
+FINDWORK_API_KEY
 ```
 
 ## Supabase Tables
@@ -87,6 +96,7 @@ sent_jobs (
   id,
   user_id,
   job_id,
+  status,
   sent_at
 )
 ```
@@ -153,6 +163,7 @@ GitHub Actions runs `agent.js` daily.
     TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
     SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
     SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+    FINDWORK_API_KEY: ${{ secrets.FINDWORK_API_KEY }}
 ```
 
 `agent.js`:
@@ -170,6 +181,14 @@ telegram_chat_id is not null
 - RemoteOK
 - Arbeitnow
 - Himalayas
+- Jobicy
+- Greenhouse
+- Ashby
+- Lever
+- Workable
+- FindWork
+- We Work Remotely
+- The Muse
 
 3. Normalizes each job into:
 
@@ -189,14 +208,26 @@ telegram_chat_id is not null
 
 4. For each active user:
 
+- Applies hard location eligibility rules before scoring.
+  India-based users are not sent jobs marked US-only, Europe-only, UK-only, Canada-only, Australia-only, or requiring US work authorization.
 - Filters by that user's `keywords[]` and `job_role`.
 - Boosts matches near that user's `location`.
 - Scores jobs by technology fit, remote fit, salary, freshness, and product/startup signals.
 - Checks `sent_jobs` for that specific `user_id`.
 - Sends only fresh jobs to that user's `telegram_chat_id`.
+- Formats each job message with freshness, salary, experience, match reason, direct apply link, and Applied / Skip buttons.
+- Saves Applied / Skip button taps to `sent_jobs.status`.
 - Inserts sent job IDs into `sent_jobs`.
+- Logs per-source health with source name, job count, duration, and errors.
+- Logs Lever board productivity as `Lever {company}: {count}` and summarizes how many Lever companies returned at least one job.
 
 In GitHub Actions, `agent.js` runs once and exits because GitHub sets `GITHUB_ACTIONS=true`. When run locally, it runs once and then keeps the local `node-cron` schedule alive.
+
+To test source health without sending Telegram messages:
+
+```bash
+SOURCE_DIAGNOSTICS=true node agent.js
+```
 
 ## De-Duplication
 

@@ -48,9 +48,41 @@ async function sendTelegramMessage(chatId, text) {
   }
 }
 
+async function answerCallbackQuery(callbackQueryId, text) {
+  const token = getTelegramToken();
+
+  const response = await fetch(
+    `https://api.telegram.org/bot${token}/answerCallbackQuery`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        callback_query_id: callbackQueryId,
+        text,
+        show_alert: false,
+      }),
+    },
+  );
+
+  const data = await response.json().catch(() => null);
+
+  if (!response.ok || data?.ok === false) {
+    throw new Error(data?.description || "Telegram answerCallbackQuery failed.");
+  }
+}
+
 function readStartToken(text) {
   const match = String(text || "").match(/^\/start(?:@\w+)?\s+(.+)$/i);
   return match?.[1]?.trim() || "";
+}
+
+function isBareStart(text) {
+  return /^\/start(?:@\w+)?\s*$/i.test(String(text || "").trim());
+}
+
+function readTokenCandidate(text) {
+  const clean = String(text || "").trim();
+  return /^[a-zA-Z0-9_-]{16,80}$/.test(clean) ? clean : "";
 }
 
 async function readJson(response) {
@@ -75,10 +107,71 @@ export default async function handler(req, res) {
   }
 
   try {
+    const update = req.body || {};
+    const callbackQuery = update.callback_query;
+
+    if (callbackQuery) {
+      const callbackId = callbackQuery.id;
+      const data = callbackQuery.data || "";
+      const chatId = String(callbackQuery.from?.id || "");
+      const [status, jobId] = data.split("::");
+
+      if (!["applied", "skipped"].includes(status) || !jobId) {
+        if (callbackId) {
+          await answerCallbackQuery(callbackId, "Invalid");
+        }
+
+        return res.status(200).json({ ok: true });
+      }
+
+      const { url, key } = getSupabaseConfig();
+      const userResponse = await fetch(
+        `${url}/rest/v1/users?telegram_chat_id=eq.${encodeURIComponent(
+          chatId,
+        )}&select=id&limit=1`,
+        { headers: supabaseHeaders(key) },
+      );
+      const users = await readJson(userResponse);
+
+      if (!userResponse.ok || !users?.[0]) {
+        if (callbackId) {
+          await answerCallbackQuery(callbackId, "");
+        }
+
+        return res.status(200).json({ ok: true });
+      }
+
+      const userId = users[0].id;
+      const updateResponse = await fetch(
+        `${url}/rest/v1/sent_jobs?user_id=eq.${encodeURIComponent(
+          userId,
+        )}&job_id=eq.${encodeURIComponent(jobId)}`,
+        {
+          method: "PATCH",
+          headers: supabaseHeaders(key, "return=minimal"),
+          body: JSON.stringify({ status }),
+        },
+      );
+
+      if (!updateResponse.ok) {
+        const error = await readJson(updateResponse);
+        throw new Error(
+          error?.message || `Could not update sent job status (${updateResponse.status}).`,
+        );
+      }
+
+      await answerCallbackQuery(
+        callbackId,
+        status === "applied" ? "✅ Marked as Applied" : "⏭ Skipped",
+      );
+
+      return res.status(200).json({ ok: true });
+    }
+
     const message = req.body?.message || req.body?.edited_message;
     const chatId = message?.chat?.id;
     const text = message?.text || "";
-    const token = readStartToken(text);
+    const token = readStartToken(text) || readTokenCandidate(text);
 
     console.log("Telegram webhook received", {
       hasMessage: Boolean(message),
@@ -87,7 +180,18 @@ export default async function handler(req, res) {
       tokenPrefix: token ? token.slice(0, 8) : null,
     });
 
-    if (!chatId || !token) {
+    if (!chatId) {
+      return res.status(200).json({ ok: true });
+    }
+
+    if (!token) {
+      if (isBareStart(text)) {
+        await sendTelegramMessage(
+          chatId,
+          "Almost there. Telegram opened the bot without your signup token. Please go back to the signup page and use the Telegram button again, or paste the manual /start command shown there.",
+        );
+      }
+
       return res.status(200).json({ ok: true });
     }
 

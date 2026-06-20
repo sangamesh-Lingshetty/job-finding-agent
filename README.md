@@ -49,8 +49,16 @@ Aggregates opportunities from multiple sources:
 * Jobicy
 * Greenhouse ATS
 * Ashby ATS
+* Lever ATS
+* Workable ATS
+* FindWork
 * We Work Remotely
+* The Muse
 * Additional ATS integrations
+
+Direct ATS sources such as Greenhouse, Ashby, Lever, and Workable are used to
+find jobs closer to the company career page before they spread across crowded
+aggregators.
 
 ### Intelligent Filtering
 
@@ -81,6 +89,10 @@ Reduces visibility of:
 * Europe-only positions
 * Visa-restricted opportunities
 * Location-locked roles
+
+For India-based users, location compatibility is a hard gate before scoring.
+Jobs marked US-only, Europe-only, UK-only, Canada-only, Australia-only, or requiring
+US work authorization are excluded before keyword and quality scoring runs.
 
 ### Duplicate Detection
 
@@ -113,6 +125,10 @@ No dashboards.
 No searching.
 No noise.
 
+Each job message includes freshness context, match score, source, direct apply
+link, and quick Applied / Skip buttons so the bot feels like a daily workflow
+instead of a static alert feed.
+
 Just relevant jobs.
 
 ### Automated Scheduling
@@ -120,6 +136,27 @@ Just relevant jobs.
 Runs automatically using GitHub Actions.
 
 No servers required.
+
+---
+
+## Environment Variables
+
+Required for `agent.js`:
+
+```bash
+TELEGRAM_TOKEN=
+SUPABASE_URL=
+SUPABASE_KEY=
+```
+
+Optional for `agent.js`:
+
+```bash
+FINDWORK_API_KEY=
+SOURCE_DIAGNOSTICS=true
+```
+
+`FINDWORK_API_KEY` is available from `findwork.dev/register`; no credit card is required.
 
 ---
 
@@ -227,3 +264,4 @@ Next Offer searches for users.
 The system continuously monitors opportunities, filters noise, ranks quality, and delivers only the jobs worth applying for.
 
 Built by a developer, for developers.
+

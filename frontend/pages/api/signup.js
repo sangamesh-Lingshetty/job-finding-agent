@@ -139,6 +139,8 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       telegramUrl: `https://t.me/${botUsername}?start=${signupToken}`,
+      telegramAppUrl: `tg://resolve?domain=${botUsername}&start=${signupToken}`,
+      startCommand: `/start ${signupToken}`,
       signupToken,
     });
   } catch (err) {

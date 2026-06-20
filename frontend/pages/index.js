@@ -11,8 +11,11 @@ const initialForm = {
 export default function Home() {
   const [form, setForm] = useState(initialForm);
   const [telegramUrl, setTelegramUrl] = useState("");
+  const [telegramAppUrl, setTelegramAppUrl] = useState("");
+  const [startCommand, setStartCommand] = useState("");
   const [signupToken, setSignupToken] = useState("");
   const [activationStatus, setActivationStatus] = useState("idle");
+  const [copyStatus, setCopyStatus] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -52,8 +55,11 @@ export default function Home() {
     event.preventDefault();
     setError("");
     setTelegramUrl("");
+    setTelegramAppUrl("");
+    setStartCommand("");
     setSignupToken("");
     setActivationStatus("idle");
+    setCopyStatus("");
     setLoading(true);
 
     try {
@@ -70,6 +76,8 @@ export default function Home() {
       }
 
       setTelegramUrl(data.telegramUrl);
+      setTelegramAppUrl(data.telegramAppUrl || data.telegramUrl);
+      setStartCommand(data.startCommand || `/start ${data.signupToken || ""}`);
       setSignupToken(data.signupToken || "");
       setActivationStatus("pending");
       setForm(initialForm);
@@ -77,6 +85,17 @@ export default function Home() {
       setError(err.message);
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function copyStartCommand() {
+    if (!startCommand) return;
+
+    try {
+      await window.navigator.clipboard.writeText(startCommand);
+      setCopyStatus("Copied");
+    } catch (_) {
+      setCopyStatus("Select and copy the command");
     }
   }
 
@@ -93,20 +112,20 @@ export default function Home() {
 
       <main id="top">
         <section className="hero">
-          <div className="eyebrow">Live - jobs delivered daily</div>
+          <div className="eyebrow">Direct jobs delivered daily</div>
           <h1>
-            Stop applying to
+            Get direct
             <br />
-            <span className="strike">fake jobs</span> on
+            company jobs
             <br />
-            <span className="strike">crowded boards</span>.
+            that match your
             <br />
-            Get <span className="highlight">real jobs</span> on Telegram.
+            <span className="highlight">stack and location</span>.
           </h1>
           <p className="hero-sub">
-            Every morning, NextOffer scans 9 job sources, matches roles to your
-            role, stack, and location, then sends only the strongest 10-12
-            opportunities to Telegram.
+            NextOffer scans company ATS pages and remote job sources, removes
+            location traps like US-only roles, then sends your strongest direct
+            apply links to Telegram.
           </p>
           <div className="hero-cta-group">
             <a href="#signup" className="btn-primary">
@@ -116,22 +135,27 @@ export default function Home() {
               See how it works
             </a>
           </div>
+          <div className="value-strip" aria-label="Product value">
+            <span>Greenhouse, Ashby, Lever, Workable</span>
+            <span>India-safe filtering</span>
+            <span>Applied / Skip feedback</span>
+          </div>
           <div className="hero-stats">
             <div className="stat">
-              <div className="stat-num">9</div>
-              <div className="stat-label">Job sources</div>
+              <div className="stat-num">12</div>
+              <div className="stat-label">Sources including ATS</div>
             </div>
             <div className="stat">
-              <div className="stat-num">10-12</div>
-              <div className="stat-label">Best jobs per run</div>
+              <div className="stat-num">4</div>
+              <div className="stat-label">Direct ATS channels</div>
+            </div>
+            <div className="stat">
+              <div className="stat-num">0</div>
+              <div className="stat-label">US-only jobs for India</div>
             </div>
             <div className="stat">
               <div className="stat-num">Daily</div>
               <div className="stat-label">Telegram drop</div>
-            </div>
-            <div className="stat">
-              <div className="stat-num">$0</div>
-              <div className="stat-label">To get started</div>
             </div>
           </div>
         </section>
@@ -142,35 +166,35 @@ export default function Home() {
           <div className="section-label">The real problem</div>
           <div className="pain-quote">
             <p>
-              "Applied to 200+ jobs this month. Got 3 replies, all automated
-              rejections. One role was posted months ago and still open. What is
-              happening?"
+              "The job looked remote, but it was US-only. Another one was
+              already on every board. I need direct roles that actually fit my
+              stack and location."
             </p>
-            <cite>- Every developer looking for signal in a noisy market</cite>
+            <cite>- Every developer trying to avoid wasted applications</cite>
           </div>
           <div className="pain-grid">
             <article className="pain-card">
               <div className="pain-icon">01</div>
-              <h3>Fake jobs everywhere</h3>
+              <h3>Aggregator noise</h3>
               <p>
-                Ghost listings, filled roles, and recycled posts waste hours
-                before your resume even reaches a person.
+                The same listings bounce across boards for days, making it hard
+                to know what is fresh enough to be worth your time.
               </p>
             </article>
             <article className="pain-card">
               <div className="pain-icon">02</div>
-              <h3>Hundreds apply fast</h3>
+              <h3>Wrong-country remote</h3>
               <p>
-                Public boards get crowded within hours. By the time you apply,
-                your profile is buried in the stack.
+                Remote does not always mean global. US-only, EU-only, and
+                work-authorization traps waste applications.
               </p>
             </article>
             <article className="pain-card">
               <div className="pain-icon">03</div>
-              <h3>ATS black hole</h3>
+              <h3>Stack mismatch</h3>
               <p>
-                You submit, wait, and never know what happened. The feedback
-                loop is slow and painful.
+                Generic alerts send every engineer the same role instead of
+                matching the tech stack users actually entered.
               </p>
             </article>
             <article className="pain-card">
@@ -188,7 +212,9 @@ export default function Home() {
 
         <section className="demo" id="demo">
           <h2>This is what lands in your Telegram</h2>
-          <p className="demo-sub">Real jobs. Your stack. Scored and filtered.</p>
+          <p className="demo-sub">
+            Freshness, source, match reason, and one-tap feedback.
+          </p>
           <div className="tg-window">
             <div className="tg-header">
               <div className="tg-avatar">NO</div>
@@ -199,14 +225,21 @@ export default function Home() {
             </div>
             <div className="tg-body">
               <div className="tg-msg">
+                <div className="job-fresh">Posted 3h ago - you are early</div>
                 <div className="job-title">Backend Engineer - Node.js</div>
                 <div className="job-meta">Resend - Remote worldwide</div>
-                <div className="job-score">Score 94 - Ashby - Today</div>
+                <div className="job-score">Match 94 - Ashby</div>
                 $100k - $140k
+                <br />
+                Why matched: backend, node, api
                 <br />
                 <a className="apply-link" href="#signup">
                   Apply directly
                 </a>
+                <div className="tg-actions">
+                  <span>Applied</span>
+                  <span>Skip</span>
+                </div>
                 <div className="tg-time">9:01 AM</div>
               </div>
               <div className="tg-msg">
@@ -214,12 +247,18 @@ export default function Home() {
                   Full Stack Engineer - TypeScript
                 </div>
                 <div className="job-meta">PostHog - Remote, India OK</div>
-                <div className="job-score">Score 88 - Greenhouse</div>
+                <div className="job-score">Match 88 - Greenhouse</div>
                 $90k - $120k
+                <br />
+                Why matched: full stack, typescript
                 <br />
                 <a className="apply-link" href="#signup">
                   Apply directly
                 </a>
+                <div className="tg-actions">
+                  <span>Applied</span>
+                  <span>Skip</span>
+                </div>
                 <div className="tg-time">9:01 AM</div>
               </div>
               <div className="tg-summary">
@@ -244,15 +283,15 @@ export default function Home() {
               <div className="vs-col-label bad">Crowded boards</div>
               <div className="vs-item">
                 <span className="icon x">x</span>
-                <p>Same jobs everyone else sees.</p>
+                <p>Same reposted jobs everyone else sees.</p>
               </div>
               <div className="vs-item">
                 <span className="icon x">x</span>
-                <p>Hundreds of applicants before you apply.</p>
+                <p>Remote filters still include US-only or EU-only roles.</p>
               </div>
               <div className="vs-item">
                 <span className="icon x">x</span>
-                <p>Fake and ghost listings mixed in.</p>
+                <p>No memory of what you applied to or skipped.</p>
               </div>
               <div className="vs-item">
                 <span className="icon x">x</span>
@@ -263,19 +302,19 @@ export default function Home() {
               <div className="vs-col-label good">NextOffer</div>
               <div className="vs-item">
                 <span className="icon check">+</span>
-              <p>Fresh roles from 9 remote boards, ATS feeds, and startup sources.</p>
+              <p>Direct roles from company ATS feeds plus remote sources.</p>
               </div>
               <div className="vs-item">
                 <span className="icon check">+</span>
-                <p>Personalized filtering by role, keywords, and location.</p>
+                <p>Hard location gates for India before scoring runs.</p>
               </div>
               <div className="vs-item">
                 <span className="icon check">+</span>
-                <p>Recent jobs only, with duplicate prevention.</p>
+                <p>Stack-first matching with duplicate prevention.</p>
               </div>
               <div className="vs-item">
                 <span className="icon check">+</span>
-                <p>Jobs arrive in Telegram without daily searching.</p>
+                <p>Applied and Skip buttons turn alerts into a workflow.</p>
               </div>
             </div>
           </div>
@@ -306,7 +345,7 @@ export default function Home() {
               <div className="step-icon">Scan</div>
               <h3>We scan sources</h3>
               <p>
-                The agent scans 9 sources and scores roles against your profile.
+                The agent scans 12 sources and scores roles against your profile.
               </p>
             </article>
             <article className="step">
@@ -366,7 +405,7 @@ export default function Home() {
                 boards and waiting for replies that never came.
               </p>
               <p>
-                The idea is simple: scan 9 sources, match jobs to your stack,
+                The idea is simple: scan 12 sources, match jobs to your stack,
                 remove repeats, and send only the best roles to Telegram.
               </p>
               <p>
@@ -389,9 +428,9 @@ export default function Home() {
               </div>
               <div className="price-desc">Free - no credit card</div>
               <ul className="price-features">
-                <li>9 sources: Remotive, RemoteOK, Arbeitnow</li>
-                <li>Himalayas, Jobicy, Greenhouse, Ashby</li>
-                <li>We Work Remotely and JobsCollider</li>
+                <li>12 sources: Remotive, RemoteOK, Arbeitnow</li>
+                <li>Himalayas, Jobicy, Greenhouse, Ashby, Lever, Workable</li>
+                <li>FindWork, We Work Remotely, and The Muse</li>
                 <li>Top 10-12 scored jobs in Telegram</li>
                 <li>Duplicate prevention for 2 days</li>
               </ul>
@@ -421,7 +460,7 @@ export default function Home() {
         <section className="signup" id="signup">
           <h2>Get your first jobs in Telegram</h2>
           <p className="signup-sub">
-            Fill this once. We will scan 9 sources and send only your strongest
+            Fill this once. We will scan 12 sources and send only your strongest
             matches to Telegram.
           </p>
 
@@ -539,11 +578,33 @@ export default function Home() {
                   ) : (
                     <>
                       <p>Your account is saved. Connect Telegram to activate alerts.</p>
-                      <a href={telegramUrl} target="_blank" rel="noreferrer">
-                        Open Telegram
-                      </a>
+                      <div className="telegram-actions">
+                        <a href={telegramAppUrl} className="telegram-primary">
+                          Open Telegram app
+                        </a>
+                        <a
+                          href={telegramUrl}
+                          className="telegram-secondary"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Open in browser
+                        </a>
+                      </div>
+                      {startCommand ? (
+                        <div className="manual-command">
+                          <div>
+                            <span>Manual activation</span>
+                            <code>{startCommand}</code>
+                          </div>
+                          <button type="button" onClick={copyStartCommand}>
+                            {copyStatus || "Copy"}
+                          </button>
+                        </div>
+                      ) : null}
                       <div className="telegram-next">
-                        Waiting for Telegram activation...
+                        If Telegram shows only Start or Join on laptop, paste
+                        the manual command into the bot chat.
                       </div>
                     </>
                   )}
@@ -622,7 +683,8 @@ export default function Home() {
         .btn-primary,
         .form-submit,
         .price-btn.primary,
-        .telegram-success a {
+        .telegram-primary,
+        .manual-command button {
           border: 0;
           border-radius: 8px;
           background: #00c47d;
@@ -643,7 +705,9 @@ export default function Home() {
         .btn-primary:hover,
         .form-submit:hover,
         .price-btn:hover,
-        .telegram-success a:hover {
+        .telegram-primary:hover,
+        .telegram-secondary:hover,
+        .manual-command button:hover {
           opacity: 0.85;
         }
 
@@ -733,6 +797,25 @@ export default function Home() {
           align-items: center;
           justify-content: center;
           gap: 1rem;
+        }
+
+        .value-strip {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: center;
+          gap: 0.6rem;
+          margin-top: 1.5rem;
+        }
+
+        .value-strip span {
+          padding: 0.35rem 0.75rem;
+          border: 1px solid #242424;
+          border-radius: 999px;
+          background: #101010;
+          color: #a7a7a7;
+          font-size: 0.76rem;
+          font-weight: 800;
         }
 
         .btn-primary {
@@ -970,6 +1053,13 @@ export default function Home() {
           font-weight: 900;
         }
 
+        .job-fresh {
+          margin-bottom: 6px;
+          color: #00c47d;
+          font-size: 0.72rem;
+          font-weight: 900;
+        }
+
         .job-meta {
           margin-bottom: 6px;
           color: #8ba3b8;
@@ -992,6 +1082,25 @@ export default function Home() {
           font-size: 0.8rem;
           font-weight: 800;
           text-decoration: none;
+        }
+
+        .tg-actions {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 6px;
+          margin-top: 8px;
+        }
+
+        .tg-actions span {
+          display: flex;
+          min-height: 28px;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid #2d4154;
+          border-radius: 6px;
+          color: #b7c7d6;
+          font-size: 0.72rem;
+          font-weight: 900;
         }
 
         .tg-time {
@@ -1392,12 +1501,68 @@ export default function Home() {
           font-weight: 800;
         }
 
-        .telegram-success a {
+        .telegram-actions {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+
+        .telegram-primary,
+        .telegram-secondary {
           display: flex;
           min-height: 46px;
           align-items: center;
           justify-content: center;
           padding: 0.8rem 1rem;
+          border-radius: 8px;
+          font-size: 0.86rem;
+          font-weight: 900;
+          text-align: center;
+          text-decoration: none;
+        }
+
+        .telegram-secondary {
+          border: 1px solid rgba(0, 196, 125, 0.28);
+          color: #d7f5e8;
+          background: rgba(0, 196, 125, 0.08);
+        }
+
+        .manual-command {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 10px;
+          align-items: center;
+          padding: 0.75rem;
+          border: 1px solid rgba(0, 196, 125, 0.18);
+          border-radius: 8px;
+          background: rgba(0, 0, 0, 0.16);
+        }
+
+        .manual-command span {
+          display: block;
+          margin-bottom: 2px;
+          color: #8bdcbf;
+          font-size: 0.72rem;
+          font-weight: 900;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+        }
+
+        .manual-command code {
+          display: block;
+          max-width: 100%;
+          overflow-wrap: anywhere;
+          color: #ffffff;
+          font-family:
+            "Trebuchet MS", "Segoe UI", Arial, ui-sans-serif, system-ui,
+            sans-serif;
+          font-size: 0.78rem;
+          line-height: 1.45;
+        }
+
+        .manual-command button {
+          min-height: 38px;
+          padding: 0 0.9rem;
         }
 
         .telegram-next {
@@ -1462,6 +1627,11 @@ export default function Home() {
           .founder-card,
           .form-card {
             padding: 1.6rem;
+          }
+
+          .telegram-actions,
+          .manual-command {
+            grid-template-columns: 1fr;
           }
 
           .founder-top {

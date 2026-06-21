@@ -90,13 +90,16 @@ export default async function handler(req, res) {
     }
 
     const existingUser = existingUsers[0];
+    const alreadyActive = Boolean(
+      existingUser?.active && existingUser?.telegram_chat_id,
+    );
     const payload = {
       name: validated.name,
       email: validated.email,
       job_role: validated.jobRole,
       keywords: validated.keywords,
       location: validated.location,
-      signup_token: signupToken,
+      ...(alreadyActive ? {} : { signup_token: signupToken }),
     };
 
     const response = existingUser
@@ -107,9 +110,7 @@ export default async function handler(req, res) {
             headers: supabaseHeaders(key, "return=representation"),
             body: JSON.stringify({
               ...payload,
-              active: Boolean(
-                existingUser.active && existingUser.telegram_chat_id,
-              ),
+              active: alreadyActive,
             }),
           },
         )
@@ -138,10 +139,12 @@ export default async function handler(req, res) {
     }
 
     return res.status(200).json({
+      alreadyActive,
+      active: alreadyActive,
       telegramUrl: `https://t.me/${botUsername}?start=${signupToken}`,
       telegramAppUrl: `tg://resolve?domain=${botUsername}&start=${signupToken}`,
       startCommand: `/start ${signupToken}`,
-      signupToken,
+      signupToken: alreadyActive ? "" : signupToken,
     });
   } catch (err) {
     return res.status(500).json({ error: err.message });

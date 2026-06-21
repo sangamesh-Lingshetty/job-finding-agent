@@ -9,6 +9,14 @@ const initialForm = {
 };
 
 export default function Home() {
+  const [pRole, setPRole] = useState("");
+  const [pKeywords, setPKeywords] = useState("");
+  const [pLoading, setPLoading] = useState(false);
+  const [pJobs, setPJobs] = useState([]);
+  const [pStats, setPStats] = useState(null);
+  const [pDone, setPDone] = useState(false);
+  const [pError, setPError] = useState("");
+  const [scanLine, setScanLine] = useState("");
   const [form, setForm] = useState(initialForm);
   const [telegramUrl, setTelegramUrl] = useState("");
   const [telegramAppUrl, setTelegramAppUrl] = useState("");
@@ -18,6 +26,30 @@ export default function Home() {
   const [copyStatus, setCopyStatus] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!pLoading) {
+      setScanLine("");
+      return undefined;
+    }
+
+    const lines = [
+      "Preparing your job shortlist...",
+      "Reviewing fresh opportunities...",
+      "Scoring matches for your stack...",
+      "Sorting by freshness...",
+      "Almost ready...",
+    ];
+    let index = 0;
+
+    setScanLine(lines[0]);
+    const intervalId = window.setInterval(() => {
+      index = (index + 1) % lines.length;
+      setScanLine(lines[index]);
+    }, 1500);
+
+    return () => window.clearInterval(intervalId);
+  }, [pLoading]);
 
   useEffect(() => {
     if (!signupToken || activationStatus === "active") return undefined;
@@ -51,6 +83,82 @@ export default function Home() {
     setForm((current) => ({ ...current, [name]: value }));
   }
 
+  async function handlePreview() {
+    if (!pRole) {
+      setPError("Select a role first.");
+      return;
+    }
+
+    setPLoading(true);
+    setPError("");
+    setPJobs([]);
+    setPStats(null);
+    setPDone(false);
+
+    try {
+      const response = await fetch("/api/preview-jobs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          job_role: pRole,
+          keywords: pKeywords,
+        }),
+      });
+      const data = await response.json();
+
+      if (response.status === 429) {
+        setPError("Too many searches. Try again in an hour.");
+        return;
+      }
+
+      if (!response.ok) {
+        setPError(data.error || "Something went wrong.");
+        return;
+      }
+
+      if (data.message) {
+        setPError(data.message);
+        return;
+      }
+
+      setPJobs(data.jobs || []);
+      setPStats({
+        scanned: data.totalScanned || 0,
+        matched: data.totalMatched || 0,
+      });
+      setPDone(true);
+    } catch (_) {
+      setPError("Something went wrong. Try again.");
+    } finally {
+      setPLoading(false);
+    }
+  }
+
+  function postedLabel(posted) {
+    if (!posted) return null;
+
+    const time = new Date(posted).getTime();
+    if (Number.isNaN(time)) return null;
+
+    const diff = Date.now() - time;
+    const hours = Math.floor(diff / 3600000);
+    const days = Math.floor(diff / 86400000);
+
+    if (hours < 1) return { text: "Just posted", fresh: true };
+    if (hours < 6) return { text: `${hours}h ago`, fresh: true };
+    if (hours < 24) return { text: `${hours}h ago`, fresh: false };
+    if (days === 1) return { text: "Yesterday", fresh: false };
+    return { text: `${days}d ago`, fresh: false };
+  }
+
+  function scrollToPreview() {
+    document.getElementById("preview")?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function scrollToSignup() {
+    document.getElementById("signup")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");
@@ -73,6 +181,16 @@ export default function Home() {
 
       if (!response.ok) {
         throw new Error(data.error || "Signup failed. Please try again.");
+      }
+
+      if (data.alreadyActive) {
+        setTelegramUrl("");
+        setTelegramAppUrl("");
+        setStartCommand("");
+        setSignupToken("");
+        setActivationStatus("active");
+        setForm(initialForm);
+        return;
       }
 
       setTelegramUrl(data.telegramUrl);
@@ -105,59 +223,191 @@ export default function Home() {
         <a className="logo" href="#top" aria-label="NextOffer home">
           Next<span>Offer</span>
         </a>
-        <a href="#signup" className="nav-cta">
-          Get early access
+        <a href="#preview" className="nav-cta">
+          Get my jobs
         </a>
       </nav>
 
       <main id="top">
         <section className="hero">
-          <div className="eyebrow">Direct jobs delivered daily</div>
+          <div className="eyebrow">Your personal job agent</div>
           <h1>
-            Get direct
+            Stop searching
             <br />
-            company jobs
+            for jobs.
             <br />
-            that match your
+            Wake up to
             <br />
-            <span className="highlight">stack and location</span>.
+            <span className="highlight">jobs worth applying to</span>.
           </h1>
           <p className="hero-sub">
-            NextOffer scans company ATS pages and remote job sources, removes
-            location traps like US-only roles, then sends your strongest direct
-            apply links to Telegram.
+            NextOffer searches while you sleep, filters the noise, and brings
+            back a fresh shortlist matched to your stack, role, and location.
           </p>
           <div className="hero-cta-group">
-            <a href="#signup" className="btn-primary">
-              Get free access
-            </a>
+            <button type="button" className="btn-primary" onClick={scrollToPreview}>
+              Get my jobs
+            </button>
             <a href="#how" className="btn-ghost">
               See how it works
             </a>
           </div>
           <div className="value-strip" aria-label="Product value">
-            <span>Greenhouse, Ashby, Lever, Workable</span>
-            <span>India-safe filtering</span>
-            <span>Applied / Skip feedback</span>
+            <span>No endless scrolling</span>
+            <span>No stale reposts</span>
+            <span>No fake remote traps</span>
           </div>
           <div className="hero-stats">
             <div className="stat">
-              <div className="stat-num">12</div>
-              <div className="stat-label">Sources including ATS</div>
+              <div className="stat-num">Daily</div>
+              <div className="stat-label">Search handled for you</div>
             </div>
             <div className="stat">
-              <div className="stat-num">4</div>
-              <div className="stat-label">Direct ATS channels</div>
+              <div className="stat-num">15</div>
+              <div className="stat-label">Best preview matches</div>
             </div>
             <div className="stat">
               <div className="stat-num">0</div>
-              <div className="stat-label">US-only jobs for India</div>
+              <div className="stat-label">Duplicate-job headache</div>
             </div>
             <div className="stat">
-              <div className="stat-num">Daily</div>
-              <div className="stat-label">Telegram drop</div>
+              <div className="stat-num">Free</div>
+              <div className="stat-label">Start without a card</div>
             </div>
           </div>
+        </section>
+
+        <div className="divider" />
+
+        <section className="preview" id="preview">
+          <h2>Try your job agent now</h2>
+          <p className="preview-sub">
+            Pick your role and stack. NextOffer will show a fresh shortlist
+            before asking you to create anything.
+          </p>
+
+          <div className="preview-panel">
+            <div className="preview-form">
+              <select
+                aria-label="Preview role"
+                value={pRole}
+                onChange={(event) => {
+                  setPRole(event.target.value);
+                  setPError("");
+                }}
+              >
+                <option value="">Select your role...</option>
+                <option value="Backend Engineer">Backend Engineer</option>
+                <option value="Full Stack Engineer">Full Stack Engineer</option>
+                <option value="Frontend Engineer">Frontend Engineer</option>
+                <option value="DevOps Engineer">DevOps Engineer</option>
+                <option value="SRE">SRE / Platform Engineer</option>
+                <option value="Embedded Engineer">Embedded Engineer</option>
+                <option value="Firmware Engineer">Firmware Engineer</option>
+                <option value="Hardware Engineer">Hardware Engineer</option>
+                <option value="IoT Engineer">IoT Engineer</option>
+                <option value="Data Engineer">Data Engineer</option>
+                <option value="Mobile Developer">Mobile Developer</option>
+                <option value="Software Engineer">Software Engineer</option>
+              </select>
+
+              <input
+                aria-label="Preview keywords"
+                type="text"
+                value={pKeywords}
+                onChange={(event) => setPKeywords(event.target.value)}
+                placeholder="node.js, typescript, api, backend"
+                maxLength={200}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") handlePreview();
+                }}
+              />
+
+              <button type="button" onClick={handlePreview} disabled={pLoading}>
+                {pLoading ? "Finding..." : "Get my jobs"}
+              </button>
+            </div>
+
+            {pLoading ? <p className="preview-loading">{scanLine}</p> : null}
+
+            {pError ? <p className="preview-error">{pError}</p> : null}
+
+            {pDone && pStats ? (
+              <div className="preview-stats">
+                <span>
+                  {pStats.scanned.toLocaleString()} jobs reviewed by your agent
+                </span>
+                <span>{pStats.matched} matched your stack</span>
+              </div>
+            ) : null}
+
+            {pDone && pJobs.length === 0 ? (
+              <p className="preview-empty">
+                No matches found. Try broader keywords like backend or
+                javascript.
+              </p>
+            ) : null}
+          </div>
+
+          {pJobs.length > 0 ? (
+            <div className="preview-results">
+              {pJobs.map((job, index) => {
+                const posted = postedLabel(job.posted);
+
+                return (
+                  <article className="preview-job" key={`${job.url}-${index}`}>
+                    <div className="preview-job-top">
+                      <div className="preview-tags">
+                        {posted ? (
+                          <span
+                            className={`preview-posted ${
+                              posted.fresh ? "fresh" : ""
+                            }`}
+                          >
+                            {posted.text}
+                          </span>
+                        ) : null}
+                        <span className="preview-source">{job.source}</span>
+                      </div>
+                      <span className="preview-score">Score {job.score}</span>
+                    </div>
+
+                    <h3>{job.title}</h3>
+                    <p className="preview-company">
+                      {job.company || "Company not listed"} ·{" "}
+                      {job.location || "Remote"}
+                    </p>
+
+                    <div className="preview-meta">
+                      {job.salary ? <span>{job.salary}</span> : null}
+                      <span>{job.source}</span>
+                    </div>
+
+                    {job.matched ? (
+                      <p className="preview-why">Why matched: {job.matched}</p>
+                    ) : null}
+
+                    <a
+                      className="preview-apply"
+                      href={job.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Apply directly
+                    </a>
+                  </article>
+                );
+              })}
+
+              <div className="preview-cta">
+                <p>Want to wake up to this shortlist?</p>
+                <span>Set it once. Get your best matches every morning.</span>
+                <button type="button" onClick={scrollToSignup}>
+                  Set up my job agent
+                </button>
+              </div>
+            </div>
+          ) : null}
         </section>
 
         <div className="divider" />
@@ -166,43 +416,43 @@ export default function Home() {
           <div className="section-label">The real problem</div>
           <div className="pain-quote">
             <p>
-              "The job looked remote, but it was US-only. Another one was
-              already on every board. I need direct roles that actually fit my
-              stack and location."
+              "I do not need another job board. I need someone to search,
+              filter, remove the junk, and bring me the jobs actually worth
+              applying to."
             </p>
-            <cite>- Every developer trying to avoid wasted applications</cite>
+            <cite>- Every developer tired of doing the same search again</cite>
           </div>
           <div className="pain-grid">
             <article className="pain-card">
               <div className="pain-icon">01</div>
-              <h3>Aggregator noise</h3>
+              <h3>Searching steals your morning</h3>
               <p>
-                The same listings bounce across boards for days, making it hard
-                to know what is fresh enough to be worth your time.
+                You open five sites, repeat the same filters, and still wonder
+                whether you missed the good roles.
               </p>
             </article>
             <article className="pain-card">
               <div className="pain-icon">02</div>
-              <h3>Wrong-country remote</h3>
+              <h3>Remote does not always mean remote</h3>
               <p>
-                Remote does not always mean global. US-only, EU-only, and
-                work-authorization traps waste applications.
+                Too many listings say remote, then quietly require a country,
+                timezone, or work authorization you do not have.
               </p>
             </article>
             <article className="pain-card">
               <div className="pain-icon">03</div>
-              <h3>Stack mismatch</h3>
+              <h3>Most alerts ignore your stack</h3>
               <p>
-                Generic alerts send every engineer the same role instead of
-                matching the tech stack users actually entered.
+                Generic alerts send every engineer the same feed instead of
+                understanding what you actually want to build with.
               </p>
             </article>
             <article className="pain-card">
               <div className="pain-icon">04</div>
-              <h3>Direct links matter</h3>
+              <h3>Old jobs waste real energy</h3>
               <p>
-                Applying through company job pages and ATS links gets you
-                closer to the real hiring workflow.
+                Applying to stale, reposted, or duplicate roles burns momentum
+                you should spend on strong applications.
               </p>
             </article>
           </div>
@@ -211,9 +461,9 @@ export default function Home() {
         <div className="divider" />
 
         <section className="demo" id="demo">
-          <h2>This is what lands in your Telegram</h2>
+          <h2>Your morning shortlist</h2>
           <p className="demo-sub">
-            Freshness, source, match reason, and one-tap feedback.
+            A small set of roles that match your stack, with the reason included.
           </p>
           <div className="tg-window">
             <div className="tg-header">
@@ -277,44 +527,44 @@ export default function Home() {
         <div className="divider" />
 
         <section className="vs">
-          <h2>Why this beats crowded job boards</h2>
+          <h2>A job agent, not another board</h2>
           <div className="vs-grid">
             <div className="vs-col">
               <div className="vs-col-label bad">Crowded boards</div>
               <div className="vs-item">
                 <span className="icon x">x</span>
-                <p>Same reposted jobs everyone else sees.</p>
+                <p>You search manually whenever you remember.</p>
               </div>
               <div className="vs-item">
                 <span className="icon x">x</span>
-                <p>Remote filters still include US-only or EU-only roles.</p>
+                <p>You sort through duplicate, stale, and irrelevant roles.</p>
               </div>
               <div className="vs-item">
                 <span className="icon x">x</span>
-                <p>No memory of what you applied to or skipped.</p>
+                <p>You still need to check whether each role fits your location.</p>
               </div>
               <div className="vs-item">
                 <span className="icon x">x</span>
-                <p>You manually search every single day.</p>
+                <p>You leave the site with more tabs than decisions.</p>
               </div>
             </div>
             <div className="vs-col good">
               <div className="vs-col-label good">NextOffer</div>
               <div className="vs-item">
                 <span className="icon check">+</span>
-              <p>Direct roles from company ATS feeds plus remote sources.</p>
+                <p>It searches daily while you are focused elsewhere.</p>
               </div>
               <div className="vs-item">
                 <span className="icon check">+</span>
-                <p>Hard location gates for India before scoring runs.</p>
+                <p>It filters for your stack, role, and location.</p>
               </div>
               <div className="vs-item">
                 <span className="icon check">+</span>
-                <p>Stack-first matching with duplicate prevention.</p>
+                <p>It removes duplicate noise before the shortlist reaches you.</p>
               </div>
               <div className="vs-item">
                 <span className="icon check">+</span>
-                <p>Applied and Skip buttons turn alerts into a workflow.</p>
+                <p>It gives you jobs worth applying to, not another feed to browse.</p>
               </div>
             </div>
           </div>
@@ -323,38 +573,38 @@ export default function Home() {
         <div className="divider" />
 
         <section className="how" id="how">
-          <h2>Set up once. Jobs keep coming.</h2>
+          <h2>Tell it once. Let it search every day.</h2>
           <div className="steps">
             <article className="step">
               <div className="step-num">01</div>
-              <div className="step-icon">Form</div>
-              <h3>Fill one form</h3>
-              <p>Tell us your name, email, target role, keywords, and location.</p>
+              <div className="step-icon">Tell</div>
+              <h3>Describe your target</h3>
+              <p>Choose your role, stack, and location once.</p>
             </article>
             <article className="step">
               <div className="step-num">02</div>
-              <div className="step-icon">Bot</div>
-              <h3>Connect Telegram</h3>
+              <div className="step-icon">Search</div>
+              <h3>The agent searches</h3>
               <p>
-                After signup, click the Telegram button to activate your bot
-                alerts.
+                NextOffer checks company career pages and trusted job sources
+                every morning.
               </p>
             </article>
             <article className="step">
               <div className="step-num">03</div>
-              <div className="step-icon">Scan</div>
-              <h3>We scan sources</h3>
+              <div className="step-icon">Filter</div>
+              <h3>Noise gets removed</h3>
               <p>
-                The agent scans 12 sources and scores roles against your profile.
+                Duplicate, irrelevant, outdated, and location-restricted jobs
+                stay out of your shortlist.
               </p>
             </article>
             <article className="step">
               <div className="step-num">04</div>
-              <div className="step-icon">Send</div>
-              <h3>Jobs land in chat</h3>
+              <div className="step-icon">Wake</div>
+              <h3>You get the shortlist</h3>
               <p>
-                Your highest-quality matches arrive with salary, experience,
-                score, source, and apply link.
+                Wake up to a small set of fresh roles with direct apply links.
               </p>
             </article>
           </div>
@@ -401,16 +651,16 @@ export default function Home() {
             </div>
             <div className="founder-story">
               <p>
-                I built NextOffer after getting tired of applying through noisy
-                boards and waiting for replies that never came.
+                I built NextOffer because searching for jobs started to feel
+                like a second job.
               </p>
               <p>
-                The idea is simple: scan 12 sources, match jobs to your stack,
-                remove repeats, and send only the best roles to Telegram.
+                The idea is simple: tell an agent what you want, let it search
+                daily, and only look at roles that are actually worth your time.
               </p>
               <p>
-                This is made for developers who want signal, speed, and direct
-                apply links without opening five job sites every morning.
+                This is for developers who want momentum: fewer tabs, fewer bad
+                applications, and a better shot at the jobs that fit.
               </p>
             </div>
           </div>
@@ -419,23 +669,25 @@ export default function Home() {
         <div className="divider" />
 
         <section className="pricing" id="pricing">
-          <h2>Simple pricing</h2>
-          <p className="pricing-sub">Start free with the full MVP engine.</p>
+          <h2>Start free</h2>
+          <p className="pricing-sub">
+            Let the agent prove itself before you commit to anything.
+          </p>
           <div className="pricing-grid">
             <article className="price-card">
               <div className="price-amount">
                 $0<span>/forever</span>
               </div>
-              <div className="price-desc">Free - no credit card</div>
+              <div className="price-desc">Free while the MVP is learning</div>
               <ul className="price-features">
-                <li>12 sources: Remotive, RemoteOK, Arbeitnow</li>
-                <li>Himalayas, Jobicy, Greenhouse, Ashby, Lever, Workable</li>
-                <li>FindWork, We Work Remotely, and The Muse</li>
-                <li>Top 10-12 scored jobs in Telegram</li>
-                <li>Duplicate prevention for 2 days</li>
+                <li>Fresh roles reviewed daily</li>
+                <li>Shortlist matched to your stack</li>
+                <li>Duplicate and irrelevant roles filtered out</li>
+                <li>Direct apply links in your daily drop</li>
+                <li>No credit card required</li>
               </ul>
               <a href="#signup" className="price-btn ghost">
-                Get free access
+                Set up my agent
               </a>
             </article>
             <article className="price-card featured">
@@ -458,10 +710,10 @@ export default function Home() {
         <div className="divider" />
 
         <section className="signup" id="signup">
-          <h2>Get your first jobs in Telegram</h2>
+          <h2>Wake up to your shortlist</h2>
           <p className="signup-sub">
-            Fill this once. We will scan 12 sources and send only your strongest
-            matches to Telegram.
+            Fill this once. NextOffer will search every morning and send only
+            your strongest matches.
           </p>
 
           <div className="form-card">
@@ -557,12 +809,12 @@ export default function Home() {
               </div>
 
               <button type="submit" className="form-submit" disabled={loading}>
-                {loading ? "Setting you up..." : "Get my curated job drops"}
+                {loading ? "Setting you up..." : "Start my job agent"}
               </button>
 
               {error ? <div className="form-error">{error}</div> : null}
 
-              {telegramUrl ? (
+              {telegramUrl || activationStatus === "active" ? (
                 <div
                   className={`telegram-success ${
                     activationStatus === "active" ? "active" : ""
@@ -570,9 +822,10 @@ export default function Home() {
                 >
                   {activationStatus === "active" ? (
                     <>
-                      <p>Your Telegram alerts are active.</p>
+                      <p>Telegram is connected.</p>
                       <div className="telegram-next">
-                        You are set. The next job drop will arrive in Telegram.
+                        Your job agent is active. Your strongest matches will
+                        arrive every morning.
                       </div>
                     </>
                   ) : (
@@ -629,7 +882,7 @@ export default function Home() {
           </a>{" "}
           in Bengaluru
         </p>
-        <p>NextOffer - jobs in your Telegram without the daily search.</p>
+        <p>NextOffer - your personal job agent while you sleep.</p>
       </footer>
 
       <style jsx>{`
@@ -863,6 +1116,215 @@ export default function Home() {
           height: 1px;
           margin: 0 auto;
           background: #1e1e1e;
+        }
+
+        .preview {
+          max-width: 980px;
+          margin: 0 auto;
+          padding: 5rem 2rem;
+        }
+
+        .preview-sub {
+          max-width: 620px;
+          margin: 0 auto 2rem;
+          color: #888888;
+          text-align: center;
+        }
+
+        .preview-panel {
+          padding: 1rem;
+          border: 1px solid #1f2b25;
+          border-radius: 8px;
+          background: #0f1411;
+        }
+
+        .preview-form {
+          display: grid;
+          grid-template-columns: minmax(190px, 0.8fr) minmax(220px, 1fr) auto;
+          gap: 10px;
+        }
+
+        .preview-form select,
+        .preview-form input {
+          min-height: 48px;
+          width: 100%;
+          padding: 0.75rem 1rem;
+          border: 1px solid #2a2a2a;
+          border-radius: 8px;
+          outline: none;
+          background: #0a0a0a;
+          color: #ffffff;
+          font: inherit;
+          font-size: 0.9rem;
+        }
+
+        .preview-form select:focus,
+        .preview-form input:focus {
+          border-color: rgba(0, 196, 125, 0.5);
+        }
+
+        .preview-form button,
+        .preview-cta button {
+          min-height: 48px;
+          padding: 0 1.2rem;
+          border: 0;
+          border-radius: 8px;
+          background: #00c47d;
+          color: #0a0a0a;
+          font: inherit;
+          font-weight: 900;
+          cursor: pointer;
+        }
+
+        .preview-form button:disabled {
+          cursor: wait;
+          opacity: 0.66;
+        }
+
+        .preview-loading,
+        .preview-error,
+        .preview-empty {
+          margin: 1rem 0 0;
+          font-size: 0.88rem;
+          font-weight: 800;
+          text-align: center;
+        }
+
+        .preview-loading {
+          color: #8bdcbf;
+          animation: pulse 1.8s infinite;
+        }
+
+        .preview-error {
+          color: #ff7777;
+        }
+
+        .preview-empty {
+          color: #999999;
+        }
+
+        .preview-stats {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 0.7rem;
+          margin-top: 1rem;
+        }
+
+        .preview-stats span {
+          padding: 0.45rem 0.75rem;
+          border: 1px solid rgba(0, 196, 125, 0.2);
+          border-radius: 8px;
+          background: rgba(0, 196, 125, 0.08);
+          color: #9be7c6;
+          font-size: 0.82rem;
+          font-weight: 900;
+        }
+
+        .preview-results {
+          display: grid;
+          gap: 1rem;
+          margin-top: 1.2rem;
+        }
+
+        .preview-job,
+        .preview-cta {
+          border: 1px solid #1f2b25;
+          border-radius: 8px;
+          background: #101010;
+        }
+
+        .preview-job {
+          padding: 1.2rem;
+        }
+
+        .preview-job-top,
+        .preview-tags,
+        .preview-meta {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .preview-job-top {
+          justify-content: space-between;
+          margin-bottom: 0.75rem;
+        }
+
+        .preview-posted,
+        .preview-source,
+        .preview-score,
+        .preview-meta span {
+          display: inline-flex;
+          align-items: center;
+          min-height: 26px;
+          padding: 0.2rem 0.55rem;
+          border-radius: 999px;
+          background: #1a1a1a;
+          color: #a7a7a7;
+          font-size: 0.72rem;
+          font-weight: 900;
+        }
+
+        .preview-posted.fresh {
+          background: rgba(0, 196, 125, 0.13);
+          color: #00c47d;
+        }
+
+        .preview-score {
+          background: rgba(0, 196, 125, 0.1);
+          color: #8bdcbf;
+        }
+
+        .preview-job h3 {
+          margin: 0 0 0.35rem;
+          color: #ffffff;
+          font-size: 1.05rem;
+          line-height: 1.35;
+        }
+
+        .preview-company,
+        .preview-why {
+          margin: 0;
+          color: #8f8f8f;
+          font-size: 0.9rem;
+        }
+
+        .preview-meta {
+          margin: 0.85rem 0;
+        }
+
+        .preview-why {
+          white-space: pre-line;
+        }
+
+        .preview-apply {
+          display: inline-flex;
+          margin-top: 0.9rem;
+          color: #00c47d;
+          font-size: 0.88rem;
+          font-weight: 900;
+          text-decoration: none;
+        }
+
+        .preview-cta {
+          display: grid;
+          justify-items: center;
+          gap: 0.5rem;
+          padding: 1.5rem;
+          text-align: center;
+        }
+
+        .preview-cta p {
+          margin: 0;
+          color: #ffffff;
+          font-weight: 900;
+        }
+
+        .preview-cta span {
+          color: #888888;
+          font-size: 0.9rem;
         }
 
         .pain,
@@ -1610,6 +2072,7 @@ export default function Home() {
           }
 
           .pain,
+          .preview,
           .demo,
           .vs,
           .how,
@@ -1622,6 +2085,15 @@ export default function Home() {
 
           .vs-grid {
             grid-template-columns: 1fr;
+          }
+
+          .preview-form {
+            grid-template-columns: 1fr;
+          }
+
+          .preview-job-top {
+            align-items: flex-start;
+            flex-direction: column;
           }
 
           .founder-card,

@@ -89,6 +89,1585 @@ async function readJson(response) {
   return response.json().catch(() => null);
 }
 
+const CONFIG = {
+  TELEGRAM_TOKEN: process.env.TELEGRAM_TOKEN,
+  SUPABASE_URL: process.env.SUPABASE_URL?.replace(/\/$/, ""),
+  SUPABASE_KEY: process.env.SUPABASE_KEY,
+  FINDWORK_API_KEY: process.env.FINDWORK_API_KEY,
+
+  MAX_JOBS_PER_USER: 12,
+  FETCH_TIMEOUT: 12000,
+  CRON_SCHEDULE: "0 9 * * *",
+  MAX_JOB_AGE_DAYS: 14,
+  MIN_SCORE: 10,
+  SOURCE_COUNT: 12,
+  SENT_JOB_TTL_DAYS: 2,
+
+  DEFAULT_KEYWORDS: [
+    "node",
+    "node.js",
+    "nodejs",
+    "backend",
+    "backend engineer",
+    "typescript",
+    "javascript",
+    "api",
+    "software engineer",
+    "full stack",
+    "fullstack",
+    "express",
+    "nestjs",
+    "microservices",
+  ],
+
+  GREENHOUSE_BOARDS: [
+    "stripe",
+    "notion",
+    "linear",
+    "figma",
+    "vercel",
+    "planetscale",
+    "supabase",
+    "railway",
+    "render",
+    "loom",
+    "mercury",
+    "ramp",
+    "arm",
+    "latticesemi",
+    "sifive",
+    "ambiq",
+    "onsemi",
+    "cirruslogic",
+    "silabs",
+    "u-blox",
+    "particle",
+    "blues",
+    "tulip",
+    "fictiv",
+    "tempo-automation",
+    "instrumental",
+    "samsara",
+    "verkada",
+    "ouster",
+    "luminar",
+    "mobileye",
+    "andromeda",
+    "gecko-robotics",
+    "formfactor",
+  ],
+
+  ASHBY_BOARDS: [
+    "posthog",
+    "resend",
+    "dub",
+    "mintlify",
+    "cal.com",
+    "trigger.dev",
+    "airbyte",
+    "clerk",
+  ],
+
+  LEVER_BOARDS: [
+    "acme",
+    "flexport",
+    "benchling",
+    "gladly",
+    "calm",
+    "dutchie",
+    "faire",
+    "openai",
+    "anthropic",
+    "scale-ai",
+    "huggingface",
+    "brex",
+    "rippling",
+    "lattice",
+    "carta",
+    "gusto",
+    "deel",
+    "remote",
+    "oyster",
+    "loom",
+    "pitch",
+    "replit",
+    "descript",
+    "mercury",
+    "ramp",
+    "pilot",
+    "runway",
+    "watershed",
+    "pave",
+    "merge",
+    "finch",
+    "census",
+    "hightouch",
+    "rutter",
+    "moov",
+    "checkr",
+    "persona",
+    "alloy",
+    "unit",
+    "lithic",
+    "column",
+    "treasury-prime",
+    "mainstreet",
+    "leapsome",
+    "personio",
+    "workmotion",
+    "remote-com",
+    "multiplier",
+    "papaya-global",
+    "velocity-global",
+    "omnipresent",
+    "anduril",
+    "joby-aviation",
+    "relativity-space",
+    "astranis",
+    "skydio",
+    "shield-ai",
+    "kitty-hawk",
+    "wisk",
+    "archer-aviation",
+    "beta-technologies",
+    "amp-robotics",
+    "covariant",
+    "nuro",
+    "cruise",
+    "waymo",
+    "zoox",
+    "argo-ai",
+    "aurora",
+    "voltus",
+    "stem",
+    "sunrun",
+    "enphase",
+    "span-io",
+  ],
+
+  WORKABLE_BOARDS: [
+    "whereby",
+    "beat",
+    "skroutz",
+    "taxfix",
+    "voi",
+    "blinkist",
+    "recharge",
+    "primer",
+    "omnipresent",
+    "hopin",
+    "phoebe-biomedical",
+    "legalzoom",
+    "aircall",
+    "flo-health",
+    "fonoa",
+    "learnworlds",
+    "talenthr",
+    "workable",
+    "spendesk",
+    "pencil",
+    "agora",
+    "cloudbeds",
+    "transifex",
+    "epignosis",
+    "wrike",
+    "teamtailor",
+    "recruitee",
+    "personio",
+    "factorial",
+    "kenjo",
+  ],
+
+  BLOCKLIST: [
+    "wordpress",
+    "shopify",
+    "sales",
+    "marketing",
+    "ios",
+    "android",
+    ".net",
+    "php",
+    "customer support",
+    "graphic designer",
+    "content writer",
+    "seo specialist",
+    "data entry",
+  ],
+
+  REMOTE_KEYWORDS: [
+    "remote",
+    "worldwide",
+    "anywhere",
+    "distributed",
+    "work from home",
+    "remote-first",
+    "remote friendly",
+    "global",
+  ],
+
+  TERM_ALIASES: {
+    node: ["node", "node.js", "nodejs", "nodjs", "express", "nestjs"],
+    "node.js": ["node", "node.js", "nodejs", "nodjs", "express", "nestjs"],
+    nodejs: ["node", "node.js", "nodejs", "nodjs", "express", "nestjs"],
+    nodjs: ["node", "node.js", "nodejs", "express", "nestjs"],
+    "backend developer": ["backend", "back end", "api", "server", "microservices"],
+    "backend engineer": ["backend", "back end", "api", "server", "microservices"],
+    javascript: ["javascript", "js", "ecmascript", "react", "next.js"],
+    js: ["javascript", "js", "react", "next.js"],
+    typescript: ["typescript", "ts", "javascript"],
+    ts: ["typescript", "ts", "javascript"],
+    python: ["python", "django", "fastapi", "flask"],
+    django: ["django", "python", "drf"],
+    java: ["java", "spring", "spring boot"],
+    go: ["go", "golang"],
+    golang: ["go", "golang"],
+    aws: ["aws", "amazon web services", "lambda", "ecs", "s3", "cloud"],
+    llm: ["llm", "large language model", "ai", "ml", "machine learning", "openai"],
+    ai: ["ai", "ml", "machine learning", "llm", "openai"],
+    react: ["react", "react.js", "next.js", "frontend"],
+    "frontend developer": ["frontend", "front end", "react", "javascript"],
+    "frontend engineer": ["frontend", "front end", "react", "javascript"],
+    nextjs: ["nextjs", "next.js", "react", "full stack"],
+    backend: ["backend", "back end", "api", "server", "node"],
+    frontend: ["frontend", "front end", "react", "javascript"],
+    fullstack: ["fullstack", "full stack", "frontend", "backend"],
+    "full stack": ["full stack", "fullstack", "frontend", "backend"],
+    "full stack developer": ["full stack", "fullstack", "frontend", "backend"],
+    "full stack engineer": ["full stack", "fullstack", "frontend", "backend"],
+    embedded: ["embedded", "embedded systems", "embedded linux", "bare metal", "firmware"],
+    firmware: ["firmware", "embedded", "bootloader", "device driver"],
+    fpga: ["fpga", "vhdl", "verilog", "rtl", "xilinx", "altera"],
+    iot: ["iot", "internet of things", "mqtt", "edge computing", "connected devices"],
+    devops: [
+      "devops",
+      "dev ops",
+      "devsecops",
+      "platform engineer",
+      "infrastructure engineer",
+    ],
+    sre: ["sre", "site reliability engineer", "reliability engineering"],
+    kubernetes: ["kubernetes", "k8s", "kubectl", "helm"],
+    terraform: ["terraform", "infrastructure as code", "iac", "pulumi"],
+    "c++": ["c++", "cpp", "c plus plus"],
+    rtos: ["rtos", "freertos", "zephyr", "threadx", "vxworks"],
+  },
+
+  ROLE_ALIASES: {
+    "Backend Engineer": ["backend", "back end", "api", "server", "software engineer"],
+    "Full Stack Engineer": [
+      "full stack",
+      "fullstack",
+      "software engineer",
+      "frontend",
+      "backend",
+      "react",
+      "node",
+    ],
+    "Frontend Engineer": ["frontend", "front end", "react", "javascript"],
+    "DevOps / SRE": ["devops", "sre", "cloud", "infrastructure", "platform"],
+    "Data Engineer": ["data engineer", "etl", "pipeline", "sql", "python"],
+    "Mobile Developer": ["mobile", "react native", "android", "ios"],
+    "Software Engineer": ["software engineer", "software developer", "engineer"],
+    "Embedded Engineer": [
+      "embedded",
+      "firmware",
+      "rtos",
+      "microcontroller",
+      "arm",
+      "cortex",
+      "bare metal",
+      "embedded linux",
+      "device driver",
+    ],
+    "Firmware Engineer": [
+      "firmware",
+      "embedded",
+      "bootloader",
+      "rtos",
+      "c",
+      "c++",
+      "arm",
+      "stm32",
+      "esp32",
+    ],
+    "FPGA Engineer": ["fpga", "vhdl", "verilog", "rtl", "xilinx", "altera", "intel fpga"],
+    "Hardware Engineer": [
+      "hardware",
+      "pcb",
+      "schematic",
+      "altium",
+      "cadence",
+      "signal integrity",
+      "emc",
+      "rf",
+    ],
+    "IoT Engineer": [
+      "iot",
+      "mqtt",
+      "embedded",
+      "raspberry pi",
+      "arduino",
+      "edge computing",
+      "lorawan",
+      "zigbee",
+    ],
+    "DevOps Engineer": [
+      "devops",
+      "ci cd",
+      "kubernetes",
+      "docker",
+      "terraform",
+      "aws",
+      "gcp",
+      "azure",
+      "helm",
+      "jenkins",
+      "gitlab ci",
+    ],
+    SRE: [
+      "sre",
+      "site reliability",
+      "observability",
+      "prometheus",
+      "grafana",
+      "on call",
+      "incident",
+      "kubernetes",
+    ],
+    "Data Center Engineer": [
+      "data center",
+      "datacenter",
+      "network engineer",
+      "rack",
+      "colocation",
+      "cabling",
+      "power",
+      "cooling",
+    ],
+  },
+
+  GENERIC_PROFILE_TERMS: [
+    "backend",
+    "backend developer",
+    "backend engineer",
+    "front end",
+    "frontend",
+    "frontend developer",
+    "frontend engineer",
+    "full stack",
+    "fullstack",
+    "full stack developer",
+    "full stack engineer",
+    "software developer",
+    "software engineer",
+    "developer",
+    "engineer",
+    "devops",
+    "devops engineer",
+    "sre",
+    "data engineer",
+    "mobile developer",
+    "embedded engineer",
+    "firmware engineer",
+    "fpga engineer",
+    "hardware engineer",
+    "iot engineer",
+    "data center engineer",
+  ],
+
+  ROLE_STACK_HINTS: {
+    "Backend Engineer": [
+      "api",
+      "server",
+      "microservices",
+      "node",
+      "python",
+      "java",
+      "go",
+      "sql",
+      "postgres",
+      "aws",
+    ],
+    "Full Stack Engineer": [
+      "react",
+      "next.js",
+      "node",
+      "typescript",
+      "javascript",
+      "api",
+      "sql",
+    ],
+    "Frontend Engineer": ["react", "next.js", "typescript", "javascript", "css"],
+    "DevOps / SRE": ["aws", "cloud", "kubernetes", "docker", "terraform", "ci cd"],
+    "Data Engineer": ["python", "sql", "etl", "pipeline", "spark", "airflow"],
+    "Mobile Developer": ["react native", "android", "ios", "flutter", "swift", "kotlin"],
+    "Software Engineer": ["javascript", "typescript", "python", "java", "api", "sql"],
+    "Embedded Engineer": [
+      "c",
+      "c++",
+      "rtos",
+      "arm",
+      "linux",
+      "microcontroller",
+      "uart",
+      "spi",
+      "i2c",
+      "can bus",
+    ],
+    "Firmware Engineer": [
+      "c",
+      "c++",
+      "arm",
+      "stm32",
+      "esp32",
+      "bootloader",
+      "rtos",
+      "bare metal",
+    ],
+    "FPGA Engineer": ["vhdl", "verilog", "fpga", "xilinx", "altera", "rtl", "synthesis"],
+    "Hardware Engineer": ["pcb", "altium", "cadence", "schematic", "bom", "signal integrity"],
+    "IoT Engineer": ["mqtt", "iot", "aws iot", "azure iot", "raspberry pi", "arduino", "lorawan"],
+    "DevOps Engineer": [
+      "kubernetes",
+      "docker",
+      "terraform",
+      "aws",
+      "gcp",
+      "ci cd",
+      "helm",
+      "ansible",
+    ],
+    SRE: ["kubernetes", "prometheus", "grafana", "terraform", "python", "go", "observability"],
+    "Data Center Engineer": ["network", "cisco", "juniper", "rack", "linux", "bash", "monitoring"],
+  },
+
+  LOCATION_RULES: {
+    INDIA_USER_TERMS: [
+      "india",
+      "bengaluru",
+      "bangalore",
+      "mumbai",
+      "delhi",
+      "pune",
+      "hyderabad",
+      "chennai",
+      "kolkata",
+    ],
+
+    INDIA_EXCLUDE_PATTERNS: [
+      "us only",
+      "u.s. only",
+      "usa only",
+      "us based only",
+      "u.s. based only",
+      "united states only",
+      "must be authorized to work in the us",
+      "must be authorized to work in the united states",
+      "legally authorized to work in the us",
+      "legally authorized to work in the united states",
+      "us citizens only",
+      "u.s. citizens only",
+      "eu only",
+      "europe only",
+      "uk only",
+      "united kingdom only",
+      "canada only",
+      "australia only",
+      "must have right to work in",
+    ],
+
+    INDIA_FRIENDLY_PATTERNS: [
+      "remote worldwide",
+      "worldwide",
+      "anywhere",
+      "global",
+      "india",
+      "asia",
+      "apac",
+      "remote - india",
+      "remote india",
+      "open to india",
+      "bengaluru",
+      "bangalore",
+      "mumbai",
+      "delhi",
+      "pune",
+      "hyderabad",
+      "chennai",
+      "kolkata",
+    ],
+  },
+};
+
+async function fetchWithTimeout(url, options = {}) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), CONFIG.FETCH_TIMEOUT);
+
+  try {
+    return await fetch(url, {
+      ...options,
+      signal: controller.signal,
+      headers: {
+        "User-Agent": "NextOfferBot/4.0",
+        ...(options.headers || {}),
+      },
+    });
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function fetchWithRetry(url, options = {}, retries = 2) {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      return await fetchWithTimeout(url, options);
+    } catch (err) {
+      if (attempt === retries) throw err;
+      await sleep(1500 * (attempt + 1));
+    }
+  }
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function safeText(str = "", max = 300) {
+  return String(str)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max);
+}
+
+function normalizeList(value) {
+  if (Array.isArray(value)) {
+    return value.map((item) => String(item).trim()).filter(Boolean);
+  }
+
+  return String(value || "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function normalizeTerm(value = "") {
+  return String(value)
+    .toLowerCase()
+    .replace(/\bu\.s\.a?\.?/g, "us")
+    .replace(/\bnode\s*js\b/g, "nodejs")
+    .replace(/\bnext\s*js\b/g, "nextjs")
+    .replace(/[^a-z0-9+#.]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function uniqueTerms(terms) {
+  return [...new Set(terms.map(normalizeTerm).filter(Boolean))];
+}
+
+function expandTerm(term) {
+  const normalized = normalizeTerm(term);
+  const compact = normalized.replace(/\s+/g, "");
+  const aliases = [
+    normalized,
+    compact,
+    ...(CONFIG.TERM_ALIASES[normalized] || []),
+    ...(CONFIG.TERM_ALIASES[compact] || []),
+  ];
+
+  return uniqueTerms(aliases);
+}
+
+function getRoleTerms(role) {
+  const roleText = String(role || "").trim();
+  const configured = CONFIG.ROLE_ALIASES[roleText] || [];
+  return uniqueTerms([roleText, ...configured].flatMap(expandTerm));
+}
+
+function getExplicitKeywordTerms(user) {
+  const explicitKeywords = normalizeList(user.keywords);
+  return uniqueTerms(explicitKeywords.flatMap(expandTerm));
+}
+
+function hasSpecificKeyword(user) {
+  const genericTerms = new Set(CONFIG.GENERIC_PROFILE_TERMS.map(normalizeTerm));
+
+  return normalizeList(user.keywords).some((keyword) => {
+    const normalized = normalizeTerm(keyword);
+    return normalized && !genericTerms.has(normalized);
+  });
+}
+
+function getRoleStackTerms(role) {
+  const hints = CONFIG.ROLE_STACK_HINTS[String(role || "").trim()] || [];
+  return uniqueTerms(hints.flatMap(expandTerm));
+}
+
+function getStackTerms(user) {
+  const explicitTerms = getExplicitKeywordTerms(user);
+
+  if (hasSpecificKeyword(user)) {
+    return explicitTerms;
+  }
+
+  const roleStackTerms = getRoleStackTerms(user.job_role);
+
+  if (explicitTerms.length || roleStackTerms.length) {
+    return uniqueTerms([...explicitTerms, ...roleStackTerms]);
+  }
+
+  return uniqueTerms(CONFIG.DEFAULT_KEYWORDS.flatMap(expandTerm));
+}
+
+function getUserKeywords(user) {
+  return uniqueTerms([...getStackTerms(user), ...getRoleTerms(user.job_role)]);
+}
+
+function getUserLocations(user) {
+  return normalizeList(user.location);
+}
+
+function hasAnyTerm(text, terms) {
+  return terms.some((term) => includesTerm(text, term));
+}
+
+function getUserLocationText(user) {
+  return normalizeTerm(getUserLocations(user).join(" "));
+}
+
+function getJobLocationText(job) {
+  return normalizeTerm(`${job.location || ""} ${job.description || ""}`);
+}
+
+function isIndiaBasedUser(user) {
+  return hasAnyTerm(
+    getUserLocationText(user),
+    CONFIG.LOCATION_RULES.INDIA_USER_TERMS,
+  );
+}
+
+function isIndiaEligibleJob(job) {
+  const jobLocationText = getJobLocationText(job);
+
+  if (hasAnyTerm(jobLocationText, CONFIG.LOCATION_RULES.INDIA_EXCLUDE_PATTERNS)) {
+    return false;
+  }
+
+  const indiaOfficePattern = [
+    "bengaluru",
+    "bangalore",
+    "hyderabad",
+    "pune",
+    "chennai",
+    "mumbai",
+    "delhi",
+    "noida",
+    "gurgaon",
+    "gurugram",
+    "india",
+  ];
+
+  if (hasAnyTerm(jobLocationText, indiaOfficePattern)) {
+    return true;
+  }
+
+  return (
+    hasAnyTerm(jobLocationText, CONFIG.LOCATION_RULES.INDIA_FRIENDLY_PATTERNS) ||
+    hasAnyTerm(jobLocationText, CONFIG.REMOTE_KEYWORDS)
+  );
+}
+
+function isLocationEligibleForUser(job, user) {
+  if (isIndiaBasedUser(user)) {
+    return isIndiaEligibleJob(job);
+  }
+
+  return true;
+}
+
+function extractSalary(salaryText = "") {
+  const nums = salaryText.match(/\d+/g);
+  if (!nums) return null;
+  return Math.max(...nums.map(Number));
+}
+
+function extractExperience(job) {
+  const text = `${job.title} ${job.description}`.toLowerCase();
+
+  if (text.includes("entry level") || text.includes("new grad")) {
+    return "Entry level";
+  }
+
+  const range = text.match(
+    /\b(\d{1,2})\s*(?:-|to)\s*(\d{1,2})\s*(?:years|year|yrs|yr)\b/,
+  );
+  if (range) return `${range[1]}-${range[2]} years`;
+
+  const plus = text.match(/\b(\d{1,2})\s*\+\s*(?:years|year|yrs|yr)\b/);
+  if (plus) return `${plus[1]}+ years`;
+
+  const minimum = text.match(
+    /\b(?:minimum|min|at least|over)\s+(\d{1,2})\s*(?:years|year|yrs|yr)\b/,
+  );
+  if (minimum) return `${minimum[1]}+ years`;
+
+  const exact = text.match(
+    /\b(\d{1,2})\s*(?:years|year|yrs|yr)\s+(?:of\s+)?(?:experience|professional|relevant)\b/,
+  );
+  if (exact) return `${exact[1]} years`;
+
+  return "Not listed";
+}
+
+function isRecentJob(date) {
+  if (!date) return true;
+
+  try {
+    const diff = (Date.now() - new Date(date)) / (1000 * 60 * 60 * 24);
+    return diff <= CONFIG.MAX_JOB_AGE_DAYS;
+  } catch {
+    return true;
+  }
+}
+
+function makeJobFingerprint(job) {
+  const title = String(job.title || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const company = String(job.company || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  return `${title}::${company}`;
+}
+
+function getJobText(job) {
+  return normalizeTerm(`${job.title} ${job.company} ${job.description}`);
+}
+
+function includesTerm(text, term) {
+  const normalized = normalizeTerm(term);
+  if (!normalized) return false;
+
+  if (normalized.length <= 2) {
+    return new RegExp(`\\b${normalized.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(text);
+  }
+
+  return text.includes(normalized);
+}
+
+function matchesJobForUser(job, user) {
+  if (!isLocationEligibleForUser(job, user)) return false;
+
+  const text = getJobText(job);
+  const title = normalizeTerm(job.title);
+  const stackTerms = getStackTerms(user);
+  const roleTerms = getRoleTerms(user.job_role);
+  const stackMatches = stackTerms.filter((term) => includesTerm(text, term));
+  const titleStackMatches = stackTerms.filter((term) => includesTerm(title, term));
+  const titleRoleMatches = roleTerms.filter((term) => includesTerm(title, term));
+
+  if (CONFIG.BLOCKLIST.some((blocked) => includesTerm(text, blocked))) return false;
+  if (!isRecentJob(job.posted)) return false;
+  if (!stackMatches.length) return false;
+  if (!roleTerms.length) return true;
+
+  return Boolean(titleRoleMatches.length || titleStackMatches.length);
+}
+
+function scoreJobForUser(job, user) {
+  let score = 0;
+  const text = getJobText(job);
+  const title = normalizeTerm(job.title);
+  const location = normalizeTerm(job.location);
+  const stackTerms = getStackTerms(user);
+  const userLocations = getUserLocations(user).map(normalizeTerm);
+  const roleTerms = getRoleTerms(user.job_role);
+
+  for (const term of stackTerms) {
+    if (includesTerm(title, term)) score += 12;
+    else if (includesTerm(text, term)) score += 7;
+  }
+
+  if (roleTerms.some((term) => includesTerm(title, term))) score += 10;
+  else if (roleTerms.some((term) => includesTerm(text, term))) score += 5;
+
+  if (CONFIG.REMOTE_KEYWORDS.some((remote) => includesTerm(location, remote))) score += 10;
+  if (userLocations.some((preferred) => includesTerm(location, preferred))) score += 8;
+
+  if (job.salary && job.salary !== "-") {
+    const salary = extractSalary(job.salary);
+    if (salary) {
+      if (salary >= 150000) score += 10;
+      else if (salary >= 100000) score += 8;
+      else if (salary >= 70000) score += 6;
+      else if (salary >= 40000) score += 4;
+      else score += 2;
+    }
+  }
+
+  if (includesTerm(text, "startup")) score += 4;
+  if (includesTerm(text, "saas")) score += 3;
+  if (includesTerm(text, "ai")) score += 2;
+
+  if (job.posted) {
+    try {
+      const days = (Date.now() - new Date(job.posted)) / (1000 * 60 * 60 * 24);
+      if (days <= 1) score += 8;
+      else if (days <= 3) score += 5;
+      else if (days <= 7) score += 2;
+    } catch (_) {}
+  }
+
+  if (includesTerm(text, "senior architect")) score -= 5;
+  if (includesTerm(text, "principal")) score -= 5;
+  if (includesTerm(text, "vp of engineering")) score -= 8;
+
+  return score;
+}
+
+function getMatchDetails(job, user) {
+  const text = getJobText(job);
+  const title = normalizeTerm(job.title);
+  const location = normalizeTerm(job.location);
+  const stackTerms = getStackTerms(user);
+  const roleTerms = getRoleTerms(user.job_role);
+  const userLocations = getUserLocations(user).map(normalizeTerm);
+  const stackMatches = stackTerms.filter((term) => includesTerm(text, term));
+  const roleMatches = roleTerms.filter((term) => includesTerm(text, term));
+  const titleMatches = [...stackTerms, ...roleTerms].filter((term) =>
+    includesTerm(title, term),
+  );
+  const locationMatches = [
+    ...CONFIG.REMOTE_KEYWORDS.filter((term) => includesTerm(location, term)),
+    ...userLocations.filter((term) => includesTerm(location, term)),
+  ];
+
+  return {
+    keywords: uniqueTerms(stackMatches).slice(0, 8),
+    role: uniqueTerms(roleMatches).slice(0, 6),
+    title: uniqueTerms(titleMatches).slice(0, 6),
+    location: uniqueTerms(locationMatches).slice(0, 4),
+  };
+}
+
+function formatMatchDetails(details) {
+  const parts = [];
+  if (details.title.length) parts.push(`title: ${details.title.join(", ")}`);
+  if (details.keywords.length) parts.push(`stack: ${details.keywords.join(", ")}`);
+  if (details.role.length) parts.push(`role: ${details.role.join(", ")}`);
+  if (details.location.length) parts.push(`location: ${details.location.join(", ")}`);
+  return parts.length ? parts.join("\n") : "profile fit";
+}
+
+function dedupeJobs(jobs) {
+  const seenUrls = new Set();
+  const seenFingerprints = new Set();
+  const unique = [];
+
+  for (const job of jobs) {
+    if (!job.url || seenUrls.has(job.url)) continue;
+
+    const fingerprint = makeJobFingerprint(job);
+    if (seenFingerprints.has(fingerprint)) continue;
+
+    seenUrls.add(job.url);
+    seenFingerprints.add(fingerprint);
+    unique.push(job);
+  }
+
+  return unique;
+}
+
+function escapeHtml(value = "") {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+async function sendTelegram(chatId, message, extraPayload = {}) {
+  const url = `https://api.telegram.org/bot${CONFIG.TELEGRAM_TOKEN}/sendMessage`;
+  const response = await fetchWithTimeout(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: chatId,
+      text: message,
+      parse_mode: "HTML",
+      disable_web_page_preview: true,
+      ...extraPayload,
+    }),
+  });
+  const data = await response.json().catch(() => null);
+
+  if (!response.ok || data?.ok === false) {
+    throw new Error(data?.description || "Telegram sendMessage failed.");
+  }
+}
+
+async function sendJob(user, job, score, details) {
+  const salary = job.salary && job.salary !== "-" ? job.salary : "Not listed";
+  const experience = extractExperience(job);
+  const matched = formatMatchDetails(details);
+  const hoursAgo = job.posted
+    ? Math.round((Date.now() - new Date(job.posted)) / (1000 * 60 * 60))
+    : null;
+
+  const freshnessLine =
+    hoursAgo !== null && hoursAgo <= 6
+      ? `⚡ <b>Posted ${hoursAgo}h ago — you are early</b>\n\n`
+      : hoursAgo !== null && hoursAgo <= 24
+        ? `🕐 Posted ${hoursAgo}h ago\n\n`
+        : "";
+
+  const message = `${freshnessLine}💼 <b>${escapeHtml(job.title)}</b>
+🏢 ${escapeHtml(job.company || "Not listed")}
+📍 ${escapeHtml(job.location || "Remote")}
+💰 ${escapeHtml(salary)}
+🧠 ${escapeHtml(experience)}
+⭐ Match: ${score} · via ${escapeHtml(job.source)}
+
+🎯 Why matched: ${escapeHtml(matched)}
+
+🔗 <a href="${escapeHtml(job.url)}">Apply directly →</a>`;
+
+  await sendTelegram(user.telegram_chat_id || user.chat_id, message, {
+    reply_markup: JSON.stringify({
+      inline_keyboard: [
+        [
+          { text: "✅ Applied", callback_data: `applied::${job.id}` },
+          { text: "⏭ Skip", callback_data: `skipped::${job.id}` },
+        ],
+      ],
+    }),
+  });
+}
+
+async function supabaseRequest(path, options = {}) {
+  const { url, key } = getSupabaseConfig();
+  const response = await fetch(`${url}/rest/v1/${path}`, {
+    ...options,
+    headers: {
+      ...supabaseHeaders(key, options.prefer),
+      ...(options.headers || {}),
+    },
+  });
+  const text = await response.text();
+  const data = text ? JSON.parse(text) : null;
+
+  if (!response.ok) {
+    throw new Error(data?.message || `Supabase request failed: ${path}`);
+  }
+
+  return data;
+}
+
+async function getSentJobIds(userId) {
+  const rows = await supabaseRequest(
+    `sent_jobs?user_id=eq.${encodeURIComponent(userId)}&select=job_id`,
+  );
+  return new Set(rows.map((row) => row.job_id));
+}
+
+async function markJobSent(userId, jobId) {
+  try {
+    await supabaseRequest("sent_jobs", {
+      method: "POST",
+      prefer: "return=minimal",
+      body: JSON.stringify({ user_id: userId, job_id: jobId }),
+    });
+  } catch (err) {
+    console.error(`Could not save sent job ${jobId}:`, err.message);
+  }
+}
+
+async function readJsonResponse(response, sourceName) {
+  const text = await response.text();
+  if (!response.ok) {
+    throw new Error(`${sourceName} HTTP ${response.status}: ${safeText(text, 160)}`);
+  }
+
+  try {
+    return text ? JSON.parse(text) : null;
+  } catch (err) {
+    throw new Error(`${sourceName} returned invalid JSON: ${err.message}`);
+  }
+}
+
+async function readTextResponse(response, sourceName) {
+  const text = await response.text();
+  if (!response.ok) {
+    throw new Error(`${sourceName} HTTP ${response.status}: ${safeText(text, 160)}`);
+  }
+  return text;
+}
+
+function parseRemoteOkDate(value) {
+  if (!value) return "";
+
+  try {
+    const date =
+      typeof value === "number" || /^\d+$/.test(String(value))
+        ? new Date(Number(value) * 1000)
+        : new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    return date.toISOString().slice(0, 10);
+  } catch (_) {
+    return "";
+  }
+}
+
+function formatCompanySlug(slug = "") {
+  return String(slug)
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
+function getSearchQueries(users = []) {
+  const baseQueries = ["nodejs", "backend", "typescript", "javascript", "full stack"];
+  const userTerms = users.flatMap((user) => getUserKeywords(user)).slice(0, 40);
+  const queries = uniqueTerms([...baseQueries, ...userTerms])
+    .filter((term) => term.length >= 3)
+    .filter((term) => !["software", "engineer", "developer"].includes(term))
+    .slice(0, 10);
+
+  return queries.length ? queries : baseQueries;
+}
+
+async function fetchRemotive() {
+  const jobs = [];
+
+  try {
+    const res = await fetchWithTimeout(
+      "https://remotive.com/api/remote-jobs?category=software-dev",
+    );
+    const data = await readJsonResponse(res, "Remotive");
+
+    for (const j of data.jobs || []) {
+      jobs.push({
+        id: `remotive-${j.id}`,
+        title: safeText(j.title),
+        company: safeText(j.company_name),
+        location: safeText(j.candidate_required_location || "Remote"),
+        salary: safeText(j.salary),
+        url: j.url,
+        source: "Remotive",
+        description: safeText(j.description, 500),
+        posted: j.publication_date?.slice(0, 10),
+      });
+    }
+  } catch (err) {
+    console.error("Remotive failed:", err.message);
+  }
+
+  return jobs;
+}
+
+async function fetchRemoteOK() {
+  const jobs = [];
+
+  try {
+    const res = await fetchWithTimeout("https://remoteok.com/api");
+    const data = await readJsonResponse(res, "RemoteOK");
+
+    for (const j of data.slice(1)) {
+      if (!j.id || !j.position) continue;
+
+      const salary = [];
+      if (j.salary_min) salary.push(`$${j.salary_min}`);
+      if (j.salary_max) salary.push(`$${j.salary_max}`);
+
+      jobs.push({
+        id: `remoteok-${j.id}`,
+        title: safeText(j.position),
+        company: safeText(j.company),
+        location: safeText(j.location || "Remote"),
+        salary: salary.join(" - "),
+        url: j.url,
+        source: "RemoteOK",
+        description: safeText(j.description, 500),
+        posted: parseRemoteOkDate(j.date),
+      });
+    }
+  } catch (err) {
+    console.error("RemoteOK failed:", err.message);
+  }
+
+  return jobs;
+}
+
+async function fetchArbeitnow() {
+  const jobs = [];
+
+  try {
+    const res = await fetchWithTimeout(
+      "https://www.arbeitnow.com/api/job-board-api",
+    );
+    const data = await readJsonResponse(res, "Arbeitnow");
+
+    for (const j of data.data || []) {
+      jobs.push({
+        id: `arbeit-${j.slug}`,
+        title: safeText(j.title),
+        company: safeText(j.company_name),
+        location: safeText(j.location || "Remote"),
+        salary: "",
+        url: j.url,
+        source: "Arbeitnow",
+        description: safeText(j.description, 500),
+        posted: j.created_at
+          ? new Date(j.created_at * 1000).toISOString().slice(0, 10)
+          : "",
+      });
+    }
+  } catch (err) {
+    console.error("Arbeitnow failed:", err.message);
+  }
+
+  return jobs;
+}
+
+async function fetchHimalayas(queries) {
+  const jobs = [];
+
+  for (const query of queries) {
+    try {
+      const res = await fetchWithTimeout(
+        `https://himalayas.app/jobs/api?q=${encodeURIComponent(query)}`,
+      );
+      const data = await readJsonResponse(res, `Himalayas ${query}`);
+
+      for (const j of data.jobs || []) {
+        jobs.push({
+          id: `himalayas-${j.id}`,
+          title: safeText(j.title),
+          company: safeText(j.companyName),
+          location: safeText(j.locationRestrictions?.join(", ") || "Remote"),
+          salary:
+            j.minSalary && j.maxSalary
+              ? `$${j.minSalary} - $${j.maxSalary}`
+              : "",
+          url: `https://himalayas.app/jobs/${j.slug}`,
+          source: "Himalayas",
+          description: safeText(j.description, 500),
+          posted: j.publicationDate?.slice(0, 10),
+        });
+      }
+    } catch (err) {
+      console.error(`Himalayas ${query} failed:`, err.message);
+    }
+  }
+
+  return jobs;
+}
+
+async function fetchJobicy(queries) {
+  const jobs = [];
+
+  for (const query of queries.slice(0, 5)) {
+    try {
+      const url = `https://jobicy.com/api/v2/remote-jobs?count=20&tag=${encodeURIComponent(query)}`;
+      const res = await fetchWithRetry(url);
+      const data = await readJsonResponse(res, `Jobicy ${query}`);
+
+      for (const j of data.jobs || []) {
+        const salary =
+          j.annualSalaryMin && j.annualSalaryMax
+            ? `${j.salaryCurrency || "$"}${j.annualSalaryMin} - ${j.annualSalaryMax}`
+            : "";
+
+        jobs.push({
+          id: `jobicy-${j.id}`,
+          title: safeText(j.jobTitle),
+          company: safeText(j.companyName),
+          location: safeText(j.jobGeo || "Remote"),
+          salary,
+          url: j.url,
+          source: "Jobicy",
+          description: safeText(j.jobDescription, 500),
+          posted: j.pubDate ? j.pubDate.slice(0, 10) : "",
+        });
+      }
+
+      await sleep(500);
+    } catch (err) {
+      console.error(`Jobicy ${query} failed:`, err.message);
+    }
+  }
+
+  return jobs;
+}
+
+async function fetchGreenhouse() {
+  const jobs = [];
+
+  for (const board of CONFIG.GREENHOUSE_BOARDS) {
+    try {
+      const url = `https://boards-api.greenhouse.io/v1/boards/${board}/jobs?content=true`;
+      const res = await fetchWithRetry(url);
+      if (!res.ok) continue;
+      const data = await readJsonResponse(res, `Greenhouse ${board}`);
+
+      for (const j of data.jobs || []) {
+        const location =
+          j.location?.name ||
+          j.offices?.map((office) => office.name).join(", ") ||
+          "Remote";
+
+        jobs.push({
+          id: `greenhouse-${j.id}`,
+          title: safeText(j.title),
+          company: board.charAt(0).toUpperCase() + board.slice(1),
+          location: safeText(location),
+          salary: "",
+          url: j.absolute_url,
+          source: "Greenhouse",
+          description: safeText(j.content, 500),
+          posted: j.updated_at ? j.updated_at.slice(0, 10) : "",
+        });
+      }
+
+      await sleep(250);
+    } catch (_) {}
+  }
+
+  return jobs;
+}
+
+async function fetchAshby() {
+  const jobs = [];
+
+  for (const slug of CONFIG.ASHBY_BOARDS) {
+    try {
+      const url = `https://api.ashbyhq.com/posting-api/job-board/${slug}?includeCompensation=true`;
+      const res = await fetchWithRetry(url);
+      if (!res.ok) continue;
+      const data = await readJsonResponse(res, `Ashby ${slug}`);
+
+      for (const j of data.jobs || []) {
+        const comp = j.compensation;
+        const salary =
+          comp?.min && comp?.max
+            ? `${comp.currency || "$"}${comp.min} - ${comp.max}`
+            : "";
+
+        jobs.push({
+          id: `ashby-${j.id}`,
+          title: safeText(j.title),
+          company: safeText(j.companyName || slug),
+          location: safeText(j.isRemote ? "Remote" : j.location || "Remote"),
+          salary,
+          url: j.jobUrl,
+          source: "Ashby",
+          description: safeText(j.descriptionPlain || j.description, 500),
+          posted: j.publishedAt ? j.publishedAt.slice(0, 10) : "",
+        });
+      }
+
+      await sleep(250);
+    } catch (_) {}
+  }
+
+  return jobs;
+}
+
+async function fetchLever() {
+  const jobs = [];
+
+  for (const company of CONFIG.LEVER_BOARDS) {
+    try {
+      const url = `https://api.lever.co/v0/postings/${company}?mode=json`;
+      const res = await fetchWithRetry(url);
+      if (!res.ok) continue;
+      const data = await readJsonResponse(res, `Lever ${company}`);
+
+      for (const posting of Array.isArray(data) ? data : []) {
+        const salary = posting.salaryRange
+          ? `${posting.salaryRange.currency || "$"}${posting.salaryRange.min} - ${
+              posting.salaryRange.max
+            }`
+          : "";
+
+        jobs.push({
+          id: `lever-${posting.id}`,
+          title: safeText(posting.text),
+          company: formatCompanySlug(company),
+          location: safeText(
+            posting.categories?.location || posting.workplaceType || "Remote",
+          ),
+          salary,
+          url: posting.hostedUrl,
+          source: "Lever",
+          description: safeText(
+            posting.description || posting.descriptionPlain || "",
+            500,
+          ),
+          posted: posting.createdAt
+            ? new Date(posting.createdAt).toISOString().slice(0, 10)
+            : "",
+        });
+      }
+    } catch (_) {
+    } finally {
+      await sleep(200);
+    }
+  }
+
+  return jobs;
+}
+
+async function fetchWorkable() {
+  const jobs = [];
+  const requestBody = {
+    query: "",
+    location: [],
+    workplace: ["remote"],
+    department: [],
+  };
+
+  for (const company of [...new Set(CONFIG.WORKABLE_BOARDS)]) {
+    try {
+      const url = `https://apply.workable.com/api/v3/accounts/${company}/jobs`;
+      const res = await fetchWithRetry(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(requestBody),
+      });
+      if (!res.ok) continue;
+      const data = await readJsonResponse(res, `Workable ${company}`);
+
+      for (const job of data?.results || []) {
+        jobs.push({
+          id: `workable-${job.shortcode}`,
+          title: safeText(job.title),
+          company: safeText(job.account?.name || company),
+          location: safeText(job.location?.city || job.location?.country || "Remote"),
+          salary: "",
+          url: `https://apply.workable.com/${company}/j/${job.shortcode}`,
+          source: "Workable",
+          description: safeText(job.description || "", 500),
+          posted: job.published_on ? job.published_on.slice(0, 10) : "",
+        });
+      }
+    } catch (_) {
+    } finally {
+      await sleep(200);
+    }
+  }
+
+  return jobs;
+}
+
+async function fetchFindWork() {
+  const jobs = [];
+  const seenJobIds = new Set();
+  const searchTerms = ["node.js", "typescript", "backend", "fullstack", "python", "react"];
+
+  if (!CONFIG.FINDWORK_API_KEY) {
+    return jobs;
+  }
+
+  for (const term of searchTerms) {
+    try {
+      const res = await fetchWithRetry(
+        `https://findwork.dev/api/jobs/?search=${encodeURIComponent(term)}&remote=true&sort_by=date_posted`,
+        { headers: { Authorization: `Token ${CONFIG.FINDWORK_API_KEY}` } },
+      );
+      if (!res.ok) continue;
+      const data = await readJsonResponse(res, `FindWork ${term}`);
+
+      for (const job of data?.results || []) {
+        if (!job.id || seenJobIds.has(job.id)) continue;
+
+        seenJobIds.add(job.id);
+        jobs.push({
+          id: `findwork-${job.id}`,
+          title: safeText(job.role),
+          company: safeText(job.company_name),
+          location: safeText(job.location || "Remote"),
+          salary: "",
+          url: job.url || `https://findwork.dev/jobs/${job.id}`,
+          source: "FindWork",
+          description: safeText(job.text || job.keywords?.join(", ") || "", 500),
+          posted: job.date_posted ? job.date_posted.slice(0, 10) : "",
+        });
+      }
+    } catch (_) {
+    } finally {
+      await sleep(1000);
+    }
+  }
+
+  return jobs;
+}
+
+function decodeXmlEntities(value = "") {
+  return String(value)
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'");
+}
+
+function readXmlTag(item, tag) {
+  const match = item.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
+  return decodeXmlEntities(match?.[1] || "").trim();
+}
+
+async function fetchWeWorkRemotely() {
+  const jobs = [];
+  const feeds = [
+    "https://weworkremotely.com/categories/remote-programming-jobs.rss",
+    "https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss",
+    "https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss",
+  ];
+
+  for (const feedUrl of feeds) {
+    try {
+      const res = await fetchWithRetry(feedUrl);
+      const xml = await readTextResponse(res, "WeWorkRemotely");
+      const items = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
+
+      for (const item of items) {
+        const title = safeText(readXmlTag(item, "title"));
+        const link = readXmlTag(item, "link") || readXmlTag(item, "guid");
+        const desc = safeText(readXmlTag(item, "description"), 500);
+        const pubDate = readXmlTag(item, "pubDate");
+        const colonIdx = title.indexOf(": ");
+        const company = colonIdx > -1 ? title.slice(0, colonIdx) : "Unknown";
+        const jobTitle = colonIdx > -1 ? title.slice(colonIdx + 2) : title;
+
+        if (!link) continue;
+
+        jobs.push({
+          id: `wwr-${Buffer.from(link).toString("base64").slice(0, 24)}`,
+          title: jobTitle,
+          company,
+          location: "Remote",
+          salary: "",
+          url: link,
+          source: "WeWorkRemotely",
+          description: desc,
+          posted: pubDate ? new Date(pubDate).toISOString().slice(0, 10) : "",
+        });
+      }
+
+      await sleep(500);
+    } catch (err) {
+      console.error("WeWorkRemotely failed:", err.message);
+    }
+  }
+
+  return jobs;
+}
+
+async function fetchTheMuse() {
+  const jobs = [];
+  const pages = [1, 2, 3];
+
+  for (const page of pages) {
+    try {
+      const url = `https://www.themuse.com/api/public/jobs?page=${page}&category=${encodeURIComponent(
+        "Software Engineering",
+      )}`;
+      const res = await fetchWithRetry(url);
+      const data = await readJsonResponse(res, `TheMuse page ${page}`);
+
+      for (const j of data?.results || []) {
+        const location =
+          j.locations?.map((item) => item.name).filter(Boolean).join(", ") ||
+          "Remote";
+
+        jobs.push({
+          id: `themuse-${j.id}`,
+          title: safeText(j.name),
+          company: safeText(j.company?.name || ""),
+          location: safeText(location),
+          salary: "",
+          url: j.refs?.landing_page || j.refs?.landingPage || "",
+          source: "TheMuse",
+          description: safeText(j.contents, 500),
+          posted: j.publication_date ? j.publication_date.slice(0, 10) : "",
+        });
+      }
+
+      await sleep(300);
+    } catch (err) {
+      console.error(`TheMuse page ${page} failed:`, err.message);
+    }
+  }
+
+  return jobs;
+}
+
+async function fetchAllJobs(users = []) {
+  const searchQueries = getSearchQueries(users);
+  const results = await Promise.all([
+    fetchRemotive(),
+    fetchRemoteOK(),
+    fetchArbeitnow(),
+    fetchHimalayas(searchQueries),
+    fetchJobicy(searchQueries),
+    fetchGreenhouse(),
+    fetchAshby(),
+    fetchLever(),
+    fetchWorkable(),
+    fetchFindWork(),
+    fetchWeWorkRemotely(),
+    fetchTheMuse(),
+  ]);
+
+  return results.flat();
+}
+
+async function runFirstJobsForUser(user, chatId) {
+  const allJobs = await fetchAllJobs([user]);
+  const unique = dedupeJobs(allJobs);
+  const matched = unique.filter((job) => matchesJobForUser(job, user));
+  const scored = matched
+    .map((job) => ({
+      job,
+      score: scoreJobForUser(job, user),
+      details: getMatchDetails(job, user),
+    }))
+    .filter((item) => item.score >= CONFIG.MIN_SCORE)
+    .sort((a, b) => b.score - a.score);
+  const sentIds = await getSentJobIds(user.id);
+  const fresh = scored.filter((item) => !sentIds.has(item.job.id));
+  const toSend = fresh.slice(0, CONFIG.MAX_JOBS_PER_USER);
+
+  if (toSend.length === 0) {
+    await sendTelegram(
+      chatId,
+      "✅ Scan complete.\n\nNo strong matches found right now for your stack. You will get tomorrow's batch at 9am IST.",
+    );
+    return;
+  }
+
+  let sent = 0;
+  for (const item of toSend) {
+    try {
+      await sendJob(user, item.job, item.score, item.details);
+      await markJobSent(user.id, item.job.id);
+      sent++;
+      await sleep(3000);
+    } catch (err) {
+      console.error("Send failed:", item.job.id, err.message);
+    }
+  }
+
+  await sendTelegram(
+    chatId,
+    `✅ Done! Sent ${sent} jobs matched to your stack.\n\n` +
+      "Next batch arrives tomorrow at 9am IST.\n" +
+      "Tap ✅ Applied or ⏭ Skip on each job to track your progress.",
+  );
+}
+
 export default async function handler(req, res) {
   if (req.method === "GET") {
     return res.status(200).json({
@@ -198,7 +1777,7 @@ export default async function handler(req, res) {
     const { url, key } = getSupabaseConfig();
     const encodedToken = encodeURIComponent(token);
     const userResponse = await fetch(
-      `${url}/rest/v1/users?signup_token=eq.${encodedToken}&select=id,name`,
+      `${url}/rest/v1/users?signup_token=eq.${encodedToken}&select=id,name,email,keywords,job_role,location`,
       { headers: supabaseHeaders(key) },
     );
 
@@ -253,12 +1832,28 @@ export default async function handler(req, res) {
       chatId: String(chatId),
     });
 
-    await sendTelegramMessage(
+    const activatedUser = {
+      ...user,
+      telegram_chat_id: String(chatId),
+      active: true,
+    };
+
+    await sendTelegram(
       chatId,
-      `Welcome${user.name ? `, ${user.name}` : ""}! Your job alerts are active.`,
+      `👋 Welcome ${user.name}!\n\nYour profile is saved. Scanning jobs for your stack now — first results land in a few minutes.`,
     );
 
-    return res.status(200).json({ ok: true });
+    res.status(200).json({ ok: true });
+
+    setImmediate(async () => {
+      try {
+        await runFirstJobsForUser(activatedUser, chatId);
+      } catch (err) {
+        console.error("Background run failed:", user.email, err.message);
+      }
+    });
+
+    return;
   } catch (err) {
     console.error("Telegram webhook failed:", err.message);
     return res.status(500).json({ error: err.message });

@@ -1687,6 +1687,60 @@ async function getActiveUsers() {
   );
 }
 
+async function saveToJobCache(jobs) {
+  const seenUrls = new Set();
+  const seenIds = new Set();
+  const unique = jobs.filter((job) => {
+    if (!job.id || !job.url || seenIds.has(job.id) || seenUrls.has(job.url)) {
+      return false;
+    }
+
+    seenIds.add(job.id);
+    seenUrls.add(job.url);
+    return true;
+  });
+
+  const rows = unique.map((job) => ({
+    id: job.id,
+    title: job.title || "",
+    company: job.company || "",
+    location: job.location || "",
+    salary: job.salary || "",
+    url: job.url,
+    source: job.source || "",
+    description: job.description || "",
+    posted: job.posted || "",
+    cached_at: new Date().toISOString(),
+  }));
+
+  for (let i = 0; i < rows.length; i += 200) {
+    const batch = rows.slice(i, i + 200);
+
+    try {
+      await supabaseRequest("job_cache", {
+        method: "POST",
+        prefer: "resolution=merge-duplicates,return=minimal",
+        body: JSON.stringify(batch),
+      });
+    } catch (err) {
+      console.error(`Cache batch ${i} failed:`, err.message);
+    }
+  }
+
+  const cutoff = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();
+
+  try {
+    await supabaseRequest(`job_cache?cached_at=lt.${encodeURIComponent(cutoff)}`, {
+      method: "DELETE",
+      prefer: "return=minimal",
+    });
+  } catch (err) {
+    console.error("Cache cleanup failed:", err.message);
+  }
+
+  console.log(`Job cache saved: ${unique.length} jobs`);
+}
+
 async function getSentJobIds(userId) {
   const rows = await supabaseRequest(
     `sent_jobs?user_id=eq.${encodeURIComponent(userId)}&select=job_id`,
@@ -1860,6 +1914,7 @@ async function run() {
   }
 
   const allJobs = await fetchAllJobs(users);
+  await saveToJobCache(allJobs);
   console.log(`Raw jobs: ${allJobs.length}`);
 
   let totalSent = 0;

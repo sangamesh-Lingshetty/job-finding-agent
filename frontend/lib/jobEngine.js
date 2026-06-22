@@ -519,6 +519,65 @@ const CONFIG = {
       "must have right to work in",
     ],
 
+    INDIA_LOCATION_EXCLUDE_PATTERNS: [
+      "remote us",
+      "remote usa",
+      "remote united states",
+      "remote ca",
+      "remote canada",
+      "remote uk",
+      "remote united kingdom",
+      "remote taiwan",
+      "remote israel",
+      "remote europe",
+      "remote eu",
+      "united states",
+      "usa",
+      "california",
+      "san francisco",
+      "new york",
+      "canada",
+      "toronto",
+      "vancouver",
+      "ontario",
+      "united kingdom",
+      "london",
+      "taiwan",
+      "taipei",
+      "israel",
+      "tel aviv",
+      "north america",
+      "americas",
+      "europe",
+      "emea",
+      "australia",
+    ],
+
+    INDIA_RESTRICTION_PATTERNS: [
+      "us only",
+      "u.s. only",
+      "usa only",
+      "us based only",
+      "u.s. based only",
+      "united states only",
+      "must be authorized to work in the us",
+      "must be authorized to work in the united states",
+      "authorized to work in the us",
+      "authorized to work in the united states",
+      "legally authorized to work in the us",
+      "legally authorized to work in the united states",
+      "us citizens only",
+      "u.s. citizens only",
+      "eu only",
+      "europe only",
+      "emea only",
+      "uk only",
+      "united kingdom only",
+      "canada only",
+      "australia only",
+      "must have right to work in",
+    ],
+
     INDIA_FRIENDLY_PATTERNS: [
       "remote worldwide",
       "worldwide",
@@ -752,11 +811,16 @@ function isIndiaBasedUser(user) {
 }
 
 function isIndiaEligibleJob(job) {
-  const jobLocationText = normalizeTerm(`${job.location || ""} ${job.description || ""}`);
+  const locationText = normalizeTerm(job.location || "");
+  const descriptionText = normalizeTerm(job.description || "");
+  const fullText = normalizeTerm(`${job.location || ""} ${job.description || ""}`);
 
   if (
-    CONFIG.LOCATION_RULES.INDIA_EXCLUDE_PATTERNS.some((term) =>
-      includesTerm(jobLocationText, term),
+    CONFIG.LOCATION_RULES.INDIA_LOCATION_EXCLUDE_PATTERNS.some((term) =>
+      includesTerm(locationText, term),
+    ) ||
+    CONFIG.LOCATION_RULES.INDIA_RESTRICTION_PATTERNS.some((term) =>
+      includesTerm(descriptionText, term),
     )
   ) {
     return false;
@@ -776,14 +840,14 @@ function isIndiaEligibleJob(job) {
     "india",
   ];
 
-  if (indiaOfficePattern.some((term) => includesTerm(jobLocationText, term))) {
+  if (indiaOfficePattern.some((term) => includesTerm(fullText, term))) {
     return true;
   }
 
   return (
     CONFIG.LOCATION_RULES.INDIA_FRIENDLY_PATTERNS.some((term) =>
-      includesTerm(jobLocationText, term),
-    ) || CONFIG.REMOTE_KEYWORDS.some((term) => includesTerm(jobLocationText, term))
+      includesTerm(fullText, term),
+    ) || CONFIG.REMOTE_KEYWORDS.some((term) => includesTerm(locationText, term))
   );
 }
 
@@ -911,9 +975,14 @@ function classifyLevel(job) {
 }
 
 function classifyRemoteScope(job) {
+  const locationText = normalizeTerm(job.location || "");
+  const descriptionText = normalizeTerm(job.description || "");
   const text = normalizeTerm(`${job.location || ""} ${job.description || ""}`);
 
-  if (hasAnyTerm(text, CONFIG.LOCATION_RULES.INDIA_EXCLUDE_PATTERNS)) {
+  if (
+    hasAnyTerm(locationText, CONFIG.LOCATION_RULES.INDIA_LOCATION_EXCLUDE_PATTERNS) ||
+    hasAnyTerm(descriptionText, CONFIG.LOCATION_RULES.INDIA_RESTRICTION_PATTERNS)
+  ) {
     return "restricted";
   }
 

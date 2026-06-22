@@ -11,6 +11,7 @@ const initialForm = {
 export default function Home() {
   const [pRole, setPRole] = useState("");
   const [pKeywords, setPKeywords] = useState("");
+  const [pLocation, setPLocation] = useState("India / Remote");
   const [pLoading, setPLoading] = useState(false);
   const [pJobs, setPJobs] = useState([]);
   const [pStats, setPStats] = useState(null);
@@ -102,6 +103,7 @@ export default function Home() {
         body: JSON.stringify({
           job_role: pRole,
           keywords: pKeywords,
+          location: pLocation,
         }),
       });
       const data = await response.json();
@@ -124,6 +126,7 @@ export default function Home() {
       setPJobs(data.jobs || []);
       setPStats({
         scanned: data.totalScanned || 0,
+        rejected: data.totalRejected || 0,
         matched: data.totalMatched || 0,
       });
       setPDone(true);
@@ -323,6 +326,21 @@ export default function Home() {
                 }}
               />
 
+              <select
+                aria-label="Preview location"
+                value={pLocation}
+                onChange={(event) => {
+                  setPLocation(event.target.value);
+                  setPError("");
+                }}
+              >
+                <option value="India / Remote">India / Remote</option>
+                <option value="Remote worldwide">Remote worldwide</option>
+                <option value="APAC / Asia Remote">APAC / Asia Remote</option>
+                <option value="United States / Remote">United States / Remote</option>
+                <option value="Europe / Remote">Europe / Remote</option>
+              </select>
+
               <button type="button" onClick={handlePreview} disabled={pLoading}>
                 {pLoading ? "Finding..." : "Get my jobs"}
               </button>
@@ -335,16 +353,17 @@ export default function Home() {
             {pDone && pStats ? (
               <div className="preview-stats">
                 <span>
-                  {pStats.scanned.toLocaleString()} jobs reviewed by your agent
+                  {pStats.scanned.toLocaleString()} fresh roles checked
                 </span>
-                <span>{pStats.matched} matched your stack</span>
+                <span>{pStats.rejected.toLocaleString()} filtered out</span>
+                <span>{pStats.matched} worth applying to</span>
               </div>
             ) : null}
 
             {pDone && pJobs.length === 0 ? (
               <p className="preview-empty">
-                No matches found. Try broader keywords like backend or
-                javascript.
+                No fresh matches passed your role and location filters. Try broader
+                keywords or a wider remote region.
               </p>
             ) : null}
           </div>
@@ -1140,7 +1159,11 @@ export default function Home() {
 
         .preview-form {
           display: grid;
-          grid-template-columns: minmax(190px, 0.8fr) minmax(220px, 1fr) auto;
+          grid-template-columns:
+            minmax(170px, 0.85fr)
+            minmax(220px, 1fr)
+            minmax(170px, 0.85fr)
+            auto;
           gap: 10px;
         }
 

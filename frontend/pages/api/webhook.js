@@ -1,3 +1,5 @@
+const recruiterEngine = require("../../lib/jobEngine");
+
 function getSupabaseConfig() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_KEY;
@@ -98,10 +100,12 @@ const CONFIG = {
   MAX_JOBS_PER_USER: 12,
   FETCH_TIMEOUT: 12000,
   CRON_SCHEDULE: "0 9 * * *",
-  MAX_JOB_AGE_DAYS: 14,
-  MIN_SCORE: 10,
+  MAX_JOB_AGE_DAYS: 7,
+  MAX_FIRST_SEEN_AGE_DAYS: 7,
+  ACTIVE_CACHE_WINDOW_HOURS: 36,
+  MIN_SCORE: 70,
   SOURCE_COUNT: 12,
-  SENT_JOB_TTL_DAYS: 2,
+  SENT_JOB_TTL_DAYS: 90,
 
   DEFAULT_KEYWORDS: [
     "node",
@@ -1626,13 +1630,15 @@ async function fetchAllJobs(users = []) {
 
 async function runFirstJobsForUser(user, chatId) {
   const allJobs = await fetchAllJobs([user]);
-  const unique = dedupeJobs(allJobs);
-  const matched = unique.filter((job) => matchesJobForUser(job, user));
+  const unique = dedupeJobs(allJobs).filter(recruiterEngine.isFreshActiveJob);
+  const matched = unique.filter((job) =>
+    recruiterEngine.matchesJobForUser(job, user),
+  );
   const scored = matched
     .map((job) => ({
       job,
-      score: scoreJobForUser(job, user),
-      details: getMatchDetails(job, user),
+      score: recruiterEngine.scoreJobForUser(job, user),
+      details: recruiterEngine.getMatchDetails(job, user),
     }))
     .filter((item) => item.score >= CONFIG.MIN_SCORE)
     .sort((a, b) => b.score - a.score);

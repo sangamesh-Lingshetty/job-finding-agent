@@ -28,14 +28,26 @@ export default function AdminUsers() {
     total: 0,
     recent: 0,
     ttlDays: 2,
+    byStatus: { sent: 0, applied: 0, skipped: 0 },
   });
+  const [jobCacheStats, setJobCacheStats] = useState({
+    ready: false,
+    total: 0,
+    active: 0,
+    fresh: 0,
+    stale: 0,
+    latestLastSeen: "",
+    topSources: [],
+    topRoles: [],
+  });
+  const [refreshedAt, setRefreshedAt] = useState("");
   const [editingId, setEditingId] = useState("");
   const [editForm, setEditForm] = useState(emptyEdit);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const activeCount = useMemo(
-    () => users.filter((user) => user.active && user.telegram_chat_id).length,
+    () => users.filter((user) => user.active && user.telegram_connected).length,
     [users],
   );
 
@@ -47,6 +59,16 @@ export default function AdminUsers() {
       loadUsers(stored);
     }
   }, []);
+
+  useEffect(() => {
+    if (!savedToken) return undefined;
+
+    const intervalId = window.setInterval(() => {
+      loadUsers(savedToken, { silent: true });
+    }, 60000);
+
+    return () => window.clearInterval(intervalId);
+  }, [savedToken]);
 
   async function apiRequest(path = "", options = {}, authToken = savedToken) {
     const response = await fetch(`/api/admin/users${path}`, {
@@ -66,18 +88,38 @@ export default function AdminUsers() {
     return data;
   }
 
-  async function loadUsers(authToken = savedToken) {
-    setLoading(true);
+  async function loadUsers(authToken = savedToken, options = {}) {
+    if (!options.silent) setLoading(true);
     setError("");
 
     try {
       const data = await apiRequest("", {}, authToken);
       setUsers(data.users || []);
-      setSentStats(data.sentJobs || { total: 0, recent: 0, ttlDays: 2 });
+      setSentStats(
+        data.sentJobs || {
+          total: 0,
+          recent: 0,
+          ttlDays: 90,
+          byStatus: { sent: 0, applied: 0, skipped: 0 },
+        },
+      );
+      setJobCacheStats(
+        data.jobCache || {
+          ready: false,
+          total: 0,
+          active: 0,
+          fresh: 0,
+          stale: 0,
+          latestLastSeen: "",
+          topSources: [],
+          topRoles: [],
+        },
+      );
+      setRefreshedAt(data.refreshedAt || new Date().toISOString());
     } catch (err) {
       setError(err.message);
     } finally {
-      setLoading(false);
+      if (!options.silent) setLoading(false);
     }
   }
 
@@ -119,7 +161,10 @@ export default function AdminUsers() {
             ? {
                 ...data.user,
                 sent_jobs_count: user.sent_jobs_count,
-                recent_sent_jobs_count: user.recent_sent_jobs_count,
+                sent_7d_count: user.sent_7d_count,
+                applied_count: user.applied_count,
+                skipped_count: user.skipped_count,
+                pending_count: user.pending_count,
                 last_sent_at: user.last_sent_at,
               }
             : user,
@@ -131,6 +176,11 @@ export default function AdminUsers() {
     } finally {
       setLoading(false);
     }
+  }
+
+  function formatDate(value) {
+    if (!value) return "-";
+    return new Date(value).toLocaleString();
   }
 
   async function deleteUser(user) {
@@ -158,7 +208,10 @@ export default function AdminUsers() {
       <section className="topbar">
         <div>
           <h1>NextOffer Admin</h1>
-          <p>Manage users, activation, and matching preferences.</p>
+          <p>
+            Secure control room for users, delivery health, and fresh job cache.
+            {refreshedAt ? ` Last refreshed ${formatDate(refreshedAt)}.` : ""}
+          </p>
         </div>
         <button type="button" onClick={() => loadUsers()} disabled={!savedToken || loading}>
           Refresh
@@ -193,16 +246,76 @@ export default function AdminUsers() {
           <span>Active Telegram</span>
         </div>
         <div>
-          <strong>{users.length - activeCount}</strong>
-          <span>Needs activation</span>
+          <strong>{jobCacheStats.fresh}</strong>
+          <span>Fresh active jobs</span>
         </div>
         <div>
           <strong>{sentStats.recent}</strong>
-          <span>Sent jobs in {sentStats.ttlDays} days</span>
+          <span>Sent in 7 days</span>
         </div>
         <div>
-          <strong>{sentStats.total}</strong>
-          <span>Stored sent_jobs</span>
+          <strong>{sentStats.byStatus?.applied || 0}</strong>
+          <span>Applied taps</span>
+        </div>
+        <div>
+          <strong>{sentStats.byStatus?.skipped || 0}</strong>
+          <span>Skipped taps</span>
+        </div>
+      </section>
+
+      <section className="ops-grid">
+        <div className="ops-panel">
+          <div className="panel-head">
+            <h2>Job Cache Health</h2>
+            <span className={jobCacheStats.ready ? "pill on" : "pill"}>
+              {jobCacheStats.ready ? "Ready" : "Needs schema"}
+            </span>
+          </div>
+          <div className="mini-grid">
+            <div>
+              <strong>{jobCacheStats.total}</strong>
+              <span>Total cached</span>
+            </div>
+            <div>
+              <strong>{jobCacheStats.active}</strong>
+              <span>Active</span>
+            </div>
+            <div>
+              <strong>{jobCacheStats.stale}</strong>
+              <span>Stale</span>
+            </div>
+          </div>
+          <p className="muted">Latest source check: {formatDate(jobCacheStats.latestLastSeen)}</p>
+        </div>
+
+        <div className="ops-panel">
+          <div className="panel-head">
+            <h2>Top Sources</h2>
+          </div>
+          <div className="rank-list">
+            {(jobCacheStats.topSources || []).map((item) => (
+              <div key={item.name}>
+                <span>{item.name}</span>
+                <strong>{item.count}</strong>
+              </div>
+            ))}
+            {!jobCacheStats.topSources?.length ? <p className="muted">No source data yet.</p> : null}
+          </div>
+        </div>
+
+        <div className="ops-panel">
+          <div className="panel-head">
+            <h2>Top Roles</h2>
+          </div>
+          <div className="rank-list">
+            {(jobCacheStats.topRoles || []).map((item) => (
+              <div key={item.name}>
+                <span>{item.name}</span>
+                <strong>{item.count}</strong>
+              </div>
+            ))}
+            {!jobCacheStats.topRoles?.length ? <p className="muted">No role data yet.</p> : null}
+          </div>
         </div>
       </section>
 
@@ -214,7 +327,7 @@ export default function AdminUsers() {
               <th>Role</th>
               <th>Keywords</th>
               <th>Location</th>
-              <th>Sent jobs</th>
+              <th>Delivery</th>
               <th>Status</th>
               <th>Actions</th>
             </tr>
@@ -237,20 +350,28 @@ export default function AdminUsers() {
                 <td>{user.location || "-"}</td>
                 <td>
                   <div className="sent-cell">
-                    <strong>{user.recent_sent_jobs_count || 0}</strong>
-                    <span>recent</span>
+                    <strong>{user.sent_7d_count || 0}</strong>
+                    <span>7d sent</span>
+                  </div>
+                  <div className="delivery-row">
+                    <span>Applied {user.applied_count || 0}</span>
+                    <span>Skipped {user.skipped_count || 0}</span>
+                    <span>Pending {user.pending_count || 0}</span>
                   </div>
                   <div className="muted">
-                    {user.sent_jobs_count || 0} stored
+                    {user.sent_jobs_count || 0} total
                     {user.last_sent_at
                       ? ` · last ${new Date(user.last_sent_at).toLocaleString()}`
                       : ""}
                   </div>
                 </td>
                 <td>
-                  <span className={user.active && user.telegram_chat_id ? "pill on" : "pill"}>
-                    {user.active && user.telegram_chat_id ? "Active" : "Inactive"}
+                  <span className={user.active && user.telegram_connected ? "pill on" : "pill"}>
+                    {user.active && user.telegram_connected ? "Active" : "Inactive"}
                   </span>
+                  <div className="muted">
+                    {user.telegram_connected ? "Telegram connected" : "No Telegram"}
+                  </div>
                 </td>
                 <td>
                   <div className="actions">
@@ -400,6 +521,7 @@ export default function AdminUsers() {
         }
 
         .token-panel,
+        .ops-panel,
         .table-wrap,
         .edit-panel,
         .stats > div {
@@ -440,6 +562,72 @@ export default function AdminUsers() {
         .stats span {
           color: #8a96a3;
           font-size: 13px;
+        }
+
+        .ops-grid {
+          display: grid;
+          grid-template-columns: 1.2fr 1fr 1fr;
+          gap: 14px;
+          margin: 18px 0;
+        }
+
+        .ops-panel {
+          display: grid;
+          gap: 14px;
+          padding: 16px;
+        }
+
+        .panel-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+        }
+
+        .panel-head h2 {
+          font-size: 16px;
+        }
+
+        .mini-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+        }
+
+        .mini-grid div {
+          display: grid;
+          gap: 2px;
+          padding: 10px;
+          border-radius: 8px;
+          background: #0b1118;
+        }
+
+        .mini-grid strong {
+          color: #00c47d;
+          font-size: 20px;
+        }
+
+        .mini-grid span,
+        .rank-list span {
+          color: #8a96a3;
+          font-size: 12px;
+        }
+
+        .rank-list {
+          display: grid;
+          gap: 8px;
+        }
+
+        .rank-list div {
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid #202a35;
+        }
+
+        .rank-list strong {
+          color: #f4f7fa;
         }
 
         .table-wrap {
@@ -484,6 +672,22 @@ export default function AdminUsers() {
         .sent-cell span {
           color: #8a96a3;
           font-size: 12px;
+          font-weight: 800;
+        }
+
+        .delivery-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          margin: 6px 0;
+        }
+
+        .delivery-row span {
+          padding: 3px 7px;
+          border-radius: 999px;
+          background: #1b2430;
+          color: #aeb8c3;
+          font-size: 11px;
           font-weight: 800;
         }
 
@@ -565,10 +769,15 @@ export default function AdminUsers() {
 
         @media (max-width: 720px) {
           .topbar,
+          .ops-grid,
           .stats,
           .token-row {
             align-items: stretch;
             flex-direction: column;
+          }
+
+          .ops-grid {
+            display: flex;
           }
         }
       `}</style>

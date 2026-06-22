@@ -2,8 +2,10 @@ const crypto = require("crypto");
 const {
   CONFIG,
   dedupeJobs,
+  enrichJobForCache,
   getMatchDetails,
   formatMatchDetails,
+  isFreshActiveJob,
   matchesForPreview,
   scoreJobForUser,
 } = require("../../lib/jobEngine");
@@ -89,6 +91,7 @@ function getPostedTime(posted) {
 async function saveToJobCache(jobs) {
   const seenUrls = new Set();
   const seenIds = new Set();
+  const now = new Date().toISOString();
   const unique = jobs.filter((job) => {
     if (!job.id || !job.url || seenIds.has(job.id) || seenUrls.has(job.url)) {
       return false;
@@ -98,18 +101,33 @@ async function saveToJobCache(jobs) {
     seenUrls.add(job.url);
     return true;
   });
-  const rows = unique.map((job) => ({
-    id: job.id,
-    title: job.title || "",
-    company: job.company || "",
-    location: job.location || "",
-    salary: job.salary || "",
-    url: job.url,
-    source: job.source || "",
-    description: job.description || "",
-    posted: job.posted || "",
-    cached_at: new Date().toISOString(),
-  }));
+  const existingRows = await getCachedJobs(unique.map((job) => job.id));
+  const existingById = new Map(existingRows.map((row) => [row.id, row]));
+  const rows = unique.map((job) => {
+    const enriched = enrichJobForCache(job, now, existingById.get(job.id));
+
+    return {
+      id: enriched.id,
+      title: enriched.title || "",
+      company: enriched.company || "",
+      location: enriched.location || "",
+      salary: enriched.salary || "",
+      url: enriched.url,
+      source: enriched.source || "",
+      description: enriched.description || "",
+      posted: enriched.posted || "",
+      cached_at: now,
+      first_seen: enriched.first_seen,
+      last_seen: enriched.last_seen,
+      status: enriched.status,
+      role: enriched.role,
+      level: enriched.level,
+      skills: enriched.skills,
+      remote_scope: enriched.remote_scope,
+      confidence: enriched.confidence,
+      classification_version: enriched.classification_version,
+    };
+  });
 
   for (let i = 0; i < rows.length; i += 200) {
     const batch = rows.slice(i, i + 200);
@@ -128,6 +146,28 @@ async function saveToJobCache(jobs) {
   return unique;
 }
 
+async function getCachedJobs(ids) {
+  const rows = [];
+
+  for (let i = 0; i < ids.length; i += 100) {
+    const batch = ids.slice(i, i + 100);
+    if (!batch.length) continue;
+
+    const encodedIds = batch
+      .map((id) => `"${String(id).replace(/"/g, '\\"')}"`)
+      .join(",");
+
+    try {
+      const data = await supabaseRequest(
+        `job_cache?id=in.(${encodedIds})&select=id,first_seen,cached_at`,
+      );
+      rows.push(...(Array.isArray(data) ? data : []));
+    } catch (_) {}
+  }
+
+  return rows;
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "POST only" });
@@ -143,7 +183,7 @@ export default async function handler(req, res) {
     });
   }
 
-  const { job_role: jobRole, keywords } = req.body || {};
+  const { job_role: jobRole, keywords, location } = req.body || {};
 
   if (!jobRole) {
     return res.status(400).json({ error: "job_role required" });
@@ -153,20 +193,25 @@ export default async function handler(req, res) {
     id: "preview",
     job_role: String(jobRole).slice(0, 100),
     keywords: String(keywords || "").slice(0, 200),
-    location: "remote worldwide",
+    location: String(location || "Remote worldwide").slice(0, 100),
     telegram_chat_id: null,
   };
 
   let jobs = [];
 
   try {
+    const activeCutoff = new Date(
+      Date.now() - CONFIG.ACTIVE_CACHE_WINDOW_HOURS * 60 * 60 * 1000,
+    ).toISOString();
+
     jobs = await supabaseRequest(
-      "job_cache?select=id,title,company,location,salary,url,source,description,posted&order=cached_at.desc&limit=2000",
+      `job_cache?status=eq.active&last_seen=gte.${encodeURIComponent(
+        activeCutoff,
+      )}&select=id,title,company,location,salary,url,source,description,posted,cached_at,first_seen,last_seen,status,role,level,skills,remote_scope,confidence,classification_version&order=first_seen.desc&limit=1000`,
     );
-  } catch (_) {
-    return res.status(500).json({
-      error: "Could not load jobs. Try again.",
-    });
+  } catch (err) {
+    console.error("Fresh cache load failed:", err.message);
+    jobs = [];
   }
 
   if (!jobs || jobs.length === 0) {
@@ -184,14 +229,15 @@ export default async function handler(req, res) {
   if (!jobs || jobs.length === 0) {
     return res.status(200).json({
       totalScanned: 0,
+      totalRejected: 0,
       totalMatched: 0,
       jobs: [],
       message: "No jobs are available right now. Try again soon.",
     });
   }
 
-  const totalScanned = jobs.length;
-  const unique = dedupeJobs(jobs);
+  const unique = dedupeJobs(jobs).filter(isFreshActiveJob);
+  const totalScanned = unique.length;
   const matched = unique.filter((job) => matchesForPreview(job, user));
   const scored = matched
     .map((job) => ({
@@ -214,6 +260,7 @@ export default async function handler(req, res) {
 
   return res.status(200).json({
     totalScanned,
+    totalRejected: Math.max(0, totalScanned - scored.length),
     totalMatched: scored.length,
     jobs: scored.slice(0, PREVIEW_JOB_LIMIT),
   });

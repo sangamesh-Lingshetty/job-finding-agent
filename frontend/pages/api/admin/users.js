@@ -65,6 +65,20 @@ function sanitizeUserBody(body = {}) {
   return payload;
 }
 
+function safeUser(user) {
+  return {
+    id: user.id,
+    name: user.name || "",
+    email: user.email || "",
+    telegram_connected: Boolean(user.telegram_chat_id),
+    job_role: user.job_role || "",
+    keywords: user.keywords || [],
+    location: user.location || "",
+    active: Boolean(user.active),
+    created_at: user.created_at || "",
+  };
+}
+
 async function supabaseFetch(path, options = {}) {
   const { url, key } = getSupabaseConfig();
   const response = await fetch(`${url}/rest/v1/${path}`, {
@@ -83,13 +97,13 @@ async function supabaseFetch(path, options = {}) {
   return data;
 }
 
-function getRecentCutoff() {
-  return new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();
+function getCutoff(days) {
+  return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
 }
 
 function attachSentJobStats(users, sentJobs) {
   const statsByUser = new Map();
-  const cutoff = new Date(getRecentCutoff()).getTime();
+  const sevenDayCutoff = new Date(getCutoff(7)).getTime();
 
   for (const row of sentJobs || []) {
     const userId = row.user_id;
@@ -99,16 +113,24 @@ function attachSentJobStats(users, sentJobs) {
       statsByUser.get(userId) ||
       {
         sent_jobs_count: 0,
-        recent_sent_jobs_count: 0,
+        sent_7d_count: 0,
+        applied_count: 0,
+        skipped_count: 0,
+        pending_count: 0,
         last_sent_at: "",
       };
     const sentAtTime = row.sent_at ? new Date(row.sent_at).getTime() : 0;
+    const status = row.status || "sent";
 
     current.sent_jobs_count += 1;
 
-    if (sentAtTime && sentAtTime >= cutoff) {
-      current.recent_sent_jobs_count += 1;
+    if (sentAtTime && sentAtTime >= sevenDayCutoff) {
+      current.sent_7d_count += 1;
     }
+
+    if (status === "applied") current.applied_count += 1;
+    else if (status === "skipped") current.skipped_count += 1;
+    else current.pending_count += 1;
 
     if (
       row.sent_at &&
@@ -122,14 +144,101 @@ function attachSentJobStats(users, sentJobs) {
   }
 
   return users.map((user) => ({
-    ...user,
+    ...safeUser(user),
     sent_jobs_count: statsByUser.get(user.id)?.sent_jobs_count || 0,
-    recent_sent_jobs_count: statsByUser.get(user.id)?.recent_sent_jobs_count || 0,
+    sent_7d_count: statsByUser.get(user.id)?.sent_7d_count || 0,
+    applied_count: statsByUser.get(user.id)?.applied_count || 0,
+    skipped_count: statsByUser.get(user.id)?.skipped_count || 0,
+    pending_count: statsByUser.get(user.id)?.pending_count || 0,
     last_sent_at: statsByUser.get(user.id)?.last_sent_at || "",
   }));
 }
 
+function summarizeSentJobs(sentJobs) {
+  const sevenDayCutoff = new Date(getCutoff(7)).getTime();
+  const byStatus = { sent: 0, applied: 0, skipped: 0 };
+  let recent = 0;
+
+  for (const row of sentJobs || []) {
+    const status = row.status || "sent";
+    byStatus[status] = (byStatus[status] || 0) + 1;
+
+    if (row.sent_at && new Date(row.sent_at).getTime() >= sevenDayCutoff) {
+      recent += 1;
+    }
+  }
+
+  return {
+    total: sentJobs.length,
+    recent,
+    ttlDays: 90,
+    byStatus,
+  };
+}
+
+function countTop(rows, key, limit = 6) {
+  const counts = new Map();
+
+  for (const row of rows || []) {
+    const value = row[key] || "unknown";
+    counts.set(value, (counts.get(value) || 0) + 1);
+  }
+
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, limit)
+    .map(([name, count]) => ({ name, count }));
+}
+
+function summarizeJobCache(rows) {
+  const now = Date.now();
+  const freshCutoff = now - 7 * 24 * 60 * 60 * 1000;
+  let active = 0;
+  let fresh = 0;
+  let stale = 0;
+  let latestLastSeen = "";
+
+  for (const row of rows || []) {
+    const status = row.status || "active";
+    const lastSeenTime = row.last_seen ? new Date(row.last_seen).getTime() : 0;
+    const firstSeenTime = row.first_seen ? new Date(row.first_seen).getTime() : 0;
+    const postedTime = row.posted ? new Date(row.posted).getTime() : 0;
+
+    if (status === "active") active += 1;
+    else stale += 1;
+
+    if (
+      status === "active" &&
+      lastSeenTime >= freshCutoff &&
+      (!firstSeenTime || firstSeenTime >= freshCutoff) &&
+      (!postedTime || postedTime >= freshCutoff)
+    ) {
+      fresh += 1;
+    }
+
+    if (
+      row.last_seen &&
+      (!latestLastSeen ||
+        new Date(row.last_seen).getTime() > new Date(latestLastSeen).getTime())
+    ) {
+      latestLastSeen = row.last_seen;
+    }
+  }
+
+  return {
+    total: rows.length,
+    active,
+    fresh,
+    stale,
+    latestLastSeen,
+    topSources: countTop(rows, "source"),
+    topRoles: countTop(rows, "role"),
+  };
+}
+
 export default async function handler(req, res) {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+
   const authError = requireAdmin(req);
 
   if (authError) {
@@ -143,20 +252,27 @@ export default async function handler(req, res) {
         "users?select=id,name,email,telegram_chat_id,job_role,keywords,location,active,created_at&order=created_at.desc",
       );
       const sentJobs = await supabaseFetch(
-        "sent_jobs?select=user_id,job_id,sent_at&order=sent_at.desc&limit=5000",
+        "sent_jobs?select=user_id,job_id,status,sent_at&order=sent_at.desc&limit=5000",
       );
+      let jobCacheRows = [];
+      let jobCacheReady = true;
+
+      try {
+        jobCacheRows = await supabaseFetch(
+          "job_cache?select=id,source,status,role,posted,first_seen,last_seen&order=last_seen.desc&limit=5000",
+        );
+      } catch (_) {
+        jobCacheReady = false;
+      }
 
       return res.status(200).json({
         users: attachSentJobStats(users, sentJobs),
-        sentJobs: {
-          total: sentJobs.length,
-          recent: sentJobs.filter(
-            (row) =>
-              row.sent_at &&
-              new Date(row.sent_at).getTime() >= new Date(getRecentCutoff()).getTime(),
-          ).length,
-          ttlDays: 2,
+        sentJobs: summarizeSentJobs(sentJobs),
+        jobCache: {
+          ready: jobCacheReady,
+          ...summarizeJobCache(jobCacheRows),
         },
+        refreshedAt: new Date().toISOString(),
       });
     }
 
@@ -185,9 +301,12 @@ export default async function handler(req, res) {
 
       return res.status(200).json({
         user: {
-          ...users[0],
+          ...safeUser(users[0]),
           sent_jobs_count: 0,
-          recent_sent_jobs_count: 0,
+          sent_7d_count: 0,
+          applied_count: 0,
+          skipped_count: 0,
+          pending_count: 0,
           last_sent_at: "",
         },
       });

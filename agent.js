@@ -8,6 +8,7 @@ require("dotenv").config();
 
 const cron = require("node-cron");
 const xml2js = require("xml2js");
+const recruiterEngine = require("./frontend/lib/jobEngine");
 
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
@@ -21,10 +22,12 @@ const CONFIG = {
   MAX_JOBS_PER_USER: 12,
   FETCH_TIMEOUT: 12000,
   CRON_SCHEDULE: "0 9 * * *",
-  MAX_JOB_AGE_DAYS: 14,
-  MIN_SCORE: 10,
+  MAX_JOB_AGE_DAYS: 7,
+  MAX_FIRST_SEEN_AGE_DAYS: 7,
+  ACTIVE_CACHE_WINDOW_HOURS: 36,
+  MIN_SCORE: 60,
   SOURCE_COUNT: 12,
-  SENT_JOB_TTL_DAYS: 2,
+  SENT_JOB_TTL_DAYS: 90,
 
   DEFAULT_KEYWORDS: [
     "node",
@@ -1690,6 +1693,7 @@ async function getActiveUsers() {
 async function saveToJobCache(jobs) {
   const seenUrls = new Set();
   const seenIds = new Set();
+  const now = new Date().toISOString();
   const unique = jobs.filter((job) => {
     if (!job.id || !job.url || seenIds.has(job.id) || seenUrls.has(job.url)) {
       return false;
@@ -1699,19 +1703,37 @@ async function saveToJobCache(jobs) {
     seenUrls.add(job.url);
     return true;
   });
+  const existingRows = await getCachedJobs(unique.map((job) => job.id));
+  const existingById = new Map(existingRows.map((row) => [row.id, row]));
+  const rows = unique.map((job) => {
+    const enriched = recruiterEngine.enrichJobForCache(
+      job,
+      now,
+      existingById.get(job.id),
+    );
 
-  const rows = unique.map((job) => ({
-    id: job.id,
-    title: job.title || "",
-    company: job.company || "",
-    location: job.location || "",
-    salary: job.salary || "",
-    url: job.url,
-    source: job.source || "",
-    description: job.description || "",
-    posted: job.posted || "",
-    cached_at: new Date().toISOString(),
-  }));
+    return {
+      id: enriched.id,
+      title: enriched.title || "",
+      company: enriched.company || "",
+      location: enriched.location || "",
+      salary: enriched.salary || "",
+      url: enriched.url,
+      source: enriched.source || "",
+      description: enriched.description || "",
+      posted: enriched.posted || "",
+      cached_at: now,
+      first_seen: enriched.first_seen,
+      last_seen: enriched.last_seen,
+      status: enriched.status,
+      role: enriched.role,
+      level: enriched.level,
+      skills: enriched.skills,
+      remote_scope: enriched.remote_scope,
+      confidence: enriched.confidence,
+      classification_version: enriched.classification_version,
+    };
+  });
 
   for (let i = 0; i < rows.length; i += 200) {
     const batch = rows.slice(i, i + 200);
@@ -1727,18 +1749,45 @@ async function saveToJobCache(jobs) {
     }
   }
 
-  const cutoff = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();
+  const cutoff = new Date(
+    Date.now() - CONFIG.ACTIVE_CACHE_WINDOW_HOURS * 60 * 60 * 1000,
+  ).toISOString();
 
   try {
-    await supabaseRequest(`job_cache?cached_at=lt.${encodeURIComponent(cutoff)}`, {
-      method: "DELETE",
+    await supabaseRequest(`job_cache?last_seen=lt.${encodeURIComponent(cutoff)}`, {
+      method: "PATCH",
       prefer: "return=minimal",
+      body: JSON.stringify({ status: "stale" }),
     });
   } catch (err) {
-    console.error("Cache cleanup failed:", err.message);
+    console.error("Cache stale marking failed:", err.message);
   }
 
   console.log(`Job cache saved: ${unique.length} jobs`);
+
+  return rows;
+}
+
+async function getCachedJobs(ids) {
+  const rows = [];
+
+  for (let i = 0; i < ids.length; i += 100) {
+    const batch = ids.slice(i, i + 100);
+    if (!batch.length) continue;
+
+    const encodedIds = batch
+      .map((id) => `"${String(id).replace(/"/g, '\\"')}"`)
+      .join(",");
+
+    try {
+      const data = await supabaseRequest(
+        `job_cache?id=in.(${encodedIds})&select=id,first_seen,cached_at`,
+      );
+      rows.push(...(Array.isArray(data) ? data : []));
+    } catch (_) {}
+  }
+
+  return rows;
 }
 
 async function getSentJobIds(userId) {
@@ -1768,19 +1817,30 @@ async function cleanupExpiredSentJobs() {
   }
 }
 
-async function markJobSent(userId, jobId) {
-  try {
-    await supabaseRequest("sent_jobs", {
-      method: "POST",
-      prefer: "return=minimal",
-      body: JSON.stringify({
-        user_id: userId,
-        job_id: jobId,
-      }),
-    });
-  } catch (err) {
-    console.error(`Could not save sent job ${jobId}:`, err.message);
+async function createSentJob(userId, jobId) {
+  const rows = await supabaseRequest("sent_jobs?select=id,job_id", {
+    method: "POST",
+    prefer: "return=representation",
+    body: JSON.stringify({
+      user_id: userId,
+      job_id: jobId,
+      status: "sent",
+    }),
+  });
+  const sentJob = Array.isArray(rows) ? rows[0] : null;
+
+  if (!sentJob?.id) {
+    throw new Error(`Could not create sent job row for ${jobId}.`);
   }
+
+  return sentJob;
+}
+
+async function deleteSentJob(sentJobId) {
+  await supabaseRequest(`sent_jobs?id=eq.${encodeURIComponent(sentJobId)}`, {
+    method: "DELETE",
+    prefer: "return=minimal",
+  });
 }
 
 async function sendTelegram(chatId, message, extraPayload = {}) {
@@ -1805,18 +1865,20 @@ async function sendTelegram(chatId, message, extraPayload = {}) {
 }
 
 async function sendJob(user, job, score, details) {
+  const sentJob = await createSentJob(user.id, job.id);
   const salary = job.salary && job.salary !== "-" ? job.salary : "Not listed";
   const experience = extractExperience(job);
   const matched = formatMatchDetails(details);
-  const hoursAgo = job.posted
-    ? Math.round((Date.now() - new Date(job.posted)) / (1000 * 60 * 60))
+  const freshTime = job.first_seen || job.cached_at || job.posted;
+  const hoursAgo = freshTime
+    ? Math.round((Date.now() - new Date(freshTime)) / (1000 * 60 * 60))
     : null;
 
   const freshnessLine =
     hoursAgo !== null && hoursAgo <= 6
-      ? `⚡ <b>Posted ${hoursAgo}h ago — you are early</b>\n\n`
+      ? `⚡ <b>Seen by NextOffer ${hoursAgo}h ago — apply early</b>\n\n`
       : hoursAgo !== null && hoursAgo <= 24
-        ? `🕐 Posted ${hoursAgo}h ago\n\n`
+        ? `🕐 Seen by NextOffer ${hoursAgo}h ago\n\n`
         : ``;
 
   const message = `${freshnessLine}💼 <b>${escapeHtml(job.title)}</b>
@@ -1824,28 +1886,41 @@ async function sendJob(user, job, score, details) {
 📍 ${escapeHtml(job.location || "Remote")}
 💰 ${escapeHtml(salary)}
 🧠 ${escapeHtml(experience)}
-⭐ Match: ${score} · via ${escapeHtml(job.source)}
+⭐ Opportunity: ${score} · via ${escapeHtml(job.source)}
 
 🎯 Why matched: ${escapeHtml(matched)}
 
 🔗 <a href="${escapeHtml(job.url)}">Apply directly →</a>`;
 
-  await sendTelegram(user.telegram_chat_id, message, {
-    reply_markup: JSON.stringify({
-      inline_keyboard: [
-        [
-          {
-            text: "✅ Applied",
-            callback_data: `applied::${job.id}`,
-          },
-          {
-            text: "⏭ Skip",
-            callback_data: `skipped::${job.id}`,
-          },
+  try {
+    await sendTelegram(user.telegram_chat_id, message, {
+      reply_markup: JSON.stringify({
+        inline_keyboard: [
+          [
+            {
+              text: "✅ Applied",
+              callback_data: `a:${sentJob.id}`,
+            },
+            {
+              text: "⏭ Skip",
+              callback_data: `s:${sentJob.id}`,
+            },
+          ],
         ],
-      ],
-    }),
-  });
+      }),
+    });
+  } catch (err) {
+    try {
+      await deleteSentJob(sentJob.id);
+    } catch (deleteErr) {
+      console.error(
+        `Could not rollback sent job ${sentJob.id}:`,
+        deleteErr.message,
+      );
+    }
+
+    throw err;
+  }
 }
 
 function escapeHtml(value = "") {
@@ -1859,28 +1934,40 @@ function escapeHtml(value = "") {
 async function runForUser(user, jobs) {
   const sentJobs = await getSentJobIds(user.id);
   const uniqueJobs = dedupeJobs(jobs);
-  const matched = uniqueJobs.filter((job) => matchesJobForUser(job, user));
+  const freshActive = uniqueJobs.filter(recruiterEngine.isFreshActiveJob);
+  const locationEligible = freshActive.filter((job) =>
+    recruiterEngine.isLocationEligibleForUser(job, user),
+  );
+  const matched = locationEligible.filter((job) =>
+    recruiterEngine.matchesJobForUser(job, user),
+  );
   const scored = matched
     .map((job) => ({
       job,
-      score: scoreJobForUser(job, user),
-      details: getMatchDetails(job, user),
+      score: recruiterEngine.scoreOpportunityForUser(job, user),
+      details: recruiterEngine.getMatchDetails(job, user),
     }))
     .filter((item) => item.score >= CONFIG.MIN_SCORE)
-    .sort((a, b) => b.score - a.score);
+    .sort((a, b) => {
+      const scoreDiff = b.score - a.score;
+      if (scoreDiff !== 0) return scoreDiff;
+
+      const aFirstSeen = new Date(a.job.first_seen || a.job.posted || 0).getTime() || 0;
+      const bFirstSeen = new Date(b.job.first_seen || b.job.posted || 0).getTime() || 0;
+      return bFirstSeen - aFirstSeen;
+    });
 
   const fresh = scored.filter((item) => !sentJobs.has(item.job.id));
   const finalJobs = fresh.slice(0, CONFIG.MAX_JOBS_PER_USER);
   let sentCount = 0;
 
   console.log(
-    `${user.email || user.id}: ${matched.length} matched, ${scored.length} quality, ${fresh.length} fresh`,
+    `${user.email || user.id}: raw=${jobs.length}, unique=${uniqueJobs.length}, freshActive=${freshActive.length}, locationEligible=${locationEligible.length}, matched=${matched.length}, opportunity=${scored.length}, unsent=${fresh.length}`,
   );
 
   for (const item of finalJobs) {
     try {
       await sendJob(user, item.job, item.score, item.details);
-      await markJobSent(user.id, item.job.id);
       sentCount++;
       await sleep(1200);
     } catch (err) {
@@ -1892,7 +1979,7 @@ async function runForUser(user, jobs) {
 
 📦 Raw: ${jobs.length} jobs from ${CONFIG.SOURCE_COUNT} sources
 🎯 Matched your stack: ${matched.length}
-⭐ Quality jobs: ${scored.length}
+⭐ Opportunity jobs: ${scored.length}
 🆕 Sent today: ${sentCount}`;
 
   await sendTelegram(user.telegram_chat_id, summary);
@@ -1914,13 +2001,13 @@ async function run() {
   }
 
   const allJobs = await fetchAllJobs(users);
-  await saveToJobCache(allJobs);
+  const cachedJobs = await saveToJobCache(allJobs);
   console.log(`Raw jobs: ${allJobs.length}`);
 
   let totalSent = 0;
 
   for (const user of users) {
-    totalSent += await runForUser(user, allJobs);
+    totalSent += await runForUser(user, cachedJobs || allJobs);
   }
 
   console.log(`\nComplete. Sent ${totalSent} jobs across ${users.length} users.\n`);

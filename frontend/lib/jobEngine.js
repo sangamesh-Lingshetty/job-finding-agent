@@ -10,7 +10,7 @@ const CONFIG = {
   MAX_JOB_AGE_DAYS: 7,
   MAX_FIRST_SEEN_AGE_DAYS: 7,
   ACTIVE_CACHE_WINDOW_HOURS: 36,
-  MIN_SCORE: 70,
+  MIN_SCORE: 60,
   SOURCE_COUNT: 12,
   SENT_JOB_TTL_DAYS: 90,
   CLASSIFICATION_VERSION: 1,
@@ -277,7 +277,12 @@ const CONFIG = {
     ],
     "Frontend Engineer": ["frontend", "front end", "react", "javascript"],
     "DevOps / SRE": ["devops", "sre", "cloud", "infrastructure", "platform"],
+    "Platform Engineer": ["platform", "infrastructure", "devops", "sre", "kubernetes"],
+    "Cloud Engineer": ["cloud", "aws", "gcp", "azure", "infrastructure", "devops"],
     "Data Engineer": ["data engineer", "etl", "pipeline", "sql", "python"],
+    "AI / ML Engineer": ["ai", "ml", "machine learning", "llm", "python", "software engineer"],
+    "QA / SDET": ["qa", "sdet", "quality assurance", "test automation", "automation engineer"],
+    "Security Engineer": ["security", "application security", "cloud security", "devsecops"],
     "Mobile Developer": ["mobile", "react native", "android", "ios"],
     "Software Engineer": ["software engineer", "software developer", "engineer"],
     "Embedded Engineer": [
@@ -411,7 +416,12 @@ const CONFIG = {
     ],
     "Frontend Engineer": ["react", "next.js", "typescript", "javascript", "css"],
     "DevOps / SRE": ["aws", "cloud", "kubernetes", "docker", "terraform", "ci cd"],
+    "Platform Engineer": ["kubernetes", "docker", "terraform", "aws", "gcp", "ci cd", "helm"],
+    "Cloud Engineer": ["aws", "gcp", "azure", "terraform", "kubernetes", "docker"],
     "Data Engineer": ["python", "sql", "etl", "pipeline", "spark", "airflow"],
+    "AI / ML Engineer": ["python", "llm", "machine learning", "ai", "ml", "openai", "pytorch"],
+    "QA / SDET": ["qa", "sdet", "test automation", "selenium", "playwright", "api testing"],
+    "Security Engineer": ["security", "appsec", "cloud security", "devsecops", "iam", "kubernetes"],
     "Mobile Developer": ["react native", "android", "ios", "flutter", "swift", "kotlin"],
     "Software Engineer": ["javascript", "typescript", "python", "java", "api", "sql"],
     "Embedded Engineer": [
@@ -629,6 +639,21 @@ const CONFIG = {
       "infrastructure engineer",
       "cloud engineer",
     ],
+    ai: [
+      "ai engineer",
+      "ml engineer",
+      "machine learning engineer",
+      "llm engineer",
+      "applied ai",
+      "applied machine learning",
+    ],
+    security: [
+      "security engineer",
+      "application security",
+      "appsec",
+      "cloud security",
+      "devsecops",
+    ],
     data: ["data engineer", "etl", "analytics engineer", "pipeline engineer"],
     qa: ["qa engineer", "quality assurance", "sdet", "automation engineer", "test engineer"],
     mobile: ["mobile", "android", "ios", "react native", "flutter", "swift", "kotlin"],
@@ -654,8 +679,13 @@ const CONFIG = {
     "Frontend Engineer": ["frontend", "fullstack", "software"],
     "DevOps / SRE": ["devops"],
     "DevOps Engineer": ["devops"],
+    "Platform Engineer": ["devops", "software"],
+    "Cloud Engineer": ["devops", "software"],
     SRE: ["devops"],
     "Data Engineer": ["data", "software"],
+    "AI / ML Engineer": ["ai", "software", "data"],
+    "QA / SDET": ["qa", "software"],
+    "Security Engineer": ["security", "devops", "software"],
     "Mobile Developer": ["mobile"],
     "Software Engineer": ["software", "backend", "frontend", "fullstack", "devops", "data"],
     "Embedded Engineer": ["embedded", "firmware", "iot"],
@@ -663,6 +693,7 @@ const CONFIG = {
     "FPGA Engineer": ["fpga", "hardware", "embedded"],
     "Hardware Engineer": ["hardware", "fpga", "iot"],
     "IoT Engineer": ["iot", "embedded", "firmware", "hardware"],
+    "Data Center Engineer": ["hardware", "devops", "software"],
   },
 
   REJECT_ROLE_FAMILIES: [
@@ -811,11 +842,32 @@ function isIndiaBasedUser(user) {
 }
 
 function isIndiaEligibleJob(job) {
+  const titleText = normalizeTerm(job.title || "");
   const locationText = normalizeTerm(job.location || "");
   const descriptionText = normalizeTerm(job.description || "");
   const fullText = normalizeTerm(`${job.location || ""} ${job.description || ""}`);
+  const timezoneExcludePatterns = [
+    "est timezone",
+    "edt timezone",
+    "pst timezone",
+    "pdt timezone",
+    "cst timezone",
+    "cdt timezone",
+    "mst timezone",
+    "mdt timezone",
+    "us timezone",
+    "usa timezone",
+    "united states timezone",
+    "north america timezone",
+    "americas timezone",
+    "europe timezone",
+    "europe uk timezone",
+    "uk timezone",
+    "emea timezone",
+  ];
 
   if (
+    hasAnyTerm(titleText, timezoneExcludePatterns) ||
     CONFIG.LOCATION_RULES.INDIA_LOCATION_EXCLUDE_PATTERNS.some((term) =>
       includesTerm(locationText, term),
     ) ||
@@ -902,9 +954,16 @@ function getFreshnessBucket(job) {
   const age = getAgeDays(job.first_seen || job.posted || job.cached_at);
 
   if (age === null) return "unknown";
+  if (age <= 0.25) return "very_high";
   if (age <= 3) return "high";
   if (age <= 7) return "medium";
   return "hidden";
+}
+
+function isDirectAtsJob(job) {
+  return ["greenhouse", "ashby", "lever", "workable"].includes(
+    normalizeTerm(job.source || ""),
+  );
 }
 
 function getRoleFamilyScores(job) {
@@ -949,6 +1008,11 @@ function classifyJob(job) {
     skills: extractJobSkills(job),
     remote_scope: classifyRemoteScope(job),
   };
+}
+
+function isClearlyRejectedRole(job) {
+  const classification = classifyJob(job);
+  return CONFIG.REJECT_ROLE_FAMILIES.includes(classification.role);
 }
 
 function classifyLevel(job) {
@@ -1058,10 +1122,10 @@ function isRoleEligibleForUser(job, user) {
   }
 
   if (classification.role === "unknown") {
-    return false;
+    return true;
   }
 
-  return allowed.includes(classification.role);
+  return allowed.includes(classification.role) || classification.role === "software";
 }
 
 function extractSalary(salaryText = "") {
@@ -1085,7 +1149,7 @@ function matchesJobForUser(job, user) {
     return false;
   }
 
-  if (!isRoleEligibleForUser(job, user)) {
+  if (isClearlyRejectedRole(job)) {
     return false;
   }
 
@@ -1105,6 +1169,7 @@ function scoreJobForUser(job, user) {
   if (allowedRoles[0] === classification.role) roleScore = 50;
   else if (allowedRoles.includes(classification.role)) roleScore = 42;
   else if (classification.role === "software") roleScore = 32;
+  else if (classification.role === "unknown") roleScore = 18;
 
   let weightedSkillHits = 0;
   const matchedStackTerms = [];
@@ -1142,6 +1207,7 @@ function scoreJobForUser(job, user) {
   let freshnessBonus = 0;
   const freshness = getFreshnessBucket(job);
   if (freshness === "high") freshnessBonus = 5;
+  else if (freshness === "very_high") freshnessBonus = 8;
   else if (freshness === "medium") freshnessBonus = 2;
 
   const penalty =
@@ -1155,6 +1221,65 @@ function scoreJobForUser(job, user) {
   }
 
   return Math.max(0, Math.min(100, roleScore + skillScore + locationScore + freshnessBonus - penalty));
+}
+
+function scoreOpportunityForUser(job, user) {
+  const text = getJobText(job);
+  const title = normalizeTerm(job.title);
+  const stackTerms = getStackTerms(user);
+  const roleTerms = getRoleTerms(user.job_role);
+  const classification = classifyJob(job);
+  const allowedRoles = getAllowedRoleFamilies(user);
+
+  if (!isFreshActiveJob(job) || !isLocationEligibleForUser(job, user)) {
+    return 0;
+  }
+
+  if (
+    CONFIG.BLOCKLIST.some((blocked) => includesTerm(text, blocked)) ||
+    isClearlyRejectedRole(job)
+  ) {
+    return 0;
+  }
+
+  const titleSkillHits = stackTerms.filter((term) => includesTerm(title, term));
+  const textSkillHits = stackTerms.filter((term) => includesTerm(text, term));
+  const skillScore = Math.min(
+    25,
+    titleSkillHits.length * 8 + textSkillHits.length * 4,
+  );
+
+  let roleScore = 0;
+  if (allowedRoles[0] === classification.role) roleScore = 20;
+  else if (allowedRoles.includes(classification.role)) roleScore = 17;
+  else if (classification.role === "software") roleScore = 14;
+  else if (classification.role === "unknown") {
+    const hasRoleTerm =
+      roleTerms.some((term) => includesTerm(title, term)) ||
+      roleTerms.some((term) => includesTerm(text, term));
+    roleScore = hasRoleTerm || skillScore >= 12 ? 12 : 6;
+  }
+
+  let locationScore = 12;
+  if (isIndiaBasedUser(user) && isIndiaEligibleJob(job)) locationScore = 20;
+  else if (classification.remote_scope === "worldwide" || classification.remote_scope === "india") {
+    locationScore = 20;
+  } else if (classification.remote_scope === "apac" || classification.remote_scope === "remote") {
+    locationScore = 16;
+  }
+
+  const freshness = getFreshnessBucket(job);
+  let freshnessScore = 0;
+  if (freshness === "very_high") freshnessScore = 20;
+  else if (freshness === "high") freshnessScore = 16;
+  else if (freshness === "medium") freshnessScore = 8;
+  else if (freshness === "unknown") freshnessScore = 6;
+
+  const sourceScore = isDirectAtsJob(job) ? 15 : 7;
+  const baseScore =
+    roleScore + skillScore + locationScore + freshnessScore + sourceScore;
+
+  return Math.max(0, Math.min(100, baseScore));
 }
 
 function getMatchDetails(job, user) {
@@ -1173,12 +1298,21 @@ function getMatchDetails(job, user) {
     ...CONFIG.REMOTE_KEYWORDS.filter((term) => includesTerm(location, term)),
     ...userLocations.filter((term) => includesTerm(location, term)),
   ];
+  const opportunity = [];
+  const freshness = getFreshnessBucket(job);
+
+  if (freshness === "very_high") opportunity.push("seen by NextOffer today");
+  else if (freshness === "high") opportunity.push("fresh in cache");
+
+  if (isDirectAtsJob(job)) opportunity.push("direct ats");
+  if (isLocationEligibleForUser(job, user)) opportunity.push("location eligible");
 
   return {
     keywords: uniqueTerms(stackMatches).slice(0, 8),
     role: uniqueTerms([classifyJob(job).role, ...roleMatches]).slice(0, 6),
     title: uniqueTerms(titleMatches).slice(0, 6),
     location: uniqueTerms(locationMatches).slice(0, 4),
+    opportunity: uniqueTerms(opportunity).slice(0, 4),
   };
 }
 
@@ -1199,6 +1333,10 @@ function formatMatchDetails(details) {
 
   if (details.location.length) {
     parts.push(`location: ${details.location.join(", ")}`);
+  }
+
+  if (details.opportunity?.length) {
+    parts.push(`opportunity: ${details.opportunity.join(", ")}`);
   }
 
   return parts.length ? parts.join("\n") : "profile fit";
@@ -1247,6 +1385,7 @@ module.exports = {
   dedupeJobs,
   matchesJobForUser,
   scoreJobForUser,
+  scoreOpportunityForUser,
   getMatchDetails,
   formatMatchDetails,
   extractSalary,
@@ -1261,6 +1400,7 @@ module.exports = {
   classifyRemoteScope,
   extractJobSkills,
   isRoleEligibleForUser,
+  isDirectAtsJob,
   enrichJobForCache,
   safeText,
   matchesForPreview,

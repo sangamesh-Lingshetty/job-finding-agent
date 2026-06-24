@@ -7,11 +7,12 @@ const {
   formatMatchDetails,
   isFreshActiveJob,
   matchesForPreview,
-  scoreJobForUser,
+  scoreOpportunityForUser,
 } = require("../../lib/jobEngine");
 const { fetchAllJobs } = require("../../lib/jobSources");
 
 const PREVIEW_JOB_LIMIT = 15;
+const PREVIEW_CACHE_SCAN_LIMIT = 2500;
 
 function supabaseHeaders(prefer) {
   return {
@@ -143,7 +144,25 @@ async function saveToJobCache(jobs) {
     }
   }
 
-  return unique;
+  await markStaleCachedJobs();
+
+  return rows;
+}
+
+async function markStaleCachedJobs() {
+  const cutoff = new Date(
+    Date.now() - CONFIG.ACTIVE_CACHE_WINDOW_HOURS * 60 * 60 * 1000,
+  ).toISOString();
+
+  try {
+    await supabaseRequest(`job_cache?last_seen=lt.${encodeURIComponent(cutoff)}`, {
+      method: "PATCH",
+      prefer: "return=minimal",
+      body: JSON.stringify({ status: "stale" }),
+    });
+  } catch (err) {
+    console.error("Preview cache stale marking failed:", err.message);
+  }
 }
 
 async function getCachedJobs(ids) {
@@ -207,7 +226,7 @@ export default async function handler(req, res) {
     jobs = await supabaseRequest(
       `job_cache?status=eq.active&last_seen=gte.${encodeURIComponent(
         activeCutoff,
-      )}&select=id,title,company,location,salary,url,source,description,posted,cached_at,first_seen,last_seen,status,role,level,skills,remote_scope,confidence,classification_version&order=first_seen.desc&limit=1000`,
+      )}&select=id,title,company,location,salary,url,source,description,posted,cached_at,first_seen,last_seen,status,role,level,skills,remote_scope,confidence,classification_version&order=first_seen.desc&limit=${PREVIEW_CACHE_SCAN_LIMIT}`,
     );
   } catch (err) {
     console.error("Fresh cache load failed:", err.message);
@@ -241,7 +260,7 @@ export default async function handler(req, res) {
   const matched = unique.filter((job) => matchesForPreview(job, user));
   const scored = matched
     .map((job) => ({
-      score: scoreJobForUser(job, user),
+      score: scoreOpportunityForUser(job, user),
       matched: formatMatchDetails(getMatchDetails(job, user)),
       title: job.title,
       company: job.company,

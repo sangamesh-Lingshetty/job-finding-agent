@@ -103,7 +103,7 @@ const CONFIG = {
   MAX_JOB_AGE_DAYS: 7,
   MAX_FIRST_SEEN_AGE_DAYS: 7,
   ACTIVE_CACHE_WINDOW_HOURS: 36,
-  MIN_SCORE: 70,
+  MIN_SCORE: 60,
   SOURCE_COUNT: 12,
   SENT_JOB_TTL_DAYS: 90,
 
@@ -1010,18 +1010,20 @@ async function sendTelegram(chatId, message, extraPayload = {}) {
 }
 
 async function sendJob(user, job, score, details) {
+  const sentJob = await createSentJob(user.id, job.id);
   const salary = job.salary && job.salary !== "-" ? job.salary : "Not listed";
   const experience = extractExperience(job);
   const matched = formatMatchDetails(details);
-  const hoursAgo = job.posted
-    ? Math.round((Date.now() - new Date(job.posted)) / (1000 * 60 * 60))
+  const freshTime = job.first_seen || job.cached_at || job.posted;
+  const hoursAgo = freshTime
+    ? Math.round((Date.now() - new Date(freshTime)) / (1000 * 60 * 60))
     : null;
 
   const freshnessLine =
     hoursAgo !== null && hoursAgo <= 6
-      ? `⚡ <b>Posted ${hoursAgo}h ago — you are early</b>\n\n`
+      ? `⚡ <b>Seen by NextOffer ${hoursAgo}h ago — apply early</b>\n\n`
       : hoursAgo !== null && hoursAgo <= 24
-        ? `🕐 Posted ${hoursAgo}h ago\n\n`
+        ? `🕐 Seen by NextOffer ${hoursAgo}h ago\n\n`
         : "";
 
   const message = `${freshnessLine}💼 <b>${escapeHtml(job.title)}</b>
@@ -1029,22 +1031,35 @@ async function sendJob(user, job, score, details) {
 📍 ${escapeHtml(job.location || "Remote")}
 💰 ${escapeHtml(salary)}
 🧠 ${escapeHtml(experience)}
-⭐ Match: ${score} · via ${escapeHtml(job.source)}
+⭐ Opportunity: ${score} · via ${escapeHtml(job.source)}
 
 🎯 Why matched: ${escapeHtml(matched)}
 
 🔗 <a href="${escapeHtml(job.url)}">Apply directly →</a>`;
 
-  await sendTelegram(user.telegram_chat_id || user.chat_id, message, {
-    reply_markup: JSON.stringify({
-      inline_keyboard: [
-        [
-          { text: "✅ Applied", callback_data: `applied::${job.id}` },
-          { text: "⏭ Skip", callback_data: `skipped::${job.id}` },
+  try {
+    await sendTelegram(user.telegram_chat_id || user.chat_id, message, {
+      reply_markup: JSON.stringify({
+        inline_keyboard: [
+          [
+            { text: "✅ Applied", callback_data: `a:${sentJob.id}` },
+            { text: "⏭ Skip", callback_data: `s:${sentJob.id}` },
+          ],
         ],
-      ],
-    }),
-  });
+      }),
+    });
+  } catch (err) {
+    try {
+      await deleteSentJob(sentJob.id);
+    } catch (deleteErr) {
+      console.error(
+        `Could not rollback sent job ${sentJob.id}:`,
+        deleteErr.message,
+      );
+    }
+
+    throw err;
+  }
 }
 
 async function supabaseRequest(path, options = {}) {
@@ -1073,16 +1088,26 @@ async function getSentJobIds(userId) {
   return new Set(rows.map((row) => row.job_id));
 }
 
-async function markJobSent(userId, jobId) {
-  try {
-    await supabaseRequest("sent_jobs", {
-      method: "POST",
-      prefer: "return=minimal",
-      body: JSON.stringify({ user_id: userId, job_id: jobId }),
-    });
-  } catch (err) {
-    console.error(`Could not save sent job ${jobId}:`, err.message);
+async function createSentJob(userId, jobId) {
+  const rows = await supabaseRequest("sent_jobs?select=id,job_id", {
+    method: "POST",
+    prefer: "return=representation",
+    body: JSON.stringify({ user_id: userId, job_id: jobId, status: "sent" }),
+  });
+  const sentJob = Array.isArray(rows) ? rows[0] : null;
+
+  if (!sentJob?.id) {
+    throw new Error(`Could not create sent job row for ${jobId}.`);
   }
+
+  return sentJob;
+}
+
+async function deleteSentJob(sentJobId) {
+  await supabaseRequest(`sent_jobs?id=eq.${encodeURIComponent(sentJobId)}`, {
+    method: "DELETE",
+    prefer: "return=minimal",
+  });
 }
 
 async function readJsonResponse(response, sourceName) {
@@ -1630,14 +1655,18 @@ async function fetchAllJobs(users = []) {
 
 async function runFirstJobsForUser(user, chatId) {
   const allJobs = await fetchAllJobs([user]);
-  const unique = dedupeJobs(allJobs).filter(recruiterEngine.isFreshActiveJob);
+  const now = new Date().toISOString();
+  const enrichedJobs = allJobs.map((job) =>
+    recruiterEngine.enrichJobForCache(job, now),
+  );
+  const unique = dedupeJobs(enrichedJobs).filter(recruiterEngine.isFreshActiveJob);
   const matched = unique.filter((job) =>
     recruiterEngine.matchesJobForUser(job, user),
   );
   const scored = matched
     .map((job) => ({
       job,
-      score: recruiterEngine.scoreJobForUser(job, user),
+      score: recruiterEngine.scoreOpportunityForUser(job, user),
       details: recruiterEngine.getMatchDetails(job, user),
     }))
     .filter((item) => item.score >= CONFIG.MIN_SCORE)
@@ -1658,7 +1687,6 @@ async function runFirstJobsForUser(user, chatId) {
   for (const item of toSend) {
     try {
       await sendJob(user, item.job, item.score, item.details);
-      await markJobSent(user.id, item.job.id);
       sent++;
       await sleep(3000);
     } catch (err) {
@@ -1699,9 +1727,12 @@ export default async function handler(req, res) {
       const callbackId = callbackQuery.id;
       const data = callbackQuery.data || "";
       const chatId = String(callbackQuery.from?.id || "");
-      const [status, jobId] = data.split("::");
+      const match = String(data).match(/^([as]):(.+)$/);
+      const action = match?.[1] || "";
+      const sentJobId = match?.[2] || "";
+      const status = action === "a" ? "applied" : action === "s" ? "skipped" : "";
 
-      if (!["applied", "skipped"].includes(status) || !jobId) {
+      if (!status || !sentJobId) {
         if (callbackId) {
           await answerCallbackQuery(callbackId, "Invalid");
         }
@@ -1730,7 +1761,7 @@ export default async function handler(req, res) {
       const updateResponse = await fetch(
         `${url}/rest/v1/sent_jobs?user_id=eq.${encodeURIComponent(
           userId,
-        )}&job_id=eq.${encodeURIComponent(jobId)}`,
+        )}&id=eq.${encodeURIComponent(sentJobId)}`,
         {
           method: "PATCH",
           headers: supabaseHeaders(key, "return=minimal"),

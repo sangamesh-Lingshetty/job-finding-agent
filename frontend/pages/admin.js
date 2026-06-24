@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { ROLE_OPTIONS } from "../lib/roleOptions";
 
 const emptyEdit = {
   name: "",
@@ -404,13 +405,11 @@ export default function AdminUsers() {
             <label>
               Role
               <select name="job_role" value={editForm.job_role} onChange={updateEdit}>
-                <option value="Backend Engineer">Backend Engineer</option>
-                <option value="Full Stack Engineer">Full Stack Engineer</option>
-                <option value="Frontend Engineer">Frontend Engineer</option>
-                <option value="DevOps / SRE">DevOps / SRE</option>
-                <option value="Data Engineer">Data Engineer</option>
-                <option value="Mobile Developer">Mobile Developer</option>
-                <option value="Software Engineer">Software Engineer</option>
+                {ROLE_OPTIONS.map((role) => (
+                  <option key={role} value={role}>
+                    {role}
+                  </option>
+                ))}
               </select>
             </label>
             <label>

@@ -489,17 +489,71 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="founder">
-          <div className="founder-card">
-            <div className="avatar">S</div>
-            <div>
-              <p className="section-kicker">Built by San in Bengaluru</p>
-              <h2>I built this because job searching started feeling like a second job.</h2>
-              <p>
-                NextOffer is for developers who want fewer tabs and better
-                applications. It does not try to show every job. It tries to
-                show the ones worth your time.
-              </p>
+        <section className="founder" id="founder">
+          <div className="founder-inner">
+            <div className="founder-card">
+              <div className="founder-avatar" aria-label="Sangamesh profile">
+                S
+              </div>
+
+              <div className="founder-content">
+                <p className="section-kicker">Built by San in Bengaluru</p>
+                <div className="founder-name">Sangamesh (San)</div>
+                <div className="founder-meta">
+                  <span>Backend Engineer</span>
+                  <span>Bengaluru, India</span>
+                </div>
+
+                <div className="founder-links" aria-label="Founder links">
+                  <a
+                    href="https://x.com/SanguLingshetty"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    X @SanguLingshetty
+                  </a>
+                  <a
+                    href="https://linkedin.com/in/sangamesh-lingshetty-5a6647279"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href="https://sangamesh.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Portfolio
+                  </a>
+                </div>
+
+                <blockquote className="founder-story">
+                  "Applied to 50+ jobs on LinkedIn. Got 2 replies. Both
+                  rejections. So I built this instead."
+                </blockquote>
+
+                <p className="founder-note">
+                  Backend Engineer at Aquera. Node.js, AWS, and LLM APIs.
+                  Also building DeepLock and GetQuest. NextOffer is the tool I
+                  needed and could not find.
+                </p>
+              </div>
+            </div>
+
+            <div className="founder-stats" aria-label="Founder proof points">
+              <div>
+                <strong>1,610</strong>
+                <span>LinkedIn followers</span>
+              </div>
+              <div>
+                <strong>9,500+</strong>
+                <span>jobs scanned daily</span>
+              </div>
+              <div>
+                <strong>287</strong>
+                <span>companies monitored</span>
+              </div>
             </div>
           </div>
         </section>
@@ -913,8 +967,7 @@ export default function Home() {
           margin-bottom: 28px;
         }
 
-        .section-heading h2,
-        .founder-card h2 {
+        .section-heading h2 {
           margin-bottom: 10px;
           font-size: clamp(2rem, 4vw, 3.5rem);
           line-height: 1.05;
@@ -1073,7 +1126,6 @@ export default function Home() {
         .salary,
         .why,
         .preview-cta p,
-        .founder-card p,
         details p,
         footer span {
           color: #647383;
@@ -1137,25 +1189,146 @@ export default function Home() {
           line-height: 1.6;
         }
 
-        .founder-card {
-          display: grid;
-          grid-template-columns: auto 1fr;
-          gap: 22px;
-          align-items: start;
-          padding: 28px;
-          background: #f8fbfd;
+        .founder-inner {
+          width: min(720px, 100%);
+          margin: 0 auto;
         }
 
-        .avatar {
+        .founder-card {
+          display: flex;
+          gap: 20px;
+          align-items: flex-start;
+          padding: 28px;
+          background: #ffffff;
+        }
+
+        .founder-avatar {
           display: grid;
-          width: 56px;
-          height: 56px;
+          width: 62px;
+          height: 62px;
+          flex: 0 0 62px;
           place-items: center;
+          border: 1px solid #b9ead4;
           border-radius: 50%;
-          background: #0f8f5f;
-          color: #ffffff;
+          background: #effcf5;
+          color: #0f8f5f;
           font-size: 1.35rem;
           font-weight: 900;
+        }
+
+        .founder-content {
+          min-width: 0;
+        }
+
+        .founder-card .section-kicker {
+          margin-bottom: 10px;
+          color: #0f8f5f;
+        }
+
+        .founder-name {
+          margin-bottom: 4px;
+          color: #101418;
+          font-size: 1.15rem;
+          font-weight: 900;
+        }
+
+        .founder-meta,
+        .founder-links {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+        }
+
+        .founder-meta {
+          gap: 8px;
+          margin-bottom: 14px;
+          color: #647383;
+          font-size: 0.9rem;
+          font-weight: 800;
+        }
+
+        .founder-meta span + span::before {
+          content: "";
+          display: inline-block;
+          width: 4px;
+          height: 4px;
+          margin: 0 8px 2px 0;
+          border-radius: 50%;
+          background: #b8c4d0;
+        }
+
+        .founder-links {
+          gap: 8px;
+          margin-bottom: 16px;
+        }
+
+        .founder-links a {
+          display: inline-flex;
+          min-height: 32px;
+          align-items: center;
+          justify-content: center;
+          padding: 0 10px;
+          border: 1px solid #dfe7ef;
+          border-radius: 8px;
+          background: #f8fbfd;
+          color: #273849;
+          font-size: 0.78rem;
+          font-weight: 900;
+          text-decoration: none;
+        }
+
+        .founder-links a:hover {
+          border-color: #b9ead4;
+          color: #0f8f5f;
+        }
+
+        .founder-story {
+          margin: 0 0 14px;
+          padding: 14px 16px;
+          border-left: 3px solid #0f8f5f;
+          border-radius: 8px;
+          background: #f2fff8;
+          color: #142016;
+          font-size: 0.98rem;
+          font-style: italic;
+          font-weight: 800;
+          line-height: 1.65;
+        }
+
+        .founder-note {
+          margin: 0;
+          color: #647383;
+          font-size: 0.9rem;
+          line-height: 1.65;
+        }
+
+        .founder-stats {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+          margin-top: 14px;
+        }
+
+        .founder-stats div {
+          display: grid;
+          gap: 4px;
+          padding: 14px 16px;
+          border: 1px solid #dfe7ef;
+          border-radius: 8px;
+          background: #ffffff;
+          text-align: center;
+        }
+
+        .founder-stats strong {
+          color: #101418;
+          font-size: 1.25rem;
+          line-height: 1.1;
+        }
+
+        .founder-stats span {
+          color: #647383;
+          font-size: 0.78rem;
+          font-weight: 800;
         }
 
         .faq-list {
@@ -1263,6 +1436,14 @@ export default function Home() {
           .preview-cta {
             align-items: stretch;
             flex-direction: column;
+          }
+
+          .founder-card {
+            flex-direction: column;
+          }
+
+          .founder-stats {
+            grid-template-columns: 1fr;
           }
         }
 

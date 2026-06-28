@@ -842,10 +842,45 @@ export default function Home() {
         </section>
       </main>
 
-      <footer>
-        <strong>NextOffer</strong>
-        <span>Direct company job opportunities for developers.</span>
-        <a href="#top">Back to top</a>
+      <footer className="site-footer">
+        <div className="footer-brand">
+          <a className="footer-logo" href="#top" aria-label="NextOffer home">
+            <img src="/nextoffer-icon.svg" alt="" />
+            <strong>NextOffer</strong>
+          </a>
+          <p>Fresh jobs you are actually qualified for, before the crowd.</p>
+        </div>
+
+        <div className="footer-links" aria-label="Footer links">
+          <a href="#preview">Preview Jobs</a>
+          <a href="#signup">Start Free</a>
+          <a href="mailto:hello@nextoffer.dev">Contact</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="https://x.com/SanguLingshetty" target="_blank" rel="noopener noreferrer">
+            X
+          </a>
+          <a
+            href="https://linkedin.com/in/sangamesh-lingshetty-5a6647279"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a href="https://sangamesh.vercel.app" target="_blank" rel="noopener noreferrer">
+            Portfolio
+          </a>
+          <a href="#top">Back to top</a>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© 2026 NextOffer</span>
+          <p>
+            We use lightweight product analytics and feedback to understand what
+            is useful, fix confusing flows, and improve matching quality. See the
+            privacy policy for details.
+          </p>
+        </div>
       </footer>
 
       {!feedbackDone ? (
@@ -1639,17 +1674,72 @@ export default function Home() {
           overflow-wrap: anywhere;
         }
 
-        footer {
+        .site-footer {
           justify-content: center;
-          padding: 34px 16px;
+          padding: 34px min(5vw, 56px);
           border-top: 1px solid #e8edf2;
           color: #101418;
         }
 
-        footer a {
+        .site-footer {
+          display: grid;
+          gap: 22px;
+          background: #f8fbfd;
+        }
+
+        .footer-brand,
+        .footer-bottom {
+          width: min(1120px, 100%);
+          margin: 0 auto;
+        }
+
+        .footer-logo {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          color: #101418;
+          text-decoration: none;
+        }
+
+        .footer-logo img {
+          width: 30px;
+          height: 30px;
+          border-radius: 8px;
+        }
+
+        .footer-brand p,
+        .footer-bottom p {
+          max-width: 760px;
+          margin: 10px 0 0;
+          color: #647383;
+          line-height: 1.6;
+        }
+
+        .footer-links {
+          width: min(1120px, 100%);
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px 16px;
+          margin: 0 auto;
+        }
+
+        .footer-links a,
+        .site-footer a {
           color: #0f8f5f;
           font-weight: 900;
           text-decoration: none;
+        }
+
+        .footer-bottom {
+          display: grid;
+          gap: 6px;
+          padding-top: 18px;
+          border-top: 1px solid #e1e8ef;
+        }
+
+        .footer-bottom span {
+          color: #101418;
+          font-weight: 900;
         }
 
         .feedback-widget {

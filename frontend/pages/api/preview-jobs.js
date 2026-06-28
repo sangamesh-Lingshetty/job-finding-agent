@@ -4,6 +4,7 @@ const {
   dedupeJobs,
   enrichJobForCache,
   getMatchDetails,
+  getExperienceFit,
   formatMatchDetails,
   isFreshActiveJob,
   matchesForPreview,
@@ -202,7 +203,12 @@ export default async function handler(req, res) {
     });
   }
 
-  const { job_role: jobRole, keywords, location } = req.body || {};
+  const {
+    job_role: jobRole,
+    keywords,
+    location,
+    experience_level: experienceLevel,
+  } = req.body || {};
 
   if (!jobRole) {
     return res.status(400).json({ error: "job_role required" });
@@ -213,6 +219,7 @@ export default async function handler(req, res) {
     job_role: String(jobRole).slice(0, 100),
     keywords: String(keywords || "").slice(0, 200),
     location: String(location || "Remote worldwide").slice(0, 100),
+    experience_level: String(experienceLevel || "0-2 years").slice(0, 40),
     telegram_chat_id: null,
   };
 
@@ -249,6 +256,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       totalScanned: 0,
       totalRejected: 0,
+      totalExperienceHidden: 0,
       totalMatched: 0,
       jobs: [],
       message: "No jobs are available right now. Try again soon.",
@@ -257,6 +265,8 @@ export default async function handler(req, res) {
 
   const unique = dedupeJobs(jobs).filter(isFreshActiveJob);
   const totalScanned = unique.length;
+  const totalExperienceHidden = unique.filter((job) => getExperienceFit(job, user).hidden)
+    .length;
   const matched = unique.filter((job) => matchesForPreview(job, user));
   const scored = matched
     .map((job) => ({
@@ -280,6 +290,7 @@ export default async function handler(req, res) {
   return res.status(200).json({
     totalScanned,
     totalRejected: Math.max(0, totalScanned - scored.length),
+    totalExperienceHidden,
     totalMatched: scored.length,
     jobs: scored.slice(0, PREVIEW_JOB_LIMIT),
   });

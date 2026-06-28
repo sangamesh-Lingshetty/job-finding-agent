@@ -1951,7 +1951,7 @@ function dedupeJobs(jobs) {
 
 async function getActiveUsers() {
   return supabaseRequest(
-    "users?active=is.true&telegram_chat_id=not.is.null&select=id,name,email,telegram_chat_id,keywords,job_role,location",
+    "users?active=is.true&telegram_chat_id=not.is.null&select=id,name,email,telegram_chat_id,keywords,job_role,experience_level,location",
   );
 }
 
@@ -2203,6 +2203,12 @@ async function runForUser(user, jobs) {
   const locationEligible = freshActive.filter((job) =>
     recruiterEngine.isLocationEligibleForUser(job, user),
   );
+  const experienceHidden = locationEligible.filter((job) =>
+    recruiterEngine.getExperienceFit(job, user).hidden,
+  );
+  const experienceEligible = locationEligible.filter((job) =>
+    recruiterEngine.isExperienceEligibleForUser(job, user),
+  );
   const matched = locationEligible.filter((job) =>
     recruiterEngine.matchesJobForUser(job, user),
   );
@@ -2227,7 +2233,7 @@ async function runForUser(user, jobs) {
   let sentCount = 0;
 
   console.log(
-    `${user.email || user.id}: raw=${jobs.length}, unique=${uniqueJobs.length}, freshActive=${freshActive.length}, locationEligible=${locationEligible.length}, matched=${matched.length}, opportunity=${scored.length}, unsent=${fresh.length}`,
+    `${user.email || user.id}: raw=${jobs.length}, unique=${uniqueJobs.length}, freshActive=${freshActive.length}, locationEligible=${locationEligible.length}, experienceHidden=${experienceHidden.length}, experienceEligible=${experienceEligible.length}, matched=${matched.length}, opportunity=${scored.length}, unsent=${fresh.length}`,
   );
 
   for (const item of finalJobs) {

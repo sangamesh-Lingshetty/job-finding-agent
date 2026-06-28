@@ -36,14 +36,15 @@ function validateBody(body) {
   const name = String(body.name || "").trim();
   const email = String(body.email || "").trim().toLowerCase();
   const jobRole = String(body.job_role || "").trim();
+  const experienceLevel = String(body.experience_level || "0-2 years").trim();
   const keywords = parseKeywords(body.keywords);
   const location = String(body.location || "").trim();
 
-  if (!name || !email || !jobRole || !keywords.length || !location) {
+  if (!name || !email || !jobRole || !experienceLevel || !keywords.length || !location) {
     return { error: "All fields are required." };
   }
 
-  return { name, email, jobRole, keywords, location };
+  return { name, email, jobRole, experienceLevel, keywords, location };
 }
 
 function supabaseHeaders(key, prefer) {
@@ -97,6 +98,7 @@ export default async function handler(req, res) {
       name: validated.name,
       email: validated.email,
       job_role: validated.jobRole,
+      experience_level: validated.experienceLevel,
       keywords: validated.keywords,
       location: validated.location,
       ...(alreadyActive ? {} : { signup_token: signupToken }),

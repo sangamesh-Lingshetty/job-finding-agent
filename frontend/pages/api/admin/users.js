@@ -58,6 +58,9 @@ function sanitizeUserBody(body = {}) {
   if ("name" in body) payload.name = String(body.name || "").trim();
   if ("email" in body) payload.email = String(body.email || "").trim().toLowerCase();
   if ("job_role" in body) payload.job_role = String(body.job_role || "").trim();
+  if ("experience_level" in body) {
+    payload.experience_level = String(body.experience_level || "0-2 years").trim();
+  }
   if ("location" in body) payload.location = String(body.location || "").trim();
   if ("keywords" in body) payload.keywords = parseKeywords(body.keywords);
   if ("active" in body) payload.active = Boolean(body.active);
@@ -72,6 +75,7 @@ function safeUser(user) {
     email: user.email || "",
     telegram_connected: Boolean(user.telegram_chat_id),
     job_role: user.job_role || "",
+    experience_level: user.experience_level || "0-2 years",
     keywords: user.keywords || [],
     location: user.location || "",
     active: Boolean(user.active),
@@ -249,7 +253,7 @@ export default async function handler(req, res) {
   try {
     if (req.method === "GET") {
       const users = await supabaseFetch(
-        "users?select=id,name,email,telegram_chat_id,job_role,keywords,location,active,created_at&order=created_at.desc",
+        "users?select=id,name,email,telegram_chat_id,job_role,experience_level,keywords,location,active,created_at&order=created_at.desc",
       );
       const sentJobs = await supabaseFetch(
         "sent_jobs?select=user_id,job_id,status,sent_at&order=sent_at.desc&limit=5000",
@@ -287,7 +291,7 @@ export default async function handler(req, res) {
       const users = await supabaseFetch(
         `users?id=eq.${encodeURIComponent(
           id,
-        )}&select=id,name,email,telegram_chat_id,job_role,keywords,location,active,created_at`,
+        )}&select=id,name,email,telegram_chat_id,job_role,experience_level,keywords,location,active,created_at`,
         {
           method: "PATCH",
           prefer: "return=representation",

@@ -1,10 +1,27 @@
 import { useEffect, useState } from "react";
 import { ROLE_OPTIONS } from "../lib/roleOptions";
 
+const EXPERIENCE_OPTIONS = [
+  "0-2 years",
+  "2-4 years",
+  "4+ years",
+  "Senior / Manager",
+];
+
+const FEEDBACK_OPTIONS = [
+  { rating: 1, emoji: "😕", label: "Off" },
+  { rating: 2, emoji: "😐", label: "Okay" },
+  { rating: 3, emoji: "🙂", label: "Useful" },
+  { rating: 4, emoji: "😍", label: "Loved" },
+];
+
+const FEEDBACK_STORAGE_KEY = "nextoffer_landing_feedback_done";
+
 const initialForm = {
   name: "",
   email: "",
   job_role: "",
+  experience_level: "0-2 years",
   keywords: "",
   location: "Remote worldwide",
 };
@@ -13,6 +30,7 @@ export default function Home() {
   const [pRole, setPRole] = useState("");
   const [pKeywords, setPKeywords] = useState("");
   const [pLocation, setPLocation] = useState("India / Remote");
+  const [pExperience, setPExperience] = useState("0-2 years");
   const [pLoading, setPLoading] = useState(false);
   const [pJobs, setPJobs] = useState([]);
   const [pStats, setPStats] = useState(null);
@@ -26,6 +44,12 @@ export default function Home() {
   const [signupToken, setSignupToken] = useState("");
   const [activationStatus, setActivationStatus] = useState("idle");
   const [copyStatus, setCopyStatus] = useState("");
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [feedbackDone, setFeedbackDone] = useState(false);
+  const [feedbackRating, setFeedbackRating] = useState(0);
+  const [feedbackMessage, setFeedbackMessage] = useState("");
+  const [feedbackStatus, setFeedbackStatus] = useState("");
+  const [feedbackLoading, setFeedbackLoading] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -80,6 +104,23 @@ export default function Home() {
     };
   }, [activationStatus, signupToken]);
 
+  useEffect(() => {
+    const alreadyDone =
+      window.localStorage.getItem(FEEDBACK_STORAGE_KEY) === "true";
+
+    if (alreadyDone) {
+      setFeedbackDone(true);
+      return undefined;
+    }
+
+    const delay = pDone ? 25000 : 120000;
+    const timerId = window.setTimeout(() => {
+      setFeedbackOpen(true);
+    }, delay);
+
+    return () => window.clearTimeout(timerId);
+  }, [pDone]);
+
   function updateField(event) {
     const { name, value } = event.target;
     setForm((current) => ({ ...current, [name]: value }));
@@ -105,6 +146,7 @@ export default function Home() {
           job_role: pRole,
           keywords: pKeywords,
           location: pLocation,
+          experience_level: pExperience,
         }),
       });
       const data = await response.json();
@@ -128,6 +170,7 @@ export default function Home() {
       setPStats({
         scanned: data.totalScanned || 0,
         rejected: data.totalRejected || 0,
+        experienceHidden: data.totalExperienceHidden || 0,
         matched: data.totalMatched || 0,
       });
       setPDone(true);
@@ -218,6 +261,60 @@ export default function Home() {
       setCopyStatus("Copied");
     } catch (_) {
       setCopyStatus("Select and copy the command");
+    }
+  }
+
+  function closeFeedback() {
+    window.localStorage.setItem(FEEDBACK_STORAGE_KEY, "true");
+    setFeedbackDone(true);
+    setFeedbackOpen(false);
+  }
+
+  async function submitFeedback(event) {
+    event.preventDefault();
+
+    if (!feedbackRating && !feedbackMessage.trim()) {
+      setFeedbackStatus("Pick a face or write one line.");
+      return;
+    }
+
+    setFeedbackLoading(true);
+    setFeedbackStatus("");
+
+    try {
+      const response = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          rating: feedbackRating,
+          message: feedbackMessage,
+          context: {
+            role: pRole,
+            keywords: pKeywords,
+            location: pLocation,
+            experienceLevel: pExperience,
+            previewStats: pStats,
+            previewDone: pDone,
+            userAgent: window.navigator.userAgent,
+          },
+        }),
+      });
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        throw new Error(data?.error || "Could not send feedback.");
+      }
+
+      setFeedbackStatus("Thanks. I read every note.");
+      window.localStorage.setItem(FEEDBACK_STORAGE_KEY, "true");
+      window.setTimeout(() => {
+        setFeedbackDone(true);
+        setFeedbackOpen(false);
+      }, 1200);
+    } catch (err) {
+      setFeedbackStatus(err.message);
+    } finally {
+      setFeedbackLoading(false);
     }
   }
 
@@ -386,6 +483,21 @@ export default function Home() {
                 <option value="Europe / Remote">Europe / Remote</option>
               </select>
 
+              <select
+                aria-label="Preview experience"
+                value={pExperience}
+                onChange={(event) => {
+                  setPExperience(event.target.value);
+                  setPError("");
+                }}
+              >
+                {EXPERIENCE_OPTIONS.map((level) => (
+                  <option key={level} value={level}>
+                    {level}
+                  </option>
+                ))}
+              </select>
+
               <button type="button" onClick={handlePreview} disabled={pLoading}>
                 {pLoading ? "Finding..." : "View Jobs"}
               </button>
@@ -398,6 +510,7 @@ export default function Home() {
               <div className="preview-stats">
                 <span>{pStats.scanned.toLocaleString()} active roles checked</span>
                 <span>{pStats.rejected.toLocaleString()} removed</span>
+                <span>{pStats.experienceHidden.toLocaleString()} senior roles hidden</span>
                 <span>{pStats.matched} opportunities found</span>
               </div>
             ) : null}
@@ -640,6 +753,22 @@ export default function Home() {
             </label>
 
             <label>
+              Experience level
+              <select
+                name="experience_level"
+                value={form.experience_level}
+                onChange={updateField}
+                required
+              >
+                {EXPERIENCE_OPTIONS.map((level) => (
+                  <option key={level} value={level}>
+                    {level}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label>
               Tech keywords
               <input
                 name="keywords"
@@ -703,6 +832,67 @@ export default function Home() {
         <span>Direct company job opportunities for developers.</span>
         <a href="#top">Back to top</a>
       </footer>
+
+      {!feedbackDone ? (
+        <aside className={feedbackOpen ? "feedback-widget open" : "feedback-widget"}>
+          {feedbackOpen ? (
+            <form className="feedback-panel" onSubmit={submitFeedback}>
+              <div className="feedback-head">
+                <div>
+                  <strong>How did this feel?</strong>
+                  <span>One quick note helps tune NextOffer.</span>
+                </div>
+                <button type="button" aria-label="Close feedback" onClick={closeFeedback}>
+                  ×
+                </button>
+              </div>
+
+              <div className="feedback-faces" aria-label="Feedback rating">
+                {FEEDBACK_OPTIONS.map((item) => (
+                  <button
+                    key={item.rating}
+                    type="button"
+                    className={feedbackRating === item.rating ? "selected" : ""}
+                    onClick={() => {
+                      setFeedbackRating(item.rating);
+                      setFeedbackStatus("");
+                    }}
+                    aria-label={item.label}
+                  >
+                    <span>{item.emoji}</span>
+                  </button>
+                ))}
+              </div>
+
+              <textarea
+                value={feedbackMessage}
+                onChange={(event) => setFeedbackMessage(event.target.value)}
+                placeholder="Too senior, wrong stack, useful, missing something..."
+                maxLength={1000}
+              />
+
+              <div className="feedback-actions">
+                <button type="button" onClick={closeFeedback}>
+                  Later
+                </button>
+                <button type="submit" disabled={feedbackLoading}>
+                  {feedbackLoading ? "Sending..." : "Send"}
+                </button>
+              </div>
+
+              {feedbackStatus ? <p>{feedbackStatus}</p> : null}
+            </form>
+          ) : (
+            <button
+              className="feedback-tab"
+              type="button"
+              onClick={() => setFeedbackOpen(true)}
+            >
+              Feedback
+            </button>
+          )}
+        </aside>
+      ) : null}
 
       <style jsx>{`
         :global(*) {
@@ -1037,7 +1227,7 @@ export default function Home() {
 
         .preview-form {
           display: grid;
-          grid-template-columns: 1fr 1.2fr 1fr auto;
+          grid-template-columns: 1fr 1.2fr 1fr 1fr auto;
           gap: 10px;
         }
 
@@ -1079,7 +1269,7 @@ export default function Home() {
 
         .preview-stats {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(4, 1fr);
           gap: 10px;
           margin-top: 16px;
         }
@@ -1418,6 +1608,141 @@ export default function Home() {
           text-decoration: none;
         }
 
+        .feedback-widget {
+          position: fixed;
+          right: 18px;
+          bottom: 18px;
+          z-index: 30;
+        }
+
+        .feedback-tab {
+          min-height: 42px;
+          padding: 0 14px;
+          border: 1px solid #cdd9e4;
+          border-radius: 999px;
+          background: #101418;
+          color: #ffffff;
+          box-shadow: 0 14px 34px rgba(18, 28, 38, 0.18);
+          font-size: 0.85rem;
+          font-weight: 900;
+        }
+
+        .feedback-panel {
+          width: min(330px, calc(100vw - 32px));
+          display: grid;
+          gap: 12px;
+          padding: 14px;
+          border: 1px solid #dce6ef;
+          border-radius: 8px;
+          background: #ffffff;
+          box-shadow: 0 22px 58px rgba(18, 28, 38, 0.22);
+        }
+
+        .feedback-head {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 12px;
+        }
+
+        .feedback-head div {
+          display: grid;
+          gap: 4px;
+        }
+
+        .feedback-head strong {
+          color: #101418;
+          font-size: 0.96rem;
+        }
+
+        .feedback-head span,
+        .feedback-panel p {
+          margin: 0;
+          color: #647383;
+          font-size: 0.82rem;
+          line-height: 1.45;
+        }
+
+        .feedback-head button {
+          width: 30px;
+          min-height: 30px;
+          border-radius: 50%;
+          background: #f3f6f9;
+          color: #536273;
+          font-size: 1.2rem;
+          line-height: 1;
+        }
+
+        .feedback-faces {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 8px;
+        }
+
+        .feedback-faces button {
+          min-height: 44px;
+          border: 1px solid #dce6ef;
+          border-radius: 8px;
+          background: #f8fbfd;
+          color: #101418;
+        }
+
+        .feedback-faces button.selected {
+          border-color: #0f8f5f;
+          background: #effcf5;
+          box-shadow: 0 0 0 3px rgba(15, 143, 95, 0.12);
+        }
+
+        .feedback-faces span {
+          font-size: 1.28rem;
+        }
+
+        textarea {
+          width: 100%;
+          min-height: 82px;
+          resize: vertical;
+          padding: 10px 11px;
+          border: 1px solid #ccd8e3;
+          border-radius: 8px;
+          outline: none;
+          color: #101418;
+          font: inherit;
+          line-height: 1.45;
+        }
+
+        textarea:focus {
+          border-color: #0f8f5f;
+          box-shadow: 0 0 0 3px rgba(15, 143, 95, 0.12);
+        }
+
+        .feedback-actions {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+
+        .feedback-actions button {
+          min-height: 40px;
+          border-radius: 8px;
+          font-weight: 900;
+        }
+
+        .feedback-actions button:first-child {
+          border: 1px solid #dce6ef;
+          background: #ffffff;
+          color: #51606f;
+        }
+
+        .feedback-actions button:last-child {
+          background: #0f8f5f;
+          color: #ffffff;
+        }
+
+        .feedback-actions button:disabled {
+          cursor: wait;
+          opacity: 0.7;
+        }
+
         @media (max-width: 900px) {
           .hero,
           .compare-grid,
@@ -1466,6 +1791,11 @@ export default function Home() {
           .preview-stats,
           .telegram-actions {
             grid-template-columns: 1fr;
+          }
+
+          .feedback-widget {
+            right: 12px;
+            bottom: 12px;
           }
         }
       `}</style>

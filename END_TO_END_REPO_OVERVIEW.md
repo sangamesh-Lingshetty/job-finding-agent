@@ -86,6 +86,7 @@ users (
   telegram_chat_id,
   keywords[],
   job_role,
+  experience_level,
   location,
   signup_token,
   active,
@@ -108,6 +109,7 @@ sent_jobs (
 - `name`
 - `email`
 - `job_role`
+- `experience_level`
 - `keywords`
 - `location`
 
@@ -210,6 +212,8 @@ telegram_chat_id is not null
 
 - Applies hard location eligibility rules before scoring.
   India-based users are not sent jobs marked US-only, Europe-only, UK-only, Canada-only, Australia-only, or requiring US work authorization.
+- Applies experience-level eligibility before scoring.
+  For `0-2 years`, obvious senior, staff, principal, manager, director, SDE 2+, Software Engineer 3, and 4+ year roles are hidden. `2+ years` roles are allowed, and `3+ years` roles are allowed only when the stack match is strong.
 - Filters by that user's `keywords[]` and `job_role`.
 - Boosts matches near that user's `location`.
 - Scores jobs by technology fit, remote fit, salary, freshness, and product/startup signals.

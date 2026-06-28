@@ -231,12 +231,16 @@ const CONFIG = {
     python: ["python", "django", "fastapi", "flask"],
     django: ["django", "python", "drf"],
     java: ["java", "spring", "spring boot"],
+    jvaa: ["java"],
+    jav: ["java"],
     go: ["go", "golang"],
     golang: ["go", "golang"],
     aws: ["aws", "amazon web services", "lambda", "ecs", "s3", "cloud"],
     llm: ["llm", "large language model", "ai", "ml", "machine learning", "openai"],
     ai: ["ai", "ml", "machine learning", "llm", "openai"],
     react: ["react", "react.js", "next.js", "frontend"],
+    "express.js": ["express", "node"],
+    expressjs: ["express", "node"],
     "frontend developer": ["frontend", "front end", "react", "javascript"],
     "frontend engineer": ["frontend", "front end", "react", "javascript"],
     nextjs: ["nextjs", "next.js", "react", "full stack"],
@@ -262,6 +266,32 @@ const CONFIG = {
     terraform: ["terraform", "infrastructure as code", "iac", "pulumi"],
     "c++": ["c++", "cpp", "c plus plus"],
     rtos: ["rtos", "freertos", "zephyr", "threadx", "vxworks"],
+    springboot: ["springboot", "spring boot", "spring", "java"],
+    "spring boot": ["springboot", "spring boot", "spring", "java"],
+    springbooot: ["springboot", "spring boot", "spring"],
+    sprinboot: ["springboot", "spring boot", "spring"],
+    "spring bot": ["springboot", "spring boot", "spring"],
+    restapi: ["restapi", "rest api", "api"],
+    "rest api": ["restapi", "rest api", "api"],
+    restapis: ["restapi", "rest api", "api"],
+    "springboot and restapi": [
+      "springboot",
+      "spring boot",
+      "spring",
+      "restapi",
+      "rest api",
+      "api",
+      "java",
+    ],
+    springbootandrestapi: [
+      "springboot",
+      "spring boot",
+      "spring",
+      "restapi",
+      "rest api",
+      "api",
+      "java",
+    ],
   },
 
   ROLE_ALIASES: {
@@ -721,21 +751,38 @@ function safeText(str = "", max = 300) {
 
 function normalizeList(value) {
   if (Array.isArray(value)) {
-    return value.map((item) => String(item).trim()).filter(Boolean);
+    return value.flatMap(normalizeList).filter(Boolean);
   }
 
-  return String(value || "")
-    .split(",")
+  const raw = String(value || "");
+  const primaryParts = raw
+    .split(/[,;\n|]+/)
     .map((item) => item.trim())
     .filter(Boolean);
+  const parts = primaryParts.length ? primaryParts : [raw.trim()].filter(Boolean);
+
+  return parts.flatMap((part) => {
+    const connectorParts = part
+      .split(/\s+(?:and|with)\s+|&|\+/i)
+      .map((item) => item.trim())
+      .filter(Boolean);
+
+    return connectorParts.length > 1 ? [part, ...connectorParts] : [part];
+  });
 }
 
 function normalizeTerm(value = "") {
   return String(value)
     .toLowerCase()
     .replace(/\bu\.s\.a?\.?/g, "us")
-    .replace(/\bnode\s*js\b/g, "nodejs")
-    .replace(/\bnext\s*js\b/g, "nextjs")
+    .replace(/\bnode\s*[-.]?\s*js\b/g, "nodejs")
+    .replace(/\bnext\s*[-.]?\s*js\b/g, "nextjs")
+    .replace(/\bexpress\s*[-.]?\s*js\b/g, "express")
+    .replace(/\bspring\s*[-.]?\s*boot\b/g, "springboot")
+    .replace(/\bspringbo+t\b/g, "springboot")
+    .replace(/\bsprinboot\b/g, "springboot")
+    .replace(/\bspring\s+bot\b/g, "springboot")
+    .replace(/\brest\s*[-.]?\s*api\b/g, "restapi")
     .replace(/[^a-z0-9+#.]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -797,12 +844,16 @@ function getJobText(job) {
 function includesTerm(text, term) {
   const normalized = normalizeTerm(term);
   if (!normalized) return false;
+  const normalizedText = normalizeTerm(text);
+  const escaped = normalized
+    .split(/\s+/)
+    .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("\\s+");
+  const boundaryPattern = new RegExp(
+    `(^|[^a-z0-9+#.])${escaped}($|[^a-z0-9+#.])`,
+  );
 
-  if (normalized.length <= 2) {
-    return new RegExp(`\\b${normalized.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(text);
-  }
-
-  return text.includes(normalized);
+  return boundaryPattern.test(normalizedText);
 }
 
 function hasAnyTerm(text, terms) {
@@ -991,6 +1042,7 @@ function classifyJob(job) {
       role: String(job.role),
       confidence: Number(job.confidence) || 0.5,
       level: job.level || classifyLevel(job),
+      experience_level: job.experience_level || classifyExperienceLevel(job),
       skills: normalizeList(job.skills),
       remote_scope: job.remote_scope || classifyRemoteScope(job),
     };
@@ -1005,6 +1057,7 @@ function classifyJob(job) {
     role,
     confidence,
     level: classifyLevel(job),
+    experience_level: classifyExperienceLevel(job),
     skills: extractJobSkills(job),
     remote_scope: classifyRemoteScope(job),
   };
@@ -1036,6 +1089,281 @@ function classifyLevel(job) {
   }
 
   return "unknown";
+}
+
+function normalizeExperienceLevel(value = "") {
+  const text = normalizeTerm(value);
+
+  if (
+    text.includes("senior") ||
+    text.includes("manager") ||
+    text.includes("lead")
+  ) {
+    return "senior_manager";
+  }
+
+  if (text.includes("4+")) return "4_plus";
+  if (text.includes("4 plus")) return "4_plus";
+  if (text.includes("4 years")) return "4_plus";
+  if (text.includes("2-4")) return "2_4";
+  if (text.includes("2 to 4")) return "2_4";
+  if (text.includes("0-2")) return "0_2";
+  if (text.includes("0 to 2")) return "0_2";
+  if (text.includes("entry") || text.includes("junior")) return "0_2";
+
+  return "0_2";
+}
+
+function getUserExperienceLevel(user = {}) {
+  if (user.experience_level) {
+    return normalizeExperienceLevel(user.experience_level);
+  }
+
+  const years = Number(user.years_experience);
+
+  if (Number.isFinite(years)) {
+    if (years < 2) return "0_2";
+    if (years < 4) return "2_4";
+    return "4_plus";
+  }
+
+  return "0_2";
+}
+
+function extractRequiredYears(job) {
+  const text = normalizeTerm(`${job.title || ""} ${job.description || ""}`);
+  const signals = [];
+  const patterns = [
+    /\b(\d{1,2})\s*\+\s*(?:years|year|yrs|yr)\b/g,
+    /\b(?:minimum|min|at least|over)\s+(\d{1,2})\s*(?:years|year|yrs|yr)\b/g,
+    /\b(\d{1,2})\s*(?:years|year|yrs|yr)\s+(?:of\s+)?(?:experience|professional|relevant)\b/g,
+  ];
+  const rangePattern =
+    /\b(\d{1,2})\s*(?:-|to)\s*(\d{1,2})\s*(?:years|year|yrs|yr)\b/g;
+
+  for (const pattern of patterns) {
+    for (const match of text.matchAll(pattern)) {
+      signals.push({
+        min: Number(match[1]),
+        max: null,
+      });
+    }
+  }
+
+  for (const match of text.matchAll(rangePattern)) {
+    signals.push({
+      min: Number(match[1]),
+      max: Number(match[2]),
+    });
+  }
+
+  const cleanSignals = signals.filter((item) => Number.isFinite(item.min));
+
+  if (!cleanSignals.length) {
+    return { min: null, max: null };
+  }
+
+  return cleanSignals.sort((a, b) => a.min - b.min)[0];
+}
+
+function getExperienceSignals(job) {
+  const title = normalizeTerm(job.title || "");
+  const text = getJobText(job);
+  const requiredYears = extractRequiredYears(job);
+  const managerTitle = hasAnyTerm(title, [
+    "manager",
+    "director",
+    "head of",
+    "vp",
+    "chief",
+  ]);
+  const seniorTitle = hasAnyTerm(title, [
+    "senior",
+    "sr",
+    "staff",
+    "principal",
+    "lead",
+    "architect",
+  ]);
+  const staffPlusTitle = hasAnyTerm(title, [
+    "staff",
+    "principal",
+    "architect",
+    "director",
+    "head of",
+    "vp",
+  ]);
+  const sde2PlusTitle = hasAnyTerm(title, [
+    "sde 2",
+    "sde ii",
+    "software engineer 2",
+    "software engineer ii",
+    "software engineer 3",
+    "software engineer iii",
+    "engineer 3",
+    "engineer iii",
+  ]);
+  const entryTitle = hasAnyTerm(title, [
+    "junior",
+    "associate",
+    "entry level",
+    "new grad",
+    "graduate",
+    "intern",
+    "software engineer i",
+    "engineer i",
+    "sde 1",
+    "sde i",
+  ]);
+  const earlyText = hasAnyTerm(text, [
+    "0+ years",
+    "1+ years",
+    "2+ years",
+    "0 to 2 years",
+    "1 to 2 years",
+  ]);
+
+  return {
+    title,
+    requiredYears,
+    managerTitle,
+    seniorTitle,
+    staffPlusTitle,
+    sde2PlusTitle,
+    entryTitle,
+    earlyText,
+  };
+}
+
+function classifyExperienceLevel(job) {
+  const signals = getExperienceSignals(job);
+  const minYears = signals.requiredYears.min;
+
+  if (signals.managerTitle) return "manager";
+  if (signals.staffPlusTitle || signals.seniorTitle) return "senior";
+  if (signals.sde2PlusTitle) return "mid";
+  if (signals.entryTitle || signals.earlyText) return "early";
+  if (minYears !== null && minYears >= 5) return "senior";
+  if (minYears !== null && minYears >= 3) return "mid";
+  if (minYears !== null && minYears <= 2) return "early";
+
+  return "unknown";
+}
+
+function getStackHitWeight(job, user) {
+  const text = getJobText(job);
+  const title = normalizeTerm(job.title || "");
+
+  return getStackTerms(user).reduce((score, term) => {
+    if (includesTerm(title, term)) return score + 2;
+    if (includesTerm(text, term)) return score + 1;
+    return score;
+  }, 0);
+}
+
+function getExperienceFit(job, user) {
+  const stage = getUserExperienceLevel(user);
+  const signals = getExperienceSignals(job);
+  const minYears = signals.requiredYears.min;
+  const stackHitWeight = getStackHitWeight(job, user);
+  const level = classifyExperienceLevel(job);
+  const seniorOrManager =
+    signals.managerTitle ||
+    signals.staffPlusTitle ||
+    signals.seniorTitle ||
+    level === "senior" ||
+    level === "manager";
+
+  if (stage === "senior_manager") {
+    return { eligible: true, hidden: false, label: "senior/manager fit" };
+  }
+
+  if (stage === "4_plus") {
+    if (signals.managerTitle) {
+      return {
+        eligible: false,
+        hidden: true,
+        label: "management role hidden",
+      };
+    }
+
+    return { eligible: true, hidden: false, label: "4+ fit" };
+  }
+
+  if (stage === "2_4") {
+    if (
+      signals.managerTitle ||
+      signals.staffPlusTitle ||
+      minYears >= 6 ||
+      level === "manager"
+    ) {
+      return {
+        eligible: false,
+        hidden: true,
+        label: "senior/manager role hidden",
+      };
+    }
+
+    if (signals.seniorTitle && minYears !== null && minYears > 4) {
+      return {
+        eligible: false,
+        hidden: true,
+        label: "senior role hidden",
+      };
+    }
+
+    return { eligible: true, hidden: false, label: "2-4 fit" };
+  }
+
+  if (seniorOrManager || signals.sde2PlusTitle) {
+    return {
+      eligible: false,
+      hidden: true,
+      label: "senior/manager role hidden",
+    };
+  }
+
+  if (minYears !== null && minYears >= 4) {
+    return {
+      eligible: false,
+      hidden: true,
+      label: `${minYears}+ years hidden`,
+    };
+  }
+
+  if (minYears === 3 && stackHitWeight < 4) {
+    return {
+      eligible: false,
+      hidden: true,
+      label: "3+ years needs stronger stack fit",
+    };
+  }
+
+  if (minYears === 3) {
+    return {
+      eligible: true,
+      hidden: false,
+      label: "stretch 3+ years fit",
+    };
+  }
+
+  if (signals.entryTitle || signals.earlyText || minYears === 1 || minYears === 2) {
+    return { eligible: true, hidden: false, label: "0-2 fit" };
+  }
+
+  if (level === "unknown" && stackHitWeight < 2) {
+    return {
+      eligible: false,
+      hidden: true,
+      label: "unknown level needs stack fit",
+    };
+  }
+
+  return { eligible: true, hidden: false, label: "career-stage fit" };
+}
+
+function isExperienceEligibleForUser(job, user) {
+  return getExperienceFit(job, user).eligible;
 }
 
 function classifyRemoteScope(job) {
@@ -1153,6 +1481,10 @@ function matchesJobForUser(job, user) {
     return false;
   }
 
+  if (!isExperienceEligibleForUser(job, user)) {
+    return false;
+  }
+
   return scoreJobForUser(job, user) >= CONFIG.MIN_SCORE;
 }
 
@@ -1215,12 +1547,25 @@ function scoreJobForUser(job, user) {
     includesTerm(text, "vp of engineering")
       ? 100
       : 0;
+  const experienceFit = getExperienceFit(job, user);
+  const experienceBonus =
+    experienceFit.label === "0-2 fit"
+      ? 6
+      : experienceFit.label === "stretch 3+ years fit"
+        ? -6
+        : 0;
 
   if (!matchedStackTerms.length && classification.role !== allowedRoles[0]) {
-    return Math.max(0, roleScore + locationScore - 15);
+    return Math.max(0, roleScore + locationScore + experienceBonus - 15);
   }
 
-  return Math.max(0, Math.min(100, roleScore + skillScore + locationScore + freshnessBonus - penalty));
+  return Math.max(
+    0,
+    Math.min(
+      100,
+      roleScore + skillScore + locationScore + freshnessBonus + experienceBonus - penalty,
+    ),
+  );
 }
 
 function scoreOpportunityForUser(job, user) {
@@ -1237,7 +1582,8 @@ function scoreOpportunityForUser(job, user) {
 
   if (
     CONFIG.BLOCKLIST.some((blocked) => includesTerm(text, blocked)) ||
-    isClearlyRejectedRole(job)
+    isClearlyRejectedRole(job) ||
+    !isExperienceEligibleForUser(job, user)
   ) {
     return 0;
   }
@@ -1276,8 +1622,15 @@ function scoreOpportunityForUser(job, user) {
   else if (freshness === "unknown") freshnessScore = 6;
 
   const sourceScore = isDirectAtsJob(job) ? 15 : 7;
+  const experienceFit = getExperienceFit(job, user);
+  const experienceScore =
+    experienceFit.label === "0-2 fit"
+      ? 8
+      : experienceFit.label === "stretch 3+ years fit"
+        ? -8
+        : 4;
   const baseScore =
-    roleScore + skillScore + locationScore + freshnessScore + sourceScore;
+    roleScore + skillScore + locationScore + freshnessScore + sourceScore + experienceScore;
 
   return Math.max(0, Math.min(100, baseScore));
 }
@@ -1306,6 +1659,7 @@ function getMatchDetails(job, user) {
 
   if (isDirectAtsJob(job)) opportunity.push("direct ats");
   if (isLocationEligibleForUser(job, user)) opportunity.push("location eligible");
+  opportunity.push(getExperienceFit(job, user).label);
 
   return {
     keywords: uniqueTerms(stackMatches).slice(0, 8),
@@ -1364,6 +1718,7 @@ function enrichJobForCache(job, now = new Date().toISOString(), existing = {}) {
     status: "active",
     role: classification.role,
     level: classification.level,
+    experience_level: classification.experience_level,
     skills: classification.skills,
     remote_scope: classification.remote_scope,
     confidence: classification.confidence,
@@ -1395,6 +1750,12 @@ module.exports = {
   isIndiaEligibleJob,
   isFreshActiveJob,
   getFreshnessBucket,
+  normalizeExperienceLevel,
+  getUserExperienceLevel,
+  extractRequiredYears,
+  classifyExperienceLevel,
+  getExperienceFit,
+  isExperienceEligibleForUser,
   classifyJob,
   classifyLevel,
   classifyRemoteScope,

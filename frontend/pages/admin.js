@@ -5,16 +5,25 @@ const emptyEdit = {
   name: "",
   email: "",
   job_role: "",
+  experience_level: "0-2 years",
   keywords: "",
   location: "",
   active: false,
 };
+
+const EXPERIENCE_OPTIONS = [
+  "0-2 years",
+  "2-4 years",
+  "4+ years",
+  "Senior / Manager",
+];
 
 function userToEdit(user) {
   return {
     name: user.name || "",
     email: user.email || "",
     job_role: user.job_role || "",
+    experience_level: user.experience_level || "0-2 years",
     keywords: Array.isArray(user.keywords) ? user.keywords.join(", ") : "",
     location: user.location || "",
     active: Boolean(user.active),
@@ -326,6 +335,7 @@ export default function AdminUsers() {
             <tr>
               <th>User</th>
               <th>Role</th>
+              <th>Experience</th>
               <th>Keywords</th>
               <th>Location</th>
               <th>Delivery</th>
@@ -341,6 +351,7 @@ export default function AdminUsers() {
                   <div className="muted">{user.email}</div>
                 </td>
                 <td>{user.job_role || "-"}</td>
+                <td>{user.experience_level || "0-2 years"}</td>
                 <td>
                   <div className="chips">
                     {(user.keywords || []).map((keyword) => (
@@ -408,6 +419,20 @@ export default function AdminUsers() {
                 {ROLE_OPTIONS.map((role) => (
                   <option key={role} value={role}>
                     {role}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Experience
+              <select
+                name="experience_level"
+                value={editForm.experience_level}
+                onChange={updateEdit}
+              >
+                {EXPERIENCE_OPTIONS.map((level) => (
+                  <option key={level} value={level}>
+                    {level}
                   </option>
                 ))}
               </select>
@@ -636,7 +661,7 @@ export default function AdminUsers() {
         table {
           width: 100%;
           border-collapse: collapse;
-          min-width: 920px;
+          min-width: 1040px;
         }
 
         th,

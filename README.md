@@ -71,6 +71,7 @@ Filters opportunities based on:
 * JavaScript
 * AI Engineering
 * Cloud & Infrastructure roles
+* Career stage, including 0-2 years, 2-4 years, 4+ years, and senior/manager tracks
 
 ### Location-Aware Matching
 
@@ -93,6 +94,10 @@ Reduces visibility of:
 For India-based users, location compatibility is a hard gate before scoring.
 Jobs marked US-only, Europe-only, UK-only, Canada-only, Australia-only, or requiring
 US work authorization are excluded before keyword and quality scoring runs.
+
+Career-stage fit is also applied before scoring. For early-career users, obvious
+senior, staff, principal, manager, director, SDE 2+, Software Engineer 3, and 4+
+year roles are hidden so the shortlist stays realistic instead of just fresh.
 
 ### Duplicate Detection
 

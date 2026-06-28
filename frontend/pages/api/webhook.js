@@ -1814,7 +1814,7 @@ export default async function handler(req, res) {
     const { url, key } = getSupabaseConfig();
     const encodedToken = encodeURIComponent(token);
     const userResponse = await fetch(
-      `${url}/rest/v1/users?signup_token=eq.${encodedToken}&select=id,name,email,keywords,job_role,location`,
+      `${url}/rest/v1/users?signup_token=eq.${encodedToken}&select=id,name,email,keywords,job_role,experience_level,location`,
       { headers: supabaseHeaders(key) },
     );
 

@@ -1,6 +1,9 @@
 -- NextOffer fresh recruiter shortlist schema upgrade.
 -- Run this once in Supabase SQL editor before deploying the updated agent.
 
+alter table if exists users
+  add column if not exists experience_level text not null default '0-2 years';
+
 alter table if exists job_cache
   add column if not exists first_seen timestamptz,
   add column if not exists last_seen timestamptz,

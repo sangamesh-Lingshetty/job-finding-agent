@@ -168,9 +168,11 @@ export default function Home() {
 
       setPJobs(data.jobs || []);
       setPStats({
+        cacheTotal: data.cacheTotal || 0,
         scanned: data.totalScanned || 0,
         rejected: data.totalRejected || 0,
         experienceHidden: data.totalExperienceHidden || 0,
+        breakdown: data.breakdown || {},
         matched: data.totalMatched || 0,
       });
       setPDone(true);
@@ -322,7 +324,8 @@ export default function Home() {
     <>
       <header className="site-header">
         <a className="logo" href="#top" aria-label="NextOffer home">
-          NextOffer
+          <img src="/nextoffer-icon.svg" alt="" />
+          <span>NextOffer</span>
         </a>
         <nav aria-label="Primary navigation">
           <a href="#preview">View Jobs</a>
@@ -508,10 +511,20 @@ export default function Home() {
 
             {pDone && pStats ? (
               <div className="preview-stats">
-                <span>{pStats.scanned.toLocaleString()} active roles checked</span>
-                <span>{pStats.rejected.toLocaleString()} removed</span>
-                <span>{pStats.experienceHidden.toLocaleString()} senior roles hidden</span>
-                <span>{pStats.matched} opportunities found</span>
+                <span>{pStats.cacheTotal.toLocaleString()} jobs in cache</span>
+                <span>{pStats.scanned.toLocaleString()} checked from last 4 days</span>
+                <span>{pStats.matched} profile-fit opportunities</span>
+                <span>{pStats.rejected.toLocaleString()} filtered for fit</span>
+              </div>
+            ) : null}
+
+            {pDone && pStats?.breakdown ? (
+              <div className="preview-breakdown">
+                <span>Location {pStats.breakdown.location || 0}</span>
+                <span>Level {pStats.breakdown.level || 0}</span>
+                <span>Stack {pStats.breakdown.stack || 0}</span>
+                <span>Role {pStats.breakdown.role || 0}</span>
+                <span>Low signal {pStats.breakdown.lowScore || 0}</span>
               </div>
             ) : null}
 
@@ -538,7 +551,9 @@ export default function Home() {
                         ) : null}
                         <span className="tag">{job.source}</span>
                       </div>
-                      <span className="score">Opportunity {job.score}</span>
+                      <span className="score">
+                        {job.tier || "Fit"} {job.score}
+                      </span>
                     </div>
 
                     <h3>{job.title}</h3>
@@ -647,7 +662,7 @@ export default function Home() {
                 </blockquote>
 
                 <p className="founder-note">
-                  Backend Engineer at Aquera. Node.js, AWS, and LLM APIs.
+                  Backend engineer working with Node.js, AWS, and LLM APIs.
                   Also building DeepLock and GetQuest. NextOffer is the tool I
                   needed and could not find.
                 </p>
@@ -942,10 +957,20 @@ export default function Home() {
         }
 
         .logo {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
           color: #101418;
           font-size: 1.15rem;
           font-weight: 900;
           text-decoration: none;
+        }
+
+        .logo img {
+          width: 32px;
+          height: 32px;
+          border-radius: 8px;
+          box-shadow: 0 8px 18px rgba(0, 71, 232, 0.18);
         }
 
         nav {
@@ -1281,6 +1306,25 @@ export default function Home() {
           color: #526273;
           font-weight: 900;
           text-align: center;
+        }
+
+        .preview-breakdown {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-top: 10px;
+        }
+
+        .preview-breakdown span {
+          display: inline-flex;
+          min-height: 28px;
+          align-items: center;
+          padding: 0 9px;
+          border-radius: 999px;
+          background: #eef4f8;
+          color: #607080;
+          font-size: 0.76rem;
+          font-weight: 900;
         }
 
         .preview-results {

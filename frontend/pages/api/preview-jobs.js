@@ -4,16 +4,15 @@ const {
   dedupeJobs,
   enrichJobForCache,
   getMatchDetails,
-  getExperienceFit,
   formatMatchDetails,
-  isFreshActiveJob,
-  matchesForPreview,
-  scoreOpportunityForUser,
+  getProfileRejectionReason,
+  scorePreviewOpportunity,
 } = require("../../lib/jobEngine");
 const { fetchAllJobs } = require("../../lib/jobSources");
 
 const PREVIEW_JOB_LIMIT = 15;
-const PREVIEW_CACHE_SCAN_LIMIT = 2500;
+const PREVIEW_CACHE_SCAN_LIMIT = 3000;
+const PREVIEW_CACHE_WINDOW_DAYS = 4;
 
 function supabaseHeaders(prefer) {
   return {
@@ -41,6 +40,26 @@ async function supabaseRequest(path, options = {}) {
   }
 
   return data;
+}
+
+async function supabaseCount(path) {
+  const response = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/${path}`, {
+    method: "GET",
+    headers: {
+      ...supabaseHeaders("count=exact"),
+      Range: "0-0",
+    },
+  });
+  const data = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    throw new Error(data?.message || `Supabase count failed: ${path}`);
+  }
+
+  const contentRange = response.headers.get("content-range") || "";
+  const total = Number(contentRange.split("/")[1]);
+
+  return Number.isFinite(total) ? total : 0;
 }
 
 async function checkRateLimit(ip) {
@@ -88,6 +107,26 @@ function getPostedTime(posted) {
   if (!posted) return 0;
   const time = new Date(posted).getTime();
   return Number.isNaN(time) ? 0 : time;
+}
+
+function getAgeDays(value) {
+  const time = getPostedTime(value);
+  if (!time) return null;
+  return (Date.now() - time) / 86400000;
+}
+
+function isPreviewCacheJob(job) {
+  const postedAge = getAgeDays(job.posted);
+  if (postedAge !== null && postedAge > CONFIG.MAX_JOB_AGE_DAYS) {
+    return false;
+  }
+
+  const firstSeenAge = getAgeDays(job.first_seen || job.cached_at);
+  if (firstSeenAge !== null && firstSeenAge > CONFIG.MAX_FIRST_SEEN_AGE_DAYS) {
+    return false;
+  }
+
+  return true;
 }
 
 async function saveToJobCache(jobs) {
@@ -224,14 +263,21 @@ export default async function handler(req, res) {
   };
 
   let jobs = [];
+  let cacheTotal = 0;
+
+  try {
+    cacheTotal = await supabaseCount("job_cache?select=id");
+  } catch (err) {
+    console.error("Cache count failed:", err.message);
+  }
 
   try {
     const activeCutoff = new Date(
-      Date.now() - CONFIG.ACTIVE_CACHE_WINDOW_HOURS * 60 * 60 * 1000,
+      Date.now() - PREVIEW_CACHE_WINDOW_DAYS * 24 * 60 * 60 * 1000,
     ).toISOString();
 
     jobs = await supabaseRequest(
-      `job_cache?status=eq.active&last_seen=gte.${encodeURIComponent(
+      `job_cache?last_seen=gte.${encodeURIComponent(
         activeCutoff,
       )}&select=id,title,company,location,salary,url,source,description,posted,cached_at,first_seen,last_seen,status,role,level,skills,remote_scope,confidence,classification_version&order=first_seen.desc&limit=${PREVIEW_CACHE_SCAN_LIMIT}`,
     );
@@ -254,23 +300,56 @@ export default async function handler(req, res) {
 
   if (!jobs || jobs.length === 0) {
     return res.status(200).json({
+      cacheTotal,
       totalScanned: 0,
       totalRejected: 0,
       totalExperienceHidden: 0,
+      breakdown: {
+        location: 0,
+        level: 0,
+        stack: 0,
+        role: 0,
+        blocked: 0,
+        stale: 0,
+        lowScore: 0,
+      },
       totalMatched: 0,
       jobs: [],
       message: "No jobs are available right now. Try again soon.",
     });
   }
 
-  const unique = dedupeJobs(jobs).filter(isFreshActiveJob);
+  const unique = dedupeJobs(jobs).filter(isPreviewCacheJob);
   const totalScanned = unique.length;
-  const totalExperienceHidden = unique.filter((job) => getExperienceFit(job, user).hidden)
-    .length;
-  const matched = unique.filter((job) => matchesForPreview(job, user));
-  const scored = matched
-    .map((job) => ({
-      score: scoreOpportunityForUser(job, user),
+  const breakdown = {
+    location: 0,
+    level: 0,
+    stack: 0,
+    role: 0,
+    blocked: 0,
+    stale: 0,
+    lowScore: 0,
+  };
+  const scored = [];
+
+  for (const job of unique) {
+    const reason = getProfileRejectionReason(job, user, { skipFresh: true });
+
+    if (reason) {
+      breakdown[reason] = (breakdown[reason] || 0) + 1;
+      continue;
+    }
+
+    const previewScore = scorePreviewOpportunity(job, user, { skipFresh: true });
+
+    if (!previewScore.tier || previewScore.score <= 0) {
+      breakdown.lowScore += 1;
+      continue;
+    }
+
+    scored.push({
+      score: previewScore.score,
+      tier: previewScore.tier,
       matched: formatMatchDetails(getMatchDetails(job, user)),
       title: job.title,
       company: job.company,
@@ -279,19 +358,26 @@ export default async function handler(req, res) {
       url: job.url,
       source: job.source,
       posted: job.posted || "",
-    }))
-    .filter((item) => item.score > 0)
-    .sort((a, b) => {
-      const dateDiff = getPostedTime(b.posted) - getPostedTime(a.posted);
-      if (dateDiff !== 0) return dateDiff;
-      return b.score - a.score;
     });
+  }
+
+  const sorted = scored.sort((a, b) => {
+    const tierOrder = { Strong: 3, Stretch: 2, Explore: 1 };
+    const tierDiff = (tierOrder[b.tier] || 0) - (tierOrder[a.tier] || 0);
+    if (tierDiff !== 0) return tierDiff;
+
+    const dateDiff = getPostedTime(b.posted) - getPostedTime(a.posted);
+    if (dateDiff !== 0) return dateDiff;
+    return b.score - a.score;
+  });
 
   return res.status(200).json({
+    cacheTotal,
     totalScanned,
     totalRejected: Math.max(0, totalScanned - scored.length),
-    totalExperienceHidden,
+    totalExperienceHidden: breakdown.level,
+    breakdown,
     totalMatched: scored.length,
-    jobs: scored.slice(0, PREVIEW_JOB_LIMIT),
+    jobs: sorted.slice(0, PREVIEW_JOB_LIMIT),
   });
 }

@@ -814,11 +814,7 @@ function getRoleTerms(role) {
 function getStackTerms(user) {
   const explicitKeywords = normalizeList(user.keywords);
   const explicitTerms = uniqueTerms(explicitKeywords.flatMap(expandTerm));
-  const genericTerms = new Set(CONFIG.GENERIC_PROFILE_TERMS.map(normalizeTerm));
-  const hasSpecificKeyword = explicitKeywords.some((keyword) => {
-    const normalized = normalizeTerm(keyword);
-    return normalized && !genericTerms.has(normalized);
-  });
+  const hasSpecificKeyword = hasSpecificStackKeywords(user);
 
   if (hasSpecificKeyword) {
     return explicitTerms;
@@ -835,6 +831,15 @@ function getStackTerms(user) {
   }
 
   return uniqueTerms(CONFIG.DEFAULT_KEYWORDS.flatMap(expandTerm));
+}
+
+function hasSpecificStackKeywords(user) {
+  const genericTerms = new Set(CONFIG.GENERIC_PROFILE_TERMS.map(normalizeTerm));
+
+  return normalizeList(user.keywords).some((keyword) => {
+    const normalized = normalizeTerm(keyword);
+    return normalized && !genericTerms.has(normalized);
+  });
 }
 
 function getJobText(job) {
@@ -1331,19 +1336,11 @@ function getExperienceFit(job, user) {
     };
   }
 
-  if (minYears === 3 && stackHitWeight < 4) {
-    return {
-      eligible: false,
-      hidden: true,
-      label: "3+ years needs stronger stack fit",
-    };
-  }
-
   if (minYears === 3) {
     return {
       eligible: true,
       hidden: false,
-      label: "stretch 3+ years fit",
+      label: stackHitWeight >= 2 ? "stretch 3+ years fit" : "stretch 3+ years",
     };
   }
 
@@ -1353,9 +1350,9 @@ function getExperienceFit(job, user) {
 
   if (level === "unknown" && stackHitWeight < 2) {
     return {
-      eligible: false,
-      hidden: true,
-      label: "unknown level needs stack fit",
+      eligible: true,
+      hidden: false,
+      label: "unknown level",
     };
   }
 
@@ -1456,6 +1453,35 @@ function isRoleEligibleForUser(job, user) {
   return allowed.includes(classification.role) || classification.role === "software";
 }
 
+function getStackMatchWeight(job, user) {
+  const text = getJobText(job);
+  const title = normalizeTerm(job.title);
+
+  return getStackTerms(user).reduce((score, term) => {
+    if (includesTerm(title, term)) return score + 2;
+    if (includesTerm(text, term)) return score + 1;
+    return score;
+  }, 0);
+}
+
+function getProfileRejectionReason(job, user, options = {}) {
+  if (!options.skipFresh && !isFreshActiveJob(job)) return "stale";
+  if (!isLocationEligibleForUser(job, user)) return "location";
+
+  const text = getJobText(job);
+  if (CONFIG.BLOCKLIST.some((blocked) => includesTerm(text, blocked))) {
+    return "blocked";
+  }
+
+  if (isClearlyRejectedRole(job)) return "role";
+  if (!isExperienceEligibleForUser(job, user)) return "level";
+  if (hasSpecificStackKeywords(user) && getStackMatchWeight(job, user) === 0) {
+    return "stack";
+  }
+
+  return "";
+}
+
 function extractSalary(salaryText = "") {
   const nums = salaryText.match(/\d+/g);
   if (!nums) return null;
@@ -1463,25 +1489,7 @@ function extractSalary(salaryText = "") {
 }
 
 function matchesJobForUser(job, user) {
-  if (!isFreshActiveJob(job)) {
-    return false;
-  }
-
-  if (!isLocationEligibleForUser(job, user)) {
-    return false;
-  }
-
-  const text = getJobText(job);
-
-  if (CONFIG.BLOCKLIST.some((blocked) => includesTerm(text, blocked))) {
-    return false;
-  }
-
-  if (isClearlyRejectedRole(job)) {
-    return false;
-  }
-
-  if (!isExperienceEligibleForUser(job, user)) {
+  if (getProfileRejectionReason(job, user)) {
     return false;
   }
 
@@ -1516,6 +1524,10 @@ function scoreJobForUser(job, user) {
   }
 
   const skillScore = Math.min(30, weightedSkillHits * 6);
+
+  if (hasSpecificStackKeywords(user) && !matchedStackTerms.length) {
+    return 0;
+  }
 
   let locationScore = 0;
   if (CONFIG.REMOTE_KEYWORDS.some((remote) => includesTerm(location, remote))) {
@@ -1553,6 +1565,10 @@ function scoreJobForUser(job, user) {
       ? 6
       : experienceFit.label === "stretch 3+ years fit"
         ? -6
+        : experienceFit.label === "stretch 3+ years"
+          ? -12
+          : experienceFit.label === "unknown level"
+            ? -10
         : 0;
 
   if (!matchedStackTerms.length && classification.role !== allowedRoles[0]) {
@@ -1568,7 +1584,7 @@ function scoreJobForUser(job, user) {
   );
 }
 
-function scoreOpportunityForUser(job, user) {
+function scoreOpportunityForUser(job, user, options = {}) {
   const text = getJobText(job);
   const title = normalizeTerm(job.title);
   const stackTerms = getStackTerms(user);
@@ -1576,7 +1592,7 @@ function scoreOpportunityForUser(job, user) {
   const classification = classifyJob(job);
   const allowedRoles = getAllowedRoleFamilies(user);
 
-  if (!isFreshActiveJob(job) || !isLocationEligibleForUser(job, user)) {
+  if ((!options.skipFresh && !isFreshActiveJob(job)) || !isLocationEligibleForUser(job, user)) {
     return 0;
   }
 
@@ -1594,6 +1610,10 @@ function scoreOpportunityForUser(job, user) {
     25,
     titleSkillHits.length * 8 + textSkillHits.length * 4,
   );
+
+  if (hasSpecificStackKeywords(user) && skillScore === 0) {
+    return 0;
+  }
 
   let roleScore = 0;
   if (allowedRoles[0] === classification.role) roleScore = 20;
@@ -1628,11 +1648,49 @@ function scoreOpportunityForUser(job, user) {
       ? 8
       : experienceFit.label === "stretch 3+ years fit"
         ? -8
-        : 4;
+        : experienceFit.label === "stretch 3+ years"
+          ? -14
+          : experienceFit.label === "unknown level"
+            ? -10
+            : 4;
   const baseScore =
     roleScore + skillScore + locationScore + freshnessScore + sourceScore + experienceScore;
 
   return Math.max(0, Math.min(100, baseScore));
+}
+
+function scorePreviewOpportunity(job, user, options = {}) {
+  const score = scoreOpportunityForUser(job, user, options);
+  if (score >= CONFIG.MIN_SCORE) {
+    return { score, tier: "Strong" };
+  }
+
+  const rejectionReason = getProfileRejectionReason(job, user, options);
+  if (rejectionReason) {
+    return { score: 0, tier: "" };
+  }
+
+  const baseScore = scoreJobForUser(job, user);
+  const stackWeight = getStackMatchWeight(job, user);
+  const experienceFit = getExperienceFit(job, user);
+  let previewScore = Math.max(score, baseScore);
+
+  if (stackWeight > 0) previewScore = Math.max(previewScore, 55 + Math.min(12, stackWeight * 3));
+  if (experienceFit.label === "0-2 fit") previewScore += 4;
+  if (experienceFit.label === "unknown level") previewScore -= 4;
+  if (isDirectAtsJob(job)) previewScore += 3;
+
+  previewScore = Math.max(1, Math.min(99, Math.round(previewScore)));
+
+  if (previewScore >= 52) {
+    return { score: previewScore, tier: "Stretch" };
+  }
+
+  if (stackWeight > 0 || isRoleEligibleForUser(job, user)) {
+    return { score: Math.max(previewScore, 45), tier: "Explore" };
+  }
+
+  return { score: 0, tier: "" };
 }
 
 function getMatchDetails(job, user) {
@@ -1756,6 +1814,9 @@ module.exports = {
   classifyExperienceLevel,
   getExperienceFit,
   isExperienceEligibleForUser,
+  getStackMatchWeight,
+  getProfileRejectionReason,
+  scorePreviewOpportunity,
   classifyJob,
   classifyLevel,
   classifyRemoteScope,

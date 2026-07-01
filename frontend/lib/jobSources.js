@@ -4,6 +4,7 @@ const {
   uniqueTerms,
   getStackTerms,
   getRoleTerms,
+  isIndiaBasedUser,
 } = require("./jobEngine");
 
 function sleep(ms) {
@@ -106,6 +107,31 @@ function getSearchQueries(users = []) {
   return queries.length ? queries : baseQueries;
 }
 
+function getIndiaSearchQueries(users = []) {
+  const roleTerms = users.flatMap((user) => getRoleTerms(user.job_role));
+  const stackTerms = users.flatMap((user) => getStackTerms(user));
+  const queries = uniqueTerms([
+    ...roleTerms,
+    ...stackTerms,
+    "software engineer",
+    "full stack",
+    "backend",
+    "frontend",
+    "node",
+    "react",
+    "typescript",
+  ])
+    .filter((term) => term.length >= 3)
+    .filter((term) => !["engineer", "developer", "software"].includes(term))
+    .slice(0, 8);
+
+  return queries.length ? queries : ["software engineer", "full stack", "backend"];
+}
+
+function hasIndiaUsers(users = []) {
+  return users.some((user) => isIndiaBasedUser(user));
+}
+
 async function fetchRemotive() {
   const jobs = [];
 
@@ -130,6 +156,45 @@ async function fetchRemotive() {
     }
   } catch (err) {
     console.error("Remotive failed:", err.message);
+  }
+
+  return jobs;
+}
+
+async function fetchRemotiveIndia(queries) {
+  const jobs = [];
+  const seenIds = new Set();
+
+  for (const query of queries.slice(0, 5)) {
+    try {
+      const res = await fetchWithTimeout(
+        `https://remotive.com/api/remote-jobs?category=software-dev&search=${encodeURIComponent(
+          `${query} india`,
+        )}`,
+      );
+      const data = await readJsonResponse(res, `Remotive India ${query}`);
+
+      for (const j of data.jobs || []) {
+        if (!j.id || seenIds.has(j.id)) continue;
+
+        seenIds.add(j.id);
+        jobs.push({
+          id: `remotive-india-${j.id}`,
+          title: safeText(j.title),
+          company: safeText(j.company_name),
+          location: safeText(j.candidate_required_location || "Remote India"),
+          salary: safeText(j.salary),
+          url: j.url,
+          source: "RemotiveIndia",
+          description: safeText(j.description, 500),
+          posted: j.publication_date?.slice(0, 10),
+        });
+      }
+
+      await sleep(400);
+    } catch (err) {
+      console.error(`Remotive India ${query} failed:`, err.message);
+    }
   }
 
   return jobs;
@@ -609,10 +674,125 @@ async function fetchTheMuse() {
   return jobs;
 }
 
+async function fetchTheMuseIndia(queries) {
+  const jobs = [];
+  const seenIds = new Set();
+  const locations = [
+    "India",
+    "Bengaluru, India",
+    "Hyderabad, India",
+    "Pune, India",
+    "Mumbai, India",
+    "Chennai, India",
+    "Delhi, India",
+    "Remote",
+  ];
+
+  for (const query of queries.slice(0, 4)) {
+    for (const location of locations) {
+      try {
+        const url = `https://www.themuse.com/api/public/jobs?page=1&category=${encodeURIComponent(
+          "Software Engineering",
+        )}&location=${encodeURIComponent(location)}&q=${encodeURIComponent(query)}`;
+        const res = await fetchWithRetry(url);
+        const data = await readJsonResponse(res, `TheMuse India ${query}`);
+
+        for (const j of data?.results || []) {
+          if (!j.id || seenIds.has(j.id)) continue;
+
+          seenIds.add(j.id);
+          const jobLocation =
+            j.locations?.map((item) => item.name).filter(Boolean).join(", ") ||
+            location;
+
+          jobs.push({
+            id: `themuse-india-${j.id}`,
+            title: safeText(j.name),
+            company: safeText(j.company?.name || ""),
+            location: safeText(jobLocation),
+            salary: "",
+            url: j.refs?.landing_page || j.refs?.landingPage || "",
+            source: "TheMuseIndia",
+            description: safeText(j.contents, 500),
+            posted: j.publication_date ? j.publication_date.slice(0, 10) : "",
+          });
+        }
+
+        await sleep(250);
+      } catch (err) {
+        console.error(`TheMuse India ${query}/${location} failed:`, err.message);
+      }
+    }
+  }
+
+  return jobs;
+}
+
+async function fetchAdzunaIndia(queries) {
+  const jobs = [];
+  const seenIds = new Set();
+
+  if (!CONFIG.ADZUNA_APP_ID || !CONFIG.ADZUNA_APP_KEY) {
+    return jobs;
+  }
+
+  for (const query of queries.slice(0, 6)) {
+    try {
+      const params = new URLSearchParams({
+        app_id: CONFIG.ADZUNA_APP_ID,
+        app_key: CONFIG.ADZUNA_APP_KEY,
+        results_per_page: "50",
+        what: query,
+        where: "India",
+        category: "it-jobs",
+        sort_by: "date",
+        "content-type": "application/json",
+      });
+      const res = await fetchWithRetry(
+        `https://api.adzuna.com/v1/api/jobs/in/search/1?${params.toString()}`,
+      );
+      const data = await readJsonResponse(res, `Adzuna India ${query}`);
+
+      for (const j of data?.results || []) {
+        if (!j.id || seenIds.has(j.id)) continue;
+
+        seenIds.add(j.id);
+        const salary =
+          j.salary_min && j.salary_max
+            ? `${j.salary_min} - ${j.salary_max} ${j.salary_is_predicted ? "estimated" : ""}`.trim()
+            : "";
+
+        jobs.push({
+          id: `adzuna-in-${j.id}`,
+          title: safeText(j.title),
+          company: safeText(j.company?.display_name || ""),
+          location: safeText(j.location?.display_name || "India"),
+          salary,
+          url: j.redirect_url,
+          source: "AdzunaIndia",
+          description: safeText(j.description, 500),
+          posted: j.created ? j.created.slice(0, 10) : "",
+        });
+      }
+
+      await sleep(400);
+    } catch (err) {
+      console.error(`Adzuna India ${query} failed:`, err.message);
+    }
+  }
+
+  return jobs;
+}
+
 async function fetchAllJobs(users = []) {
   const searchQueries = getSearchQueries(users);
+  const indiaSearchQueries = getIndiaSearchQueries(users);
+  const includeIndiaLane = hasIndiaUsers(users);
   const results = await Promise.all([
     runSource("Remotive", fetchRemotive),
+    includeIndiaLane
+      ? runSource("RemotiveIndia", () => fetchRemotiveIndia(indiaSearchQueries))
+      : [],
     runSource("RemoteOK", fetchRemoteOK),
     runSource("Arbeitnow", fetchArbeitnow),
     runSource("Himalayas", () => fetchHimalayas(searchQueries)),
@@ -625,6 +805,12 @@ async function fetchAllJobs(users = []) {
     runSource("WeWorkRemotely", fetchWeWorkRemotely),
     runSource("JobsCollider", () => fetchJobsCollider(searchQueries)),
     runSource("TheMuse", fetchTheMuse),
+    includeIndiaLane
+      ? runSource("TheMuseIndia", () => fetchTheMuseIndia(indiaSearchQueries))
+      : [],
+    includeIndiaLane
+      ? runSource("AdzunaIndia", () => fetchAdzunaIndia(indiaSearchQueries))
+      : [],
   ]);
 
   return results.flat();

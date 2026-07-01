@@ -155,6 +155,7 @@ Telegram opens the bot with:
 ## Daily Agent Flow
 
 GitHub Actions runs `agent.js` daily.
+The workflow cron is UTC: `02:30 UTC` equals `08:00 IST`.
 
 `.github/workflows/jobs.yml`:
 
@@ -166,6 +167,8 @@ GitHub Actions runs `agent.js` daily.
     SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
     SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
     FINDWORK_API_KEY: ${{ secrets.FINDWORK_API_KEY }}
+    ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+    ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
 ```
 
 `agent.js`:

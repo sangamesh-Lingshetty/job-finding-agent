@@ -7,12 +7,16 @@ const {
   formatMatchDetails,
   getProfileRejectionReason,
   scorePreviewOpportunity,
+  getTrustBadges,
+  getLocationFit,
+  isVerifiedLocationEligibleForUser,
 } = require("../../lib/jobEngine");
 const { fetchAllJobs } = require("../../lib/jobSources");
 
-const PREVIEW_JOB_LIMIT = 15;
-const PREVIEW_CACHE_SCAN_LIMIT = 3000;
+const PREVIEW_CACHE_SCAN_LIMIT = 8000;
 const PREVIEW_CACHE_WINDOW_DAYS = 4;
+const PREVIEW_CACHE_PAGE_SIZE = 1000;
+const PREVIEW_LIVE_TOP_UP_MIN_MATCHES = 8;
 
 function supabaseHeaders(prefer) {
   return {
@@ -40,6 +44,27 @@ async function supabaseRequest(path, options = {}) {
   }
 
   return data;
+}
+
+async function supabasePagedRequest(path, maxRows, pageSize = PREVIEW_CACHE_PAGE_SIZE) {
+  const rows = [];
+
+  for (let start = 0; start < maxRows; start += pageSize) {
+    const end = Math.min(start + pageSize, maxRows) - 1;
+    const page = await supabaseRequest(path, {
+      headers: {
+        Range: `${start}-${end}`,
+      },
+    });
+
+    if (!Array.isArray(page) || page.length === 0) break;
+
+    rows.push(...page);
+
+    if (page.length < pageSize) break;
+  }
+
+  return rows;
 }
 
 async function supabaseCount(path) {
@@ -227,6 +252,136 @@ async function getCachedJobs(ids) {
   return rows;
 }
 
+function emptyPreviewResult(message = "No jobs are available right now. Try again soon.") {
+  return {
+    totalScanned: 0,
+    totalRejected: 0,
+    totalExperienceHidden: 0,
+    breakdown: {
+      location: 0,
+      level: 0,
+      stack: 0,
+      role: 0,
+      blocked: 0,
+      stale: 0,
+      lowScore: 0,
+      indiaPossible: 0,
+      indiaVerified: 0,
+    },
+    totalMatched: 0,
+    jobs: [],
+    message,
+  };
+}
+
+function scorePreviewJobs(jobs, user) {
+  if (!jobs || jobs.length === 0) {
+    return emptyPreviewResult();
+  }
+
+  const unique = dedupeJobs(jobs).filter(isPreviewCacheJob);
+  const totalScanned = unique.length;
+  const breakdown = {
+    location: 0,
+    level: 0,
+    stack: 0,
+    role: 0,
+    blocked: 0,
+    stale: 0,
+    lowScore: 0,
+    indiaPossible: 0,
+    indiaVerified: 0,
+  };
+  const scored = [];
+
+  for (const job of unique) {
+    if (!isVerifiedLocationEligibleForUser(job, user)) {
+      breakdown.location += 1;
+      continue;
+    }
+
+    const reason = getProfileRejectionReason(job, user, { skipFresh: true });
+
+    if (reason) {
+      breakdown[reason] = (breakdown[reason] || 0) + 1;
+      continue;
+    }
+
+    const previewScore = scorePreviewOpportunity(job, user, { skipFresh: true });
+    const locationFit = getLocationFit(job, user);
+    const badges = getTrustBadges(job, user);
+
+    if (!previewScore.tier || previewScore.score <= 0) {
+      breakdown.lowScore += 1;
+      continue;
+    }
+
+    if (locationFit.status === "india_possible") breakdown.indiaPossible += 1;
+    if (locationFit.status === "india_verified") breakdown.indiaVerified += 1;
+
+    scored.push({
+      score: previewScore.score,
+      tier: previewScore.tier,
+      matched: formatMatchDetails(getMatchDetails(job, user)),
+      badges,
+      locationStatus: locationFit.status,
+      title: job.title,
+      company: job.company,
+      location: job.location,
+      salary: job.salary || "",
+      url: job.url,
+      source: job.source,
+      posted: job.posted || "",
+    });
+  }
+
+  const sorted = scored.sort((a, b) => {
+    const locationOrder = {
+      india_verified: 2,
+      location_accepted: 2,
+      india_possible: 1,
+    };
+    const locationDiff =
+      (locationOrder[b.locationStatus] || 0) - (locationOrder[a.locationStatus] || 0);
+    if (locationDiff !== 0) return locationDiff;
+
+    const tierOrder = { Strong: 3, Stretch: 2, Explore: 1 };
+    const tierDiff = (tierOrder[b.tier] || 0) - (tierOrder[a.tier] || 0);
+    if (tierDiff !== 0) return tierDiff;
+
+    const dateDiff = getPostedTime(b.posted) - getPostedTime(a.posted);
+    if (dateDiff !== 0) return dateDiff;
+    return b.score - a.score;
+  });
+
+  return {
+    totalScanned,
+    totalRejected: Math.max(0, totalScanned - scored.length),
+    totalExperienceHidden: breakdown.level,
+    breakdown,
+    totalMatched: scored.length,
+    jobs: sorted,
+  };
+}
+
+async function loadRecentCacheJobs() {
+  const activeCutoff = new Date(
+    Date.now() - PREVIEW_CACHE_WINDOW_DAYS * 24 * 60 * 60 * 1000,
+  ).toISOString();
+
+  return supabasePagedRequest(
+    `job_cache?last_seen=gte.${encodeURIComponent(
+      activeCutoff,
+    )}&select=id,title,company,location,salary,url,source,description,posted,cached_at,first_seen,last_seen,status,role,level,skills,remote_scope,confidence,classification_version&order=first_seen.desc`,
+    PREVIEW_CACHE_SCAN_LIMIT,
+  );
+}
+
+async function runLivePreviewScan(user) {
+  const scannedJobs = await fetchAllJobs([user]);
+  return saveToJobCache(scannedJobs);
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "POST only" });
@@ -264,6 +419,7 @@ export default async function handler(req, res) {
 
   let jobs = [];
   let cacheTotal = 0;
+  let liveTopUp = false;
 
   try {
     cacheTotal = await supabaseCount("job_cache?select=id");
@@ -272,15 +428,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const activeCutoff = new Date(
-      Date.now() - PREVIEW_CACHE_WINDOW_DAYS * 24 * 60 * 60 * 1000,
-    ).toISOString();
-
-    jobs = await supabaseRequest(
-      `job_cache?last_seen=gte.${encodeURIComponent(
-        activeCutoff,
-      )}&select=id,title,company,location,salary,url,source,description,posted,cached_at,first_seen,last_seen,status,role,level,skills,remote_scope,confidence,classification_version&order=first_seen.desc&limit=${PREVIEW_CACHE_SCAN_LIMIT}`,
-    );
+    jobs = await loadRecentCacheJobs();
   } catch (err) {
     console.error("Fresh cache load failed:", err.message);
     jobs = [];
@@ -288,8 +436,8 @@ export default async function handler(req, res) {
 
   if (!jobs || jobs.length === 0) {
     try {
-      const scannedJobs = await fetchAllJobs([user]);
-      jobs = await saveToJobCache(scannedJobs);
+      jobs = await runLivePreviewScan(user);
+      liveTopUp = true;
     } catch (err) {
       console.error("Preview live scan failed:", err.message);
       return res.status(500).json({
@@ -301,83 +449,30 @@ export default async function handler(req, res) {
   if (!jobs || jobs.length === 0) {
     return res.status(200).json({
       cacheTotal,
-      totalScanned: 0,
-      totalRejected: 0,
-      totalExperienceHidden: 0,
-      breakdown: {
-        location: 0,
-        level: 0,
-        stack: 0,
-        role: 0,
-        blocked: 0,
-        stale: 0,
-        lowScore: 0,
-      },
-      totalMatched: 0,
-      jobs: [],
-      message: "No jobs are available right now. Try again soon.",
+      liveTopUp,
+      ...emptyPreviewResult(),
     });
   }
 
-  const unique = dedupeJobs(jobs).filter(isPreviewCacheJob);
-  const totalScanned = unique.length;
-  const breakdown = {
-    location: 0,
-    level: 0,
-    stack: 0,
-    role: 0,
-    blocked: 0,
-    stale: 0,
-    lowScore: 0,
-  };
-  const scored = [];
+  let result = scorePreviewJobs(jobs, user);
 
-  for (const job of unique) {
-    const reason = getProfileRejectionReason(job, user, { skipFresh: true });
+  if (result.totalMatched < PREVIEW_LIVE_TOP_UP_MIN_MATCHES && !liveTopUp) {
+    try {
+      const liveJobs = await runLivePreviewScan(user);
+      liveTopUp = true;
 
-    if (reason) {
-      breakdown[reason] = (breakdown[reason] || 0) + 1;
-      continue;
+      if (liveJobs?.length) {
+        jobs = dedupeJobs([...jobs, ...liveJobs]);
+        result = scorePreviewJobs(jobs, user);
+      }
+    } catch (err) {
+      console.error("Preview live top-up failed:", err.message);
     }
-
-    const previewScore = scorePreviewOpportunity(job, user, { skipFresh: true });
-
-    if (!previewScore.tier || previewScore.score <= 0) {
-      breakdown.lowScore += 1;
-      continue;
-    }
-
-    scored.push({
-      score: previewScore.score,
-      tier: previewScore.tier,
-      matched: formatMatchDetails(getMatchDetails(job, user)),
-      title: job.title,
-      company: job.company,
-      location: job.location,
-      salary: job.salary || "",
-      url: job.url,
-      source: job.source,
-      posted: job.posted || "",
-    });
   }
-
-  const sorted = scored.sort((a, b) => {
-    const tierOrder = { Strong: 3, Stretch: 2, Explore: 1 };
-    const tierDiff = (tierOrder[b.tier] || 0) - (tierOrder[a.tier] || 0);
-    if (tierDiff !== 0) return tierDiff;
-
-    const dateDiff = getPostedTime(b.posted) - getPostedTime(a.posted);
-    if (dateDiff !== 0) return dateDiff;
-    return b.score - a.score;
-  });
 
   return res.status(200).json({
     cacheTotal,
-    totalScanned,
-    totalRejected: Math.max(0, totalScanned - scored.length),
-    totalExperienceHidden: breakdown.level,
-    breakdown,
-    totalMatched: scored.length,
-    jobs: sorted.slice(0, PREVIEW_JOB_LIMIT),
+    liveTopUp,
+    ...result,
   });
 }

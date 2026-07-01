@@ -4,7 +4,7 @@ require("dotenv").config();
 
 // Environment variables:
 // Required: TELEGRAM_TOKEN, SUPABASE_URL, SUPABASE_KEY
-// Optional: FINDWORK_API_KEY, SOURCE_DIAGNOSTICS
+// Optional: FINDWORK_API_KEY, ADZUNA_APP_ID, ADZUNA_APP_KEY, SOURCE_DIAGNOSTICS
 
 const cron = require("node-cron");
 const xml2js = require("xml2js");
@@ -18,15 +18,18 @@ const CONFIG = {
   SUPABASE_URL: process.env.SUPABASE_URL?.replace(/\/$/, ""),
   SUPABASE_KEY: process.env.SUPABASE_KEY,
   FINDWORK_API_KEY: process.env.FINDWORK_API_KEY,
+  ADZUNA_APP_ID: process.env.ADZUNA_APP_ID,
+  ADZUNA_APP_KEY: process.env.ADZUNA_APP_KEY,
 
-  MAX_JOBS_PER_USER: 12,
+  MAX_JOBS_PER_USER: 5,
   FETCH_TIMEOUT: 12000,
-  CRON_SCHEDULE: "0 9 * * *",
+  CRON_SCHEDULE: process.env.CRON_SCHEDULE || "0 8 * * *",
+  CRON_TIMEZONE: process.env.CRON_TIMEZONE || "Asia/Kolkata",
   MAX_JOB_AGE_DAYS: 7,
   MAX_FIRST_SEEN_AGE_DAYS: 7,
   ACTIVE_CACHE_WINDOW_HOURS: 36,
-  MIN_SCORE: 60,
-  SOURCE_COUNT: 12,
+  MIN_SCORE: 70,
+  SOURCE_COUNT: 15,
   SENT_JOB_TTL_DAYS: 90,
 
   DEFAULT_KEYWORDS: [
@@ -790,6 +793,13 @@ const CONFIG = {
   },
 };
 
+Object.assign(CONFIG, {
+  GREENHOUSE_BOARDS: recruiterEngine.CONFIG.GREENHOUSE_BOARDS,
+  ASHBY_BOARDS: recruiterEngine.CONFIG.ASHBY_BOARDS,
+  LEVER_BOARDS: recruiterEngine.CONFIG.LEVER_BOARDS,
+  WORKABLE_BOARDS: recruiterEngine.CONFIG.WORKABLE_BOARDS,
+});
+
 function requireConfig() {
   const missing = [
     ["TELEGRAM_TOKEN", CONFIG.TELEGRAM_TOKEN],
@@ -1382,6 +1392,46 @@ async function fetchRemotive() {
   return jobs;
 }
 
+async function fetchRemotiveIndia(queries) {
+  const jobs = [];
+  const seenIds = new Set();
+
+  for (const query of queries.slice(0, 5)) {
+    try {
+      const res = await fetchWithTimeout(
+        `https://remotive.com/api/remote-jobs?category=software-dev&search=${encodeURIComponent(
+          `${query} india`,
+        )}`,
+      );
+      const data = await readJsonResponse(res, `Remotive India ${query}`);
+
+      for (const j of data.jobs || []) {
+        if (!j.id || seenIds.has(j.id)) continue;
+
+        seenIds.add(j.id);
+        jobs.push({
+          id: `remotive-india-${j.id}`,
+          title: safeText(j.title),
+          company: safeText(j.company_name),
+          location: safeText(j.candidate_required_location || "Remote India"),
+          salary: safeText(j.salary),
+          url: j.url,
+          source: "RemotiveIndia",
+          description: safeText(j.description, 500),
+          posted: j.publication_date?.slice(0, 10),
+        });
+      }
+
+      await sleep(400);
+    } catch (err) {
+      console.error(`Remotive India ${query} failed:`, err.message);
+    }
+  }
+
+  console.log(`RemotiveIndia: ${jobs.length}`);
+  return jobs;
+}
+
 async function fetchRemoteOK() {
   const jobs = [];
 
@@ -1462,6 +1512,29 @@ function getSearchQueries(users = []) {
     .slice(0, 10);
 
   return queries.length ? queries : baseQueries;
+}
+
+function getIndiaSearchQueries(users = []) {
+  const userTerms = users.flatMap((user) => getUserKeywords(user)).slice(0, 40);
+  const queries = uniqueTerms([
+    ...userTerms,
+    "software engineer",
+    "full stack",
+    "backend",
+    "frontend",
+    "node",
+    "react",
+    "typescript",
+  ])
+    .filter((term) => term.length >= 3)
+    .filter((term) => !["engineer", "developer", "software"].includes(term))
+    .slice(0, 8);
+
+  return queries.length ? queries : ["software engineer", "full stack", "backend"];
+}
+
+function hasIndiaUsers(users = []) {
+  return users.some((user) => isIndiaBasedUser(user));
 }
 
 async function fetchHimalayas(queries) {
@@ -1906,12 +1979,134 @@ async function fetchMuse() {
   return jobs;
 }
 
+async function fetchMuseIndia(queries) {
+  const jobs = [];
+  const seenIds = new Set();
+  const locations = [
+    "India",
+    "Bengaluru, India",
+    "Hyderabad, India",
+    "Pune, India",
+    "Mumbai, India",
+    "Chennai, India",
+    "Delhi, India",
+    "Remote",
+  ];
+
+  for (const query of queries.slice(0, 4)) {
+    for (const location of locations) {
+      try {
+        const url = `https://www.themuse.com/api/public/jobs?page=1&category=${encodeURIComponent(
+          "Software Engineering",
+        )}&location=${encodeURIComponent(location)}&q=${encodeURIComponent(query)}`;
+        const res = await fetchWithRetry(url);
+        const data = await readJsonResponse(res, `TheMuse India ${query}`);
+
+        for (const j of data?.results || []) {
+          if (!j.id || seenIds.has(j.id)) continue;
+
+          seenIds.add(j.id);
+          const jobLocation =
+            j.locations?.map((item) => item.name).filter(Boolean).join(", ") ||
+            location;
+
+          jobs.push({
+            id: `themuse-india-${j.id}`,
+            title: safeText(j.name),
+            company: safeText(j.company?.name || ""),
+            location: safeText(jobLocation),
+            salary: "",
+            url: j.refs?.landing_page || j.refs?.landingPage || "",
+            source: "TheMuseIndia",
+            description: safeText(j.contents, 500),
+            posted: j.publication_date ? j.publication_date.slice(0, 10) : "",
+          });
+        }
+
+        await sleep(250);
+      } catch (err) {
+        console.error(`TheMuse India ${query}/${location} failed:`, err.message);
+      }
+    }
+  }
+
+  console.log(`TheMuseIndia: ${jobs.length}`);
+  return jobs;
+}
+
+async function fetchAdzunaIndia(queries) {
+  const jobs = [];
+  const seenIds = new Set();
+
+  if (!CONFIG.ADZUNA_APP_ID || !CONFIG.ADZUNA_APP_KEY) {
+    console.warn("AdzunaIndia skipped: ADZUNA_APP_ID/ADZUNA_APP_KEY not set.");
+    console.log(`AdzunaIndia: ${jobs.length}`);
+    return jobs;
+  }
+
+  for (const query of queries.slice(0, 6)) {
+    try {
+      const params = new URLSearchParams({
+        app_id: CONFIG.ADZUNA_APP_ID,
+        app_key: CONFIG.ADZUNA_APP_KEY,
+        results_per_page: "50",
+        what: query,
+        where: "India",
+        category: "it-jobs",
+        sort_by: "date",
+        "content-type": "application/json",
+      });
+      const res = await fetchWithRetry(
+        `https://api.adzuna.com/v1/api/jobs/in/search/1?${params.toString()}`,
+      );
+      const data = await readJsonResponse(res, `Adzuna India ${query}`);
+
+      for (const j of data?.results || []) {
+        if (!j.id || seenIds.has(j.id)) continue;
+
+        seenIds.add(j.id);
+        const salary =
+          j.salary_min && j.salary_max
+            ? `${j.salary_min} - ${j.salary_max} ${j.salary_is_predicted ? "estimated" : ""}`.trim()
+            : "";
+
+        jobs.push({
+          id: `adzuna-in-${j.id}`,
+          title: safeText(j.title),
+          company: safeText(j.company?.display_name || ""),
+          location: safeText(j.location?.display_name || "India"),
+          salary,
+          url: j.redirect_url,
+          source: "AdzunaIndia",
+          description: safeText(j.description, 500),
+          posted: j.created ? j.created.slice(0, 10) : "",
+        });
+      }
+
+      await sleep(400);
+    } catch (err) {
+      console.error(`Adzuna India ${query} failed:`, err.message);
+    }
+  }
+
+  console.log(`AdzunaIndia: ${jobs.length}`);
+  return jobs;
+}
+
 async function fetchAllJobs(users = []) {
   const searchQueries = getSearchQueries(users);
+  const indiaSearchQueries = getIndiaSearchQueries(users);
+  const includeIndiaLane = hasIndiaUsers(users);
   console.log(`Search queries: ${searchQueries.join(", ")}`);
+  if (includeIndiaLane) {
+    console.log(`India search queries: ${indiaSearchQueries.join(", ")}`);
+  }
 
   const results = await Promise.all([
     runSource("Remotive", fetchRemotive),
+    includeIndiaLane
+      ? runSource("RemotiveIndia", () => fetchRemotiveIndia(indiaSearchQueries))
+      : { name: "RemotiveIndia", jobs: [], ok: true, ms: 0 },
     runSource("RemoteOK", fetchRemoteOK),
     runSource("Arbeitnow", fetchArbeitnow),
     runSource("Himalayas", () => fetchHimalayas(searchQueries)),
@@ -1923,6 +2118,12 @@ async function fetchAllJobs(users = []) {
     runSource("FindWork", fetchFindWork),
     runSource("WeWorkRemotely", fetchWeWorkRemotely),
     runSource("TheMuse", fetchMuse),
+    includeIndiaLane
+      ? runSource("TheMuseIndia", () => fetchMuseIndia(indiaSearchQueries))
+      : { name: "TheMuseIndia", jobs: [], ok: true, ms: 0 },
+    includeIndiaLane
+      ? runSource("AdzunaIndia", () => fetchAdzunaIndia(indiaSearchQueries))
+      : { name: "AdzunaIndia", jobs: [], ok: true, ms: 0 },
   ]);
 
   logSourceSummary(results);
@@ -2133,7 +2334,7 @@ async function sendJob(user, job, score, details) {
   const sentJob = await createSentJob(user.id, job.id);
   const salary = job.salary && job.salary !== "-" ? job.salary : "Not listed";
   const experience = extractExperience(job);
-  const matched = formatMatchDetails(details);
+  const matched = recruiterEngine.formatMatchDetails(details);
   const freshTime = job.first_seen || job.cached_at || job.posted;
   const hoursAgo = freshTime
     ? Math.round((Date.now() - new Date(freshTime)) / (1000 * 60 * 60))
@@ -2203,13 +2404,17 @@ async function runForUser(user, jobs) {
   const locationEligible = freshActive.filter((job) =>
     recruiterEngine.isLocationEligibleForUser(job, user),
   );
+  const verifiedLocationEligible = locationEligible.filter((job) =>
+    recruiterEngine.isVerifiedLocationEligibleForUser(job, user),
+  );
+  const indiaPossible = locationEligible.length - verifiedLocationEligible.length;
   const experienceHidden = locationEligible.filter((job) =>
     recruiterEngine.getExperienceFit(job, user).hidden,
   );
-  const experienceEligible = locationEligible.filter((job) =>
+  const experienceEligible = verifiedLocationEligible.filter((job) =>
     recruiterEngine.isExperienceEligibleForUser(job, user),
   );
-  const matched = locationEligible.filter((job) =>
+  const matched = verifiedLocationEligible.filter((job) =>
     recruiterEngine.matchesJobForUser(job, user),
   );
   const scored = matched
@@ -2233,7 +2438,7 @@ async function runForUser(user, jobs) {
   let sentCount = 0;
 
   console.log(
-    `${user.email || user.id}: raw=${jobs.length}, unique=${uniqueJobs.length}, freshActive=${freshActive.length}, locationEligible=${locationEligible.length}, experienceHidden=${experienceHidden.length}, experienceEligible=${experienceEligible.length}, matched=${matched.length}, opportunity=${scored.length}, unsent=${fresh.length}`,
+    `${user.email || user.id}: raw=${jobs.length}, unique=${uniqueJobs.length}, freshActive=${freshActive.length}, locationEligible=${locationEligible.length}, indiaPossible=${indiaPossible}, verifiedLocation=${verifiedLocationEligible.length}, experienceHidden=${experienceHidden.length}, experienceEligible=${experienceEligible.length}, matched=${matched.length}, opportunity=${scored.length}, unsent=${fresh.length}`,
   );
 
   for (const item of finalJobs) {
@@ -2316,11 +2521,11 @@ async function start() {
       }
     },
     {
-      timezone: "Asia/Kolkata",
+      timezone: CONFIG.CRON_TIMEZONE,
     },
   );
 
-  console.log(`Cron running: ${CONFIG.CRON_SCHEDULE} Asia/Kolkata`);
+  console.log(`Cron running: ${CONFIG.CRON_SCHEDULE} ${CONFIG.CRON_TIMEZONE}`);
 }
 
 start().catch((err) => {

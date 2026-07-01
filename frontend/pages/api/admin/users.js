@@ -101,6 +101,27 @@ async function supabaseFetch(path, options = {}) {
   return data;
 }
 
+async function supabaseCount(path) {
+  const { url, key } = getSupabaseConfig();
+  const response = await fetch(`${url}/rest/v1/${path}`, {
+    method: "GET",
+    headers: {
+      ...supabaseHeaders(key, "count=exact"),
+      Range: "0-0",
+    },
+  });
+  const data = await readJson(response);
+
+  if (!response.ok) {
+    throw new Error(data?.message || `Supabase count failed (${response.status}).`);
+  }
+
+  const contentRange = response.headers.get("content-range") || "";
+  const total = Number(contentRange.split("/")[1]);
+
+  return Number.isFinite(total) ? total : 0;
+}
+
 function getCutoff(days) {
   return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
 }
@@ -194,7 +215,7 @@ function countTop(rows, key, limit = 6) {
     .map(([name, count]) => ({ name, count }));
 }
 
-function summarizeJobCache(rows) {
+function summarizeJobCache(rows, exactTotal = null) {
   const now = Date.now();
   const freshCutoff = now - 7 * 24 * 60 * 60 * 1000;
   let active = 0;
@@ -230,7 +251,8 @@ function summarizeJobCache(rows) {
   }
 
   return {
-    total: rows.length,
+    total: exactTotal ?? rows.length,
+    sampled: rows.length,
     active,
     fresh,
     stale,
@@ -260,8 +282,10 @@ export default async function handler(req, res) {
       );
       let jobCacheRows = [];
       let jobCacheReady = true;
+      let jobCacheTotal = null;
 
       try {
+        jobCacheTotal = await supabaseCount("job_cache?select=id");
         jobCacheRows = await supabaseFetch(
           "job_cache?select=id,source,status,role,posted,first_seen,last_seen&order=last_seen.desc&limit=5000",
         );
@@ -274,7 +298,7 @@ export default async function handler(req, res) {
         sentJobs: summarizeSentJobs(sentJobs),
         jobCache: {
           ready: jobCacheReady,
-          ...summarizeJobCache(jobCacheRows),
+          ...summarizeJobCache(jobCacheRows, jobCacheTotal),
         },
         refreshedAt: new Date().toISOString(),
       });

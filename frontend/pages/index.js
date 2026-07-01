@@ -524,6 +524,8 @@ export default function Home() {
                 <span>Level {pStats.breakdown.level || 0}</span>
                 <span>Stack {pStats.breakdown.stack || 0}</span>
                 <span>Role {pStats.breakdown.role || 0}</span>
+                <span>India verified {pStats.breakdown.indiaVerified || 0}</span>
+                <span>India possible {pStats.breakdown.indiaPossible || 0}</span>
                 <span>Low signal {pStats.breakdown.lowScore || 0}</span>
               </div>
             ) : null}
@@ -563,6 +565,20 @@ export default function Home() {
                     </p>
 
                     {job.salary ? <p className="salary">{job.salary}</p> : null}
+
+                    {job.badges?.length ? (
+                      <div className="trust-badges">
+                        {job.badges.map((badge) => (
+                          <span
+                            key={`${job.url}-${badge.type}-${badge.label}`}
+                            className={`trust-badge ${badge.level || ""}`}
+                            title={badge.detail || badge.label}
+                          >
+                            {badge.label}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
 
                     {job.matched ? (
                       <p className="why">Why: {job.matched}</p>
@@ -1411,6 +1427,45 @@ export default function Home() {
           color: #0f8f5f;
           font-weight: 900;
           text-decoration: none;
+        }
+
+        .trust-badges {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin: 12px 0 2px;
+        }
+
+        .trust-badge {
+          display: inline-flex;
+          min-height: 28px;
+          align-items: center;
+          padding: 0 9px;
+          border: 1px solid #dce6ef;
+          border-radius: 999px;
+          background: #f8fbfd;
+          color: #536273;
+          font-size: 0.74rem;
+          font-weight: 900;
+        }
+
+        .trust-badge.verified {
+          border-color: #b9ead4;
+          background: #effcf5;
+          color: #0f8f5f;
+        }
+
+        .trust-badge.possible,
+        .trust-badge.stretch {
+          border-color: #f2d69a;
+          background: #fff9e8;
+          color: #8a5d00;
+        }
+
+        .trust-badge.open {
+          border-color: #cbd8ff;
+          background: #f2f5ff;
+          color: #3151a3;
         }
 
         .preview-cta {

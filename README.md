@@ -158,10 +158,15 @@ Optional for `agent.js`:
 
 ```bash
 FINDWORK_API_KEY=
+ADZUNA_APP_ID=
+ADZUNA_APP_KEY=
+CRON_SCHEDULE=0 8 * * *
+CRON_TIMEZONE=Asia/Kolkata
 SOURCE_DIAGNOSTICS=true
 ```
 
 `FINDWORK_API_KEY` is available from `findwork.dev/register`; no credit card is required.
+GitHub Actions is scheduled in UTC at `02:30`, which is `08:00` IST.
 
 ---
 

@@ -6,16 +6,21 @@ const {
   getMatchDetails,
   formatMatchDetails,
   getProfileRejectionReason,
+  getUserExperienceLevel,
+  getExperienceFit,
   scorePreviewOpportunity,
   getTrustBadges,
   getLocationFit,
   getApplyWindow,
+  classifyJob,
+  normalizeTerm,
+  includesTerm,
   isVerifiedLocationEligibleForUser,
   isStrictIndiaCacheJob,
 } = require("../../lib/jobEngine");
 const { fetchIndiaFirstJobs } = require("../../lib/jobSources");
 
-const PREVIEW_JOB_LIMIT = 10;
+const PREVIEW_JOB_LIMIT = 50;
 const PREVIEW_CACHE_SCAN_LIMIT = 8000;
 const PREVIEW_CACHE_WINDOW_DAYS = 4;
 const PREVIEW_CACHE_PAGE_SIZE = 1000;
@@ -144,17 +149,139 @@ function getAgeDays(value) {
 }
 
 function isPreviewCacheJob(job) {
-  const postedAge = getAgeDays(job.posted);
-  if (postedAge !== null && postedAge > CONFIG.MAX_JOB_AGE_DAYS) {
-    return false;
-  }
-
   const firstSeenAge = getAgeDays(job.first_seen || job.cached_at);
   if (firstSeenAge !== null && firstSeenAge > CONFIG.MAX_FIRST_SEEN_AGE_DAYS) {
     return false;
   }
 
   return true;
+}
+
+function titleHas(title, terms) {
+  return terms.some((term) => includesTerm(title, term));
+}
+
+function getPreviewRolePriority(job, user) {
+  const role = String(user.job_role || "").trim();
+  const title = normalizeTerm(job.title || "");
+  const classification = classifyJob(job);
+
+  if (role === "Full Stack Engineer") {
+    if (titleHas(title, ["full stack", "fullstack"])) return 60;
+    if (titleHas(title, ["backend", "back end", "frontend", "front end"])) return 52;
+    if (titleHas(title, ["software engineer", "software developer", "sde"])) return 44;
+    if (titleHas(title, ["engineer", "developer"])) return 38;
+    return ["fullstack", "backend", "frontend", "software"].includes(classification.role)
+      ? 24
+      : 0;
+  }
+
+  if (role === "Backend Engineer") {
+    if (titleHas(title, ["backend", "back end", "server", "api engineer"])) return 60;
+    if (titleHas(title, ["full stack", "fullstack"])) return 48;
+    if (titleHas(title, ["software engineer", "software developer", "sde"])) return 42;
+    if (titleHas(title, ["engineer", "developer"])) return 34;
+    return ["backend", "fullstack", "software"].includes(classification.role) ? 22 : 0;
+  }
+
+  if (role === "Frontend Engineer") {
+    if (titleHas(title, ["frontend", "front end", "ui engineer"])) return 60;
+    if (titleHas(title, ["full stack", "fullstack"])) return 48;
+    if (titleHas(title, ["software engineer", "software developer", "sde"])) return 42;
+    if (titleHas(title, ["engineer", "developer"])) return 34;
+    return ["frontend", "fullstack", "software"].includes(classification.role) ? 22 : 0;
+  }
+
+  if (role === "Software Engineer") {
+    if (titleHas(title, ["software engineer", "software developer", "sde"])) return 60;
+    if (titleHas(title, ["backend", "back end", "frontend", "front end", "full stack", "fullstack"])) {
+      return 52;
+    }
+    if (titleHas(title, ["engineer", "developer"])) return 42;
+    return ["software", "backend", "frontend", "fullstack"].includes(classification.role)
+      ? 24
+      : 0;
+  }
+
+  if (role === "AI / ML Engineer") {
+    if (
+      titleHas(title, [
+        "ai engineer",
+        "ml engineer",
+        "machine learning",
+        "applied scientist",
+        "research scientist",
+        "data scientist",
+      ])
+    ) {
+      return 60;
+    }
+    if (titleHas(title, ["software engineer", "backend", "engineer"])) return 36;
+    return ["ai", "data", "software"].includes(classification.role) ? 22 : 0;
+  }
+
+  if (role === "Sales / Business Development") {
+    if (
+      titleHas(title, [
+        "sales",
+        "account executive",
+        "business development",
+        "bdr",
+        "sdr",
+        "partnerships",
+        "revenue",
+        "go to market",
+        "gtm",
+      ])
+    ) {
+      return 60;
+    }
+    return classification.role === "sales" ? 24 : 0;
+  }
+
+  if (role === "Marketing / Growth") {
+    if (
+      titleHas(title, [
+        "marketing",
+        "growth",
+        "seo",
+        "product marketing",
+        "content marketing",
+        "demand generation",
+        "performance marketing",
+      ])
+    ) {
+      return 60;
+    }
+    return ["marketing", "content"].includes(classification.role) ? 24 : 0;
+  }
+
+  return titleHas(title, ["engineer", "developer", "software"]) ? 30 : 10;
+}
+
+function getPreviewExperiencePriority(job, user) {
+  const stage = getUserExperienceLevel(user);
+  const fit = getExperienceFit(job, user);
+  const title = normalizeTerm(job.title || "");
+
+  if (stage === "0_4") {
+    if (fit.label === "0-4 fit") return 60;
+    if (fit.status === "open_level") return 54;
+    if (fit.status === "experience_verified") return 46;
+    return 0;
+  }
+
+  if (stage === "4_plus") {
+    if (fit.label === "4+ fit") return 60;
+    if (fit.status === "open_level") return 42;
+    return fit.status === "experience_verified" ? 50 : 0;
+  }
+
+  if (titleHas(title, ["manager", "head of", "director", "vp"])) return 12;
+  if (titleHas(title, ["staff", "principal", "lead", "architect"])) return 20;
+  if (titleHas(title, ["senior", "sr", "sr."])) return 32;
+  if (fit.status === "open_level") return 56;
+  return 50;
 }
 
 function getPreviewFallbackUser(user) {
@@ -203,6 +330,8 @@ function buildPreviewJob(job, user, matchMode = "exact") {
     badges,
     applyWindow,
     locationStatus: locationFit.status,
+    rolePriority: getPreviewRolePriority(job, user),
+    experiencePriority: getPreviewExperiencePriority(job, user),
     matchMode,
     title: job.title,
     company: job.company,
@@ -362,6 +491,9 @@ function scorePreviewJobs(jobs, user) {
     indiaPossible: 0,
     indiaVerified: 0,
     noRestrictionRemote: 0,
+    indiaHybrid: 0,
+    indiaOnsite: 0,
+    globalIndiaEligible: 0,
   };
   const scored = [];
   const scoredUrls = new Set();
@@ -423,6 +555,12 @@ function scorePreviewJobs(jobs, user) {
   }
 
   const sorted = scored.sort((a, b) => {
+    const roleDiff = (b.rolePriority || 0) - (a.rolePriority || 0);
+    if (roleDiff !== 0) return roleDiff;
+
+    const experienceDiff = (b.experiencePriority || 0) - (a.experiencePriority || 0);
+    if (experienceDiff !== 0) return experienceDiff;
+
     const locationOrder = {
       india_remote_verified: 5,
       india_verified: 5,
@@ -461,6 +599,7 @@ function scorePreviewJobs(jobs, user) {
     breakdown,
     fallbackMatched,
     totalMatched: scored.length,
+    displayedMatched: Math.min(PREVIEW_JOB_LIMIT, sorted.length),
     jobs: sorted.slice(0, PREVIEW_JOB_LIMIT),
   };
 }

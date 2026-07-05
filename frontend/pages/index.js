@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { ROLE_OPTIONS } from "../lib/roleOptions";
 
 const EXPERIENCE_OPTIONS = [
+  "0-4 years",
+  "4+ years",
   "Any experience",
 ];
 
@@ -18,7 +20,7 @@ const initialForm = {
   name: "",
   email: "",
   job_role: "",
-  experience_level: "Any experience",
+  experience_level: "0-4 years",
   keywords: "",
   location: "India / Remote",
 };
@@ -27,7 +29,7 @@ export default function Home() {
   const [pRole, setPRole] = useState("");
   const [pKeywords, setPKeywords] = useState("");
   const [pLocation, setPLocation] = useState("India / Remote");
-  const [pExperience, setPExperience] = useState("Any experience");
+  const [pExperience, setPExperience] = useState("0-4 years");
   const [pLoading, setPLoading] = useState(false);
   const [pJobs, setPJobs] = useState([]);
   const [pStats, setPStats] = useState(null);
@@ -171,6 +173,7 @@ export default function Home() {
         experienceHidden: data.totalExperienceHidden || 0,
         breakdown: data.breakdown || {},
         matched: data.totalMatched || 0,
+        displayed: data.displayedMatched || (data.jobs || []).length,
       });
       setPDone(true);
     } catch (_) {
@@ -510,7 +513,7 @@ export default function Home() {
                 <span>{pStats.cacheTotal.toLocaleString()} jobs in cache</span>
                 <span>{pStats.scanned.toLocaleString()} checked from last 4 days</span>
                 <span>{pStats.matched} profile-fit opportunities</span>
-                <span>{pStats.rejected.toLocaleString()} filtered for fit</span>
+                <span>{pStats.displayed} shown in preview</span>
               </div>
             ) : null}
 

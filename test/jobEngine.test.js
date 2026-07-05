@@ -286,7 +286,12 @@ test("accepts explicit India hybrid jobs with a clear hybrid badge", () => {
   assert.equal(engine.isStrictIndiaCacheJob(job), true);
 });
 
-test("does not hide senior titles when experience gate is disabled", () => {
+test("Any experience users can see senior titles", () => {
+  const anyExperienceIndiaUser = {
+    ...juniorIndiaUser,
+    id: "u1-any-senior",
+    experience_level: "Any experience",
+  };
   const job = {
     id: "senior-backend",
     title: "Senior Backend Engineer",
@@ -298,13 +303,18 @@ test("does not hide senior titles when experience gate is disabled", () => {
     posted: new Date().toISOString(),
   };
 
-  const fit = engine.getExperienceFit(job, juniorIndiaUser);
+  const fit = engine.getExperienceFit(job, anyExperienceIndiaUser);
   assert.equal(fit.status, "experience_verified");
   assert.equal(fit.hidden, false);
-  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "");
+  assert.equal(engine.getProfileRejectionReason(job, anyExperienceIndiaUser), "");
 });
 
-test("does not hide explicit 8 YOE roles when experience gate is disabled", () => {
+test("Any experience users can see explicit 8 YOE roles", () => {
+  const anyExperienceIndiaUser = {
+    ...juniorIndiaUser,
+    id: "u1-any-8yoe",
+    experience_level: "Any experience",
+  };
   const job = {
     id: "eight-yoe",
     title: "Backend Engineer",
@@ -316,10 +326,10 @@ test("does not hide explicit 8 YOE roles when experience gate is disabled", () =
     posted: new Date().toISOString(),
   };
 
-  const fit = engine.getExperienceFit(job, juniorIndiaUser);
+  const fit = engine.getExperienceFit(job, anyExperienceIndiaUser);
   assert.equal(engine.extractRequiredYears(job).min, 8);
   assert.equal(fit.status, "experience_verified");
-  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "");
+  assert.equal(engine.getProfileRejectionReason(job, anyExperienceIndiaUser), "");
 });
 
 test("junior-friendly 0-4 users accept software engineer ii roles", () => {
@@ -343,11 +353,11 @@ test("junior-friendly 0-4 users accept software engineer ii roles", () => {
 
   const fit = engine.getExperienceFit(job, juniorFriendlyIndiaUser);
   assert.equal(fit.status, "experience_verified");
-  assert.equal(fit.label, "mid experience");
+  assert.equal(fit.label, "0-4 fit");
   assert.equal(engine.getProfileRejectionReason(job, juniorFriendlyIndiaUser), "");
 });
 
-test("0-4 labels no longer reject senior and 5+ YOE roles", () => {
+test("0-4 users reject senior and 5+ YOE roles", () => {
   const juniorFriendlyIndiaUser = {
     id: "u1-0-4-senior",
     job_role: "Backend Engineer",
@@ -376,13 +386,13 @@ test("0-4 labels no longer reject senior and 5+ YOE roles", () => {
     posted: new Date().toISOString(),
   };
 
-  assert.equal(engine.getExperienceFit(seniorJob, juniorFriendlyIndiaUser).status, "experience_verified");
-  assert.equal(engine.getExperienceFit(fiveYearJob, juniorFriendlyIndiaUser).status, "experience_verified");
-  assert.equal(engine.getProfileRejectionReason(seniorJob, juniorFriendlyIndiaUser), "");
-  assert.equal(engine.getProfileRejectionReason(fiveYearJob, juniorFriendlyIndiaUser), "");
+  assert.equal(engine.getExperienceFit(seniorJob, juniorFriendlyIndiaUser).status, "experience_rejected");
+  assert.equal(engine.getExperienceFit(fiveYearJob, juniorFriendlyIndiaUser).status, "experience_rejected");
+  assert.equal(engine.getProfileRejectionReason(seniorJob, juniorFriendlyIndiaUser), "level");
+  assert.equal(engine.getProfileRejectionReason(fiveYearJob, juniorFriendlyIndiaUser), "level");
 });
 
-test("0-4 labels no longer reject abbreviated Sr. titles", () => {
+test("0-4 users reject abbreviated Sr. titles", () => {
   const juniorFriendlyIndiaUser = {
     id: "u1-0-4-sr",
     job_role: "Backend Engineer",
@@ -401,8 +411,31 @@ test("0-4 labels no longer reject abbreviated Sr. titles", () => {
     posted: new Date().toISOString(),
   };
 
-  assert.equal(engine.getExperienceFit(job, juniorFriendlyIndiaUser).status, "experience_verified");
-  assert.equal(engine.getProfileRejectionReason(job, juniorFriendlyIndiaUser), "");
+  assert.equal(engine.getExperienceFit(job, juniorFriendlyIndiaUser).status, "experience_rejected");
+  assert.equal(engine.getProfileRejectionReason(job, juniorFriendlyIndiaUser), "level");
+});
+
+test("4+ users can see senior IC engineering roles", () => {
+  const experiencedIndiaUser = {
+    ...juniorIndiaUser,
+    id: "u1-4plus",
+    experience_level: "4+ years",
+  };
+  const job = {
+    id: "senior-title-for-4-plus",
+    title: "Senior Backend Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Build TypeScript services.",
+    source: "Greenhouse",
+    url: "https://example.com/senior-title-4-plus",
+    posted: new Date().toISOString(),
+  };
+
+  const fit = engine.getExperienceFit(job, experiencedIndiaUser);
+  assert.equal(fit.status, "experience_verified");
+  assert.equal(fit.label, "4+ fit");
+  assert.equal(engine.getProfileRejectionReason(job, experiencedIndiaUser), "");
 });
 
 test("labels jobs with no hard YOE as open level instead of fake fit", () => {

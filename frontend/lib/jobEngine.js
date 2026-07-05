@@ -1862,16 +1862,16 @@ function normalizeExperienceLevel(value = "") {
   if (text.includes("2-4")) return "2_4";
   if (text.includes("2 to 4")) return "2_4";
   if (text.includes("2 4")) return "2_4";
-  if (text.includes("0-2")) return "0_2";
-  if (text.includes("0 to 2")) return "0_2";
-  if (text.includes("0 2")) return "0_2";
-  if (text.includes("entry") || text.includes("junior")) return "0_2";
+  if (text.includes("0-2")) return "0_4";
+  if (text.includes("0 to 2")) return "0_4";
+  if (text.includes("0 2")) return "0_4";
+  if (text.includes("entry") || text.includes("junior")) return "0_4";
 
   return "any";
 }
 
 function getUserExperienceLevel(user = {}) {
-  if (process.env.NEXTOFFER_ENABLE_EXPERIENCE_GATE !== "true") {
+  if (process.env.NEXTOFFER_ENABLE_EXPERIENCE_GATE === "false") {
     return "any";
   }
 
@@ -1882,8 +1882,7 @@ function getUserExperienceLevel(user = {}) {
   const years = Number(user.years_experience);
 
   if (Number.isFinite(years)) {
-    if (years < 2) return "0_2";
-    if (years < 4) return "2_4";
+    if (years < 4) return "0_4";
     return "4_plus";
   }
 
@@ -2424,6 +2423,46 @@ function hasEngineeringRoleAllowance(allowedFamilies = []) {
   return allowedFamilies.some((family) => engineeringFamilies.has(family));
 }
 
+function hasEngineeringTitleIntent(title = "") {
+  return hasAnyTerm(title, [
+    "engineer",
+    "engineering",
+    "developer",
+    "software",
+    "sde",
+    "member of technical staff",
+    "technical staff",
+    "backend",
+    "back end",
+    "frontend",
+    "front end",
+    "full stack",
+    "fullstack",
+    "platform",
+    "infrastructure",
+    "devops",
+    "sre",
+    "site reliability",
+    "data scientist",
+    "data engineer",
+    "analytics engineer",
+    "machine learning",
+    "ml engineer",
+    "ai engineer",
+    "applied scientist",
+    "research scientist",
+    "qa",
+    "sdet",
+    "test automation",
+    "security engineer",
+    "mobile",
+    "android",
+    "ios",
+    "firmware",
+    "embedded",
+  ]);
+}
+
 function hasBusinessTitleIntent(title, allowedFamilies = []) {
   if (allowedFamilies.includes("sales")) {
     return hasAnyTerm(title, [
@@ -2471,17 +2510,7 @@ function isRoleEligibleForUser(job, user) {
   const title = normalizeTerm(job.title || "");
   const roleTerms = getRoleTerms(user.job_role);
   const hasRoleTitleSignal = roleTerms.some((term) => includesTerm(title, term));
-  const hasEngineeringTitleSignal = hasAnyTerm(title, [
-    "engineer",
-    "developer",
-    "software",
-    "frontend",
-    "front end",
-    "backend",
-    "back end",
-    "full stack",
-    "fullstack",
-  ]);
+  const hasEngineeringTitleSignal = hasEngineeringTitleIntent(title);
   const stackWeight = getStackMatchWeight(job, user);
   const hasEngineeringAllowance = hasEngineeringRoleAllowance(allowed);
   const hasBusinessOnlyAllowance =
@@ -2501,6 +2530,10 @@ function isRoleEligibleForUser(job, user) {
     hasEngineeringTitleSignal &&
     !hasAnyTerm(title, ["sales engineer", "solutions consultant", "technical marketing engineer"])
   ) {
+    return false;
+  }
+
+  if (hasEngineeringAllowance && !hasEngineeringTitleSignal) {
     return false;
   }
 

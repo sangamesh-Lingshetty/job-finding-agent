@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-07-05T08:51:07.425Z",
+  "minScore": 70,
+  "skipped": [],
+  "reports": [
+    {
+      "channel": "jooble",
+      "sourceTrust": "medium",
+      "total_raw_jobs": 117,
+      "deduped_jobs": 72,
+      "india_verified": 18,
+      "no_restriction_remote": 0,
+      "sendable_remote": 18,
+      "india_likely": 0,
+      "first_seen_24h": 0,
+      "remote_india_engineering_any_strong": 4,
+      "software_engineer_any_strong": 0,
+      "ai_ml_any_strong": 1,
+      "sales_any_strong": 0,
+      "marketing_any_strong": 0,
+      "rejected_senior": 0,
+      "rejected_location": 54,
+      "rejected_old": 65,
+      "rejected_api_quality": 0,
+      "a_plus_jobs": 0,
+      "a_jobs": 2
+    },
+    {
+      "channel": "combined",
+      "sourceTrust": "mixed",
+      "total_raw_jobs": 117,
+      "deduped_jobs": 72,
+      "india_verified": 18,
+      "no_restriction_remote": 0,
+      "sendable_remote": 18,
+      "india_likely": 0,
+      "first_seen_24h": 0,
+      "remote_india_engineering_any_strong": 4,
+      "software_engineer_any_strong": 0,
+      "ai_ml_any_strong": 1,
+      "sales_any_strong": 0,
+      "marketing_any_strong": 0,
+      "rejected_senior": 0,
+      "rejected_location": 54,
+      "rejected_old": 65,
+      "rejected_api_quality": 0,
+      "a_plus_jobs": 0,
+      "a_jobs": 2
+    }
+  ]
+}

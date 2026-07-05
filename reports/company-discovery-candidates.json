@@ -1,0 +1,32 @@
+[
+  {
+    "company_name": "Mastercard",
+    "source": "jooble",
+    "title": "Senior Machine Learning Engineer",
+    "location": "India",
+    "url": "https://jooble.org/jdp/8812641288193972251",
+    "india_signal": "India remote signal confirmed",
+    "india_status": "india_verified",
+    "experience_signal": "Experience is not restricted for this lane",
+    "experience_status": "experience_verified",
+    "best_profile": "Remote India Engineering",
+    "best_score": 76,
+    "apply_window": "Okay",
+    "discovered_at": "2026-07-05T08:51:00.597Z"
+  },
+  {
+    "company_name": "Mastercard",
+    "source": "jooble",
+    "title": "Senior Software Engineer - File Transfer Services",
+    "location": "India",
+    "url": "https://jooble.org/jdp/-3706234283040031118",
+    "india_signal": "India remote signal confirmed",
+    "india_status": "india_verified",
+    "experience_signal": "Experience is not restricted for this lane",
+    "experience_status": "experience_verified",
+    "best_profile": "Remote India Engineering",
+    "best_score": 71,
+    "apply_window": "Okay",
+    "discovered_at": "2026-07-05T08:51:00.081Z"
+  }
+]

@@ -45,7 +45,248 @@ test("keeps vague APAC roles possible but not verified for delivery", () => {
   assert.equal(engine.isVerifiedLocationEligibleForUser(job, juniorIndiaUser), false);
 });
 
-test("rejects senior titles for 0-2 YOE users", () => {
+test("keeps global remote sendable as no-restriction remote", () => {
+  const job = {
+    id: "global-unverified",
+    title: "Backend Engineer",
+    company: "Global Startup",
+    location: "Remote Worldwide",
+    description: "Work from anywhere in the world on Node.js services.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/global",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "no_restriction_remote");
+  assert.equal(engine.isLocationEligibleForUser(job, juniorIndiaUser), true);
+  assert.equal(engine.isVerifiedLocationEligibleForUser(job, juniorIndiaUser), true);
+  assert.equal(engine.getTrustBadges(job, juniorIndiaUser)[0].label, "No-Restriction Remote");
+});
+
+test("keeps plain remote jobs sendable only when no country restriction is found", () => {
+  const job = {
+    id: "plain-remote-open",
+    title: "Backend Engineer",
+    company: "Open Remote Startup",
+    location: "Remote",
+    description: "Remote role building Node.js services with TypeScript.",
+    source: "Ashby",
+    url: "https://example.com/open-remote",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "no_restriction_remote");
+  assert.equal(engine.isVerifiedLocationEligibleForUser(job, juniorIndiaUser), true);
+});
+
+test("rejects plain remote jobs with US-only restrictions", () => {
+  const job = {
+    id: "plain-remote-us-only",
+    title: "Backend Engineer",
+    company: "US Remote Startup",
+    location: "Remote",
+    description:
+      "Remote role building Node.js services. Candidates must be authorized to work in the US.",
+    source: "Ashby",
+    url: "https://example.com/us-remote",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_rejected");
+  assert.equal(engine.isVerifiedLocationEligibleForUser(job, juniorIndiaUser), false);
+});
+
+test("verifies global remote only when registry has India hiring proof", () => {
+  const job = {
+    id: "global-verified-company",
+    title: "Backend Engineer",
+    company: "Verified Product Company",
+    location: "Remote Worldwide",
+    description: "Work from anywhere in the world on Node.js services.",
+    source: "ProductCompanyRadar",
+    company_india_hiring: "verified",
+    india_hiring_verified: true,
+    url: "https://example.com/global-verified",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "global_india_eligible");
+  assert.equal(engine.isVerifiedLocationEligibleForUser(job, juniorIndiaUser), true);
+});
+
+test("rejects region/timezone restricted roles even when company has India proof", () => {
+  const job = {
+    id: "global-company-us-timezone",
+    title: "Backend Engineer",
+    company: "Verified Product Company",
+    location: "Remote",
+    description:
+      "Global team with India offices. This role must work US timezone and North America timezone.",
+    source: "ProductCompanyRadar",
+    company_india_hiring: "verified",
+    india_hiring_verified: true,
+    url: "https://example.com/us-timezone",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_rejected");
+  assert.equal(engine.matchesJobForUser(job, juniorIndiaUser), false);
+});
+
+test("rejects non-India remote locations even when company text mentions India", () => {
+  const job = {
+    id: "remote-mexico-global-company",
+    title: "Frontend Engineer",
+    company: "Example",
+    location: "Remote - Mexico",
+    description: "Global engineering team with offices in India, Mexico, and the US.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/mexico",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_rejected");
+  assert.equal(engine.isLocationEligibleForUser(job, juniorIndiaUser), false);
+  assert.equal(engine.matchesJobForUser(job, juniorIndiaUser), false);
+});
+
+test("rejects country-scoped remote Europe roles for India users", () => {
+  const job = {
+    id: "remote-spain",
+    title: "Backend Engineer",
+    company: "Example",
+    location: "Remote - Spain",
+    description: "Build Node.js and TypeScript services.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/spain",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_rejected");
+  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "location");
+  assert.equal(engine.matchesJobForUser(job, juniorIndiaUser), false);
+});
+
+test("rejects generic country-scoped remote locations outside India", () => {
+  const locations = [
+    "Remote, Italy",
+    "Remote - Japan",
+    "Remote - California, USA",
+    "Remote, United Arab Emirates",
+  ];
+
+  for (const location of locations) {
+    const job = {
+      id: `remote-${location}`,
+      title: "Software Engineer",
+      company: "Example",
+      location,
+      description: "Build product features with JavaScript and cloud services.",
+      source: "ProductCompanyRadar",
+      url: `https://example.com/${encodeURIComponent(location)}`,
+      posted: new Date().toISOString(),
+    };
+
+    assert.equal(engine.getIndiaEligibility(job).status, "india_rejected");
+    assert.equal(engine.isStrictIndiaCacheJob(job), false);
+  }
+});
+
+test("keeps India and open-region remote suffixes eligible for the right trust tier", () => {
+  const indiaJob = {
+    id: "remote-bangalore",
+    title: "Backend Engineer",
+    company: "Example",
+    location: "Remote, Bangalore",
+    description: "Remote role building APIs.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/remote-bangalore",
+    posted: new Date().toISOString(),
+  };
+  const worldwideJob = {
+    id: "remote-worldwide",
+    title: "Backend Engineer",
+    company: "Example",
+    location: "Remote - Worldwide",
+    description: "Remote role building APIs.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/remote-worldwide",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(indiaJob).status, "india_remote_verified");
+  assert.equal(engine.getIndiaEligibility(worldwideJob).status, "no_restriction_remote");
+});
+
+test("rejects country-only remote locations in the location field", () => {
+  const job = {
+    id: "united-states-remote",
+    title: "Product Marketing Manager",
+    company: "Example",
+    location: "United States (Remote)",
+    description: "Own product marketing for a global SaaS product.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/united-states-remote",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_rejected");
+  assert.equal(engine.isStrictIndiaCacheJob(job), false);
+});
+
+test("rejects foreign onsite locations even when company has India proof", () => {
+  const job = {
+    id: "malaysia-company-india-proof",
+    title: "Senior Software Development Engineer",
+    company: "Verified India Company",
+    location: "Malaysia",
+    description: "Global company with India offices and engineering teams.",
+    source: "ProductCompanyRadar",
+    company_india_hiring: "verified",
+    india_hiring_verified: true,
+    url: "https://example.com/malaysia-company-india-proof",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_rejected");
+  assert.equal(engine.isStrictIndiaCacheJob(job), false);
+});
+
+test("accepts explicit India onsite jobs as lower-priority verified supply", () => {
+  const job = {
+    id: "india-onsite",
+    title: "Software Engineer",
+    company: "Example",
+    location: "Bengaluru, India",
+    description: "Build Node.js and TypeScript services from the Bengaluru office.",
+    source: "Greenhouse",
+    url: "https://example.com/india-onsite",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_onsite_verified");
+  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "");
+  assert.equal(engine.isStrictIndiaCacheJob(job), true);
+});
+
+test("accepts explicit India hybrid jobs with a clear hybrid badge", () => {
+  const job = {
+    id: "india-hybrid",
+    title: "Frontend Engineer",
+    company: "Example",
+    location: "Bengaluru, India",
+    description: "Hybrid role building React dashboards from our Bengaluru office.",
+    source: "Greenhouse",
+    url: "https://example.com/india-hybrid",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_hybrid_verified");
+  assert.equal(engine.getTrustBadges(job, juniorIndiaUser)[0].label, "Hybrid India");
+  assert.equal(engine.isStrictIndiaCacheJob(job), true);
+});
+
+test("does not hide senior titles when experience gate is disabled", () => {
   const job = {
     id: "senior-backend",
     title: "Senior Backend Engineer",
@@ -58,18 +299,18 @@ test("rejects senior titles for 0-2 YOE users", () => {
   };
 
   const fit = engine.getExperienceFit(job, juniorIndiaUser);
-  assert.equal(fit.status, "experience_rejected");
-  assert.equal(fit.hidden, true);
-  assert.equal(engine.matchesJobForUser(job, juniorIndiaUser), false);
+  assert.equal(fit.status, "experience_verified");
+  assert.equal(fit.hidden, false);
+  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "");
 });
 
-test("rejects explicit 8 YOE roles for 0-2 YOE users", () => {
+test("does not hide explicit 8 YOE roles when experience gate is disabled", () => {
   const job = {
     id: "eight-yoe",
     title: "Backend Engineer",
     company: "Example",
     location: "Remote India",
-    description: "Must have 8+ YOE building distributed backend systems.",
+    description: "Must have 8+ YOE building Node.js and TypeScript backend systems.",
     source: "Greenhouse",
     url: "https://example.com/eight",
     posted: new Date().toISOString(),
@@ -77,8 +318,91 @@ test("rejects explicit 8 YOE roles for 0-2 YOE users", () => {
 
   const fit = engine.getExperienceFit(job, juniorIndiaUser);
   assert.equal(engine.extractRequiredYears(job).min, 8);
-  assert.equal(fit.status, "experience_rejected");
-  assert.equal(engine.matchesJobForUser(job, juniorIndiaUser), false);
+  assert.equal(fit.status, "experience_verified");
+  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "");
+});
+
+test("junior-friendly 0-4 users accept software engineer ii roles", () => {
+  const juniorFriendlyIndiaUser = {
+    id: "u1-0-4",
+    job_role: "Backend Engineer",
+    keywords: ["node", "typescript"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "se-ii",
+    title: "Software Engineer II, Backend",
+    company: "Example",
+    location: "Remote India",
+    description: "Build Node.js and TypeScript APIs for product teams.",
+    source: "Lever",
+    url: "https://example.com/se-ii",
+    posted: new Date().toISOString(),
+  };
+
+  const fit = engine.getExperienceFit(job, juniorFriendlyIndiaUser);
+  assert.equal(fit.status, "experience_verified");
+  assert.equal(fit.label, "mid experience");
+  assert.equal(engine.getProfileRejectionReason(job, juniorFriendlyIndiaUser), "");
+});
+
+test("0-4 labels no longer reject senior and 5+ YOE roles", () => {
+  const juniorFriendlyIndiaUser = {
+    id: "u1-0-4-senior",
+    job_role: "Backend Engineer",
+    keywords: ["node", "typescript"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const seniorJob = {
+    id: "senior-for-0-4",
+    title: "Senior Backend Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Build Node.js APIs.",
+    source: "Ashby",
+    url: "https://example.com/senior-0-4",
+    posted: new Date().toISOString(),
+  };
+  const fiveYearJob = {
+    id: "five-year-for-0-4",
+    title: "Backend Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Requires 5+ years of experience building TypeScript services.",
+    source: "Greenhouse",
+    url: "https://example.com/five-year-0-4",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getExperienceFit(seniorJob, juniorFriendlyIndiaUser).status, "experience_verified");
+  assert.equal(engine.getExperienceFit(fiveYearJob, juniorFriendlyIndiaUser).status, "experience_verified");
+  assert.equal(engine.getProfileRejectionReason(seniorJob, juniorFriendlyIndiaUser), "");
+  assert.equal(engine.getProfileRejectionReason(fiveYearJob, juniorFriendlyIndiaUser), "");
+});
+
+test("0-4 labels no longer reject abbreviated Sr. titles", () => {
+  const juniorFriendlyIndiaUser = {
+    id: "u1-0-4-sr",
+    job_role: "Backend Engineer",
+    keywords: ["node", "typescript"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "sr-title-for-0-4",
+    title: "Sr. Backend Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Build TypeScript services.",
+    source: "Greenhouse",
+    url: "https://example.com/sr-title-0-4",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getExperienceFit(job, juniorFriendlyIndiaUser).status, "experience_verified");
+  assert.equal(engine.getProfileRejectionReason(job, juniorFriendlyIndiaUser), "");
 });
 
 test("labels jobs with no hard YOE as open level instead of fake fit", () => {
@@ -97,7 +421,7 @@ test("labels jobs with no hard YOE as open level instead of fake fit", () => {
   const badges = engine.getTrustBadges(job, juniorIndiaUser).map((badge) => badge.label);
 
   assert.equal(fit.status, "open_level");
-  assert.ok(badges.includes("India Remote Verified"));
+  assert.ok(badges.includes("Remote India"));
   assert.ok(badges.includes("Open-Level Role"));
 });
 
@@ -114,7 +438,7 @@ test("rejects non-engineering business roles even when a full stack keyword matc
     id: "startup-partnerships",
     title: "Startup Partnerships - India",
     company: "Example",
-    location: "India",
+    location: "Remote India",
     description: "Work with AI startups and developer communities.",
     source: "Lever",
     url: "https://example.com/partnerships",
@@ -209,14 +533,14 @@ test("accepts India API jobs only when the profile gates are strong", () => {
     id: "adzuna-in-full-stack",
     title: "Full Stack Developer",
     company: "Example India",
-    location: "Bengaluru, Karnataka, India",
+    location: "Remote India",
     description: "Build React web apps, Node.js APIs, and MongoDB features.",
     source: "AdzunaIndia",
     url: "https://example.com/india-full-stack",
     posted: new Date().toISOString(),
   };
 
-  assert.equal(engine.getIndiaEligibility(job).status, "india_verified");
+  assert.equal(engine.getIndiaEligibility(job).status, "india_remote_verified");
   assert.equal(engine.getProfileRejectionReason(job, fullStackIndiaUser), "");
   assert.equal(engine.matchesJobForUser(job, fullStackIndiaUser), true);
 });
@@ -244,7 +568,7 @@ test("software engineer profile accepts backend and frontend engineering roles",
     id: "software-frontend",
     title: "Frontend Developer",
     company: "Example",
-    location: "Bengaluru, India",
+    location: "Remote India",
     description: "Build React and TypeScript user experiences with API integrations.",
     source: "Ashby",
     url: "https://example.com/frontend",
@@ -280,6 +604,54 @@ test("software engineer profile does not accept devops unless explicitly request
   assert.equal(engine.getProfileRejectionReason(job, softwareIndiaUser), "role");
 });
 
+test("does not reject a good role only because the stack misses", () => {
+  const softwareIndiaUser = {
+    id: "u8-stack-loose",
+    job_role: "Software Engineer",
+    keywords: ["node", "react", "typescript"],
+    location: "India / Remote",
+    experience_level: "Any experience",
+  };
+  const job = {
+    id: "java-software-role",
+    title: "Software Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Build Java and Spring services for distributed systems.",
+    source: "Greenhouse",
+    url: "https://example.com/java-software",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getStackMatchWeight(job, softwareIndiaUser), 0);
+  assert.equal(engine.getProfileRejectionReason(job, softwareIndiaUser), "");
+  assert.ok(engine.scorePreviewOpportunity(job, softwareIndiaUser).score > 0);
+});
+
+test("one typo-tolerant stack match among many still boosts the job", () => {
+  const messyStackUser = {
+    id: "u8-messy-stack",
+    job_role: "Full Stack Engineer",
+    keywords: ["golang", "ract", "pyhton", "ruby", "swift", "rust", "php", "scala", "kotlin", "elixir"],
+    location: "India / Remote",
+    experience_level: "Any experience",
+  };
+  const job = {
+    id: "react-full-stack",
+    title: "Full Stack Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Build React dashboards and API integrations for customers.",
+    source: "Ashby",
+    url: "https://example.com/react-full-stack",
+    posted: new Date().toISOString(),
+  };
+
+  assert.ok(engine.getStackMatchWeight(job, messyStackUser) > 0);
+  assert.equal(engine.getProfileRejectionReason(job, messyStackUser), "");
+  assert.ok(engine.formatMatchDetails(engine.getMatchDetails(job, messyStackUser)).includes("stack:"));
+});
+
 test("explicit backend keyword broadens frontend profile to backend matches", () => {
   const frontendIndiaUser = {
     id: "u9",
@@ -302,4 +674,148 @@ test("explicit backend keyword broadens frontend profile to backend matches", ()
 
   assert.equal(engine.getProfileRejectionReason(job, frontendIndiaUser), "");
   assert.equal(engine.matchesJobForUser(job, frontendIndiaUser), true);
+});
+
+test("sales role accepts Remote India account executive jobs", () => {
+  const salesIndiaUser = {
+    id: "u10",
+    job_role: "Sales / Business Development",
+    keywords: ["saas"],
+    location: "India / Remote",
+    experience_level: "Any experience",
+  };
+
+  const job = {
+    id: "sales-india",
+    title: "Account Executive - India",
+    company: "Example",
+    location: "Remote India",
+    description: "Sell SaaS products to Indian customers and manage CRM pipeline.",
+    source: "Lever",
+    url: "https://example.com/sales",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, salesIndiaUser), "");
+  assert.equal(engine.matchesJobForUser(job, salesIndiaUser), true);
+});
+
+test("sales role rejects software engineering jobs", () => {
+  const salesIndiaUser = {
+    id: "u10-sales-software-reject",
+    job_role: "Sales / Business Development",
+    keywords: ["saas"],
+    location: "India / Remote",
+    experience_level: "Any experience",
+  };
+
+  const job = {
+    id: "sales-user-software-job",
+    title: "Principal Software Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Build distributed systems and APIs for the product platform.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/sales-user-software-job",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, salesIndiaUser), "role");
+  assert.equal(engine.matchesJobForUser(job, salesIndiaUser), false);
+});
+
+test("sales role rejects stray sales-system engineering titles", () => {
+  const salesIndiaUser = {
+    id: "u10-sales-system-reject",
+    job_role: "Sales / Business Development",
+    keywords: ["sales"],
+    location: "India / Remote",
+    experience_level: "Any experience",
+  };
+
+  const job = {
+    id: "sales-system-engineering",
+    title: "Engineering Manager, Sales Systems",
+    company: "Example",
+    location: "Remote India",
+    description: "Lead engineering delivery for internal sales systems.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/sales-system-engineering",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, salesIndiaUser), "role");
+  assert.equal(engine.matchesJobForUser(job, salesIndiaUser), false);
+});
+
+test("marketing role accepts Remote India growth jobs", () => {
+  const marketingIndiaUser = {
+    id: "u11",
+    job_role: "Marketing / Growth",
+    keywords: ["seo", "growth"],
+    location: "India / Remote",
+    experience_level: "Any experience",
+  };
+
+  const job = {
+    id: "growth-india",
+    title: "Growth Marketing Manager",
+    company: "Example",
+    location: "Remote India",
+    description: "Own SEO, lifecycle campaigns, performance marketing, and growth analytics.",
+    source: "Greenhouse",
+    url: "https://example.com/growth",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, marketingIndiaUser), "");
+  assert.equal(engine.matchesJobForUser(job, marketingIndiaUser), true);
+});
+
+test("marketing role rejects software engineering jobs", () => {
+  const marketingIndiaUser = {
+    id: "u11-marketing-software-reject",
+    job_role: "Marketing / Growth",
+    keywords: ["seo", "growth"],
+    location: "India / Remote",
+    experience_level: "Any experience",
+  };
+
+  const job = {
+    id: "marketing-user-software-job",
+    title: "Team Lead - Software Development",
+    company: "Example",
+    location: "Remote India",
+    description: "Lead product engineering delivery and software development.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/marketing-user-software-job",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, marketingIndiaUser), "role");
+  assert.equal(engine.matchesJobForUser(job, marketingIndiaUser), false);
+});
+
+test("marketing role rejects non-marketing consultant titles", () => {
+  const marketingIndiaUser = {
+    id: "u11-marketing-consultant-reject",
+    job_role: "Marketing / Growth",
+    keywords: ["marketing"],
+    location: "India / Remote",
+    experience_level: "Any experience",
+  };
+
+  const job = {
+    id: "marketing-user-consultant-job",
+    title: "Senior Oracle Applications Techno-functional Consultant",
+    company: "Example",
+    location: "Remote India",
+    description: "Support enterprise applications and internal business workflows.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/marketing-user-consultant-job",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, marketingIndiaUser), "role");
+  assert.equal(engine.matchesJobForUser(job, marketingIndiaUser), false);
 });

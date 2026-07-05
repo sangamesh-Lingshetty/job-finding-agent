@@ -1,0 +1,389 @@
+{
+  "generatedAt": "2026-07-02T17:34:11.768Z",
+  "source": "seeds",
+  "offset": 67,
+  "limit": 21,
+  "results": [
+    {
+      "company": {
+        "name": "SurveySparrow",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://surveysparrow.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "surveysparrow"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Rocketlane",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.rocketlane.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "rocketlane"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Testsigma",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://testsigma.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "testsigma"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "LambdaTest",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.lambdatest.com/career",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "lambdatest"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Hevo Data",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://hevodata.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "hevo-data"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "lever",
+          "atsSlug": "hevodata",
+          "evidence": "jobs.lever.co/hevodata",
+          "works": true,
+          "jobs": 37
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Fyle",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.fylehq.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "fyle"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Almabase",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.almabase.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "almabase"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "Almabase",
+          "evidence": "jobs.ashbyhq.com/Almabase",
+          "works": true,
+          "jobs": 6
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Sprinto",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://sprinto.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "sprinto"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Scrut Automation",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.scrut.io/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "scrut-automation"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Hiver",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://hiverhq.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "hiver"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Vymo",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://vymo.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "vymo"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "BiteSpeed",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.bitespeed.co/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "bitespeed"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Netcore Cloud",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://netcorecloud.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "netcore-cloud"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Zeda.io",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://zeda.io/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "zeda-io"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Factors.ai",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.factors.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "factors-ai"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Plivo",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.plivo.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-india-saas",
+        "candidateSlug": "plivo"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Facets.cloud",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://facets.cloud/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-devtools-data-infra",
+        "candidateSlug": "facets-cloud"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Last9",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://last9.io/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-devtools-data-infra",
+        "candidateSlug": "last9"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "SigNoz",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://signoz.io/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-devtools-data-infra",
+        "candidateSlug": "signoz"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "SigNoz",
+          "evidence": "jobs.ashbyhq.com/SigNoz",
+          "works": true,
+          "jobs": 19
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Middleware",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://middleware.io/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-devtools-data-infra",
+        "candidateSlug": "middleware"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Devtron",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://devtron.ai/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-devtools-data-infra",
+        "candidateSlug": "devtron"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    }
+  ]
+}

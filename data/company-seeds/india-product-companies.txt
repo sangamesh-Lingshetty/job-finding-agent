@@ -1,0 +1,192 @@
+# Format:
+# Company Name | careers URL | source
+#
+# These are untrusted seed candidates. They must pass ATS verification and
+# Remote India registry audit before they enter the production radar.
+
+Hasura | https://hasura.io/careers/ | india-product-list
+Atlan | https://atlan.com/careers/ | india-product-list
+Chargebee | https://www.chargebee.com/careers/ | india-product-list
+CleverTap | https://clevertap.com/careers/ | india-product-list
+Whatfix | https://whatfix.com/careers/ | india-product-list
+Yellow.ai | https://yellow.ai/careers/ | india-product-list
+Observe.AI | https://www.observe.ai/careers | india-product-list
+Razorpay | https://razorpay.com/jobs/ | india-product-list
+Groww | https://groww.in/careers | india-product-list
+Smallcase | https://www.smallcase.com/careers/ | india-product-list
+Zerodha | https://zerodha.com/careers/ | india-product-list
+PhonePe | https://www.phonepe.com/careers/ | india-product-list
+Meesho | https://www.meesho.io/jobs | india-product-list
+Zomato | https://www.zomato.com/careers | india-product-list
+Zoho | https://www.zoho.com/careers/ | india-product-list
+Freshworks | https://www.freshworks.com/company/careers/ | known-india-product
+BrowserStack | https://www.browserstack.com/careers | known-india-product
+Postman | https://www.postman.com/company/careers/ | known-india-product
+Mindtickle | https://www.mindtickle.com/careers/ | known-india-product
+Zuddl | https://www.zuddl.com/careers | known-india-product
+Darwinbox | https://darwinbox.com/careers | india-saas
+Keka | https://www.keka.com/careers | india-saas
+LeadSquared | https://www.leadsquared.com/careers/ | india-saas
+Exotel | https://exotel.com/careers/ | india-saas
+Gupshup | https://www.gupshup.io/careers | india-saas
+MoEngage | https://www.moengage.com/careers/ | india-saas
+WebEngage | https://webengage.com/careers/ | india-saas
+Uniphore | https://www.uniphore.com/careers/ | india-saas
+Amagi | https://www.amagi.com/careers | india-saas
+Innovaccer | https://innovaccer.com/careers | india-saas
+Icertis | https://www.icertis.com/company/careers/ | india-saas
+Druva | https://www.druva.com/about/careers | india-saas
+Wingify | https://wingify.com/careers/ | india-saas
+Browserless | https://www.browserless.io/careers | devtools-data-infra
+Supabase | https://supabase.com/careers | devtools-data-infra
+Vercel | https://vercel.com/careers | devtools-data-infra
+Netlify | https://www.netlify.com/careers/ | devtools-data-infra
+Render | https://render.com/careers | devtools-data-infra
+Railway | https://railway.com/careers | devtools-data-infra
+PostHog | https://posthog.com/careers | devtools-data-infra
+Airbyte | https://airbyte.com/careers | devtools-data-infra
+Temporal | https://temporal.io/careers | devtools-data-infra
+Pulumi | https://www.pulumi.com/careers/ | devtools-data-infra
+Grafana Labs | https://grafana.com/about/careers/ | devtools-data-infra
+Sentry | https://sentry.io/careers/ | devtools-data-infra
+ClickHouse | https://clickhouse.com/company/careers | devtools-data-infra
+Cockroach Labs | https://www.cockroachlabs.com/careers/ | devtools-data-infra
+Neon | https://neon.com/careers | devtools-data-infra
+Clerk | https://clerk.com/careers | devtools-data-infra
+Resend | https://resend.com/careers | devtools-data-infra
+Docker | https://www.docker.com/career-openings/ | devtools-data-infra
+Redis | https://redis.io/careers/ | devtools-data-infra
+Snyk | https://snyk.io/careers/ | devtools-data-infra
+1Password | https://1password.com/careers | global-remote-india-possible
+Bitwarden | https://bitwarden.com/careers/ | global-remote-india-possible
+Zapier | https://zapier.com/jobs | global-remote-india-possible
+Automattic | https://automattic.com/work-with-us/ | global-remote-india-possible
+Deel | https://www.deel.com/careers/ | global-remote-india-possible
+Remote | https://remote.com/jobs | global-remote-india-possible
+Oyster | https://www.oysterhr.com/careers | global-remote-india-possible
+Multiplier | https://www.usemultiplier.com/careers | global-remote-india-possible
+Rippling | https://www.rippling.com/careers | global-product-india-possible
+Lattice | https://lattice.com/careers | global-product-india-possible
+Gusto | https://gusto.com/about/careers | global-product-india-possible
+Checkr | https://checkr.com/careers | global-product-india-possible
+Grammarly | https://www.grammarly.com/jobs | global-product-india-possible
+Dashlane | https://www.dashlane.com/about/careers | global-product-india-possible
+Recharge | https://getrecharge.com/careers | global-product-india-possible
+Modern Treasury | https://www.moderntreasury.com/careers | global-product-india-possible
+Plaid | https://plaid.com/careers/ | global-product-india-possible
+Brex | https://www.brex.com/careers | global-product-india-possible
+Mercury | https://mercury.com/jobs | global-product-india-possible
+Ramp | https://ramp.com/careers | global-product-india-possible
+Airbase | https://www.airbase.com/careers | global-product-india-possible
+Juspay | https://juspay.in/careers | india-fintech
+Cashfree Payments | https://www.cashfree.com/careers | india-fintech
+Pine Labs | https://www.pinelabs.com/careers | india-fintech
+BharatPe | https://bharatpe.com/career | india-fintech
+CRED | https://careers.cred.club/ | india-fintech
+Paytm | https://paytm.com/careers/ | india-fintech
+Navi | https://navi.com/careers | india-fintech
+Jupiter | https://jupiter.money/careers/ | india-fintech
+Fi Money | https://fi.money/careers | india-fintech
+Slice | https://www.sliceit.com/careers | india-fintech
+INDmoney | https://www.indmoney.com/careers | india-fintech
+Jar | https://www.myjar.app/careers | india-fintech
+Kuvera | https://kuvera.in/careers | india-fintech
+Upstox | https://upstox.com/careers/ | india-fintech
+Dhan | https://dhan.co/careers/ | india-fintech
+ClearTax | https://cleartax.in/careers | india-fintech
+Turtlemint | https://www.turtlemint.com/careers/ | india-fintech
+Acko | https://www.acko.com/careers/ | india-fintech
+Digit Insurance | https://www.godigit.com/careers | india-fintech
+Meesho | https://www.meesho.io/jobs | india-consumer-product
+Swiggy | https://careers.swiggy.com/ | india-consumer-product
+Dream11 | https://www.dreamsports.group/careers/ | india-consumer-product
+NoBroker | https://www.nobroker.in/careers | india-consumer-product
+Urban Company | https://www.urbancompany.com/careers | india-consumer-product
+Shiprocket | https://www.shiprocket.in/careers/ | india-consumer-product
+Delhivery | https://www.delhivery.com/careers | india-consumer-product
+Locus | https://locus.sh/careers/ | india-consumer-product
+Ninjacart | https://www.ninjacart.com/careers | india-consumer-product
+Udaan | https://udaan.com/careers | india-consumer-product
+Quizizz | https://quizizz.com/careers | india-edtech-product
+Classplus | https://classplusapp.com/careers/ | india-edtech-product
+Teachmint | https://www.teachmint.com/careers/ | india-edtech-product
+Airmeet | https://www.airmeet.com/careers/ | india-product-list
+
+# Phase 8 candidate expansion: still untrusted until ATS + Remote India audit passes.
+SurveySparrow | https://surveysparrow.com/careers/ | phase8-india-saas
+Rocketlane | https://www.rocketlane.com/careers | phase8-india-saas
+Testsigma | https://testsigma.com/careers | phase8-india-saas
+LambdaTest | https://www.lambdatest.com/career | phase8-india-saas
+Hevo Data | https://hevodata.com/careers/ | phase8-india-saas
+Fyle | https://www.fylehq.com/careers | phase8-india-saas
+Almabase | https://www.almabase.com/careers | phase8-india-saas
+Sprinto | https://sprinto.com/careers/ | phase8-india-saas
+Scrut Automation | https://www.scrut.io/careers | phase8-india-saas
+Hiver | https://hiverhq.com/careers | phase8-india-saas
+Vymo | https://vymo.com/careers/ | phase8-india-saas
+BiteSpeed | https://www.bitespeed.co/careers | phase8-india-saas
+Netcore Cloud | https://netcorecloud.com/careers/ | phase8-india-saas
+Zeda.io | https://zeda.io/careers/ | phase8-india-saas
+Factors.ai | https://www.factors.ai/careers | phase8-india-saas
+Plivo | https://www.plivo.com/careers/ | phase8-india-saas
+Facets.cloud | https://facets.cloud/careers/ | phase8-devtools-data-infra
+Last9 | https://last9.io/careers/ | phase8-devtools-data-infra
+SigNoz | https://signoz.io/careers/ | phase8-devtools-data-infra
+Middleware | https://middleware.io/careers/ | phase8-devtools-data-infra
+Devtron | https://devtron.ai/careers/ | phase8-devtools-data-infra
+Tailscale | https://tailscale.com/careers | phase8-global-remote-india-possible
+Mattermost | https://mattermost.com/careers/ | phase8-global-remote-india-possible
+Sourcegraph | https://sourcegraph.com/jobs | phase8-global-remote-india-possible
+Twingate | https://www.twingate.com/careers | phase8-global-remote-india-possible
+Chainguard | https://www.chainguard.dev/careers | phase8-global-remote-india-possible
+Turso | https://turso.tech/careers | phase8-global-remote-india-possible
+Qdrant | https://qdrant.tech/careers/ | phase8-global-remote-india-possible
+Weaviate | https://weaviate.io/company/careers | phase8-global-remote-india-possible
+Pinecone | https://www.pinecone.io/careers/ | phase8-global-remote-india-possible
+Modal | https://modal.com/careers | phase8-global-remote-india-possible
+Replicate | https://replicate.com/careers | phase8-global-remote-india-possible
+Baseten | https://www.baseten.co/careers | phase8-global-remote-india-possible
+LangChain | https://www.langchain.com/careers | phase8-global-remote-india-possible
+Perplexity | https://www.perplexity.ai/careers | phase8-global-remote-india-possible
+Cloudera | https://www.cloudera.com/about/careers.html | phase8-global-product-india-possible
+Redis | https://redis.io/careers/ | phase8-global-product-india-possible
+Elastic | https://www.elastic.co/careers | phase8-global-product-india-possible
+Twilio | https://www.twilio.com/en-us/company/jobs | phase8-global-product-india-possible
+Vonage | https://www.vonage.com/careers/ | phase8-global-product-india-possible
+Canva | https://www.canva.com/careers/ | phase8-global-product-india-possible
+Typeform | https://www.typeform.com/careers/ | phase8-global-product-india-possible
+Hotjar | https://www.hotjar.com/careers/ | phase8-global-product-india-possible
+Open Financial Technologies | https://open.money/careers | phase8-india-fintech
+Setu | https://setu.co/careers | phase8-india-fintech
+Zeta | https://www.zeta.tech/careers/ | phase8-india-fintech
+HyperVerge | https://hyperverge.co/careers/ | phase8-india-fintech
+Signzy | https://www.signzy.com/careers/ | phase8-india-fintech
+Karza Technologies | https://www.karza.in/careers | phase8-india-fintech
+Perfios | https://www.perfios.com/careers/ | phase8-india-fintech
+M2P Fintech | https://m2pfintech.com/careers/ | phase8-india-fintech
+FamPay | https://fampay.in/careers | phase8-india-fintech
+OkCredit | https://okcredit.in/careers | phase8-india-fintech
+Plum | https://www.plumhq.com/careers | phase8-india-fintech
+Loop Health | https://www.loophealth.com/careers | phase8-india-healthtech
+Eka Care | https://www.eka.care/careers | phase8-india-healthtech
+HealthPlix | https://www.healthplix.com/careers | phase8-india-healthtech
+CloudSEK | https://www.cloudsek.com/careers | phase8-india-ai-security
+Appknox | https://www.appknox.com/careers | phase8-india-ai-security
+Sarvam AI | https://www.sarvam.ai/careers | phase8-india-ai
+Krutrim | https://olakrutrim.com/careers | phase8-india-ai
+Mad Street Den | https://www.madstreetden.com/careers/ | phase8-india-ai
+Arya.ai | https://arya.ai/careers | phase8-india-ai
+Pixis | https://pixis.ai/careers | phase8-india-ai-marketing-tech
+Murf AI | https://murf.ai/careers | phase8-india-ai
+Zepto | https://www.zeptonow.com/careers | phase8-india-consumer-product
+Porter | https://porter.in/careers | phase8-india-consumer-product
+Rapido | https://www.rapido.bike/careers | phase8-india-consumer-product
+Apna | https://apna.co/careers | phase8-india-consumer-product
+Inshorts | https://inshorts.com/careers | phase8-india-consumer-product
+ShareChat | https://sharechat.com/careers | phase8-india-consumer-product
+Pocket FM | https://www.pocketfm.com/careers | phase8-india-consumer-product
+Newton School | https://www.newtonschool.co/careers | phase8-india-edtech-product
+Scaler | https://www.scaler.com/careers | phase8-india-edtech-product
+PhysicsWallah | https://www.pw.live/careers | phase8-india-edtech-product
+Vedantu | https://www.vedantu.com/careers | phase8-india-edtech-product
+Unacademy | https://unacademy.com/careers | phase8-india-edtech-product

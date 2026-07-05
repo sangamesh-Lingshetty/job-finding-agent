@@ -8,7 +8,7 @@ const CONFIG = {
   ADZUNA_APP_ID: process.env.ADZUNA_APP_ID,
   ADZUNA_APP_KEY: process.env.ADZUNA_APP_KEY,
 
-  MAX_JOBS_PER_USER: 5,
+  MAX_JOBS_PER_USER: 10,
   FETCH_TIMEOUT: 12000,
   CRON_SCHEDULE: process.env.CRON_SCHEDULE || "0 8 * * *",
   CRON_TIMEZONE: process.env.CRON_TIMEZONE || "Asia/Kolkata",
@@ -16,7 +16,7 @@ const CONFIG = {
   MAX_FIRST_SEEN_AGE_DAYS: 7,
   ACTIVE_CACHE_WINDOW_HOURS: 36,
   MIN_SCORE: 70,
-  SOURCE_COUNT: 15,
+  SOURCE_COUNT: 16,
   SENT_JOB_TTL_DAYS: 90,
   CLASSIFICATION_VERSION: 1,
 
@@ -198,16 +198,8 @@ const CONFIG = {
   BLOCKLIST: [
     "wordpress",
     "shopify",
-    "sales",
-    "marketing",
-    "ios",
-    "android",
-    ".net",
-    "php",
     "customer support",
     "graphic designer",
-    "content writer",
-    "seo specialist",
     "data entry",
   ],
 
@@ -222,18 +214,36 @@ const CONFIG = {
     "global",
   ],
 
+  HYBRID_KEYWORDS: ["hybrid", "hybrid work", "hybrid role"],
+
+  ONSITE_KEYWORDS: [
+    "onsite",
+    "on-site",
+    "on site",
+    "in office",
+    "office based",
+    "work from office",
+  ],
+
   TERM_ALIASES: {
     node: ["node", "node.js", "nodejs", "nodjs", "express", "nestjs"],
     "node.js": ["node", "node.js", "nodejs", "nodjs", "express", "nestjs"],
     nodejs: ["node", "node.js", "nodejs", "nodjs", "express", "nestjs"],
     nodjs: ["node", "node.js", "nodejs", "express", "nestjs"],
+    "nod js": ["node", "node.js", "nodejs", "express", "nestjs"],
     "backend developer": ["backend", "back end", "api", "server", "microservices"],
     "backend engineer": ["backend", "back end", "api", "server", "microservices"],
     javascript: ["javascript", "js", "ecmascript", "react", "next.js"],
+    javscript: ["javascript", "js", "ecmascript"],
+    javascrpt: ["javascript", "js", "ecmascript"],
     js: ["javascript", "js", "react", "next.js"],
     typescript: ["typescript", "ts", "javascript"],
+    typescipt: ["typescript", "ts", "javascript"],
+    "type script": ["typescript", "ts", "javascript"],
     ts: ["typescript", "ts", "javascript"],
     python: ["python", "django", "fastapi", "flask"],
+    pyhton: ["python", "django", "fastapi", "flask"],
+    py: ["python"],
     django: ["django", "python", "drf"],
     java: ["java", "spring", "spring boot"],
     jvaa: ["java"],
@@ -242,12 +252,20 @@ const CONFIG = {
     golang: ["go", "golang"],
     aws: ["aws", "amazon web services", "lambda", "ecs", "s3", "cloud"],
     mongodb: ["mongodb", "mongo", "database", "nosql"],
+    mongo: ["mongodb", "mongo", "database", "nosql"],
+    postgres: ["postgres", "postgresql", "sql", "database"],
+    postgresql: ["postgres", "postgresql", "sql", "database"],
     database: ["database", "sql", "postgres", "postgresql", "mysql", "mongodb", "nosql"],
     llm: ["llm", "large language model", "openai"],
     ai: ["ai", "ml", "machine learning", "llm", "openai"],
     react: ["react", "react.js", "next.js", "frontend"],
+    reactjs: ["react", "react.js", "next.js", "frontend"],
+    "react.js": ["react", "react.js", "next.js", "frontend"],
+    ract: ["react", "react.js", "frontend"],
+    reactt: ["react", "react.js", "frontend"],
     "express.js": ["express", "node"],
     expressjs: ["express", "node"],
+    exprss: ["express", "node"],
     "frontend developer": ["frontend", "front end", "react", "javascript"],
     "frontend engineer": ["frontend", "front end", "react", "javascript"],
     nextjs: ["nextjs", "next.js", "react", "full stack"],
@@ -398,6 +416,54 @@ const CONFIG = {
       "power",
       "cooling",
     ],
+    "Remote India Engineering": [
+      "software engineer",
+      "software developer",
+      "backend",
+      "frontend",
+      "full stack",
+      "fullstack",
+      "devops",
+      "sre",
+      "platform",
+      "cloud",
+      "data engineer",
+      "ai engineer",
+      "ml engineer",
+      "qa",
+      "sdet",
+      "mobile",
+      "embedded",
+      "firmware",
+      "security engineer",
+    ],
+    "Sales / Business Development": [
+      "sales",
+      "account executive",
+      "account manager",
+      "business development",
+      "sales development representative",
+      "business development representative",
+      "bdr",
+      "sdr",
+      "partnerships",
+      "partner manager",
+      "sales engineer",
+      "solutions consultant",
+    ],
+    "Marketing / Growth": [
+      "marketing",
+      "growth",
+      "growth marketer",
+      "product marketing",
+      "content marketer",
+      "content marketing",
+      "seo",
+      "demand generation",
+      "performance marketing",
+      "social media",
+      "community",
+    ],
   },
 
   GENERIC_PROFILE_TERMS: [
@@ -427,6 +493,18 @@ const CONFIG = {
     "hardware engineer",
     "iot engineer",
     "data center engineer",
+    "remote india engineering",
+    "sales",
+    "account executive",
+    "business development",
+    "bdr",
+    "sdr",
+    "marketing",
+    "growth",
+    "growth marketer",
+    "product marketing",
+    "content marketer",
+    "seo",
   ],
 
   ROLE_STACK_HINTS: {
@@ -498,6 +576,44 @@ const CONFIG = {
     ],
     SRE: ["kubernetes", "prometheus", "grafana", "terraform", "python", "go", "observability"],
     "Data Center Engineer": ["network", "cisco", "juniper", "rack", "linux", "bash", "monitoring"],
+    "Remote India Engineering": [
+      "javascript",
+      "typescript",
+      "python",
+      "java",
+      "react",
+      "node",
+      "api",
+      "sql",
+      "aws",
+      "cloud",
+      "kubernetes",
+      "machine learning",
+      "security",
+      "mobile",
+    ],
+    "Sales / Business Development": [
+      "sales",
+      "account executive",
+      "business development",
+      "bdr",
+      "sdr",
+      "partnerships",
+      "saas",
+      "crm",
+      "revenue",
+    ],
+    "Marketing / Growth": [
+      "marketing",
+      "growth",
+      "product marketing",
+      "content marketing",
+      "seo",
+      "performance marketing",
+      "demand generation",
+      "community",
+      "analytics",
+    ],
   },
 
   LOCATION_RULES: {
@@ -522,6 +638,9 @@ const CONFIG = {
       "remote us",
       "remote usa",
       "remote united states",
+      "remote in the us",
+      "remote in us",
+      "remote in the united states",
       "remote ca",
       "remote canada",
       "remote uk",
@@ -530,6 +649,12 @@ const CONFIG = {
       "remote israel",
       "remote europe",
       "remote eu",
+      "remote spain",
+      "remote france",
+      "remote germany",
+      "remote portugal",
+      "remote netherlands",
+      "remote poland",
       "united states",
       "usa",
       "california",
@@ -545,12 +670,25 @@ const CONFIG = {
       "taipei",
       "israel",
       "tel aviv",
+      "spain",
+      "madrid",
+      "barcelona",
+      "france",
+      "paris",
+      "germany",
+      "berlin",
+      "portugal",
+      "netherlands",
+      "amsterdam",
+      "poland",
       "north america",
       "americas",
       "united states only",
       "must be authorized to work in the us",
+      "must be authorized to work in us",
       "must be authorized to work in the united states",
       "authorized to work in the us",
+      "authorized to work in us",
       "authorized to work in the united states",
       "legally authorized to work in the us",
       "legally authorized to work in the united states",
@@ -563,6 +701,24 @@ const CONFIG = {
       "united kingdom only",
       "canada only",
       "australia only",
+      "remote within the us",
+      "remote within united states",
+      "must be based in the us",
+      "must be based in united states",
+      "must be based in europe",
+      "must be based in uk",
+      "remote americas",
+      "remote - americas",
+      "remote emea",
+      "remote - emea",
+      "americas timezone",
+      "north america timezone",
+      "us timezone",
+      "usa timezone",
+      "united states timezone",
+      "europe timezone",
+      "emea timezone",
+      "uk timezone",
       "must have right to work in",
     ],
 
@@ -570,6 +726,9 @@ const CONFIG = {
       "remote us",
       "remote usa",
       "remote united states",
+      "remote in the us",
+      "remote in us",
+      "remote in the united states",
       "remote ca",
       "remote canada",
       "remote uk",
@@ -578,6 +737,12 @@ const CONFIG = {
       "remote israel",
       "remote europe",
       "remote eu",
+      "remote spain",
+      "remote france",
+      "remote germany",
+      "remote portugal",
+      "remote netherlands",
+      "remote poland",
       "united states",
       "usa",
       "california",
@@ -593,6 +758,17 @@ const CONFIG = {
       "taipei",
       "israel",
       "tel aviv",
+      "spain",
+      "madrid",
+      "barcelona",
+      "france",
+      "paris",
+      "germany",
+      "berlin",
+      "portugal",
+      "netherlands",
+      "amsterdam",
+      "poland",
       "north america",
       "americas",
       "europe",
@@ -608,8 +784,10 @@ const CONFIG = {
       "u.s. based only",
       "united states only",
       "must be authorized to work in the us",
+      "must be authorized to work in us",
       "must be authorized to work in the united states",
       "authorized to work in the us",
+      "authorized to work in us",
       "authorized to work in the united states",
       "legally authorized to work in the us",
       "legally authorized to work in the united states",
@@ -622,6 +800,24 @@ const CONFIG = {
       "united kingdom only",
       "canada only",
       "australia only",
+      "remote within the us",
+      "remote within united states",
+      "must be based in the us",
+      "must be based in united states",
+      "must be based in europe",
+      "must be based in uk",
+      "remote americas",
+      "remote - americas",
+      "remote emea",
+      "remote - emea",
+      "americas timezone",
+      "north america timezone",
+      "us timezone",
+      "usa timezone",
+      "united states timezone",
+      "europe timezone",
+      "emea timezone",
+      "uk timezone",
       "must have right to work in",
     ],
 
@@ -661,6 +857,18 @@ const CONFIG = {
       "kolkata",
     ],
 
+    INDIA_EXPLICIT_ELIGIBILITY_PATTERNS: [
+      "open to india",
+      "india eligible",
+      "eligible in india",
+      "candidates in india",
+      "applicants in india",
+      "based in india",
+      "available in india",
+      "remote india",
+      "india remote",
+    ],
+
     INDIA_WORLDWIDE_PATTERNS: [
       "remote worldwide",
       "worldwide remote",
@@ -690,6 +898,9 @@ const CONFIG = {
       "remote us",
       "remote usa",
       "remote united states",
+      "remote in the us",
+      "remote in us",
+      "remote in the united states",
       "remote ca",
       "remote canada",
       "remote uk",
@@ -698,6 +909,35 @@ const CONFIG = {
       "remote eu",
       "remote taiwan",
       "remote israel",
+      "remote mexico",
+      "remote brazil",
+      "remote spain",
+      "remote france",
+      "remote germany",
+      "remote portugal",
+      "remote netherlands",
+      "remote poland",
+      "united states",
+      "usa",
+      "canada",
+      "united kingdom",
+      "australia",
+      "japan",
+      "singapore",
+      "malaysia",
+      "philippines",
+      "thailand",
+      "vietnam",
+      "indonesia",
+      "south korea",
+      "hong kong",
+      "china",
+      "new zealand",
+      "italy",
+      "sweden",
+      "colombia",
+      "united arab emirates",
+      "remote latam",
       "remote within the us",
       "remote within united states",
       "must be based in the us",
@@ -720,6 +960,9 @@ const CONFIG = {
       "must be based in europe",
       "canada only",
       "australia only",
+      "mexico",
+      "brazil",
+      "latam",
       "must have right to work in",
       "est timezone",
       "edt timezone",
@@ -734,16 +977,33 @@ const CONFIG = {
       "united states timezone",
       "north america timezone",
       "americas timezone",
+      "remote americas",
+      "remote - americas",
+      "home based - americas",
+      "home based americas",
+      "americas",
       "europe timezone",
       "uk timezone",
       "emea timezone",
+      "remote emea",
+      "remote - emea",
+      "home based - emea",
+      "home based emea",
+      "emea",
       "dublin",
       "ireland",
+      "spain",
+      "madrid",
+      "barcelona",
       "london",
       "berlin",
       "germany",
       "paris",
       "france",
+      "portugal",
+      "netherlands",
+      "amsterdam",
+      "poland",
       "toronto",
       "vancouver",
       "sydney",
@@ -826,12 +1086,35 @@ const CONFIG = {
     sales: [
       "sales",
       "account executive",
+      "account manager",
       "business development",
+      "sales development representative",
+      "business development representative",
+      "bdr",
+      "sdr",
+      "revenue",
+      "go to market",
+      "gtm",
       "partnerships",
       "partner manager",
       "startup partnerships",
+      "sales engineer",
+      "solutions consultant",
     ],
-    marketing: ["marketing", "seo", "growth marketer", "content marketer"],
+    marketing: [
+      "marketing",
+      "growth",
+      "growth marketer",
+      "product marketing",
+      "content marketer",
+      "content marketing",
+      "seo",
+      "demand generation",
+      "performance marketing",
+      "social media",
+      "community manager",
+      "brand marketing",
+    ],
     support: ["customer support", "technical support", "support engineer", "customer success"],
     content: ["content writer", "copywriter", "editor"],
     hr: ["recruiter", "talent acquisition", "people operations", "hr "],
@@ -863,12 +1146,31 @@ const CONFIG = {
     "Security Engineer": ["security", "devops", "software"],
     "Mobile Developer": ["mobile"],
     "Software Engineer": ["software", "backend", "frontend", "fullstack"],
+    "Remote India Engineering": [
+      "software",
+      "backend",
+      "frontend",
+      "fullstack",
+      "devops",
+      "data",
+      "ai",
+      "qa",
+      "security",
+      "mobile",
+      "embedded",
+      "firmware",
+      "fpga",
+      "hardware",
+      "iot",
+    ],
     "Embedded Engineer": ["embedded", "firmware", "iot"],
     "Firmware Engineer": ["firmware", "embedded", "iot"],
     "FPGA Engineer": ["fpga", "hardware", "embedded"],
     "Hardware Engineer": ["hardware", "fpga", "iot"],
     "IoT Engineer": ["iot", "embedded", "firmware", "hardware"],
     "Data Center Engineer": ["hardware", "devops", "software"],
+    "Sales / Business Development": ["sales"],
+    "Marketing / Growth": ["marketing", "content"],
   },
 
   KEYWORD_ROLE_FAMILIES: {
@@ -899,16 +1201,30 @@ const CONFIG = {
     embedded: ["embedded"],
     firmware: ["embedded"],
     fpga: ["fpga"],
+    sales: ["sales"],
+    "account executive": ["sales"],
+    ae: ["sales"],
+    "business development": ["sales"],
+    bdr: ["sales"],
+    sdr: ["sales"],
+    partnerships: ["sales"],
+    "sales engineer": ["sales", "software"],
+    "solutions consultant": ["sales", "software"],
+    marketing: ["marketing"],
+    growth: ["marketing"],
+    "product marketing": ["marketing"],
+    "content marketing": ["marketing", "content"],
+    "content marketer": ["marketing", "content"],
+    seo: ["marketing"],
+    "demand generation": ["marketing"],
+    "performance marketing": ["marketing"],
   },
 
   REJECT_ROLE_FAMILIES: [
     "design",
     "management",
     "product",
-    "sales",
-    "marketing",
     "support",
-    "content",
     "hr",
     "finance",
   ],
@@ -952,6 +1268,7 @@ function normalizeTerm(value = "") {
   return String(value)
     .toLowerCase()
     .replace(/\bu\.s\.a?\.?/g, "us")
+    .replace(/\bus\./g, "us")
     .replace(/\bnode\s*[-.]?\s*js\b/g, "nodejs")
     .replace(/\bnext\s*[-.]?\s*js\b/g, "nextjs")
     .replace(/\bexpress\s*[-.]?\s*js\b/g, "express")
@@ -1016,7 +1333,7 @@ function getKeywordRoleFamilies(user) {
 
   for (const term of keywordTerms) {
     for (const [keyword, roleFamilies] of Object.entries(CONFIG.KEYWORD_ROLE_FAMILIES)) {
-      if (includesTerm(term, keyword) || includesTerm(keyword, term)) {
+      if (includesTerm(term, keyword)) {
         families.push(...roleFamilies);
       }
     }
@@ -1089,6 +1406,96 @@ function isIndiaBasedUser(user) {
   );
 }
 
+function isNoRestrictionRemoteStatus(status) {
+  return status === "no_restriction_remote";
+}
+
+function isIndiaVerifiedLocationStatus(status) {
+  return [
+    "india_verified",
+    "india_remote_verified",
+    "india_hybrid_verified",
+    "india_onsite_verified",
+    "global_india_eligible",
+  ].includes(status);
+}
+
+function isSendableIndiaLocationStatus(status) {
+  return isIndiaVerifiedLocationStatus(status) || isNoRestrictionRemoteStatus(status);
+}
+
+function getIndiaLocationTier(status) {
+  const order = {
+    india_remote_verified: 5,
+    india_verified: 5,
+    global_india_eligible: 4,
+    no_restriction_remote: 3,
+    india_hybrid_verified: 2,
+    india_onsite_verified: 1,
+    india_possible: 0.5,
+  };
+
+  return order[status] || 0;
+}
+
+function hasExplicitIndiaEligibility(text = "") {
+  return hasAnyTerm(text, CONFIG.LOCATION_RULES.INDIA_EXPLICIT_ELIGIBILITY_PATTERNS);
+}
+
+function getIndiaWorkMode(locationText = "", fullText = "") {
+  if (
+    hasAnyTerm(locationText, CONFIG.HYBRID_KEYWORDS) ||
+    hasAnyTerm(fullText, CONFIG.HYBRID_KEYWORDS)
+  ) {
+    return "hybrid";
+  }
+
+  if (
+    hasAnyTerm(locationText, CONFIG.REMOTE_KEYWORDS) ||
+    hasAnyTerm(fullText, ["remote india", "india remote", "work from home", "wfh"])
+  ) {
+    return "remote";
+  }
+
+  if (
+    hasAnyTerm(locationText, CONFIG.ONSITE_KEYWORDS) ||
+    hasAnyTerm(fullText, CONFIG.ONSITE_KEYWORDS)
+  ) {
+    return "onsite";
+  }
+
+  return "onsite";
+}
+
+function getCountryScopedRemoteReject(location = "") {
+  const raw = String(location || "");
+
+  if (!/\bremote\b/i.test(raw)) return "";
+
+  const match = raw.match(/\bremote\s*(?:,|-|–|—|\/|:)\s*([^;|]+)/i);
+  if (!match) return "";
+
+  const suffix = normalizeTerm(match[1] || "");
+  if (!suffix) return "";
+
+  if (hasAnyTerm(suffix, CONFIG.LOCATION_RULES.INDIA_OFFICE_PATTERNS)) return "";
+  if (
+    hasAnyTerm(suffix, [
+      "worldwide",
+      "global",
+      "anywhere",
+      "apac",
+      "asia",
+      "asia pacific",
+      "work from anywhere",
+    ])
+  ) {
+    return "";
+  }
+
+  return suffix;
+}
+
 function getIndiaEligibility(job) {
   const locationText = normalizeTerm(job.location || "");
   const fullText = normalizeTerm(
@@ -1098,15 +1505,61 @@ function getIndiaEligibility(job) {
     fullText,
     CONFIG.LOCATION_RULES.INDIA_OFFICE_PATTERNS,
   );
+  const hasIndiaLocationSignal = hasAnyTerm(
+    locationText,
+    CONFIG.LOCATION_RULES.INDIA_OFFICE_PATTERNS,
+  );
   const hasWorldwideSignal = hasAnyTerm(
     fullText,
     CONFIG.LOCATION_RULES.INDIA_WORLDWIDE_PATTERNS,
   );
+  const explicitIndiaEligibility = hasExplicitIndiaEligibility(fullText);
+  const hasRemoteSignal =
+    hasAnyTerm(fullText, CONFIG.REMOTE_KEYWORDS) ||
+    hasAnyTerm(locationText, CONFIG.REMOTE_KEYWORDS) ||
+    hasWorldwideSignal;
+  const hasVerifiedCompanyIndiaProof =
+    job.india_hiring_verified === true ||
+    normalizeTerm(job.company_india_hiring || "") === "verified";
+  const countryScopedRemoteReject = getCountryScopedRemoteReject(job.location || "");
+  const restrictionReject = CONFIG.LOCATION_RULES.INDIA_RESTRICTION_PATTERNS.find((term) =>
+    includesTerm(fullText, term),
+  );
   const hardReject = CONFIG.LOCATION_RULES.INDIA_HARD_REJECT_PATTERNS.find((term) =>
     includesTerm(fullText, term),
   );
+  const locationHardReject = CONFIG.LOCATION_RULES.INDIA_HARD_REJECT_PATTERNS.find(
+    (term) => includesTerm(locationText, term),
+  );
 
-  if (hardReject && !hasIndiaSignal) {
+  if (locationHardReject && !hasIndiaLocationSignal && !explicitIndiaEligibility) {
+    return {
+      status: "india_rejected",
+      reason: `Restricted job location: ${locationHardReject}`,
+      verified: false,
+      possible: false,
+    };
+  }
+
+  if (countryScopedRemoteReject && !explicitIndiaEligibility) {
+    return {
+      status: "india_rejected",
+      reason: `Country-scoped remote location: ${countryScopedRemoteReject}`,
+      verified: false,
+      possible: false,
+    };
+  }
+
+  if (restrictionReject && !explicitIndiaEligibility) {
+    return {
+      status: "india_rejected",
+      reason: `Restricted location: ${restrictionReject}`,
+      verified: false,
+      possible: false,
+    };
+  }
+
+  if (hardReject && !hasIndiaSignal && !explicitIndiaEligibility) {
     return {
       status: "india_rejected",
       reason: `Restricted location: ${hardReject}`,
@@ -1116,18 +1569,57 @@ function getIndiaEligibility(job) {
   }
 
   if (hasIndiaSignal) {
+    const workMode = getIndiaWorkMode(locationText, fullText);
+
+    if (workMode === "hybrid") {
+      return {
+        status: "india_hybrid_verified",
+        reason: "Hybrid India location confirmed",
+        verified: true,
+        possible: false,
+      };
+    }
+
+    if (workMode === "onsite" && !hasRemoteSignal) {
+      return {
+        status: "india_onsite_verified",
+        reason: "Onsite India location confirmed",
+        verified: true,
+        possible: false,
+      };
+    }
+
     return {
-      status: "india_verified",
-      reason: "India mentioned directly",
+      status: "india_remote_verified",
+      reason: "Remote India signal confirmed",
       verified: true,
       possible: false,
     };
   }
 
   if (hasWorldwideSignal) {
+    if (!hasVerifiedCompanyIndiaProof) {
     return {
-      status: "india_verified",
-      reason: "Worldwide remote",
+      status: "no_restriction_remote",
+      reason: "Worldwide remote with no country restriction found",
+      verified: false,
+      possible: false,
+      sendable: true,
+    };
+  }
+
+    return {
+      status: "global_india_eligible",
+      reason: "Worldwide remote from India-verified company",
+      verified: true,
+      possible: false,
+    };
+  }
+
+  if (explicitIndiaEligibility && hasRemoteSignal) {
+    return {
+      status: "global_india_eligible",
+      reason: "Remote role explicitly open to India",
       verified: true,
       possible: false,
     };
@@ -1149,6 +1641,22 @@ function getIndiaEligibility(job) {
     includesTerm(fullText, term) || includesTerm(locationText, term),
   );
   if (possibleSignal) {
+    const isPlainRemoteSignal =
+      possibleSignal === "remote" ||
+      possibleSignal === "distributed" ||
+      possibleSignal === "remote first" ||
+      possibleSignal === "remote-first";
+
+    if (isPlainRemoteSignal) {
+      return {
+        status: "no_restriction_remote",
+        reason: "Remote job with no country restriction found",
+        verified: false,
+        possible: false,
+        sendable: true,
+      };
+    }
+
     return {
       status: "india_possible",
       reason: "Remote mentioned, India not confirmed",
@@ -1179,7 +1687,7 @@ function isLocationEligibleForUser(job, user) {
 
 function isVerifiedLocationEligibleForUser(job, user) {
   if (isIndiaBasedUser(user)) {
-    return getIndiaEligibility(job).status === "india_verified";
+    return isSendableIndiaLocationStatus(getIndiaEligibility(job).status);
   }
 
   return isLocationEligibleForUser(job, user);
@@ -1195,6 +1703,12 @@ function getAgeDays(value) {
   const time = getDateTime(value);
   if (!time) return null;
   return (Date.now() - time) / (1000 * 60 * 60 * 24);
+}
+
+function getAgeHours(value) {
+  const time = getDateTime(value);
+  if (!time) return null;
+  return (Date.now() - time) / (1000 * 60 * 60);
 }
 
 function isFreshActiveJob(job) {
@@ -1235,7 +1749,7 @@ function getFreshnessBucket(job) {
 }
 
 function isDirectAtsJob(job) {
-  return ["greenhouse", "ashby", "lever", "workable"].includes(
+  return ["greenhouse", "ashby", "lever", "workable", "productcompanyradar"].includes(
     normalizeTerm(job.source || ""),
   );
 }
@@ -1243,20 +1757,23 @@ function isDirectAtsJob(job) {
 function getRoleFamilyScores(job) {
   const title = normalizeTerm(job.title || "");
   const text = getJobText(job);
-  const scores = {};
+  const titleScores = {};
+  const textScores = {};
 
   for (const [family, terms] of Object.entries(CONFIG.ROLE_FAMILIES)) {
-    let score = 0;
+    let titleScore = 0;
+    let textScore = 0;
 
     for (const term of terms) {
-      if (includesTerm(title, term)) score += 4;
-      else if (includesTerm(text, term)) score += 1;
+      if (includesTerm(title, term)) titleScore += 4;
+      else if (includesTerm(text, term)) textScore += 1;
     }
 
-    if (score > 0) scores[family] = score;
+    if (titleScore > 0) titleScores[family] = titleScore;
+    if (textScore > 0) textScores[family] = textScore;
   }
 
-  return scores;
+  return Object.keys(titleScores).length ? titleScores : textScores;
 }
 
 function classifyJob(job) {
@@ -1303,7 +1820,7 @@ function classifyLevel(job) {
     return "lead";
   }
 
-  if (hasAnyTerm(title, ["senior", "sr "]) || hasAnyTerm(text, ["5+ years", "6+ years"])) {
+  if (hasAnyTerm(title, ["senior", "sr", "sr."]) || hasAnyTerm(text, ["5+ years", "6+ years"])) {
     return "senior";
   }
 
@@ -1318,6 +1835,16 @@ function normalizeExperienceLevel(value = "") {
   const text = normalizeTerm(value);
 
   if (
+    !text ||
+    text.includes("any") ||
+    text.includes("all") ||
+    text.includes("not restricted") ||
+    text.includes("no restriction")
+  ) {
+    return "any";
+  }
+
+  if (
     text.includes("senior") ||
     text.includes("manager") ||
     text.includes("lead")
@@ -1325,19 +1852,29 @@ function normalizeExperienceLevel(value = "") {
     return "senior_manager";
   }
 
+  if (text.includes("0-4")) return "0_4";
+  if (text.includes("0 to 4")) return "0_4";
+  if (text.includes("0 4")) return "0_4";
+  if (text.includes("junior friendly")) return "0_4";
   if (text.includes("4+")) return "4_plus";
   if (text.includes("4 plus")) return "4_plus";
   if (text.includes("4 years")) return "4_plus";
   if (text.includes("2-4")) return "2_4";
   if (text.includes("2 to 4")) return "2_4";
+  if (text.includes("2 4")) return "2_4";
   if (text.includes("0-2")) return "0_2";
   if (text.includes("0 to 2")) return "0_2";
+  if (text.includes("0 2")) return "0_2";
   if (text.includes("entry") || text.includes("junior")) return "0_2";
 
-  return "0_2";
+  return "any";
 }
 
 function getUserExperienceLevel(user = {}) {
+  if (process.env.NEXTOFFER_ENABLE_EXPERIENCE_GATE !== "true") {
+    return "any";
+  }
+
   if (user.experience_level) {
     return normalizeExperienceLevel(user.experience_level);
   }
@@ -1350,7 +1887,7 @@ function getUserExperienceLevel(user = {}) {
     return "4_plus";
   }
 
-  return "0_2";
+  return "any";
 }
 
 function extractRequiredYears(job) {
@@ -1404,6 +1941,7 @@ function getExperienceSignals(job) {
   const seniorTitle = hasAnyTerm(title, [
     "senior",
     "sr",
+    "sr.",
     "staff",
     "principal",
     "lead",
@@ -1498,6 +2036,19 @@ function getExperienceFit(job, user) {
     level === "senior" ||
     level === "manager";
 
+  if (stage === "any") {
+    return {
+      eligible: true,
+      hidden: false,
+      label:
+        level === "unknown"
+          ? "experience open"
+          : `${level} experience`,
+      status: level === "unknown" ? "open_level" : "experience_verified",
+      reason: "Experience is not restricted for this lane",
+    };
+  }
+
   if (stage === "senior_manager") {
     return {
       eligible: true,
@@ -1525,6 +2076,63 @@ function getExperienceFit(job, user) {
       label: "4+ fit",
       status: "experience_verified",
       reason: "Fits selected experience",
+    };
+  }
+
+  if (stage === "0_4") {
+    if (
+      signals.managerTitle ||
+      signals.staffPlusTitle ||
+      signals.seniorTitle ||
+      minYears >= 5 ||
+      level === "manager" ||
+      level === "senior"
+    ) {
+      return {
+        eligible: false,
+        hidden: true,
+        label: "senior/manager role hidden",
+        status: "experience_rejected",
+        reason: "Not junior-friendly for 0-4 YOE",
+      };
+    }
+
+    if (signals.sde2PlusTitle || minYears === 3 || minYears === 4 || level === "mid") {
+      return {
+        eligible: true,
+        hidden: false,
+        label: "0-4 fit",
+        status: "experience_verified",
+        reason: "Junior-friendly 0-4 YOE role",
+      };
+    }
+
+    if (signals.entryTitle || signals.earlyText || minYears === 1 || minYears === 2) {
+      return {
+        eligible: true,
+        hidden: false,
+        label: "0-4 fit",
+        status: "experience_verified",
+        reason: "Junior-friendly early-career role",
+      };
+    }
+
+    if (level === "unknown") {
+      return {
+        eligible: true,
+        hidden: false,
+        label: "open level",
+        status: "open_level",
+        reason: "No hard senior requirement found",
+      };
+    }
+
+    return {
+      eligible: true,
+      hidden: false,
+      label: "0-4 fit",
+      status: "experience_verified",
+      reason: "Junior-friendly role",
     };
   }
 
@@ -1644,11 +2252,39 @@ function getTrustBadges(job, user) {
   const experienceFit = getExperienceFit(job, user);
   const badges = [];
 
-  if (locationFit.status === "india_verified") {
+  if (locationFit.status === "india_remote_verified" || locationFit.status === "india_verified") {
     badges.push({
       type: "location",
       level: "verified",
-      label: "India Remote Verified",
+      label: "Remote India",
+      detail: locationFit.reason,
+    });
+  } else if (locationFit.status === "global_india_eligible") {
+    badges.push({
+      type: "location",
+      level: "verified",
+      label: "Global Remote, India Eligible",
+      detail: locationFit.reason,
+    });
+  } else if (locationFit.status === "india_hybrid_verified") {
+    badges.push({
+      type: "location",
+      level: "verified",
+      label: "Hybrid India",
+      detail: locationFit.reason,
+    });
+  } else if (locationFit.status === "india_onsite_verified") {
+    badges.push({
+      type: "location",
+      level: "verified",
+      label: "Onsite India",
+      detail: locationFit.reason,
+    });
+  } else if (locationFit.status === "no_restriction_remote") {
+    badges.push({
+      type: "location",
+      level: "open",
+      label: "No-Restriction Remote",
       detail: locationFit.reason,
     });
   } else if (locationFit.status === "india_possible") {
@@ -1766,6 +2402,69 @@ function getAllowedRoleFamilies(user) {
   return uniqueTerms([...baseFamilies, ...getKeywordRoleFamilies(user)]);
 }
 
+function hasEngineeringRoleAllowance(allowedFamilies = []) {
+  const engineeringFamilies = new Set([
+    "software",
+    "backend",
+    "frontend",
+    "fullstack",
+    "devops",
+    "data",
+    "ai",
+    "qa",
+    "security",
+    "mobile",
+    "embedded",
+    "firmware",
+    "fpga",
+    "hardware",
+    "iot",
+  ]);
+
+  return allowedFamilies.some((family) => engineeringFamilies.has(family));
+}
+
+function hasBusinessTitleIntent(title, allowedFamilies = []) {
+  if (allowedFamilies.includes("sales")) {
+    return hasAnyTerm(title, [
+      "sales",
+      "account executive",
+      "account manager",
+      "business development",
+      "bdr",
+      "sdr",
+      "partnerships",
+      "partner manager",
+      "channel partnerships",
+      "revenue",
+      "go to market",
+      "gtm",
+      "sales engineer",
+      "solutions consultant",
+    ]);
+  }
+
+  if (allowedFamilies.includes("marketing") || allowedFamilies.includes("content")) {
+    return hasAnyTerm(title, [
+      "marketing",
+      "growth",
+      "product marketing",
+      "content marketing",
+      "content writer",
+      "seo",
+      "demand generation",
+      "performance marketing",
+      "lifecycle",
+      "campaign",
+      "community",
+      "brand",
+      "social media",
+    ]);
+  }
+
+  return true;
+}
+
 function isRoleEligibleForUser(job, user) {
   const classification = classifyJob(job);
   const allowed = getAllowedRoleFamilies(user);
@@ -1784,8 +2483,28 @@ function isRoleEligibleForUser(job, user) {
     "fullstack",
   ]);
   const stackWeight = getStackMatchWeight(job, user);
+  const hasEngineeringAllowance = hasEngineeringRoleAllowance(allowed);
+  const hasBusinessOnlyAllowance =
+    !hasEngineeringAllowance &&
+    (allowed.includes("sales") || allowed.includes("marketing") || allowed.includes("content"));
 
   if (CONFIG.REJECT_ROLE_FAMILIES.includes(classification.role)) {
+    return false;
+  }
+
+  if (hasBusinessOnlyAllowance && !hasBusinessTitleIntent(title, allowed)) {
+    return false;
+  }
+
+  if (
+    hasBusinessOnlyAllowance &&
+    hasEngineeringTitleSignal &&
+    !hasAnyTerm(title, ["sales engineer", "solutions consultant", "technical marketing engineer"])
+  ) {
+    return false;
+  }
+
+  if (!hasEngineeringAllowance && hasEngineeringTitleSignal && !hasRoleTitleSignal) {
     return false;
   }
 
@@ -1793,7 +2512,10 @@ function isRoleEligibleForUser(job, user) {
     return hasRoleTitleSignal || (hasEngineeringTitleSignal && stackWeight >= 3);
   }
 
-  return allowed.includes(classification.role) || classification.role === "software";
+  return (
+    allowed.includes(classification.role) ||
+    (classification.role === "software" && hasEngineeringAllowance)
+  );
 }
 
 function getStackMatchWeight(job, user) {
@@ -1805,6 +2527,17 @@ function getStackMatchWeight(job, user) {
     if (includesTerm(text, term)) return score + 1;
     return score;
   }, 0);
+}
+
+function getMatchedStackTerms(job, user) {
+  const text = getJobText(job);
+  const title = normalizeTerm(job.title);
+
+  return uniqueTerms(
+    getStackTerms(user).filter(
+      (term) => includesTerm(title, term) || includesTerm(text, term),
+    ),
+  );
 }
 
 function getProfileRejectionReason(job, user, options = {}) {
@@ -1819,9 +2552,6 @@ function getProfileRejectionReason(job, user, options = {}) {
   if (isClearlyRejectedRole(job)) return "role";
   if (!isRoleEligibleForUser(job, user)) return "role";
   if (!isExperienceEligibleForUser(job, user)) return "level";
-  if (hasSpecificStackKeywords(user) && getStackMatchWeight(job, user) === 0) {
-    return "stack";
-  }
 
   return "";
 }
@@ -1870,10 +2600,6 @@ function scoreJobForUser(job, user) {
 
   const skillScore = Math.min(30, weightedSkillHits * 6);
 
-  if (hasSpecificStackKeywords(user) && !matchedStackTerms.length) {
-    return 0;
-  }
-
   let locationScore = 0;
   if (CONFIG.REMOTE_KEYWORDS.some((remote) => includesTerm(location, remote))) {
     locationScore = Math.max(locationScore, 16);
@@ -1883,8 +2609,16 @@ function scoreJobForUser(job, user) {
     locationScore = Math.max(locationScore, 20);
   }
 
-  if (isIndiaBasedUser(user) && locationFit.status === "india_verified") {
+  if (isIndiaBasedUser(user) && ["india_remote_verified", "india_verified"].includes(locationFit.status)) {
     locationScore = Math.max(locationScore, 20);
+  } else if (isIndiaBasedUser(user) && locationFit.status === "global_india_eligible") {
+    locationScore = Math.max(locationScore, 19);
+  } else if (isIndiaBasedUser(user) && locationFit.status === "no_restriction_remote") {
+    locationScore = Math.max(locationScore, 18);
+  } else if (isIndiaBasedUser(user) && locationFit.status === "india_hybrid_verified") {
+    locationScore = Math.max(locationScore, 16);
+  } else if (isIndiaBasedUser(user) && locationFit.status === "india_onsite_verified") {
+    locationScore = Math.max(locationScore, 13);
   } else if (isIndiaBasedUser(user) && locationFit.status === "india_possible") {
     locationScore = Math.max(locationScore, 8);
   }
@@ -1959,10 +2693,6 @@ function scoreOpportunityForUser(job, user, options = {}) {
     titleSkillHits.length * 8 + textSkillHits.length * 4,
   );
 
-  if (hasSpecificStackKeywords(user) && skillScore === 0) {
-    return 0;
-  }
-
   let roleScore = 0;
   if (allowedRoles[0] === classification.role) roleScore = 20;
   else if (allowedRoles.includes(classification.role)) roleScore = 17;
@@ -1975,7 +2705,21 @@ function scoreOpportunityForUser(job, user, options = {}) {
   }
 
   let locationScore = 12;
-  if (isIndiaBasedUser(user) && locationFit.status === "india_verified") locationScore = 20;
+  if (isIndiaBasedUser(user) && ["india_remote_verified", "india_verified"].includes(locationFit.status)) {
+    locationScore = 20;
+  }
+  else if (isIndiaBasedUser(user) && locationFit.status === "global_india_eligible") {
+    locationScore = 19;
+  }
+  else if (isIndiaBasedUser(user) && locationFit.status === "no_restriction_remote") {
+    locationScore = 18;
+  }
+  else if (isIndiaBasedUser(user) && locationFit.status === "india_hybrid_verified") {
+    locationScore = 16;
+  }
+  else if (isIndiaBasedUser(user) && locationFit.status === "india_onsite_verified") {
+    locationScore = 13;
+  }
   else if (isIndiaBasedUser(user) && locationFit.status === "india_possible") {
     locationScore = 8;
   }
@@ -2014,11 +2758,34 @@ function scorePreviewOpportunity(job, user, options = {}) {
   const locationFit = getLocationFit(job, user);
   const score = scoreOpportunityForUser(job, user, options);
   const isIndiaPossible = locationFit.status === "india_possible";
+  const isNoRestrictionRemote = locationFit.status === "no_restriction_remote";
+  const isHybridIndia = locationFit.status === "india_hybrid_verified";
+  const isOnsiteIndia = locationFit.status === "india_onsite_verified";
+  const isGlobalIndiaEligible = locationFit.status === "global_india_eligible";
 
   if (score >= CONFIG.MIN_SCORE) {
+    const cappedScore = isIndiaPossible
+      ? Math.min(score, 69)
+      : isNoRestrictionRemote
+        ? Math.min(score, 84)
+        : isHybridIndia
+          ? Math.min(score, 86)
+          : isOnsiteIndia
+            ? Math.min(score, 82)
+            : score;
     return {
-      score: isIndiaPossible ? Math.min(score, 69) : score,
-      tier: isIndiaPossible ? "Explore" : "Strong",
+      score: cappedScore,
+      tier: isIndiaPossible
+        ? "Explore"
+        : isNoRestrictionRemote
+          ? "Open Remote"
+          : isGlobalIndiaEligible
+            ? "India Eligible"
+            : isHybridIndia
+              ? "Hybrid India"
+              : isOnsiteIndia
+                ? "Onsite India"
+                : "Strong",
     };
   }
 
@@ -2037,6 +2804,9 @@ function scorePreviewOpportunity(job, user, options = {}) {
   if (experienceFit.status === "open_level") previewScore -= 4;
   if (isDirectAtsJob(job)) previewScore += 3;
   if (isIndiaPossible) previewScore = Math.min(previewScore, 58);
+  if (isNoRestrictionRemote) previewScore = Math.min(previewScore, 76);
+  if (isHybridIndia) previewScore = Math.min(previewScore, 78);
+  if (isOnsiteIndia) previewScore = Math.min(previewScore, 72);
 
   previewScore = Math.max(1, Math.min(99, Math.round(previewScore)));
 
@@ -2051,6 +2821,118 @@ function scorePreviewOpportunity(job, user, options = {}) {
   return { score: 0, tier: "" };
 }
 
+function getApplyWindow(job, user, score = null, options = {}) {
+  const reasons = [];
+  const risks = [];
+  const rejectionReason = getProfileRejectionReason(job, user, options);
+  const opportunityScore =
+    score !== null && score !== undefined
+      ? score
+      : scoreOpportunityForUser(job, user, options);
+  const firstSeenAgeHours = getAgeHours(job.first_seen || job.cached_at || job.posted);
+  const postedAgeDays = getAgeDays(job.posted);
+  const directAts = isDirectAtsJob(job);
+  const locationFit = getLocationFit(job, user);
+  const experienceFit = getExperienceFit(job, user);
+  let windowScore = 0;
+
+  if (rejectionReason) {
+    const reasonLabel = {
+      stale: "Not fresh enough",
+      location: "Not verified for India",
+      blocked: "Blocked role/source signal",
+      role: "Role mismatch",
+      level: "Experience mismatch",
+      stack: "Stack mismatch",
+    }[rejectionReason] || "Profile mismatch";
+
+    return {
+      label: "Weak",
+      score: 0,
+      reasons: [],
+      risks: [reasonLabel],
+    };
+  }
+
+  if (firstSeenAgeHours !== null && firstSeenAgeHours <= 6) {
+    windowScore += 30;
+    reasons.push(`First seen ${Math.max(0, Math.round(firstSeenAgeHours))}h ago`);
+  } else if (firstSeenAgeHours !== null && firstSeenAgeHours <= 24) {
+    windowScore += 22;
+    reasons.push("First seen today");
+  } else if (firstSeenAgeHours !== null && firstSeenAgeHours <= 72) {
+    windowScore += 12;
+    risks.push("Not brand-new");
+  } else {
+    risks.push("Older listing");
+  }
+
+  if (postedAgeDays !== null && postedAgeDays > 14) {
+    risks.push("Posted more than 14 days ago");
+    windowScore -= 30;
+  }
+
+  if (directAts) {
+    windowScore += 25;
+    reasons.push("Direct company career page");
+  } else {
+    risks.push("Not a direct ATS source");
+  }
+
+  if (["india_remote_verified", "india_verified"].includes(locationFit.status)) {
+    windowScore += 25;
+    reasons.push("Remote India eligible");
+  } else if (locationFit.status === "global_india_eligible") {
+    windowScore += 23;
+    reasons.push("Global remote, India eligible");
+  } else if (locationFit.status === "no_restriction_remote") {
+    windowScore += 18;
+    reasons.push("Remote with no country restriction");
+  } else if (locationFit.status === "india_hybrid_verified") {
+    windowScore += 17;
+    reasons.push("Hybrid India location verified");
+  } else if (locationFit.status === "india_onsite_verified") {
+    windowScore += 12;
+    risks.push("Onsite India role");
+  }
+
+  if (experienceFit.status === "experience_verified") {
+    windowScore += 15;
+    reasons.push(experienceFit.label);
+  } else if (experienceFit.status === "open_level") {
+    windowScore += 10;
+    reasons.push("Open-level role");
+  } else if (experienceFit.status === "stretch") {
+    windowScore -= 10;
+    risks.push(experienceFit.label);
+  }
+
+  if (opportunityScore >= CONFIG.MIN_SCORE) {
+    windowScore += 15;
+    reasons.push(`Strong profile match ${opportunityScore}/100`);
+  } else if (opportunityScore >= 55) {
+    windowScore += 5;
+    risks.push(`Moderate profile match ${opportunityScore}/100`);
+  } else {
+    risks.push(`Low profile match ${opportunityScore}/100`);
+  }
+
+  const normalizedScore = Math.max(0, Math.min(100, Math.round(windowScore)));
+  const label =
+    normalizedScore >= 80
+      ? "Strong"
+      : normalizedScore >= 55
+        ? "Okay"
+        : "Weak";
+
+  return {
+    label,
+    score: normalizedScore,
+    reasons: uniqueTerms(reasons).slice(0, 4),
+    risks: uniqueTerms(risks).slice(0, 4),
+  };
+}
+
 function getMatchDetails(job, user) {
   const text = getJobText(job);
   const title = normalizeTerm(job.title);
@@ -2058,7 +2940,7 @@ function getMatchDetails(job, user) {
   const stackTerms = getStackTerms(user);
   const roleTerms = getRoleTerms(user.job_role);
   const userLocations = normalizeList(user.location).map(normalizeTerm);
-  const stackMatches = stackTerms.filter((term) => includesTerm(text, term));
+  const stackMatches = getMatchedStackTerms(job, user);
   const roleMatches = roleTerms.filter((term) => includesTerm(text, term));
   const titleMatches = [...stackTerms, ...roleTerms].filter((term) =>
     includesTerm(title, term),
@@ -2077,7 +2959,21 @@ function getMatchDetails(job, user) {
   else if (freshness === "high") opportunity.push("fresh in cache");
 
   if (isDirectAtsJob(job)) opportunity.push("direct ats");
-  if (locationFit.status === "india_verified") opportunity.push("india verified");
+  if (["india_remote_verified", "india_verified"].includes(locationFit.status)) {
+    opportunity.push("remote india");
+  }
+  else if (locationFit.status === "global_india_eligible") {
+    opportunity.push("global remote india eligible");
+  }
+  else if (locationFit.status === "india_hybrid_verified") {
+    opportunity.push("hybrid india");
+  }
+  else if (locationFit.status === "india_onsite_verified") {
+    opportunity.push("onsite india");
+  }
+  else if (locationFit.status === "no_restriction_remote") {
+    opportunity.push("no restriction remote");
+  }
   else if (locationFit.status === "india_possible") opportunity.push("india possible");
   else if (isLocationEligibleForUser(job, user)) opportunity.push("location eligible");
   opportunity.push(experienceFit.label);
@@ -2155,6 +3051,14 @@ function enrichJobForCache(job, now = new Date().toISOString(), existing = {}) {
   };
 }
 
+const INDIA_CACHE_USER = {
+  location: "India / Remote",
+};
+
+function isStrictIndiaCacheJob(job) {
+  return isVerifiedLocationEligibleForUser(job, INDIA_CACHE_USER);
+}
+
 module.exports = {
   CONFIG,
   normalizeTerm,
@@ -2176,6 +3080,8 @@ module.exports = {
   escapeHtml,
   isLocationEligibleForUser,
   isVerifiedLocationEligibleForUser,
+  isSendableIndiaLocationStatus,
+  isNoRestrictionRemoteStatus,
   isIndiaBasedUser,
   isIndiaEligibleJob,
   getIndiaEligibility,
@@ -2190,8 +3096,10 @@ module.exports = {
   getTrustBadges,
   isExperienceEligibleForUser,
   getStackMatchWeight,
+  getMatchedStackTerms,
   getProfileRejectionReason,
   scorePreviewOpportunity,
+  getApplyWindow,
   classifyJob,
   classifyLevel,
   classifyRemoteScope,
@@ -2199,6 +3107,7 @@ module.exports = {
   isRoleEligibleForUser,
   isDirectAtsJob,
   enrichJobForCache,
+  isStrictIndiaCacheJob,
   safeText,
   matchesForPreview,
 };

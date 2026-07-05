@@ -9,14 +9,17 @@ const {
   scorePreviewOpportunity,
   getTrustBadges,
   getLocationFit,
+  getApplyWindow,
   isVerifiedLocationEligibleForUser,
+  isStrictIndiaCacheJob,
 } = require("../../lib/jobEngine");
-const { fetchAllJobs } = require("../../lib/jobSources");
+const { fetchIndiaFirstJobs } = require("../../lib/jobSources");
 
+const PREVIEW_JOB_LIMIT = 10;
 const PREVIEW_CACHE_SCAN_LIMIT = 8000;
 const PREVIEW_CACHE_WINDOW_DAYS = 4;
 const PREVIEW_CACHE_PAGE_SIZE = 1000;
-const PREVIEW_LIVE_TOP_UP_MIN_MATCHES = 8;
+const PREVIEW_FALLBACK_MIN_SCORE = 58;
 
 function supabaseHeaders(prefer) {
   return {
@@ -154,12 +157,75 @@ function isPreviewCacheJob(job) {
   return true;
 }
 
+function getPreviewFallbackUser(user) {
+  const roleText = String(user.job_role || "").toLowerCase();
+
+  if (/\b(sales|account executive|business development|sdr|bdr)\b/.test(roleText)) {
+    return {
+      ...user,
+      job_role: "Sales / Business Development",
+      keywords: user.keywords || "sales, account executive, business development, saas",
+    };
+  }
+
+  if (/\b(marketing|growth|seo|content|product marketing|performance)\b/.test(roleText)) {
+    return {
+      ...user,
+      job_role: "Marketing / Growth",
+      keywords: user.keywords || "marketing, growth, seo, product marketing",
+    };
+  }
+
+  return {
+    ...user,
+    job_role: "Remote India Engineering",
+    keywords:
+      user.keywords ||
+      "software engineer, backend, frontend, full stack, ai, machine learning, data, devops",
+  };
+}
+
+function buildPreviewJob(job, user, matchMode = "exact") {
+  const previewScore = scorePreviewOpportunity(job, user, { skipFresh: true });
+
+  if (!previewScore.tier || previewScore.score <= 0) {
+    return null;
+  }
+
+  const locationFit = getLocationFit(job, user);
+  const badges = getTrustBadges(job, user);
+  const applyWindow = getApplyWindow(job, user, previewScore.score, { skipFresh: true });
+
+  return {
+    score: previewScore.score,
+    tier: previewScore.tier,
+    matched: formatMatchDetails(getMatchDetails(job, user)),
+    badges,
+    applyWindow,
+    locationStatus: locationFit.status,
+    matchMode,
+    title: job.title,
+    company: job.company,
+    location: job.location,
+    salary: job.salary || "",
+    url: job.url,
+    source: job.source,
+    posted: job.posted || "",
+  };
+}
+
 async function saveToJobCache(jobs) {
   const seenUrls = new Set();
   const seenIds = new Set();
   const now = new Date().toISOString();
   const unique = jobs.filter((job) => {
-    if (!job.id || !job.url || seenIds.has(job.id) || seenUrls.has(job.url)) {
+    if (
+      !job.id ||
+      !job.url ||
+      seenIds.has(job.id) ||
+      seenUrls.has(job.url) ||
+      !isStrictIndiaCacheJob(job)
+    ) {
       return false;
     }
 
@@ -267,6 +333,10 @@ function emptyPreviewResult(message = "No jobs are available right now. Try agai
       lowScore: 0,
       indiaPossible: 0,
       indiaVerified: 0,
+      noRestrictionRemote: 0,
+      indiaHybrid: 0,
+      indiaOnsite: 0,
+      globalIndiaEligible: 0,
     },
     totalMatched: 0,
     jobs: [],
@@ -291,8 +361,10 @@ function scorePreviewJobs(jobs, user) {
     lowScore: 0,
     indiaPossible: 0,
     indiaVerified: 0,
+    noRestrictionRemote: 0,
   };
   const scored = [];
+  const scoredUrls = new Set();
 
   for (const job of unique) {
     if (!isVerifiedLocationEligibleForUser(job, user)) {
@@ -307,37 +379,57 @@ function scorePreviewJobs(jobs, user) {
       continue;
     }
 
-    const previewScore = scorePreviewOpportunity(job, user, { skipFresh: true });
-    const locationFit = getLocationFit(job, user);
-    const badges = getTrustBadges(job, user);
+    const previewJob = buildPreviewJob(job, user, "exact");
 
-    if (!previewScore.tier || previewScore.score <= 0) {
+    if (!previewJob) {
       breakdown.lowScore += 1;
       continue;
     }
 
-    if (locationFit.status === "india_possible") breakdown.indiaPossible += 1;
-    if (locationFit.status === "india_verified") breakdown.indiaVerified += 1;
+    if (previewJob.locationStatus === "india_possible") breakdown.indiaPossible += 1;
+    if (["india_remote_verified", "india_verified"].includes(previewJob.locationStatus)) {
+      breakdown.indiaVerified += 1;
+    }
+    if (previewJob.locationStatus === "global_india_eligible") breakdown.globalIndiaEligible += 1;
+    if (previewJob.locationStatus === "india_hybrid_verified") breakdown.indiaHybrid += 1;
+    if (previewJob.locationStatus === "india_onsite_verified") breakdown.indiaOnsite += 1;
+    if (previewJob.locationStatus === "no_restriction_remote") breakdown.noRestrictionRemote += 1;
 
-    scored.push({
-      score: previewScore.score,
-      tier: previewScore.tier,
-      matched: formatMatchDetails(getMatchDetails(job, user)),
-      badges,
-      locationStatus: locationFit.status,
-      title: job.title,
-      company: job.company,
-      location: job.location,
-      salary: job.salary || "",
-      url: job.url,
-      source: job.source,
-      posted: job.posted || "",
-    });
+    scoredUrls.add(job.url);
+    scored.push(previewJob);
+  }
+
+  let fallbackMatched = 0;
+  const fallbackUser = getPreviewFallbackUser(user);
+  const shouldUseFallback =
+    scored.length < PREVIEW_JOB_LIMIT && fallbackUser.job_role !== user.job_role;
+
+  if (shouldUseFallback) {
+    for (const job of unique) {
+      if (scored.length >= PREVIEW_JOB_LIMIT * 2) break;
+      if (!job.url || scoredUrls.has(job.url)) continue;
+      if (!isVerifiedLocationEligibleForUser(job, fallbackUser)) continue;
+
+      const reason = getProfileRejectionReason(job, fallbackUser, { skipFresh: true });
+      if (reason) continue;
+
+      const previewJob = buildPreviewJob(job, fallbackUser, "related");
+      if (!previewJob || previewJob.score < PREVIEW_FALLBACK_MIN_SCORE) continue;
+
+      scoredUrls.add(job.url);
+      fallbackMatched += 1;
+      scored.push(previewJob);
+    }
   }
 
   const sorted = scored.sort((a, b) => {
     const locationOrder = {
-      india_verified: 2,
+      india_remote_verified: 5,
+      india_verified: 5,
+      global_india_eligible: 4,
+      no_restriction_remote: 1.5,
+      india_hybrid_verified: 2,
+      india_onsite_verified: 1,
       location_accepted: 2,
       india_possible: 1,
     };
@@ -345,7 +437,15 @@ function scorePreviewJobs(jobs, user) {
       (locationOrder[b.locationStatus] || 0) - (locationOrder[a.locationStatus] || 0);
     if (locationDiff !== 0) return locationDiff;
 
-    const tierOrder = { Strong: 3, Stretch: 2, Explore: 1 };
+    const tierOrder = {
+      Strong: 5,
+      "India Eligible": 4,
+      "Open Remote": 3,
+      "Hybrid India": 2.5,
+      "Onsite India": 2,
+      Stretch: 1.5,
+      Explore: 1,
+    };
     const tierDiff = (tierOrder[b.tier] || 0) - (tierOrder[a.tier] || 0);
     if (tierDiff !== 0) return tierDiff;
 
@@ -359,8 +459,9 @@ function scorePreviewJobs(jobs, user) {
     totalRejected: Math.max(0, totalScanned - scored.length),
     totalExperienceHidden: breakdown.level,
     breakdown,
+    fallbackMatched,
     totalMatched: scored.length,
-    jobs: sorted,
+    jobs: sorted.slice(0, PREVIEW_JOB_LIMIT),
   };
 }
 
@@ -378,7 +479,7 @@ async function loadRecentCacheJobs() {
 }
 
 async function runLivePreviewScan(user) {
-  const scannedJobs = await fetchAllJobs([user]);
+  const scannedJobs = await fetchIndiaFirstJobs([user]);
   return saveToJobCache(scannedJobs);
 }
 
@@ -412,8 +513,8 @@ export default async function handler(req, res) {
     id: "preview",
     job_role: String(jobRole).slice(0, 100),
     keywords: String(keywords || "").slice(0, 200),
-    location: String(location || "Remote worldwide").slice(0, 100),
-    experience_level: String(experienceLevel || "0-2 years").slice(0, 40),
+    location: "India / Remote",
+    experience_level: String(experienceLevel || "Any experience").slice(0, 40),
     telegram_chat_id: null,
   };
 
@@ -455,20 +556,6 @@ export default async function handler(req, res) {
   }
 
   let result = scorePreviewJobs(jobs, user);
-
-  if (result.totalMatched < PREVIEW_LIVE_TOP_UP_MIN_MATCHES && !liveTopUp) {
-    try {
-      const liveJobs = await runLivePreviewScan(user);
-      liveTopUp = true;
-
-      if (liveJobs?.length) {
-        jobs = dedupeJobs([...jobs, ...liveJobs]);
-        result = scorePreviewJobs(jobs, user);
-      }
-    } catch (err) {
-      console.error("Preview live top-up failed:", err.message);
-    }
-  }
 
   return res.status(200).json({
     cacheTotal,

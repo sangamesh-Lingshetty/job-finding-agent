@@ -1,4 +1,5 @@
 export const ROLE_OPTIONS = [
+  "Remote India Engineering",
   "Software Engineer",
   "Backend Engineer",
   "Full Stack Engineer",
@@ -11,10 +12,6 @@ export const ROLE_OPTIONS = [
   "QA / SDET",
   "Security Engineer",
   "Mobile Developer",
-  "Embedded Engineer",
-  "Firmware Engineer",
-  "FPGA Engineer",
-  "Hardware Engineer",
-  "IoT Engineer",
-  "Data Center Engineer",
+  "Sales / Business Development",
+  "Marketing / Growth",
 ];

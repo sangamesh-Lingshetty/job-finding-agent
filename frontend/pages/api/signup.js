@@ -36,15 +36,19 @@ function validateBody(body) {
   const name = String(body.name || "").trim();
   const email = String(body.email || "").trim().toLowerCase();
   const jobRole = String(body.job_role || "").trim();
-  const experienceLevel = String(body.experience_level || "0-2 years").trim();
+  const experienceLevel = String(body.experience_level || "Any experience").trim();
   const keywords = parseKeywords(body.keywords);
   const location = String(body.location || "").trim();
 
-  if (!name || !email || !jobRole || !experienceLevel || !keywords.length || !location) {
+  if (!name || !email || !jobRole || !experienceLevel || !location) {
     return { error: "All fields are required." };
   }
 
-  return { name, email, jobRole, experienceLevel, keywords, location };
+  if (location !== "India / Remote") {
+    return { error: "NextOffer beta supports only India / Remote right now." };
+  }
+
+  return { name, email, jobRole, experienceLevel, keywords, location: "India / Remote" };
 }
 
 function supabaseHeaders(key, prefer) {

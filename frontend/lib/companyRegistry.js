@@ -290,7 +290,6 @@ const GREENHOUSE_BOARDS = unique([
   "zomato",
   "freshworks",
   "postman",
-  "browserstack",
   "chargebee",
   "clevertap",
   "whatfix",
@@ -298,7 +297,6 @@ const GREENHOUSE_BOARDS = unique([
   "observeai",
   "hasura",
   "atlan",
-  "browserstack",
   "tekion",
   "navi",
   "jupiter",
@@ -550,7 +548,6 @@ const WORKABLE_BOARDS = unique([
   "factorial",
   "kenjo",
   "freshworks",
-  "browserstack",
   "postman",
   "clevertap",
   "whatfix",
@@ -559,9 +556,22 @@ const WORKABLE_BOARDS = unique([
   "tekion",
 ]);
 
+const RECRUITEE_BOARDS = unique([
+]);
+
+const SMARTRECRUITERS_BOARDS = unique([
+]);
+
+const WORKDAY_BOARDS = unique([
+  "https://browserstack.wd3.myworkdayjobs.com/External",
+]);
+
 module.exports = {
   GREENHOUSE_BOARDS,
   ASHBY_BOARDS,
   LEVER_BOARDS,
   WORKABLE_BOARDS,
+  RECRUITEE_BOARDS,
+  SMARTRECRUITERS_BOARDS,
+  WORKDAY_BOARDS,
 };

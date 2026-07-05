@@ -1,0 +1,878 @@
+{
+  "generatedAt": "2026-07-05T18:55:58.816Z",
+  "source": "approved",
+  "offset": 0,
+  "limit": 40,
+  "minScore": 70,
+  "results": [
+    {
+      "company": "Paytm",
+      "priority": 3,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "keep_watch",
+      "atsType": "lever",
+      "atsSlug": "paytm",
+      "atsWorks": true,
+      "fetched": 219,
+      "roleRelevant": 115,
+      "indiaVerified": 115,
+      "strongMatches": 8,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 7,
+        "marketing_any": 1
+      },
+      "error": "",
+      "topMatches": [
+        {
+          "profile": "Sales / BD",
+          "score": 87,
+          "title": "Head of Channel Partnerships - Enterprise Sales (India & GCC Markets)",
+          "location": "Noida, Uttar Pradesh",
+          "url": "https://jobs.lever.co/paytm/0c74128d-b356-4743-8e1d-250bfc13d7ee"
+        },
+        {
+          "profile": "Sales / BD",
+          "score": 80,
+          "title": "Head of Go-To-Market (GTM) - Enterprise Sales",
+          "location": "Noida, Uttar Pradesh",
+          "url": "https://jobs.lever.co/paytm/d30bed61-c3d3-4c8b-a119-e4b3333d5d20"
+        },
+        {
+          "profile": "Marketing / Growth",
+          "score": 80,
+          "title": "Growth Management- Manager/ Sr. Manager- Paytm Money (F&O)",
+          "location": "Mumbai, Maharashtra",
+          "url": "https://jobs.lever.co/paytm/a65160bf-b25d-4b73-87aa-8d8b83e342a5"
+        },
+        {
+          "profile": "Sales / BD",
+          "score": 78,
+          "title": "Account Executive - AI Agentic Enterprise Sales (Dubai)",
+          "location": "Dubai",
+          "url": "https://jobs.lever.co/paytm/9eed4fec-73f7-4114-a5d3-b2f689c92e8c"
+        },
+        {
+          "profile": "Sales / BD",
+          "score": 72,
+          "title": "Area Sales Manager - Manager - Lending - Ghaziabad",
+          "location": "Ghaziabad, Uttar Pradesh",
+          "url": "https://jobs.lever.co/paytm/3fa9e343-cffb-4f8a-ac5b-d03892248d0d"
+        }
+      ]
+    },
+    {
+      "company": "Okta",
+      "priority": 1,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "keep_watch",
+      "atsType": "greenhouse",
+      "atsSlug": "okta",
+      "atsWorks": true,
+      "fetched": 361,
+      "roleRelevant": 108,
+      "indiaVerified": 103,
+      "strongMatches": 5,
+      "strongByProfile": {
+        "remote_india_engineering_any": 5,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": [
+        {
+          "profile": "Remote India Engineering",
+          "score": 84,
+          "title": "Staff Software Engineer in Test",
+          "location": "Bengaluru, India",
+          "url": "https://www.okta.com/company/careers/opportunity/7978171?gh_jid=7978171"
+        },
+        {
+          "profile": "Remote India Engineering",
+          "score": 76,
+          "title": "Principal Software Engineer",
+          "location": "Bengaluru, India",
+          "url": "https://www.okta.com/company/careers/opportunity/7849955?gh_jid=7849955"
+        },
+        {
+          "profile": "Remote India Engineering",
+          "score": 76,
+          "title": "Staff Software Engineer",
+          "location": "Bengaluru, India",
+          "url": "https://www.okta.com/company/careers/opportunity/7831222?gh_jid=7831222"
+        },
+        {
+          "profile": "Remote India Engineering",
+          "score": 76,
+          "title": "Staff Software Engineer",
+          "location": "Bengaluru, India",
+          "url": "https://www.okta.com/company/careers/opportunity/8034884?gh_jid=8034884"
+        },
+        {
+          "profile": "Remote India Engineering",
+          "score": 73,
+          "title": "Senior Data Engineer",
+          "location": "Bengaluru, India",
+          "url": "https://www.okta.com/company/careers/opportunity/7572029?gh_jid=7572029"
+        }
+      ]
+    },
+    {
+      "company": "Zscaler",
+      "priority": 2,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "keep_watch",
+      "atsType": "greenhouse",
+      "atsSlug": "zscaler",
+      "atsWorks": true,
+      "fetched": 320,
+      "roleRelevant": 218,
+      "indiaVerified": 80,
+      "strongMatches": 10,
+      "strongByProfile": {
+        "remote_india_engineering_any": 4,
+        "software_engineer_any": 4,
+        "ai_ml_any": 2,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": [
+        {
+          "profile": "Remote India Engineering",
+          "score": 83,
+          "title": "Sr. Staff Software Development Engineer (Security Platform and Data Pipelines)",
+          "location": "Remote - India",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5089115007"
+        },
+        {
+          "profile": "Remote India Engineering",
+          "score": 81,
+          "title": "Sr. Staff Software Development Engineer - AI Engineer",
+          "location": "Bangalore, IND; Mohali, IND",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5173177007"
+        },
+        {
+          "profile": "Remote India Engineering",
+          "score": 80,
+          "title": "Senior Staff Software Engineer - C and Networking Protocols( Open SSL)",
+          "location": "Bangalore, IND",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/4959956007"
+        },
+        {
+          "profile": "AI / ML",
+          "score": 80,
+          "title": "Sr. Staff Software Development Engineer - AI Engineer",
+          "location": "Bangalore, IND; Mohali, IND",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5173177007"
+        },
+        {
+          "profile": "Remote India Engineering",
+          "score": 77,
+          "title": "Principal DevSecOps Engineer (Design/Architecture)",
+          "location": "Bangalore, IND",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/4959860007"
+        }
+      ]
+    },
+    {
+      "company": "Sarvam AI",
+      "priority": 3,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "keep_watch",
+      "atsType": "ashby",
+      "atsSlug": "sarvam",
+      "atsWorks": true,
+      "fetched": 66,
+      "roleRelevant": 65,
+      "indiaVerified": 65,
+      "strongMatches": 3,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 3
+      },
+      "error": "",
+      "topMatches": [
+        {
+          "profile": "Marketing / Growth",
+          "score": 92,
+          "title": "Senior Manager, Growth Marketing (Organic)",
+          "location": "Bengaluru",
+          "url": "https://jobs.ashbyhq.com/sarvam/781b1d5a-b585-4fbd-afe0-e6e4a997482e"
+        },
+        {
+          "profile": "Marketing / Growth",
+          "score": 92,
+          "title": "Senior Manager, Growth Marketing (Performance)",
+          "location": "Bengaluru",
+          "url": "https://jobs.ashbyhq.com/sarvam/ad1549b6-3022-46b6-a5b7-01d5b11198df"
+        },
+        {
+          "profile": "Marketing / Growth",
+          "score": 80,
+          "title": "Marketing Operations Manager",
+          "location": "Bengaluru",
+          "url": "https://jobs.ashbyhq.com/sarvam/12d53c76-3b0a-4ced-8320-aa746e962648"
+        }
+      ]
+    },
+    {
+      "company": "Five9",
+      "priority": 2,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "keep_watch",
+      "atsType": "greenhouse",
+      "atsSlug": "five9",
+      "atsWorks": true,
+      "fetched": 157,
+      "roleRelevant": 86,
+      "indiaVerified": 35,
+      "strongMatches": 1,
+      "strongByProfile": {
+        "remote_india_engineering_any": 1,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": [
+        {
+          "profile": "Remote India Engineering",
+          "score": 72,
+          "title": "Sr Software Engineer - IAM",
+          "location": "India, Bengaluru",
+          "url": "https://www.five9.com/about/careers/job-detail?gh_jid=5883371004"
+        }
+      ]
+    },
+    {
+      "company": "MongoDB",
+      "priority": 1,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "keep_watch",
+      "atsType": "greenhouse",
+      "atsSlug": "mongodb",
+      "atsWorks": true,
+      "fetched": 396,
+      "roleRelevant": 68,
+      "indiaVerified": 35,
+      "strongMatches": 4,
+      "strongByProfile": {
+        "remote_india_engineering_any": 2,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 2,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": [
+        {
+          "profile": "Remote India Engineering",
+          "score": 83,
+          "title": "Software Engineer 3",
+          "location": "Gurugram",
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=7908785"
+        },
+        {
+          "profile": "Remote India Engineering",
+          "score": 76,
+          "title": "Senior Software Engineer",
+          "location": "Gurugram",
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=7590644"
+        },
+        {
+          "profile": "Sales / BD",
+          "score": 72,
+          "title": "Sales Support Associate",
+          "location": "Gurugram",
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=7110155"
+        },
+        {
+          "profile": "Sales / BD",
+          "score": 72,
+          "title": "Senior Specialist 2, Revenue",
+          "location": "Gurugram",
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=7736180"
+        }
+      ]
+    },
+    {
+      "company": "BrowserStack",
+      "priority": 1,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "keep_watch",
+      "atsType": "workday",
+      "atsSlug": "https://browserstack.wd3.myworkdayjobs.com/External",
+      "atsWorks": true,
+      "fetched": 20,
+      "roleRelevant": 17,
+      "indiaVerified": 17,
+      "strongMatches": 13,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 11,
+        "marketing_any": 2
+      },
+      "error": "",
+      "topMatches": [
+        {
+          "profile": "Sales / BD",
+          "score": 77,
+          "title": "Account Manager - Strategic Sales",
+          "location": "Mumbai Remote",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Manager---Strategic-Sales_JR103459"
+        },
+        {
+          "profile": "Sales / BD",
+          "score": 77,
+          "title": "Lead - Sales Strategy & Operations ( Location - Mumbai )",
+          "location": "Mumbai Remote",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Lead---Sales-Strategy---Operations---Location---Mumbai--_JR102911"
+        },
+        {
+          "profile": "Sales / BD",
+          "score": 77,
+          "title": "Account Manager - Strategic Sales",
+          "location": "Mumbai Remote",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Manager---Strategic-Sales_JR103457"
+        },
+        {
+          "profile": "Sales / BD",
+          "score": 77,
+          "title": "Account Manager - Strategic Sales",
+          "location": "Mumbai Remote",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Executive---Strategic-Sales_JR103030"
+        },
+        {
+          "profile": "Sales / BD",
+          "score": 77,
+          "title": "Account Manager - Strategic Sales",
+          "location": "Mumbai Remote",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Manager---Strategic-Sales_JR103397"
+        }
+      ]
+    },
+    {
+      "company": "Twilio",
+      "priority": 2,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "keep_watch",
+      "atsType": "greenhouse",
+      "atsSlug": "twilio",
+      "atsWorks": true,
+      "fetched": 153,
+      "roleRelevant": 53,
+      "indiaVerified": 13,
+      "strongMatches": 13,
+      "strongByProfile": {
+        "remote_india_engineering_any": 4,
+        "software_engineer_any": 4,
+        "ai_ml_any": 5,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": [
+        {
+          "profile": "Remote India Engineering",
+          "score": 91,
+          "title": "Principal Software Engineer",
+          "location": "Remote - India",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/7644471"
+        },
+        {
+          "profile": "Remote India Engineering",
+          "score": 91,
+          "title": "Senior/Staff Applied Research Software Engineer",
+          "location": "Remote - India",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/8007449"
+        },
+        {
+          "profile": "Remote India Engineering",
+          "score": 91,
+          "title": "Staff Software Engineer (L4)",
+          "location": "Remote - India",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/7996770"
+        },
+        {
+          "profile": "Remote India Engineering",
+          "score": 91,
+          "title": "Staff, Software Engineer (L4)",
+          "location": "Remote - India",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/8015738"
+        },
+        {
+          "profile": "AI / ML",
+          "score": 79,
+          "title": "Senior Manager, Machine Learning",
+          "location": "Remote - India",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/7919148"
+        }
+      ]
+    },
+    {
+      "company": "Rubrik",
+      "priority": 2,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "keep_watch",
+      "atsType": "greenhouse",
+      "atsSlug": "rubrik",
+      "atsWorks": true,
+      "fetched": 99,
+      "roleRelevant": 25,
+      "indiaVerified": 13,
+      "strongMatches": 1,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 1,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": [
+        {
+          "profile": "Sales / BD",
+          "score": 80,
+          "title": "Senior Sales Engineer",
+          "location": "Bengaluru, India",
+          "url": "https://www.rubrik.com/company/careers/departments/job.7387985?gh_jid=7387985"
+        }
+      ]
+    },
+    {
+      "company": "SigNoz",
+      "priority": 3,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "keep_watch",
+      "atsType": "ashby",
+      "atsSlug": "SigNoz",
+      "atsWorks": true,
+      "fetched": 12,
+      "roleRelevant": 12,
+      "indiaVerified": 12,
+      "strongMatches": 1,
+      "strongByProfile": {
+        "remote_india_engineering_any": 1,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": [
+        {
+          "profile": "Remote India Engineering",
+          "score": 81,
+          "title": "Sr Backend Engineer - AI",
+          "location": "India",
+          "url": "https://jobs.ashbyhq.com/SigNoz/d8fd6b52-8499-4dad-9903-f231e39c996d"
+        }
+      ]
+    },
+    {
+      "company": "Druva",
+      "priority": 3,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "keep_watch",
+      "atsType": "greenhouse",
+      "atsSlug": "druva",
+      "atsWorks": true,
+      "fetched": 24,
+      "roleRelevant": 12,
+      "indiaVerified": 9,
+      "strongMatches": 1,
+      "strongByProfile": {
+        "remote_india_engineering_any": 1,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": [
+        {
+          "profile": "Remote India Engineering",
+          "score": 76,
+          "title": "Senior Staff Software Engineer",
+          "location": "Pune, Maharashtra, India",
+          "url": "https://www.druva.com/why-druva/explore/careers/jobs/8370082002/?gh_jid=8370082002"
+        }
+      ]
+    },
+    {
+      "company": "CrowdStrike",
+      "priority": 2,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "keep_watch",
+      "atsType": "workday",
+      "atsSlug": "crowdstrike.wd5.myworkdayjobs.com|crowdstrike|crowdstrikecareers",
+      "atsWorks": true,
+      "fetched": 20,
+      "roleRelevant": 4,
+      "indiaVerified": 3,
+      "strongMatches": 1,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 1,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": [
+        {
+          "profile": "Sales / BD",
+          "score": 70,
+          "title": "Manager, Corporate Sales - North",
+          "location": "India - Delhi",
+          "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/India---Delhi/Manager--Corporate-Sales---North_R27409"
+        }
+      ]
+    },
+    {
+      "company": "Stripe",
+      "priority": 3,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "greenhouse",
+      "atsSlug": "stripe",
+      "atsWorks": true,
+      "fetched": 490,
+      "roleRelevant": 283,
+      "indiaVerified": 30,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    },
+    {
+      "company": "Hevo Data",
+      "priority": 3,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "lever",
+      "atsSlug": "hevodata",
+      "atsWorks": true,
+      "fetched": 38,
+      "roleRelevant": 29,
+      "indiaVerified": 29,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    },
+    {
+      "company": "Razorpay",
+      "priority": 3,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "greenhouse",
+      "atsSlug": "razorpaysoftwareprivatelimited",
+      "atsWorks": true,
+      "fetched": 27,
+      "roleRelevant": 25,
+      "indiaVerified": 24,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    },
+    {
+      "company": "Mindtickle",
+      "priority": 1,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "lever",
+      "atsSlug": "mindtickle",
+      "atsWorks": true,
+      "fetched": 25,
+      "roleRelevant": 21,
+      "indiaVerified": 21,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    },
+    {
+      "company": "Sophos",
+      "priority": 2,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "lever",
+      "atsSlug": "sophos",
+      "atsWorks": true,
+      "fetched": 124,
+      "roleRelevant": 21,
+      "indiaVerified": 20,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    },
+    {
+      "company": "GitLab",
+      "priority": 1,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "greenhouse",
+      "atsSlug": "gitlab",
+      "atsWorks": true,
+      "fetched": 142,
+      "roleRelevant": 62,
+      "indiaVerified": 17,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    },
+    {
+      "company": "Postman",
+      "priority": 1,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "greenhouse",
+      "atsSlug": "postman",
+      "atsWorks": true,
+      "fetched": 122,
+      "roleRelevant": 27,
+      "indiaVerified": 17,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    },
+    {
+      "company": "Elastic",
+      "priority": 1,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "greenhouse",
+      "atsSlug": "elastic",
+      "atsWorks": true,
+      "fetched": 203,
+      "roleRelevant": 19,
+      "indiaVerified": 15,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    },
+    {
+      "company": "Datadog",
+      "priority": 1,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "greenhouse",
+      "atsSlug": "datadog",
+      "atsWorks": true,
+      "fetched": 407,
+      "roleRelevant": 126,
+      "indiaVerified": 8,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    },
+    {
+      "company": "Airbnb",
+      "priority": 3,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "greenhouse",
+      "atsSlug": "airbnb",
+      "atsWorks": true,
+      "fetched": 221,
+      "roleRelevant": 28,
+      "indiaVerified": 5,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    },
+    {
+      "company": "HackerRank",
+      "priority": 1,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "greenhouse",
+      "atsSlug": "hackerrank",
+      "atsWorks": true,
+      "fetched": 40,
+      "roleRelevant": 6,
+      "indiaVerified": 2,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    },
+    {
+      "company": "Cloudflare",
+      "priority": 1,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "greenhouse",
+      "atsSlug": "cloudflare",
+      "atsWorks": true,
+      "fetched": 239,
+      "roleRelevant": 3,
+      "indiaVerified": 2,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    },
+    {
+      "company": "Notion",
+      "priority": 3,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "ashby",
+      "atsSlug": "notion",
+      "atsWorks": true,
+      "fetched": 146,
+      "roleRelevant": 2,
+      "indiaVerified": 2,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    },
+    {
+      "company": "Almabase",
+      "priority": 3,
+      "source": "product-radar",
+      "currentStatus": "keep_watch",
+      "suggestedStatus": "watch",
+      "atsType": "ashby",
+      "atsSlug": "Almabase",
+      "atsWorks": true,
+      "fetched": 6,
+      "roleRelevant": 2,
+      "indiaVerified": 2,
+      "strongMatches": 0,
+      "strongByProfile": {
+        "remote_india_engineering_any": 0,
+        "software_engineer_any": 0,
+        "ai_ml_any": 0,
+        "sales_any": 0,
+        "marketing_any": 0
+      },
+      "error": "",
+      "topMatches": []
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+{
+  "generatedAt": "2026-07-04T19:40:49.523Z",
+  "source": "candidates",
+  "offset": 0,
+  "limit": 25,
+  "results": [
+    {
+      "company": {
+        "name": "Automattic",
+        "priority": 1,
+        "atsType": "greenhouse",
+        "atsSlug": "automattic",
+        "careersUrl": "https://automattic.com/work-with-us/",
+        "remoteIndiaConfidence": "high",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "automattic",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Atlassian",
+        "priority": 1,
+        "atsType": "greenhouse",
+        "atsSlug": "atlassian",
+        "careersUrl": "https://www.atlassian.com/company/careers/all-jobs",
+        "remoteIndiaConfidence": "high",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "atlassian",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "BrowserStack",
+        "priority": 1,
+        "atsType": "greenhouse",
+        "atsSlug": "browserstack",
+        "careersUrl": "https://www.browserstack.com/careers",
+        "remoteIndiaConfidence": "high",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "browserstack",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Freshworks",
+        "priority": 1,
+        "atsType": "greenhouse",
+        "atsSlug": "freshworks",
+        "careersUrl": "https://www.freshworks.com/company/careers/",
+        "remoteIndiaConfidence": "high",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "freshworks",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Zuddl",
+        "priority": 1,
+        "atsType": "greenhouse",
+        "atsSlug": "zuddl",
+        "careersUrl": "https://www.zuddl.com/careers",
+        "remoteIndiaConfidence": "high",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "zuddl",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "HashiCorp",
+        "priority": 1,
+        "atsType": "greenhouse",
+        "atsSlug": "hashicorp",
+        "careersUrl": "https://www.hashicorp.com/careers/open-positions",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "hashicorp",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Zapier",
+        "priority": 1,
+        "atsType": "greenhouse",
+        "atsSlug": "zapier",
+        "careersUrl": "https://zapier.com/jobs",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "zapier",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Couchbase",
+        "priority": 1,
+        "atsType": "greenhouse",
+        "atsSlug": "couchbase",
+        "careersUrl": "https://www.couchbase.com/careers/",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "couchbase",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Confluent",
+        "priority": 1,
+        "atsType": "greenhouse",
+        "atsSlug": "confluent",
+        "careersUrl": "https://www.confluent.io/careers/",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "confluent",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "ServiceNow",
+        "priority": 1,
+        "atsType": "greenhouse",
+        "atsSlug": "servicenow",
+        "careersUrl": "https://careers.servicenow.com/",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "servicenow",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Akamai",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "akamai",
+        "careersUrl": "https://www.akamai.com/careers",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "akamai",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Avalara",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "avalara",
+        "careersUrl": "https://www.avalara.com/us/en/about/careers.html",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "avalara",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "CrowdStrike",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "crowdstrike",
+        "careersUrl": "https://www.crowdstrike.com/careers/",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "crowdstrike",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Salesforce",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "salesforce",
+        "careersUrl": "https://careers.salesforce.com/",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "salesforce",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Nutanix",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "nutanix",
+        "careersUrl": "https://www.nutanix.com/company/careers",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "nutanix",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Zoom",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "zoom",
+        "careersUrl": "https://careers.zoom.us/",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "zoom",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Shopify",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "shopify",
+        "careersUrl": "https://www.shopify.com/careers",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "shopify",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "HubSpot",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "hubspot",
+        "careersUrl": "https://www.hubspot.com/careers/jobs",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "hubspot",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Rapid7",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "rapid7",
+        "careersUrl": "https://www.rapid7.com/careers/jobs/",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "rapid7",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "SentinelOne",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "sentinelone",
+        "careersUrl": "https://www.sentinelone.com/careers/",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "sentinelone",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Palo Alto Networks",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "paloaltonetworks",
+        "careersUrl": "https://jobs.paloaltonetworks.com/",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "paloaltonetworks",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Snowflake",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "snowflake",
+        "careersUrl": "https://careers.snowflake.com/",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "snowflake",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Indeed",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "indeed",
+        "careersUrl": "https://www.indeed.com/cmp/Indeed/jobs",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "indeed",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Egnyte",
+        "priority": 2,
+        "atsType": "greenhouse",
+        "atsSlug": "egnyte",
+        "careersUrl": "https://www.egnyte.com/careers",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "egnyte",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Notion",
+        "priority": 3,
+        "atsType": "greenhouse",
+        "atsSlug": "notion",
+        "careersUrl": "https://www.notion.com/careers",
+        "remoteIndiaConfidence": "low",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "notion",
+          "evidence": "jobs.ashbyhq.com/notion",
+          "works": true,
+          "jobs": 146
+        },
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "notion",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    }
+  ]
+}

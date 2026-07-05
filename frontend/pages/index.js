@@ -2,10 +2,7 @@ import { useEffect, useState } from "react";
 import { ROLE_OPTIONS } from "../lib/roleOptions";
 
 const EXPERIENCE_OPTIONS = [
-  "0-2 years",
-  "2-4 years",
-  "4+ years",
-  "Senior / Manager",
+  "Any experience",
 ];
 
 const FEEDBACK_OPTIONS = [
@@ -21,16 +18,16 @@ const initialForm = {
   name: "",
   email: "",
   job_role: "",
-  experience_level: "0-2 years",
+  experience_level: "Any experience",
   keywords: "",
-  location: "Remote worldwide",
+  location: "India / Remote",
 };
 
 export default function Home() {
   const [pRole, setPRole] = useState("");
   const [pKeywords, setPKeywords] = useState("");
   const [pLocation, setPLocation] = useState("India / Remote");
-  const [pExperience, setPExperience] = useState("0-2 years");
+  const [pExperience, setPExperience] = useState("Any experience");
   const [pLoading, setPLoading] = useState(false);
   const [pJobs, setPJobs] = useState([]);
   const [pStats, setPStats] = useState(null);
@@ -340,83 +337,86 @@ export default function Home() {
       <main id="top">
         <section className="hero">
           <div className="hero-copy">
-            <div className="eyebrow">Direct ATS job agent</div>
-            <h1>Apply before the crowd.</h1>
+            <div className="eyebrow">India-eligible job decision agent</div>
+            <h1>Fresh jobs worth applying to today.</h1>
             <p className="hero-sub">
-              NextOffer scans company career pages and trusted ATS boards,
-              removes bad-fit roles, and sends fresh jobs worth applying to
-              before they get crowded.
+              NextOffer watches verified company career pages, removes stale
+              and fake-remote roles, then sends a short India-eligible list for
+              Engineering, AI, Sales, and Marketing.
             </p>
             <div className="hero-actions">
               <button type="button" onClick={scrollToPreview}>
-                View Jobs
+                Check My Preview
               </button>
               <a href="#signup">Start Free</a>
             </div>
             <div className="proof-row" aria-label="NextOffer proof points">
-              <span>2,500+ roles scanned daily</span>
+              <span>26 verified live sources</span>
               <span>Direct ATS links</span>
-              <span>Free preview</span>
+              <span>India eligibility checked</span>
             </div>
           </div>
 
           <div className="product-shot" aria-label="NextOffer preview">
             <div className="shot-header">
-              <span>Fresh opportunity shortlist</span>
-              <strong>Live preview</strong>
+              <span>Today&apos;s shortlist</span>
+              <strong>Apply priority</strong>
             </div>
             <div className="job-row featured">
               <div>
-                <span className="tag">Direct ATS</span>
+                <span className="tag">Apply Today</span>
                 <h2>Backend Engineer</h2>
-                <p>PostHog - Remote, India eligible</p>
+                <p>Direct ATS - Remote India - strong role fit</p>
               </div>
-              <strong>94</strong>
+              <strong>91</strong>
             </div>
             <div className="job-row">
               <div>
-                <span className="tag">Fresh</span>
+                <span className="tag">Good Backup</span>
                 <h2>Full Stack Engineer</h2>
-                <p>Startup - TypeScript, React, Node.js</p>
+                <p>Verified India company - stack overlap found</p>
               </div>
               <strong>88</strong>
             </div>
             <div className="job-row">
               <div>
-                <span className="tag">Filtered</span>
+                <span className="tag danger">Rejected</span>
                 <h2>Location trap removed</h2>
-                <p>US-only, UK timezone, stale reposts stay out</p>
+                <p>US-only, foreign-only, and stale roles stay out</p>
               </div>
               <strong>0</strong>
+            </div>
+            <div className="shot-footer">
+              <span>658 clean direct-source jobs in the latest proof cache</span>
             </div>
           </div>
         </section>
 
         <section className="source-strip" aria-label="Sources">
           <strong>
-            No LinkedIn noise. No fake remote traps. No stale reposts.
+            Built for trust first: verified companies, direct ATS, clear India fit.
           </strong>
+          <span>26 verified sources</span>
           <span>Greenhouse</span>
           <span>Ashby</span>
           <span>Lever</span>
-          <span>Workable</span>
-          <span>RemoteOK</span>
-          <span>Remotive</span>
+          <span>Workday</span>
+          <span>Company career pages</span>
         </section>
 
         <section className="compare" id="why">
           <div className="section-heading">
-            <p>Why direct company jobs</p>
-            <h2>Job boards are noisy. Company career pages are closer to the source.</h2>
+            <p>Why this is different</p>
+            <h2>Not another feed. A daily decision layer for jobs.</h2>
           </div>
           <div className="compare-grid">
             <div className="compare-col muted">
-              <h3>LinkedIn / Indeed</h3>
+              <h3>Job boards</h3>
               <ul>
                 <li>Hundreds of applicants within hours.</li>
                 <li>Reposted and stale jobs waste time.</li>
                 <li>Remote roles often hide location restrictions.</li>
-                <li>You still need to inspect every role manually.</li>
+                <li>You still decide which roles are actually worth applying.</li>
               </ul>
             </div>
             <div className="compare-col strong">
@@ -425,7 +425,7 @@ export default function Home() {
                 <li>Finds roles posted directly by companies.</li>
                 <li>Ranks by freshness, source quality, and fit.</li>
                 <li>Removes impossible locations before scoring.</li>
-                <li>Sends a small shortlist, not another feed.</li>
+                <li>Delivers a small shortlist with clear apply priority.</li>
               </ul>
             </div>
           </div>
@@ -436,8 +436,8 @@ export default function Home() {
             <p>Free preview</p>
             <h2>Check your role before signing up.</h2>
             <span>
-              Pick a role, add your stack, and see the type of opportunities
-              NextOffer would send you.
+              Pick a role and add your stack if you want ranking help.
+              NextOffer shows trusted Remote India roles first.
             </span>
           </div>
 
@@ -480,10 +480,6 @@ export default function Home() {
                 }}
               >
                 <option value="India / Remote">India / Remote</option>
-                <option value="Remote worldwide">Remote worldwide</option>
-                <option value="APAC / Asia Remote">APAC / Asia Remote</option>
-                <option value="United States / Remote">United States / Remote</option>
-                <option value="Europe / Remote">Europe / Remote</option>
               </select>
 
               <select
@@ -522,9 +518,9 @@ export default function Home() {
               <div className="preview-breakdown">
                 <span>Location {pStats.breakdown.location || 0}</span>
                 <span>Level {pStats.breakdown.level || 0}</span>
-                <span>Stack {pStats.breakdown.stack || 0}</span>
                 <span>Role {pStats.breakdown.role || 0}</span>
                 <span>India verified {pStats.breakdown.indiaVerified || 0}</span>
+                <span>No-restriction remote {pStats.breakdown.noRestrictionRemote || 0}</span>
                 <span>India possible {pStats.breakdown.indiaPossible || 0}</span>
                 <span>Low signal {pStats.breakdown.lowScore || 0}</span>
               </div>
@@ -532,7 +528,7 @@ export default function Home() {
 
             {pDone && pJobs.length === 0 ? (
               <p className="preview-empty">
-                No strong roles passed your filters. Try a broader role or stack.
+                No strong roles passed your filters. Try a broader role.
               </p>
             ) : null}
           </div>
@@ -613,7 +609,7 @@ export default function Home() {
             <article>
               <span>01</span>
               <h3>Set your target</h3>
-              <p>Choose your role, stack, and location.</p>
+              <p>Choose your role and optional stack preferences.</p>
             </article>
             <article>
               <span>02</span>
@@ -712,8 +708,8 @@ export default function Home() {
               <summary>What roles do you support?</summary>
               <p>
                 Software, backend, full stack, frontend, AI/ML, data, DevOps,
-                SRE, cloud, platform, mobile, embedded, firmware, FPGA, hardware,
-                IoT, QA/SDET, security, and data center roles.
+                SRE, cloud, platform, mobile, QA/SDET, security, sales, business
+                development, marketing, and growth roles.
               </p>
             </details>
             <details>
@@ -805,25 +801,19 @@ export default function Home() {
                 name="keywords"
                 value={form.keywords}
                 onChange={updateField}
-                placeholder="nodejs, typescript, react, aws"
-                required
+                placeholder="optional: nodejs, typescript, react, aws"
               />
             </label>
 
             <label>
-              Preferred location
+              Remote India lane
               <select
                 name="location"
                 value={form.location}
                 onChange={updateField}
                 required
               >
-                <option value="Remote worldwide">Remote worldwide</option>
                 <option value="India / Remote">India / Remote</option>
-                <option value="Asia / APAC">Asia / APAC</option>
-                <option value="US / Canada">US / Canada</option>
-                <option value="Europe">Europe</option>
-                <option value="Anywhere">Anywhere</option>
               </select>
             </label>
 
@@ -971,11 +961,12 @@ export default function Home() {
 
         :global(body) {
           margin: 0;
-          background: #ffffff;
-          color: #101418;
+          background: #f6f8fb;
+          color: #10151b;
           font-family:
-            Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-            "Segoe UI", Arial, sans-serif;
+            Aptos, Inter, ui-sans-serif, system-ui, -apple-system,
+            BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+          text-rendering: optimizeLegibility;
         }
 
         a {
@@ -1001,9 +992,9 @@ export default function Home() {
           align-items: center;
           justify-content: space-between;
           gap: 24px;
-          padding: 18px min(5vw, 56px);
-          border-bottom: 1px solid #e8edf2;
-          background: rgba(255, 255, 255, 0.94);
+          padding: 14px min(5vw, 56px);
+          border-bottom: 1px solid #e3e9ef;
+          background: rgba(246, 248, 251, 0.92);
           backdrop-filter: blur(12px);
         }
 
@@ -1011,7 +1002,7 @@ export default function Home() {
           display: inline-flex;
           align-items: center;
           gap: 9px;
-          color: #101418;
+          color: #10151b;
           font-size: 1.15rem;
           font-weight: 900;
           text-decoration: none;
@@ -1021,7 +1012,7 @@ export default function Home() {
           width: 32px;
           height: 32px;
           border-radius: 8px;
-          box-shadow: 0 8px 18px rgba(0, 71, 232, 0.18);
+          box-shadow: 0 8px 18px rgba(17, 85, 204, 0.16);
         }
 
         nav {
@@ -1050,10 +1041,11 @@ export default function Home() {
           justify-content: center;
           padding: 0 18px;
           border-radius: 8px;
-          background: #0f8f5f;
+          background: #116b5d;
           color: #ffffff;
           font-weight: 900;
           text-decoration: none;
+          box-shadow: 0 10px 24px rgba(17, 107, 93, 0.18);
         }
 
         main {
@@ -1073,18 +1065,18 @@ export default function Home() {
 
         .hero {
           display: grid;
-          grid-template-columns: minmax(0, 1fr) minmax(360px, 0.82fr);
-          gap: 48px;
+          grid-template-columns: minmax(0, 1.03fr) minmax(380px, 0.86fr);
+          gap: clamp(30px, 5vw, 64px);
           align-items: center;
-          min-height: calc(100vh - 82px);
-          padding: 64px 0 48px;
+          min-height: calc(92vh - 68px);
+          padding: 58px 0 34px;
         }
 
         .eyebrow,
         .section-heading p,
         .section-kicker {
           margin: 0 0 12px;
-          color: #0f8f5f;
+          color: #116b5d;
           font-size: 0.78rem;
           font-weight: 900;
           text-transform: uppercase;
@@ -1098,18 +1090,18 @@ export default function Home() {
         }
 
         h1 {
-          max-width: 720px;
-          margin-bottom: 20px;
-          color: #0e1217;
-          font-size: clamp(3rem, 8vw, 6.4rem);
-          line-height: 0.96;
+          max-width: 820px;
+          margin-bottom: 22px;
+          color: #10151b;
+          font-size: clamp(3.1rem, 7.2vw, 6.1rem);
+          line-height: 1;
         }
 
         .hero-sub {
-          max-width: 620px;
-          color: #4c5967;
-          font-size: 1.24rem;
-          line-height: 1.6;
+          max-width: 660px;
+          color: #435060;
+          font-size: clamp(1.05rem, 1.5vw, 1.24rem);
+          line-height: 1.65;
         }
 
         .hero-actions,
@@ -1124,7 +1116,7 @@ export default function Home() {
         }
 
         .hero-actions {
-          margin-top: 30px;
+          margin-top: 28px;
         }
 
         .hero-actions a {
@@ -1134,7 +1126,7 @@ export default function Home() {
         }
 
         .proof-row {
-          margin-top: 28px;
+          margin-top: 26px;
         }
 
         .proof-row span,
@@ -1144,20 +1136,20 @@ export default function Home() {
           display: inline-flex;
           align-items: center;
           min-height: 30px;
-          padding: 0 10px;
-          border: 1px solid #dce4ec;
+          padding: 0 11px;
+          border: 1px solid #d9e2ea;
           border-radius: 999px;
-          background: #f7fafc;
-          color: #51606f;
+          background: #ffffff;
+          color: #4f5d6c;
           font-size: 0.78rem;
           font-weight: 900;
         }
 
         .product-shot {
-          border: 1px solid #dbe5ee;
+          border: 1px solid #d9e3ec;
           border-radius: 8px;
-          background: #f8fbfd;
-          box-shadow: 0 26px 70px rgba(29, 46, 64, 0.16);
+          background: #ffffff;
+          box-shadow: 0 26px 70px rgba(26, 42, 58, 0.14);
           overflow: hidden;
         }
 
@@ -1166,13 +1158,14 @@ export default function Home() {
           align-items: center;
           justify-content: space-between;
           gap: 12px;
-          padding: 16px 18px;
-          border-bottom: 1px solid #e1e8ef;
-          background: #ffffff;
+          padding: 17px 18px;
+          border-bottom: 1px solid #e0e7ee;
+          background: #10151b;
+          color: #ffffff;
         }
 
         .shot-header span {
-          color: #697887;
+          color: #c1ccd6;
           font-size: 0.82rem;
           font-weight: 800;
         }
@@ -1181,8 +1174,8 @@ export default function Home() {
           display: flex;
           justify-content: space-between;
           gap: 18px;
-          padding: 18px;
-          border-bottom: 1px solid #e1e8ef;
+          padding: 18px 18px 17px;
+          border-bottom: 1px solid #e5ebf1;
           background: #ffffff;
         }
 
@@ -1191,23 +1184,39 @@ export default function Home() {
         }
 
         .job-row.featured {
-          background: #f0fff8;
+          background: #effaf6;
         }
 
         .job-row h2 {
           margin: 8px 0 4px;
+          color: #121820;
           font-size: 1rem;
         }
 
         .job-row p {
           margin: 0;
-          color: #667586;
+          color: #667483;
           font-size: 0.88rem;
         }
 
         .job-row strong {
-          color: #0f8f5f;
+          color: #116b5d;
           font-size: 2rem;
+          line-height: 1;
+        }
+
+        .tag.danger {
+          border-color: #ffd3d0;
+          background: #fff5f4;
+          color: #a13a33;
+        }
+
+        .shot-footer {
+          padding: 13px 18px;
+          background: #f8fafc;
+          color: #596878;
+          font-size: 0.82rem;
+          font-weight: 800;
         }
 
         .source-strip {
@@ -1217,13 +1226,13 @@ export default function Home() {
           justify-content: center;
           gap: 10px;
           margin: 0 auto;
-          padding: 22px 0 70px;
+          padding: 18px 0 66px;
         }
 
         .source-strip strong {
           flex-basis: 100%;
           margin-bottom: 6px;
-          color: #111820;
+          color: #141a22;
           font-size: 1rem;
           text-align: center;
         }
@@ -1235,8 +1244,9 @@ export default function Home() {
 
         .section-heading h2 {
           margin-bottom: 10px;
-          font-size: clamp(2rem, 4vw, 3.5rem);
-          line-height: 1.05;
+          color: #111820;
+          font-size: clamp(2rem, 4vw, 3.25rem);
+          line-height: 1.08;
         }
 
         .section-heading span,
@@ -1251,7 +1261,7 @@ export default function Home() {
         .founder,
         .faq,
         .signup {
-          padding: 72px 0;
+          padding: 74px 0;
         }
 
         .compare-grid {
@@ -1279,8 +1289,8 @@ export default function Home() {
         }
 
         .compare-col.strong {
-          border-color: #b9ead4;
-          background: #f2fff8;
+          border-color: #b7dfd5;
+          background: #f0faf7;
         }
 
         .compare-col h3 {

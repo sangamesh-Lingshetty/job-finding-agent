@@ -1,0 +1,371 @@
+{
+  "generatedAt": "2026-07-02T17:34:01.105Z",
+  "source": "seeds",
+  "offset": 88,
+  "limit": 19,
+  "results": [
+    {
+      "company": {
+        "name": "Tailscale",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://tailscale.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "tailscale"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Mattermost",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://mattermost.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "mattermost"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Sourcegraph",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://sourcegraph.com/jobs",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "sourcegraph"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "sourcegraph91",
+          "evidence": "boards.greenhouse.io/sourcegraph91",
+          "works": true,
+          "jobs": 6
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Twingate",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.twingate.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "twingate"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "lever",
+          "atsSlug": "twingate",
+          "evidence": "jobs.lever.co/twingate",
+          "works": true,
+          "jobs": 4
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Chainguard",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.chainguard.dev/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "chainguard"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Turso",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://turso.tech/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "turso"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Qdrant",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://qdrant.tech/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "qdrant"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Weaviate",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://weaviate.io/company/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "weaviate"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Pinecone",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.pinecone.io/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "pinecone"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "pinecone",
+          "evidence": "jobs.ashbyhq.com/pinecone",
+          "works": true,
+          "jobs": 3
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Modal",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://modal.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "modal"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Replicate",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://replicate.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "replicate"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Baseten",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.baseten.co/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "baseten"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "baseten",
+          "evidence": "jobs.ashbyhq.com/baseten",
+          "works": true,
+          "jobs": 67
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "LangChain",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.langchain.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "langchain"
+      },
+      "currentJobs": 0,
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "langchain",
+          "evidence": "jobs.ashbyhq.com/langchain",
+          "works": true,
+          "jobs": 104
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Perplexity",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.perplexity.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-remote-india-possible",
+        "candidateSlug": "perplexity"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Cloudera",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.cloudera.com/about/careers.html",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-product-india-possible",
+        "candidateSlug": "cloudera"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Vonage",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.vonage.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-product-india-possible",
+        "candidateSlug": "vonage"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Canva",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.canva.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-product-india-possible",
+        "candidateSlug": "canva"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Typeform",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.typeform.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-product-india-possible",
+        "candidateSlug": "typeform"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Hotjar",
+        "priority": 3,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.hotjar.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "phase8-global-product-india-possible",
+        "candidateSlug": "hotjar"
+      },
+      "currentJobs": 0,
+      "candidates": []
+    }
+  ]
+}

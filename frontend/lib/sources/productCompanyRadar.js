@@ -1,0 +1,644 @@
+const {
+  CONFIG,
+  includesTerm,
+  normalizeTerm,
+  safeText,
+} = require("../jobEngine");
+
+const RADAR_FETCH_TIMEOUT = Number(process.env.RADAR_FETCH_TIMEOUT || CONFIG.FETCH_TIMEOUT);
+
+const RAW_PRODUCT_COMPANY_WATCHLIST = [
+  { name: "GitLab", priority: 1, atsType: "greenhouse", atsSlug: "gitlab", careersUrl: "https://about.gitlab.com/jobs/all-jobs/", remoteIndiaConfidence: "high" },
+  { name: "Canonical", priority: 1, atsType: "greenhouse", atsSlug: "canonical", careersUrl: "https://canonical.com/careers/all", remoteIndiaConfidence: "high" },
+  { name: "Automattic", priority: 1, atsType: "greenhouse", atsSlug: "automattic", careersUrl: "https://automattic.com/work-with-us/", remoteIndiaConfidence: "high" },
+  { name: "Atlassian", priority: 1, atsType: "greenhouse", atsSlug: "atlassian", careersUrl: "https://www.atlassian.com/company/careers/all-jobs", remoteIndiaConfidence: "high" },
+  { name: "BrowserStack", priority: 1, atsType: "workday", atsSlug: "https://browserstack.wd3.myworkdayjobs.com/External", careersUrl: "https://www.browserstack.com/careers", remoteIndiaConfidence: "high" },
+  { name: "Freshworks", priority: 1, atsType: "greenhouse", atsSlug: "freshworks", careersUrl: "https://www.freshworks.com/company/careers/", remoteIndiaConfidence: "high" },
+  { name: "Postman", priority: 1, atsType: "greenhouse", atsSlug: "postman", careersUrl: "https://www.postman.com/company/careers/", remoteIndiaConfidence: "high" },
+  { name: "HackerRank", priority: 1, atsType: "greenhouse", atsSlug: "hackerrank", careersUrl: "https://www.hackerrank.com/careers", remoteIndiaConfidence: "high" },
+  { name: "Mindtickle", priority: 1, atsType: "lever", atsSlug: "mindtickle", careersUrl: "https://www.mindtickle.com/careers/", remoteIndiaConfidence: "medium" },
+  { name: "Zuddl", priority: 1, atsType: "greenhouse", atsSlug: "zuddl", careersUrl: "https://www.zuddl.com/careers", remoteIndiaConfidence: "high" },
+  { name: "MongoDB", priority: 1, atsType: "greenhouse", atsSlug: "mongodb", careersUrl: "https://www.mongodb.com/careers/jobs", remoteIndiaConfidence: "medium" },
+  { name: "Elastic", priority: 1, atsType: "greenhouse", atsSlug: "elastic", careersUrl: "https://www.elastic.co/careers", remoteIndiaConfidence: "medium" },
+  { name: "Cloudflare", priority: 1, atsType: "greenhouse", atsSlug: "cloudflare", careersUrl: "https://www.cloudflare.com/careers/jobs/", remoteIndiaConfidence: "medium" },
+  { name: "HashiCorp", priority: 1, atsType: "greenhouse", atsSlug: "hashicorp", careersUrl: "https://www.hashicorp.com/careers/open-positions", remoteIndiaConfidence: "medium" },
+  { name: "Zapier", priority: 1, atsType: "greenhouse", atsSlug: "zapier", careersUrl: "https://zapier.com/jobs", remoteIndiaConfidence: "medium" },
+  { name: "Couchbase", priority: 1, atsType: "greenhouse", atsSlug: "couchbase", careersUrl: "https://www.couchbase.com/careers/", remoteIndiaConfidence: "medium" },
+  { name: "Datadog", priority: 1, atsType: "greenhouse", atsSlug: "datadog", careersUrl: "https://careers.datadoghq.com/", remoteIndiaConfidence: "medium" },
+  { name: "Okta", priority: 1, atsType: "greenhouse", atsSlug: "okta", careersUrl: "https://www.okta.com/company/careers/", remoteIndiaConfidence: "medium" },
+  { name: "Confluent", priority: 1, atsType: "greenhouse", atsSlug: "confluent", careersUrl: "https://www.confluent.io/careers/", remoteIndiaConfidence: "medium" },
+  { name: "ServiceNow", priority: 1, atsType: "greenhouse", atsSlug: "servicenow", careersUrl: "https://careers.servicenow.com/", remoteIndiaConfidence: "medium" },
+  { name: "Akamai", priority: 2, atsType: "greenhouse", atsSlug: "akamai", careersUrl: "https://www.akamai.com/careers", remoteIndiaConfidence: "medium" },
+  { name: "Avalara", priority: 2, atsType: "greenhouse", atsSlug: "avalara", careersUrl: "https://www.avalara.com/us/en/about/careers.html", remoteIndiaConfidence: "medium" },
+  { name: "Rubrik", priority: 2, atsType: "greenhouse", atsSlug: "rubrik", careersUrl: "https://www.rubrik.com/company/careers", remoteIndiaConfidence: "medium" },
+  { name: "CrowdStrike", priority: 2, atsType: "workday", atsSlug: "crowdstrike.wd5.myworkdayjobs.com|crowdstrike|crowdstrikecareers", careersUrl: "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers", remoteIndiaConfidence: "medium" },
+  { name: "Salesforce", priority: 2, atsType: "greenhouse", atsSlug: "salesforce", careersUrl: "https://careers.salesforce.com/", remoteIndiaConfidence: "medium" },
+  { name: "Nutanix", priority: 2, atsType: "greenhouse", atsSlug: "nutanix", careersUrl: "https://www.nutanix.com/company/careers", remoteIndiaConfidence: "medium" },
+  { name: "Zoom", priority: 2, atsType: "greenhouse", atsSlug: "zoom", careersUrl: "https://careers.zoom.us/", remoteIndiaConfidence: "medium" },
+  { name: "Shopify", priority: 2, atsType: "greenhouse", atsSlug: "shopify", careersUrl: "https://www.shopify.com/careers", remoteIndiaConfidence: "medium" },
+  { name: "Dropbox", priority: 2, atsType: "greenhouse", atsSlug: "dropbox", careersUrl: "https://jobs.dropbox.com/", remoteIndiaConfidence: "medium" },
+  { name: "HubSpot", priority: 2, atsType: "greenhouse", atsSlug: "hubspot", careersUrl: "https://www.hubspot.com/careers/jobs", remoteIndiaConfidence: "medium" },
+  { name: "Twilio", priority: 2, atsType: "greenhouse", atsSlug: "twilio", careersUrl: "https://www.twilio.com/en-us/company/jobs", remoteIndiaConfidence: "medium" },
+  { name: "Rapid7", priority: 2, atsType: "greenhouse", atsSlug: "rapid7", careersUrl: "https://www.rapid7.com/careers/jobs/", remoteIndiaConfidence: "medium" },
+  { name: "SentinelOne", priority: 2, atsType: "greenhouse", atsSlug: "sentinelone", careersUrl: "https://www.sentinelone.com/careers/", remoteIndiaConfidence: "medium" },
+  { name: "Zscaler", priority: 2, atsType: "greenhouse", atsSlug: "zscaler", careersUrl: "https://www.zscaler.com/careers", remoteIndiaConfidence: "medium" },
+  { name: "Palo Alto Networks", priority: 2, atsType: "greenhouse", atsSlug: "paloaltonetworks", careersUrl: "https://jobs.paloaltonetworks.com/", remoteIndiaConfidence: "medium" },
+  { name: "Sophos", priority: 2, atsType: "lever", atsSlug: "sophos", careersUrl: "https://careers.sophos.com/", remoteIndiaConfidence: "medium" },
+  { name: "Snowflake", priority: 2, atsType: "greenhouse", atsSlug: "snowflake", careersUrl: "https://careers.snowflake.com/", remoteIndiaConfidence: "medium" },
+  { name: "Indeed", priority: 2, atsType: "greenhouse", atsSlug: "indeed", careersUrl: "https://www.indeed.com/cmp/Indeed/jobs", remoteIndiaConfidence: "medium" },
+  { name: "Five9", priority: 2, atsType: "greenhouse", atsSlug: "five9", careersUrl: "https://www.five9.com/about/careers", remoteIndiaConfidence: "medium" },
+  { name: "Egnyte", priority: 2, atsType: "greenhouse", atsSlug: "egnyte", careersUrl: "https://www.egnyte.com/careers", remoteIndiaConfidence: "medium" },
+  { name: "Airbnb", priority: 3, atsType: "greenhouse", atsSlug: "airbnb", careersUrl: "https://careers.airbnb.com/", remoteIndiaConfidence: "low" },
+  { name: "Stripe", priority: 3, atsType: "greenhouse", atsSlug: "stripe", careersUrl: "https://stripe.com/jobs", remoteIndiaConfidence: "low" },
+  { name: "Notion", priority: 3, atsType: "ashby", atsSlug: "notion", careersUrl: "https://www.notion.com/careers", remoteIndiaConfidence: "low" },
+  { name: "Miro", priority: 3, atsType: "greenhouse", atsSlug: "miro", careersUrl: "https://miro.com/careers/", remoteIndiaConfidence: "low" },
+  { name: "Slack", priority: 3, atsType: "greenhouse", atsSlug: "slack", careersUrl: "https://slack.com/careers", remoteIndiaConfidence: "low" },
+  { name: "Swiggy", priority: 3, atsType: "greenhouse", atsSlug: "swiggy", careersUrl: "https://careers.swiggy.com/", remoteIndiaConfidence: "medium" },
+  { name: "Sense", priority: 3, atsType: "greenhouse", atsSlug: "sense", careersUrl: "https://www.sensehq.com/careers", remoteIndiaConfidence: "medium" },
+  { name: "Velocity", priority: 3, atsType: "greenhouse", atsSlug: "velocity", careersUrl: "https://velocity.in/careers", remoteIndiaConfidence: "medium" },
+  { name: "Weave", priority: 3, atsType: "greenhouse", atsSlug: "weave", careersUrl: "https://www.getweave.com/careers/", remoteIndiaConfidence: "low" },
+  { name: "Cimpress", priority: 3, atsType: "greenhouse", atsSlug: "cimpress", careersUrl: "https://careers.cimpress.com/", remoteIndiaConfidence: "low" },
+  { name: "Hasura", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://hasura.io/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Atlan", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://atlan.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Chargebee", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://www.chargebee.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "CleverTap", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://clevertap.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Whatfix", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://whatfix.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Yellow.ai", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://yellow.ai/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Observe.AI", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://www.observe.ai/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Razorpay", priority: 3, atsType: "greenhouse", atsSlug: "razorpaysoftwareprivatelimited", careersUrl: "https://razorpay.com/jobs/", remoteIndiaConfidence: "medium" },
+  { name: "Druva", priority: 3, atsType: "greenhouse", atsSlug: "druva", careersUrl: "https://www.druva.com/about/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Supabase", priority: 3, atsType: "ashby", atsSlug: "supabase", careersUrl: "https://supabase.com/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Vercel", priority: 3, atsType: "greenhouse", atsSlug: "vercel", careersUrl: "https://vercel.com/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Netlify", priority: 3, atsType: "greenhouse", atsSlug: "netlify", careersUrl: "https://www.netlify.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Render", priority: 3, atsType: "ashby", atsSlug: "render", careersUrl: "https://render.com/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Temporal", priority: 3, atsType: "greenhouse", atsSlug: "temporaltechnologies", careersUrl: "https://temporal.io/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Grafana Labs", priority: 3, atsType: "greenhouse", atsSlug: "grafanalabs", careersUrl: "https://grafana.com/about/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Sentry", priority: 3, atsType: "ashby", atsSlug: "sentry", careersUrl: "https://sentry.io/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Docker", priority: 3, atsType: "ashby", atsSlug: "docker", careersUrl: "https://www.docker.com/career-openings/", remoteIndiaConfidence: "unverified" },
+  { name: "1Password", priority: 3, atsType: "ashby", atsSlug: "1password", careersUrl: "https://1password.com/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Oyster", priority: 3, atsType: "ashby", atsSlug: "oyster", careersUrl: "https://www.oysterhr.com/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Recharge", priority: 3, atsType: "ashby", atsSlug: "recharge", careersUrl: "https://getrecharge.com/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Modern Treasury", priority: 3, atsType: "ashby", atsSlug: "moderntreasury", careersUrl: "https://www.moderntreasury.com/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Mercury", priority: 3, atsType: "greenhouse", atsSlug: "mercury", careersUrl: "https://mercury.com/jobs", remoteIndiaConfidence: "unverified" },
+  { name: "Ramp", priority: 3, atsType: "ashby", atsSlug: "ramp", careersUrl: "https://ramp.com/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Paytm", priority: 3, atsType: "lever", atsSlug: "paytm", careersUrl: "https://paytm.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Groww", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://groww.in/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Smallcase", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://www.smallcase.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Zerodha", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://zerodha.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "PhonePe", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://www.phonepe.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Meesho", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://www.meesho.io/jobs", remoteIndiaConfidence: "unverified" },
+  { name: "Zomato", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://www.zomato.com/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Zoho", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://www.zoho.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Hevo Data", priority: 3, atsType: "lever", atsSlug: "hevodata", careersUrl: "https://hevodata.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Almabase", priority: 3, atsType: "ashby", atsSlug: "Almabase", careersUrl: "https://www.almabase.com/careers", remoteIndiaConfidence: "unverified" },
+  { name: "SigNoz", priority: 3, atsType: "ashby", atsSlug: "SigNoz", careersUrl: "https://signoz.io/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Sourcegraph", priority: 3, atsType: "greenhouse", atsSlug: "sourcegraph91", careersUrl: "https://sourcegraph.com/jobs", remoteIndiaConfidence: "unverified" },
+  { name: "Twingate", priority: 3, atsType: "lever", atsSlug: "twingate", careersUrl: "https://www.twingate.com/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Pinecone", priority: 3, atsType: "ashby", atsSlug: "pinecone", careersUrl: "https://www.pinecone.io/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Baseten", priority: 3, atsType: "ashby", atsSlug: "baseten", careersUrl: "https://www.baseten.co/careers", remoteIndiaConfidence: "unverified" },
+  { name: "LangChain", priority: 3, atsType: "ashby", atsSlug: "langchain", careersUrl: "https://www.langchain.com/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Sarvam AI", priority: 3, atsType: "ashby", atsSlug: "sarvam", careersUrl: "https://www.sarvam.ai/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Uniphore", priority: 3, atsType: "workday", atsSlug: "uniphore.wd503.myworkdayjobs.com|uniphore|Uniphore", careersUrl: "https://uniphore.wd503.myworkdayjobs.com/Uniphore", remoteIndiaConfidence: "unverified" },
+];
+
+const COMPANY_REGISTRY_DECISIONS = {
+  Okta: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Zscaler: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Five9: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Stripe: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  MongoDB: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  GitLab: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Postman: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Rubrik: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Twilio: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Elastic: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Airbnb: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Datadog: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  HackerRank: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Cloudflare: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Mindtickle: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Sophos: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Razorpay: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Druva: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Supabase: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Vercel: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Netlify: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Render: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Temporal: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  "Grafana Labs": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Sentry: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Docker: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  "1Password": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Oyster: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Recharge: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  "Modern Treasury": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Mercury: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Ramp: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Paytm: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  BrowserStack: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  CrowdStrike: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Notion: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  "Hevo Data": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Almabase: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  SigNoz: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  "Sarvam AI": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Uniphore: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Canonical: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
+  Dropbox: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
+  Weave: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
+};
+
+const APPROVED_REGISTRY_STATUSES = new Set(["keep", "keep_watch"]);
+
+function enrichRegistryCompany(company) {
+  const decision = COMPANY_REGISTRY_DECISIONS[company.name] || {};
+
+  return {
+    ...company,
+    registryStatus: decision.status || "candidate",
+    indiaHiring: decision.indiaHiring || "unverified",
+    remotePolicy: decision.remotePolicy || "india_only_until_verified",
+  };
+}
+
+const PRODUCT_COMPANY_WATCHLIST = RAW_PRODUCT_COMPANY_WATCHLIST.map(enrichRegistryCompany);
+
+function isApprovedRegistryCompany(company) {
+  return APPROVED_REGISTRY_STATUSES.has(company.registryStatus);
+}
+
+const ENGINEERING_TERMS = [
+  "software",
+  "engineer",
+  "engineering",
+  "developer",
+  "ai engineer",
+  "ml engineer",
+  "machine learning",
+  "frontend",
+  "front end",
+  "backend",
+  "back end",
+  "full stack",
+  "fullstack",
+  "platform",
+  "infrastructure",
+  "devops",
+  "sre",
+  "site reliability",
+  "data engineer",
+  "security engineer",
+  "application security",
+  "cloud",
+  "qa engineer",
+  "sdet",
+];
+
+const SALES_MARKETING_TERMS = [
+  "sales",
+  "account executive",
+  "account manager",
+  "business development",
+  "bdr",
+  "sdr",
+  "sales development",
+  "revenue",
+  "partnerships",
+  "marketing",
+  "growth",
+  "product marketing",
+  "content marketing",
+  "seo",
+  "performance marketing",
+  "demand generation",
+  "lifecycle",
+  "brand",
+  "community",
+];
+
+const RADAR_ROLE_TERMS = [...ENGINEERING_TERMS, ...SALES_MARKETING_TERMS];
+
+const REJECT_TERMS = [
+  "customer success",
+  "recruiter",
+  "talent acquisition",
+  "finance",
+  "legal",
+  "hr",
+  "human resources",
+  "office manager",
+  "executive assistant",
+];
+
+const LOCATION_REJECT_TERMS = [
+  "us only",
+  "usa only",
+  "united states only",
+  "remote us",
+  "remote united states",
+  "canada only",
+  "remote canada",
+  "uk only",
+  "united kingdom only",
+  "europe only",
+  "remote europe",
+  "australia only",
+  "must be authorized to work in the us",
+  "requires us work authorization",
+  "us citizen",
+  "hybrid -",
+];
+
+const LOCATION_ALLOW_TERMS = [
+  "india",
+  "remote india",
+  "bengaluru",
+  "bangalore",
+  "hyderabad",
+  "pune",
+  "chennai",
+  "mumbai",
+  "delhi",
+  "noida",
+  "gurgaon",
+  "gurugram",
+  "worldwide",
+  "anywhere",
+  "global",
+  "apac",
+  "asia",
+  "remote",
+];
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function fetchWithTimeout(url, options = {}) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), RADAR_FETCH_TIMEOUT);
+
+  try {
+    return await fetch(url, {
+      ...options,
+      signal: controller.signal,
+      headers: {
+        "User-Agent": "NextOfferBot/4.0 ProductCompanyRadar",
+        ...(options.headers || {}),
+      },
+    });
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function readJson(response, sourceName) {
+  const text = await response.text();
+  if (!response.ok) {
+    throw new Error(`${sourceName} HTTP ${response.status}: ${safeText(text, 160)}`);
+  }
+  return text ? JSON.parse(text) : null;
+}
+
+function hasAny(text, terms) {
+  return terms.some((term) => includesTerm(text, term));
+}
+
+function isRadarCandidate(job) {
+  const title = normalizeTerm(job.title || "");
+  const text = normalizeTerm(
+    `${job.title || ""} ${job.location || ""} ${job.description || ""}`,
+  );
+
+  if (!hasAny(title, RADAR_ROLE_TERMS) && !hasAny(text, RADAR_ROLE_TERMS)) {
+    return false;
+  }
+
+  if (hasAny(title, REJECT_TERMS)) return false;
+  if (hasAny(text, LOCATION_REJECT_TERMS)) return false;
+
+  return hasAny(text, LOCATION_ALLOW_TERMS);
+}
+
+function normalizeGreenhouseJob(company, job) {
+  const location =
+    job.location?.name ||
+    job.offices?.map((office) => office.name).filter(Boolean).join(", ") ||
+    "Remote";
+
+  return {
+    id: `radar-greenhouse-${company.atsSlug}-${job.id}`,
+    title: safeText(job.title),
+    company: company.name,
+    location: safeText(location),
+    salary: "",
+    url: job.absolute_url || company.careersUrl,
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText(job.content, 500),
+    posted: job.updated_at ? job.updated_at.slice(0, 10) : "",
+  };
+}
+
+function normalizeAshbyJob(company, job) {
+  const compensation = job.compensation;
+  const salary =
+    compensation?.min && compensation?.max
+      ? `${compensation.currency || "$"}${compensation.min} - ${compensation.max}`
+      : "";
+  const locations = [
+    job.location,
+    ...(Array.isArray(job.secondaryLocations) ? job.secondaryLocations : []),
+  ].filter(Boolean);
+
+  return {
+    id: `radar-ashby-${company.atsSlug}-${job.id}`,
+    title: safeText(job.title),
+    company: company.name,
+    location: safeText(locations.join(", ") || (job.isRemote ? "Remote" : "")),
+    salary,
+    url: job.jobUrl || company.careersUrl,
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText(job.descriptionPlain || job.description, 500),
+    posted: job.publishedAt ? job.publishedAt.slice(0, 10) : "",
+  };
+}
+
+function normalizeLeverJob(company, posting) {
+  const salary = posting.salaryRange
+    ? `${posting.salaryRange.currency || "$"}${posting.salaryRange.min} - ${posting.salaryRange.max}`
+    : "";
+
+  return {
+    id: `radar-lever-${company.atsSlug}-${posting.id}`,
+    title: safeText(posting.text),
+    company: company.name,
+    location: safeText(posting.categories?.location || posting.workplaceType || "Remote"),
+    salary,
+    url: posting.hostedUrl || company.careersUrl,
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText(posting.description || posting.descriptionPlain || "", 500),
+    posted: posting.createdAt ? new Date(posting.createdAt).toISOString().slice(0, 10) : "",
+  };
+}
+
+function normalizeWorkableJob(company, job) {
+  return {
+    id: `radar-workable-${company.atsSlug}-${job.shortcode}`,
+    title: safeText(job.title),
+    company: company.name,
+    location: safeText(job.location?.city || job.location?.country || "Remote"),
+    salary: "",
+    url: `https://apply.workable.com/${company.atsSlug}/j/${job.shortcode}`,
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText(job.description || "", 500),
+    posted: job.published_on ? job.published_on.slice(0, 10) : "",
+  };
+}
+
+function normalizeRecruiteeJob(company, job) {
+  const locations = Array.isArray(job.locations)
+    ? job.locations
+        .map((location) => location.name || [location.city, location.country].filter(Boolean).join(", "))
+        .filter(Boolean)
+    : [];
+
+  return {
+    id: `radar-recruitee-${company.atsSlug}-${job.id || job.slug}`,
+    title: safeText(job.title),
+    company: company.name,
+    location: safeText(locations.join(", ") || job.location || "Remote"),
+    salary: "",
+    url: job.careers_url || job.url || company.careersUrl,
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText(job.description || job.description_text || job.requirements || "", 500),
+    posted: (job.published_at || job.created_at || job.updated_at || "").slice(0, 10),
+  };
+}
+
+function normalizeSmartRecruitersJob(company, job) {
+  const location = job.location
+    ? [job.location.city, job.location.region, job.location.country].filter(Boolean).join(", ")
+    : "";
+
+  return {
+    id: `radar-smartrecruiters-${company.atsSlug}-${job.id || job.uuid}`,
+    title: safeText(job.name || job.title),
+    company: company.name,
+    location: safeText(location || "Remote"),
+    salary: "",
+    url: job.ref || job.applyUrl || company.careersUrl,
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText(job.jobAd?.sections?.jobDescription?.text || job.department?.label || "", 500),
+    posted: (job.releasedDate || job.createdOn || "").slice(0, 10),
+  };
+}
+
+function parseWorkdayBoard(atsSlug = "") {
+  const raw = safeText(atsSlug);
+  if (!raw) return null;
+
+  if (raw.includes("|")) {
+    const [host, tenant, site] = raw.split("|").map((part) => part.trim()).filter(Boolean);
+    if (host && tenant && site) {
+      return {
+        host: host.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+        tenant,
+        site,
+      };
+    }
+  }
+
+  try {
+    const url = new URL(raw.startsWith("http") ? raw : `https://${raw}`);
+    const host = url.host;
+    const tenant = host.split(".")[0];
+    const site = url.pathname.split("/").filter(Boolean)[0];
+    if (!host || !tenant || !site) return null;
+    return { host, tenant, site };
+  } catch (_) {
+    return null;
+  }
+}
+
+function normalizeWorkdayJob(company, job) {
+  const board = parseWorkdayBoard(company.atsSlug);
+  const origin = board ? `https://${board.host}` : company.careersUrl;
+  const externalPath = safeText(job.externalPath);
+  const jobId = job.bulletFields?.[0] || externalPath || job.title;
+
+  return {
+    id: `radar-workday-${board?.tenant || company.name}-${jobId}`,
+    title: safeText(job.title),
+    company: company.name,
+    location: safeText(job.locationsText || "Remote"),
+    salary: "",
+    url: externalPath ? `${origin}${externalPath}` : company.careersUrl,
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText([job.title, job.locationsText, job.postedOn].filter(Boolean).join(" - "), 500),
+    posted: safeText(job.postedOn),
+  };
+}
+
+async function fetchCompanyJobs(company) {
+  if (!company.atsSlug || company.atsType === "unknown" || company.atsType === "custom") {
+    return [];
+  }
+
+  if (company.atsType === "greenhouse") {
+    const url = `https://boards-api.greenhouse.io/v1/boards/${company.atsSlug}/jobs?content=true`;
+    const res = await fetchWithTimeout(url);
+    if (!res.ok) return [];
+    const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
+    return (data.jobs || []).map((job) => normalizeGreenhouseJob(company, job));
+  }
+
+  if (company.atsType === "ashby") {
+    const url = `https://api.ashbyhq.com/posting-api/job-board/${company.atsSlug}?includeCompensation=true`;
+    const res = await fetchWithTimeout(url);
+    if (!res.ok) return [];
+    const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
+    return (data.jobs || []).map((job) => normalizeAshbyJob(company, job));
+  }
+
+  if (company.atsType === "lever") {
+    const url = `https://api.lever.co/v0/postings/${company.atsSlug}?mode=json`;
+    const res = await fetchWithTimeout(url);
+    if (!res.ok) return [];
+    const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
+    return (Array.isArray(data) ? data : []).map((job) => normalizeLeverJob(company, job));
+  }
+
+  if (company.atsType === "workable") {
+    const url = `https://apply.workable.com/api/v3/accounts/${company.atsSlug}/jobs`;
+    const res = await fetchWithTimeout(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query: "",
+        location: [],
+        workplace: ["remote"],
+        department: [],
+      }),
+    });
+    if (!res.ok) return [];
+    const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
+    return (data.results || []).map((job) => normalizeWorkableJob(company, job));
+  }
+
+  if (company.atsType === "recruitee") {
+    const url = `https://${company.atsSlug}.recruitee.com/api/offers/`;
+    const res = await fetchWithTimeout(url);
+    if (!res.ok) return [];
+    const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
+    const offers = Array.isArray(data) ? data : data.offers || data.jobs || [];
+    return offers.map((job) => normalizeRecruiteeJob(company, job));
+  }
+
+  if (company.atsType === "smartrecruiters") {
+    const url = `https://api.smartrecruiters.com/v1/companies/${company.atsSlug}/postings`;
+    const res = await fetchWithTimeout(url);
+    if (!res.ok) return [];
+    const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
+    const postings = Array.isArray(data) ? data : data.content || data.postings || [];
+    return postings.map((job) => normalizeSmartRecruitersJob(company, job));
+  }
+
+  if (company.atsType === "workday") {
+    const board = parseWorkdayBoard(company.atsSlug);
+    if (!board) return [];
+    const url = `https://${board.host}/wday/cxs/${board.tenant}/${board.site}/jobs`;
+    const res = await fetchWithTimeout(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        limit: 20,
+        offset: 0,
+        searchText: "",
+      }),
+    });
+    if (!res.ok) return [];
+    const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
+    return (data.jobPostings || []).map((job) => normalizeWorkdayJob(company, job));
+  }
+
+  return [];
+}
+
+async function fetchProductCompanyJobs(options = {}) {
+  const priorityLimit = Number(options.priorityLimit || process.env.RADAR_PRIORITY_LIMIT || 3);
+  const companyOffset = Number(options.companyOffset || process.env.RADAR_COMPANY_OFFSET || 0);
+  const companyLimit =
+    options.companyLimit || process.env.RADAR_COMPANY_LIMIT
+      ? Number(options.companyLimit || process.env.RADAR_COMPANY_LIMIT)
+      : null;
+  const includeUnproven =
+    options.includeUnproven === true || process.env.RADAR_INCLUDE_UNPROVEN === "1";
+  const eligibleCompanies = PRODUCT_COMPANY_WATCHLIST.filter(
+    (company) =>
+      company.priority <= priorityLimit &&
+      (includeUnproven || isApprovedRegistryCompany(company)),
+  );
+  const companies =
+    companyLimit === null
+      ? eligibleCompanies.slice(companyOffset)
+      : eligibleCompanies.slice(companyOffset, companyOffset + companyLimit);
+  const jobs = [];
+  let activeCompaniesCount = 0;
+
+  for (const company of companies) {
+    try {
+      const companyJobs = await fetchCompanyJobs(company);
+      const filtered = companyJobs.filter(isRadarCandidate);
+
+      if (companyJobs.length) activeCompaniesCount += 1;
+      jobs.push(...filtered);
+    } catch (err) {
+      console.error(`ProductCompanyRadar ${company.name} failed:`, err.message);
+    }
+
+    await sleep(200);
+  }
+
+  console.log(
+    `ProductCompanyRadar: ${jobs.length} jobs from ${activeCompaniesCount}/${companies.length} companies (offset=${companyOffset}, total=${eligibleCompanies.length})`,
+  );
+
+  return jobs;
+}
+
+module.exports = {
+  PRODUCT_COMPANY_WATCHLIST,
+  COMPANY_REGISTRY_DECISIONS,
+  fetchCompanyJobs,
+  fetchProductCompanyJobs,
+  isApprovedRegistryCompany,
+  isRadarCandidate,
+};

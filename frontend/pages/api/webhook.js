@@ -1,4 +1,5 @@
 const recruiterEngine = require("../../lib/jobEngine");
+const { fetchProductCompanyJobs } = require("../../lib/sources/productCompanyRadar");
 
 function getSupabaseConfig() {
   const url = process.env.SUPABASE_URL;
@@ -111,7 +112,7 @@ const CONFIG = {
   MAX_FIRST_SEEN_AGE_DAYS: 7,
   ACTIVE_CACHE_WINDOW_HOURS: 36,
   MIN_SCORE: 70,
-  SOURCE_COUNT: 15,
+  SOURCE_COUNT: 4,
   SENT_JOB_TTL_DAYS: 90,
 
   DEFAULT_KEYWORDS: [
@@ -1027,7 +1028,15 @@ async function sendJob(user, job, score, details) {
   const sentJob = await createSentJob(user.id, job.id);
   const salary = job.salary && job.salary !== "-" ? job.salary : "Not listed";
   const experience = extractExperience(job);
-  const matched = recruiterEngine.formatMatchDetails(details);
+  const baseMatched = recruiterEngine.formatMatchDetails(details);
+  const applyWindow = recruiterEngine.getApplyWindow(job, user, score);
+  const applyWindowWhy = [
+    ...applyWindow.reasons.map((reason) => `+ ${reason}`),
+    ...applyWindow.risks.map((risk) => `- ${risk}`),
+  ]
+    .slice(0, 4)
+    .join("\n");
+  const matched = `Apply Window: ${applyWindow.label} (${applyWindow.score}/100)\n${applyWindowWhy || baseMatched}\n\nMatch details: ${baseMatched}`;
   const freshTime = job.first_seen || job.cached_at || job.posted;
   const hoursAgo = freshTime
     ? Math.round((Date.now() - new Date(freshTime)) / (1000 * 60 * 60))
@@ -1387,6 +1396,55 @@ async function fetchHimalayas(queries) {
       }
     } catch (err) {
       console.error(`Himalayas ${query} failed:`, err.message);
+    }
+  }
+
+  return jobs;
+}
+
+function hasHimalayasIndiaSignal(job) {
+  const restrictions = Array.isArray(job.locationRestrictions)
+    ? job.locationRestrictions.join(" ")
+    : "";
+  const text = `${restrictions} ${job.title || ""} ${job.description || ""}`.toLowerCase();
+  const hasIndiaSignal = /\b(india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|noida|gurgaon|gurugram)\b/.test(text);
+  const hasRemoteSignal = /\b(remote|work from home|distributed)\b/.test(text);
+
+  return hasIndiaSignal && (hasRemoteSignal || restrictions);
+}
+
+async function fetchHimalayasIndia(queries) {
+  const jobs = [];
+  const seenIds = new Set();
+
+  for (const query of queries.slice(0, 5)) {
+    try {
+      const res = await fetchWithTimeout(
+        `https://himalayas.app/jobs/api?q=${encodeURIComponent(`${query} india`)}`,
+      );
+      const data = await readJsonResponse(res, `Himalayas India ${query}`);
+
+      for (const j of data.jobs || []) {
+        if (!j.id || seenIds.has(j.id) || !hasHimalayasIndiaSignal(j)) continue;
+
+        seenIds.add(j.id);
+        jobs.push({
+          id: `himalayas-india-${j.id}`,
+          title: safeText(j.title),
+          company: safeText(j.companyName),
+          location: safeText(j.locationRestrictions?.join(", ") || "Remote India"),
+          salary:
+            j.minSalary && j.maxSalary
+              ? `$${j.minSalary} - $${j.maxSalary}`
+              : "",
+          url: `https://himalayas.app/jobs/${j.slug}`,
+          source: "HimalayasIndia",
+          description: safeText(j.description, 500),
+          posted: j.publicationDate?.slice(0, 10),
+        });
+      }
+    } catch (err) {
+      console.error(`Himalayas India ${query} failed:`, err.message);
     }
   }
 
@@ -1845,25 +1903,12 @@ async function fetchAdzunaIndia(queries) {
 }
 
 async function fetchAllJobs(users = []) {
-  const searchQueries = getSearchQueries(users);
   const indiaSearchQueries = getIndiaSearchQueries(users);
-  const includeIndiaLane = hasIndiaUsers(users);
   const results = await Promise.all([
-    fetchRemotive(),
-    includeIndiaLane ? fetchRemotiveIndia(indiaSearchQueries) : [],
-    fetchRemoteOK(),
-    fetchArbeitnow(),
-    fetchHimalayas(searchQueries),
-    fetchJobicy(searchQueries),
-    fetchGreenhouse(),
-    fetchAshby(),
-    fetchLever(),
-    fetchWorkable(),
-    fetchFindWork(),
-    fetchWeWorkRemotely(),
-    fetchTheMuse(),
-    includeIndiaLane ? fetchTheMuseIndia(indiaSearchQueries) : [],
-    includeIndiaLane ? fetchAdzunaIndia(indiaSearchQueries) : [],
+    fetchProductCompanyJobs(),
+    fetchRemotiveIndia(indiaSearchQueries),
+    fetchTheMuseIndia(indiaSearchQueries),
+    fetchAdzunaIndia(indiaSearchQueries),
   ]);
 
   return results.flat();
@@ -2073,6 +2118,15 @@ export default async function handler(req, res) {
       await sendTelegramMessage(
         chatId,
         "I could not find that signup token. Please sign up again and use the latest Telegram link.",
+      );
+
+      return res.status(200).json({ ok: true });
+    }
+
+    if (!isIndiaBasedUser(user)) {
+      await sendTelegramMessage(
+        chatId,
+        "NextOffer beta supports only India / Remote profiles right now. Please sign up again with India / Remote selected.",
       );
 
       return res.status(200).json({ ok: true });

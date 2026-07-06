@@ -1,0 +1,437 @@
+{
+  "generatedAt": "2026-07-06T18:40:53.005Z",
+  "source": "startup_leads",
+  "offset": 70,
+  "limit": 20,
+  "results": [
+    {
+      "company": {
+        "name": "Replicate",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://replicate.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "replicate"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Baseten",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.baseten.co/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "baseten"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "ashby",
+          "evidence": "ashbyhq.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "baseten",
+          "evidence": "jobs.ashbyhq.com/baseten",
+          "works": true,
+          "jobs": 68
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "LangChain",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.langchain.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "langchain"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "ashby",
+          "evidence": "ashbyhq.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "langchain",
+          "evidence": "jobs.ashbyhq.com/langchain",
+          "works": true,
+          "jobs": 102
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "SigNoz",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://signoz.io/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "signoz"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "ashby",
+          "evidence": "ashbyhq.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "SigNoz",
+          "evidence": "jobs.ashbyhq.com/SigNoz",
+          "works": true,
+          "jobs": 12
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Last9",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://last9.io/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "last9"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Devtron",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://devtron.ai/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "devtron"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": [],
+      "error": "fetch failed"
+    },
+    {
+      "company": {
+        "name": "Middleware",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://middleware.io/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "middleware"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Facets.cloud",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://facets.cloud/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "facets-cloud"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": [],
+      "error": "fetch failed"
+    },
+    {
+      "company": {
+        "name": "LambdaTest",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.lambdatest.com/career",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "lambdatest"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Hevo Data",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://hevodata.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "hevo-data"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "lever",
+          "evidence": "lever.co"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "lever",
+          "atsSlug": "hevodata",
+          "evidence": "jobs.lever.co/hevodata",
+          "works": true,
+          "jobs": 40
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Rocketlane",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.rocketlane.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "rocketlane"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "SurveySparrow",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://surveysparrow.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "surveysparrow"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "keka",
+          "evidence": ".keka.com/careers"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Scrut Automation",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.scrut.io/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "scrut-automation"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "keka",
+          "evidence": ".keka.com/careers"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Hiver",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://hiverhq.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "hiver"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Vymo",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://vymo.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "vymo"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "BiteSpeed",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.bitespeed.co/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "bitespeed"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Factors.ai",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.factors.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "factors-ai"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Zeda.io",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://zeda.io/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "zeda-io"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Open Financial Technologies",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://open.money/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "open-financial-technologies"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "keka",
+          "evidence": ".keka.com/careers"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Setu",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://setu.co/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "setu"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    }
+  ]
+}

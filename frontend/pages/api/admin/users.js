@@ -1,3 +1,6 @@
+const { getFreshnessInfo } = require("../../../lib/jobEngine");
+const { isStartupRadarCompany } = require("../../../lib/sources/productCompanyRadar");
+
 function getSupabaseConfig() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_KEY;
@@ -216,29 +219,38 @@ function countTop(rows, key, limit = 6) {
 }
 
 function summarizeJobCache(rows, exactTotal = null) {
-  const now = Date.now();
-  const freshCutoff = now - 7 * 24 * 60 * 60 * 1000;
   let active = 0;
   let fresh = 0;
   let stale = 0;
+  let startupRadar = 0;
+  const freshnessBuckets = {
+    hot: 0,
+    fresh: 0,
+    recent: 0,
+    older: 0,
+    archive: 0,
+    newly_discovered: 0,
+    unknown_old: 0,
+    unknown: 0,
+  };
   let latestLastSeen = "";
 
   for (const row of rows || []) {
     const status = row.status || "active";
     const lastSeenTime = row.last_seen ? new Date(row.last_seen).getTime() : 0;
-    const firstSeenTime = row.first_seen ? new Date(row.first_seen).getTime() : 0;
-    const postedTime = row.posted ? new Date(row.posted).getTime() : 0;
+    const freshness = getFreshnessInfo(row);
 
     if (status === "active") active += 1;
     else stale += 1;
 
-    if (
-      status === "active" &&
-      lastSeenTime >= freshCutoff &&
-      (!firstSeenTime || firstSeenTime >= freshCutoff) &&
-      (!postedTime || postedTime >= freshCutoff)
-    ) {
+    freshnessBuckets[freshness.bucket] = (freshnessBuckets[freshness.bucket] || 0) + 1;
+
+    if (status === "active" && ["hot", "fresh", "recent", "newly_discovered"].includes(freshness.bucket)) {
       fresh += 1;
+    }
+
+    if (isStartupRadarCompany(row.company)) {
+      startupRadar += 1;
     }
 
     if (
@@ -256,9 +268,15 @@ function summarizeJobCache(rows, exactTotal = null) {
     active,
     fresh,
     stale,
+    freshnessBuckets,
     latestLastSeen,
+    startupRadar,
     topSources: countTop(rows, "source"),
     topRoles: countTop(rows, "role"),
+    topStartupCompanies: countTop(
+      rows.filter((row) => isStartupRadarCompany(row.company)),
+      "company",
+    ),
   };
 }
 
@@ -287,7 +305,7 @@ export default async function handler(req, res) {
       try {
         jobCacheTotal = await supabaseCount("job_cache?select=id");
         jobCacheRows = await supabaseFetch(
-          "job_cache?select=id,source,status,role,posted,first_seen,last_seen&order=last_seen.desc&limit=5000",
+          "job_cache?select=id,company,source,status,role,posted,first_seen,last_seen&order=last_seen.desc&limit=5000",
         );
       } catch (_) {
         jobCacheReady = false;

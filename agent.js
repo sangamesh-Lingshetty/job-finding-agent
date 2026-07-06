@@ -7,9 +7,14 @@ require("dotenv").config();
 // Optional: FINDWORK_API_KEY, ADZUNA_APP_ID, ADZUNA_APP_KEY, SOURCE_DIAGNOSTICS
 
 const cron = require("node-cron");
+const fs = require("node:fs");
+const path = require("node:path");
 const xml2js = require("xml2js");
 const recruiterEngine = require("./frontend/lib/jobEngine");
-const { fetchProductCompanyJobs } = require("./frontend/lib/sources/productCompanyRadar");
+const {
+  fetchProductCompanyJobs,
+  isStartupRadarCompany,
+} = require("./frontend/lib/sources/productCompanyRadar");
 
 const fetch = (...args) =>
   import("node-fetch").then(({ default: fetch }) => fetch(...args));
@@ -2310,35 +2315,170 @@ async function getActiveUsers() {
   );
 }
 
+const CACHE_AUDIT_USER = { location: "India / Remote" };
+
+function incrementCount(map, key, amount = 1) {
+  const cleanKey = key || "unknown";
+  map[cleanKey] = (map[cleanKey] || 0) + amount;
+}
+
+function topCounts(counts, limit = 8) {
+  return Object.entries(counts || {})
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, limit)
+    .map(([name, count]) => ({ name, count }));
+}
+
+function summarizeSavedRows(rows) {
+  const summary = {
+    total: rows.length,
+    previewReady: 0,
+    freshActive: 0,
+    directAts: 0,
+    productCompanyRadar: 0,
+    startupRadar: 0,
+    startupRadarFresh: 0,
+    bySource: {},
+    byLocationStatus: {},
+    byFreshness: {},
+    byRole: {},
+    startupByCompany: {},
+  };
+
+  for (const row of rows) {
+    const locationFit = recruiterEngine.getLocationFit(row, CACHE_AUDIT_USER);
+    const freshness = recruiterEngine.getFreshnessBucket(row);
+
+    if (recruiterEngine.isPreviewFreshnessEligible(row)) summary.previewReady += 1;
+    if (recruiterEngine.isFreshActiveJob(row)) summary.freshActive += 1;
+    if (recruiterEngine.isDirectAtsJob(row)) summary.directAts += 1;
+    if (row.source === "ProductCompanyRadar") summary.productCompanyRadar += 1;
+
+    incrementCount(summary.bySource, row.source);
+    incrementCount(summary.byLocationStatus, locationFit.status);
+    incrementCount(summary.byFreshness, freshness);
+    incrementCount(summary.byRole, row.role || "unknown");
+
+    if (isStartupRadarCompany(row.company)) {
+      summary.startupRadar += 1;
+      incrementCount(summary.startupByCompany, row.company);
+      if (recruiterEngine.isFreshActiveJob(row)) summary.startupRadarFresh += 1;
+    }
+  }
+
+  return summary;
+}
+
+function writeCacheQualityReport(report) {
+  try {
+    const reportPath = path.join(process.cwd(), "reports", "latest-cache-quality.json");
+    fs.mkdirSync(path.dirname(reportPath), { recursive: true });
+    fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+    return reportPath;
+  } catch (err) {
+    console.warn("Cache quality report write skipped:", err.message);
+    return "";
+  }
+}
+
+function printCacheQualityReport(report) {
+  const saved = report.saved;
+
+  console.log("\nCache quality proof:");
+  console.log(`- Raw pulled: ${report.rawTotal}`);
+  console.log(`- Cache saved: ${saved.total}`);
+  console.log(`- Preview-ready saved: ${saved.previewReady}`);
+  console.log(`- Fresh active saved: ${saved.freshActive}`);
+  console.log(`- ProductCompanyRadar saved: ${saved.productCompanyRadar}`);
+  console.log(
+    `- Startup radar saved: ${saved.startupRadar} (${saved.startupRadarFresh} fresh-active)`,
+  );
+  console.log(
+    `- Rejected: missing=${report.rejected.missing}, duplicate=${report.rejected.duplicate}, location=${report.rejected.location}, freshness=${report.rejected.freshness}`,
+  );
+  console.log(
+    `- Saved locations: ${topCounts(saved.byLocationStatus)
+      .map((item) => `${item.name} ${item.count}`)
+      .join(", ") || "none"}`,
+  );
+  console.log(
+    `- Saved sources: ${topCounts(saved.bySource)
+      .map((item) => `${item.name} ${item.count}`)
+      .join(", ") || "none"}`,
+  );
+  console.log(
+    `- Startup companies: ${topCounts(saved.startupByCompany, 10)
+      .map((item) => `${item.name} ${item.count}`)
+      .join(", ") || "none"}`,
+  );
+
+  if (report.reportPath) {
+    console.log(`- Report: ${report.reportPath}`);
+  }
+}
+
 async function saveToJobCache(jobs) {
   const seenUrls = new Set();
   const seenIds = new Set();
   const now = new Date().toISOString();
-  const unique = jobs.filter((job) => {
+  const audit = {
+    generatedAt: now,
+    rawTotal: jobs.length,
+    rawBySource: {},
+    rawStartupRadar: 0,
+    rejected: {
+      missing: 0,
+      duplicate: 0,
+      location: 0,
+      freshness: 0,
+    },
+    rejectedLocationStatuses: {},
+    saved: {},
+    reportPath: "",
+  };
+  const unique = [];
+
+  for (const job of jobs) {
+    incrementCount(audit.rawBySource, job.source);
+    if (isStartupRadarCompany(job.company)) audit.rawStartupRadar += 1;
+
     if (
       !job.id ||
-      !job.url ||
-      seenIds.has(job.id) ||
-      seenUrls.has(job.url) ||
-      !recruiterEngine.isStrictIndiaCacheJob(job)
+      !job.url
     ) {
-      return false;
+      audit.rejected.missing += 1;
+      continue;
+    }
+
+    if (seenIds.has(job.id) || seenUrls.has(job.url)) {
+      audit.rejected.duplicate += 1;
+      continue;
+    }
+
+    if (!recruiterEngine.isStrictIndiaCacheJob(job)) {
+      const locationFit = recruiterEngine.getLocationFit(job, CACHE_AUDIT_USER);
+      audit.rejected.location += 1;
+      incrementCount(audit.rejectedLocationStatuses, locationFit.status);
+      continue;
     }
 
     seenIds.add(job.id);
     seenUrls.add(job.url);
-    return true;
-  });
+    unique.push(job);
+  }
+
   const existingRows = await getCachedJobs(unique.map((job) => job.id));
   const existingById = new Map(existingRows.map((row) => [row.id, row]));
-  const rows = unique.map((job) => {
-    const enriched = recruiterEngine.enrichJobForCache(
-      job,
-      now,
-      existingById.get(job.id),
-    );
-
-    return {
+  const enrichedRows = unique.map((job) =>
+    recruiterEngine.enrichJobForCache(job, now, existingById.get(job.id)),
+  );
+  const freshnessEligibleRows = enrichedRows.filter((row) => {
+    const ok = recruiterEngine.isCacheFreshnessEligible(row);
+    if (!ok) audit.rejected.freshness += 1;
+    return ok;
+  });
+  const rows = freshnessEligibleRows
+    .map((enriched) => ({
       id: enriched.id,
       title: enriched.title || "",
       company: enriched.company || "",
@@ -2358,8 +2498,9 @@ async function saveToJobCache(jobs) {
       remote_scope: enriched.remote_scope,
       confidence: enriched.confidence,
       classification_version: enriched.classification_version,
-    };
-  });
+    }));
+
+  audit.saved = summarizeSavedRows(freshnessEligibleRows);
 
   for (let i = 0; i < rows.length; i += 200) {
     const batch = rows.slice(i, i + 200);
@@ -2378,9 +2519,18 @@ async function saveToJobCache(jobs) {
   const cutoff = new Date(
     Date.now() - CONFIG.ACTIVE_CACHE_WINDOW_HOURS * 60 * 60 * 1000,
   ).toISOString();
+  const archiveCutoff = new Date(
+    Date.now() - recruiterEngine.CONFIG.MAX_CACHE_JOB_AGE_DAYS * 24 * 60 * 60 * 1000,
+  ).toISOString();
 
   try {
     await supabaseRequest(`job_cache?last_seen=lt.${encodeURIComponent(cutoff)}`, {
+      method: "PATCH",
+      prefer: "return=minimal",
+      body: JSON.stringify({ status: "stale" }),
+    });
+
+    await supabaseRequest(`job_cache?posted=lt.${encodeURIComponent(archiveCutoff)}`, {
       method: "PATCH",
       prefer: "return=minimal",
       body: JSON.stringify({ status: "stale" }),
@@ -2389,7 +2539,9 @@ async function saveToJobCache(jobs) {
     console.error("Cache stale marking failed:", err.message);
   }
 
-  console.log(`Job cache saved: ${unique.length} jobs`);
+  console.log(`Job cache saved: ${rows.length} jobs`);
+  audit.reportPath = writeCacheQualityReport(audit);
+  printCacheQualityReport(audit);
 
   return rows;
 }
@@ -2503,16 +2655,13 @@ async function sendJob(user, job, score, details) {
     .slice(0, 4)
     .join("\n");
   const matched = `Apply Window: ${applyWindow.label} (${applyWindow.score}/100)\n${applyWindowWhy || baseMatched}\n\nMatch details: ${baseMatched}`;
-  const freshTime = job.first_seen || job.cached_at || job.posted;
-  const hoursAgo = freshTime
-    ? Math.round((Date.now() - new Date(freshTime)) / (1000 * 60 * 60))
-    : null;
+  const freshness = recruiterEngine.getFreshnessInfo(job);
 
   const freshnessLine =
-    hoursAgo !== null && hoursAgo <= 6
-      ? `⚡ <b>Seen by NextOffer ${hoursAgo}h ago — apply early</b>\n\n`
-      : hoursAgo !== null && hoursAgo <= 24
-        ? `🕐 Seen by NextOffer ${hoursAgo}h ago\n\n`
+    freshness.bucket === "hot"
+      ? `⚡ <b>${escapeHtml(freshness.label)} — apply early</b>\n\n`
+      : ["fresh", "recent", "newly_discovered"].includes(freshness.bucket)
+        ? `🕐 ${escapeHtml(freshness.label)}\n\n`
         : ``;
 
   const message = `${freshnessLine}💼 <b>${escapeHtml(job.title)}</b>
@@ -2593,6 +2742,11 @@ async function runForUser(user, jobs) {
     }))
     .filter((item) => item.score >= CONFIG.MIN_SCORE)
     .sort((a, b) => {
+      const freshnessDiff =
+        recruiterEngine.getFreshnessInfo(b.job).rank -
+        recruiterEngine.getFreshnessInfo(a.job).rank;
+      if (freshnessDiff !== 0) return freshnessDiff;
+
       const scoreDiff = b.score - a.score;
       if (scoreDiff !== 0) return scoreDiff;
 

@@ -520,6 +520,7 @@ export default function Home() {
             {pDone && pStats?.breakdown ? (
               <div className="preview-breakdown">
                 <span>Location {pStats.breakdown.location || 0}</span>
+                <span>Freshness {pStats.breakdown.freshness || 0}</span>
                 <span>Level {pStats.breakdown.level || 0}</span>
                 <span>Role {pStats.breakdown.role || 0}</span>
                 <span>India verified {pStats.breakdown.indiaVerified || 0}</span>
@@ -539,7 +540,14 @@ export default function Home() {
           {pJobs.length > 0 ? (
             <div className="preview-results">
               {pJobs.map((job, index) => {
-                const posted = postedLabel(job.posted);
+                const posted = job.freshnessLabel
+                  ? {
+                      text: job.freshnessLabel,
+                      fresh: ["hot", "fresh", "newly_discovered"].includes(
+                        job.freshnessBucket,
+                      ),
+                    }
+                  : postedLabel(job.posted);
 
                 return (
                   <article className="preview-job" key={`${job.url}-${index}`}>

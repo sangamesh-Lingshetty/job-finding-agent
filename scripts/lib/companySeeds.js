@@ -9,6 +9,12 @@ const DEFAULT_SEED_FILE = path.join(
   "company-seeds",
   "india-product-companies.txt",
 );
+const DEFAULT_STARTUP_LEADS_FILE = path.join(
+  process.cwd(),
+  "data",
+  "company-seeds",
+  "startup-leads.txt",
+);
 
 function uniqueBy(items, getKey) {
   const seen = new Set();
@@ -75,6 +81,14 @@ function loadSeedCompanies(seedFile = DEFAULT_SEED_FILE) {
     .filter(Boolean);
 }
 
+function loadStartupLeadCompanies(seedFile = DEFAULT_STARTUP_LEADS_FILE) {
+  return loadSeedCompanies(seedFile).map((company) => ({
+    ...company,
+    seedSource: "startup-lead-radar",
+    priority: 2,
+  }));
+}
+
 function atsCandidatesFromBoards(atsType, slugs = []) {
   return slugs.map((slug) => ({
     name: titleizeSlug(slug),
@@ -126,11 +140,13 @@ function loadAllCandidateCompanies(options = {}) {
 
 module.exports = {
   DEFAULT_SEED_FILE,
+  DEFAULT_STARTUP_LEADS_FILE,
   companyKey,
   companyNameKey,
   loadAllCandidateCompanies,
   loadRepoAtsCandidates,
   loadSeedCompanies,
+  loadStartupLeadCompanies,
   parseSeedLine,
   slugify,
   titleizeSlug,

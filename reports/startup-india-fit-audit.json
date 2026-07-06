@@ -1,0 +1,1199 @@
+{
+  "generatedAt": "2026-07-06T18:45:22.733Z",
+  "input": "D:\\job hunting agent\\reports\\startup-ats-verification-summary.json",
+  "minScore": 70,
+  "companiesChecked": 24,
+  "results": [
+    {
+      "company": "Sarvam AI",
+      "atsType": "ashby",
+      "atsSlug": "sarvam",
+      "rawJobs": 65,
+      "roleRelevant": 64,
+      "strictIndiaEligible": 64,
+      "noRestrictionRemote": 0,
+      "freshActive": 6,
+      "strictByLocation": {
+        "india_onsite_verified": 64
+      },
+      "strongMatches": 2,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 2
+      },
+      "recommendation": "watch_candidate",
+      "sampleStrictJobs": [
+        {
+          "title": "Sr. Forward Deployed Software Engineer - Dubbing Platform",
+          "location": "Bengaluru",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-06-01",
+          "url": "https://jobs.ashbyhq.com/sarvam/03a26f63-fd74-4a59-870d-21d49a0d331d"
+        },
+        {
+          "title": "Solution Architect",
+          "location": "Bengaluru",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-05-07",
+          "url": "https://jobs.ashbyhq.com/sarvam/0632eb6b-e99c-4e31-9a6a-c3bd36fc8512"
+        },
+        {
+          "title": "GTM & Strategy, Model API",
+          "location": "Bengaluru",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-04-17",
+          "url": "https://jobs.ashbyhq.com/sarvam/0fe3d2d1-5d44-4039-b3f5-38a8348f1ebd"
+        },
+        {
+          "title": "Frontend Engineer, Chanakya",
+          "location": "Bengaluru",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-04-17",
+          "url": "https://jobs.ashbyhq.com/sarvam/10a352d0-a65b-4599-8998-e09deef34349"
+        },
+        {
+          "title": "Staff Engineer, Product Infrastructure",
+          "location": "Bengaluru",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-05-12",
+          "url": "https://jobs.ashbyhq.com/sarvam/10f11bb2-fe15-4743-9b3f-81da6743ea6a"
+        },
+        {
+          "title": "Marketing Operations Manager",
+          "location": "Bengaluru",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-05",
+          "url": "https://jobs.ashbyhq.com/sarvam/12d53c76-3b0a-4ced-8320-aa746e962648"
+        },
+        {
+          "title": "GTM Director, On-Device AI",
+          "location": "Bengaluru",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-05-29",
+          "url": "https://jobs.ashbyhq.com/sarvam/1c4b959f-b9df-41d4-91c7-c815771b013c"
+        },
+        {
+          "title": "Researcher, Vision",
+          "location": "Bengaluru",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-04-17",
+          "url": "https://jobs.ashbyhq.com/sarvam/255816b4-c44d-481c-a093-73ae114d1952"
+        }
+      ],
+      "topMatches": [
+        {
+          "profile": "Marketing / Growth",
+          "score": 76,
+          "title": "Senior Manager, Growth Marketing (Organic)",
+          "company": "Sarvam AI",
+          "location": "Bengaluru",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-05",
+          "url": "https://jobs.ashbyhq.com/sarvam/781b1d5a-b585-4fbd-afe0-e6e4a997482e",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Experience is not restricted for this lane\ntitle: marketing, growth\nstack: marketing, growth\nrole: marketing, growth\nopportunity: posted 1d ago, direct ats, onsite india, manager experience"
+        },
+        {
+          "profile": "Marketing / Growth",
+          "score": 76,
+          "title": "Senior Manager, Growth Marketing (Performance)",
+          "company": "Sarvam AI",
+          "location": "Bengaluru",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-05",
+          "url": "https://jobs.ashbyhq.com/sarvam/ad1549b6-3022-46b6-a5b7-01d5b11198df",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Experience is not restricted for this lane\ntitle: marketing, growth\nstack: marketing, growth\nrole: marketing, growth\nopportunity: posted 1d ago, direct ats, onsite india, manager experience"
+        }
+      ],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Hevo Data",
+      "atsType": "lever",
+      "atsSlug": "hevodata",
+      "rawJobs": 40,
+      "roleRelevant": 30,
+      "strictIndiaEligible": 30,
+      "noRestrictionRemote": 0,
+      "freshActive": 1,
+      "strictByLocation": {
+        "india_onsite_verified": 30
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "watch_candidate",
+      "sampleStrictJobs": [
+        {
+          "title": "Account Executive",
+          "location": "Bangalore, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-10",
+          "url": "https://jobs.lever.co/hevodata/cfdb183c-e9f4-4877-8b8c-bd7a3b4a7fde"
+        },
+        {
+          "title": "AI Solution Engineer",
+          "location": "Bangalore, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2025-09-05",
+          "url": "https://jobs.lever.co/hevodata/a7f26742-f965-4a59-840d-f7afa0a28176"
+        },
+        {
+          "title": "Analytics Manager",
+          "location": "Bangalore, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-01-15",
+          "url": "https://jobs.lever.co/hevodata/d8ea771e-fe9b-4c14-b184-4bed18296928"
+        },
+        {
+          "title": "Business Development Representative (US)",
+          "location": "Bengaluru, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-01-08",
+          "url": "https://jobs.lever.co/hevodata/277fa847-0d99-4565-a0fc-b2e6089f6cc4"
+        },
+        {
+          "title": "Director of Engineering",
+          "location": "Bangalore, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "recent",
+          "posted": "2026-06-30",
+          "url": "https://jobs.lever.co/hevodata/96b31db5-3825-4a1b-868b-43ed969848d1"
+        },
+        {
+          "title": "Engineering Manager",
+          "location": "Bengaluru, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2025-08-05",
+          "url": "https://jobs.lever.co/hevodata/c8c4adc7-f565-46cb-8928-ae2b57555d48"
+        },
+        {
+          "title": "PLG Growth Manager",
+          "location": "Bangalore, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-23",
+          "url": "https://jobs.lever.co/hevodata/e5f3a222-9686-4c2d-959f-6238eab503b0"
+        },
+        {
+          "title": "Product Manager",
+          "location": "Bangalore, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-04-30",
+          "url": "https://jobs.lever.co/hevodata/c665b22f-6336-4ec2-88d8-4165f51d5396"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "BrowserStack",
+      "atsType": "workday",
+      "atsSlug": "browserstack.wd3.myworkdayjobs.com|browserstack|External",
+      "rawJobs": 20,
+      "roleRelevant": 16,
+      "strictIndiaEligible": 16,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {
+        "india_remote_verified": 16
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "watch_candidate",
+      "sampleStrictJobs": [
+        {
+          "title": "Revenue Growth Manager",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "unknown",
+          "posted": "Posted Today",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Revenue-Growth-Manager_JR103478"
+        },
+        {
+          "title": "Account Manager - Strategic Sales",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "unknown",
+          "posted": "Posted Today",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Manager---Strategic-Sales_JR103457"
+        },
+        {
+          "title": "Sales Development Representative",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "unknown",
+          "posted": "Posted 3 Days Ago",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Sales-Development-Representative_JR103458"
+        },
+        {
+          "title": "Account Manager - Strategic Sales",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "unknown",
+          "posted": "Posted 3 Days Ago",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Manager---Strategic-Sales_JR103459"
+        },
+        {
+          "title": "Lead - Sales Strategy & Operations ( Location - Mumbai )",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "unknown",
+          "posted": "Posted 3 Days Ago",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Lead---Sales-Strategy---Operations---Location---Mumbai--_JR102911"
+        },
+        {
+          "title": "Account Manager - Strategic Sales",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "unknown",
+          "posted": "Posted 4 Days Ago",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Executive---Strategic-Sales_JR103030"
+        },
+        {
+          "title": "Sales Development Representative",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "unknown",
+          "posted": "Posted 5 Days Ago",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Sales-Development-Representative_JR103474"
+        },
+        {
+          "title": "Sales Development Representative (SDR)",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "unknown",
+          "posted": "Posted 6 Days Ago",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Sales-Development-Representative--SDR-_JR103465"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Attentive.ai",
+      "atsType": "keka",
+      "atsSlug": "attentiveos.keka.com",
+      "rawJobs": 22,
+      "roleRelevant": 17,
+      "strictIndiaEligible": 13,
+      "noRestrictionRemote": 4,
+      "freshActive": 0,
+      "strictByLocation": {
+        "india_onsite_verified": 13
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "watch_candidate",
+      "sampleStrictJobs": [
+        {
+          "title": "Product Manager",
+          "location": "Noida",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "unknown",
+          "posted": "",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/130511"
+        },
+        {
+          "title": "Associate Product Manager",
+          "location": "Noida",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "unknown",
+          "posted": "",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/134457"
+        },
+        {
+          "title": "Sales Development Representative",
+          "location": "Noida",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "unknown",
+          "posted": "",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/138041"
+        },
+        {
+          "title": "Research Engineer-II",
+          "location": "Noida",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "unknown",
+          "posted": "",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/88810"
+        },
+        {
+          "title": "Devops Engineer",
+          "location": "Noida",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "unknown",
+          "posted": "",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/131592"
+        },
+        {
+          "title": "Visual Design Intern",
+          "location": "Noida",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "unknown",
+          "posted": "",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/144399"
+        },
+        {
+          "title": "Senior BIM Engineer – Mechanical",
+          "location": "Noida",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "unknown",
+          "posted": "",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/138592"
+        },
+        {
+          "title": "BIM Engineer – Mechanical",
+          "location": "Noida",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "unknown",
+          "posted": "",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/138596"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [
+        {
+          "title": "Account Executive",
+          "location": "Remote",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/129707"
+        },
+        {
+          "title": "Forward Deployed Engineers (Construction)",
+          "location": "Remote",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/130016"
+        },
+        {
+          "title": "Customer Support Executive",
+          "location": "Remote",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/139538"
+        },
+        {
+          "title": "Enterprise Account Manager",
+          "location": "Remote",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/105579"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "company": "SigNoz",
+      "atsType": "ashby",
+      "atsSlug": "SigNoz",
+      "rawJobs": 12,
+      "roleRelevant": 12,
+      "strictIndiaEligible": 12,
+      "noRestrictionRemote": 0,
+      "freshActive": 2,
+      "strictByLocation": {
+        "india_onsite_verified": 10,
+        "india_remote_verified": 2
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "watch_candidate",
+      "sampleStrictJobs": [
+        {
+          "title": "ex-Founders",
+          "location": "India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2025-11-20",
+          "url": "https://jobs.ashbyhq.com/SigNoz/2bccaba8-4b24-48c1-8c4a-cd97854a5dcd"
+        },
+        {
+          "title": "Exceptional Engineer",
+          "location": "India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-21",
+          "url": "https://jobs.ashbyhq.com/SigNoz/3b07b93a-aa97-4a4e-8b12-7c9c3273cf8c"
+        },
+        {
+          "title": "Staff Backend Engineer - Platform",
+          "location": "India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-05-18",
+          "url": "https://jobs.ashbyhq.com/SigNoz/5ba2b181-0b62-49d9-b092-8e539ee1a7c7"
+        },
+        {
+          "title": "Sr Site Reliability Engineer",
+          "location": "India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-23",
+          "url": "https://jobs.ashbyhq.com/SigNoz/83d2c104-dde3-454d-bcc5-7cffdb816d55"
+        },
+        {
+          "title": "Sr Product Manager - IC",
+          "location": "India, [object Object], [object Object]",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-21",
+          "url": "https://jobs.ashbyhq.com/SigNoz/a41d80b2-389e-42c3-817e-feb7c3aa8fff"
+        },
+        {
+          "title": "Technical Support Engineer",
+          "location": "India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-02-23",
+          "url": "https://jobs.ashbyhq.com/SigNoz/c479d148-691d-4dc2-9201-bbeb21540a6a"
+        },
+        {
+          "title": "Staff Backend Engineer - Core",
+          "location": "India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-21",
+          "url": "https://jobs.ashbyhq.com/SigNoz/cad41ada-ef6b-4539-8f37-31666ea16ae7"
+        },
+        {
+          "title": "Sr Backend Engineer - AI",
+          "location": "India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "recent",
+          "posted": "2026-06-30",
+          "url": "https://jobs.ashbyhq.com/SigNoz/d8fd6b52-8499-4dad-9903-f231e39c996d"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Yugabyte",
+      "atsType": "greenhouse",
+      "atsSlug": "yugabyte",
+      "rawJobs": 23,
+      "roleRelevant": 12,
+      "strictIndiaEligible": 10,
+      "noRestrictionRemote": 0,
+      "freshActive": 1,
+      "strictByLocation": {
+        "india_remote_verified": 10
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "watch_candidate",
+      "sampleStrictJobs": [
+        {
+          "title": "Marketing Coordinator",
+          "location": "India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-05-04",
+          "url": "https://job-boards.greenhouse.io/yugabyte/jobs/4678583006"
+        },
+        {
+          "title": "Partner Account Executive",
+          "location": "India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-05-07",
+          "url": "https://job-boards.greenhouse.io/yugabyte/jobs/4668552006"
+        },
+        {
+          "title": "Senior Solutions Architect",
+          "location": "India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-05-20",
+          "url": "https://job-boards.greenhouse.io/yugabyte/jobs/4668541006"
+        },
+        {
+          "title": "Software Engineer",
+          "location": "India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-05-14",
+          "url": "https://job-boards.greenhouse.io/yugabyte/jobs/4596483006"
+        },
+        {
+          "title": "Sr. DevOps Engineer",
+          "location": "India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "recent",
+          "posted": "2026-07-02",
+          "url": "https://job-boards.greenhouse.io/yugabyte/jobs/4688005006"
+        },
+        {
+          "title": "Sr Software Engineer",
+          "location": "India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-05-05",
+          "url": "https://job-boards.greenhouse.io/yugabyte/jobs/4679058006"
+        },
+        {
+          "title": "Sr Software Engineer",
+          "location": "India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-06-02",
+          "url": "https://job-boards.greenhouse.io/yugabyte/jobs/4668680006"
+        },
+        {
+          "title": "Staff Engineer",
+          "location": "India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-05-05",
+          "url": "https://job-boards.greenhouse.io/yugabyte/jobs/4651617006"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Notion",
+      "atsType": "ashby",
+      "atsSlug": "notion",
+      "rawJobs": 148,
+      "roleRelevant": 2,
+      "strictIndiaEligible": 2,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {
+        "india_onsite_verified": 2
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "ranking_review",
+      "sampleStrictJobs": [
+        {
+          "title": "Software Engineer, Infrastructure",
+          "location": "Hyderabad, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-06-04",
+          "url": "https://jobs.ashbyhq.com/notion/42f18ccd-c4c8-4a85-8c1f-de12c575fe87"
+        },
+        {
+          "title": "Software Engineer, Developer Experience",
+          "location": "Hyderabad, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-24",
+          "url": "https://jobs.ashbyhq.com/notion/49bdf081-6e20-4323-8c73-6d6b19544ff5"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Temporal",
+      "atsType": "greenhouse",
+      "atsSlug": "temporaltechnologies",
+      "rawJobs": 54,
+      "roleRelevant": 40,
+      "strictIndiaEligible": 1,
+      "noRestrictionRemote": 0,
+      "freshActive": 1,
+      "strictByLocation": {
+        "india_onsite_verified": 1
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "ranking_review",
+      "sampleStrictJobs": [
+        {
+          "title": "Events & Field Marketing Manager - India",
+          "location": "India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "recent",
+          "posted": "2026-07-02",
+          "url": "https://job-boards.greenhouse.io/temporaltechnologies/jobs/5177991007"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Apna",
+      "atsType": "workable",
+      "atsSlug": "apna",
+      "rawJobs": 3,
+      "roleRelevant": 1,
+      "strictIndiaEligible": 1,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {
+        "india_onsite_verified": 1
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "ranking_review",
+      "sampleStrictJobs": [
+        {
+          "title": "Inside Sales Associate",
+          "location": "India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "unknown",
+          "posted": "",
+          "url": "https://apply.workable.com/apna/j/85602B8CEC"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Grafana Labs",
+      "atsType": "greenhouse",
+      "atsSlug": "grafanalabs",
+      "rawJobs": 107,
+      "roleRelevant": 45,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "LangChain",
+      "atsType": "ashby",
+      "atsSlug": "langchain",
+      "rawJobs": 102,
+      "roleRelevant": 6,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Baseten",
+      "atsType": "ashby",
+      "atsSlug": "baseten",
+      "rawJobs": 68,
+      "roleRelevant": 0,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Vercel",
+      "atsType": "greenhouse",
+      "atsSlug": "vercel",
+      "rawJobs": 64,
+      "roleRelevant": 3,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "1Password",
+      "atsType": "ashby",
+      "atsSlug": "1password",
+      "rawJobs": 62,
+      "roleRelevant": 9,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Supabase",
+      "atsType": "ashby",
+      "atsSlug": "supabase",
+      "rawJobs": 50,
+      "roleRelevant": 41,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 31,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [
+        {
+          "title": "Customer Solution Architect (AMER)",
+          "location": "Remote",
+          "url": "https://jobs.ashbyhq.com/supabase/d5573afa-636c-4219-832f-386f498243bf"
+        },
+        {
+          "title": "Support Engineer (AMER)",
+          "location": "Remote",
+          "url": "https://jobs.ashbyhq.com/supabase/e4e3ccb7-7b7d-42a2-be0f-26cbb5ae4abd"
+        },
+        {
+          "title": "Multigres Engineer",
+          "location": "Remote",
+          "url": "https://jobs.ashbyhq.com/supabase/2e718684-4f75-4a99-8d6b-3b6bd44e4228"
+        },
+        {
+          "title": "Postgres Engineer",
+          "location": "Remote",
+          "url": "https://jobs.ashbyhq.com/supabase/c16bd707-29f2-46fb-8409-7270ff00978b"
+        },
+        {
+          "title": "Multigres Deployment Engineer",
+          "location": "Remote",
+          "url": "https://jobs.ashbyhq.com/supabase/f035bda1-b5d3-4c5b-8736-b9c335fe1c3b"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "company": "Sentry",
+      "atsType": "ashby",
+      "atsSlug": "sentry",
+      "rawJobs": 47,
+      "roleRelevant": 1,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Docker",
+      "atsType": "ashby",
+      "atsSlug": "docker",
+      "rawJobs": 45,
+      "roleRelevant": 44,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 3,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [
+        {
+          "title": "ML Engineer",
+          "location": "Palo Alto, CA, [object Object]",
+          "url": "https://jobs.ashbyhq.com/docker/29af4c7f-6c9b-4bb4-a5fa-4950fa292be4"
+        },
+        {
+          "title": "Senior Business Development Representative",
+          "location": "England, [object Object], [object Object], [object Object], [object Object], [object Object]",
+          "url": "https://jobs.ashbyhq.com/docker/7f225e54-75fb-4d6b-83d0-4e18fe44e669"
+        },
+        {
+          "title": "Staff ML Engineer",
+          "location": "Palo Alto, CA, [object Object]",
+          "url": "https://jobs.ashbyhq.com/docker/fcbea485-42fe-459a-b016-509686e6c7be"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "company": "Render",
+      "atsType": "ashby",
+      "atsSlug": "render",
+      "rawJobs": 23,
+      "roleRelevant": 0,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Regrello",
+      "atsType": "lever",
+      "atsSlug": "regrello",
+      "rawJobs": 14,
+      "roleRelevant": 5,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Oyster",
+      "atsType": "ashby",
+      "atsSlug": "oyster",
+      "rawJobs": 13,
+      "roleRelevant": 11,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 3,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [
+        {
+          "title": "Oyster Talent Community Sign Up",
+          "location": "Any Location",
+          "url": "https://jobs.ashbyhq.com/oyster/9069b5af-0e3e-412c-b665-41c0fc4aef44"
+        },
+        {
+          "title": "Senior Director, Data Platform and AI",
+          "location": "Any Location",
+          "url": "https://jobs.ashbyhq.com/oyster/a9b4d7d3-cbea-4cd1-9a75-4f30fd395e0b"
+        },
+        {
+          "title": "Director, Demand Generation & Growth Marketing",
+          "location": "Any Location",
+          "url": "https://jobs.ashbyhq.com/oyster/f2298341-d0ed-4cd0-9e62-6173a2446bad"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "company": "Sourcegraph",
+      "atsType": "greenhouse",
+      "atsSlug": "sourcegraph91",
+      "rawJobs": 6,
+      "roleRelevant": 5,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 5,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [
+        {
+          "title": "Engineering Manager - Code Plane [M3]",
+          "location": "Remote",
+          "url": "https://job-boards.greenhouse.io/sourcegraph91/jobs/5996694004"
+        },
+        {
+          "title": "Field Engineer [IC4]",
+          "location": "Remote",
+          "url": "https://job-boards.greenhouse.io/sourcegraph91/jobs/5996434004"
+        },
+        {
+          "title": "Join our Talent Community to learn about future job opportunities!",
+          "location": "Remote",
+          "url": "https://job-boards.greenhouse.io/sourcegraph91/jobs/4621149004"
+        },
+        {
+          "title": "Regional Sales Director [M4]",
+          "location": "Remote",
+          "url": "https://job-boards.greenhouse.io/sourcegraph91/jobs/6007967004"
+        },
+        {
+          "title": "Security Engineer [IC3]",
+          "location": "Remote",
+          "url": "https://job-boards.greenhouse.io/sourcegraph91/jobs/6007621004"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "company": "Twingate",
+      "atsType": "lever",
+      "atsSlug": "twingate",
+      "rawJobs": 4,
+      "roleRelevant": 3,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 2,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [
+        {
+          "title": "Create your own role",
+          "location": "Remote",
+          "url": "https://jobs.lever.co/twingate/c3f15f73-5725-4032-9e0b-bf8bf845f991"
+        },
+        {
+          "title": "Senior DevOps Engineer",
+          "location": "Remote",
+          "url": "https://jobs.lever.co/twingate/6c685d70-e482-439f-b38c-2ee386245064"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "company": "Pinecone",
+      "atsType": "ashby",
+      "atsSlug": "pinecone",
+      "rawJobs": 3,
+      "roleRelevant": 2,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Netlify",
+      "atsType": "greenhouse",
+      "atsSlug": "netlify",
+      "rawJobs": 2,
+      "roleRelevant": 1,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 1,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [
+        {
+          "title": "Your Chance to Join Our Talent Community!",
+          "location": "Remote",
+          "url": "https://job-boards.greenhouse.io/netlify/jobs/4224129002"
+        }
+      ],
+      "error": ""
+    }
+  ]
+}

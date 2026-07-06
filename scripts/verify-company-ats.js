@@ -13,6 +13,7 @@ const {
   companyNameKey,
   companyKey,
   loadAllCandidateCompanies,
+  loadStartupLeadCompanies,
 } = require("./lib/companySeeds");
 
 const LIMIT = Number(process.env.COMPANY_LIMIT || 25);
@@ -86,6 +87,9 @@ function comparableSlug(value = "") {
 
 function isLikelySameCompany(company, candidate) {
   if (candidate.evidence === "current registry entry") return true;
+  if (candidate.atsType === "keka" && /\.keka\.com/i.test(candidate.evidence || "")) {
+    return true;
+  }
 
   const companySlug = comparableSlug(company.name);
   const atsSlug = comparableSlug(candidate.atsSlug);
@@ -201,6 +205,10 @@ function detectAtsFromHtml(html = "") {
       atsType: "workday",
       regex: /https?:\/\/([^/\s"']*myworkdayjobs\.com)\/([^/\s"'?#]+)/gi,
     },
+    {
+      atsType: "keka",
+      regex: /https?:\/\/([^/\s"']+\.keka\.com)\/careers\/jobdetails\/\d+/gi,
+    },
   ];
 
   for (const pattern of patterns) {
@@ -210,6 +218,8 @@ function detectAtsFromHtml(html = "") {
         const tenant = host.split(".")[0];
         const site = decodeURIComponent(match[2]);
         addCandidate(candidates, pattern.atsType, `${host}|${tenant}|${site}`, match[0]);
+      } else if (pattern.atsType === "keka") {
+        addCandidate(candidates, pattern.atsType, decodeURIComponent(match[1]), match[0]);
       } else {
         addCandidate(candidates, pattern.atsType, decodeURIComponent(match[1]), match[0]);
       }
@@ -246,7 +256,7 @@ function parseWorkdayBoard(atsSlug = "") {
   }
 }
 
-async function validateCandidate(candidate) {
+async function validateCandidate(candidate, company = {}) {
   try {
     if (candidate.atsType === "greenhouse") {
       const res = await fetchWithTimeout(
@@ -314,6 +324,36 @@ async function validateCandidate(candidate) {
       return { ...candidate, works: true, jobs: postings.length };
     }
 
+    if (candidate.atsType === "keka") {
+      const host = String(candidate.atsSlug || "")
+        .replace(/^https?:\/\//, "")
+        .replace(/\/.*$/, "");
+      if (!host.endsWith(".keka.com")) return { ...candidate, works: false, jobs: 0 };
+      const res = await fetchWithTimeout(`https://${host}/careers`);
+      let html = res.ok ? await res.text() : "";
+
+      if (!html && company.careersUrl) {
+        const fallbackRes = await fetchWithTimeout(company.careersUrl);
+        if (fallbackRes.ok) html = await fallbackRes.text();
+      }
+
+      let jobs = new Set(
+        [...html.matchAll(/https?:\/\/[^"'\s<>]+\.keka\.com\/careers\/jobdetails\/(\d+)/gi)]
+          .map((match) => match[1]),
+      );
+
+      if (jobs.size === 0 && company.careersUrl) {
+        const fallbackRes = await fetchWithTimeout(company.careersUrl);
+        const fallbackHtml = fallbackRes.ok ? await fallbackRes.text() : "";
+        jobs = new Set(
+          [...fallbackHtml.matchAll(/https?:\/\/[^"'\s<>]+\.keka\.com\/careers\/jobdetails\/(\d+)/gi)]
+            .map((match) => match[1]),
+        );
+      }
+
+      return { ...candidate, works: jobs.size > 0, jobs: jobs.size };
+    }
+
     if (candidate.atsType === "workday") {
       const board = parseWorkdayBoard(candidate.atsSlug);
       if (!board) return { ...candidate, works: false, jobs: 0 };
@@ -343,12 +383,18 @@ async function validateCandidate(candidate) {
 function selectCompanies() {
   const includeRepoAts = process.env.INCLUDE_REPO_ATS !== "0";
   const seedCandidates = loadAllCandidateCompanies({ includeRepoAts });
+  const startupLeadCandidates = loadStartupLeadCompanies();
   const promotionStatusByName = loadPromotionStatusByName();
   const merged = [];
   const seen = new Set();
   const seenNames = new Set();
 
-  for (const company of [...PRODUCT_COMPANY_WATCHLIST, ...seedCandidates]) {
+  const inputCompanies =
+    SOURCE === "startup_leads"
+      ? startupLeadCandidates
+      : [...PRODUCT_COMPANY_WATCHLIST, ...seedCandidates];
+
+  for (const company of inputCompanies) {
     const key = companyKey(company);
     const nameKey = companyNameKey(company);
     if (!key || seen.has(key) || seenNames.has(nameKey)) continue;
@@ -373,6 +419,7 @@ function selectCompanies() {
       return promotedStatus === SOURCE.replace("promotion_", "");
     }
     if (SOURCE === "seeds") return company.seedSource && company.seedSource !== "repo-company-registry";
+    if (SOURCE === "startup_leads") return company.seedSource === "startup-lead-radar";
     if (SOURCE === "repo_ats") return company.seedSource === "repo-company-registry";
     if (SOURCE === "candidates") return company.registryStatus === "candidate";
     return company.registryStatus === "candidate" || company.registryStatus === "watch";
@@ -408,7 +455,7 @@ async function verifyCompany(company) {
 
   const validated = [];
   for (const candidate of merged.values()) {
-    validated.push(await validateCandidate(candidate));
+    validated.push(await validateCandidate(candidate, company));
     await sleep(150);
   }
 

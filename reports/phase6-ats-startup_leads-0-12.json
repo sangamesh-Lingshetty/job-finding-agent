@@ -1,0 +1,264 @@
+{
+  "generatedAt": "2026-07-06T17:41:55.546Z",
+  "source": "startup_leads",
+  "offset": 0,
+  "limit": 12,
+  "results": [
+    {
+      "company": {
+        "name": "Multiplier",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.usemultiplier.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "multiplier"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "GreyLabs AI",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.greylabs.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "greylabs-ai"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Attentive.ai",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.attentive.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "attentive-ai"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "keka",
+          "evidence": ".keka.com/careers"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "keka",
+          "atsSlug": "attentiveos.keka.com",
+          "evidence": "https://attentiveos.keka.com/careers/jobdetails/129707",
+          "works": true,
+          "jobs": 22
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "SuperK",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.superk.in/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "superk"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Procol",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.procol.io/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "procol"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Dodo Payments",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://dodopayments.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "dodo-payments"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Regrello",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.regrello.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "regrello"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "lever",
+          "evidence": "lever.co"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "lever",
+          "atsSlug": "regrello",
+          "evidence": "jobs.lever.co/regrello",
+          "works": true,
+          "jobs": 14
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Sprinto",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://sprinto.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "sprinto"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Metaforms AI",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.metaforms.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "metaforms-ai"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Coulomb AI",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.coulomb.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "coulomb-ai"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Raven",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.ravenapp.dev/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "raven"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": [],
+      "error": "fetch failed"
+    },
+    {
+      "company": {
+        "name": "Noora Health",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.noorahealth.org/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "noora-health"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "greenhouse",
+          "evidence": "greenhouse.io"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "noorahealth",
+          "evidence": "boards-api.greenhouse.io/v1/boards/noorahealth",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "generatedAt": "2026-07-06T17:40:57.183Z",
+  "source": "startup_leads",
+  "offset": 0,
+  "limit": 3,
+  "results": [
+    {
+      "company": {
+        "name": "Multiplier",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.usemultiplier.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "multiplier"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "GreyLabs AI",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.greylabs.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "greylabs-ai"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Attentive.ai",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.attentive.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "attentive-ai"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "keka",
+          "evidence": ".keka.com/careers"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "keka",
+          "atsSlug": "attentiveos.keka.com",
+          "evidence": "https://attentiveos.keka.com/careers/jobdetails/129707",
+          "works": true,
+          "jobs": 22
+        }
+      ]
+    }
+  ]
+}

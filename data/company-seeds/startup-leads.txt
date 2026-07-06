@@ -1,0 +1,126 @@
+# Format:
+# Company | careers/company URL | sources | signals | notes
+#
+# These are untrusted actively-hiring startup leads. They are NOT live sources.
+# A lead must pass ATS discovery + India/fresh-role proof before being promoted
+# into ProductCompanyRadar.
+
+# Sankalp/X India hiring thread leads
+Multiplier | https://www.usemultiplier.com/careers | x-hiring-thread,nextdoor-notes | india,remote-friendly,saas,hrtech | global workforce and payroll platform
+GreyLabs AI | https://www.greylabs.ai/careers | x-hiring-thread | india,ai,fintech,early-startup | speech analytics for BFSI
+Attentive.ai | https://www.attentive.ai/careers | x-hiring-thread | india,ai,saas | AI construction takeoffs
+SuperK | https://www.superk.in/careers | x-hiring-thread | india,operations,startup | small-town supermarket franchise platform
+Procol | https://www.procol.io/careers | x-hiring-thread | india,saas,procurement | AI procurement software
+Dodo Payments | https://dodopayments.com/careers | x-hiring-thread | india,fintech,remote-possible | global payments and billing
+Regrello | https://www.regrello.com/careers | x-hiring-thread | india,saas,supply-chain | supply chain workflow automation
+Sprinto | https://sprinto.com/careers/ | x-hiring-thread,nextdoor-notes | india,saas,security,actively-hiring | GRC compliance platform
+Metaforms AI | https://www.metaforms.ai/careers | x-hiring-thread | india,ai,saas | AI forms and workflow startup
+
+# YC / startup-job-board leads with India or startup signal
+Coulomb AI | https://www.coulomb.ai/careers | yc-jobs | india,bengaluru,ai,hardware,actively-hiring | YC company with Bengaluru job signal
+Raven | https://www.ravenapp.dev/careers | yc-jobs | india,bengaluru,ai,backend,actively-hiring | YC company with Bengaluru backend/AI job signal
+Noora Health | https://www.noorahealth.org/careers | yc-jobs | india,bengaluru,healthtech,actively-hiring | YC company with Bengaluru engineering signal
+Clueso | https://www.clueso.io/careers | yc-company | india,bengaluru,ai,saas | YC W23, India operations signal
+Yugabyte | https://www.yugabyte.com/careers/ | nextdoor-notes | india,remote,devtools,database,actively-hiring | NextDoor notes show Remote India roles
+
+# Wellfound / startup discovery leads
+GreedyGame | https://greedygame.com/careers/ | wellfound-trending | india,startup,growth | Wellfound trending startup signal
+RxGPT | https://rxgpt.ai/careers | wellfound-trending | ai,healthtech,growing-fast | Wellfound growing-fast signal
+Juniper Square | https://www.junipersquare.com/careers | wellfound-trending | startup,growing-fast,top-investors | Wellfound trending, verify India eligibility
+
+# NextDoor/company map startup leads
+BrowserStack | https://www.browserstack.com/careers | nextdoor-notes,known-india-product | india,bengaluru,saas,actively-hiring | known India product company
+Chargebee | https://www.chargebee.com/careers/ | nextdoor-notes,known-india-product | india,saas,billing | India SaaS, needs ATS proof
+ClickUp | https://clickup.com/careers | nextdoor-notes | remote-friendly,saas,productivity | verify India remote eligibility
+Celonis | https://www.celonis.com/careers/ | nextdoor-notes | saas,enterprise,india-possible | verify India jobs
+Postman | https://www.postman.com/company/careers/ | nextdoor-notes,known-india-product | india,bengaluru,devtools,actively-hiring | approved radar candidate
+Notion | https://www.notion.com/careers | nextdoor-notes | india,hyderabad,productivity | approved radar candidate
+Vercel | https://vercel.com/careers | nextdoor-notes,x-hiring-thread | remote-friendly,devtools,frontend | verify India eligibility
+Sarvam AI | https://www.sarvam.ai/careers | nextdoor-notes,known-india-ai | india,bengaluru,ai,actively-hiring | India AI company with Ashby signal
+Zeta | https://www.zeta.tech/careers/ | nextdoor-notes | india,fintech,saas | verify ATS and fresh roles
+Observe.AI | https://www.observe.ai/careers | nextdoor-notes,known-india-product | india,ai,saas | India AI SaaS lead
+Yellow.ai | https://yellow.ai/careers/ | nextdoor-notes,known-india-product | india,ai,saas | India AI SaaS lead
+Testsigma | https://testsigma.com/careers | nextdoor-notes,india-saas | india,qa,devtools | India devtools/testing startup
+Slice | https://www.sliceit.com/careers | nextdoor-notes | india,fintech,startup | verify fresh startup jobs
+Headout | https://www.headout.com/careers/ | nextdoor-notes | india,bengaluru,consumer,startup | verify engineering roles
+Navi | https://navi.com/careers | nextdoor-notes | india,fintech,startup | verify fresh roles
+Rapido | https://www.rapido.bike/Careers | nextdoor-notes | india,consumer,startup | verify ATS and roles
+Juspay | https://juspay.in/careers | nextdoor-notes | india,fintech,engineering | verify active roles
+Moneyview | https://moneyview.in/careers | nextdoor-notes | india,fintech,startup | verify active roles
+Truewind | https://www.truewind.ai/careers | nextdoor-notes | ai,saas,startup | verify India eligibility
+Novu | https://novu.co/careers | nextdoor-notes | devtools,remote-friendly,startup | verify India eligibility
+
+# Global remote / devtools / AI leads that may hire India-eligible talent.
+# These are lead signals only; do not send jobs until ATS + India eligibility proves out.
+Tailscale | https://tailscale.com/careers | global-remote-leads,devtools | remote-friendly,devtools,security | verify India eligibility and fresh engineering roles
+Mattermost | https://mattermost.com/careers/ | global-remote-leads,devtools | remote-friendly,devtools,saas | verify India eligibility and fresh engineering roles
+Sourcegraph | https://sourcegraph.com/jobs | global-remote-leads,devtools | remote-friendly,devtools,ai | verify India eligibility and fresh engineering roles
+Grafana Labs | https://grafana.com/about/careers/ | global-remote-leads,devtools | remote-friendly,devtools,infra | verify India eligibility and fresh engineering roles
+Sentry | https://sentry.io/careers/ | global-remote-leads,devtools | remote-friendly,devtools,infra | verify India eligibility and fresh engineering roles
+PostHog | https://posthog.com/careers | global-remote-leads,devtools | remote-friendly,devtools,saas | verify India eligibility and fresh engineering roles
+Airbyte | https://airbyte.com/careers | global-remote-leads,devtools | remote-friendly,devtools,data | verify India eligibility and fresh engineering roles
+Temporal | https://temporal.io/careers | global-remote-leads,devtools | remote-friendly,devtools,infra | verify India eligibility and fresh engineering roles
+Pulumi | https://www.pulumi.com/careers/ | global-remote-leads,devtools | remote-friendly,devtools,infra | verify India eligibility and fresh engineering roles
+ClickHouse | https://clickhouse.com/company/careers | global-remote-leads,devtools | remote-friendly,devtools,data | verify India eligibility and fresh engineering roles
+Neon | https://neon.com/careers | global-remote-leads,devtools | remote-friendly,devtools,data | verify India eligibility and fresh engineering roles
+Clerk | https://clerk.com/careers | global-remote-leads,devtools | remote-friendly,devtools,frontend | verify India eligibility and fresh engineering roles
+Resend | https://resend.com/careers | global-remote-leads,devtools | remote-friendly,devtools,saas | verify India eligibility and fresh engineering roles
+Docker | https://www.docker.com/career-openings/ | global-remote-leads,devtools | remote-friendly,devtools,infra | verify India eligibility and fresh engineering roles
+Snyk | https://snyk.io/careers/ | global-remote-leads,security | remote-friendly,security,devtools | verify India eligibility and fresh engineering roles
+1Password | https://1password.com/careers | global-remote-leads,security | remote-friendly,security,saas | verify India eligibility and fresh engineering roles
+Bitwarden | https://bitwarden.com/careers/ | global-remote-leads,security | remote-friendly,security,saas | verify India eligibility and fresh engineering roles
+Zapier | https://zapier.com/jobs | global-remote-leads,saas | remote-friendly,saas,automation | verify India eligibility and fresh engineering roles
+Automattic | https://automattic.com/work-with-us/ | global-remote-leads,saas | remote-friendly,saas,engineering | verify India eligibility and fresh engineering roles
+Deel | https://www.deel.com/careers/ | global-remote-leads,hrtech | remote-friendly,saas,sales,engineering | verify India eligibility and fresh roles
+Remote | https://remote.com/jobs | global-remote-leads,hrtech | remote-friendly,saas,sales,engineering | verify India eligibility and fresh roles
+Oyster | https://www.oysterhr.com/careers | global-remote-leads,hrtech | remote-friendly,saas,sales,engineering | verify India eligibility and fresh roles
+Supabase | https://supabase.com/careers | global-remote-leads,devtools | remote-friendly,devtools,backend | verify India eligibility and fresh engineering roles
+Netlify | https://www.netlify.com/careers/ | global-remote-leads,devtools | remote-friendly,devtools,frontend | verify India eligibility and fresh engineering roles
+Render | https://render.com/careers | global-remote-leads,devtools | remote-friendly,devtools,infra | verify India eligibility and fresh engineering roles
+Railway | https://railway.com/careers | global-remote-leads,devtools | remote-friendly,devtools,infra | verify India eligibility and fresh engineering roles
+Twingate | https://www.twingate.com/careers | global-remote-leads,security | remote-friendly,security,devtools | verify India eligibility and fresh engineering roles
+Chainguard | https://www.chainguard.dev/careers | global-remote-leads,security | remote-friendly,security,devtools | verify India eligibility and fresh engineering roles
+Turso | https://turso.tech/careers | global-remote-leads,devtools | remote-friendly,devtools,data | verify India eligibility and fresh engineering roles
+Qdrant | https://qdrant.tech/careers/ | global-remote-leads,ai | remote-friendly,ai,data,devtools | verify India eligibility and fresh engineering roles
+Weaviate | https://weaviate.io/company/careers | global-remote-leads,ai | remote-friendly,ai,data,devtools | verify India eligibility and fresh engineering roles
+Pinecone | https://www.pinecone.io/careers/ | global-remote-leads,ai | remote-friendly,ai,data,devtools | verify India eligibility and fresh engineering roles
+Modal | https://modal.com/careers | global-remote-leads,ai | remote-friendly,ai,infra | verify India eligibility and fresh engineering roles
+Replicate | https://replicate.com/careers | global-remote-leads,ai | remote-friendly,ai,infra | verify India eligibility and fresh engineering roles
+Baseten | https://www.baseten.co/careers | global-remote-leads,ai | remote-friendly,ai,infra | verify India eligibility and fresh engineering roles
+LangChain | https://www.langchain.com/careers | global-remote-leads,ai | remote-friendly,ai,devtools | verify India eligibility and fresh engineering roles
+
+# India startup/product expansion leads from the existing thesis:
+# Bengaluru/India product companies, AI, devtools, fintech, SaaS, consumer.
+SigNoz | https://signoz.io/careers/ | india-startup-expansion,devtools | india,remote-friendly,devtools,actively-hiring | verify fresh India/open-source roles
+Last9 | https://last9.io/careers/ | india-startup-expansion,devtools | india,remote-friendly,devtools,infra | verify fresh India engineering roles
+Devtron | https://devtron.ai/careers/ | india-startup-expansion,devtools | india,devtools,infra | verify fresh India engineering roles
+Middleware | https://middleware.io/careers | india-startup-expansion,devtools | india,devtools,infra | verify fresh India engineering roles
+Facets.cloud | https://facets.cloud/careers/ | india-startup-expansion,devtools | india,devtools,infra | verify fresh India engineering roles
+LambdaTest | https://www.lambdatest.com/career | india-startup-expansion,devtools | india,devtools,qa,actively-hiring | verify fresh India engineering and sales roles
+Hevo Data | https://hevodata.com/careers/ | india-startup-expansion,data | india,saas,data | verify fresh India engineering roles
+Rocketlane | https://www.rocketlane.com/careers | india-startup-expansion,saas | india,saas,actively-hiring | verify fresh India engineering and GTM roles
+SurveySparrow | https://surveysparrow.com/careers/ | india-startup-expansion,saas | india,saas,sales,marketing | verify fresh India roles
+Scrut Automation | https://www.scrut.io/careers | india-startup-expansion,security | india,saas,security | verify fresh India engineering and GTM roles
+Hiver | https://hiverhq.com/careers | india-startup-expansion,saas | india,saas,sales,engineering | verify fresh India roles
+Vymo | https://vymo.com/careers/ | india-startup-expansion,saas | india,saas,sales,engineering | verify fresh India roles
+BiteSpeed | https://www.bitespeed.co/careers | india-startup-expansion,saas | india,saas,startup | verify fresh India roles
+Factors.ai | https://www.factors.ai/careers | india-startup-expansion,saas | india,saas,marketing-tech | verify fresh India roles
+Zeda.io | https://zeda.io/careers/ | india-startup-expansion,saas | india,saas,product | verify fresh India roles
+Open Financial Technologies | https://open.money/careers | india-startup-expansion,fintech | india,fintech,engineering | verify fresh India roles
+Setu | https://setu.co/careers | india-startup-expansion,fintech | india,fintech,engineering | verify fresh India roles
+HyperVerge | https://hyperverge.co/careers/ | india-startup-expansion,ai | india,ai,fintech | verify fresh India roles
+Signzy | https://www.signzy.com/careers/ | india-startup-expansion,fintech | india,fintech,ai | verify fresh India roles
+M2P Fintech | https://m2pfintech.com/careers/ | india-startup-expansion,fintech | india,fintech,engineering | verify fresh India roles
+FamPay | https://fampay.in/careers | india-startup-expansion,fintech | india,fintech,startup | verify fresh India roles
+Plum | https://www.plumhq.com/careers | india-startup-expansion,fintech | india,fintech,healthtech | verify fresh India roles
+Loop Health | https://www.loophealth.com/careers | india-startup-expansion,healthtech | india,healthtech,startup | verify fresh India roles
+Eka Care | https://www.eka.care/careers | india-startup-expansion,healthtech | india,healthtech,startup | verify fresh India roles
+CloudSEK | https://www.cloudsek.com/careers | india-startup-expansion,security | india,security,ai | verify fresh India roles
+Appknox | https://www.appknox.com/careers | india-startup-expansion,security | india,security,devtools | verify fresh India roles
+Krutrim | https://olakrutrim.com/careers | india-startup-expansion,ai | india,ai,bengaluru | verify fresh India AI roles
+Murf AI | https://murf.ai/careers | india-startup-expansion,ai | india,ai,saas | verify fresh India roles
+Zepto | https://www.zeptonow.com/careers | india-startup-expansion,consumer | india,bengaluru,startup,actively-hiring | verify fresh India engineering and business roles
+Porter | https://porter.in/careers | india-startup-expansion,consumer | india,bengaluru,startup | verify fresh India roles
+Apna | https://apna.co/careers | india-startup-expansion,consumer | india,startup,marketplace | verify fresh India roles
+ShareChat | https://sharechat.com/careers | india-startup-expansion,consumer | india,bengaluru,startup | verify fresh India roles
+Pocket FM | https://www.pocketfm.com/careers | india-startup-expansion,consumer | india,bengaluru,startup | verify fresh India roles

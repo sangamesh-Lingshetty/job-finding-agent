@@ -1,0 +1,329 @@
+{
+  "generatedAt": "2026-07-06T18:41:21.650Z",
+  "source": "startup_leads",
+  "offset": 90,
+  "limit": 20,
+  "results": [
+    {
+      "company": {
+        "name": "HyperVerge",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://hyperverge.co/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "hyperverge"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Signzy",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.signzy.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "signzy"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "keka",
+          "evidence": ".keka.com/careers"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "M2P Fintech",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://m2pfintech.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "m2p-fintech"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "FamPay",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://fampay.in/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "fampay"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Plum",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.plumhq.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "plum"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Loop Health",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.loophealth.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "loop-health"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "keka",
+          "evidence": ".keka.com/careers"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Eka Care",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.eka.care/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "eka-care"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "CloudSEK",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.cloudsek.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "cloudsek"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "greenhouse",
+          "evidence": "greenhouse.io"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Appknox",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.appknox.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "appknox"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Krutrim",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://olakrutrim.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "krutrim"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Murf AI",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://murf.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "murf-ai"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Zepto",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.zeptonow.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "zepto"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Porter",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://porter.in/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "porter"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "darwinbox",
+          "evidence": "darwinbox."
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Apna",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://apna.co/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "apna"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "workable",
+          "evidence": "workable.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "workable",
+          "atsSlug": "apna",
+          "evidence": "apply.workable.com/apna",
+          "works": true,
+          "jobs": 10
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "ShareChat",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://sharechat.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "sharechat"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Pocket FM",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.pocketfm.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "pocket-fm"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    }
+  ]
+}

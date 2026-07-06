@@ -286,6 +286,74 @@ test("accepts explicit India hybrid jobs with a clear hybrid badge", () => {
   assert.equal(engine.isStrictIndiaCacheJob(job), true);
 });
 
+test("freshness separates source posted date from cache date", () => {
+  const oldPostedFreshCache = {
+    id: "old-posted-fresh-cache",
+    title: "Backend Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Build Node.js APIs.",
+    source: "Greenhouse",
+    url: "https://example.com/old-posted-fresh-cache",
+    posted: new Date(Date.now() - 45 * 86400000).toISOString(),
+    first_seen: new Date().toISOString(),
+    last_seen: new Date().toISOString(),
+    cached_at: new Date().toISOString(),
+  };
+
+  const freshness = engine.getFreshnessInfo(oldPostedFreshCache);
+
+  assert.equal(freshness.bucket, "archive");
+  assert.equal(engine.isCacheFreshnessEligible(oldPostedFreshCache), false);
+  assert.equal(engine.isPreviewFreshnessEligible(oldPostedFreshCache), false);
+  assert.equal(engine.isFreshActiveJob(oldPostedFreshCache), false);
+});
+
+test("cache may keep 8-30 day active jobs but preview and delivery hide them", () => {
+  const olderActive = {
+    id: "older-active",
+    title: "Backend Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Build Node.js APIs.",
+    source: "Ashby",
+    url: "https://example.com/older-active",
+    posted: new Date(Date.now() - 21 * 86400000).toISOString(),
+    first_seen: new Date(Date.now() - 2 * 86400000).toISOString(),
+    last_seen: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getFreshnessInfo(olderActive).bucket, "older");
+  assert.equal(engine.isCacheFreshnessEligible(olderActive), true);
+  assert.equal(engine.isPreviewFreshnessEligible(olderActive), false);
+  assert.equal(engine.isFreshActiveJob(olderActive), false);
+});
+
+test("jobs without posted date are fresh only when newly discovered", () => {
+  const newlyDiscovered = {
+    id: "newly-discovered",
+    title: "Backend Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Build Node.js APIs.",
+    source: "Lever",
+    url: "https://example.com/newly-discovered",
+    first_seen: new Date().toISOString(),
+    last_seen: new Date().toISOString(),
+  };
+  const unknownOld = {
+    ...newlyDiscovered,
+    id: "unknown-old",
+    url: "https://example.com/unknown-old",
+    first_seen: new Date(Date.now() - 2 * 86400000).toISOString(),
+  };
+
+  assert.equal(engine.getFreshnessInfo(newlyDiscovered).bucket, "newly_discovered");
+  assert.equal(engine.isPreviewFreshnessEligible(newlyDiscovered), true);
+  assert.equal(engine.getFreshnessInfo(unknownOld).bucket, "unknown_old");
+  assert.equal(engine.isPreviewFreshnessEligible(unknownOld), false);
+});
+
 test("Any experience users can see senior titles", () => {
   const anyExperienceIndiaUser = {
     ...juniorIndiaUser,

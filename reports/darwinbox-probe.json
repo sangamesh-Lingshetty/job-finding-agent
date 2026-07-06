@@ -1,0 +1,273 @@
+{
+  "generatedAt": "2026-07-06T18:16:46.670Z",
+  "tenants": [
+    {
+      "input": "rapido.darwinbox.in",
+      "base": "https://rapido.darwinbox.in",
+      "hits": [],
+      "rows": [
+        {
+          "url": "https://rapido.darwinbox.in/ms/candidate/careers",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1387,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Rapido</title> <meta property=\"og:title\" content=\"Rapido \" /> <meta property=\"twitter:title"
+        },
+        {
+          "url": "https://rapido.darwinbox.in/ms/candidate/careers/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1387,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Rapido</title> <meta property=\"og:title\" content=\"Rapido \" /> <meta property=\"twitter:title"
+        },
+        {
+          "url": "https://rapido.darwinbox.in/ms/candidate/careers/joblist",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1387,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Rapido</title> <meta property=\"og:title\" content=\"Rapido \" /> <meta property=\"twitter:title"
+        },
+        {
+          "url": "https://rapido.darwinbox.in/ms/candidate/careers/openings",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1387,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Rapido</title> <meta property=\"og:title\" content=\"Rapido \" /> <meta property=\"twitter:title"
+        },
+        {
+          "url": "https://rapido.darwinbox.in/ms/candidate/careers/list",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1387,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Rapido</title> <meta property=\"og:title\" content=\"Rapido \" /> <meta property=\"twitter:title"
+        },
+        {
+          "url": "https://rapido.darwinbox.in/ms/candidate/api/careers",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1387,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Rapido</title> <meta property=\"og:title\" content=\"Rapido \" /> <meta property=\"twitter:title"
+        },
+        {
+          "url": "https://rapido.darwinbox.in/ms/candidate/api/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1387,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Rapido</title> <meta property=\"og:title\" content=\"Rapido \" /> <meta property=\"twitter:title"
+        },
+        {
+          "url": "https://rapido.darwinbox.in/api/candidate/careers",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "bytes": 90379,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "https://challenges.cloudflare.com/turnstile/v0/api.js"
+          ],
+          "sample": "<!doctype html> <head> <meta charset=\"utf-8\"><script type=\"text/javascript\">(window.NREUM||(NREUM={})).init={privacy:{cookies_enabled:true},ajax:{deny_list:[\"bam.nr-data.net\"]},feature_flags:[\"soft_nav\"],distributed_trac"
+        },
+        {
+          "url": "https://rapido.darwinbox.in/api/candidate/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "bytes": 90379,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "https://challenges.cloudflare.com/turnstile/v0/api.js"
+          ],
+          "sample": "<!doctype html> <head> <meta charset=\"utf-8\"><script type=\"text/javascript\">(window.NREUM||(NREUM={})).init={privacy:{cookies_enabled:true},ajax:{deny_list:[\"bam.nr-data.net\"]},feature_flags:[\"soft_nav\"],distributed_trac"
+        },
+        {
+          "url": "https://rapido.darwinbox.in/candidate/careers",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "bytes": 90380,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "https://challenges.cloudflare.com/turnstile/v0/api.js"
+          ],
+          "sample": "<!doctype html> <head> <meta charset=\"utf-8\"><script type=\"text/javascript\">(window.NREUM||(NREUM={})).init={privacy:{cookies_enabled:true},ajax:{deny_list:[\"bam.nr-data.net\"]},feature_flags:[\"soft_nav\"],distributed_trac"
+        },
+        {
+          "url": "https://rapido.darwinbox.in/candidate/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "bytes": 90380,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "https://challenges.cloudflare.com/turnstile/v0/api.js"
+          ],
+          "sample": "<!doctype html> <head> <meta charset=\"utf-8\"><script type=\"text/javascript\">(window.NREUM||(NREUM={})).init={privacy:{cookies_enabled:true},ajax:{deny_list:[\"bam.nr-data.net\"]},feature_flags:[\"soft_nav\"],distributed_trac"
+        },
+        {
+          "url": "https://rapido.darwinbox.in/careers",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "bytes": 90381,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "https://challenges.cloudflare.com/turnstile/v0/api.js"
+          ],
+          "sample": "<!doctype html> <head> <meta charset=\"utf-8\"><script type=\"text/javascript\">(window.NREUM||(NREUM={})).init={privacy:{cookies_enabled:true},ajax:{deny_list:[\"bam.nr-data.net\"]},feature_flags:[\"soft_nav\"],distributed_trac"
+        },
+        {
+          "url": "https://rapido.darwinbox.in/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1385,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Rapido</title> <meta property=\"og:title\" content=\"Rapido \" /> <meta property=\"twitter:title"
+        }
+      ]
+    },
+    {
+      "input": "moneyview.darwinbox.in",
+      "base": "https://moneyview.darwinbox.in",
+      "hits": [],
+      "rows": [
+        {
+          "url": "https://moneyview.darwinbox.in/ms/candidate/careers",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1408,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Moneyview</title> <meta property=\"og:title\" content=\"Moneyview \" /> <meta property=\"twitter"
+        },
+        {
+          "url": "https://moneyview.darwinbox.in/ms/candidate/careers/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1408,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Moneyview</title> <meta property=\"og:title\" content=\"Moneyview \" /> <meta property=\"twitter"
+        },
+        {
+          "url": "https://moneyview.darwinbox.in/ms/candidate/careers/joblist",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1408,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Moneyview</title> <meta property=\"og:title\" content=\"Moneyview \" /> <meta property=\"twitter"
+        },
+        {
+          "url": "https://moneyview.darwinbox.in/ms/candidate/careers/openings",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1408,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Moneyview</title> <meta property=\"og:title\" content=\"Moneyview \" /> <meta property=\"twitter"
+        },
+        {
+          "url": "https://moneyview.darwinbox.in/ms/candidate/careers/list",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1408,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Moneyview</title> <meta property=\"og:title\" content=\"Moneyview \" /> <meta property=\"twitter"
+        },
+        {
+          "url": "https://moneyview.darwinbox.in/ms/candidate/api/careers",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1408,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Moneyview</title> <meta property=\"og:title\" content=\"Moneyview \" /> <meta property=\"twitter"
+        },
+        {
+          "url": "https://moneyview.darwinbox.in/ms/candidate/api/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1408,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Moneyview</title> <meta property=\"og:title\" content=\"Moneyview \" /> <meta property=\"twitter"
+        },
+        {
+          "url": "https://moneyview.darwinbox.in/api/candidate/careers",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "bytes": 90949,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "https://challenges.cloudflare.com/turnstile/v0/api.js"
+          ],
+          "sample": "<!doctype html> <head> <meta charset=\"utf-8\"><script type=\"text/javascript\">(window.NREUM||(NREUM={})).init={privacy:{cookies_enabled:true},ajax:{deny_list:[\"bam.nr-data.net\"]},feature_flags:[\"soft_nav\"],distributed_trac"
+        },
+        {
+          "url": "https://moneyview.darwinbox.in/api/candidate/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "bytes": 90947,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "https://challenges.cloudflare.com/turnstile/v0/api.js"
+          ],
+          "sample": "<!doctype html> <head> <meta charset=\"utf-8\"><script type=\"text/javascript\">(window.NREUM||(NREUM={})).init={privacy:{cookies_enabled:true},ajax:{deny_list:[\"bam.nr-data.net\"]},feature_flags:[\"soft_nav\"],distributed_trac"
+        },
+        {
+          "url": "https://moneyview.darwinbox.in/candidate/careers",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "bytes": 90947,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "https://challenges.cloudflare.com/turnstile/v0/api.js"
+          ],
+          "sample": "<!doctype html> <head> <meta charset=\"utf-8\"><script type=\"text/javascript\">(window.NREUM||(NREUM={})).init={privacy:{cookies_enabled:true},ajax:{deny_list:[\"bam.nr-data.net\"]},feature_flags:[\"soft_nav\"],distributed_trac"
+        },
+        {
+          "url": "https://moneyview.darwinbox.in/candidate/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "bytes": 90947,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "https://challenges.cloudflare.com/turnstile/v0/api.js"
+          ],
+          "sample": "<!doctype html> <head> <meta charset=\"utf-8\"><script type=\"text/javascript\">(window.NREUM||(NREUM={})).init={privacy:{cookies_enabled:true},ajax:{deny_list:[\"bam.nr-data.net\"]},feature_flags:[\"soft_nav\"],distributed_trac"
+        },
+        {
+          "url": "https://moneyview.darwinbox.in/careers",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "bytes": 90949,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "https://challenges.cloudflare.com/turnstile/v0/api.js"
+          ],
+          "sample": "<!doctype html> <head> <meta charset=\"utf-8\"><script type=\"text/javascript\">(window.NREUM||(NREUM={})).init={privacy:{cookies_enabled:true},ajax:{deny_list:[\"bam.nr-data.net\"]},feature_flags:[\"soft_nav\"],distributed_trac"
+        },
+        {
+          "url": "https://moneyview.darwinbox.in/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1406,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>Moneyview</title> <meta property=\"og:title\" content=\"Moneyview \" /> <meta property=\"twitter"
+        }
+      ]
+    }
+  ]
+}

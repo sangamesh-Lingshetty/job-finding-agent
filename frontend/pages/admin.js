@@ -46,9 +46,12 @@ export default function AdminUsers() {
     active: 0,
     fresh: 0,
     stale: 0,
+    freshnessBuckets: {},
     latestLastSeen: "",
+    startupRadar: 0,
     topSources: [],
     topRoles: [],
+    topStartupCompanies: [],
   });
   const [refreshedAt, setRefreshedAt] = useState("");
   const [editingId, setEditingId] = useState("");
@@ -120,9 +123,12 @@ export default function AdminUsers() {
           active: 0,
           fresh: 0,
           stale: 0,
+          freshnessBuckets: {},
           latestLastSeen: "",
+          startupRadar: 0,
           topSources: [],
           topRoles: [],
+          topStartupCompanies: [],
         },
       );
       setRefreshedAt(data.refreshedAt || new Date().toISOString());
@@ -294,6 +300,22 @@ export default function AdminUsers() {
               <strong>{jobCacheStats.stale}</strong>
               <span>Stale</span>
             </div>
+            <div>
+              <strong>{jobCacheStats.freshnessBuckets?.hot || 0}</strong>
+              <span>Hot posted today</span>
+            </div>
+            <div>
+              <strong>{jobCacheStats.freshnessBuckets?.recent || 0}</strong>
+              <span>Recent 7d</span>
+            </div>
+            <div>
+              <strong>{jobCacheStats.startupRadar || 0}</strong>
+              <span>Startup radar</span>
+            </div>
+            <div>
+              <strong>{jobCacheStats.freshnessBuckets?.archive || 0}</strong>
+              <span>Archive hidden</span>
+            </div>
           </div>
           <p className="muted">Latest source check: {formatDate(jobCacheStats.latestLastSeen)}</p>
         </div>
@@ -325,6 +347,23 @@ export default function AdminUsers() {
               </div>
             ))}
             {!jobCacheStats.topRoles?.length ? <p className="muted">No role data yet.</p> : null}
+          </div>
+        </div>
+
+        <div className="ops-panel">
+          <div className="panel-head">
+            <h2>Startup Radar</h2>
+          </div>
+          <div className="rank-list">
+            {(jobCacheStats.topStartupCompanies || []).map((item) => (
+              <div key={item.name}>
+                <span>{item.name}</span>
+                <strong>{item.count}</strong>
+              </div>
+            ))}
+            {!jobCacheStats.topStartupCompanies?.length ? (
+              <p className="muted">No startup radar jobs in cache yet.</p>
+            ) : null}
           </div>
         </div>
       </section>

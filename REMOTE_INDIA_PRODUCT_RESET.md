@@ -322,3 +322,136 @@ Zoho Recruit next step:
   links discovered from approved India-hiring companies.
 - Build a Zoho fetcher only after the verifier finds real public Zoho links in
   the existing `needs_ats` companies.
+
+## 2026-07-06 Actively Hiring Startup Radar Update
+
+The next source-quality move is now source development, not product polish.
+
+What changed:
+
+- Startup lead queue expanded from 37 to 106 companies.
+- Leads are split into:
+  - India startup/product companies
+  - global remote/devtools/AI companies that may hire India-eligible talent
+- These leads are not live sources.
+- A company still must prove ATS access + India eligibility + fresh/recent roles
+  before it can become trusted supply.
+
+Latest startup lead radar:
+
+- `find_ats_now`: 12
+- `verify_jobs_now`: 20
+- `already_live_radar`: 6
+- `review_careers_page`: 56
+- `hold_low_signal`: 12
+
+Verified watch candidates from the expanded slice:
+
+- Grafana Labs: `greenhouse:grafanalabs`, 107 public jobs
+- Temporal: `greenhouse:temporaltechnologies`, 54 public jobs
+- Sentry: `ashby:sentry`, 47 public jobs
+- Sourcegraph: `greenhouse:sourcegraph91`, 6 public jobs
+
+These are not promoted to live yet. They stay as `watch` until focused audits
+prove fresh India-eligible jobs.
+
+Darwinbox result:
+
+- Rapido and Moneyview both show Darwinbox signal.
+- Public Darwinbox paths returned HTML shells, not clean job payloads.
+- The larger pages reference Cloudflare Turnstile.
+- Therefore Darwinbox is currently a lead signal only, not a live fetcher.
+
+Current source rule:
+
+- Build fetchers only for sources that expose clean public job payloads.
+- Use Darwinbox/Keka/Zoho sightings to identify companies, but do not deliver
+  jobs from them unless the tenant-specific public page is verifiably parseable.
+
+## 2026-07-07 Startup Lead Verification Completed
+
+The full 106-company startup/global startup lead queue was verified.
+
+Result:
+
+- Startup leads checked: 106
+- Verified public ATS companies: 24
+- Raw public jobs from verified startup ATS companies: 997
+- Role-relevant jobs: 370
+- Strict India/Bengaluru/India-remote eligible jobs: 149
+- No-restriction remote jobs: 49
+- Fresh active strict jobs: 11
+- Strong score-70 profile matches: 2
+
+Best strict India supply from this batch:
+
+- Sarvam AI: 64 strict, 6 fresh
+- Hevo Data: 30 strict, 1 fresh
+- BrowserStack: 16 strict
+- Attentive.ai: 13 strict
+- SigNoz: 12 strict, 2 fresh
+- Yugabyte: 10 strict, 1 fresh
+- Notion: 2 strict
+- Temporal: 1 strict, 1 fresh
+- Apna: 1 strict
+
+Radar system update:
+
+- Yugabyte added as `watch`
+- Regrello added as `watch`
+- Apna added as `watch`
+
+Important interpretation:
+
+- The 106-company list now produces real fetchable company data, not just names.
+- It does not yet prove daily fresh startup supply.
+- The source layer is improving, but ranking/profile scoring must be tuned so
+  valid India jobs do not disappear just because they are not exact stack/title
+  matches.
+
+Do not promote global remote companies just because their ATS works.
+Companies like Grafana Labs, LangChain, Baseten, Vercel, 1Password, Sentry,
+Docker, Render, Regrello, Oyster, Sourcegraph, Twingate, Pinecone, and Netlify
+currently produce jobs, but not enough strict India-fit proof for live trust.
+
+## 2026-07-07 Cache Quality Proof Layer
+
+The live agent now prints and writes a post-cache quality report after every run.
+
+Report file:
+
+```text
+reports/latest-cache-quality.json
+```
+
+The report answers:
+
+- raw jobs pulled
+- jobs saved to cache
+- preview-ready saved jobs
+- fresh-active saved jobs
+- ProductCompanyRadar saved jobs
+- Startup Radar saved jobs
+- rejection counts for missing data, duplicates, location, and freshness
+- saved location tiers
+- saved sources
+- top startup companies that survived cache gates
+
+Important:
+
+- Raw `ProductCompanyRadar` can still contain foreign jobs like Italy,
+  Singapore, EMEA, or North America.
+- Those are acceptable only when the cache gate rejects them.
+- Trust should be judged by `Job cache saved`, `Preview-ready saved`, and
+  `Startup radar saved`, not by raw source count.
+
+The admin dashboard now also shows:
+
+- Startup radar jobs in cache
+- Top startup radar companies in cache
+
+Startup jobs are therefore visible in two places:
+
+1. Live cache/admin when they pass strict cache gates.
+2. Startup audit reports when they are still being verified and not safe enough
+   for users.

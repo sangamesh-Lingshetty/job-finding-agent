@@ -1,0 +1,859 @@
+{
+  "generatedAt": "2026-07-06T18:41:26.182Z",
+  "totalChecked": 106,
+  "verifiedAts": [
+    {
+      "company": "Notion",
+      "atsType": "ashby",
+      "atsSlug": "notion",
+      "jobs": 146,
+      "careersUrl": "https://www.notion.com/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Grafana Labs",
+      "atsType": "greenhouse",
+      "atsSlug": "grafanalabs",
+      "jobs": 107,
+      "careersUrl": "https://grafana.com/about/careers/",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "LangChain",
+      "atsType": "ashby",
+      "atsSlug": "langchain",
+      "jobs": 102,
+      "careersUrl": "https://www.langchain.com/careers",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "Baseten",
+      "atsType": "ashby",
+      "atsSlug": "baseten",
+      "jobs": 68,
+      "careersUrl": "https://www.baseten.co/careers",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "Sarvam AI",
+      "atsType": "ashby",
+      "atsSlug": "sarvam",
+      "jobs": 65,
+      "careersUrl": "https://www.sarvam.ai/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Vercel",
+      "atsType": "greenhouse",
+      "atsSlug": "vercel",
+      "jobs": 64,
+      "careersUrl": "https://vercel.com/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "1Password",
+      "atsType": "ashby",
+      "atsSlug": "1password",
+      "jobs": 62,
+      "careersUrl": "https://1password.com/careers",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Temporal",
+      "atsType": "greenhouse",
+      "atsSlug": "temporaltechnologies",
+      "jobs": 54,
+      "careersUrl": "https://temporal.io/careers",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "Supabase",
+      "atsType": "ashby",
+      "atsSlug": "supabase",
+      "jobs": 50,
+      "careersUrl": "https://supabase.com/careers",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Sentry",
+      "atsType": "ashby",
+      "atsSlug": "sentry",
+      "jobs": 47,
+      "careersUrl": "https://sentry.io/careers/",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "Docker",
+      "atsType": "ashby",
+      "atsSlug": "docker",
+      "jobs": 45,
+      "careersUrl": "https://www.docker.com/career-openings/",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Hevo Data",
+      "atsType": "lever",
+      "atsSlug": "hevodata",
+      "jobs": 40,
+      "careersUrl": "https://hevodata.com/careers/",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "Yugabyte",
+      "atsType": "greenhouse",
+      "atsSlug": "yugabyte",
+      "jobs": 23,
+      "careersUrl": "https://www.yugabyte.com/careers/",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Render",
+      "atsType": "ashby",
+      "atsSlug": "render",
+      "jobs": 23,
+      "careersUrl": "https://render.com/careers",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Attentive.ai",
+      "atsType": "keka",
+      "atsSlug": "attentiveos.keka.com",
+      "jobs": 22,
+      "careersUrl": "https://www.attentive.ai/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "BrowserStack",
+      "atsType": "workday",
+      "atsSlug": "browserstack.wd3.myworkdayjobs.com|browserstack|External",
+      "jobs": 20,
+      "careersUrl": "https://www.browserstack.com/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Regrello",
+      "atsType": "lever",
+      "atsSlug": "regrello",
+      "jobs": 14,
+      "careersUrl": "https://www.regrello.com/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Oyster",
+      "atsType": "ashby",
+      "atsSlug": "oyster",
+      "jobs": 13,
+      "careersUrl": "https://www.oysterhr.com/careers",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "SigNoz",
+      "atsType": "ashby",
+      "atsSlug": "SigNoz",
+      "jobs": 12,
+      "careersUrl": "https://signoz.io/careers/",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "Apna",
+      "atsType": "workable",
+      "atsSlug": "apna",
+      "jobs": 10,
+      "careersUrl": "https://apna.co/careers",
+      "reportFile": "phase6-ats-startup_leads-90-20.json"
+    },
+    {
+      "company": "Sourcegraph",
+      "atsType": "greenhouse",
+      "atsSlug": "sourcegraph91",
+      "jobs": 6,
+      "careersUrl": "https://sourcegraph.com/jobs",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "Twingate",
+      "atsType": "lever",
+      "atsSlug": "twingate",
+      "jobs": 4,
+      "careersUrl": "https://www.twingate.com/careers",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Pinecone",
+      "atsType": "ashby",
+      "atsSlug": "pinecone",
+      "jobs": 3,
+      "careersUrl": "https://www.pinecone.io/careers/",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Netlify",
+      "atsType": "greenhouse",
+      "atsSlug": "netlify",
+      "jobs": 2,
+      "careersUrl": "https://www.netlify.com/careers/",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    }
+  ],
+  "missingFetchers": {
+    "greenhouse": [
+      {
+        "company": "Noora Health",
+        "careersUrl": "https://www.noorahealth.org/careers",
+        "reportFile": "phase6-ats-startup_leads-0-30.json"
+      },
+      {
+        "company": "Observe.AI",
+        "careersUrl": "https://www.observe.ai/careers",
+        "reportFile": "phase6-ats-startup_leads-0-30.json"
+      },
+      {
+        "company": "Mattermost",
+        "careersUrl": "https://mattermost.com/careers/",
+        "reportFile": "phase6-ats-startup_leads-30-20.json"
+      },
+      {
+        "company": "Remote",
+        "careersUrl": "https://remote.com/jobs",
+        "reportFile": "phase6-ats-startup_leads-50-20.json"
+      },
+      {
+        "company": "CloudSEK",
+        "careersUrl": "https://www.cloudsek.com/careers",
+        "reportFile": "phase6-ats-startup_leads-90-20.json"
+      }
+    ],
+    "darwinbox": [
+      {
+        "company": "Rapido",
+        "careersUrl": "https://www.rapido.bike/Careers",
+        "reportFile": "phase6-ats-startup_leads-30-20.json"
+      },
+      {
+        "company": "Moneyview",
+        "careersUrl": "https://moneyview.in/careers",
+        "reportFile": "phase6-ats-startup_leads-30-20.json"
+      },
+      {
+        "company": "Porter",
+        "careersUrl": "https://porter.in/careers",
+        "reportFile": "phase6-ats-startup_leads-90-20.json"
+      }
+    ],
+    "ashby": [
+      {
+        "company": "ClickHouse",
+        "careersUrl": "https://clickhouse.com/company/careers",
+        "reportFile": "phase6-ats-startup_leads-30-20.json"
+      },
+      {
+        "company": "Clerk",
+        "careersUrl": "https://clerk.com/careers",
+        "reportFile": "phase6-ats-startup_leads-30-20.json"
+      },
+      {
+        "company": "Deel",
+        "careersUrl": "https://www.deel.com/careers/",
+        "reportFile": "phase6-ats-startup_leads-50-20.json"
+      }
+    ],
+    "successfactors": [
+      {
+        "company": "Deel",
+        "careersUrl": "https://www.deel.com/careers/",
+        "reportFile": "phase6-ats-startup_leads-50-20.json"
+      }
+    ],
+    "lever": [
+      {
+        "company": "Remote",
+        "careersUrl": "https://remote.com/jobs",
+        "reportFile": "phase6-ats-startup_leads-50-20.json"
+      }
+    ],
+    "keka": [
+      {
+        "company": "SurveySparrow",
+        "careersUrl": "https://surveysparrow.com/careers/",
+        "reportFile": "phase6-ats-startup_leads-70-20.json"
+      },
+      {
+        "company": "Scrut Automation",
+        "careersUrl": "https://www.scrut.io/careers",
+        "reportFile": "phase6-ats-startup_leads-70-20.json"
+      },
+      {
+        "company": "Open Financial Technologies",
+        "careersUrl": "https://open.money/careers",
+        "reportFile": "phase6-ats-startup_leads-70-20.json"
+      },
+      {
+        "company": "Signzy",
+        "careersUrl": "https://www.signzy.com/careers/",
+        "reportFile": "phase6-ats-startup_leads-90-20.json"
+      },
+      {
+        "company": "Loop Health",
+        "careersUrl": "https://www.loophealth.com/careers",
+        "reportFile": "phase6-ats-startup_leads-90-20.json"
+      }
+    ]
+  },
+  "errors": [
+    {
+      "company": "Raven",
+      "error": "fetch failed",
+      "careersUrl": "https://www.ravenapp.dev/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Devtron",
+      "error": "fetch failed",
+      "careersUrl": "https://devtron.ai/careers/",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "Facets.cloud",
+      "error": "fetch failed",
+      "careersUrl": "https://facets.cloud/careers/",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    }
+  ],
+  "noSignal": [
+    {
+      "company": "Multiplier",
+      "careersUrl": "https://www.usemultiplier.com/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "GreyLabs AI",
+      "careersUrl": "https://www.greylabs.ai/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "SuperK",
+      "careersUrl": "https://www.superk.in/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Procol",
+      "careersUrl": "https://www.procol.io/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Dodo Payments",
+      "careersUrl": "https://dodopayments.com/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Sprinto",
+      "careersUrl": "https://sprinto.com/careers/",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Metaforms AI",
+      "careersUrl": "https://www.metaforms.ai/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Coulomb AI",
+      "careersUrl": "https://www.coulomb.ai/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Clueso",
+      "careersUrl": "https://www.clueso.io/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "GreedyGame",
+      "careersUrl": "https://greedygame.com/careers/",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "RxGPT",
+      "careersUrl": "https://rxgpt.ai/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Juniper Square",
+      "careersUrl": "https://www.junipersquare.com/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Chargebee",
+      "careersUrl": "https://www.chargebee.com/careers/",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "ClickUp",
+      "careersUrl": "https://clickup.com/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Celonis",
+      "careersUrl": "https://www.celonis.com/careers/",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Postman",
+      "careersUrl": "https://www.postman.com/company/careers/",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Zeta",
+      "careersUrl": "https://www.zeta.tech/careers/",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Yellow.ai",
+      "careersUrl": "https://yellow.ai/careers/",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Testsigma",
+      "careersUrl": "https://testsigma.com/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Slice",
+      "careersUrl": "https://www.sliceit.com/careers",
+      "reportFile": "phase6-ats-startup_leads-0-30.json"
+    },
+    {
+      "company": "Headout",
+      "careersUrl": "https://www.headout.com/careers/",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "Navi",
+      "careersUrl": "https://navi.com/careers",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "Juspay",
+      "careersUrl": "https://juspay.in/careers",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "Truewind",
+      "careersUrl": "https://www.truewind.ai/careers",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "Novu",
+      "careersUrl": "https://novu.co/careers",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "Tailscale",
+      "careersUrl": "https://tailscale.com/careers",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "PostHog",
+      "careersUrl": "https://posthog.com/careers",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "Airbyte",
+      "careersUrl": "https://airbyte.com/careers",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "Pulumi",
+      "careersUrl": "https://www.pulumi.com/careers/",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "Neon",
+      "careersUrl": "https://neon.com/careers",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "Resend",
+      "careersUrl": "https://resend.com/careers",
+      "reportFile": "phase6-ats-startup_leads-30-20.json"
+    },
+    {
+      "company": "Snyk",
+      "careersUrl": "https://snyk.io/careers/",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Bitwarden",
+      "careersUrl": "https://bitwarden.com/careers/",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Zapier",
+      "careersUrl": "https://zapier.com/jobs",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Automattic",
+      "careersUrl": "https://automattic.com/work-with-us/",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Railway",
+      "careersUrl": "https://railway.com/careers",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Chainguard",
+      "careersUrl": "https://www.chainguard.dev/careers",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Turso",
+      "careersUrl": "https://turso.tech/careers",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Qdrant",
+      "careersUrl": "https://qdrant.tech/careers/",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Weaviate",
+      "careersUrl": "https://weaviate.io/company/careers",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Modal",
+      "careersUrl": "https://modal.com/careers",
+      "reportFile": "phase6-ats-startup_leads-50-20.json"
+    },
+    {
+      "company": "Replicate",
+      "careersUrl": "https://replicate.com/careers",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "Last9",
+      "careersUrl": "https://last9.io/careers/",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "Middleware",
+      "careersUrl": "https://middleware.io/careers",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "LambdaTest",
+      "careersUrl": "https://www.lambdatest.com/career",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "Rocketlane",
+      "careersUrl": "https://www.rocketlane.com/careers",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "Hiver",
+      "careersUrl": "https://hiverhq.com/careers",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "Vymo",
+      "careersUrl": "https://vymo.com/careers/",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "BiteSpeed",
+      "careersUrl": "https://www.bitespeed.co/careers",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "Factors.ai",
+      "careersUrl": "https://www.factors.ai/careers",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "Zeda.io",
+      "careersUrl": "https://zeda.io/careers/",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "Setu",
+      "careersUrl": "https://setu.co/careers",
+      "reportFile": "phase6-ats-startup_leads-70-20.json"
+    },
+    {
+      "company": "HyperVerge",
+      "careersUrl": "https://hyperverge.co/careers/",
+      "reportFile": "phase6-ats-startup_leads-90-20.json"
+    },
+    {
+      "company": "M2P Fintech",
+      "careersUrl": "https://m2pfintech.com/careers/",
+      "reportFile": "phase6-ats-startup_leads-90-20.json"
+    },
+    {
+      "company": "FamPay",
+      "careersUrl": "https://fampay.in/careers",
+      "reportFile": "phase6-ats-startup_leads-90-20.json"
+    },
+    {
+      "company": "Plum",
+      "careersUrl": "https://www.plumhq.com/careers",
+      "reportFile": "phase6-ats-startup_leads-90-20.json"
+    },
+    {
+      "company": "Eka Care",
+      "careersUrl": "https://www.eka.care/careers",
+      "reportFile": "phase6-ats-startup_leads-90-20.json"
+    },
+    {
+      "company": "Appknox",
+      "careersUrl": "https://www.appknox.com/careers",
+      "reportFile": "phase6-ats-startup_leads-90-20.json"
+    },
+    {
+      "company": "Krutrim",
+      "careersUrl": "https://olakrutrim.com/careers",
+      "reportFile": "phase6-ats-startup_leads-90-20.json"
+    },
+    {
+      "company": "Murf AI",
+      "careersUrl": "https://murf.ai/careers",
+      "reportFile": "phase6-ats-startup_leads-90-20.json"
+    },
+    {
+      "company": "Zepto",
+      "careersUrl": "https://www.zeptonow.com/careers",
+      "reportFile": "phase6-ats-startup_leads-90-20.json"
+    },
+    {
+      "company": "ShareChat",
+      "careersUrl": "https://sharechat.com/careers",
+      "reportFile": "phase6-ats-startup_leads-90-20.json"
+    },
+    {
+      "company": "Pocket FM",
+      "careersUrl": "https://www.pocketfm.com/careers",
+      "reportFile": "phase6-ats-startup_leads-90-20.json"
+    }
+  ],
+  "nextActions": {
+    "promoteToWatch": [
+      {
+        "company": "Grafana Labs",
+        "atsType": "greenhouse",
+        "atsSlug": "grafanalabs",
+        "jobs": 107,
+        "careersUrl": "https://grafana.com/about/careers/",
+        "reportFile": "phase6-ats-startup_leads-30-20.json"
+      },
+      {
+        "company": "LangChain",
+        "atsType": "ashby",
+        "atsSlug": "langchain",
+        "jobs": 102,
+        "careersUrl": "https://www.langchain.com/careers",
+        "reportFile": "phase6-ats-startup_leads-70-20.json"
+      },
+      {
+        "company": "Baseten",
+        "atsType": "ashby",
+        "atsSlug": "baseten",
+        "jobs": 68,
+        "careersUrl": "https://www.baseten.co/careers",
+        "reportFile": "phase6-ats-startup_leads-70-20.json"
+      },
+      {
+        "company": "1Password",
+        "atsType": "ashby",
+        "atsSlug": "1password",
+        "jobs": 62,
+        "careersUrl": "https://1password.com/careers",
+        "reportFile": "phase6-ats-startup_leads-50-20.json"
+      },
+      {
+        "company": "Temporal",
+        "atsType": "greenhouse",
+        "atsSlug": "temporaltechnologies",
+        "jobs": 54,
+        "careersUrl": "https://temporal.io/careers",
+        "reportFile": "phase6-ats-startup_leads-30-20.json"
+      },
+      {
+        "company": "Supabase",
+        "atsType": "ashby",
+        "atsSlug": "supabase",
+        "jobs": 50,
+        "careersUrl": "https://supabase.com/careers",
+        "reportFile": "phase6-ats-startup_leads-50-20.json"
+      },
+      {
+        "company": "Sentry",
+        "atsType": "ashby",
+        "atsSlug": "sentry",
+        "jobs": 47,
+        "careersUrl": "https://sentry.io/careers/",
+        "reportFile": "phase6-ats-startup_leads-30-20.json"
+      },
+      {
+        "company": "Docker",
+        "atsType": "ashby",
+        "atsSlug": "docker",
+        "jobs": 45,
+        "careersUrl": "https://www.docker.com/career-openings/",
+        "reportFile": "phase6-ats-startup_leads-50-20.json"
+      },
+      {
+        "company": "Hevo Data",
+        "atsType": "lever",
+        "atsSlug": "hevodata",
+        "jobs": 40,
+        "careersUrl": "https://hevodata.com/careers/",
+        "reportFile": "phase6-ats-startup_leads-70-20.json"
+      },
+      {
+        "company": "Yugabyte",
+        "atsType": "greenhouse",
+        "atsSlug": "yugabyte",
+        "jobs": 23,
+        "careersUrl": "https://www.yugabyte.com/careers/",
+        "reportFile": "phase6-ats-startup_leads-0-30.json"
+      },
+      {
+        "company": "Render",
+        "atsType": "ashby",
+        "atsSlug": "render",
+        "jobs": 23,
+        "careersUrl": "https://render.com/careers",
+        "reportFile": "phase6-ats-startup_leads-50-20.json"
+      },
+      {
+        "company": "Attentive.ai",
+        "atsType": "keka",
+        "atsSlug": "attentiveos.keka.com",
+        "jobs": 22,
+        "careersUrl": "https://www.attentive.ai/careers",
+        "reportFile": "phase6-ats-startup_leads-0-30.json"
+      },
+      {
+        "company": "Regrello",
+        "atsType": "lever",
+        "atsSlug": "regrello",
+        "jobs": 14,
+        "careersUrl": "https://www.regrello.com/careers",
+        "reportFile": "phase6-ats-startup_leads-0-30.json"
+      },
+      {
+        "company": "Oyster",
+        "atsType": "ashby",
+        "atsSlug": "oyster",
+        "jobs": 13,
+        "careersUrl": "https://www.oysterhr.com/careers",
+        "reportFile": "phase6-ats-startup_leads-50-20.json"
+      },
+      {
+        "company": "SigNoz",
+        "atsType": "ashby",
+        "atsSlug": "SigNoz",
+        "jobs": 12,
+        "careersUrl": "https://signoz.io/careers/",
+        "reportFile": "phase6-ats-startup_leads-70-20.json"
+      },
+      {
+        "company": "Apna",
+        "atsType": "workable",
+        "atsSlug": "apna",
+        "jobs": 10,
+        "careersUrl": "https://apna.co/careers",
+        "reportFile": "phase6-ats-startup_leads-90-20.json"
+      },
+      {
+        "company": "Sourcegraph",
+        "atsType": "greenhouse",
+        "atsSlug": "sourcegraph91",
+        "jobs": 6,
+        "careersUrl": "https://sourcegraph.com/jobs",
+        "reportFile": "phase6-ats-startup_leads-30-20.json"
+      },
+      {
+        "company": "Twingate",
+        "atsType": "lever",
+        "atsSlug": "twingate",
+        "jobs": 4,
+        "careersUrl": "https://www.twingate.com/careers",
+        "reportFile": "phase6-ats-startup_leads-50-20.json"
+      },
+      {
+        "company": "Pinecone",
+        "atsType": "ashby",
+        "atsSlug": "pinecone",
+        "jobs": 3,
+        "careersUrl": "https://www.pinecone.io/careers/",
+        "reportFile": "phase6-ats-startup_leads-50-20.json"
+      },
+      {
+        "company": "Netlify",
+        "atsType": "greenhouse",
+        "atsSlug": "netlify",
+        "jobs": 2,
+        "careersUrl": "https://www.netlify.com/careers/",
+        "reportFile": "phase6-ats-startup_leads-50-20.json"
+      }
+    ],
+    "buildFetcherCandidates": [
+      {
+        "atsType": "greenhouse",
+        "companies": [
+          "Noora Health",
+          "Observe.AI",
+          "Mattermost",
+          "Remote",
+          "CloudSEK"
+        ],
+        "count": 5
+      },
+      {
+        "atsType": "keka",
+        "companies": [
+          "SurveySparrow",
+          "Scrut Automation",
+          "Open Financial Technologies",
+          "Signzy",
+          "Loop Health"
+        ],
+        "count": 5
+      },
+      {
+        "atsType": "darwinbox",
+        "companies": [
+          "Rapido",
+          "Moneyview",
+          "Porter"
+        ],
+        "count": 3
+      },
+      {
+        "atsType": "ashby",
+        "companies": [
+          "ClickHouse",
+          "Clerk",
+          "Deel"
+        ],
+        "count": 3
+      },
+      {
+        "atsType": "successfactors",
+        "companies": [
+          "Deel"
+        ],
+        "count": 1
+      },
+      {
+        "atsType": "lever",
+        "companies": [
+          "Remote"
+        ],
+        "count": 1
+      }
+    ]
+  }
+}

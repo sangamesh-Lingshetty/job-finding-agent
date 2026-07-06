@@ -13,7 +13,9 @@ const CONFIG = {
   CRON_SCHEDULE: process.env.CRON_SCHEDULE || "0 8 * * *",
   CRON_TIMEZONE: process.env.CRON_TIMEZONE || "Asia/Kolkata",
   MAX_JOB_AGE_DAYS: 7,
+  MAX_CACHE_JOB_AGE_DAYS: 30,
   MAX_FIRST_SEEN_AGE_DAYS: 7,
+  NEWLY_DISCOVERED_WINDOW_HOURS: 24,
   ACTIVE_CACHE_WINDOW_HOURS: 36,
   MIN_SCORE: 70,
   SOURCE_COUNT: 16,
@@ -1711,41 +1713,193 @@ function getAgeHours(value) {
   return (Date.now() - time) / (1000 * 60 * 60);
 }
 
+function formatAge(value, unit = "day") {
+  const time = getDateTime(value);
+  if (!time) return "";
+
+  const diffMs = Math.max(0, Date.now() - time);
+  const hours = Math.floor(diffMs / (1000 * 60 * 60));
+
+  if (unit === "minute" && hours < 1) {
+    const minutes = Math.max(0, Math.floor(diffMs / (1000 * 60)));
+    return `${minutes}m ago`;
+  }
+
+  if (hours < 24) return `${hours}h ago`;
+
+  const days = Math.floor(hours / 24);
+  return `${days}d ago`;
+}
+
+function getSourcePostedAt(job = {}) {
+  return job.source_posted_at || job.sourcePostedAt || job.posted_at || job.posted || "";
+}
+
+function getFirstSeenAt(job = {}) {
+  return job.first_seen_at || job.firstSeenAt || job.first_seen || "";
+}
+
+function getLastSeenAt(job = {}) {
+  return job.last_seen_at || job.lastSeenAt || job.last_seen || job.cached_at || "";
+}
+
+function isActiveJob(job = {}) {
+  return String(job.status || "active").toLowerCase() === "active";
+}
+
+function getFreshnessInfo(job = {}) {
+  const sourcePostedAt = getSourcePostedAt(job);
+  const firstSeenAt = getFirstSeenAt(job);
+  const lastSeenAt = getLastSeenAt(job);
+  const postedAgeHours = getAgeHours(sourcePostedAt);
+  const firstSeenAgeHours = getAgeHours(firstSeenAt);
+  const lastSeenAgeHours = getAgeHours(lastSeenAt);
+
+  if (postedAgeHours !== null) {
+    const postedAgeDays = postedAgeHours / 24;
+
+    if (postedAgeHours <= 24) {
+      return {
+        bucket: "hot",
+        rank: 60,
+        label: `Posted ${formatAge(sourcePostedAt, "minute")}`,
+        source_posted_at: sourcePostedAt,
+        first_seen_at: firstSeenAt,
+        last_seen_at: lastSeenAt,
+        posted_age_days: postedAgeDays,
+        last_seen_age_hours: lastSeenAgeHours,
+      };
+    }
+
+    if (postedAgeDays <= 3) {
+      return {
+        bucket: "fresh",
+        rank: 50,
+        label: `Posted ${formatAge(sourcePostedAt)}`,
+        source_posted_at: sourcePostedAt,
+        first_seen_at: firstSeenAt,
+        last_seen_at: lastSeenAt,
+        posted_age_days: postedAgeDays,
+        last_seen_age_hours: lastSeenAgeHours,
+      };
+    }
+
+    if (postedAgeDays <= CONFIG.MAX_JOB_AGE_DAYS) {
+      return {
+        bucket: "recent",
+        rank: 40,
+        label: `Posted ${formatAge(sourcePostedAt)}`,
+        source_posted_at: sourcePostedAt,
+        first_seen_at: firstSeenAt,
+        last_seen_at: lastSeenAt,
+        posted_age_days: postedAgeDays,
+        last_seen_age_hours: lastSeenAgeHours,
+      };
+    }
+
+    if (postedAgeDays <= CONFIG.MAX_CACHE_JOB_AGE_DAYS) {
+      return {
+        bucket: "older",
+        rank: 20,
+        label: `Posted ${formatAge(sourcePostedAt)}`,
+        source_posted_at: sourcePostedAt,
+        first_seen_at: firstSeenAt,
+        last_seen_at: lastSeenAt,
+        posted_age_days: postedAgeDays,
+        last_seen_age_hours: lastSeenAgeHours,
+      };
+    }
+
+    return {
+      bucket: "archive",
+      rank: 0,
+      label: `Posted ${formatAge(sourcePostedAt)}`,
+      source_posted_at: sourcePostedAt,
+      first_seen_at: firstSeenAt,
+      last_seen_at: lastSeenAt,
+      posted_age_days: postedAgeDays,
+      last_seen_age_hours: lastSeenAgeHours,
+    };
+  }
+
+  if (
+    firstSeenAgeHours !== null &&
+    firstSeenAgeHours <= CONFIG.NEWLY_DISCOVERED_WINDOW_HOURS
+  ) {
+    return {
+      bucket: "newly_discovered",
+      rank: 45,
+      label: "Discovered today",
+      source_posted_at: "",
+      first_seen_at: firstSeenAt,
+      last_seen_at: lastSeenAt,
+      posted_age_days: null,
+      last_seen_age_hours: lastSeenAgeHours,
+    };
+  }
+
+  if (firstSeenAgeHours !== null) {
+    return {
+      bucket: "unknown_old",
+      rank: 10,
+      label: "Posted date unknown",
+      source_posted_at: "",
+      first_seen_at: firstSeenAt,
+      last_seen_at: lastSeenAt,
+      posted_age_days: null,
+      last_seen_age_hours: lastSeenAgeHours,
+    };
+  }
+
+  return {
+    bucket: "unknown",
+    rank: 5,
+    label: "Freshness unknown",
+    source_posted_at: "",
+    first_seen_at: firstSeenAt,
+    last_seen_at: lastSeenAt,
+    posted_age_days: null,
+    last_seen_age_hours: lastSeenAgeHours,
+  };
+}
+
+function isCacheFreshnessEligible(job) {
+  const freshness = getFreshnessInfo(job);
+
+  return ["hot", "fresh", "recent", "older", "newly_discovered"].includes(
+    freshness.bucket,
+  );
+}
+
+function isPreviewFreshnessEligible(job) {
+  const freshness = getFreshnessInfo(job);
+
+  return ["hot", "fresh", "recent", "newly_discovered"].includes(freshness.bucket);
+}
+
+function isDeliveryFreshnessEligible(job) {
+  return isPreviewFreshnessEligible(job);
+}
+
 function isFreshActiveJob(job) {
-  if (String(job.status || "active").toLowerCase() !== "active") {
+  if (!isActiveJob(job)) {
     return false;
   }
 
-  const postedAge = getAgeDays(job.posted);
-  if (postedAge !== null && postedAge > CONFIG.MAX_JOB_AGE_DAYS) {
+  const freshness = getFreshnessInfo(job);
+
+  if (
+    freshness.last_seen_age_hours !== null &&
+    freshness.last_seen_age_hours > CONFIG.ACTIVE_CACHE_WINDOW_HOURS
+  ) {
     return false;
   }
 
-  const firstSeenAge = getAgeDays(job.first_seen || job.cached_at);
-  if (firstSeenAge !== null && firstSeenAge > CONFIG.MAX_FIRST_SEEN_AGE_DAYS) {
-    return false;
-  }
-
-  const lastSeenAgeHours =
-    getAgeDays(job.last_seen || job.cached_at) !== null
-      ? getAgeDays(job.last_seen || job.cached_at) * 24
-      : null;
-
-  if (lastSeenAgeHours !== null && lastSeenAgeHours > CONFIG.ACTIVE_CACHE_WINDOW_HOURS) {
-    return false;
-  }
-
-  return true;
+  return isDeliveryFreshnessEligible(job);
 }
 
 function getFreshnessBucket(job) {
-  const age = getAgeDays(job.first_seen || job.posted || job.cached_at);
-
-  if (age === null) return "unknown";
-  if (age <= 0.25) return "very_high";
-  if (age <= 3) return "high";
-  if (age <= 7) return "medium";
-  return "hidden";
+  return getFreshnessInfo(job).bucket;
 }
 
 function isDirectAtsJob(job) {
@@ -2862,8 +3016,7 @@ function getApplyWindow(job, user, score = null, options = {}) {
     score !== null && score !== undefined
       ? score
       : scoreOpportunityForUser(job, user, options);
-  const firstSeenAgeHours = getAgeHours(job.first_seen || job.cached_at || job.posted);
-  const postedAgeDays = getAgeDays(job.posted);
+  const freshness = getFreshnessInfo(job);
   const directAts = isDirectAtsJob(job);
   const locationFit = getLocationFit(job, user);
   const experienceFit = getExperienceFit(job, user);
@@ -2887,21 +3040,23 @@ function getApplyWindow(job, user, score = null, options = {}) {
     };
   }
 
-  if (firstSeenAgeHours !== null && firstSeenAgeHours <= 6) {
+  if (freshness.bucket === "hot") {
     windowScore += 30;
-    reasons.push(`First seen ${Math.max(0, Math.round(firstSeenAgeHours))}h ago`);
-  } else if (firstSeenAgeHours !== null && firstSeenAgeHours <= 24) {
+    reasons.push(freshness.label);
+  } else if (freshness.bucket === "fresh") {
     windowScore += 22;
-    reasons.push("First seen today");
-  } else if (firstSeenAgeHours !== null && firstSeenAgeHours <= 72) {
+    reasons.push(freshness.label);
+  } else if (freshness.bucket === "recent") {
     windowScore += 12;
-    risks.push("Not brand-new");
+    reasons.push(freshness.label);
+  } else if (freshness.bucket === "newly_discovered") {
+    windowScore += 16;
+    reasons.push("Discovered by NextOffer today");
+  } else if (freshness.bucket === "older") {
+    risks.push(`${freshness.label} - backup only`);
+    windowScore -= 15;
   } else {
-    risks.push("Older listing");
-  }
-
-  if (postedAgeDays !== null && postedAgeDays > 14) {
-    risks.push("Posted more than 14 days ago");
+    risks.push(freshness.label || "Freshness unknown");
     windowScore -= 30;
   }
 
@@ -2983,13 +3138,14 @@ function getMatchDetails(job, user) {
     ...userLocations.filter((term) => includesTerm(location, term)),
   ];
   const opportunity = [];
-  const freshness = getFreshnessBucket(job);
+  const freshness = getFreshnessInfo(job);
   const locationFit = getLocationFit(job, user);
   const experienceFit = getExperienceFit(job, user);
   const trustBadges = getTrustBadges(job, user);
 
-  if (freshness === "very_high") opportunity.push("seen by NextOffer today");
-  else if (freshness === "high") opportunity.push("fresh in cache");
+  if (["hot", "fresh", "recent", "newly_discovered"].includes(freshness.bucket)) {
+    opportunity.push(freshness.label);
+  }
 
   if (isDirectAtsJob(job)) opportunity.push("direct ats");
   if (["india_remote_verified", "india_verified"].includes(locationFit.status)) {
@@ -3068,9 +3224,11 @@ function matchesForPreview(job, user) {
 
 function enrichJobForCache(job, now = new Date().toISOString(), existing = {}) {
   const classification = classifyJob(job);
+  const sourcePostedAt = getSourcePostedAt(job);
 
   return {
     ...job,
+    source_posted_at: sourcePostedAt,
     first_seen: existing.first_seen || existing.cached_at || job.first_seen || now,
     last_seen: now,
     status: "active",
@@ -3121,6 +3279,10 @@ module.exports = {
   getLocationFit,
   isFreshActiveJob,
   getFreshnessBucket,
+  getFreshnessInfo,
+  isCacheFreshnessEligible,
+  isPreviewFreshnessEligible,
+  isDeliveryFreshnessEligible,
   normalizeExperienceLevel,
   getUserExperienceLevel,
   extractRequiredYears,

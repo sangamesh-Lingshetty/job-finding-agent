@@ -12,6 +12,9 @@ const {
   getTrustBadges,
   getLocationFit,
   getApplyWindow,
+  getFreshnessInfo,
+  isCacheFreshnessEligible,
+  isPreviewFreshnessEligible,
   classifyJob,
   normalizeTerm,
   includesTerm,
@@ -149,12 +152,7 @@ function getAgeDays(value) {
 }
 
 function isPreviewCacheJob(job) {
-  const firstSeenAge = getAgeDays(job.first_seen || job.cached_at);
-  if (firstSeenAge !== null && firstSeenAge > CONFIG.MAX_FIRST_SEEN_AGE_DAYS) {
-    return false;
-  }
-
-  return true;
+  return isPreviewFreshnessEligible(job);
 }
 
 function titleHas(title, terms) {
@@ -320,6 +318,7 @@ function buildPreviewJob(job, user, matchMode = "exact") {
   }
 
   const locationFit = getLocationFit(job, user);
+  const freshness = getFreshnessInfo(job);
   const badges = getTrustBadges(job, user);
   const applyWindow = getApplyWindow(job, user, previewScore.score, { skipFresh: true });
 
@@ -330,6 +329,9 @@ function buildPreviewJob(job, user, matchMode = "exact") {
     badges,
     applyWindow,
     locationStatus: locationFit.status,
+    freshnessBucket: freshness.bucket,
+    freshnessLabel: freshness.label,
+    freshnessRank: freshness.rank,
     rolePriority: getPreviewRolePriority(job, user),
     experiencePriority: getPreviewExperiencePriority(job, user),
     matchMode,
@@ -364,10 +366,10 @@ async function saveToJobCache(jobs) {
   });
   const existingRows = await getCachedJobs(unique.map((job) => job.id));
   const existingById = new Map(existingRows.map((row) => [row.id, row]));
-  const rows = unique.map((job) => {
-    const enriched = enrichJobForCache(job, now, existingById.get(job.id));
-
-    return {
+  const rows = unique
+    .map((job) => enrichJobForCache(job, now, existingById.get(job.id)))
+    .filter(isCacheFreshnessEligible)
+    .map((enriched) => ({
       id: enriched.id,
       title: enriched.title || "",
       company: enriched.company || "",
@@ -387,8 +389,7 @@ async function saveToJobCache(jobs) {
       remote_scope: enriched.remote_scope,
       confidence: enriched.confidence,
       classification_version: enriched.classification_version,
-    };
-  });
+    }));
 
   for (let i = 0; i < rows.length; i += 200) {
     const batch = rows.slice(i, i + 200);
@@ -413,9 +414,18 @@ async function markStaleCachedJobs() {
   const cutoff = new Date(
     Date.now() - CONFIG.ACTIVE_CACHE_WINDOW_HOURS * 60 * 60 * 1000,
   ).toISOString();
+  const archiveCutoff = new Date(
+    Date.now() - CONFIG.MAX_CACHE_JOB_AGE_DAYS * 24 * 60 * 60 * 1000,
+  ).toISOString();
 
   try {
     await supabaseRequest(`job_cache?last_seen=lt.${encodeURIComponent(cutoff)}`, {
+      method: "PATCH",
+      prefer: "return=minimal",
+      body: JSON.stringify({ status: "stale" }),
+    });
+
+    await supabaseRequest(`job_cache?posted=lt.${encodeURIComponent(archiveCutoff)}`, {
       method: "PATCH",
       prefer: "return=minimal",
       body: JSON.stringify({ status: "stale" }),
@@ -459,6 +469,7 @@ function emptyPreviewResult(message = "No jobs are available right now. Try agai
       role: 0,
       blocked: 0,
       stale: 0,
+      freshness: 0,
       lowScore: 0,
       indiaPossible: 0,
       indiaVerified: 0,
@@ -478,7 +489,7 @@ function scorePreviewJobs(jobs, user) {
     return emptyPreviewResult();
   }
 
-  const unique = dedupeJobs(jobs).filter(isPreviewCacheJob);
+  const unique = dedupeJobs(jobs);
   const totalScanned = unique.length;
   const breakdown = {
     location: 0,
@@ -487,6 +498,7 @@ function scorePreviewJobs(jobs, user) {
     role: 0,
     blocked: 0,
     stale: 0,
+    freshness: 0,
     lowScore: 0,
     indiaPossible: 0,
     indiaVerified: 0,
@@ -499,6 +511,11 @@ function scorePreviewJobs(jobs, user) {
   const scoredUrls = new Set();
 
   for (const job of unique) {
+    if (!isPreviewCacheJob(job)) {
+      breakdown.freshness += 1;
+      continue;
+    }
+
     if (!isVerifiedLocationEligibleForUser(job, user)) {
       breakdown.location += 1;
       continue;
@@ -540,6 +557,7 @@ function scorePreviewJobs(jobs, user) {
     for (const job of unique) {
       if (scored.length >= PREVIEW_JOB_LIMIT * 2) break;
       if (!job.url || scoredUrls.has(job.url)) continue;
+      if (!isPreviewCacheJob(job)) continue;
       if (!isVerifiedLocationEligibleForUser(job, fallbackUser)) continue;
 
       const reason = getProfileRejectionReason(job, fallbackUser, { skipFresh: true });
@@ -555,6 +573,9 @@ function scorePreviewJobs(jobs, user) {
   }
 
   const sorted = scored.sort((a, b) => {
+    const freshnessDiff = (b.freshnessRank || 0) - (a.freshnessRank || 0);
+    if (freshnessDiff !== 0) return freshnessDiff;
+
     const roleDiff = (b.rolePriority || 0) - (a.rolePriority || 0);
     if (roleDiff !== 0) return roleDiff;
 

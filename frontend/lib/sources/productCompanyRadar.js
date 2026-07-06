@@ -65,6 +65,7 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Whatfix", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://whatfix.com/careers/", remoteIndiaConfidence: "unverified" },
   { name: "Yellow.ai", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://yellow.ai/careers/", remoteIndiaConfidence: "unverified" },
   { name: "Observe.AI", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://www.observe.ai/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Attentive.ai", priority: 3, atsType: "keka", atsSlug: "attentiveos.keka.com", careersUrl: "https://www.attentive.ai/careers", remoteIndiaConfidence: "unverified" },
   { name: "Razorpay", priority: 3, atsType: "greenhouse", atsSlug: "razorpaysoftwareprivatelimited", careersUrl: "https://razorpay.com/jobs/", remoteIndiaConfidence: "medium" },
   { name: "Druva", priority: 3, atsType: "greenhouse", atsSlug: "druva", careersUrl: "https://www.druva.com/about/careers", remoteIndiaConfidence: "unverified" },
   { name: "Supabase", priority: 3, atsType: "ashby", atsSlug: "supabase", careersUrl: "https://supabase.com/careers", remoteIndiaConfidence: "unverified" },
@@ -98,6 +99,9 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Baseten", priority: 3, atsType: "ashby", atsSlug: "baseten", careersUrl: "https://www.baseten.co/careers", remoteIndiaConfidence: "unverified" },
   { name: "LangChain", priority: 3, atsType: "ashby", atsSlug: "langchain", careersUrl: "https://www.langchain.com/careers", remoteIndiaConfidence: "unverified" },
   { name: "Sarvam AI", priority: 3, atsType: "ashby", atsSlug: "sarvam", careersUrl: "https://www.sarvam.ai/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Yugabyte", priority: 3, atsType: "greenhouse", atsSlug: "yugabyte", careersUrl: "https://www.yugabyte.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Regrello", priority: 3, atsType: "lever", atsSlug: "regrello", careersUrl: "https://www.regrello.com/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Apna", priority: 3, atsType: "workable", atsSlug: "apna", careersUrl: "https://apna.co/careers", remoteIndiaConfidence: "unverified" },
   { name: "Uniphore", priority: 3, atsType: "workday", atsSlug: "uniphore.wd503.myworkdayjobs.com|uniphore|Uniphore", careersUrl: "https://uniphore.wd503.myworkdayjobs.com/Uniphore", remoteIndiaConfidence: "unverified" },
 ];
 
@@ -142,13 +146,50 @@ const COMPANY_REGISTRY_DECISIONS = {
   Almabase: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   SigNoz: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   "Sarvam AI": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Yugabyte: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Regrello: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Apna: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Uniphore: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  "Attentive.ai": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Canonical: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
   Dropbox: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
   Weave: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
 };
 
+const STARTUP_RADAR_COMPANY_NAMES = new Set([
+  "1Password",
+  "Apna",
+  "Attentive.ai",
+  "Baseten",
+  "BrowserStack",
+  "Docker",
+  "Grafana Labs",
+  "Hevo Data",
+  "LangChain",
+  "Netlify",
+  "Notion",
+  "Oyster",
+  "Pinecone",
+  "Regrello",
+  "Render",
+  "Sarvam AI",
+  "Sentry",
+  "SigNoz",
+  "Sourcegraph",
+  "Supabase",
+  "Temporal",
+  "Twingate",
+  "Vercel",
+  "Yugabyte",
+]);
+
 const APPROVED_REGISTRY_STATUSES = new Set(["keep", "keep_watch"]);
+
+function isStartupRadarCompany(companyOrName = "") {
+  const name =
+    typeof companyOrName === "string" ? companyOrName : companyOrName?.name || companyOrName?.company || "";
+  return STARTUP_RADAR_COMPANY_NAMES.has(name);
+}
 
 function enrichRegistryCompany(company) {
   const decision = COMPANY_REGISTRY_DECISIONS[company.name] || {};
@@ -457,6 +498,98 @@ function normalizeSmartRecruitersJob(company, job) {
   };
 }
 
+function decodeHtmlText(value = "") {
+  return safeText(value)
+    .replace(/&amp;/g, "&")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function stripHtml(value = "") {
+  return decodeHtmlText(String(value).replace(/<[^>]*>/g, " "));
+}
+
+function parseKekaBoard(atsSlug = "") {
+  const raw = safeText(atsSlug);
+  if (!raw) return null;
+
+  try {
+    const url = new URL(raw.startsWith("http") ? raw : `https://${raw}`);
+    const host = url.host;
+    if (!host.endsWith(".keka.com")) return null;
+    return {
+      host,
+      careersUrl: `https://${host}/careers`,
+    };
+  } catch (_) {
+    return null;
+  }
+}
+
+function parseKekaJobs(company, html = "") {
+  const jobs = [];
+  const seen = new Set();
+  const cardPattern =
+    /<div[^>]+class="[^"]*(?:w-dyn-item|jobs-listing-card|careers-page-jobs-listing-card)[^"]*"[\s\S]*?<\/div>\s*<\/div>/gi;
+  const linkPattern = /https?:\/\/[^"'\s<>]+\.keka\.com\/careers\/jobdetails\/(\d+)/gi;
+  const cards = [...String(html).matchAll(cardPattern)].map((match) => match[0]);
+  const blocks = cards.length ? cards : [String(html)];
+
+  for (const block of blocks) {
+    for (const linkMatch of block.matchAll(linkPattern)) {
+      const url = linkMatch[0];
+      const id = linkMatch[1];
+      if (seen.has(id)) continue;
+
+      const titleMatch =
+        block.match(/fs-list-field="job-title"[^>]*>([\s\S]*?)<\/[^>]+>/i) ||
+        block.match(/class="[^"]*(?:job-title|title)[^"]*"[^>]*>([\s\S]*?)<\/[^>]+>/i);
+      const locationMatch =
+        block.match(/fs-list-field="job-type"[^>]*>([\s\S]*?)<\/[^>]+>/i) ||
+        block.match(/class="[^"]*(?:job-type|location|city)[^"]*"[^>]*>([\s\S]*?)<\/[^>]+>/i);
+      const title = stripHtml(titleMatch?.[1] || "");
+      const location = stripHtml(locationMatch?.[1] || "");
+
+      seen.add(id);
+      jobs.push({
+        id,
+        title: title || `Keka Job ${id}`,
+        location: location || "India",
+        url,
+        description: stripHtml(block).slice(0, 500),
+      });
+    }
+  }
+
+  return jobs;
+}
+
+function normalizeKekaJob(company, job) {
+  const board = parseKekaBoard(company.atsSlug);
+  const host = board?.host || company.name;
+
+  return {
+    id: `radar-keka-${host}-${job.id}`,
+    title: safeText(job.title),
+    company: company.name,
+    location: safeText(job.location || "India"),
+    salary: "",
+    url: job.url || company.careersUrl,
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText(job.description || "", 500),
+    posted: "",
+  };
+}
+
 function parseWorkdayBoard(atsSlug = "") {
   const raw = safeText(atsSlug);
   if (!raw) return null;
@@ -571,6 +704,23 @@ async function fetchCompanyJobs(company) {
     return postings.map((job) => normalizeSmartRecruitersJob(company, job));
   }
 
+  if (company.atsType === "keka") {
+    const board = parseKekaBoard(company.atsSlug);
+    if (!board) return [];
+    const res = await fetchWithTimeout(board.careersUrl);
+    let html = res.ok ? await res.text() : "";
+
+    let jobs = parseKekaJobs(company, html);
+
+    if (jobs.length === 0 && company.careersUrl) {
+      const fallbackRes = await fetchWithTimeout(company.careersUrl);
+      if (fallbackRes.ok) html = await fallbackRes.text();
+      jobs = parseKekaJobs(company, html);
+    }
+
+    return jobs.map((job) => normalizeKekaJob(company, job));
+  }
+
   if (company.atsType === "workday") {
     const board = parseWorkdayBoard(company.atsSlug);
     if (!board) return [];
@@ -637,8 +787,10 @@ async function fetchProductCompanyJobs(options = {}) {
 module.exports = {
   PRODUCT_COMPANY_WATCHLIST,
   COMPANY_REGISTRY_DECISIONS,
+  STARTUP_RADAR_COMPANY_NAMES,
   fetchCompanyJobs,
   fetchProductCompanyJobs,
   isApprovedRegistryCompany,
   isRadarCandidate,
+  isStartupRadarCompany,
 };

@@ -455,3 +455,315 @@ Startup jobs are therefore visible in two places:
 1. Live cache/admin when they pass strict cache gates.
 2. Startup audit reports when they are still being verified and not safe enough
    for users.
+
+## 2026-07-08 Telegram Delivery Hardening
+
+GitHub Actions failure risk:
+
+- Individual job sends were already caught per user.
+- The final per-user summary Telegram message was not caught.
+- If one user blocked the bot, deleted Telegram, or Telegram rejected the
+  summary message, the whole scheduled GitHub Actions run could exit `1`.
+
+Fix:
+
+- Added `sendTelegramSafe`.
+- Per-user summary sends now log failures but do not crash the whole run.
+
+This keeps one bad Telegram chat from blocking delivery/cache refresh for all
+other users. Real job send failures are still logged as:
+
+```text
+Send failed for <user>: <Telegram/Supabase reason>
+Summary send failed for <user>: <Telegram reason>
+```
+
+The GitHub Actions Node 20 warning is not the product failure. The workflow is
+already pinned to Node 24; the warning is emitted by GitHub while forcing older
+JavaScript actions onto Node 24.
+
+## 2026-07-08 Telegram Personal Shortlist Gate
+
+Preview and Telegram now have different jobs:
+
+- Preview can stay broad so users can inspect the available India-eligible
+  supply.
+- Telegram is the daily personal shortlist, not a job feed.
+
+Telegram delivery now sends only unsent jobs that clear both gates:
+
+- profile/opportunity score >= `TELEGRAM_MIN_SCORE` (`76` default)
+- Apply Window score >= `TELEGRAM_MIN_APPLY_WINDOW_SCORE` (`65` default)
+
+Then it ranks by:
+
+1. Apply Window score
+2. freshness
+3. location quality
+4. profile score
+5. first seen date
+
+Delivery remains capped by `MAX_JOBS_PER_USER` (`10` default). The target is
+6-10 high-quality jobs per user, but the agent does not pad weak jobs just to
+hit 6. If only 3 jobs clear the trust bar, only those 3 are sent.
+
+This intentionally separates:
+
+- admin/preview: "show me the pool"
+- Telegram: "send me only what is worth applying to today"
+
+## 2026-07-08 Startup Supply Expansion
+
+The startup/company radar was re-verified instead of blindly adding more names.
+
+Startup lead verifier:
+
+- Startup leads checked: 106
+- Verified public ATS companies: 23
+- Current missing/blocked ATS signals:
+  - Keka: 5
+  - Greenhouse: 4
+  - Darwinbox: 3
+  - Ashby: 3
+  - SuccessFactors: 1
+
+Important finding:
+
+- Keka is useful only when a tenant host is known and publicly parseable.
+- The verifier now detects both Keka `jobdetails` links and Keka `/careers`
+  tenant links.
+- The verifier rejects non-company Keka hosts such as `cdn.keka.com`.
+- Several Indian startups showed Keka/Darwinbox signals, but did not expose
+  clean public jobs yet, so they stay out of live delivery.
+
+Fresh India-fit startup audit after verification:
+
+- Sarvam AI: 62 strict India jobs, 7 fresh
+- Hevo Data: 32 strict India jobs, 2 fresh
+- BrowserStack: 15 strict India jobs
+- Attentive.ai: 13 strict India jobs, 0 fresh
+- SigNoz: 12 strict India jobs
+- Yugabyte: 10 strict India jobs, 1 fresh
+- Notion: 2 strict India jobs
+- Temporal: 1 strict India job, 1 fresh
+- Apna: 1 strict India job
+
+Promotion decision:
+
+- Yugabyte moved from `watch` to `keep_watch`.
+- Yugabyte is now in the live approved ProductCompanyRadar path.
+- ProductCompanyRadar now fetches 27 approved companies.
+- Latest radar-only check: 1,455 jobs from 27/27 approved companies.
+- Yugabyte contributed 12 raw jobs; India gates keep India roles and reject
+  foreign-only roles such as Remote USA.
+
+Not promoted yet:
+
+- Attentive.ai: enough India jobs, but no fresh signal in this audit.
+- Temporal: only one India marketing role.
+- Apna: only one India sales role.
+- Global devtool boards such as Supabase, Sourcegraph, Docker, Netlify,
+  Grafana, LangChain, Baseten, Vercel, and 1Password: jobs exist, but current
+  strict India-fit proof is still too weak for live trust.
+
+Next supply rule:
+
+- Add companies only after ATS verification + India-fit audit.
+- Promote only when strict India jobs exist.
+- Prefer fresh India roles over large global boards with no India eligibility.
+
+## 2026-07-08 Keka Startup Unlock
+
+Keka is now a real supported startup source when the public embed API is
+available.
+
+What changed:
+
+- ProductCompanyRadar can fetch Keka public embed jobs from:
+  `https://<tenant>.keka.com/careers/api/embedjobs/<portal>/active/<identifier>`
+- Keka slugs can now use:
+  `<tenant>.keka.com|<identifier>|<portal>`
+- The ATS verifier can detect Keka embed script URLs:
+  `https://<tenant>.keka.com/careers/api/embedjobs/js/<identifier>`
+- The verifier validates the active Keka JSON endpoint before recommending the
+  company.
+- Darwinbox remains blocked for now. Porter, Rapido, and Moneyview returned
+  HTML shells, not clean public job payloads.
+
+Current unlock result:
+
+- Startup verified ATS companies increased from 23 to 25.
+- Keka missing/blocked signals dropped from 5 to 3.
+- Scrut Automation is now fetchable through Keka, but stays watch-only because
+  the current roles are stale.
+- Signzy is now fetchable through Keka and promoted to `keep_watch`.
+
+Signzy proof:
+
+- Raw Keka jobs: 45
+- Role-relevant jobs: 36
+- Strict India jobs: 36
+- Fresh/hot jobs: 9
+- Location examples: Gurugram, Bangalore, Mumbai, Bengaluru, India
+
+Live radar result after Signzy promotion:
+
+- Approved companies: 28
+- Latest radar-only fetch: 1,487 jobs from 27/28 companies
+- Signzy contribution: 36 jobs
+- One source timed out in that run (`HackerRank`), so the active count reported
+  27/28; this is a runtime timeout, not a registry removal.
+
+Promotion decision:
+
+- Signzy: `keep_watch`, India hiring verified, live ProductCompanyRadar source.
+- Scrut Automation: `watch`, fetchable but not live until fresh roles appear.
+- Keka fetcher is now valuable for Indian startup supply, but only when the
+  public embed API returns jobs.
+
+## 2026-07-08 Bengaluru/Product Company Discovery Expansion
+
+The source expansion moved from "add more jobs" to a verified company discovery
+pipeline.
+
+New discovery queue:
+
+- Startup/product leads increased from 106 to 150.
+- Added 44 Bengaluru/India product-company leads across fintech, SaaS, AI,
+  devtools, edtech, logistics, consumer, and healthtech.
+- These leads are not live by default. They must pass ATS verification and
+  India-fit audit before promotion.
+
+New verifier result:
+
+- Verified public ATS companies increased from 27 to 33.
+- Newly verified companies from the Bengaluru/India expansion:
+  - Glance: Greenhouse, 36 jobs
+  - WebEngage: Keka embed API, 15 jobs
+  - Nanonets: Greenhouse, 14 jobs
+  - Jupiter: Keka embed API, 12 jobs
+  - Teachmint: Keka embed API, 30 jobs
+  - GoKwik: Keka embed API, 13 jobs
+- Newly unlocked Keka careerportal companies:
+  - Open Financial Technologies: 1 job
+  - Loop Health: 29 jobs
+
+Keka unlock improvement:
+
+- Keka host-only pages can now be upgraded by following the Keka
+  `/ats/documents/.../careerportal/*.html` shell.
+- This unlocked hidden embed API configs for Open Financial Technologies and
+  Loop Health.
+
+India-fit audit result for new candidates:
+
+- WebEngage: 15 strict India jobs, 1 fresh, 1 strong match
+- Glance: 21 strict India jobs, 6 fresh
+- GoKwik: 10 strict India jobs, 4 fresh
+- Teachmint: 7 strict India jobs, 1 fresh
+- Loop Health: 15 strict India jobs, 1 fresh
+- Nanonets: 3 strict India jobs, 0 fresh
+- Jupiter: 3 strict India jobs, 0 fresh
+- Open Financial Technologies: 1 strict India job, 0 fresh
+
+Promotion decision:
+
+- Promoted to live `keep_watch`:
+  - Glance
+  - WebEngage
+  - GoKwik
+  - Teachmint
+  - Loop Health
+- Kept as watch-only:
+  - Nanonets
+  - Jupiter
+  - Open Financial Technologies
+  - Scrut Automation
+
+Live ProductCompanyRadar after promotion:
+
+- Approved companies: 33
+- Latest radar-only fetch: 1,562 jobs from 33/33 companies
+- New source contributions:
+  - Signzy: 36
+  - Glance: 21
+  - Loop Health: 15
+  - WebEngage: 15
+  - GoKwik: 10
+  - Teachmint: 10
+  - Yugabyte: 12
+  - Sarvam AI: 62
+
+Blocked but important:
+
+- Darwinbox signals increased, but Darwinbox still returns HTML shells instead
+  of clean public job payloads for the tested tenants.
+- Freshteam signals exist, but no supported fetcher is live yet.
+- These remain discovery/audit signals, not delivery sources.
+
+Product rule:
+
+- ProductCompanyRadar is the product moat.
+- External/job-board APIs can suggest company names, but direct company/ATS
+  sources decide what reaches users.
+- More companies are useful only when they increase fresh, direct, India-valid
+  jobs.
+
+## 2026-07-09 Telegram Shortlist Quality Proof
+
+The live product should not be changed blindly while users are already receiving
+jobs. The next layer is a report-only Telegram shortlist audit:
+
+```powershell
+node scripts\audit-telegram-shortlist-quality.js
+```
+
+Local/exported cache mode:
+
+```powershell
+$env:TELEGRAM_AUDIT_INPUT="file"
+$env:TELEGRAM_AUDIT_FILE="reports\cache-export.json"
+node scripts\audit-telegram-shortlist-quality.js
+```
+
+What it proves:
+
+- For each role and experience lane, can NextOffer send 6-10 high-quality jobs?
+- Does the shortlist pass the same core expectations as Telegram delivery:
+  fresh/active, India-valid, profile matched, opportunity score, and Apply Window?
+- Which lanes are actually strong today versus thin or failing?
+
+Covered lanes:
+
+- Full Stack
+- Backend
+- Frontend
+- Software Engineer
+- AI / ML
+- Sales / BD
+- Marketing / Growth
+
+Experience checks:
+
+- 0-2 years
+- 0-4 years
+- 4+ years
+- Any experience
+
+Default high-quality gates:
+
+- Opportunity score >= 76
+- Apply Window score >= 65
+- Target sendable jobs per user: 6-10
+
+Output:
+
+- `reports/telegram-shortlist-quality.json`
+
+Product rule:
+
+- Do not tighten Telegram, experience, or ranking rules unless this report shows
+  the lane still has enough supply.
+- If a lane is thin, improve verified direct company supply first.
+- If a lane has volume but weak Apply Window, improve freshness/ranking before
+  sending more jobs.

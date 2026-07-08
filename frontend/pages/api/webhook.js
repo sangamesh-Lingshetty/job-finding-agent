@@ -1087,13 +1087,23 @@ async function sendJob(user, job, score, details) {
 
 async function supabaseRequest(path, options = {}) {
   const { url, key } = getSupabaseConfig();
-  const response = await fetch(`${url}/rest/v1/${path}`, {
-    ...options,
-    headers: {
-      ...supabaseHeaders(key, options.prefer),
-      ...(options.headers || {}),
-    },
-  });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), CONFIG.FETCH_TIMEOUT);
+  let response;
+
+  try {
+    response = await fetch(`${url}/rest/v1/${path}`, {
+      ...options,
+      signal: controller.signal,
+      headers: {
+        ...supabaseHeaders(key, options.prefer),
+        ...(options.headers || {}),
+      },
+    });
+  } finally {
+    clearTimeout(timeout);
+  }
+
   const text = await response.text();
   const data = text ? JSON.parse(text) : null;
 

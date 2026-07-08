@@ -68,6 +68,16 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Attentive.ai", priority: 3, atsType: "keka", atsSlug: "attentiveos.keka.com", careersUrl: "https://www.attentive.ai/careers", remoteIndiaConfidence: "unverified" },
   { name: "Razorpay", priority: 3, atsType: "greenhouse", atsSlug: "razorpaysoftwareprivatelimited", careersUrl: "https://razorpay.com/jobs/", remoteIndiaConfidence: "medium" },
   { name: "Druva", priority: 3, atsType: "greenhouse", atsSlug: "druva", careersUrl: "https://www.druva.com/about/careers", remoteIndiaConfidence: "unverified" },
+  { name: "Scrut Automation", priority: 3, atsType: "keka", atsSlug: "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default", careersUrl: "https://www.scrut.io/careers", remoteIndiaConfidence: "medium" },
+  { name: "Signzy", priority: 3, atsType: "keka", atsSlug: "signzy.keka.com|54e30b3d-e138-4862-8055-8b2ce8c31009|default", careersUrl: "https://www.signzy.com/careers/", remoteIndiaConfidence: "high" },
+  { name: "Loop Health", priority: 3, atsType: "keka", atsSlug: "loop.keka.com|3c648902-7075-4758-8ad3-c077e36641f4|default", careersUrl: "https://www.loophealth.com/careers", remoteIndiaConfidence: "medium" },
+  { name: "Open Financial Technologies", priority: 3, atsType: "keka", atsSlug: "openfinancial.keka.com|161570d3-d2be-4e8c-b233-d006f70cd371|default", careersUrl: "https://open.money/careers", remoteIndiaConfidence: "medium" },
+  { name: "Glance", priority: 3, atsType: "greenhouse", atsSlug: "glance", careersUrl: "https://glance.com/careers", remoteIndiaConfidence: "high" },
+  { name: "WebEngage", priority: 3, atsType: "keka", atsSlug: "webklipper.keka.com|db770a22-93d1-46f6-af73-c35e960ea796|default", careersUrl: "https://webengage.com/careers/", remoteIndiaConfidence: "high" },
+  { name: "GoKwik", priority: 3, atsType: "keka", atsSlug: "gokwik.keka.com|19d678f6-8b79-4532-a5f0-d57b593a822e|default", careersUrl: "https://www.gokwik.co/careers", remoteIndiaConfidence: "high" },
+  { name: "Teachmint", priority: 3, atsType: "keka", atsSlug: "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default", careersUrl: "https://www.teachmint.com/careers/", remoteIndiaConfidence: "medium" },
+  { name: "Nanonets", priority: 3, atsType: "greenhouse", atsSlug: "nanonets", careersUrl: "https://nanonets.com/careers", remoteIndiaConfidence: "medium" },
+  { name: "Jupiter", priority: 3, atsType: "keka", atsSlug: "jupiter.keka.com|b5279857-cf81-4dde-a215-fc48957ee2b5|default", careersUrl: "https://jupiter.money/careers/", remoteIndiaConfidence: "medium" },
   { name: "Supabase", priority: 3, atsType: "ashby", atsSlug: "supabase", careersUrl: "https://supabase.com/careers", remoteIndiaConfidence: "unverified" },
   { name: "Vercel", priority: 3, atsType: "greenhouse", atsSlug: "vercel", careersUrl: "https://vercel.com/careers", remoteIndiaConfidence: "unverified" },
   { name: "Netlify", priority: 3, atsType: "greenhouse", atsSlug: "netlify", careersUrl: "https://www.netlify.com/careers/", remoteIndiaConfidence: "unverified" },
@@ -99,7 +109,7 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Baseten", priority: 3, atsType: "ashby", atsSlug: "baseten", careersUrl: "https://www.baseten.co/careers", remoteIndiaConfidence: "unverified" },
   { name: "LangChain", priority: 3, atsType: "ashby", atsSlug: "langchain", careersUrl: "https://www.langchain.com/careers", remoteIndiaConfidence: "unverified" },
   { name: "Sarvam AI", priority: 3, atsType: "ashby", atsSlug: "sarvam", careersUrl: "https://www.sarvam.ai/careers", remoteIndiaConfidence: "unverified" },
-  { name: "Yugabyte", priority: 3, atsType: "greenhouse", atsSlug: "yugabyte", careersUrl: "https://www.yugabyte.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Yugabyte", priority: 3, atsType: "greenhouse", atsSlug: "yugabyte", careersUrl: "https://www.yugabyte.com/careers/", remoteIndiaConfidence: "medium" },
   { name: "Regrello", priority: 3, atsType: "lever", atsSlug: "regrello", careersUrl: "https://www.regrello.com/careers", remoteIndiaConfidence: "unverified" },
   { name: "Apna", priority: 3, atsType: "workable", atsSlug: "apna", careersUrl: "https://apna.co/careers", remoteIndiaConfidence: "unverified" },
   { name: "Uniphore", priority: 3, atsType: "workday", atsSlug: "uniphore.wd503.myworkdayjobs.com|uniphore|Uniphore", careersUrl: "https://uniphore.wd503.myworkdayjobs.com/Uniphore", remoteIndiaConfidence: "unverified" },
@@ -146,11 +156,21 @@ const COMPANY_REGISTRY_DECISIONS = {
   Almabase: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   SigNoz: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   "Sarvam AI": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
-  Yugabyte: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Yugabyte: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Regrello: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Apna: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Uniphore: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   "Attentive.ai": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  "Scrut Automation": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Signzy: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  "Loop Health": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  "Open Financial Technologies": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Glance: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  WebEngage: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  GoKwik: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Teachmint: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Nanonets: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Jupiter: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Canonical: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
   Dropbox: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
   Weave: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
@@ -163,9 +183,14 @@ const STARTUP_RADAR_COMPANY_NAMES = new Set([
   "Baseten",
   "BrowserStack",
   "Docker",
+  "Glance",
+  "GoKwik",
   "Grafana Labs",
   "Hevo Data",
+  "Jupiter",
   "LangChain",
+  "Loop Health",
+  "Nanonets",
   "Netlify",
   "Notion",
   "Oyster",
@@ -174,12 +199,17 @@ const STARTUP_RADAR_COMPANY_NAMES = new Set([
   "Render",
   "Sarvam AI",
   "Sentry",
+  "Signzy",
   "SigNoz",
+  "Scrut Automation",
+  "Open Financial Technologies",
   "Sourcegraph",
   "Supabase",
+  "Teachmint",
   "Temporal",
   "Twingate",
   "Vercel",
+  "WebEngage",
   "Yugabyte",
 ]);
 
@@ -518,6 +548,22 @@ function parseKekaBoard(atsSlug = "") {
   const raw = safeText(atsSlug);
   if (!raw) return null;
 
+  if (raw.includes("|")) {
+    const [hostPart, identifier, portalName = "default"] = raw
+      .split("|")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const host = hostPart.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+    if (!host.endsWith(".keka.com") || !identifier) return null;
+    return {
+      host,
+      identifier,
+      portalName,
+      careersUrl: `https://${host}/careers`,
+      activeJobsUrl: `https://${host}/careers/api/embedjobs/${portalName}/active/${identifier}`,
+    };
+  }
+
   try {
     const url = new URL(raw.startsWith("http") ? raw : `https://${raw}`);
     const host = url.host;
@@ -529,6 +575,93 @@ function parseKekaBoard(atsSlug = "") {
   } catch (_) {
     return null;
   }
+}
+
+function formatKekaLocation(job = {}) {
+  const locations = Array.isArray(job.jobLocations) ? job.jobLocations : [];
+  const labels = locations
+    .map((location) =>
+      [
+        safeText(location.city || location.name),
+        safeText(location.state),
+        safeText(location.countryName),
+      ]
+        .filter(Boolean)
+        .join(", "),
+    )
+    .filter(Boolean);
+
+  return labels.length ? labels.join(" / ") : "India";
+}
+
+function extractKekaCareerportalUrls(html = "", baseUrl = "") {
+  const urls = new Set();
+  const patterns = [
+    /fetch\(["']([^"']*\/ats\/documents\/[^"']*\/careerportal\/[^"']+\.html)["']/gi,
+    /["']([^"']*\/ats\/documents\/[^"']*\/careerportal\/[^"']+\.html)["']/gi,
+  ];
+
+  for (const pattern of patterns) {
+    for (const match of String(html).matchAll(pattern)) {
+      try {
+        urls.add(new URL(match[1], baseUrl).toString());
+      } catch (_) {
+        continue;
+      }
+    }
+  }
+
+  return [...urls].slice(0, 3);
+}
+
+function extractKekaApiBoardFromHtml(html = "", fallbackHost = "") {
+  const scriptMatch = String(html).match(
+    /https?:\/\/([^/\s"']+\.keka\.com)\/careers\/api\/embedjobs\/js\/([a-f0-9-]+)/i,
+  );
+
+  if (scriptMatch) {
+    const host = scriptMatch[1];
+    const identifier = scriptMatch[2];
+    return {
+      host,
+      identifier,
+      portalName: "default",
+      careersUrl: `https://${host}/careers`,
+      activeJobsUrl: `https://${host}/careers/api/embedjobs/default/active/${identifier}`,
+    };
+  }
+
+  const identifierMatch = String(html).match(/identifier\s*:\s*['"]([^'"]+)['"]/i);
+  const domainMatch = String(html).match(/domain\s*:\s*['"]https?:\/\/([^/'"]+\.keka\.com)\/careers\/?['"]/i);
+  const portalMatch = String(html).match(/portalName\s*:\s*['"]([^'"]+)['"]/i);
+  const host = domainMatch?.[1] || fallbackHost;
+  const identifier = identifierMatch?.[1];
+  const portalName = portalMatch?.[1] || "default";
+
+  if (!host || !identifier) return null;
+
+  return {
+    host,
+    identifier,
+    portalName,
+    careersUrl: `https://${host}/careers`,
+    activeJobsUrl: `https://${host}/careers/api/embedjobs/${portalName}/active/${identifier}`,
+  };
+}
+
+async function discoverKekaApiBoard(board, html = "") {
+  const embedded = extractKekaApiBoardFromHtml(html, board.host);
+  if (embedded) return embedded;
+
+  for (const url of extractKekaCareerportalUrls(html, board.careersUrl)) {
+    const res = await fetchWithTimeout(url);
+    if (!res.ok) continue;
+    const documentHtml = await res.text();
+    const fromDocument = extractKekaApiBoardFromHtml(documentHtml, board.host);
+    if (fromDocument) return fromDocument;
+  }
+
+  return null;
 }
 
 function parseKekaJobs(company, html = "") {
@@ -567,6 +700,44 @@ function parseKekaJobs(company, html = "") {
   }
 
   return jobs;
+}
+
+function normalizeKekaApiJob(company, job) {
+  const board = parseKekaBoard(company.atsSlug);
+  const host = board?.host || company.name;
+  const id = safeText(job.id || job.jobNumber || job.title);
+  const title = safeText(job.title);
+  const experience = safeText(job.experience);
+  const skills = Array.isArray(job.skillNames) ? job.skillNames.join(", ") : "";
+  const description = stripHtml(
+    [
+      job.description,
+      job.excerpt,
+      experience ? `Experience: ${experience}` : "",
+      skills ? `Skills: ${skills}` : "",
+      job.departmentName ? `Department: ${job.departmentName}` : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
+  );
+
+  return {
+    id: `radar-keka-${host}-${id}`,
+    title,
+    company: company.name,
+    location: formatKekaLocation(job),
+    salary: safeText(job.salaryRange),
+    url: board
+      ? `https://${board.host}/careers/jobdetails/${id}`
+      : company.careersUrl,
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText(description, 1200),
+    posted: safeText(job.publishedOn).slice(0, 10),
+  };
 }
 
 function normalizeKekaJob(company, job) {
@@ -707,8 +878,35 @@ async function fetchCompanyJobs(company) {
   if (company.atsType === "keka") {
     const board = parseKekaBoard(company.atsSlug);
     if (!board) return [];
+    if (board.activeJobsUrl) {
+      const res = await fetchWithTimeout(board.activeJobsUrl, {
+        headers: { Accept: "application/json" },
+      });
+      if (res.ok) {
+        const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
+        return (Array.isArray(data) ? data : []).map((job) =>
+          normalizeKekaApiJob(company, job),
+        );
+      }
+    }
+
     const res = await fetchWithTimeout(board.careersUrl);
     let html = res.ok ? await res.text() : "";
+    const discoveredBoard = await discoverKekaApiBoard(board, html);
+    if (discoveredBoard?.activeJobsUrl) {
+      const apiRes = await fetchWithTimeout(discoveredBoard.activeJobsUrl, {
+        headers: { Accept: "application/json" },
+      });
+      if (apiRes.ok) {
+        const data = await readJson(apiRes, `ProductCompanyRadar ${company.name}`);
+        return (Array.isArray(data) ? data : []).map((job) =>
+          normalizeKekaApiJob(
+            { ...company, atsSlug: `${discoveredBoard.host}|${discoveredBoard.identifier}|${discoveredBoard.portalName}` },
+            job,
+          ),
+        );
+      }
+    }
 
     let jobs = parseKekaJobs(company, html);
 

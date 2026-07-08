@@ -2818,9 +2818,9 @@ function scoreJobForUser(job, user) {
 
   let freshnessBonus = 0;
   const freshness = getFreshnessBucket(job);
-  if (freshness === "high") freshnessBonus = 5;
-  else if (freshness === "very_high") freshnessBonus = 8;
-  else if (freshness === "medium") freshnessBonus = 2;
+  if (freshness === "hot") freshnessBonus = 8;
+  else if (freshness === "fresh" || freshness === "newly_discovered") freshnessBonus = 5;
+  else if (freshness === "recent") freshnessBonus = 2;
 
   const penalty =
     CONFIG.REJECT_ROLE_FAMILIES.includes(classification.role) ||
@@ -2831,12 +2831,14 @@ function scoreJobForUser(job, user) {
   const experienceBonus =
     experienceFit.label === "0-2 fit"
       ? 6
+      : experienceFit.label === "0-4 fit"
+        ? 4
       : experienceFit.label === "stretch 3+ years fit"
         ? -6
-        : experienceFit.label === "stretch 3+ years"
-          ? -12
-          : experienceFit.label === "unknown level"
-            ? -10
+      : experienceFit.label === "stretch 3+ years"
+        ? -12
+        : experienceFit.status === "open_level"
+          ? 0
         : 0;
 
   if (!matchedStackTerms.length && classification.role !== allowedRoles[0]) {
@@ -2881,31 +2883,31 @@ function scoreOpportunityForUser(job, user, options = {}) {
   );
 
   let roleScore = 0;
-  if (allowedRoles[0] === classification.role) roleScore = 20;
-  else if (allowedRoles.includes(classification.role)) roleScore = 17;
-  else if (classification.role === "software") roleScore = 14;
+  if (allowedRoles[0] === classification.role) roleScore = 28;
+  else if (allowedRoles.includes(classification.role)) roleScore = 24;
+  else if (classification.role === "software") roleScore = 20;
   else if (classification.role === "unknown") {
     const hasRoleTerm =
       roleTerms.some((term) => includesTerm(title, term)) ||
       roleTerms.some((term) => includesTerm(text, term));
-    roleScore = hasRoleTerm || skillScore >= 12 ? 12 : 6;
+    roleScore = hasRoleTerm || skillScore >= 12 ? 14 : 6;
   }
 
   let locationScore = 12;
   if (isIndiaBasedUser(user) && ["india_remote_verified", "india_verified"].includes(locationFit.status)) {
-    locationScore = 20;
+    locationScore = 24;
   }
   else if (isIndiaBasedUser(user) && locationFit.status === "global_india_eligible") {
-    locationScore = 19;
+    locationScore = 22;
   }
   else if (isIndiaBasedUser(user) && locationFit.status === "no_restriction_remote") {
-    locationScore = 18;
+    locationScore = 20;
   }
   else if (isIndiaBasedUser(user) && locationFit.status === "india_hybrid_verified") {
-    locationScore = 16;
+    locationScore = 18;
   }
   else if (isIndiaBasedUser(user) && locationFit.status === "india_onsite_verified") {
-    locationScore = 13;
+    locationScore = 16;
   }
   else if (isIndiaBasedUser(user) && locationFit.status === "india_possible") {
     locationScore = 8;
@@ -2918,22 +2920,25 @@ function scoreOpportunityForUser(job, user, options = {}) {
 
   const freshness = getFreshnessBucket(job);
   let freshnessScore = 0;
-  if (freshness === "very_high") freshnessScore = 20;
-  else if (freshness === "high") freshnessScore = 16;
-  else if (freshness === "medium") freshnessScore = 8;
-  else if (freshness === "unknown") freshnessScore = 6;
+  if (freshness === "hot") freshnessScore = 20;
+  else if (freshness === "fresh") freshnessScore = 16;
+  else if (freshness === "newly_discovered") freshnessScore = 14;
+  else if (freshness === "recent") freshnessScore = 8;
+  else if (freshness === "unknown") freshnessScore = 4;
 
-  const sourceScore = isDirectAtsJob(job) ? 15 : 7;
+  const sourceScore = isDirectAtsJob(job) ? 18 : 6;
   const experienceFit = getExperienceFit(job, user);
   const experienceScore =
     experienceFit.status === "experience_verified" && experienceFit.label === "0-2 fit"
       ? 8
+      : experienceFit.status === "experience_verified" && experienceFit.label === "0-4 fit"
+        ? 6
       : experienceFit.status === "stretch" && experienceFit.label === "stretch 3+ years fit"
         ? -8
-        : experienceFit.status === "stretch"
-          ? -14
+      : experienceFit.status === "stretch"
+        ? -14
           : experienceFit.status === "open_level"
-            ? -10
+            ? 2
             : 4;
   const baseScore =
     roleScore + skillScore + locationScore + freshnessScore + sourceScore + experienceScore;

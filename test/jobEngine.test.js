@@ -729,6 +729,62 @@ test("does not reject a good role only because the stack misses", () => {
   assert.ok(engine.scorePreviewOpportunity(job, softwareIndiaUser).score > 0);
 });
 
+test("scores fresh direct ATS India roles high enough for Telegram even with thin stack text", () => {
+  const fullStackIndiaUser = {
+    id: "u8-direct-ats-thin-stack",
+    job_role: "Full Stack Engineer",
+    keywords: ["node", "react", "typescript", "aws"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "sarvam-forward-deployed",
+    title: "Forward Deployed Engineer",
+    company: "Sarvam AI",
+    location: "Bengaluru",
+    description:
+      "Build full-stack AI applications, infrastructure, and customer-facing systems for Indian enterprises.",
+    source: "ProductCompanyRadar",
+    role: "fullstack",
+    remote_scope: "india",
+    confidence: 0.75,
+    url: "https://example.com/sarvam-forward-deployed",
+    posted: new Date().toISOString(),
+    first_seen: new Date().toISOString(),
+    last_seen: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, fullStackIndiaUser), "");
+  assert.equal(engine.matchesJobForUser(job, fullStackIndiaUser), true);
+  assert.ok(engine.scoreOpportunityForUser(job, fullStackIndiaUser) >= 76);
+});
+
+test("fresh direct ATS backend roles get freshness credit in delivery scoring", () => {
+  const backendIndiaUser = {
+    id: "u8-backend-fresh-score",
+    job_role: "Backend Engineer",
+    keywords: ["java", "spring boot", "api"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "fresh-java-backend",
+    title: "Java Backend Engineer",
+    company: "Example Product Company",
+    location: "Remote India",
+    description: "Build Java Spring Boot APIs for a product engineering team.",
+    source: "Greenhouse",
+    url: "https://example.com/fresh-java-backend",
+    posted: new Date().toISOString(),
+    first_seen: new Date().toISOString(),
+    last_seen: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getFreshnessBucket(job), "hot");
+  assert.equal(engine.matchesJobForUser(job, backendIndiaUser), true);
+  assert.ok(engine.scoreOpportunityForUser(job, backendIndiaUser) >= 76);
+});
+
 test("one typo-tolerant stack match among many still boosts the job", () => {
   const messyStackUser = {
     id: "u8-messy-stack",

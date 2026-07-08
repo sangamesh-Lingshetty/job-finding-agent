@@ -27,7 +27,12 @@ const CONFIG = {
   ADZUNA_APP_ID: process.env.ADZUNA_APP_ID,
   ADZUNA_APP_KEY: process.env.ADZUNA_APP_KEY,
 
-  MAX_JOBS_PER_USER: 10,
+  MAX_JOBS_PER_USER: Number(process.env.MAX_JOBS_PER_USER || 10),
+  TELEGRAM_MIN_JOBS: Number(process.env.TELEGRAM_MIN_JOBS || 6),
+  TELEGRAM_MIN_SCORE: Number(process.env.TELEGRAM_MIN_SCORE || 76),
+  TELEGRAM_MIN_APPLY_WINDOW_SCORE: Number(
+    process.env.TELEGRAM_MIN_APPLY_WINDOW_SCORE || 65,
+  ),
   FETCH_TIMEOUT: 12000,
   CRON_SCHEDULE: process.env.CRON_SCHEDULE || "0 8 * * *",
   CRON_TIMEZONE: process.env.CRON_TIMEZONE || "Asia/Kolkata",
@@ -920,13 +925,22 @@ function supabaseHeaders(prefer) {
 }
 
 async function supabaseRequest(path, options = {}) {
-  const response = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/${path}`, {
-    ...options,
-    headers: {
-      ...supabaseHeaders(options.prefer),
-      ...(options.headers || {}),
-    },
-  });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), CONFIG.FETCH_TIMEOUT);
+  let response;
+
+  try {
+    response = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/${path}`, {
+      ...options,
+      signal: controller.signal,
+      headers: {
+        ...supabaseHeaders(options.prefer),
+        ...(options.headers || {}),
+      },
+    });
+  } finally {
+    clearTimeout(timeout);
+  }
 
   const text = await response.text();
   const data = text ? JSON.parse(text) : null;
@@ -2642,6 +2656,16 @@ async function sendTelegram(chatId, message, extraPayload = {}) {
   }
 }
 
+async function sendTelegramSafe(chatId, message, context = "telegram", extraPayload = {}) {
+  try {
+    await sendTelegram(chatId, message, extraPayload);
+    return true;
+  } catch (err) {
+    console.error(`${context} failed:`, err.message);
+    return false;
+  }
+}
+
 async function sendJob(user, job, score, details) {
   const sentJob = await createSentJob(user.id, job.id);
   const salary = job.salary && job.salary !== "-" ? job.salary : "Not listed";
@@ -2714,6 +2738,65 @@ function escapeHtml(value = "") {
     .replace(/"/g, "&quot;");
 }
 
+function getTelegramLocationPriority(job, user) {
+  const { status } = recruiterEngine.getLocationFit(job, user);
+  const priorities = {
+    india_remote_verified: 6,
+    india_verified: 6,
+    global_india_eligible: 5,
+    no_restriction_remote: 4,
+    india_hybrid_verified: 3,
+    india_onsite_verified: 2,
+  };
+
+  return priorities[status] || 0;
+}
+
+function getFirstSeenTime(job) {
+  return new Date(job.first_seen || job.posted || 0).getTime() || 0;
+}
+
+function buildTelegramShortlist(scored, user, sentJobs) {
+  return scored
+    .filter((item) => !sentJobs.has(item.job.id))
+    .map((item) => {
+      const applyWindow = recruiterEngine.getApplyWindow(
+        item.job,
+        user,
+        item.score,
+      );
+
+      return {
+        ...item,
+        applyWindow,
+        freshness: recruiterEngine.getFreshnessInfo(item.job),
+        locationPriority: getTelegramLocationPriority(item.job, user),
+      };
+    })
+    .filter((item) => item.score >= CONFIG.TELEGRAM_MIN_SCORE)
+    .filter(
+      (item) =>
+        (item.applyWindow?.score || 0) >=
+        CONFIG.TELEGRAM_MIN_APPLY_WINDOW_SCORE,
+    )
+    .sort((a, b) => {
+      const applyWindowDiff =
+        (b.applyWindow?.score || 0) - (a.applyWindow?.score || 0);
+      if (applyWindowDiff !== 0) return applyWindowDiff;
+
+      const freshnessDiff = (b.freshness?.rank || 0) - (a.freshness?.rank || 0);
+      if (freshnessDiff !== 0) return freshnessDiff;
+
+      const locationDiff = b.locationPriority - a.locationPriority;
+      if (locationDiff !== 0) return locationDiff;
+
+      const scoreDiff = b.score - a.score;
+      if (scoreDiff !== 0) return scoreDiff;
+
+      return getFirstSeenTime(b.job) - getFirstSeenTime(a.job);
+    });
+}
+
 async function runForUser(user, jobs) {
   const sentJobs = await getSentJobIds(user.id);
   const uniqueJobs = dedupeJobs(jobs);
@@ -2750,17 +2833,16 @@ async function runForUser(user, jobs) {
       const scoreDiff = b.score - a.score;
       if (scoreDiff !== 0) return scoreDiff;
 
-      const aFirstSeen = new Date(a.job.first_seen || a.job.posted || 0).getTime() || 0;
-      const bFirstSeen = new Date(b.job.first_seen || b.job.posted || 0).getTime() || 0;
-      return bFirstSeen - aFirstSeen;
+      return getFirstSeenTime(b.job) - getFirstSeenTime(a.job);
     });
 
   const fresh = scored.filter((item) => !sentJobs.has(item.job.id));
-  const finalJobs = fresh.slice(0, CONFIG.MAX_JOBS_PER_USER);
+  const shortlisted = buildTelegramShortlist(scored, user, sentJobs);
+  const finalJobs = shortlisted.slice(0, CONFIG.MAX_JOBS_PER_USER);
   let sentCount = 0;
 
   console.log(
-    `${user.email || user.id}: raw=${jobs.length}, unique=${uniqueJobs.length}, freshActive=${freshActive.length}, locationEligible=${locationEligible.length}, indiaPossible=${indiaPossible}, verifiedLocation=${verifiedLocationEligible.length}, experienceHidden=${experienceHidden.length}, experienceEligible=${experienceEligible.length}, matched=${matched.length}, opportunity=${scored.length}, unsent=${fresh.length}`,
+    `${user.email || user.id}: raw=${jobs.length}, unique=${uniqueJobs.length}, freshActive=${freshActive.length}, locationEligible=${locationEligible.length}, indiaPossible=${indiaPossible}, verifiedLocation=${verifiedLocationEligible.length}, experienceHidden=${experienceHidden.length}, experienceEligible=${experienceEligible.length}, matched=${matched.length}, opportunity=${scored.length}, unsent=${fresh.length}, telegramShortlist=${shortlisted.length}, telegramCap=${CONFIG.MAX_JOBS_PER_USER}`,
   );
 
   for (const item of finalJobs) {
@@ -2780,7 +2862,18 @@ async function runForUser(user, jobs) {
 ⭐ Opportunity jobs: ${scored.length}
 🆕 Sent today: ${sentCount}`;
 
-  await sendTelegram(user.telegram_chat_id, summary);
+  const belowTargetNote =
+    shortlisted.length > 0 && sentCount < CONFIG.TELEGRAM_MIN_JOBS
+      ? "\n\nOnly the jobs that cleared the high-quality Telegram bar were sent."
+      : "";
+  const summaryWithQuality = `${summary}
+High-quality shortlist: ${shortlisted.length}${belowTargetNote}`;
+
+  await sendTelegramSafe(
+    user.telegram_chat_id,
+    summaryWithQuality,
+    `Summary send failed for ${user.email || user.id}`,
+  );
 
   return sentCount;
 }

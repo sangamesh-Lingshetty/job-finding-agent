@@ -6,9 +6,9 @@ env:
 on:
 
   schedule:
-    # GitHub Actions cron is UTC. 02:30 UTC = 08:00 Asia/Kolkata / IST.
+    # GitHub Actions cron is UTC. 03:00 UTC = 08:30 Asia/Kolkata / IST.
     # Scheduled workflows may still be delayed by GitHub queueing.
-    - cron: '30 2 * * *'
+    - cron: '0 3 * * *'
 
   workflow_dispatch:
 

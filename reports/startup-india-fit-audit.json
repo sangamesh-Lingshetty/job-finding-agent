@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-07-06T18:45:22.733Z",
+  "generatedAt": "2026-07-08T18:28:23.313Z",
   "input": "D:\\job hunting agent\\reports\\startup-ats-verification-summary.json",
   "minScore": 70,
-  "companiesChecked": 24,
+  "companiesChecked": 33,
   "results": [
     {
       "company": "Sarvam AI",
       "atsType": "ashby",
       "atsSlug": "sarvam",
-      "rawJobs": 65,
-      "roleRelevant": 64,
-      "strictIndiaEligible": 64,
+      "rawJobs": 63,
+      "roleRelevant": 62,
+      "strictIndiaEligible": 62,
       "noRestrictionRemote": 0,
-      "freshActive": 6,
+      "freshActive": 7,
       "strictByLocation": {
-        "india_onsite_verified": 64
+        "india_onsite_verified": 62
       },
       "strongMatches": 2,
       "strongByProfile": {
@@ -71,7 +71,7 @@
           "title": "Marketing Operations Manager",
           "location": "Bengaluru",
           "locationStatus": "india_onsite_verified",
-          "freshness": "fresh",
+          "freshness": "recent",
           "posted": "2026-07-05",
           "url": "https://jobs.ashbyhq.com/sarvam/12d53c76-3b0a-4ced-8320-aa746e962648"
         },
@@ -100,10 +100,10 @@
           "company": "Sarvam AI",
           "location": "Bengaluru",
           "locationStatus": "india_onsite_verified",
-          "freshness": "fresh",
+          "freshness": "recent",
           "posted": "2026-07-05",
           "url": "https://jobs.ashbyhq.com/sarvam/781b1d5a-b585-4fbd-afe0-e6e4a997482e",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Experience is not restricted for this lane\ntitle: marketing, growth\nstack: marketing, growth\nrole: marketing, growth\nopportunity: posted 1d ago, direct ats, onsite india, manager experience"
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Experience is not restricted for this lane\ntitle: marketing, growth\nstack: marketing, growth\nrole: marketing, growth\nopportunity: posted 3d ago, direct ats, onsite india, manager experience"
         },
         {
           "profile": "Marketing / Growth",
@@ -112,12 +112,211 @@
           "company": "Sarvam AI",
           "location": "Bengaluru",
           "locationStatus": "india_onsite_verified",
-          "freshness": "fresh",
+          "freshness": "recent",
           "posted": "2026-07-05",
           "url": "https://jobs.ashbyhq.com/sarvam/ad1549b6-3022-46b6-a5b7-01d5b11198df",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Experience is not restricted for this lane\ntitle: marketing, growth\nstack: marketing, growth\nrole: marketing, growth\nopportunity: posted 1d ago, direct ats, onsite india, manager experience"
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Experience is not restricted for this lane\ntitle: marketing, growth\nstack: marketing, growth\nrole: marketing, growth\nopportunity: posted 3d ago, direct ats, onsite india, manager experience"
         }
       ],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "WebEngage",
+      "atsType": "keka",
+      "atsSlug": "webklipper.keka.com|db770a22-93d1-46f6-af73-c35e960ea796|default",
+      "rawJobs": 15,
+      "roleRelevant": 15,
+      "strictIndiaEligible": 15,
+      "noRestrictionRemote": 0,
+      "freshActive": 1,
+      "strictByLocation": {
+        "india_remote_verified": 13,
+        "india_onsite_verified": 2
+      },
+      "strongMatches": 1,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 1,
+        "marketing": 0
+      },
+      "recommendation": "watch_candidate",
+      "sampleStrictJobs": [
+        {
+          "title": "Senior Account Manager (Enterprise Sales)",
+          "location": "Mumbai, MH, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "recent",
+          "posted": "2026-07-03",
+          "url": "https://webklipper.keka.com/careers/jobdetails/78545"
+        },
+        {
+          "title": "Territory Sales Manager (BFSI)",
+          "location": "Mumbai, MH, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-26",
+          "url": "https://webklipper.keka.com/careers/jobdetails/77788"
+        },
+        {
+          "title": "Territory Sales Manager",
+          "location": "Mumbai, MH, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-26",
+          "url": "https://webklipper.keka.com/careers/jobdetails/77787"
+        },
+        {
+          "title": "Partner Development Manager – International Markets",
+          "location": "Mumbai, MH, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "older",
+          "posted": "2026-06-15",
+          "url": "https://webklipper.keka.com/careers/jobdetails/76059"
+        },
+        {
+          "title": "Collection Executive",
+          "location": "Mumbai, MH, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "older",
+          "posted": "2026-06-19",
+          "url": "https://webklipper.keka.com/careers/jobdetails/74536"
+        },
+        {
+          "title": "Sales & Partner Manager – LATAM",
+          "location": "India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-06-03",
+          "url": "https://webklipper.keka.com/careers/jobdetails/74290"
+        },
+        {
+          "title": "Campaign Executive",
+          "location": "Bengaluru, KA, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-05-22",
+          "url": "https://webklipper.keka.com/careers/jobdetails/72835"
+        },
+        {
+          "title": "Solution Consultant",
+          "location": "Mumbai, MH, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-06-08",
+          "url": "https://webklipper.keka.com/careers/jobdetails/66364"
+        }
+      ],
+      "topMatches": [
+        {
+          "profile": "Sales / BD",
+          "score": 71,
+          "title": "Senior Account Manager (Enterprise Sales)",
+          "company": "WebEngage",
+          "location": "Mumbai, MH, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "recent",
+          "posted": "2026-07-03",
+          "url": "https://webklipper.keka.com/careers/jobdetails/78545",
+          "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Experience is not restricted for this lane\ntitle: sales, account manager\nstack: sales\nrole: sales, account manager\nopportunity: posted 5d ago, direct ats, remote india, manager experience"
+        }
+      ],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Signzy",
+      "atsType": "keka",
+      "atsSlug": "signzy.keka.com|54e30b3d-e138-4862-8055-8b2ce8c31009|default",
+      "rawJobs": 45,
+      "roleRelevant": 36,
+      "strictIndiaEligible": 36,
+      "noRestrictionRemote": 0,
+      "freshActive": 9,
+      "strictByLocation": {
+        "india_onsite_verified": 34,
+        "india_remote_verified": 2
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "watch_candidate",
+      "sampleStrictJobs": [
+        {
+          "title": "Business Development Specialist - US",
+          "location": "Gurugram, Haryana, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134200"
+        },
+        {
+          "title": "Lead Generation Associate",
+          "location": "Bangalore, KA, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134197"
+        },
+        {
+          "title": "Partnership Intern",
+          "location": "Mumbai, MH, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134195"
+        },
+        {
+          "title": "SRE-2",
+          "location": "Bengaluru, Karnataka, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134182"
+        },
+        {
+          "title": "Product Research Manager",
+          "location": "Mumbai, MH, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134173"
+        },
+        {
+          "title": "Enterprise Sales Manager",
+          "location": "Mumbai, MH, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134130"
+        },
+        {
+          "title": "PreSales Consultant",
+          "location": "Mumbai, MH, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134128"
+        },
+        {
+          "title": "Social Media Manager",
+          "location": "Gurugram, Haryana, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134127"
+        }
+      ],
+      "topMatches": [],
       "sampleNoRestrictionRemote": [],
       "error": ""
     },
@@ -125,13 +324,13 @@
       "company": "Hevo Data",
       "atsType": "lever",
       "atsSlug": "hevodata",
-      "rawJobs": 40,
-      "roleRelevant": 30,
-      "strictIndiaEligible": 30,
+      "rawJobs": 42,
+      "roleRelevant": 32,
+      "strictIndiaEligible": 32,
       "noRestrictionRemote": 0,
-      "freshActive": 1,
+      "freshActive": 2,
       "strictByLocation": {
-        "india_onsite_verified": 30
+        "india_onsite_verified": 32
       },
       "strongMatches": 0,
       "strongByProfile": {
@@ -169,6 +368,14 @@
           "url": "https://jobs.lever.co/hevodata/d8ea771e-fe9b-4c14-b184-4bed18296928"
         },
         {
+          "title": "Associate Account Executive (SMB - US)",
+          "location": "Bengaluru, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-07",
+          "url": "https://jobs.lever.co/hevodata/f74eb975-45dd-47a8-a27a-5880d1d776c7"
+        },
+        {
           "title": "Business Development Representative (US)",
           "location": "Bengaluru, India",
           "locationStatus": "india_onsite_verified",
@@ -180,7 +387,7 @@
           "title": "Director of Engineering",
           "location": "Bangalore, India",
           "locationStatus": "india_onsite_verified",
-          "freshness": "recent",
+          "freshness": "older",
           "posted": "2026-06-30",
           "url": "https://jobs.lever.co/hevodata/96b31db5-3825-4a1b-868b-43ed969848d1"
         },
@@ -199,14 +406,283 @@
           "freshness": "older",
           "posted": "2026-06-23",
           "url": "https://jobs.lever.co/hevodata/e5f3a222-9686-4c2d-959f-6238eab503b0"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Glance",
+      "atsType": "greenhouse",
+      "atsSlug": "glance",
+      "rawJobs": 36,
+      "roleRelevant": 21,
+      "strictIndiaEligible": 21,
+      "noRestrictionRemote": 0,
+      "freshActive": 6,
+      "strictByLocation": {
+        "india_onsite_verified": 21
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "watch_candidate",
+      "sampleStrictJobs": [
+        {
+          "title": "Applied Scientist III - Recommendation System",
+          "location": "Bangalore",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-06",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7443309"
+        },
+        {
+          "title": "Consumer Insights",
+          "location": "Bangalore",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-24",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7952011"
+        },
+        {
+          "title": "Lead — Community Marketing",
+          "location": "Bangalore",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-23",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7972049"
+        },
+        {
+          "title": "Lead - Customer Relationship Management",
+          "location": "Bangalore",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-23",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7988150"
+        },
+        {
+          "title": "Lead - Design",
+          "location": "Bangalore",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-23",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7650028"
+        },
+        {
+          "title": "Lead - FP&A",
+          "location": "Bangalore",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-23",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/8007015"
+        },
+        {
+          "title": "Lead - Motion Graphics",
+          "location": "Bangalore",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-23",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7989034"
+        },
+        {
+          "title": "Lead - Taxation",
+          "location": "Bangalore",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-23",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7903950"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Attentive.ai",
+      "atsType": "keka",
+      "atsSlug": "attentiveos.keka.com",
+      "rawJobs": 19,
+      "roleRelevant": 16,
+      "strictIndiaEligible": 16,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {
+        "india_onsite_verified": 14,
+        "india_remote_verified": 2
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "watch_candidate",
+      "sampleStrictJobs": [
+        {
+          "title": "Visual Design Intern",
+          "location": "Noida, UP, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-11",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/144399"
+        },
+        {
+          "title": "Administration Executive",
+          "location": "Noida, UP, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-06-08",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/143786"
+        },
+        {
+          "title": "Customer Support Executive",
+          "location": "Noida, UP, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-05-14",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/139538"
+        },
+        {
+          "title": "Senior BIM Engineer – Mechanical",
+          "location": "Noida, UP, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-05-07",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/138592"
+        },
+        {
+          "title": "Sales Development Representative",
+          "location": "Noida, UP, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-05-04",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/138041"
+        },
+        {
+          "title": "Software Engineer-III (Backend)",
+          "location": "Noida, UP, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-04-27",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/137196"
+        },
+        {
+          "title": "Software Engineer-II (Backend)",
+          "location": "Noida, UP, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-04-27",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/137190"
+        },
+        {
+          "title": "Software Engineer- II (Fullstack)",
+          "location": "Noida, UP, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-04-20",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/136353"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Loop Health",
+      "atsType": "keka",
+      "atsSlug": "loop.keka.com|3c648902-7075-4758-8ad3-c077e36641f4|default",
+      "rawJobs": 29,
+      "roleRelevant": 15,
+      "strictIndiaEligible": 15,
+      "noRestrictionRemote": 0,
+      "freshActive": 1,
+      "strictByLocation": {
+        "india_onsite_verified": 15
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "watch_candidate",
+      "sampleStrictJobs": [
+        {
+          "title": "Enterprise Sales Lead",
+          "location": "Mumbai, MH, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "recent",
+          "posted": "2026-07-03",
+          "url": "https://loop.keka.com/careers/jobdetails/149626"
+        },
+        {
+          "title": "VP - Revenue Operations",
+          "location": "Bengaluru, KA, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-04-14",
+          "url": "https://loop.keka.com/careers/jobdetails/135602"
         },
         {
           "title": "Product Manager",
-          "location": "Bangalore, India",
+          "location": "Bengaluru, KA, India",
           "locationStatus": "india_onsite_verified",
           "freshness": "archive",
-          "posted": "2026-04-30",
-          "url": "https://jobs.lever.co/hevodata/c665b22f-6336-4ec2-88d8-4165f51d5396"
+          "posted": "2026-03-11",
+          "url": "https://loop.keka.com/careers/jobdetails/131530"
+        },
+        {
+          "title": "Full Stack Developer",
+          "location": "Bengaluru, KA, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-29",
+          "url": "https://loop.keka.com/careers/jobdetails/118040"
+        },
+        {
+          "title": "Sales Development Manager",
+          "location": "Mumbai",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2025-09-24",
+          "url": "https://loop.keka.com/careers/jobdetails/108444"
+        },
+        {
+          "title": "Sales Development Manager",
+          "location": "Bengaluru, KA, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2025-09-17",
+          "url": "https://loop.keka.com/careers/jobdetails/105582"
+        },
+        {
+          "title": "Product Success Specialist",
+          "location": "Bengaluru, KA, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-30",
+          "url": "https://loop.keka.com/careers/jobdetails/99468"
+        },
+        {
+          "title": "Senior Sales Development Manager",
+          "location": "Bengaluru, KA, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-05-25",
+          "url": "https://loop.keka.com/careers/jobdetails/82161"
         }
       ],
       "topMatches": [],
@@ -218,12 +694,12 @@
       "atsType": "workday",
       "atsSlug": "browserstack.wd3.myworkdayjobs.com|browserstack|External",
       "rawJobs": 20,
-      "roleRelevant": 16,
-      "strictIndiaEligible": 16,
+      "roleRelevant": 15,
+      "strictIndiaEligible": 15,
       "noRestrictionRemote": 0,
       "freshActive": 0,
       "strictByLocation": {
-        "india_remote_verified": 16
+        "india_remote_verified": 15
       },
       "strongMatches": 0,
       "strongByProfile": {
@@ -237,11 +713,35 @@
       "recommendation": "watch_candidate",
       "sampleStrictJobs": [
         {
-          "title": "Revenue Growth Manager",
+          "title": "Senior Lead - Marketing Operations & Strategy",
           "location": "Mumbai Remote",
           "locationStatus": "india_remote_verified",
           "freshness": "unknown",
           "posted": "Posted Today",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Senior-Lead---Marketing-Operations---Strategy_JR103508"
+        },
+        {
+          "title": "Events Marketing",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "unknown",
+          "posted": "Posted Yesterday",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Events-Marketing---Mumbai_JR102499"
+        },
+        {
+          "title": "Sales Development Representative",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "unknown",
+          "posted": "Posted Yesterday",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Sales-Development-Representative_JR103458"
+        },
+        {
+          "title": "Revenue Growth Manager",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "unknown",
+          "posted": "Posted 2 Days Ago",
           "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Revenue-Growth-Manager_JR103478"
         },
         {
@@ -249,23 +749,15 @@
           "location": "Mumbai Remote",
           "locationStatus": "india_remote_verified",
           "freshness": "unknown",
-          "posted": "Posted Today",
+          "posted": "Posted 2 Days Ago",
           "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Manager---Strategic-Sales_JR103457"
-        },
-        {
-          "title": "Sales Development Representative",
-          "location": "Mumbai Remote",
-          "locationStatus": "india_remote_verified",
-          "freshness": "unknown",
-          "posted": "Posted 3 Days Ago",
-          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Sales-Development-Representative_JR103458"
         },
         {
           "title": "Account Manager - Strategic Sales",
           "location": "Mumbai Remote",
           "locationStatus": "india_remote_verified",
           "freshness": "unknown",
-          "posted": "Posted 3 Days Ago",
+          "posted": "Posted 5 Days Ago",
           "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Manager---Strategic-Sales_JR103459"
         },
         {
@@ -273,7 +765,7 @@
           "location": "Mumbai Remote",
           "locationStatus": "india_remote_verified",
           "freshness": "unknown",
-          "posted": "Posted 3 Days Ago",
+          "posted": "Posted 5 Days Ago",
           "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Lead---Sales-Strategy---Operations---Location---Mumbai--_JR102911"
         },
         {
@@ -281,141 +773,12 @@
           "location": "Mumbai Remote",
           "locationStatus": "india_remote_verified",
           "freshness": "unknown",
-          "posted": "Posted 4 Days Ago",
-          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Executive---Strategic-Sales_JR103030"
-        },
-        {
-          "title": "Sales Development Representative",
-          "location": "Mumbai Remote",
-          "locationStatus": "india_remote_verified",
-          "freshness": "unknown",
-          "posted": "Posted 5 Days Ago",
-          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Sales-Development-Representative_JR103474"
-        },
-        {
-          "title": "Sales Development Representative (SDR)",
-          "location": "Mumbai Remote",
-          "locationStatus": "india_remote_verified",
-          "freshness": "unknown",
           "posted": "Posted 6 Days Ago",
-          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Sales-Development-Representative--SDR-_JR103465"
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Executive---Strategic-Sales_JR103030"
         }
       ],
       "topMatches": [],
       "sampleNoRestrictionRemote": [],
-      "error": ""
-    },
-    {
-      "company": "Attentive.ai",
-      "atsType": "keka",
-      "atsSlug": "attentiveos.keka.com",
-      "rawJobs": 22,
-      "roleRelevant": 17,
-      "strictIndiaEligible": 13,
-      "noRestrictionRemote": 4,
-      "freshActive": 0,
-      "strictByLocation": {
-        "india_onsite_verified": 13
-      },
-      "strongMatches": 0,
-      "strongByProfile": {
-        "software": 0,
-        "backend": 0,
-        "frontend": 0,
-        "ai_ml": 0,
-        "sales": 0,
-        "marketing": 0
-      },
-      "recommendation": "watch_candidate",
-      "sampleStrictJobs": [
-        {
-          "title": "Product Manager",
-          "location": "Noida",
-          "locationStatus": "india_onsite_verified",
-          "freshness": "unknown",
-          "posted": "",
-          "url": "https://attentiveos.keka.com/careers/jobdetails/130511"
-        },
-        {
-          "title": "Associate Product Manager",
-          "location": "Noida",
-          "locationStatus": "india_onsite_verified",
-          "freshness": "unknown",
-          "posted": "",
-          "url": "https://attentiveos.keka.com/careers/jobdetails/134457"
-        },
-        {
-          "title": "Sales Development Representative",
-          "location": "Noida",
-          "locationStatus": "india_onsite_verified",
-          "freshness": "unknown",
-          "posted": "",
-          "url": "https://attentiveos.keka.com/careers/jobdetails/138041"
-        },
-        {
-          "title": "Research Engineer-II",
-          "location": "Noida",
-          "locationStatus": "india_onsite_verified",
-          "freshness": "unknown",
-          "posted": "",
-          "url": "https://attentiveos.keka.com/careers/jobdetails/88810"
-        },
-        {
-          "title": "Devops Engineer",
-          "location": "Noida",
-          "locationStatus": "india_onsite_verified",
-          "freshness": "unknown",
-          "posted": "",
-          "url": "https://attentiveos.keka.com/careers/jobdetails/131592"
-        },
-        {
-          "title": "Visual Design Intern",
-          "location": "Noida",
-          "locationStatus": "india_onsite_verified",
-          "freshness": "unknown",
-          "posted": "",
-          "url": "https://attentiveos.keka.com/careers/jobdetails/144399"
-        },
-        {
-          "title": "Senior BIM Engineer – Mechanical",
-          "location": "Noida",
-          "locationStatus": "india_onsite_verified",
-          "freshness": "unknown",
-          "posted": "",
-          "url": "https://attentiveos.keka.com/careers/jobdetails/138592"
-        },
-        {
-          "title": "BIM Engineer – Mechanical",
-          "location": "Noida",
-          "locationStatus": "india_onsite_verified",
-          "freshness": "unknown",
-          "posted": "",
-          "url": "https://attentiveos.keka.com/careers/jobdetails/138596"
-        }
-      ],
-      "topMatches": [],
-      "sampleNoRestrictionRemote": [
-        {
-          "title": "Account Executive",
-          "location": "Remote",
-          "url": "https://attentiveos.keka.com/careers/jobdetails/129707"
-        },
-        {
-          "title": "Forward Deployed Engineers (Construction)",
-          "location": "Remote",
-          "url": "https://attentiveos.keka.com/careers/jobdetails/130016"
-        },
-        {
-          "title": "Customer Support Executive",
-          "location": "Remote",
-          "url": "https://attentiveos.keka.com/careers/jobdetails/139538"
-        },
-        {
-          "title": "Enterprise Account Manager",
-          "location": "Remote",
-          "url": "https://attentiveos.keka.com/careers/jobdetails/105579"
-        }
-      ],
       "error": ""
     },
     {
@@ -426,7 +789,7 @@
       "roleRelevant": 12,
       "strictIndiaEligible": 12,
       "noRestrictionRemote": 0,
-      "freshActive": 2,
+      "freshActive": 0,
       "strictByLocation": {
         "india_onsite_verified": 10,
         "india_remote_verified": 2
@@ -502,7 +865,7 @@
           "title": "Sr Backend Engineer - AI",
           "location": "India",
           "locationStatus": "india_onsite_verified",
-          "freshness": "recent",
+          "freshness": "older",
           "posted": "2026-06-30",
           "url": "https://jobs.ashbyhq.com/SigNoz/d8fd6b52-8499-4dad-9903-f231e39c996d"
         }
@@ -604,10 +967,344 @@
       "error": ""
     },
     {
+      "company": "GoKwik",
+      "atsType": "keka",
+      "atsSlug": "gokwik.keka.com|19d678f6-8b79-4532-a5f0-d57b593a822e|default",
+      "rawJobs": 13,
+      "roleRelevant": 10,
+      "strictIndiaEligible": 10,
+      "noRestrictionRemote": 0,
+      "freshActive": 4,
+      "strictByLocation": {
+        "india_remote_verified": 4,
+        "india_onsite_verified": 6
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "watch_candidate",
+      "sampleStrictJobs": [
+        {
+          "title": "Head of Strategic Partnerships & Ecosystem",
+          "location": "Bangalore, KA, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "hot",
+          "posted": "2026-07-08",
+          "url": "https://gokwik.keka.com/careers/jobdetails/150022"
+        },
+        {
+          "title": "Manager - Sales",
+          "location": "Gurugram, HR, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "recent",
+          "posted": "2026-07-02",
+          "url": "https://gokwik.keka.com/careers/jobdetails/149400"
+        },
+        {
+          "title": "Assistant Manager - Sales",
+          "location": "Gurugram, HR, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-23",
+          "url": "https://gokwik.keka.com/careers/jobdetails/147011"
+        },
+        {
+          "title": "Manager - Sales",
+          "location": "Bangalore, KA, India / Mumbai, MH, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "older",
+          "posted": "2026-06-23",
+          "url": "https://gokwik.keka.com/careers/jobdetails/147010"
+        },
+        {
+          "title": "Product Manager",
+          "location": "Bangalore, KA, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-06",
+          "url": "https://gokwik.keka.com/careers/jobdetails/146851"
+        },
+        {
+          "title": "Assistant Manager - Performance Marketing",
+          "location": "Gurugram, HR, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-05-21",
+          "url": "https://gokwik.keka.com/careers/jobdetails/141477"
+        },
+        {
+          "title": "Manager - Sales",
+          "location": "Gurugram, HR, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-17",
+          "url": "https://gokwik.keka.com/careers/jobdetails/141001"
+        },
+        {
+          "title": "Assistant Manager - Sales",
+          "location": "Bangalore, KA, India / Gurugram, HR, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-06",
+          "url": "https://gokwik.keka.com/careers/jobdetails/131648"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Teachmint",
+      "atsType": "keka",
+      "atsSlug": "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default",
+      "rawJobs": 30,
+      "roleRelevant": 10,
+      "strictIndiaEligible": 7,
+      "noRestrictionRemote": 0,
+      "freshActive": 1,
+      "strictByLocation": {
+        "india_remote_verified": 7
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "watch_candidate",
+      "sampleStrictJobs": [
+        {
+          "title": "Manager- Business & Partnerships",
+          "location": "Haryana, Uttar Pradesh, India / Bengaluru, KA, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "older",
+          "posted": "2026-06-17",
+          "url": "https://teachmint.keka.com/careers/jobdetails/132181"
+        },
+        {
+          "title": "Manager - CSR Partnerships",
+          "location": "Mumbai, Maharashtra, India / Bangalore, KA, India / Chennai, Tamil Nadu, India / Hyderabad, Telangana, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "older",
+          "posted": "2026-06-17",
+          "url": "https://teachmint.keka.com/careers/jobdetails/132173"
+        },
+        {
+          "title": "Manager - Business & Partnership",
+          "location": "India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "older",
+          "posted": "2026-06-09",
+          "url": "https://teachmint.keka.com/careers/jobdetails/131415"
+        },
+        {
+          "title": "Manager - Business & Partnership",
+          "location": "Bhubaneswar, Odisha, India / Odisha, Odisha, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-05-18",
+          "url": "https://teachmint.keka.com/careers/jobdetails/129347"
+        },
+        {
+          "title": "Manager - Business & Partnership",
+          "location": "Mumbai, Maharashtra, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "older",
+          "posted": "2026-06-16",
+          "url": "https://teachmint.keka.com/careers/jobdetails/128083"
+        },
+        {
+          "title": "Manager - Business & Partnerships",
+          "location": "Mumbai, Maharashtra, India / Raipur, Chhattisgarh, India / Nagpur, Maharashtra, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-03-30",
+          "url": "https://teachmint.keka.com/careers/jobdetails/114900"
+        },
+        {
+          "title": "Manager - Business & Partnerships",
+          "location": "Bengaluru, KA, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "hot",
+          "posted": "2026-07-08",
+          "url": "https://teachmint.keka.com/careers/jobdetails/110389"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Nanonets",
+      "atsType": "greenhouse",
+      "atsSlug": "nanonets",
+      "rawJobs": 14,
+      "roleRelevant": 5,
+      "strictIndiaEligible": 3,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {
+        "india_onsite_verified": 1,
+        "india_remote_verified": 2
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "ranking_review",
+      "sampleStrictJobs": [
+        {
+          "title": "Forward Deployed Engineer",
+          "location": "Bangalore",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-30",
+          "url": "https://job-boards.greenhouse.io/nanonets/jobs/5152992008"
+        },
+        {
+          "title": "Sales Development Representative (Outbound) - Contractor",
+          "location": "India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2025-12-24",
+          "url": "https://job-boards.greenhouse.io/nanonets/jobs/5047046008"
+        },
+        {
+          "title": "Senior Software Engineer",
+          "location": "Bengaluru",
+          "locationStatus": "india_remote_verified",
+          "freshness": "older",
+          "posted": "2026-06-30",
+          "url": "https://job-boards.greenhouse.io/nanonets/jobs/5054797008"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Jupiter",
+      "atsType": "keka",
+      "atsSlug": "jupiter.keka.com|b5279857-cf81-4dde-a215-fc48957ee2b5|default",
+      "rawJobs": 12,
+      "roleRelevant": 3,
+      "strictIndiaEligible": 3,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {
+        "india_onsite_verified": 3
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "ranking_review",
+      "sampleStrictJobs": [
+        {
+          "title": "Security Engineer 2",
+          "location": "Bengaluru, KA, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-05-07",
+          "url": "https://jupiter.keka.com/careers/jobdetails/127993"
+        },
+        {
+          "title": "Applied Scientist I",
+          "location": "Bengaluru, KA, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-04-28",
+          "url": "https://jupiter.keka.com/careers/jobdetails/127033"
+        },
+        {
+          "title": "Fraud Analyst",
+          "location": "Bengaluru, KA, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-01-02",
+          "url": "https://jupiter.keka.com/careers/jobdetails/115605"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
+      "company": "Scrut Automation",
+      "atsType": "keka",
+      "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
+      "rawJobs": 4,
+      "roleRelevant": 3,
+      "strictIndiaEligible": 3,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {
+        "india_remote_verified": 3
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "ranking_review",
+      "sampleStrictJobs": [
+        {
+          "title": "VAPT Engineer",
+          "location": "India, DL, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-06-01",
+          "url": "https://scrut.keka.com/careers/jobdetails/142893"
+        },
+        {
+          "title": "Business Development Representative (APAC)",
+          "location": "India, DL, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-03-25",
+          "url": "https://scrut.keka.com/careers/jobdetails/133223"
+        },
+        {
+          "title": "Business Development Representative (US)",
+          "location": "India, DL, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-02-20",
+          "url": "https://scrut.keka.com/careers/jobdetails/129158"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
       "company": "Notion",
       "atsType": "ashby",
       "atsSlug": "notion",
-      "rawJobs": 148,
+      "rawJobs": 147,
       "roleRelevant": 2,
       "strictIndiaEligible": 2,
       "noRestrictionRemote": 0,
@@ -720,11 +1417,47 @@
       "error": ""
     },
     {
+      "company": "Open Financial Technologies",
+      "atsType": "keka",
+      "atsSlug": "openfinancial.keka.com|161570d3-d2be-4e8c-b233-d006f70cd371|default",
+      "rawJobs": 1,
+      "roleRelevant": 1,
+      "strictIndiaEligible": 1,
+      "noRestrictionRemote": 0,
+      "freshActive": 0,
+      "strictByLocation": {
+        "india_onsite_verified": 1
+      },
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "ranking_review",
+      "sampleStrictJobs": [
+        {
+          "title": "AI/ML Lead",
+          "location": "Bengaluru, KA, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-05-18",
+          "url": "https://openfinancial.keka.com/careers/jobdetails/72143"
+        }
+      ],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [],
+      "error": ""
+    },
+    {
       "company": "Grafana Labs",
       "atsType": "greenhouse",
       "atsSlug": "grafanalabs",
-      "rawJobs": 107,
-      "roleRelevant": 45,
+      "rawJobs": 115,
+      "roleRelevant": 51,
       "strictIndiaEligible": 0,
       "noRestrictionRemote": 0,
       "freshActive": 0,
@@ -748,8 +1481,8 @@
       "company": "LangChain",
       "atsType": "ashby",
       "atsSlug": "langchain",
-      "rawJobs": 102,
-      "roleRelevant": 6,
+      "rawJobs": 98,
+      "roleRelevant": 4,
       "strictIndiaEligible": 0,
       "noRestrictionRemote": 0,
       "freshActive": 0,
@@ -773,7 +1506,7 @@
       "company": "Baseten",
       "atsType": "ashby",
       "atsSlug": "baseten",
-      "rawJobs": 68,
+      "rawJobs": 73,
       "roleRelevant": 0,
       "strictIndiaEligible": 0,
       "noRestrictionRemote": 0,
@@ -798,7 +1531,7 @@
       "company": "Vercel",
       "atsType": "greenhouse",
       "atsSlug": "vercel",
-      "rawJobs": 64,
+      "rawJobs": 66,
       "roleRelevant": 3,
       "strictIndiaEligible": 0,
       "noRestrictionRemote": 0,
@@ -848,8 +1581,8 @@
       "company": "Supabase",
       "atsType": "ashby",
       "atsSlug": "supabase",
-      "rawJobs": 50,
-      "roleRelevant": 41,
+      "rawJobs": 51,
+      "roleRelevant": 42,
       "strictIndiaEligible": 0,
       "noRestrictionRemote": 31,
       "freshActive": 0,
@@ -899,7 +1632,7 @@
       "company": "Sentry",
       "atsType": "ashby",
       "atsSlug": "sentry",
-      "rawJobs": 47,
+      "rawJobs": 48,
       "roleRelevant": 1,
       "strictIndiaEligible": 0,
       "noRestrictionRemote": 0,
@@ -924,10 +1657,10 @@
       "company": "Docker",
       "atsType": "ashby",
       "atsSlug": "docker",
-      "rawJobs": 45,
-      "roleRelevant": 44,
+      "rawJobs": 44,
+      "roleRelevant": 43,
       "strictIndiaEligible": 0,
-      "noRestrictionRemote": 3,
+      "noRestrictionRemote": 4,
       "freshActive": 0,
       "strictByLocation": {},
       "strongMatches": 0,
@@ -949,6 +1682,11 @@
           "url": "https://jobs.ashbyhq.com/docker/29af4c7f-6c9b-4bb4-a5fa-4950fa292be4"
         },
         {
+          "title": "Director, Solutions Engineering",
+          "location": "England, [object Object], [object Object], [object Object], [object Object], [object Object]",
+          "url": "https://jobs.ashbyhq.com/docker/454bf95e-d95e-40c8-9a86-b70cb2aba9ef"
+        },
+        {
           "title": "Senior Business Development Representative",
           "location": "England, [object Object], [object Object], [object Object], [object Object], [object Object]",
           "url": "https://jobs.ashbyhq.com/docker/7f225e54-75fb-4d6b-83d0-4e18fe44e669"
@@ -965,7 +1703,7 @@
       "company": "Render",
       "atsType": "ashby",
       "atsSlug": "render",
-      "rawJobs": 23,
+      "rawJobs": 24,
       "roleRelevant": 0,
       "strictIndiaEligible": 0,
       "noRestrictionRemote": 0,
@@ -1012,54 +1750,13 @@
       "error": ""
     },
     {
-      "company": "Oyster",
-      "atsType": "ashby",
-      "atsSlug": "oyster",
-      "rawJobs": 13,
-      "roleRelevant": 11,
-      "strictIndiaEligible": 0,
-      "noRestrictionRemote": 3,
-      "freshActive": 0,
-      "strictByLocation": {},
-      "strongMatches": 0,
-      "strongByProfile": {
-        "software": 0,
-        "backend": 0,
-        "frontend": 0,
-        "ai_ml": 0,
-        "sales": 0,
-        "marketing": 0
-      },
-      "recommendation": "jobs_exist_not_india_fit",
-      "sampleStrictJobs": [],
-      "topMatches": [],
-      "sampleNoRestrictionRemote": [
-        {
-          "title": "Oyster Talent Community Sign Up",
-          "location": "Any Location",
-          "url": "https://jobs.ashbyhq.com/oyster/9069b5af-0e3e-412c-b665-41c0fc4aef44"
-        },
-        {
-          "title": "Senior Director, Data Platform and AI",
-          "location": "Any Location",
-          "url": "https://jobs.ashbyhq.com/oyster/a9b4d7d3-cbea-4cd1-9a75-4f30fd395e0b"
-        },
-        {
-          "title": "Director, Demand Generation & Growth Marketing",
-          "location": "Any Location",
-          "url": "https://jobs.ashbyhq.com/oyster/f2298341-d0ed-4cd0-9e62-6173a2446bad"
-        }
-      ],
-      "error": ""
-    },
-    {
       "company": "Sourcegraph",
       "atsType": "greenhouse",
       "atsSlug": "sourcegraph91",
-      "rawJobs": 6,
-      "roleRelevant": 5,
+      "rawJobs": 8,
+      "roleRelevant": 7,
       "strictIndiaEligible": 0,
-      "noRestrictionRemote": 5,
+      "noRestrictionRemote": 7,
       "freshActive": 0,
       "strictByLocation": {},
       "strongMatches": 0,
@@ -1075,6 +1772,11 @@
       "sampleStrictJobs": [],
       "topMatches": [],
       "sampleNoRestrictionRemote": [
+        {
+          "title": "Compiler Engineer + SCIP Maintainer [IC4-5]",
+          "location": "Remote",
+          "url": "https://job-boards.greenhouse.io/sourcegraph91/jobs/6103566004"
+        },
         {
           "title": "Engineering Manager - Code Plane [M3]",
           "location": "Remote",
@@ -1094,11 +1796,47 @@
           "title": "Regional Sales Director [M4]",
           "location": "Remote",
           "url": "https://job-boards.greenhouse.io/sourcegraph91/jobs/6007967004"
+        }
+      ],
+      "error": ""
+    },
+    {
+      "company": "Netlify",
+      "atsType": "greenhouse",
+      "atsSlug": "netlify",
+      "rawJobs": 4,
+      "roleRelevant": 3,
+      "strictIndiaEligible": 0,
+      "noRestrictionRemote": 3,
+      "freshActive": 0,
+      "strictByLocation": {},
+      "strongMatches": 0,
+      "strongByProfile": {
+        "software": 0,
+        "backend": 0,
+        "frontend": 0,
+        "ai_ml": 0,
+        "sales": 0,
+        "marketing": 0
+      },
+      "recommendation": "jobs_exist_not_india_fit",
+      "sampleStrictJobs": [],
+      "topMatches": [],
+      "sampleNoRestrictionRemote": [
+        {
+          "title": "Principal Product Manager (Growth)",
+          "location": "Remote",
+          "url": "https://job-boards.greenhouse.io/netlify/jobs/8603652002"
         },
         {
-          "title": "Security Engineer [IC3]",
+          "title": "Staff Product Manager (Accounts & Billing)",
           "location": "Remote",
-          "url": "https://job-boards.greenhouse.io/sourcegraph91/jobs/6007621004"
+          "url": "https://job-boards.greenhouse.io/netlify/jobs/8603630002"
+        },
+        {
+          "title": "Your Chance to Join Our Talent Community!",
+          "location": "Remote",
+          "url": "https://job-boards.greenhouse.io/netlify/jobs/4224129002"
         }
       ],
       "error": ""
@@ -1107,8 +1845,8 @@
       "company": "Twingate",
       "atsType": "lever",
       "atsSlug": "twingate",
-      "rawJobs": 4,
-      "roleRelevant": 3,
+      "rawJobs": 3,
+      "roleRelevant": 2,
       "strictIndiaEligible": 0,
       "noRestrictionRemote": 2,
       "freshActive": 0,
@@ -1162,37 +1900,6 @@
       "sampleStrictJobs": [],
       "topMatches": [],
       "sampleNoRestrictionRemote": [],
-      "error": ""
-    },
-    {
-      "company": "Netlify",
-      "atsType": "greenhouse",
-      "atsSlug": "netlify",
-      "rawJobs": 2,
-      "roleRelevant": 1,
-      "strictIndiaEligible": 0,
-      "noRestrictionRemote": 1,
-      "freshActive": 0,
-      "strictByLocation": {},
-      "strongMatches": 0,
-      "strongByProfile": {
-        "software": 0,
-        "backend": 0,
-        "frontend": 0,
-        "ai_ml": 0,
-        "sales": 0,
-        "marketing": 0
-      },
-      "recommendation": "jobs_exist_not_india_fit",
-      "sampleStrictJobs": [],
-      "topMatches": [],
-      "sampleNoRestrictionRemote": [
-        {
-          "title": "Your Chance to Join Our Talent Community!",
-          "location": "Remote",
-          "url": "https://job-boards.greenhouse.io/netlify/jobs/4224129002"
-        }
-      ],
       "error": ""
     }
   ]

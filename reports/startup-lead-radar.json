@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-07-06T18:18:27.660Z",
+  "generatedAt": "2026-07-08T18:25:45.069Z",
   "sourceFile": "D:\\job hunting agent\\data\\company-seeds\\startup-leads.txt",
   "summary": {
-    "total": 106,
+    "total": 150,
     "byDecision": {
       "find_ats_now": 12,
-      "verify_jobs_now": 20,
-      "already_live_radar": 6,
-      "review_careers_page": 56,
-      "hold_low_signal": 12
+      "verify_jobs_now": 24,
+      "already_live_radar": 9,
+      "review_careers_page": 87,
+      "hold_low_signal": 18
     },
     "byExistingStatus": {
-      "new_lead": 18,
-      "candidate": 71,
-      "watch": 11,
-      "keep_watch": 6
+      "new_lead": 35,
+      "candidate": 91,
+      "watch": 15,
+      "keep_watch": 9
     }
   },
   "nextVerifierQueue": [
@@ -363,36 +363,6 @@
       ]
     },
     {
-      "company": "Yugabyte",
-      "score": 129,
-      "decision": "verify_jobs_now",
-      "sources": [
-        "nextdoor-notes"
-      ],
-      "signals": [
-        "india",
-        "remote",
-        "devtools",
-        "database",
-        "actively-hiring"
-      ],
-      "url": "https://www.yugabyte.com/careers/",
-      "existingStatus": "candidate",
-      "atsType": "greenhouse",
-      "atsSlug": "yugabyte",
-      "notes": "NextDoor notes show Remote India roles",
-      "reasons": [
-        "nextdoor-notes+16",
-        "india+24",
-        "remote+18",
-        "devtools+12",
-        "database+3",
-        "actively-hiring+28",
-        "url+12",
-        "known-ats:greenhouse+16"
-      ]
-    },
-    {
       "company": "Attentive.ai",
       "score": 112,
       "decision": "verify_jobs_now",
@@ -447,6 +417,124 @@
         "url+12",
         "known-careers-url+8",
         "known-ats:greenhouse+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Regrello",
+      "score": 102,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "x-hiring-thread"
+      ],
+      "signals": [
+        "india",
+        "saas",
+        "supply-chain"
+      ],
+      "url": "https://www.regrello.com/careers",
+      "existingStatus": "watch",
+      "atsType": "lever",
+      "atsSlug": "regrello",
+      "notes": "supply chain workflow automation",
+      "reasons": [
+        "x-hiring-thread+22",
+        "india+24",
+        "saas+9",
+        "supply-chain+3",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:lever+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Open Financial Technologies",
+      "score": 93,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-startup-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "fintech",
+        "engineering"
+      ],
+      "url": "https://open.money/careers",
+      "existingStatus": "watch",
+      "atsType": "keka",
+      "atsSlug": "openfinancial.keka.com|161570d3-d2be-4e8c-b233-d006f70cd371|default",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-startup-expansion+4",
+        "fintech+4",
+        "india+24",
+        "fintech+9",
+        "engineering+8",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:keka+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Scrut Automation",
+      "score": 92,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-startup-expansion",
+        "security"
+      ],
+      "signals": [
+        "india",
+        "saas",
+        "security"
+      ],
+      "url": "https://www.scrut.io/careers",
+      "existingStatus": "watch",
+      "atsType": "keka",
+      "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
+      "notes": "verify fresh India engineering and GTM roles",
+      "reasons": [
+        "india-startup-expansion+4",
+        "security+4",
+        "india+24",
+        "saas+9",
+        "security+7",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:keka+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Apna",
+      "score": 87,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-startup-expansion",
+        "consumer"
+      ],
+      "signals": [
+        "india",
+        "startup",
+        "marketplace"
+      ],
+      "url": "https://apna.co/careers",
+      "existingStatus": "watch",
+      "atsType": "workable",
+      "atsSlug": "apna",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-startup-expansion+4",
+        "consumer+4",
+        "india+24",
+        "startup+8",
+        "marketplace+3",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:workable+16",
         "watchlist+8"
       ]
     },
@@ -544,6 +632,34 @@
       ]
     },
     {
+      "company": "Khatabook",
+      "score": 85,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "fintech"
+      ],
+      "url": "https://khatabook.com/careers/",
+      "existingStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "khatabook",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "fintech+9",
+        "url+12",
+        "known-ats:greenhouse+16"
+      ]
+    },
+    {
       "company": "Sourcegraph",
       "score": 83,
       "decision": "verify_jobs_now",
@@ -625,126 +741,6 @@
         "remote-friendly+14",
         "security+7",
         "saas+9",
-        "url+12",
-        "known-careers-url+8",
-        "known-ats:ashby+16",
-        "watchlist+8"
-      ]
-    },
-    {
-      "company": "Grafana Labs",
-      "score": 81,
-      "decision": "verify_jobs_now",
-      "sources": [
-        "global-remote-leads",
-        "devtools"
-      ],
-      "signals": [
-        "remote-friendly",
-        "devtools",
-        "infra"
-      ],
-      "url": "https://grafana.com/about/careers/",
-      "existingStatus": "watch",
-      "atsType": "greenhouse",
-      "atsSlug": "grafanalabs",
-      "notes": "verify India eligibility and fresh engineering roles",
-      "reasons": [
-        "global-remote-leads+4",
-        "devtools+4",
-        "remote-friendly+14",
-        "devtools+12",
-        "infra+3",
-        "url+12",
-        "known-careers-url+8",
-        "known-ats:greenhouse+16",
-        "watchlist+8"
-      ]
-    },
-    {
-      "company": "Sentry",
-      "score": 81,
-      "decision": "verify_jobs_now",
-      "sources": [
-        "global-remote-leads",
-        "devtools"
-      ],
-      "signals": [
-        "remote-friendly",
-        "devtools",
-        "infra"
-      ],
-      "url": "https://sentry.io/careers/",
-      "existingStatus": "watch",
-      "atsType": "ashby",
-      "atsSlug": "sentry",
-      "notes": "verify India eligibility and fresh engineering roles",
-      "reasons": [
-        "global-remote-leads+4",
-        "devtools+4",
-        "remote-friendly+14",
-        "devtools+12",
-        "infra+3",
-        "url+12",
-        "known-careers-url+8",
-        "known-ats:ashby+16",
-        "watchlist+8"
-      ]
-    },
-    {
-      "company": "Temporal",
-      "score": 81,
-      "decision": "verify_jobs_now",
-      "sources": [
-        "global-remote-leads",
-        "devtools"
-      ],
-      "signals": [
-        "remote-friendly",
-        "devtools",
-        "infra"
-      ],
-      "url": "https://temporal.io/careers",
-      "existingStatus": "watch",
-      "atsType": "greenhouse",
-      "atsSlug": "temporaltechnologies",
-      "notes": "verify India eligibility and fresh engineering roles",
-      "reasons": [
-        "global-remote-leads+4",
-        "devtools+4",
-        "remote-friendly+14",
-        "devtools+12",
-        "infra+3",
-        "url+12",
-        "known-careers-url+8",
-        "known-ats:greenhouse+16",
-        "watchlist+8"
-      ]
-    },
-    {
-      "company": "Docker",
-      "score": 81,
-      "decision": "verify_jobs_now",
-      "sources": [
-        "global-remote-leads",
-        "devtools"
-      ],
-      "signals": [
-        "remote-friendly",
-        "devtools",
-        "infra"
-      ],
-      "url": "https://www.docker.com/career-openings/",
-      "existingStatus": "watch",
-      "atsType": "ashby",
-      "atsSlug": "docker",
-      "notes": "verify India eligibility and fresh engineering roles",
-      "reasons": [
-        "global-remote-leads+4",
-        "devtools+4",
-        "remote-friendly+14",
-        "devtools+12",
-        "infra+3",
         "url+12",
         "known-careers-url+8",
         "known-ats:ashby+16",
@@ -1098,36 +1094,6 @@
       ]
     },
     {
-      "company": "Yugabyte",
-      "score": 129,
-      "decision": "verify_jobs_now",
-      "sources": [
-        "nextdoor-notes"
-      ],
-      "signals": [
-        "india",
-        "remote",
-        "devtools",
-        "database",
-        "actively-hiring"
-      ],
-      "url": "https://www.yugabyte.com/careers/",
-      "existingStatus": "candidate",
-      "atsType": "greenhouse",
-      "atsSlug": "yugabyte",
-      "notes": "NextDoor notes show Remote India roles",
-      "reasons": [
-        "nextdoor-notes+16",
-        "india+24",
-        "remote+18",
-        "devtools+12",
-        "database+3",
-        "actively-hiring+28",
-        "url+12",
-        "known-ats:greenhouse+16"
-      ]
-    },
-    {
       "company": "Attentive.ai",
       "score": 112,
       "decision": "verify_jobs_now",
@@ -1182,6 +1148,124 @@
         "url+12",
         "known-careers-url+8",
         "known-ats:greenhouse+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Regrello",
+      "score": 102,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "x-hiring-thread"
+      ],
+      "signals": [
+        "india",
+        "saas",
+        "supply-chain"
+      ],
+      "url": "https://www.regrello.com/careers",
+      "existingStatus": "watch",
+      "atsType": "lever",
+      "atsSlug": "regrello",
+      "notes": "supply chain workflow automation",
+      "reasons": [
+        "x-hiring-thread+22",
+        "india+24",
+        "saas+9",
+        "supply-chain+3",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:lever+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Open Financial Technologies",
+      "score": 93,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-startup-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "fintech",
+        "engineering"
+      ],
+      "url": "https://open.money/careers",
+      "existingStatus": "watch",
+      "atsType": "keka",
+      "atsSlug": "openfinancial.keka.com|161570d3-d2be-4e8c-b233-d006f70cd371|default",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-startup-expansion+4",
+        "fintech+4",
+        "india+24",
+        "fintech+9",
+        "engineering+8",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:keka+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Scrut Automation",
+      "score": 92,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-startup-expansion",
+        "security"
+      ],
+      "signals": [
+        "india",
+        "saas",
+        "security"
+      ],
+      "url": "https://www.scrut.io/careers",
+      "existingStatus": "watch",
+      "atsType": "keka",
+      "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
+      "notes": "verify fresh India engineering and GTM roles",
+      "reasons": [
+        "india-startup-expansion+4",
+        "security+4",
+        "india+24",
+        "saas+9",
+        "security+7",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:keka+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Apna",
+      "score": 87,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-startup-expansion",
+        "consumer"
+      ],
+      "signals": [
+        "india",
+        "startup",
+        "marketplace"
+      ],
+      "url": "https://apna.co/careers",
+      "existingStatus": "watch",
+      "atsType": "workable",
+      "atsSlug": "apna",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-startup-expansion+4",
+        "consumer+4",
+        "india+24",
+        "startup+8",
+        "marketplace+3",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:workable+16",
         "watchlist+8"
       ]
     },
@@ -1276,6 +1360,34 @@
         "url+12",
         "known-careers-url+8",
         "known-ats:ashby+16"
+      ]
+    },
+    {
+      "company": "Khatabook",
+      "score": 85,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "fintech"
+      ],
+      "url": "https://khatabook.com/careers/",
+      "existingStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "khatabook",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "fintech+9",
+        "url+12",
+        "known-ats:greenhouse+16"
       ]
     },
     {
@@ -1785,6 +1897,38 @@
       ]
     },
     {
+      "company": "Yugabyte",
+      "score": 157,
+      "decision": "already_live_radar",
+      "sources": [
+        "nextdoor-notes"
+      ],
+      "signals": [
+        "india",
+        "remote",
+        "devtools",
+        "database",
+        "actively-hiring"
+      ],
+      "url": "https://www.yugabyte.com/careers/",
+      "existingStatus": "keep_watch",
+      "atsType": "greenhouse",
+      "atsSlug": "yugabyte",
+      "notes": "NextDoor notes show Remote India roles",
+      "reasons": [
+        "nextdoor-notes+16",
+        "india+24",
+        "remote+18",
+        "devtools+12",
+        "database+3",
+        "actively-hiring+28",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:greenhouse+16",
+        "already-approved+20"
+      ]
+    },
+    {
       "company": "SigNoz",
       "score": 142,
       "decision": "already_live_radar",
@@ -1813,6 +1957,36 @@
         "url+12",
         "known-careers-url+8",
         "known-ats:ashby+16",
+        "already-approved+20"
+      ]
+    },
+    {
+      "company": "Signzy",
+      "score": 110,
+      "decision": "already_live_radar",
+      "sources": [
+        "india-startup-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "fintech",
+        "ai"
+      ],
+      "url": "https://www.signzy.com/careers/",
+      "existingStatus": "keep_watch",
+      "atsType": "keka",
+      "atsSlug": "signzy.keka.com|54e30b3d-e138-4862-8055-8b2ce8c31009|default",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-startup-expansion+4",
+        "fintech+4",
+        "india+24",
+        "fintech+9",
+        "ai+13",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:keka+16",
         "already-approved+20"
       ]
     },
@@ -1872,6 +2046,66 @@
         "known-careers-url+8",
         "known-ats:lever+16",
         "already-approved+20"
+      ]
+    },
+    {
+      "company": "Loop Health",
+      "score": 99,
+      "decision": "already_live_radar",
+      "sources": [
+        "india-startup-expansion",
+        "healthtech"
+      ],
+      "signals": [
+        "india",
+        "healthtech",
+        "startup"
+      ],
+      "url": "https://www.loophealth.com/careers",
+      "existingStatus": "keep_watch",
+      "atsType": "keka",
+      "atsSlug": "loop.keka.com|3c648902-7075-4758-8ad3-c077e36641f4|default",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-startup-expansion+4",
+        "healthtech+4",
+        "india+24",
+        "healthtech+3",
+        "startup+8",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:keka+16",
+        "already-approved+20"
+      ]
+    },
+    {
+      "company": "Pixis",
+      "score": 84,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "ai"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "ai",
+        "marketing-tech"
+      ],
+      "url": "https://pixis.ai/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "ai+4",
+        "india+24",
+        "bengaluru+16",
+        "ai+13",
+        "marketing-tech+3",
+        "url+12",
+        "known-careers-url+8"
       ]
     },
     {
@@ -1982,6 +2216,66 @@
         "ai+13",
         "saas+9",
         "url+12"
+      ]
+    },
+    {
+      "company": "CRED",
+      "score": 80,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "fintech",
+        "product"
+      ],
+      "url": "https://cred.club/careers",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "fintech+9",
+        "product+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "MoEngage",
+      "score": 80,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "saas"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "saas",
+        "marketing-tech"
+      ],
+      "url": "https://www.moengage.com/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "saas+4",
+        "india+24",
+        "bengaluru+16",
+        "saas+9",
+        "marketing-tech+3",
+        "url+12",
+        "known-careers-url+8"
       ]
     },
     {
@@ -2169,6 +2463,90 @@
       ]
     },
     {
+      "company": "Jupiter",
+      "score": 77,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "fintech"
+      ],
+      "url": "https://jupiter.money/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "fintech+9",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Fi Money",
+      "score": 77,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "fintech"
+      ],
+      "url": "https://fi.money/careers",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "fintech+9",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Perfios",
+      "score": 77,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "fintech"
+      ],
+      "url": "https://www.perfios.com/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "fintech+9",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
       "company": "Porter",
       "score": 76,
       "decision": "review_careers_page",
@@ -2253,6 +2631,64 @@
       ]
     },
     {
+      "company": "Glance",
+      "score": 76,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "consumer"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "consumer",
+        "ai"
+      ],
+      "url": "https://glance.com/careers",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "consumer+4",
+        "india+24",
+        "bengaluru+16",
+        "consumer+3",
+        "ai+13",
+        "url+12"
+      ]
+    },
+    {
+      "company": "Wysa",
+      "score": 76,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "healthtech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "ai",
+        "healthtech"
+      ],
+      "url": "https://www.wysa.com/careers",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "healthtech+4",
+        "india+24",
+        "bengaluru+16",
+        "ai+13",
+        "healthtech+3",
+        "url+12"
+      ]
+    },
+    {
       "company": "HyperVerge",
       "score": 74,
       "decision": "review_careers_page",
@@ -2281,34 +2717,6 @@
       ]
     },
     {
-      "company": "Signzy",
-      "score": 74,
-      "decision": "review_careers_page",
-      "sources": [
-        "india-startup-expansion",
-        "fintech"
-      ],
-      "signals": [
-        "india",
-        "fintech",
-        "ai"
-      ],
-      "url": "https://www.signzy.com/careers/",
-      "existingStatus": "candidate",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "verify fresh India roles",
-      "reasons": [
-        "india-startup-expansion+4",
-        "fintech+4",
-        "india+24",
-        "fintech+9",
-        "ai+13",
-        "url+12",
-        "known-careers-url+8"
-      ]
-    },
-    {
       "company": "Murf AI",
       "score": 74,
       "decision": "review_careers_page",
@@ -2332,6 +2740,66 @@
         "india+24",
         "ai+13",
         "saas+9",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Acko",
+      "score": 74,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "insurance",
+        "product"
+      ],
+      "url": "https://www.acko.com/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "insurance+3",
+        "product+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Cashfree Payments",
+      "score": 74,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "payments",
+        "product"
+      ],
+      "url": "https://www.cashfree.com/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "payments+3",
+        "product+3",
         "url+12",
         "known-careers-url+8"
       ]
@@ -2425,6 +2893,35 @@
       ]
     },
     {
+      "company": "Toddle",
+      "score": 72,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "edtech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "edtech",
+        "saas"
+      ],
+      "url": "https://www.toddleapp.com/careers",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "edtech+4",
+        "india+24",
+        "bengaluru+16",
+        "edtech+3",
+        "saas+9",
+        "url+12"
+      ]
+    },
+    {
       "company": "Rapido",
       "score": 71,
       "decision": "review_careers_page",
@@ -2479,6 +2976,342 @@
       ]
     },
     {
+      "company": "WebEngage",
+      "score": 71,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "saas"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "marketing-tech"
+      ],
+      "url": "https://webengage.com/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "saas+4",
+        "india+24",
+        "bengaluru+16",
+        "marketing-tech+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "LeadSquared",
+      "score": 71,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "saas"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "sales-saas"
+      ],
+      "url": "https://www.leadsquared.com/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "saas+4",
+        "india+24",
+        "bengaluru+16",
+        "sales-saas+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Exotel",
+      "score": 71,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "saas"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "communications"
+      ],
+      "url": "https://exotel.com/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "saas+4",
+        "india+24",
+        "bengaluru+16",
+        "communications+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Locus",
+      "score": 71,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "logistics"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "logistics-saas"
+      ],
+      "url": "https://locus.sh/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "logistics+4",
+        "india+24",
+        "bengaluru+16",
+        "logistics-saas+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Fyle",
+      "score": 71,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "saas"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "expense-saas"
+      ],
+      "url": "https://www.fylehq.com/careers",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "saas+4",
+        "india+24",
+        "bengaluru+16",
+        "expense-saas+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Urban Company",
+      "score": 71,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "consumer"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "consumer"
+      ],
+      "url": "https://www.urbancompany.com/careers",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "consumer+4",
+        "india+24",
+        "bengaluru+16",
+        "consumer+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Unacademy",
+      "score": 71,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "edtech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "edtech"
+      ],
+      "url": "https://unacademy.com/careers",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "edtech+4",
+        "india+24",
+        "bengaluru+16",
+        "edtech+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Scaler",
+      "score": 71,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "edtech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "edtech"
+      ],
+      "url": "https://www.scaler.com/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "edtech+4",
+        "india+24",
+        "bengaluru+16",
+        "edtech+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Quizizz",
+      "score": 71,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "edtech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "edtech"
+      ],
+      "url": "https://quizizz.com/careers",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "edtech+4",
+        "india+24",
+        "bengaluru+16",
+        "edtech+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Teachmint",
+      "score": 71,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "edtech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "edtech"
+      ],
+      "url": "https://www.teachmint.com/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "edtech+4",
+        "india+24",
+        "bengaluru+16",
+        "edtech+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Newton School",
+      "score": 71,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "edtech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "edtech"
+      ],
+      "url": "https://www.newtonschool.co/careers",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "edtech+4",
+        "india+24",
+        "bengaluru+16",
+        "edtech+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Ninjacart",
+      "score": 71,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "agritech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "agritech"
+      ],
+      "url": "https://www.ninjacart.com/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "agritech+4",
+        "india+24",
+        "bengaluru+16",
+        "agritech+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
       "company": "Procol",
       "score": 70,
       "decision": "review_careers_page",
@@ -2500,31 +3333,6 @@
         "india+24",
         "saas+9",
         "procurement+3",
-        "url+12"
-      ]
-    },
-    {
-      "company": "Regrello",
-      "score": 70,
-      "decision": "review_careers_page",
-      "sources": [
-        "x-hiring-thread"
-      ],
-      "signals": [
-        "india",
-        "saas",
-        "supply-chain"
-      ],
-      "url": "https://www.regrello.com/careers",
-      "existingStatus": "new_lead",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "supply chain workflow automation",
-      "reasons": [
-        "x-hiring-thread+22",
-        "india+24",
-        "saas+9",
-        "supply-chain+3",
         "url+12"
       ]
     },
@@ -2692,34 +3500,6 @@
       ]
     },
     {
-      "company": "Open Financial Technologies",
-      "score": 69,
-      "decision": "review_careers_page",
-      "sources": [
-        "india-startup-expansion",
-        "fintech"
-      ],
-      "signals": [
-        "india",
-        "fintech",
-        "engineering"
-      ],
-      "url": "https://open.money/careers",
-      "existingStatus": "candidate",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "verify fresh India roles",
-      "reasons": [
-        "india-startup-expansion+4",
-        "fintech+4",
-        "india+24",
-        "fintech+9",
-        "engineering+8",
-        "url+12",
-        "known-careers-url+8"
-      ]
-    },
-    {
       "company": "Setu",
       "score": 69,
       "decision": "review_careers_page",
@@ -2804,29 +3584,137 @@
       ]
     },
     {
-      "company": "Scrut Automation",
-      "score": 68,
+      "company": "KreditBee",
+      "score": 69,
       "decision": "review_careers_page",
       "sources": [
-        "india-startup-expansion",
-        "security"
+        "india-product-expansion",
+        "fintech"
       ],
       "signals": [
         "india",
-        "saas",
-        "security"
+        "bengaluru",
+        "fintech"
       ],
-      "url": "https://www.scrut.io/careers",
+      "url": "https://www.kreditbee.in/careers",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "fintech+9",
+        "url+12"
+      ]
+    },
+    {
+      "company": "Niyo",
+      "score": 69,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "fintech"
+      ],
+      "url": "https://www.goniyo.com/careers",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "fintech+9",
+        "url+12"
+      ]
+    },
+    {
+      "company": "Axio",
+      "score": 69,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "fintech"
+      ],
+      "url": "https://www.axio.co.in/careers",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "fintech+9",
+        "url+12"
+      ]
+    },
+    {
+      "company": "Zolve",
+      "score": 69,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "fintech"
+      ],
+      "url": "https://www.zolve.com/careers",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "fintech+9",
+        "url+12"
+      ]
+    },
+    {
+      "company": "Mad Street Den",
+      "score": 68,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "ai"
+      ],
+      "signals": [
+        "india",
+        "ai",
+        "retail-tech"
+      ],
+      "url": "https://www.madstreetden.com/careers",
       "existingStatus": "candidate",
       "atsType": "unknown",
       "atsSlug": "",
-      "notes": "verify fresh India engineering and GTM roles",
+      "notes": "verify fresh India roles",
       "reasons": [
-        "india-startup-expansion+4",
-        "security+4",
+        "india-product-expansion+4",
+        "ai+4",
         "india+24",
-        "saas+9",
-        "security+7",
+        "ai+13",
+        "retail-tech+3",
         "url+12",
         "known-careers-url+8"
       ]
@@ -2943,6 +3831,65 @@
         "marketing+3",
         "url+12",
         "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Keka",
+      "score": 67,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "saas"
+      ],
+      "signals": [
+        "india",
+        "hyderabad",
+        "hrtech",
+        "saas"
+      ],
+      "url": "https://www.keka.com/careers",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "saas+4",
+        "india+24",
+        "hyderabad+3",
+        "hrtech+3",
+        "saas+9",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "InMobi",
+      "score": 66,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "adtech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "adtech",
+        "product"
+      ],
+      "url": "https://www.inmobi.com/company/careers/",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "adtech+4",
+        "india+24",
+        "bengaluru+16",
+        "adtech+3",
+        "product+3",
+        "url+12"
       ]
     },
     {
@@ -3114,34 +4061,6 @@
       ]
     },
     {
-      "company": "Loop Health",
-      "score": 63,
-      "decision": "review_careers_page",
-      "sources": [
-        "india-startup-expansion",
-        "healthtech"
-      ],
-      "signals": [
-        "india",
-        "healthtech",
-        "startup"
-      ],
-      "url": "https://www.loophealth.com/careers",
-      "existingStatus": "candidate",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "verify fresh India roles",
-      "reasons": [
-        "india-startup-expansion+4",
-        "healthtech+4",
-        "india+24",
-        "healthtech+3",
-        "startup+8",
-        "url+12",
-        "known-careers-url+8"
-      ]
-    },
-    {
       "company": "Eka Care",
       "score": 63,
       "decision": "review_careers_page",
@@ -3170,31 +4089,111 @@
       ]
     },
     {
-      "company": "Apna",
+      "company": "Capillary Technologies",
       "score": 63,
       "decision": "review_careers_page",
       "sources": [
-        "india-startup-expansion",
-        "consumer"
+        "india-product-expansion",
+        "saas"
       ],
       "signals": [
         "india",
-        "startup",
-        "marketplace"
+        "bengaluru",
+        "retail-saas"
       ],
-      "url": "https://apna.co/careers",
-      "existingStatus": "candidate",
+      "url": "https://www.capillarytech.com/careers/",
+      "existingStatus": "new_lead",
       "atsType": "unknown",
       "atsSlug": "",
       "notes": "verify fresh India roles",
       "reasons": [
-        "india-startup-expansion+4",
+        "india-product-expansion+4",
+        "saas+4",
+        "india+24",
+        "bengaluru+16",
+        "retail-saas+3",
+        "url+12"
+      ]
+    },
+    {
+      "company": "Netradyne",
+      "score": 63,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "ai"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "computer-vision"
+      ],
+      "url": "https://www.netradyne.com/careers/",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "ai+4",
+        "india+24",
+        "bengaluru+16",
+        "computer-vision+3",
+        "url+12"
+      ]
+    },
+    {
+      "company": "Lokal",
+      "score": 63,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "consumer"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "consumer"
+      ],
+      "url": "https://www.getlokalapp.com/careers",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
         "consumer+4",
         "india+24",
-        "startup+8",
-        "marketplace+3",
-        "url+12",
-        "known-careers-url+8"
+        "bengaluru+16",
+        "consumer+3",
+        "url+12"
+      ]
+    },
+    {
+      "company": "Licious",
+      "score": 63,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "consumer"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "consumer"
+      ],
+      "url": "https://www.licious.in/careers/",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "consumer+4",
+        "india+24",
+        "bengaluru+16",
+        "consumer+3",
+        "url+12"
       ]
     },
     {
@@ -3333,6 +4332,33 @@
       ]
     },
     {
+      "company": "Zaggle",
+      "score": 62,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "fintech",
+        "saas"
+      ],
+      "url": "https://www.zaggle.in/careers/",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "fintech+9",
+        "saas+9",
+        "url+12"
+      ]
+    },
+    {
       "company": "Tailscale",
       "score": 61,
       "decision": "review_careers_page",
@@ -3414,6 +4440,59 @@
         "devtools+12",
         "url+12",
         "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "BharatPe",
+      "score": 61,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "fintech"
+      ],
+      "url": "https://bharatpe.com/careers/",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "fintech+9",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Nanonets",
+      "score": 60,
+      "decision": "review_careers_page",
+      "sources": [
+        "india-product-expansion",
+        "ai"
+      ],
+      "signals": [
+        "india",
+        "ai",
+        "automation"
+      ],
+      "url": "https://nanonets.com/careers",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "ai+4",
+        "india+24",
+        "ai+13",
+        "automation+3",
+        "url+12"
       ]
     },
     {
@@ -3521,6 +4600,62 @@
         "remote-friendly+14",
         "ai+13",
         "infra+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Gupshup",
+      "score": 58,
+      "decision": "hold_low_signal",
+      "sources": [
+        "india-product-expansion",
+        "saas"
+      ],
+      "signals": [
+        "india",
+        "conversational-ai",
+        "communications"
+      ],
+      "url": "https://www.gupshup.io/careers",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "saas+4",
+        "india+24",
+        "conversational-ai+3",
+        "communications+3",
+        "url+12",
+        "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "Pine Labs",
+      "score": 58,
+      "decision": "hold_low_signal",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "payments",
+        "product"
+      ],
+      "url": "https://www.pinelabs.com/careers",
+      "existingStatus": "candidate",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "payments+3",
+        "product+3",
         "url+12",
         "known-careers-url+8"
       ]
@@ -3719,6 +4854,108 @@
         "data+3",
         "url+12",
         "known-careers-url+8"
+      ]
+    },
+    {
+      "company": "GoKwik",
+      "score": 56,
+      "decision": "hold_low_signal",
+      "sources": [
+        "india-product-expansion",
+        "ecommerce"
+      ],
+      "signals": [
+        "india",
+        "fintech",
+        "ecommerce"
+      ],
+      "url": "https://www.gokwik.co/careers",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "ecommerce+4",
+        "india+24",
+        "fintech+9",
+        "ecommerce+3",
+        "url+12"
+      ]
+    },
+    {
+      "company": "FarEye",
+      "score": 47,
+      "decision": "hold_low_signal",
+      "sources": [
+        "india-product-expansion",
+        "logistics"
+      ],
+      "signals": [
+        "india",
+        "logistics-saas"
+      ],
+      "url": "https://www.getfareye.com/careers",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "logistics+4",
+        "india+24",
+        "logistics-saas+3",
+        "url+12"
+      ]
+    },
+    {
+      "company": "Shipsy",
+      "score": 47,
+      "decision": "hold_low_signal",
+      "sources": [
+        "india-product-expansion",
+        "logistics"
+      ],
+      "signals": [
+        "india",
+        "logistics-saas"
+      ],
+      "url": "https://shipsy.io/careers/",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "logistics+4",
+        "india+24",
+        "logistics-saas+3",
+        "url+12"
+      ]
+    },
+    {
+      "company": "DeHaat",
+      "score": 47,
+      "decision": "hold_low_signal",
+      "sources": [
+        "india-product-expansion",
+        "agritech"
+      ],
+      "signals": [
+        "india",
+        "agritech"
+      ],
+      "url": "https://agrevolution.in/careers",
+      "existingStatus": "new_lead",
+      "atsType": "unknown",
+      "atsSlug": "",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "agritech+4",
+        "india+24",
+        "agritech+3",
+        "url+12"
       ]
     },
     {

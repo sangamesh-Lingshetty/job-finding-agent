@@ -124,3 +124,51 @@ Porter | https://porter.in/careers | india-startup-expansion,consumer | india,be
 Apna | https://apna.co/careers | india-startup-expansion,consumer | india,startup,marketplace | verify fresh India roles
 ShareChat | https://sharechat.com/careers | india-startup-expansion,consumer | india,bengaluru,startup | verify fresh India roles
 Pocket FM | https://www.pocketfm.com/careers | india-startup-expansion,consumer | india,bengaluru,startup | verify fresh India roles
+
+# 2026-07-08 Bengaluru / India product-company expansion leads.
+# These are discovery leads only. Do not send jobs from these companies until
+# ATS verification + India-fit audit proves direct-source quality.
+CRED | https://cred.club/careers | india-product-expansion,fintech | india,bengaluru,fintech,product | verify fresh India roles
+Acko | https://www.acko.com/careers/ | india-product-expansion,fintech | india,bengaluru,insurance,product | verify fresh India roles
+Cashfree Payments | https://www.cashfree.com/careers/ | india-product-expansion,fintech | india,bengaluru,payments,product | verify fresh India roles
+InMobi | https://www.inmobi.com/company/careers/ | india-product-expansion,adtech | india,bengaluru,adtech,product | verify fresh India roles
+Glance | https://glance.com/careers | india-product-expansion,consumer | india,bengaluru,consumer,ai | verify fresh India roles
+MoEngage | https://www.moengage.com/careers/ | india-product-expansion,saas | india,bengaluru,saas,marketing-tech | verify fresh India roles
+WebEngage | https://webengage.com/careers/ | india-product-expansion,saas | india,bengaluru,marketing-tech | verify fresh India roles
+Capillary Technologies | https://www.capillarytech.com/careers/ | india-product-expansion,saas | india,bengaluru,retail-saas | verify fresh India roles
+LeadSquared | https://www.leadsquared.com/careers/ | india-product-expansion,saas | india,bengaluru,sales-saas | verify fresh India roles
+Exotel | https://exotel.com/careers/ | india-product-expansion,saas | india,bengaluru,communications | verify fresh India roles
+Gupshup | https://www.gupshup.io/careers | india-product-expansion,saas | india,conversational-ai,communications | verify fresh India roles
+Locus | https://locus.sh/careers/ | india-product-expansion,logistics | india,bengaluru,logistics-saas | verify fresh India roles
+FarEye | https://www.getfareye.com/careers | india-product-expansion,logistics | india,logistics-saas | verify fresh India roles
+Shipsy | https://shipsy.io/careers/ | india-product-expansion,logistics | india,logistics-saas | verify fresh India roles
+Netradyne | https://www.netradyne.com/careers/ | india-product-expansion,ai | india,bengaluru,computer-vision | verify fresh India roles
+Fyle | https://www.fylehq.com/careers | india-product-expansion,saas | india,bengaluru,expense-saas | verify fresh India roles
+Nanonets | https://nanonets.com/careers | india-product-expansion,ai | india,ai,automation | verify fresh India roles
+Wysa | https://www.wysa.com/careers | india-product-expansion,healthtech | india,bengaluru,ai,healthtech | verify fresh India roles
+Pixis | https://pixis.ai/careers/ | india-product-expansion,ai | india,bengaluru,ai,marketing-tech | verify fresh India roles
+Mad Street Den | https://www.madstreetden.com/careers | india-product-expansion,ai | india,ai,retail-tech | verify fresh India roles
+Khatabook | https://khatabook.com/careers/ | india-product-expansion,fintech | india,bengaluru,fintech | verify fresh India roles
+Jupiter | https://jupiter.money/careers/ | india-product-expansion,fintech | india,bengaluru,fintech | verify fresh India roles
+Fi Money | https://fi.money/careers | india-product-expansion,fintech | india,bengaluru,fintech | verify fresh India roles
+KreditBee | https://www.kreditbee.in/careers | india-product-expansion,fintech | india,bengaluru,fintech | verify fresh India roles
+BharatPe | https://bharatpe.com/careers/ | india-product-expansion,fintech | india,fintech | verify fresh India roles
+Pine Labs | https://www.pinelabs.com/careers | india-product-expansion,fintech | india,payments,product | verify fresh India roles
+Niyo | https://www.goniyo.com/careers | india-product-expansion,fintech | india,bengaluru,fintech | verify fresh India roles
+Axio | https://www.axio.co.in/careers | india-product-expansion,fintech | india,bengaluru,fintech | verify fresh India roles
+Perfios | https://www.perfios.com/careers/ | india-product-expansion,fintech | india,bengaluru,fintech | verify fresh India roles
+Zaggle | https://www.zaggle.in/careers/ | india-product-expansion,fintech | india,fintech,saas | verify fresh India roles
+Zolve | https://www.zolve.com/careers | india-product-expansion,fintech | india,bengaluru,fintech | verify fresh India roles
+Urban Company | https://www.urbancompany.com/careers | india-product-expansion,consumer | india,bengaluru,consumer | verify fresh India roles
+Unacademy | https://unacademy.com/careers | india-product-expansion,edtech | india,bengaluru,edtech | verify fresh India roles
+Scaler | https://www.scaler.com/careers/ | india-product-expansion,edtech | india,bengaluru,edtech | verify fresh India roles
+Quizizz | https://quizizz.com/careers | india-product-expansion,edtech | india,bengaluru,edtech | verify fresh India roles
+Toddle | https://www.toddleapp.com/careers | india-product-expansion,edtech | india,bengaluru,edtech,saas | verify fresh India roles
+Teachmint | https://www.teachmint.com/careers/ | india-product-expansion,edtech | india,bengaluru,edtech | verify fresh India roles
+Newton School | https://www.newtonschool.co/careers | india-product-expansion,edtech | india,bengaluru,edtech | verify fresh India roles
+GoKwik | https://www.gokwik.co/careers | india-product-expansion,ecommerce | india,fintech,ecommerce | verify fresh India roles
+Lokal | https://www.getlokalapp.com/careers | india-product-expansion,consumer | india,bengaluru,consumer | verify fresh India roles
+Licious | https://www.licious.in/careers/ | india-product-expansion,consumer | india,bengaluru,consumer | verify fresh India roles
+Ninjacart | https://www.ninjacart.com/careers/ | india-product-expansion,agritech | india,bengaluru,agritech | verify fresh India roles
+DeHaat | https://agrevolution.in/careers | india-product-expansion,agritech | india,agritech | verify fresh India roles
+Keka | https://www.keka.com/careers | india-product-expansion,saas | india,hyderabad,hrtech,saas | verify fresh India roles

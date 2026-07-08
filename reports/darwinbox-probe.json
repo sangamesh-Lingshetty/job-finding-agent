@@ -1,6 +1,140 @@
 {
-  "generatedAt": "2026-07-06T18:16:46.670Z",
+  "generatedAt": "2026-07-08T18:00:48.760Z",
   "tenants": [
+    {
+      "input": "porter.darwinbox.in",
+      "base": "https://porter.darwinbox.in",
+      "hits": [],
+      "rows": [
+        {
+          "url": "https://porter.darwinbox.in/ms/candidate/careers",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1589,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>SmartShift Logistics Solutions Private Limited</title> <meta property=\"og:title\" content=\"S"
+        },
+        {
+          "url": "https://porter.darwinbox.in/ms/candidate/careers/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1589,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>SmartShift Logistics Solutions Private Limited</title> <meta property=\"og:title\" content=\"S"
+        },
+        {
+          "url": "https://porter.darwinbox.in/ms/candidate/careers/joblist",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1589,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>SmartShift Logistics Solutions Private Limited</title> <meta property=\"og:title\" content=\"S"
+        },
+        {
+          "url": "https://porter.darwinbox.in/ms/candidate/careers/openings",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1589,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>SmartShift Logistics Solutions Private Limited</title> <meta property=\"og:title\" content=\"S"
+        },
+        {
+          "url": "https://porter.darwinbox.in/ms/candidate/careers/list",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1589,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>SmartShift Logistics Solutions Private Limited</title> <meta property=\"og:title\" content=\"S"
+        },
+        {
+          "url": "https://porter.darwinbox.in/ms/candidate/api/careers",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1589,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>SmartShift Logistics Solutions Private Limited</title> <meta property=\"og:title\" content=\"S"
+        },
+        {
+          "url": "https://porter.darwinbox.in/ms/candidate/api/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1589,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>SmartShift Logistics Solutions Private Limited</title> <meta property=\"og:title\" content=\"S"
+        },
+        {
+          "url": "https://porter.darwinbox.in/api/candidate/careers",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 948568,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "/c1F4/qe5wvoQmSaSvaSD8fWrTTeRAmWZik1hn4cdTXoQuHHVPNyMUHWr9gIwOqlCRQqie30NMn+OQIQQGKFMNomLxhiG9EIV9S1i+ofMfv/tLErF6cRnkBzIdsFwIMdO0TDwELFQbJA5sGlE0EvWKsnYeT3w8HNF1PnUnGINiDgJpV7z3AZDuix13oPpLkTnFNhArExBc7pDcVtmxK4UfGiibDww62r0ypiBCT8Z2YpacPHwEVZmhWowu0wpDvZHioi"
+          ],
+          "sample": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://accounts.google.com/v3/signin/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"origin\"><style data-href=\"https://www.g"
+        },
+        {
+          "url": "https://porter.darwinbox.in/api/candidate/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 948403,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "/WX3f8aJWWQ2VAP469yUxlnNZ5kSKkv1ljJAa8Xv+Y+FxJNGnYfkHWjvGq/X5rkck9h18nmNEfZBUclp+dmB2xVny81JnmR8mIATRBhx/PF43FtJl2dKSY3gc5Xhyz04wtlpp+h0Z0MxkGaH3gMw8cc1TQ/w7QPDBt1671RW9XQdhtyBTeuftUNZzbUT5PcWkokVkypoZzrH1jVIR+YwDaCgkUrvnGCMl0KwFY/xNDQKXtXZqOBiJci7xEUjS+JynyiZ"
+          ],
+          "sample": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://accounts.google.com/v3/signin/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"origin\"><style data-href=\"https://www.g"
+        },
+        {
+          "url": "https://porter.darwinbox.in/candidate/careers",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 948306,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "/yHWer5abhdOzui5TbAIJMszx6l75FTGR20GW2QG01bfkhIcEYl2kEkq0Q+1kaXeigZhQYj+3UC5Q+Rqf7iqR6NwVhOxiZTgA4Et4MEb0A0hUBJuWtqJDUQRvFhro0nGKrY+QFCaGSbV4OFpN+Ykyu65u/gOiwhkafl9eY3u6gcA3BnD5sxtG20kQNIbSqQgEoKJj82Nfzi1UoreJwCqcn1JRuXZIS+JjYSfzEfRKpuiBHL81QJeo8hDN7+377fmjNZy"
+          ],
+          "sample": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://accounts.google.com/v3/signin/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"origin\"><style data-href=\"https://www.g"
+        },
+        {
+          "url": "https://porter.darwinbox.in/candidate/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 948934,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "/ataocns3RymQ/nM0BEzASl4CU7ZPlEVZZ/mMdX36lTt+7vMKxlCzbnHViruS8y1MMmgBz73rCvpaiPSqvl9Yw/riZTnpoinW+E02S8TP6fFWRy2rxqXS3ploAu/WUKQ9NzYRpWO/Yr4YQpp8zrJMSfa3lMf1G8n+gXIe24cStzHms3B9dUwY4mJ9FkOrvPNbe2BCszQRQAPwbhJ4okqFenCgt/UJIr3IYghtgY5VsQtF08HIW5XFYoNEMANmK7OYB1B"
+          ],
+          "sample": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://accounts.google.com/v3/signin/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"origin\"><style data-href=\"https://www.g"
+        },
+        {
+          "url": "https://porter.darwinbox.in/careers",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 948897,
+          "likelyJobs": false,
+          "interestingLinks": [
+            "/yzQ/8/DV5tiN6KkigSw/jnR9iKfO4dTmZ7ZnriOQxskMySQLbnqOmJ3H/kyy5gW2LQJZjFVkt6E91e/f6QMoFLIgWZuGvrMrmcGS8GJ2zHOANjj0x44g1aCvPKQtOyejE62qPCgQPjzIOs5k/0jnioLm3Dx1MemUU26kDPgE+E4ojKbzvgI1nD0xdn7mPdgpfeog9P8O3Ib200WdAdEpE2Jk6fcYCibVuPeiVhraEwrsQoRVOtzc8O6sv6IBw2hlKhn"
+          ],
+          "sample": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://accounts.google.com/v3/signin/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"origin\"><style data-href=\"https://www.g"
+        },
+        {
+          "url": "https://porter.darwinbox.in/jobs",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 1587,
+          "likelyJobs": false,
+          "interestingLinks": [],
+          "sample": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>SmartShift Logistics Solutions Private Limited</title> <meta property=\"og:title\" content=\"S"
+        }
+      ]
+    },
     {
       "input": "rapido.darwinbox.in",
       "base": "https://rapido.darwinbox.in",
@@ -73,7 +207,7 @@
           "url": "https://rapido.darwinbox.in/api/candidate/careers",
           "status": 200,
           "contentType": "text/html; charset=UTF-8",
-          "bytes": 90379,
+          "bytes": 90381,
           "likelyJobs": false,
           "interestingLinks": [
             "https://challenges.cloudflare.com/turnstile/v0/api.js"
@@ -95,7 +229,7 @@
           "url": "https://rapido.darwinbox.in/candidate/careers",
           "status": 200,
           "contentType": "text/html; charset=UTF-8",
-          "bytes": 90380,
+          "bytes": 90384,
           "likelyJobs": false,
           "interestingLinks": [
             "https://challenges.cloudflare.com/turnstile/v0/api.js"
@@ -106,7 +240,7 @@
           "url": "https://rapido.darwinbox.in/candidate/jobs",
           "status": 200,
           "contentType": "text/html; charset=UTF-8",
-          "bytes": 90380,
+          "bytes": 90383,
           "likelyJobs": false,
           "interestingLinks": [
             "https://challenges.cloudflare.com/turnstile/v0/api.js"
@@ -207,7 +341,7 @@
           "url": "https://moneyview.darwinbox.in/api/candidate/careers",
           "status": 200,
           "contentType": "text/html; charset=UTF-8",
-          "bytes": 90949,
+          "bytes": 90946,
           "likelyJobs": false,
           "interestingLinks": [
             "https://challenges.cloudflare.com/turnstile/v0/api.js"
@@ -218,7 +352,7 @@
           "url": "https://moneyview.darwinbox.in/api/candidate/jobs",
           "status": 200,
           "contentType": "text/html; charset=UTF-8",
-          "bytes": 90947,
+          "bytes": 90948,
           "likelyJobs": false,
           "interestingLinks": [
             "https://challenges.cloudflare.com/turnstile/v0/api.js"
@@ -229,7 +363,7 @@
           "url": "https://moneyview.darwinbox.in/candidate/careers",
           "status": 200,
           "contentType": "text/html; charset=UTF-8",
-          "bytes": 90947,
+          "bytes": 90950,
           "likelyJobs": false,
           "interestingLinks": [
             "https://challenges.cloudflare.com/turnstile/v0/api.js"
@@ -240,7 +374,7 @@
           "url": "https://moneyview.darwinbox.in/candidate/jobs",
           "status": 200,
           "contentType": "text/html; charset=UTF-8",
-          "bytes": 90947,
+          "bytes": 90946,
           "likelyJobs": false,
           "interestingLinks": [
             "https://challenges.cloudflare.com/turnstile/v0/api.js"
@@ -251,7 +385,7 @@
           "url": "https://moneyview.darwinbox.in/careers",
           "status": 200,
           "contentType": "text/html; charset=UTF-8",
-          "bytes": 90949,
+          "bytes": 90946,
           "likelyJobs": false,
           "interestingLinks": [
             "https://challenges.cloudflare.com/turnstile/v0/api.js"

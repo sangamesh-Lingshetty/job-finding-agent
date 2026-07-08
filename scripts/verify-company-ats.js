@@ -67,6 +67,7 @@ function addCandidate(candidates, atsType, atsSlug, evidence) {
   if (!atsType || !atsSlug) return;
   const slug = safeText(atsSlug).replace(/\/$/, "");
   if (!slug || INVALID_ATS_SLUGS.has(slug.toLowerCase())) return;
+  if (atsType === "keka" && /^(cdn|static|assets)\.keka\.com$/i.test(slug)) return;
   const key = `${atsType}:${slug}`;
   if (candidates.has(key)) return;
 
@@ -209,6 +210,14 @@ function detectAtsFromHtml(html = "") {
       atsType: "keka",
       regex: /https?:\/\/([^/\s"']+\.keka\.com)\/careers\/jobdetails\/\d+/gi,
     },
+    {
+      atsType: "keka_embed",
+      regex: /https?:\/\/([^/\s"']+\.keka\.com)\/careers\/api\/embedjobs\/js\/([a-f0-9-]+)/gi,
+    },
+    {
+      atsType: "keka",
+      regex: /https?:\/\/([^/\s"']+\.keka\.com)\/careers(?:[/?#][^"'\s<>]*)?/gi,
+    },
   ];
 
   for (const pattern of patterns) {
@@ -218,6 +227,13 @@ function detectAtsFromHtml(html = "") {
         const tenant = host.split(".")[0];
         const site = decodeURIComponent(match[2]);
         addCandidate(candidates, pattern.atsType, `${host}|${tenant}|${site}`, match[0]);
+      } else if (pattern.atsType === "keka_embed") {
+        addCandidate(
+          candidates,
+          "keka",
+          `${decodeURIComponent(match[1])}|${decodeURIComponent(match[2])}|default`,
+          match[0],
+        );
       } else if (pattern.atsType === "keka") {
         addCandidate(candidates, pattern.atsType, decodeURIComponent(match[1]), match[0]);
       } else {
@@ -227,6 +243,38 @@ function detectAtsFromHtml(html = "") {
   }
 
   return [...candidates.values()];
+}
+
+function extractKekaCareerportalUrls(html = "", baseUrl = "") {
+  const urls = new Set();
+  const patterns = [
+    /fetch\(["']([^"']*\/ats\/documents\/[^"']*\/careerportal\/[^"']+\.html)["']/gi,
+    /["']([^"']*\/ats\/documents\/[^"']*\/careerportal\/[^"']+\.html)["']/gi,
+  ];
+
+  for (const pattern of patterns) {
+    for (const match of String(html).matchAll(pattern)) {
+      try {
+        urls.add(new URL(match[1], baseUrl).toString());
+      } catch (_) {
+        continue;
+      }
+    }
+  }
+
+  return [...urls].slice(0, 3);
+}
+
+async function discoverKekaDocumentCandidates(html = "", baseUrl = "") {
+  const candidates = [];
+
+  for (const url of extractKekaCareerportalUrls(html, baseUrl)) {
+    const documentHtml = await readText(url);
+    candidates.push(...detectAtsFromHtml(documentHtml));
+    await sleep(100);
+  }
+
+  return candidates;
 }
 
 function parseWorkdayBoard(atsSlug = "") {
@@ -325,12 +373,40 @@ async function validateCandidate(candidate, company = {}) {
     }
 
     if (candidate.atsType === "keka") {
-      const host = String(candidate.atsSlug || "")
+      const [hostPart, identifier, portalName = "default"] = String(candidate.atsSlug || "")
+        .split("|")
+        .map((part) => part.trim())
+        .filter(Boolean);
+      const host = String(hostPart || "")
         .replace(/^https?:\/\//, "")
         .replace(/\/.*$/, "");
       if (!host.endsWith(".keka.com")) return { ...candidate, works: false, jobs: 0 };
+      if (identifier) {
+        const res = await fetchWithTimeout(
+          `https://${host}/careers/api/embedjobs/${portalName}/active/${identifier}`,
+          { headers: { Accept: "application/json" } },
+        );
+        if (!res.ok) return { ...candidate, works: false, jobs: 0 };
+        const data = await res.json();
+        return { ...candidate, works: Array.isArray(data), jobs: Array.isArray(data) ? data.length : 0 };
+      }
+
       const res = await fetchWithTimeout(`https://${host}/careers`);
       let html = res.ok ? await res.text() : "";
+
+      const embeddedCandidate = [
+        ...detectAtsFromHtml(html),
+        ...(await discoverKekaDocumentCandidates(html, `https://${host}/careers`)),
+      ].find(
+        (item) =>
+          item.atsType === "keka" &&
+          String(item.atsSlug || "").includes("|") &&
+          String(item.atsSlug || "").startsWith(host),
+      );
+
+      if (embeddedCandidate) {
+        return validateCandidate(embeddedCandidate, company);
+      }
 
       if (!html && company.careersUrl) {
         const fallbackRes = await fetchWithTimeout(company.careersUrl);
@@ -442,8 +518,9 @@ async function verifyCompany(company) {
   let signals = [];
   if (company.careersUrl) {
     const html = await readText(company.careersUrl);
+    const documentCandidates = await discoverKekaDocumentCandidates(html, company.careersUrl);
     signals = detectAtsSignals(`${company.careersUrl} ${html}`);
-    htmlCandidates = detectAtsFromHtml(html).filter((candidate) =>
+    htmlCandidates = [...detectAtsFromHtml(html), ...documentCandidates].filter((candidate) =>
       isLikelySameCompany(company, candidate),
     );
   }

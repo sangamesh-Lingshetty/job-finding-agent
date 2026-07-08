@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Head from "next/head";
 import { ROLE_OPTIONS } from "../lib/roleOptions";
 
 const EXPERIENCE_OPTIONS = [
@@ -322,6 +323,14 @@ export default function Home() {
 
   return (
     <>
+      <Head>
+        <title>NextOffer - Fresh India-eligible jobs worth applying to</title>
+        <meta
+          name="description"
+          content="NextOffer tracks verified company career pages, removes stale and fake-remote roles, and sends a short India-eligible job shortlist."
+        />
+      </Head>
+
       <header className="site-header">
         <a className="logo" href="#top" aria-label="NextOffer home">
           <img src="/nextoffer-icon.svg" alt="" />
@@ -340,12 +349,13 @@ export default function Home() {
       <main id="top">
         <section className="hero">
           <div className="hero-copy">
-            <div className="eyebrow">India-eligible job decision agent</div>
-            <h1>Fresh jobs worth applying to today.</h1>
+            <div className="eyebrow">Fresh direct-company jobs for India</div>
+            <h1>Do not apply to noise. Apply to jobs still worth it.</h1>
             <p className="hero-sub">
-              NextOffer watches verified company career pages, removes stale
-              and fake-remote roles, then sends a short India-eligible list for
-              Engineering, AI, Sales, and Marketing.
+              NextOffer tracks verified company career pages, removes stale
+              roles, fake-remote traps, and wrong-location jobs, then sends a
+              short India-eligible shortlist for Engineering, AI, Sales, and
+              Marketing.
             </p>
             <div className="hero-actions">
               <button type="button" onClick={scrollToPreview}>
@@ -354,22 +364,23 @@ export default function Home() {
               <a href="#signup">Start Free</a>
             </div>
             <div className="proof-row" aria-label="NextOffer proof points">
-              <span>26 verified live sources</span>
-              <span>Direct ATS links</span>
+              <span>Verified company sources</span>
+              <span>Direct ATS apply links</span>
               <span>India eligibility checked</span>
+              <span>No stale job-board noise</span>
             </div>
           </div>
 
           <div className="product-shot" aria-label="NextOffer preview">
             <div className="shot-header">
-              <span>Today&apos;s shortlist</span>
-              <strong>Apply priority</strong>
+              <span>Today&apos;s trusted shortlist</span>
+              <strong>Apply signal</strong>
             </div>
             <div className="job-row featured">
               <div>
                 <span className="tag">Apply Today</span>
                 <h2>Backend Engineer</h2>
-                <p>Direct ATS - Remote India - strong role fit</p>
+                <p>Direct ATS - India eligible - fresh role</p>
               </div>
               <strong>91</strong>
             </div>
@@ -377,7 +388,7 @@ export default function Home() {
               <div>
                 <span className="tag">Good Backup</span>
                 <h2>Full Stack Engineer</h2>
-                <p>Verified India company - stack overlap found</p>
+                <p>Verified company - role and stack overlap</p>
               </div>
               <strong>88</strong>
             </div>
@@ -390,16 +401,16 @@ export default function Home() {
               <strong>0</strong>
             </div>
             <div className="shot-footer">
-              <span>658 clean direct-source jobs in the latest proof cache</span>
+              <span>Only fresh, India-valid, direct-source jobs reach the shortlist</span>
             </div>
           </div>
         </section>
 
         <section className="source-strip" aria-label="Sources">
           <strong>
-            Built for trust first: verified companies, direct ATS, clear India fit.
+            Built for trust first: direct company sources, clear India fit, and freshness before volume.
           </strong>
-          <span>26 verified sources</span>
+          <span>Verified sources</span>
           <span>Greenhouse</span>
           <span>Ashby</span>
           <span>Lever</span>
@@ -410,7 +421,7 @@ export default function Home() {
         <section className="compare" id="why">
           <div className="section-heading">
             <p>Why this is different</p>
-            <h2>Not another feed. A daily decision layer for jobs.</h2>
+            <h2>Not another job board. A daily decision layer.</h2>
           </div>
           <div className="compare-grid">
             <div className="compare-col muted">
@@ -428,7 +439,7 @@ export default function Home() {
                 <li>Finds roles posted directly by companies.</li>
                 <li>Ranks by freshness, source quality, and fit.</li>
                 <li>Removes impossible locations before scoring.</li>
-                <li>Delivers a small shortlist with clear apply priority.</li>
+                <li>Sends only a small shortlist with clear apply priority.</li>
               </ul>
             </div>
           </div>
@@ -440,7 +451,7 @@ export default function Home() {
             <h2>Check your role before signing up.</h2>
             <span>
               Pick a role and add your stack if you want ranking help.
-              NextOffer shows trusted Remote India roles first.
+              NextOffer shows fresh India-eligible roles from trusted sources first.
             </span>
           </div>
 
@@ -614,7 +625,7 @@ export default function Home() {
         <section className="steps">
           <div className="section-heading">
             <p>How it works</p>
-            <h2>Tell it once. Let it search daily.</h2>
+            <h2>Set your target once. Get the shortlist daily.</h2>
           </div>
           <div className="step-grid">
             <article>
@@ -624,8 +635,8 @@ export default function Home() {
             </article>
             <article>
               <span>02</span>
-              <h3>Scan direct sources</h3>
-              <p>NextOffer checks ATS boards and trusted remote sources.</p>
+              <h3>Watch direct sources</h3>
+              <p>NextOffer checks company career pages, ATS boards, and trusted sources.</p>
             </article>
             <article>
               <span>03</span>
@@ -733,8 +744,8 @@ export default function Home() {
             <details>
               <summary>Why Telegram?</summary>
               <p>
-                The product is meant to be a daily workflow, not another
-                dashboard you forget to open.
+                The product is meant to be a daily job-search habit, not another
+                dashboard you have to remember.
               </p>
             </details>
           </div>
@@ -865,7 +876,7 @@ export default function Home() {
             <img src="/nextoffer-icon.svg" alt="" />
             <strong>NextOffer</strong>
           </a>
-          <p>Fresh jobs you are actually qualified for, before the crowd.</p>
+          <p>Fresh India-eligible jobs worth applying to today.</p>
         </div>
 
         <div className="footer-links" aria-label="Footer links">
@@ -972,11 +983,11 @@ export default function Home() {
 
         :global(body) {
           margin: 0;
-          background: #f6f8fb;
-          color: #10151b;
+          background: #f5f7f8;
+          color: #111417;
           font-family:
-            Aptos, Inter, ui-sans-serif, system-ui, -apple-system,
-            BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            "Segoe UI", Roboto, "Helvetica Neue", Arial, ui-sans-serif,
+            system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
           text-rendering: optimizeLegibility;
         }
 
@@ -1004,8 +1015,8 @@ export default function Home() {
           justify-content: space-between;
           gap: 24px;
           padding: 14px min(5vw, 56px);
-          border-bottom: 1px solid #e3e9ef;
-          background: rgba(246, 248, 251, 0.92);
+          border-bottom: 1px solid #dfe5e9;
+          background: rgba(245, 247, 248, 0.94);
           backdrop-filter: blur(12px);
         }
 
@@ -1013,7 +1024,7 @@ export default function Home() {
           display: inline-flex;
           align-items: center;
           gap: 9px;
-          color: #10151b;
+          color: #111417;
           font-size: 1.15rem;
           font-weight: 900;
           text-decoration: none;
@@ -1023,14 +1034,14 @@ export default function Home() {
           width: 32px;
           height: 32px;
           border-radius: 8px;
-          box-shadow: 0 8px 18px rgba(17, 85, 204, 0.16);
+          box-shadow: 0 8px 18px rgba(15, 87, 74, 0.14);
         }
 
         nav {
           display: flex;
           align-items: center;
           gap: 18px;
-          color: #51606f;
+          color: #505b64;
           font-size: 0.92rem;
           font-weight: 800;
         }
@@ -1052,11 +1063,11 @@ export default function Home() {
           justify-content: center;
           padding: 0 18px;
           border-radius: 8px;
-          background: #116b5d;
+          background: #0f6f5c;
           color: #ffffff;
           font-weight: 900;
           text-decoration: none;
-          box-shadow: 0 10px 24px rgba(17, 107, 93, 0.18);
+          box-shadow: 0 10px 24px rgba(15, 111, 92, 0.18);
         }
 
         main {
@@ -1079,18 +1090,19 @@ export default function Home() {
           grid-template-columns: minmax(0, 1.03fr) minmax(380px, 0.86fr);
           gap: clamp(30px, 5vw, 64px);
           align-items: center;
-          min-height: calc(92vh - 68px);
-          padding: 58px 0 34px;
+          min-height: calc(88vh - 68px);
+          padding: 54px 0 34px;
         }
 
         .eyebrow,
         .section-heading p,
         .section-kicker {
           margin: 0 0 12px;
-          color: #116b5d;
+          color: #0f6f5c;
           font-size: 0.78rem;
           font-weight: 900;
           text-transform: uppercase;
+          letter-spacing: 0;
         }
 
         h1,
@@ -1103,14 +1115,15 @@ export default function Home() {
         h1 {
           max-width: 820px;
           margin-bottom: 22px;
-          color: #10151b;
-          font-size: clamp(3.1rem, 7.2vw, 6.1rem);
-          line-height: 1;
+          color: #111417;
+          font-size: clamp(2.85rem, 6.2vw, 5.5rem);
+          line-height: 1.02;
+          letter-spacing: 0;
         }
 
         .hero-sub {
           max-width: 660px;
-          color: #435060;
+          color: #3f4a53;
           font-size: clamp(1.05rem, 1.5vw, 1.24rem);
           line-height: 1.65;
         }
@@ -1131,7 +1144,7 @@ export default function Home() {
         }
 
         .hero-actions a {
-          color: #1b2937;
+          color: #1e2a32;
           font-weight: 900;
           text-decoration: none;
         }
@@ -1148,19 +1161,19 @@ export default function Home() {
           align-items: center;
           min-height: 30px;
           padding: 0 11px;
-          border: 1px solid #d9e2ea;
+          border: 1px solid #d9e1e6;
           border-radius: 999px;
           background: #ffffff;
-          color: #4f5d6c;
+          color: #4c5861;
           font-size: 0.78rem;
           font-weight: 900;
         }
 
         .product-shot {
-          border: 1px solid #d9e3ec;
+          border: 1px solid #d8e0e6;
           border-radius: 8px;
           background: #ffffff;
-          box-shadow: 0 26px 70px rgba(26, 42, 58, 0.14);
+          box-shadow: 0 24px 64px rgba(31, 42, 51, 0.13);
           overflow: hidden;
         }
 
@@ -1170,13 +1183,13 @@ export default function Home() {
           justify-content: space-between;
           gap: 12px;
           padding: 17px 18px;
-          border-bottom: 1px solid #e0e7ee;
-          background: #10151b;
+          border-bottom: 1px solid #202a33;
+          background: #14191f;
           color: #ffffff;
         }
 
         .shot-header span {
-          color: #c1ccd6;
+          color: #c6d0d8;
           font-size: 0.82rem;
           font-weight: 800;
         }
@@ -1186,7 +1199,7 @@ export default function Home() {
           justify-content: space-between;
           gap: 18px;
           padding: 18px 18px 17px;
-          border-bottom: 1px solid #e5ebf1;
+          border-bottom: 1px solid #e4e9ee;
           background: #ffffff;
         }
 
@@ -1195,23 +1208,23 @@ export default function Home() {
         }
 
         .job-row.featured {
-          background: #effaf6;
+          background: #eef8f5;
         }
 
         .job-row h2 {
           margin: 8px 0 4px;
-          color: #121820;
+          color: #12171c;
           font-size: 1rem;
         }
 
         .job-row p {
           margin: 0;
-          color: #667483;
+          color: #64717b;
           font-size: 0.88rem;
         }
 
         .job-row strong {
-          color: #116b5d;
+          color: #0f6f5c;
           font-size: 2rem;
           line-height: 1;
         }
@@ -1224,8 +1237,8 @@ export default function Home() {
 
         .shot-footer {
           padding: 13px 18px;
-          background: #f8fafc;
-          color: #596878;
+          background: #f7f9fa;
+          color: #59646d;
           font-size: 0.82rem;
           font-weight: 800;
         }
@@ -1243,7 +1256,7 @@ export default function Home() {
         .source-strip strong {
           flex-basis: 100%;
           margin-bottom: 6px;
-          color: #141a22;
+          color: #14191f;
           font-size: 1rem;
           text-align: center;
         }
@@ -1255,14 +1268,15 @@ export default function Home() {
 
         .section-heading h2 {
           margin-bottom: 10px;
-          color: #111820;
+          color: #111417;
           font-size: clamp(2rem, 4vw, 3.25rem);
           line-height: 1.08;
+          letter-spacing: 0;
         }
 
         .section-heading span,
         .section-heading + p {
-          color: #647383;
+          color: #626f79;
           line-height: 1.7;
         }
 
@@ -1300,8 +1314,8 @@ export default function Home() {
         }
 
         .compare-col.strong {
-          border-color: #b7dfd5;
-          background: #f0faf7;
+          border-color: #b8ddd4;
+          background: #eff8f5;
         }
 
         .compare-col h3 {
@@ -1313,13 +1327,13 @@ export default function Home() {
           gap: 12px;
           margin: 0;
           padding-left: 20px;
-          color: #4f5e6d;
+          color: #4e5b64;
           line-height: 1.6;
         }
 
         .preview-panel {
           padding: 18px;
-          background: #f8fbfd;
+          background: #f8fafb;
         }
 
         .preview-form {
@@ -1333,17 +1347,17 @@ export default function Home() {
           width: 100%;
           min-height: 46px;
           padding: 0 12px;
-          border: 1px solid #ccd8e3;
+          border: 1px solid #ccd7de;
           border-radius: 8px;
           outline: none;
           background: #ffffff;
-          color: #101418;
+          color: #111417;
         }
 
         input:focus,
         select:focus {
-          border-color: #0f8f5f;
-          box-shadow: 0 0 0 3px rgba(15, 143, 95, 0.12);
+          border-color: #0f6f5c;
+          box-shadow: 0 0 0 3px rgba(15, 111, 92, 0.12);
         }
 
         .preview-form button:disabled,
@@ -1375,7 +1389,7 @@ export default function Home() {
           padding: 14px;
           border-radius: 8px;
           background: #ffffff;
-          color: #526273;
+          color: #52616b;
           font-weight: 900;
           text-align: center;
         }
@@ -1393,8 +1407,8 @@ export default function Home() {
           align-items: center;
           padding: 0 9px;
           border-radius: 999px;
-          background: #eef4f8;
-          color: #607080;
+          background: #eef3f6;
+          color: #5f6d77;
           font-size: 0.76rem;
           font-weight: 900;
         }
@@ -1417,9 +1431,9 @@ export default function Home() {
 
         .tag.fresh,
         .score {
-          border-color: #b9ead4;
-          background: #effcf5;
-          color: #0f8f5f;
+          border-color: #b8ddd4;
+          background: #eff8f5;
+          color: #0f6f5c;
         }
 
         .preview-job h3 {
@@ -1434,7 +1448,7 @@ export default function Home() {
         .preview-cta p,
         details p,
         footer span {
-          color: #647383;
+          color: #626f79;
           line-height: 1.6;
         }
 
@@ -1445,7 +1459,7 @@ export default function Home() {
         .preview-job a {
           display: inline-flex;
           margin-top: 12px;
-          color: #0f8f5f;
+          color: #0f6f5c;
           font-weight: 900;
           text-decoration: none;
         }
@@ -1462,18 +1476,18 @@ export default function Home() {
           min-height: 28px;
           align-items: center;
           padding: 0 9px;
-          border: 1px solid #dce6ef;
+          border: 1px solid #dce4ea;
           border-radius: 999px;
-          background: #f8fbfd;
-          color: #536273;
+          background: #f8fafb;
+          color: #53616b;
           font-size: 0.74rem;
           font-weight: 900;
         }
 
         .trust-badge.verified {
-          border-color: #b9ead4;
-          background: #effcf5;
-          color: #0f8f5f;
+          border-color: #b8ddd4;
+          background: #eff8f5;
+          color: #0f6f5c;
         }
 
         .trust-badge.possible,
@@ -1496,7 +1510,7 @@ export default function Home() {
           justify-content: space-between;
           gap: 18px;
           padding: 22px;
-          background: #101418;
+          background: #14191f;
           color: #ffffff;
         }
 
@@ -1520,7 +1534,7 @@ export default function Home() {
         }
 
         .step-grid span {
-          color: #0f8f5f;
+          color: #0f6f5c;
           font-weight: 900;
         }
 
@@ -1530,7 +1544,7 @@ export default function Home() {
 
         .step-grid p {
           margin-bottom: 0;
-          color: #647383;
+          color: #626f79;
           line-height: 1.6;
         }
 
@@ -1553,10 +1567,10 @@ export default function Home() {
           height: 62px;
           flex: 0 0 62px;
           place-items: center;
-          border: 1px solid #b9ead4;
+          border: 1px solid #b8ddd4;
           border-radius: 50%;
-          background: #effcf5;
-          color: #0f8f5f;
+          background: #eff8f5;
+          color: #0f6f5c;
           font-size: 1.35rem;
           font-weight: 900;
         }
@@ -1567,12 +1581,12 @@ export default function Home() {
 
         .founder-card .section-kicker {
           margin-bottom: 10px;
-          color: #0f8f5f;
+          color: #0f6f5c;
         }
 
         .founder-name {
           margin-bottom: 4px;
-          color: #101418;
+          color: #111417;
           font-size: 1.15rem;
           font-weight: 900;
         }
@@ -1587,7 +1601,7 @@ export default function Home() {
         .founder-meta {
           gap: 8px;
           margin-bottom: 14px;
-          color: #647383;
+          color: #626f79;
           font-size: 0.9rem;
           font-weight: 800;
         }
@@ -1613,9 +1627,9 @@ export default function Home() {
           align-items: center;
           justify-content: center;
           padding: 0 10px;
-          border: 1px solid #dfe7ef;
+          border: 1px solid #dfe5e9;
           border-radius: 8px;
-          background: #f8fbfd;
+          background: #f8fafb;
           color: #273849;
           font-size: 0.78rem;
           font-weight: 900;
@@ -1623,16 +1637,16 @@ export default function Home() {
         }
 
         .founder-links a:hover {
-          border-color: #b9ead4;
-          color: #0f8f5f;
+          border-color: #b8ddd4;
+          color: #0f6f5c;
         }
 
         .founder-story {
           margin: 0 0 14px;
           padding: 14px 16px;
-          border-left: 3px solid #0f8f5f;
+          border-left: 3px solid #0f6f5c;
           border-radius: 8px;
-          background: #f2fff8;
+          background: #f1f8f5;
           color: #142016;
           font-size: 0.98rem;
           font-style: italic;
@@ -1642,7 +1656,7 @@ export default function Home() {
 
         .founder-note {
           margin: 0;
-          color: #647383;
+          color: #626f79;
           font-size: 0.9rem;
           line-height: 1.65;
         }
@@ -1658,20 +1672,20 @@ export default function Home() {
           display: grid;
           gap: 4px;
           padding: 14px 16px;
-          border: 1px solid #dfe7ef;
+          border: 1px solid #dfe5e9;
           border-radius: 8px;
           background: #ffffff;
           text-align: center;
         }
 
         .founder-stats strong {
-          color: #101418;
+          color: #111417;
           font-size: 1.25rem;
           line-height: 1.1;
         }
 
         .founder-stats span {
-          color: #647383;
+          color: #626f79;
           font-size: 0.78rem;
           font-weight: 800;
         }
@@ -1702,7 +1716,7 @@ export default function Home() {
           display: grid;
           gap: 16px;
           padding: 24px;
-          background: #f8fbfd;
+          background: #f8fafb;
         }
 
         .signup-form label {
@@ -1721,8 +1735,8 @@ export default function Home() {
           display: grid;
           gap: 12px;
           padding: 16px;
-          border-color: #b9ead4;
-          background: #f2fff8;
+          border-color: #b8ddd4;
+          background: #f1f8f5;
         }
 
         .telegram-success p {
@@ -1746,7 +1760,7 @@ export default function Home() {
           padding: 10px;
           border-radius: 8px;
           background: #ffffff;
-          color: #101418;
+          color: #111417;
           overflow-wrap: anywhere;
         }
 
@@ -1754,13 +1768,13 @@ export default function Home() {
           justify-content: center;
           padding: 34px min(5vw, 56px);
           border-top: 1px solid #e8edf2;
-          color: #101418;
+          color: #111417;
         }
 
         .site-footer {
           display: grid;
           gap: 22px;
-          background: #f8fbfd;
+          background: #f8fafb;
         }
 
         .footer-brand,
@@ -1773,7 +1787,7 @@ export default function Home() {
           display: inline-flex;
           align-items: center;
           gap: 9px;
-          color: #101418;
+          color: #111417;
           text-decoration: none;
         }
 
@@ -1787,7 +1801,7 @@ export default function Home() {
         .footer-bottom p {
           max-width: 760px;
           margin: 10px 0 0;
-          color: #647383;
+          color: #626f79;
           line-height: 1.6;
         }
 
@@ -1801,7 +1815,7 @@ export default function Home() {
 
         .footer-links a,
         .site-footer a {
-          color: #0f8f5f;
+          color: #0f6f5c;
           font-weight: 900;
           text-decoration: none;
         }
@@ -1814,7 +1828,7 @@ export default function Home() {
         }
 
         .footer-bottom span {
-          color: #101418;
+          color: #111417;
           font-weight: 900;
         }
 
@@ -1830,7 +1844,7 @@ export default function Home() {
           padding: 0 14px;
           border: 1px solid #cdd9e4;
           border-radius: 999px;
-          background: #101418;
+          background: #14191f;
           color: #ffffff;
           box-shadow: 0 14px 34px rgba(18, 28, 38, 0.18);
           font-size: 0.85rem;
@@ -1861,7 +1875,7 @@ export default function Home() {
         }
 
         .feedback-head strong {
-          color: #101418;
+          color: #111417;
           font-size: 0.96rem;
         }
 
@@ -1891,16 +1905,16 @@ export default function Home() {
 
         .feedback-faces button {
           min-height: 44px;
-          border: 1px solid #dce6ef;
+          border: 1px solid #dce4ea;
           border-radius: 8px;
-          background: #f8fbfd;
-          color: #101418;
+          background: #f8fafb;
+          color: #111417;
         }
 
         .feedback-faces button.selected {
-          border-color: #0f8f5f;
-          background: #effcf5;
-          box-shadow: 0 0 0 3px rgba(15, 143, 95, 0.12);
+          border-color: #0f6f5c;
+          background: #eff8f5;
+          box-shadow: 0 0 0 3px rgba(15, 111, 92, 0.12);
         }
 
         .feedback-faces span {
@@ -1912,17 +1926,17 @@ export default function Home() {
           min-height: 82px;
           resize: vertical;
           padding: 10px 11px;
-          border: 1px solid #ccd8e3;
+          border: 1px solid #ccd7de;
           border-radius: 8px;
           outline: none;
-          color: #101418;
+          color: #111417;
           font: inherit;
           line-height: 1.45;
         }
 
         textarea:focus {
-          border-color: #0f8f5f;
-          box-shadow: 0 0 0 3px rgba(15, 143, 95, 0.12);
+          border-color: #0f6f5c;
+          box-shadow: 0 0 0 3px rgba(15, 111, 92, 0.12);
         }
 
         .feedback-actions {
@@ -1944,7 +1958,7 @@ export default function Home() {
         }
 
         .feedback-actions button:last-child {
-          background: #0f8f5f;
+          background: #0f6f5c;
           color: #ffffff;
         }
 

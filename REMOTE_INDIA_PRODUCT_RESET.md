@@ -47,6 +47,7 @@ The ProductCompanyRadar can fetch these company ATS types when a verified compan
 - Workday
 - Recruitee
 - SmartRecruiters
+- Freshteam
 
 The cache gate still decides what survives:
 
@@ -767,3 +768,437 @@ Product rule:
 - If a lane is thin, improve verified direct company supply first.
 - If a lane has volume but weak Apply Window, improve freshness/ranking before
   sending more jobs.
+
+## 2026-07-09 Fresher / 0-4 Supply Lane
+
+Problem:
+
+- After stricter senior filtering, Telegram quality improves but fresher/0-4
+  volume can drop because senior jobs no longer slip through.
+- The old source query mix was mostly generic engineering terms. It did not
+  actively ask sources for fresher labels.
+
+Changes:
+
+- Added `Fresher / Associate Engineer` as a first-class role.
+- Added matching support for:
+  - Associate Software Engineer
+  - Junior Software Engineer
+  - Software Engineer I / SDE I
+  - Graduate Engineer Trainee
+  - Trainee Software Engineer
+  - Entry-level Software Engineer
+  - Implementation Engineer
+- Updated live India source queries to interleave core engineering terms with
+  fresher terms, instead of relying only on downstream filtering.
+- Kept senior rejection strict for 0-4:
+  - 5+ / 6+ years
+  - Senior / Staff / Principal
+  - Tech Lead / Lead
+  - SDE III / Software Engineer III
+
+Product rule:
+
+- Fresher supply must come from real source access and junior-friendly titles,
+  not by letting senior jobs pass.
+- Measure this lane separately before tightening into 0-2, 2-4, and 2-6
+  experience buckets.
+
+## 2026-07-09 Radar Supply Expansion: Fresher-Friendly Direct ATS
+
+Targeted public ATS checks were run before promotion.
+
+Promoted to live ProductCompanyRadar:
+
+- CloudSEK
+  - ATS: Greenhouse
+  - Slug: `cloudsek`
+  - Proof: 31 raw jobs, 15 radar candidates, 11 strict India candidates
+  - Fresher/0-4 proof today:
+    - SDE 2 - Fullstack, Bengaluru
+    - SDE - Backend - Intern, Bengaluru
+    - SDE Intern - Frontend, Bengaluru
+- ClickHouse
+  - ATS: Greenhouse
+  - Slug: `clickhouse`
+  - Proof: 166 raw jobs, 124 radar candidates, 13 strict India candidates
+  - Fresher/open-level proof today:
+    - Core Software Engineer (C++) - Remote, India
+    - QA Engineer - Core Database - Remote, India
+
+Rejected for live promotion:
+
+- Mattermost: public ATS works, but strict India/fresher proof was 0.
+- Remote: public ATS works, but strict India/fresher proof was 0.
+
+Product rule:
+
+- Promote only sources that prove direct ATS access and strict India-valid jobs.
+- For the fresher lane, prefer companies producing Associate/SDE I/Intern/
+  Software Engineer I/II/Open-Level roles.
+- Do not add a company only because it has many global jobs.
+
+## 2026-07-09 Junior Company Supply Audit
+
+Added a report-only audit:
+
+```powershell
+node scripts\audit-junior-company-supply.js
+```
+
+Purpose:
+
+- Find which verified/company-radar sources actually produce 0-4/fresher jobs.
+- Count unique jobs by URL, not one job repeated across multiple profile matches.
+- Separate raw volume from usable junior supply.
+- Keep partial reports while long public ATS checks are running.
+
+High-signal slices checked:
+
+- First 24 global/product companies:
+  - Fresh unique junior jobs: 0
+  - Signal: many India jobs exist, but this batch is too senior-heavy or stale
+    for solving the fresher problem.
+- India startup/Keka/product slice:
+  - Razorpay: 1 fresh unique junior/open-level job, 2 unique junior matches.
+  - CloudSEK: 3 unique junior matches, but currently stale/archive.
+  - Attentive.ai: 2 unique junior matches, but currently stale/archive.
+  - Signzy: 2 unique junior matches, currently stale/archive despite fresh
+    India jobs.
+  - Loop Health: 2 unique junior matches, mostly older/archive.
+  - Glance, GoKwik, Teachmint, Druva: India jobs exist, but current openings are
+    senior-heavy for the 0-4 lane.
+- Startup/global-India slice:
+  - Sarvam AI: 1 fresh unique junior/open-level job, 7 unique junior matches.
+  - ClickHouse: 2 unique junior/open-level India remote matches, currently
+    stale/archive.
+  - Paytm and Uniphore: senior-heavy for 0-4 right now.
+
+Decision:
+
+- The fresher/0-4 bottleneck is source composition, not only filtering.
+- Keep the 0-4 senior rejection strict.
+- Expand supply by hunting companies with repeat junior signals:
+  - SDE Intern
+  - Associate Software Engineer
+  - Software Engineer I / II
+  - QA Engineer I
+  - Forward Deployed Engineer
+  - Implementation Engineer
+  - Product Support Engineer
+  - Sales / Growth Associate
+- Do not promote broad global companies just because they produce hundreds of
+  jobs. They must produce fresh, India-valid, junior/open-level direct ATS jobs.
+
+Useful reports:
+
+- `reports/junior-company-supply-0-12.json`
+- `reports/junior-company-supply-12-24.json`
+- `reports/junior-company-supply-46-60.json`
+- `reports/junior-company-supply-74-84.json`
+
+## 2026-07-10 Junior Source Radar: Freshteam + GTM 0-4
+
+Problem:
+
+- The 0-4/fresher lane was still thin after strict senior filtering.
+- The first junior audit measured engineering/QA well, but missed junior GTM
+  roles such as SDR, BDR, inside sales, growth associate, and marketing
+  associate.
+- Some Indian companies use Freshteam, which was previously visible only as an
+  unsupported ATS signal.
+
+Changes:
+
+- Added `freshteam` support to ProductCompanyRadar for public
+  `company.freshteam.com/jobs` boards.
+- Added watch-only Freshteam candidates:
+  - Locus
+  - Ninjacart
+- Expanded the junior supply audit to include:
+  - Sales / Business Development 0-4
+  - Marketing / Growth 0-4
+  - SDR / BDR / inside sales / growth associate / marketing associate signals
+
+Proof:
+
+- Locus Freshteam fetch works: 13 raw jobs, 8 radar candidates, but current
+  roles are senior-heavy (`SDE-3`, `Senior Security Engineer`, `Staff Engineer`,
+  `Staff SDET`, `SVP Engineering`).
+- Ninjacart Freshteam currently returns 0 parseable jobs.
+- Apna has one junior GTM match: `Inside Sales Associate`, but freshness is
+  unknown, so it stays out of live promotion.
+- Signzy now shows a fresh junior GTM match:
+  `Business Development Specialist - US`, Gurugram.
+- Razorpay still shows a fresh junior/open engineering match:
+  `Full Stack Builder`, Bengaluru.
+
+Decision:
+
+- Freshteam is useful as a source capability, but Locus/Ninjacart are not live
+  junior supply today.
+- Do not promote Freshteam companies unless they prove fresh, India-valid,
+  junior/open-level roles.
+- Keep the 0-4 senior gate strict. More supply must come from better companies,
+  not from letting `SDE-3`, Staff, Principal, or Lead roles slip into the
+  fresher lane.
+
+Useful report:
+
+- `reports/junior-company-supply-80-88.json`
+
+## 2026-07-10 Verified ATS Candidate Audit
+
+Problem:
+
+- Verified ATS access is not the same as useful junior supply.
+- Some jobs looked acceptable when only the first 500 characters of the ATS
+  description were stored, but hidden requirements or location/time-zone notes
+  can appear later in the posting.
+
+Changes:
+
+- ProductCompanyRadar now keeps deeper ATS job text for source gating:
+  - Greenhouse
+  - Ashby
+  - Lever
+  - Workable
+  - Recruitee
+  - SmartRecruiters
+  - Keka fallback HTML
+  - Workday lightweight text
+- `verify-company-ats.js` now extracts and validates Freshteam boards such as
+  `locus.freshteam.com/jobs`.
+- `audit-junior-company-supply.js` can now audit verified ATS reports directly:
+
+```powershell
+$env:JUNIOR_SUPPLY_SOURCE="ats_reports"
+node scripts\audit-junior-company-supply.js
+```
+
+Stricter result:
+
+- Sarvam AI is a true junior/open-level winner today:
+  - `Forward Deployed Engineer`, Bengaluru, fresh
+  - `Business Development Representative`, Bengaluru, recent
+- Signzy has a fresh junior GTM signal:
+  - `Business Development Specialist - US`, Gurugram, fresh
+- BrowserStack has multiple junior GTM matches:
+  - `Sales Development Representative`, Mumbai Remote
+  - Freshness is unknown from Workday, so this is useful but should not be
+    treated as "fresh today" proof.
+- Sourcegraph looked promising before deeper text scanning, but after checking
+  the full posting text it is not a 0-4 junior winner today. It stays watch-only.
+- Locus Freshteam is parseable, but current roles are senior-heavy.
+- Ninjacart Freshteam currently has no parseable jobs.
+
+Decision:
+
+- Promote companies only when fresh/open-level proof survives deeper text
+  scanning.
+- Verified ATS access alone is not enough.
+- Unknown freshness can be backup supply, not the top "Apply Today" lane.
+
+Useful reports:
+
+- `reports/junior-source-ats-startup-0-50.json`
+- `reports/junior-source-ats-startup-50-50.json`
+- `reports/junior-source-ats-startup-100-50.json`
+- `reports/junior-source-supply-ats-reports-0-45.json`
+- `reports/junior-source-supply-ats-reports-22-47.json`
+- `reports/junior-company-supply-sourcegraph.json`
+
+## 2026-07-10 API-Led Junior Source Discovery
+
+Added a discovery-only source lab:
+
+```powershell
+node scripts\discover-junior-source-leads.js
+```
+
+Purpose:
+
+- Use Jooble/Adzuna only to discover companies currently posting junior/0-4
+  India jobs.
+- Block staffing/training/recruiter noise.
+- Produce a direct-ATS verification queue.
+- Never send these API jobs directly to users.
+
+Latest run:
+
+- Raw API jobs: 579
+- Scored junior/India jobs: 330
+- Company leads: 229
+- Report: `reports/junior-source-discovery-leads.json`
+- Verification queue: `reports/junior-source-discovery-leads-verification-queue.txt`
+
+Top company leads to verify for direct ATS/careers proof:
+
+- Mastercard
+- GE HealthCare
+- Rocketwell Automation
+- Honeywell
+- Amgen
+- Danaher
+- Mondelez International
+- Cigna Group
+- Emerson
+- Reliance Industries
+- Maxwell Energy Systems
+- American Express
+
+Decision:
+
+- These are not sendable sources yet.
+- Each lead must pass:
+  - official company careers page found
+  - direct ATS or stable public career page found
+  - fresh India-valid job found
+  - 0-4/open-level fit survives strict senior filtering
+- Only then can it move into ProductCompanyRadar/watchlist.
+
+## 2026-07-10 Junior Lead Direct-Source Verification
+
+Added a report-only verification sprint:
+
+```powershell
+node scripts\verify-junior-source-leads.js
+```
+
+Purpose:
+
+- Turn API-discovered company leads into evidence-backed source decisions.
+- Follow lead sample links and outbound apply links when available.
+- Detect direct ATS/career systems:
+  - Greenhouse
+  - Ashby
+  - Lever
+  - Workable
+  - Recruitee
+  - SmartRecruiters
+  - Workday
+  - Keka
+  - Freshteam
+- Validate the direct ATS payload before counting jobs.
+- Score the direct jobs by strict India eligibility, freshness, 0-4/open-level
+  fit, 2-6/core fit, Sales/Growth 0-4 fit, and senior lane fit.
+
+Output:
+
+- `reports/junior-source-lead-verification-report.json`
+- sliced runs can write paths such as:
+  `reports/junior-source-lead-verification-report-10-20.json`
+
+Important safety rule:
+
+- API jobs remain non-sendable.
+- A validated ATS slug from a company-name guess is not enough for automatic
+  promotion.
+- Such rows are marked `manual_confirm_*` until the official company careers
+  page confirms the same ATS source.
+
+First proof runs:
+
+- Slice 0-10:
+  - 10 leads checked
+  - 10 rejected because no verified direct source was found
+  - Signal: top API leads like Mastercard, GE HealthCare, Honeywell, and
+    similar enterprise rows are not automatically useful for the moat.
+- Slice 10-30:
+  - 20 leads checked
+  - 1 `manual_confirm_keep_watch_candidate_junior`
+  - 1 `manual_confirm_watch_candidate`
+  - 3 `watch_stale_or_unknown_freshness`
+  - 15 rejected for no verified direct source
+
+Best candidate from the slice:
+
+- Point72
+  - Direct source: Greenhouse `point72`
+  - Direct jobs: 238
+  - Strict India jobs: 40
+  - Fresh strict India jobs: 3
+  - 0-4/open-level matches: 2
+  - Fresh 0-4/open-level matches: 1
+  - Decision: `manual_confirm_keep_watch_candidate_junior`
+  - Manual confirmation required before live promotion because the ATS source
+    was found by validated slug probing, not from an official careers page link.
+
+Watch-only candidates from the slice:
+
+- Flatgigs
+  - Workable `flatgigs`
+  - 10 direct jobs
+  - 2 strict India jobs
+  - 1 0-4 match
+  - Decision: `manual_confirm_watch_candidate`
+- Maxwell Energy Systems
+  - Workable `maxwellenergy`
+  - 1 strict India job
+  - freshness/junior proof not strong enough
+- E2logy
+  - SmartRecruiters `e2logy`
+  - 1 strict India job
+  - freshness/junior proof not strong enough
+- Backblaze
+  - Greenhouse `backblaze`
+  - 1 strict India job
+  - no junior proof in this slice
+
+Decision:
+
+- API-led discovery is useful, but inefficient.
+- It should be treated as a company-lead miner, not a source of trusted jobs.
+- The next highest-value step is manual official-careers confirmation for
+  `manual_confirm_*` candidates, then promotion only if the official careers
+  page points to the same working ATS and the direct jobs survive the strict
+  India + experience-lane audit.
+
+## 2026-07-10 Manual Careers Confirmation: Point72 / Flatgigs
+
+Point72 was manually confirmed and promoted.
+
+Official proof:
+
+- Official careers site: `https://careers.point72.com/`
+- The official careers page includes:
+  - `Browse Open Roles`
+  - `Internships`
+  - `Early Career`
+  - `Bengaluru, India`
+  - `Technology & Engineering`
+- The Greenhouse board `boards.greenhouse.io/point72` redirects into the
+  official Point72 careers experience.
+
+Repo-code proof before promotion:
+
+- ATS: Greenhouse `point72`
+- Raw direct jobs: 237
+- Radar candidates: 104
+- Strict India jobs: 40
+- Fresh strict India jobs: 3
+- 0-4/open-level matches: 2
+- Fresh 0-4/open-level matches: 1
+- Fresh junior/open sample:
+  - `SDLC engineer`, India, posted 2026-07-09
+
+Promotion:
+
+- Point72 added to ProductCompanyRadar as `keep_watch`
+- India hiring marked `verified`
+- Remote policy set to `india_or_global_ok`
+
+Flatgigs was not promoted.
+
+Reason:
+
+- Workable `flatgigs` exists and returns jobs.
+- The audit found 10 direct jobs, 2 strict India jobs, and 1 0-4 match.
+- But no clean official company careers page was confirmed.
+- Decision: keep out of live radar until official careers ownership is proven.
+
+Product rule:
+
+- A working ATS slug alone is not enough.
+- Official company careers proof is required before promotion, even when direct
+  jobs look useful.

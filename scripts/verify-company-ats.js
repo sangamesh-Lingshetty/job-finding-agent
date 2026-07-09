@@ -207,6 +207,10 @@ function detectAtsFromHtml(html = "") {
       regex: /https?:\/\/([^/\s"']*myworkdayjobs\.com)\/([^/\s"'?#]+)/gi,
     },
     {
+      atsType: "freshteam",
+      regex: /https?:\/\/([^/\s"']+\.freshteam\.com)\/jobs(?:[/?#][^"'\s<>]*)?/gi,
+    },
+    {
       atsType: "keka",
       regex: /https?:\/\/([^/\s"']+\.keka\.com)\/careers\/jobdetails\/\d+/gi,
     },
@@ -235,6 +239,8 @@ function detectAtsFromHtml(html = "") {
           match[0],
         );
       } else if (pattern.atsType === "keka") {
+        addCandidate(candidates, pattern.atsType, decodeURIComponent(match[1]), match[0]);
+      } else if (pattern.atsType === "freshteam") {
         addCandidate(candidates, pattern.atsType, decodeURIComponent(match[1]), match[0]);
       } else {
         addCandidate(candidates, pattern.atsType, decodeURIComponent(match[1]), match[0]);
@@ -427,6 +433,23 @@ async function validateCandidate(candidate, company = {}) {
         );
       }
 
+      return { ...candidate, works: jobs.size > 0, jobs: jobs.size };
+    }
+
+    if (candidate.atsType === "freshteam") {
+      const raw = String(candidate.atsSlug || "")
+        .replace(/^https?:\/\//, "")
+        .replace(/\/.*$/, "");
+      const host = raw.endsWith(".freshteam.com") ? raw : `${raw}.freshteam.com`;
+      if (!host.endsWith(".freshteam.com")) return { ...candidate, works: false, jobs: 0 };
+
+      const res = await fetchWithTimeout(`https://${host}/jobs`);
+      if (!res.ok) return { ...candidate, works: false, jobs: 0 };
+      const html = await res.text();
+      const jobs = new Set(
+        [...html.matchAll(/href=["']([^"']*\/jobs\/[^"']+)["'][^>]*class=["'][^"']*\bheading\b/gi)]
+          .map((match) => match[1]),
+      );
       return { ...candidate, works: jobs.size > 0, jobs: jobs.size };
     }
 

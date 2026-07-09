@@ -1,5 +1,6 @@
 export const ROLE_OPTIONS = [
   "Remote India Engineering",
+  "Fresher / Associate Engineer",
   "Software Engineer",
   "Backend Engineer",
   "Full Stack Engineer",

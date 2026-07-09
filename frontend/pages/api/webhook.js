@@ -1223,9 +1223,29 @@ function getSearchQueries(users = []) {
   return queries.length ? queries : baseQueries;
 }
 
+const JUNIOR_INDIA_SEARCH_QUERIES = [
+  "software engineer",
+  "associate software engineer",
+  "backend",
+  "junior software engineer",
+  "full stack",
+  "software engineer i",
+  "frontend",
+  "graduate engineer trainee",
+  "trainee software engineer",
+  "entry level software engineer",
+  "implementation engineer",
+  "qa engineer",
+  "sales development representative",
+  "business development representative",
+  "growth associate",
+  "marketing associate",
+];
+
 function getIndiaSearchQueries(users = []) {
   const userTerms = users.flatMap((user) => getUserKeywords(user)).slice(0, 40);
   const queries = uniqueTerms([
+    ...JUNIOR_INDIA_SEARCH_QUERIES,
     ...userTerms,
     "software engineer",
     "full stack",
@@ -1237,7 +1257,7 @@ function getIndiaSearchQueries(users = []) {
   ])
     .filter((term) => term.length >= 3)
     .filter((term) => !["engineer", "developer", "software"].includes(term))
-    .slice(0, 8);
+    .slice(0, 18);
 
   return queries.length ? queries : ["software engineer", "full stack", "backend"];
 }

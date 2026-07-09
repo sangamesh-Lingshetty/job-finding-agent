@@ -483,6 +483,143 @@ test("0-4 users reject abbreviated Sr. titles", () => {
   assert.equal(engine.getProfileRejectionReason(job, juniorFriendlyIndiaUser), "level");
 });
 
+test("0-4 users reject senior requirements hidden in normal engineer titles", () => {
+  const juniorFriendlyIndiaUser = {
+    id: "u1-0-4-hidden-senior",
+    job_role: "Full Stack Engineer",
+    keywords: ["react", "node"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const sixPlusJob = {
+    id: "six-plus-hidden",
+    title: "Full Stack Engineer",
+    company: "Example",
+    location: "Bengaluru",
+    description: "You have 6+ yrs experience building React and Node.js products.",
+    source: "Ashby",
+    url: "https://example.com/six-plus-hidden",
+    posted: new Date().toISOString(),
+  };
+  const minimumFiveJob = {
+    id: "minimum-five-hidden",
+    title: "Backend Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Minimum 5 years hands-on experience developing backend services.",
+    source: "Greenhouse",
+    url: "https://example.com/minimum-five-hidden",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getExperienceFit(sixPlusJob, juniorFriendlyIndiaUser).status, "experience_rejected");
+  assert.equal(engine.getExperienceFit(minimumFiveJob, juniorFriendlyIndiaUser).status, "experience_rejected");
+  assert.equal(engine.getProfileRejectionReason(sixPlusJob, juniorFriendlyIndiaUser), "level");
+  assert.equal(engine.getProfileRejectionReason(minimumFiveJob, juniorFriendlyIndiaUser), "level");
+});
+
+test("0-4 users reject lead and sde iii titles", () => {
+  const juniorFriendlyIndiaUser = {
+    id: "u1-0-4-lead",
+    job_role: "Backend Engineer",
+    keywords: ["node", "typescript"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const leadJob = {
+    id: "tech-lead-for-0-4",
+    title: "Tech Lead - Backend",
+    company: "Example",
+    location: "Remote India",
+    description: "Build and guide backend systems.",
+    source: "Ashby",
+    url: "https://example.com/tech-lead-0-4",
+    posted: new Date().toISOString(),
+  };
+  const sdeThreeJob = {
+    id: "sde-three-for-0-4",
+    title: "SDE III - Platform",
+    company: "Example",
+    location: "Bengaluru",
+    description: "Own platform services.",
+    source: "Greenhouse",
+    url: "https://example.com/sde-iii-0-4",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getExperienceFit(leadJob, juniorFriendlyIndiaUser).status, "experience_rejected");
+  assert.equal(engine.getExperienceFit(sdeThreeJob, juniorFriendlyIndiaUser).status, "experience_rejected");
+});
+
+test("0-4 users still accept explicit 2-4 year ranges", () => {
+  const juniorFriendlyIndiaUser = {
+    id: "u1-0-4-range",
+    job_role: "Software Engineer",
+    keywords: ["java", "spring"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "two-four-range",
+    title: "Software Engineer II",
+    company: "Example",
+    location: "Bengaluru",
+    description: "Looking for 2-4 years experience building Java and Spring services.",
+    source: "Greenhouse",
+    url: "https://example.com/two-four-range",
+    posted: new Date().toISOString(),
+  };
+
+  const fit = engine.getExperienceFit(job, juniorFriendlyIndiaUser);
+  assert.equal(fit.status, "experience_verified");
+  assert.equal(fit.label, "0-4 fit");
+});
+
+test("fresher associate lane accepts associate software engineer roles", () => {
+  const fresherIndiaUser = {
+    id: "u1-fresher-associate",
+    job_role: "Fresher / Associate Engineer",
+    keywords: "java, spring, react",
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "associate-software-engineer",
+    title: "Associate Software Engineer",
+    company: "Example",
+    location: "Bengaluru",
+    description: "Build Java services and React interfaces. 1-2 years experience preferred.",
+    source: "Greenhouse",
+    url: "https://example.com/associate-software-engineer",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, fresherIndiaUser), "");
+  assert.ok(engine.scoreOpportunityForUser(job, fresherIndiaUser) >= 70);
+});
+
+test("fresher associate lane still rejects senior roles", () => {
+  const fresherIndiaUser = {
+    id: "u1-fresher-senior",
+    job_role: "Fresher / Associate Engineer",
+    keywords: "node, react",
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "senior-software-engineer-for-fresher",
+    title: "Software Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Requires 5+ years of experience building Node.js and React products.",
+    source: "Ashby",
+    url: "https://example.com/senior-software-engineer-for-fresher",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, fresherIndiaUser), "level");
+});
+
 test("4+ users can see senior IC engineering roles", () => {
   const experiencedIndiaUser = {
     ...juniorIndiaUser,

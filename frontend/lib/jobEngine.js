@@ -23,6 +23,9 @@ const CONFIG = {
   CLASSIFICATION_VERSION: 1,
 
   DEFAULT_KEYWORDS: [
+    "associate software engineer",
+    "software engineer i",
+    "junior software engineer",
     "node",
     "node.js",
     "nodejs",
@@ -322,6 +325,20 @@ const CONFIG = {
   },
 
   ROLE_ALIASES: {
+    "Fresher / Associate Engineer": [
+      "associate software engineer",
+      "software engineer i",
+      "sde i",
+      "sde 1",
+      "junior software engineer",
+      "graduate engineer",
+      "new grad",
+      "entry level",
+      "trainee software engineer",
+      "software engineer",
+      "software developer",
+      "implementation engineer",
+    ],
     "Backend Engineer": ["backend", "back end", "api", "server", "software engineer"],
     "Full Stack Engineer": [
       "full stack",
@@ -469,6 +486,16 @@ const CONFIG = {
   },
 
   GENERIC_PROFILE_TERMS: [
+    "fresher",
+    "fresher engineer",
+    "associate engineer",
+    "associate software engineer",
+    "junior software engineer",
+    "graduate engineer",
+    "trainee software engineer",
+    "software engineer i",
+    "sde i",
+    "sde 1",
     "backend",
     "backend developer",
     "backend engineer",
@@ -510,6 +537,19 @@ const CONFIG = {
   ],
 
   ROLE_STACK_HINTS: {
+    "Fresher / Associate Engineer": [
+      "software engineer",
+      "associate software engineer",
+      "junior software engineer",
+      "javascript",
+      "typescript",
+      "python",
+      "java",
+      "react",
+      "node",
+      "api",
+      "sql",
+    ],
     "Backend Engineer": [
       "api",
       "server",
@@ -1134,6 +1174,7 @@ const CONFIG = {
   },
 
   USER_ROLE_FAMILIES: {
+    "Fresher / Associate Engineer": ["software", "backend", "frontend", "fullstack", "qa"],
     "Backend Engineer": ["backend", "fullstack", "software"],
     "Full Stack Engineer": ["fullstack", "backend", "frontend", "software"],
     "Frontend Engineer": ["frontend", "fullstack", "software"],
@@ -1176,6 +1217,14 @@ const CONFIG = {
   },
 
   KEYWORD_ROLE_FAMILIES: {
+    "associate software engineer": ["software", "backend", "frontend", "fullstack"],
+    "junior software engineer": ["software", "backend", "frontend", "fullstack"],
+    "software engineer i": ["software", "backend", "frontend", "fullstack"],
+    "sde i": ["software", "backend", "frontend", "fullstack"],
+    "sde 1": ["software", "backend", "frontend", "fullstack"],
+    "graduate engineer": ["software", "backend", "frontend", "fullstack"],
+    "trainee software engineer": ["software", "backend", "frontend", "fullstack"],
+    "implementation engineer": ["software"],
     backend: ["backend"],
     "back end": ["backend"],
     api: ["backend"],
@@ -2043,17 +2092,36 @@ function getUserExperienceLevel(user = {}) {
   return "any";
 }
 
+function normalizeExperienceText(value = "") {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[–—]/g, "-")
+    .replace(/\bu\.s\.a?\.?/g, "us")
+    .replace(/\bus\./g, "us")
+    .replace(/[^a-z0-9+#.\-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function extractRequiredYears(job) {
-  const text = normalizeTerm(`${job.title || ""} ${job.description || ""}`);
+  const text = normalizeExperienceText(`${job.title || ""} ${job.description || ""}`);
   const signals = [];
-  const patterns = [
-    /\b(\d{1,2})\s*\+\s*(?:years|year|yrs|yr|yoe)\b/g,
-    /\b(?:minimum|min|at least|over)\s+(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\b/g,
-    /\b(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\s+(?:of\s+)?(?:experience|professional|relevant)\b/g,
-    /\b(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\b/g,
-  ];
   const rangePattern =
     /\b(\d{1,2})\s*(?:-|to)\s*(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\b/g;
+  const patterns = [
+    /\b(\d{1,2})\s*(?:\+|plus)\s*(?:years|year|yrs|yr|yoe)\b/g,
+    /\b(?:minimum|min|at least|over|more than)\s+(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\b/g,
+    /\b(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\s+(?:of\s+)?(?:experience|professional|relevant|hands-on|hands on|work experience)\b/g,
+    /\b(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\s+(?:building|developing|working|designing|shipping|with)\b/g,
+    /\bexperience\s*(?:of|:)?\s*(\d{1,2})\s*(?:years|year|yrs|yr|yoe)?\b/g,
+  ];
+
+  for (const match of text.matchAll(rangePattern)) {
+    signals.push({
+      min: Number(match[1]),
+      max: Number(match[2]),
+    });
+  }
 
   for (const pattern of patterns) {
     for (const match of text.matchAll(pattern)) {
@@ -2064,20 +2132,16 @@ function extractRequiredYears(job) {
     }
   }
 
-  for (const match of text.matchAll(rangePattern)) {
-    signals.push({
-      min: Number(match[1]),
-      max: Number(match[2]),
-    });
-  }
-
   const cleanSignals = signals.filter((item) => Number.isFinite(item.min));
 
   if (!cleanSignals.length) {
     return { min: null, max: null };
   }
 
-  return cleanSignals.sort((a, b) => a.min - b.min)[0];
+  return cleanSignals.sort((a, b) => {
+    if (b.min !== a.min) return b.min - a.min;
+    return (b.max || 0) - (a.max || 0);
+  })[0];
 }
 
 function getExperienceSignals(job) {
@@ -2098,12 +2162,31 @@ function getExperienceSignals(job) {
     "staff",
     "principal",
     "lead",
+    "tech lead",
+    "technical lead",
+    "team lead",
     "architect",
+    "sde 3",
+    "sde iii",
+    "software engineer 3",
+    "software engineer iii",
+    "engineer 3",
+    "engineer iii",
   ]);
   const staffPlusTitle = hasAnyTerm(title, [
     "staff",
     "principal",
+    "lead",
+    "tech lead",
+    "technical lead",
+    "team lead",
     "architect",
+    "sde 3",
+    "sde iii",
+    "software engineer 3",
+    "software engineer iii",
+    "engineer 3",
+    "engineer iii",
     "director",
     "head of",
     "vp",
@@ -2113,10 +2196,6 @@ function getExperienceSignals(job) {
     "sde ii",
     "software engineer 2",
     "software engineer ii",
-    "software engineer 3",
-    "software engineer iii",
-    "engineer 3",
-    "engineer iii",
   ]);
   const entryTitle = hasAnyTerm(title, [
     "junior",

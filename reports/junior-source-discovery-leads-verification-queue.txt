@@ -1,0 +1,483 @@
+Junior Source Verification Queue
+Discovery-only. Do not send these jobs directly.
+
+1. Mastercard | score=1573 | fresh=6 | junior=23 | sources=AdzunaIndia, Jooble
+   sample: Platform Architect II | Software Engineer II | Site Reliability Engineer II | Site Reliability Engineer II | Site Reliability Engineer II
+   search: Mastercard careers
+   search: Mastercard jobs India
+   search: Mastercard software engineer I India careers
+
+2. GE HealthCare | score=570 | fresh=6 | junior=8 | sources=AdzunaIndia
+   sample: Graduate Engineer Trainee | Graduate Engineer Trainee | Graduate Engineer Trainee. | Graduate Engineer Trainee | Graduate Engineer Trainee
+   search: GE HealthCare careers
+   search: GE HealthCare jobs India
+   search: GE HealthCare software engineer I India careers
+
+3. Rocketwell Automation | score=480 | fresh=5 | junior=5 | sources=AdzunaIndia
+   sample: Graduate Engineer Trainee | Graduate Engineer Trainee | Graduate Engineer Trainee | Graduate Engineer Trainee | Graduate Engineer Trainee
+   search: Rocketwell Automation careers
+   search: Rocketwell Automation jobs India
+   search: Rocketwell Automation software engineer I India careers
+
+4. Honeywell | score=391 | fresh=5 | junior=5 | sources=AdzunaIndia
+   sample: Software Engr I | Software Engr I | Software Engr I | Software Engr I | Software Engr I
+   search: Honeywell careers
+   search: Honeywell jobs India
+   search: Honeywell software engineer I India careers
+
+5. Amgen | score=292 | fresh=4 | junior=2 | sources=AdzunaIndia
+   sample: Associate Software Engineer CRM | Sr Associate Software Engineer CRM | Sr Mgr Information Systems | Sr Mgr Information Systems
+   search: Amgen careers
+   search: Amgen jobs India
+   search: Amgen software engineer I India careers
+
+6. Danaher | score=278 | fresh=3 | junior=3 | sources=AdzunaIndia
+   sample: Product Security Engineer I | Product Security Engineer I | Software Engineer I
+   search: Danaher careers
+   search: Danaher jobs India
+   search: Danaher software engineer I India careers
+
+7. Mondelēz International | score=265 | fresh=3 | junior=3 | sources=AdzunaIndia
+   sample: TTF Graduate Engineer Trainee, MSC | Full stack Engineer | Full Stack Engineer - Source
+   search: Mondelēz International careers
+   search: Mondelēz International jobs India
+   search: Mondelēz International software engineer I India careers
+
+8. Cigna Group | score=243 | fresh=3 | junior=2 | sources=AdzunaIndia
+   sample: Software Engineering Associate Advisor - HIH - Evernorth | Software Engineering Associate Advisor - HIH - Evernorth | HIH - Application Development Advisor
+   search: Cigna Group careers
+   search: Cigna Group jobs India
+   search: Cigna Group software engineer I India careers
+
+9. Emerson | score=230 | fresh=3 | junior=2 | sources=AdzunaIndia
+   sample: Graduate Engineer Trainee - Applications and Systems | Graduate Engineer Trainee - Applications and Systems | Systems Design Engineer 2
+   search: Emerson careers
+   search: Emerson jobs India
+   search: Emerson software engineer I India careers
+
+10. Reliance Industries Limited | score=194 | fresh=2 | junior=2 | sources=AdzunaIndia
+   sample: Graduate Engineer Trainee ( 82773471 ) | Graduate Engineer Trainee ( 82773428 )
+   search: Reliance Industries Limited careers
+   search: Reliance Industries Limited jobs India
+   search: Reliance Industries Limited software engineer I India careers
+
+11. Maxwell Energy Systems | score=194 | fresh=2 | junior=2 | sources=Jooble
+   sample: Marketing Associate | Marketing Associate
+   search: Maxwell Energy Systems careers
+   search: Maxwell Energy Systems jobs India
+   search: Maxwell Energy Systems software engineer I India careers
+
+12. Flatgigs | score=194 | fresh=2 | junior=2 | sources=Jooble
+   sample: Python Data Engineer | Python Data Engineer
+   search: Flatgigs careers
+   search: Flatgigs jobs India
+   search: Flatgigs software engineer I India careers
+
+13. Fuku AI | score=194 | fresh=2 | junior=2 | sources=Jooble
+   sample: Full Stack Developer | Full Stack Developer
+   search: Fuku AI careers
+   search: Fuku AI jobs India
+   search: Fuku AI software engineer I India careers
+
+14. American Express | score=181 | fresh=2 | junior=2 | sources=AdzunaIndia
+   sample: Software Engineer I | Software Engineer I
+   search: American Express careers
+   search: American Express jobs India
+   search: American Express software engineer I India careers
+
+15. Airbus | score=181 | fresh=2 | junior=2 | sources=AdzunaIndia
+   sample: Apprentice - Systems | Apprentice - Digital Infrastructure & Platforms
+   search: Airbus careers
+   search: Airbus jobs India
+   search: Airbus software engineer I India careers
+
+16. UPS | score=168 | fresh=2 | junior=2 | sources=AdzunaIndia
+   sample: Associate Software Quality Engineer | Associate Software Quality Engineer
+   search: UPS careers
+   search: UPS jobs India
+   search: UPS software engineer I India careers
+
+17. SLK Software | score=168 | fresh=2 | junior=2 | sources=AdzunaIndia
+   sample: Associate Engineer-Software | Associate Engineer-Software
+   search: SLK Software careers
+   search: SLK Software jobs India
+   search: SLK Software software engineer I India careers
+
+18. Trellix | score=168 | fresh=2 | junior=2 | sources=AdzunaIndia
+   sample: Associate SDET | Associate Software Development Engineer in Test (SDET )
+   search: Trellix careers
+   search: Trellix jobs India
+   search: Trellix software engineer I India careers
+
+19. Mondelez International | score=168 | fresh=2 | junior=2 | sources=AdzunaIndia
+   sample: Full Stack Engineer - Source | Full Stack Engineer - Source
+   search: Mondelez International careers
+   search: Mondelez International jobs India
+   search: Mondelez International software engineer I India careers
+
+20. Gallagher | score=168 | fresh=2 | junior=2 | sources=AdzunaIndia
+   sample: Associate Software Engineer | Trainee.net Software Engineer
+   search: Gallagher careers
+   search: Gallagher jobs India
+   search: Gallagher software engineer I India careers
+
+21. Point72 | score=168 | fresh=2 | junior=2 | sources=AdzunaIndia
+   sample: 2027 Technology Development Intern – IIT Kanpur | 2027 Technology Development Intern – IIT Hyderabad
+   search: Point72 careers
+   search: Point72 jobs India
+   search: Point72 software engineer I India careers
+
+22. XenonStack | score=143 | fresh=2 | junior=2 | sources=AdzunaIndia
+   sample: Associate Software Test Engineer | Associate Software Engineer
+   search: XenonStack careers
+   search: XenonStack jobs India
+   search: XenonStack software engineer I India careers
+
+23. TechVariable | score=118 | fresh=2 | junior=2 | sources=AdzunaIndia
+   sample: Associate Software Engineer - ML | Associate Software Engineer - Data
+   search: TechVariable careers
+   search: TechVariable jobs India
+   search: TechVariable software engineer I India careers
+
+24. E2logy Software Solutions Private Limited | score=118 | fresh=2 | junior=2 | sources=AdzunaIndia
+   sample: Java SpringBoot Developer (ASE) | Java SpringBoot Developer (ASE)
+   search: E2logy Software Solutions Private Limited careers
+   search: E2logy Software Solutions Private Limited jobs India
+   search: E2logy Software Solutions Private Limited software engineer I India careers
+
+25. Backblaze | score=159 | fresh=2 | junior=1 | sources=Jooble
+   sample: Site Reliability Engineer | Site Reliability Engineer
+   search: Backblaze careers
+   search: Backblaze jobs India
+   search: Backblaze software engineer I India careers
+
+26. DTCC | score=146 | fresh=2 | junior=1 | sources=AdzunaIndia
+   sample: Software Engineering Associate - Snowflake | Software Engineer - OAC & BI Publisher Developer
+   search: DTCC careers
+   search: DTCC jobs India
+   search: DTCC software engineer I India careers
+
+27. Lucy Group | score=121 | fresh=2 | junior=1 | sources=AdzunaIndia
+   sample: Sr Design Engineer | Graduate Engineer Trainee
+   search: Lucy Group careers
+   search: Lucy Group jobs India
+   search: Lucy Group software engineer I India careers
+
+28. Vinayak Outsourcing Works | score=279 | fresh=1 | junior=6 | sources=AdzunaIndia
+   sample: Get Fresher/Executive For Dri Steel Plant - Gujarat | Get/Det Mechanical For Steel Manufacturing - Raipur , Chhattisgarh | Get Electrical For Steel Manufacturing - Raipur , Chhattisgarh | Rolling Mill Lab (Get) - Raigarh | Get Production For Steel Manufacturing - Raipur , Chhattisgarh
+   search: Vinayak Outsourcing Works careers
+   search: Vinayak Outsourcing Works jobs India
+   search: Vinayak Outsourcing Works software engineer I India careers
+
+29. Miratech | score=161 | fresh=1 | junior=2 | sources=AdzunaIndia
+   sample: Junior Java Developer | Junior Java Developer
+   search: Miratech careers
+   search: Miratech jobs India
+   search: Miratech software engineer I India careers
+
+30. Alcon Research | score=161 | fresh=1 | junior=2 | sources=AdzunaIndia
+   sample: Apprentice - Software Engineer In Test | Sr Associate II Software Engineering
+   search: Alcon Research careers
+   search: Alcon Research jobs India
+   search: Alcon Research software engineer I India careers
+
+31. Amazon | score=148 | fresh=1 | junior=2 | sources=AdzunaIndia
+   sample: Software Development Engineer II, Prime Benefits | Software Dev Engineer I, L4 (FTC), Amazon Pay - Merchant Tech
+   search: Amazon careers
+   search: Amazon jobs India
+   search: Amazon software engineer I India careers
+
+32. Bright Money | score=148 | fresh=1 | junior=2 | sources=AdzunaIndia
+   sample: SDE Intern - Backend | SDE-Intern
+   search: Bright Money careers
+   search: Bright Money jobs India
+   search: Bright Money software engineer I India careers
+
+33. Lyra Health | score=148 | fresh=1 | junior=2 | sources=Jooble
+   sample: Affiliate EAP Counsellor (Network Partnership) | Affiliate Psychology Counsellor (Connected Calendar portal)
+   search: Lyra Health careers
+   search: Lyra Health jobs India
+   search: Lyra Health software engineer I India careers
+
+34. Hewlett Packard Enterprise | score=126 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: QA Engineer I (Python, Automation Test, UI, Rest API) | Program Specialist
+   search: Hewlett Packard Enterprise careers
+   search: Hewlett Packard Enterprise jobs India
+   search: Hewlett Packard Enterprise software engineer I India careers
+
+35. Alpha | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Software Development Engineer (Associate/Intern)
+   search: Alpha careers
+   search: Alpha jobs India
+   search: Alpha software engineer I India careers
+
+36. BMW TechWorks India | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: [SSP] Junior Embedded Developer
+   search: BMW TechWorks India careers
+   search: BMW TechWorks India jobs India
+   search: BMW TechWorks India software engineer I India careers
+
+37. Verisk Analytics | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Software Engineer I - Python GenAI
+   search: Verisk Analytics careers
+   search: Verisk Analytics jobs India
+   search: Verisk Analytics software engineer I India careers
+
+38. Unosecur | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Software Development Engineer in Test I
+   search: Unosecur careers
+   search: Unosecur jobs India
+   search: Unosecur software engineer I India careers
+
+39. Thermo Fisher Scientific | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Software test engineer I
+   search: Thermo Fisher Scientific careers
+   search: Thermo Fisher Scientific jobs India
+   search: Thermo Fisher Scientific software engineer I India careers
+
+40. IMC | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: 2027 - Software Engineering Intern - IIT Madras
+   search: IMC careers
+   search: IMC jobs India
+   search: IMC software engineer I India careers
+
+41. The Citco Group | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: IT.Intern
+   search: The Citco Group careers
+   search: The Citco Group jobs India
+   search: The Citco Group software engineer I India careers
+
+42. OSTTRA | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Apprentice, Software Development/Engineering
+   search: OSTTRA careers
+   search: OSTTRA jobs India
+   search: OSTTRA software engineer I India careers
+
+43. IMEG | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Electrical Graduate Trainee Engineer
+   search: IMEG careers
+   search: IMEG jobs India
+   search: IMEG software engineer I India careers
+
+44. John Crane | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Graduate Engineering Trainee
+   search: John Crane careers
+   search: John Crane jobs India
+   search: John Crane software engineer I India careers
+
+45. Vimuktaye Solutions | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Graduate Engineer Trainee GET
+   search: Vimuktaye Solutions careers
+   search: Vimuktaye Solutions jobs India
+   search: Vimuktaye Solutions software engineer I India careers
+
+46. DigitalOcean | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Software Engineer II - Serverless Inference
+   search: DigitalOcean careers
+   search: DigitalOcean jobs India
+   search: DigitalOcean software engineer I India careers
+
+47. Alithya | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: DevOps Engineer, Intermediate
+   search: Alithya careers
+   search: Alithya jobs India
+   search: Alithya software engineer I India careers
+
+48. NCR Atleos | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: SW Engineer II
+   search: NCR Atleos careers
+   search: NCR Atleos jobs India
+   search: NCR Atleos software engineer I India careers
+
+49. Jord International | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Graduate Mechanical Engineer,.
+   search: Jord International careers
+   search: Jord International jobs India
+   search: Jord International software engineer I India careers
+
+50. Almuqeet Systems | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Product Support Engineer
+   search: Almuqeet Systems careers
+   search: Almuqeet Systems jobs India
+   search: Almuqeet Systems software engineer I India careers
+
+51. Caterpillar | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Associate Engineer
+   search: Caterpillar careers
+   search: Caterpillar jobs India
+   search: Caterpillar software engineer I India careers
+
+52. Funding Societies | score=97 | fresh=1 | junior=1 | sources=Jooble
+   sample: Product Security Intern
+   search: Funding Societies careers
+   search: Funding Societies jobs India
+   search: Funding Societies software engineer I India careers
+
+53. Aspora | score=97 | fresh=1 | junior=1 | sources=Jooble
+   sample: Social Media & Content Intern
+   search: Aspora careers
+   search: Aspora jobs India
+   search: Aspora software engineer I India careers
+
+54. SigNoz | score=97 | fresh=1 | junior=1 | sources=Jooble
+   sample: Exceptional Engineer
+   search: SigNoz careers
+   search: SigNoz jobs India
+   search: SigNoz software engineer I India careers
+
+55. Gorooms | score=97 | fresh=1 | junior=1 | sources=Jooble
+   sample: Sales Executive
+   search: Gorooms careers
+   search: Gorooms jobs India
+   search: Gorooms software engineer I India careers
+
+56. Patrianna | score=97 | fresh=1 | junior=1 | sources=Jooble
+   sample: Mobile Gaming Product Owner
+   search: Patrianna careers
+   search: Patrianna jobs India
+   search: Patrianna software engineer I India careers
+
+57. Alongside | score=97 | fresh=1 | junior=1 | sources=Jooble
+   sample: Salesforce Engineers
+   search: Alongside careers
+   search: Alongside jobs India
+   search: Alongside software engineer I India careers
+
+58. Walter | score=97 | fresh=1 | junior=1 | sources=Jooble
+   sample: AI Engineer/Python Developer for Agtech Company
+   search: Walter careers
+   search: Walter jobs India
+   search: Walter software engineer I India careers
+
+59. Smartworking | score=97 | fresh=1 | junior=1 | sources=Jooble
+   sample: AI Engineer - ElevenLabs
+   search: Smartworking careers
+   search: Smartworking jobs India
+   search: Smartworking software engineer I India careers
+
+60. Proper | score=97 | fresh=1 | junior=1 | sources=Jooble
+   sample: AI Operations Specialist - AI Agents & Automation
+   search: Proper careers
+   search: Proper jobs India
+   search: Proper software engineer I India careers
+
+61. Nivoda | score=97 | fresh=1 | junior=1 | sources=Jooble
+   sample: Junior CAD Designer (Export Market)
+   search: Nivoda careers
+   search: Nivoda jobs India
+   search: Nivoda software engineer I India careers
+
+62. Ecolab | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Associate Software Engineer
+   search: Ecolab careers
+   search: Ecolab jobs India
+   search: Ecolab software engineer I India careers
+
+63. LLP | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Associate Software Engineer
+   search: LLP careers
+   search: LLP jobs India
+   search: LLP software engineer I India careers
+
+64. TMUS Global Solutions | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Associate Engineer, Software
+   search: TMUS Global Solutions careers
+   search: TMUS Global Solutions jobs India
+   search: TMUS Global Solutions software engineer I India careers
+
+65. Workday inc | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Sr Associate Software Development Engineer
+   search: Workday inc careers
+   search: Workday inc jobs India
+   search: Workday inc software engineer I India careers
+
+66. ADP Private Limited | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Associate Software Engineer
+   search: ADP Private Limited careers
+   search: ADP Private Limited jobs India
+   search: ADP Private Limited software engineer I India careers
+
+67. Maersk | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Associate Software Engineer
+   search: Maersk careers
+   search: Maersk jobs India
+   search: Maersk software engineer I India careers
+
+68. Goldman Sachs | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Engineering-L2-Hyderabad-Associate-Software Engineering
+   search: Goldman Sachs careers
+   search: Goldman Sachs jobs India
+   search: Goldman Sachs software engineer I India careers
+
+69. Interactive Brokers | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Junior Software Engineer - Java - 3 To 6 Years
+   search: Interactive Brokers careers
+   search: Interactive Brokers jobs India
+   search: Interactive Brokers software engineer I India careers
+
+70. ADCI HYD 13 SEZ | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Software Development Engineer I, IN Payments, Use Cases -Tech
+   search: ADCI HYD 13 SEZ careers
+   search: ADCI HYD 13 SEZ jobs India
+   search: ADCI HYD 13 SEZ software engineer I India careers
+
+71. R1 RCM | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Software Engineer I
+   search: R1 RCM careers
+   search: R1 RCM jobs India
+   search: R1 RCM software engineer I India careers
+
+72. Best Buy | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Software Engineer I
+   search: Best Buy careers
+   search: Best Buy jobs India
+   search: Best Buy software engineer I India careers
+
+73. R1 | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Software Engineer I
+   search: R1 careers
+   search: R1 jobs India
+   search: R1 software engineer I India careers
+
+74. Tekwissen India | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Software Engineer (IV) - Premium Engineer I
+   search: Tekwissen India careers
+   search: Tekwissen India jobs India
+   search: Tekwissen India software engineer I India careers
+
+75. Versatile.club | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: React.js / Next.js – Software Development Engineer I
+   search: Versatile.club careers
+   search: Versatile.club jobs India
+   search: Versatile.club software engineer I India careers
+
+76. Live Your Best Life | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Backend SDE Intern
+   search: Live Your Best Life careers
+   search: Live Your Best Life jobs India
+   search: Live Your Best Life software engineer I India careers
+
+77. Chegg | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Intern AINative Software Engineering
+   search: Chegg careers
+   search: Chegg jobs India
+   search: Chegg software engineer I India careers
+
+78. Microsoft Corporation | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Software Engineering INTERN
+   search: Microsoft Corporation careers
+   search: Microsoft Corporation jobs India
+   search: Microsoft Corporation software engineer I India careers
+
+79. Startiqos Ai system pvt ltd | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Frontend Developer Intern
+   search: Startiqos Ai system pvt ltd careers
+   search: Startiqos Ai system pvt ltd jobs India
+   search: Startiqos Ai system pvt ltd software engineer I India careers
+
+80. Sandvik | score=84 | fresh=1 | junior=1 | sources=AdzunaIndia
+   sample: Graduate Engineer Trainee
+   search: Sandvik careers
+   search: Sandvik jobs India
+   search: Sandvik software engineer I India careers
+

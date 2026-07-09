@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2026-07-09T19:01:25.856Z",
+  "partial": false,
+  "companySource": "watchlist",
+  "companyOffset": 78,
+  "companyLimit": 1,
+  "includeWatch": true,
+  "minScore": 70,
+  "profiles": [
+    {
+      "key": "fresher",
+      "role": "Fresher / Associate Engineer",
+      "experience": "0-4 years"
+    },
+    {
+      "key": "software_0_4",
+      "role": "Software Engineer",
+      "experience": "0-4 years"
+    },
+    {
+      "key": "backend_0_4",
+      "role": "Backend Engineer",
+      "experience": "0-4 years"
+    },
+    {
+      "key": "fullstack_0_4",
+      "role": "Full Stack Engineer",
+      "experience": "0-4 years"
+    },
+    {
+      "key": "frontend_0_4",
+      "role": "Frontend Engineer",
+      "experience": "0-4 years"
+    },
+    {
+      "key": "qa_0_4",
+      "role": "QA / SDET",
+      "experience": "0-4 years"
+    },
+    {
+      "key": "sales_0_4",
+      "role": "Sales / Business Development",
+      "experience": "0-4 years"
+    },
+    {
+      "key": "marketing_0_4",
+      "role": "Marketing / Growth",
+      "experience": "0-4 years"
+    }
+  ],
+  "summary": {
+    "jobs_exist_not_junior_fit": 1
+  },
+  "results": [
+    {
+      "company": "Sourcegraph",
+      "atsType": "greenhouse",
+      "atsSlug": "sourcegraph91",
+      "registryStatus": "keep_watch",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_or_global_ok",
+      "rawJobs": 10,
+      "radarCandidates": 9,
+      "strictIndiaEligible": 3,
+      "remoteIndiaJobs": 1,
+      "freshStrictIndia": 1,
+      "juniorEligible": 0,
+      "freshJuniorEligible": 0,
+      "juniorTitleJobs": 0,
+      "seniorRejected": 1,
+      "seniorHeavyPct": 33,
+      "companyScore": 0,
+      "recommendation": "jobs_exist_not_junior_fit",
+      "sampleJuniorJobs": [],
+      "sampleFreshJuniorJobs": [],
+      "sampleStrictIndiaJobs": [
+        {
+          "title": "Engineering Manager - Code Plane [M3]",
+          "company": "Sourcegraph",
+          "location": "Remote",
+          "locationStatus": "global_india_eligible",
+          "experience": "senior/manager role hidden",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "score": 0,
+          "applyWindow": "Weak",
+          "posted": "2026-07-09",
+          "url": "https://job-boards.greenhouse.io/sourcegraph91/jobs/5996694004",
+          "why": "location: Global Remote, India Eligible - Worldwide remote from India-verified company\nrole: management\nlocation: remote\nopportunity: posted 19h ago, direct ats, global remote india eligible, senior manager role hidden"
+        },
+        {
+          "title": "Field Engineer [IC4]",
+          "company": "Sourcegraph",
+          "location": "Remote",
+          "locationStatus": "no_restriction_remote",
+          "experience": "open level",
+          "freshness": "archive",
+          "freshnessLabel": "Posted 51d ago",
+          "score": 0,
+          "applyWindow": "Weak",
+          "posted": "2026-05-19",
+          "url": "https://job-boards.greenhouse.io/sourcegraph91/jobs/5996434004",
+          "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Open-Level Role - No hard senior requirement found\nrole: unknown\nlocation: remote\nopportunity: direct ats, no restriction remote, open level"
+        },
+        {
+          "title": "Join our Talent Community to learn about future job opportunities!",
+          "company": "Sourcegraph",
+          "location": "Remote",
+          "locationStatus": "no_restriction_remote",
+          "experience": "open level",
+          "freshness": "archive",
+          "freshnessLabel": "Posted 80d ago",
+          "score": 0,
+          "applyWindow": "Weak",
+          "posted": "2026-04-20",
+          "url": "https://job-boards.greenhouse.io/sourcegraph91/jobs/4621149004",
+          "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Open-Level Role - No hard senior requirement found\nrole: unknown\nlocation: remote\nopportunity: direct ats, no restriction remote, open level"
+        }
+      ],
+      "error": ""
+    }
+  ]
+}

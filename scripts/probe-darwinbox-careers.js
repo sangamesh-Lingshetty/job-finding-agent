@@ -35,11 +35,74 @@ function normalizeBase(input) {
   return `${url.protocol}//${url.host}`;
 }
 
+function isDarwinboxBase(base = "") {
+  try {
+    return /(^|\.)darwinbox\.(in|com|io)$/i.test(new URL(base).hostname);
+  } catch (_) {
+    return false;
+  }
+}
+
+function extractDarwinboxBases(text = "") {
+  const bases = new Set();
+  const decoded = String(text || "")
+    .replace(/\\u002F/gi, "/")
+    .replace(/\\\//g, "/")
+    .replace(/&amp;/gi, "&");
+  const pattern = /https?:\/\/[^"'\s<>]+?\.darwinbox\.(?:in|com|io)(?=\/|["'\s<>]|$)/gi;
+
+  for (const match of decoded.matchAll(pattern)) {
+    try {
+      bases.add(normalizeBase(match[0]));
+    } catch (_) {
+      continue;
+    }
+  }
+
+  return [...bases].filter(Boolean);
+}
+
+async function discoverTenantBases(input) {
+  const fallback = normalizeBase(input);
+  if (isDarwinboxBase(fallback)) {
+    return { landingUrl: input, finalUrl: fallback, bases: [fallback], error: "" };
+  }
+
+  try {
+    const res = await fetch(input, {
+      redirect: "follow",
+      headers: {
+        Accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
+        "User-Agent": "NextOfferBot/4.0 DarwinboxProbe",
+      },
+    });
+    const html = await res.text();
+    const finalUrl = res.url || input;
+    const bases = new Set(extractDarwinboxBases(finalUrl));
+    for (const base of extractDarwinboxBases(html)) bases.add(base);
+
+    return {
+      landingUrl: input,
+      finalUrl,
+      bases: [...bases],
+      error: res.ok ? "" : `careers page HTTP ${res.status}`,
+    };
+  } catch (error) {
+    return { landingUrl: input, finalUrl: "", bases: [], error: error.message };
+  }
+}
+
 function looksLikeJobPayload(text = "") {
   const lower = text.toLowerCase();
   const compact = lower.replace(/\s+/g, " ").trim();
 
   if (!compact) return false;
+  if (
+    compact.includes("darwinbox - hr software") ||
+    compact.includes("new-age hr management software")
+  ) {
+    return false;
+  }
   if (/^<!doctype html> <html lang="en-us"> <head>/.test(compact) && compact.length < 2000) {
     return false;
   }
@@ -116,17 +179,30 @@ async function probe(base) {
   };
 
   for (const input of tenants) {
-    const base = normalizeBase(input);
-    const rows = await probe(base);
-    const hits = rows.filter((row) => row.likelyJobs);
-    report.tenants.push({ input, base, hits, rows });
+    const discovery = await discoverTenantBases(input);
+    const bases = discovery.bases;
+    const probes = [];
 
-    console.log(`\n${base}`);
-    console.log(`likely job endpoints: ${hits.length}`);
-    for (const row of rows) {
-      console.log(
-        `${row.status} ${row.bytes} ${row.contentType.split(";")[0] || "-"} ${row.likelyJobs ? "HIT" : "miss"} ${row.url}`,
-      );
+    for (const base of bases) {
+      const rows = await probe(base);
+      const hits = rows.filter((row) => row.likelyJobs);
+      probes.push({ base, hits, rows });
+    }
+
+    report.tenants.push({ input, discovery, probes });
+
+    console.log(`\n${input}`);
+    console.log(`final careers URL: ${discovery.finalUrl || "unavailable"}`);
+    console.log(`Darwinbox tenants found: ${bases.length}`);
+    if (discovery.error) console.log(`careers page note: ${discovery.error}`);
+    for (const result of probes) {
+      console.log(`\n${result.base}`);
+      console.log(`likely job endpoints: ${result.hits.length}`);
+      for (const row of result.rows) {
+        console.log(
+          `${row.status} ${row.bytes} ${row.contentType.split(";")[0] || "-"} ${row.likelyJobs ? "HIT" : "miss"} ${row.url}`,
+        );
+      }
     }
   }
 

@@ -263,9 +263,9 @@ function getPreviewExperiencePriority(job, user) {
   const title = normalizeTerm(job.title || "");
 
   if (stage === "0_4") {
-    if (fit.label === "0-4 fit") return 60;
-    if (fit.status === "open_level") return 54;
-    if (fit.status === "experience_verified") return 46;
+    if (fit.label === "0-4 fit") return 72;
+    if (fit.status === "open_level") return 48;
+    if (fit.status === "experience_verified") return 42;
     return 0;
   }
 
@@ -415,7 +415,7 @@ async function markStaleCachedJobs() {
     Date.now() - CONFIG.ACTIVE_CACHE_WINDOW_HOURS * 60 * 60 * 1000,
   ).toISOString();
   const archiveCutoff = new Date(
-    Date.now() - CONFIG.MAX_CACHE_JOB_AGE_DAYS * 24 * 60 * 60 * 1000,
+    Date.now() - CONFIG.MAX_JOB_AGE_DAYS * 24 * 60 * 60 * 1000,
   ).toISOString();
 
   try {
@@ -572,14 +572,17 @@ function scorePreviewJobs(jobs, user) {
     }
   }
 
+  const stage = getUserExperienceLevel(user);
   const sorted = scored.sort((a, b) => {
     const freshnessDiff = (b.freshnessRank || 0) - (a.freshnessRank || 0);
     if (freshnessDiff !== 0) return freshnessDiff;
 
+    const experienceDiff = (b.experiencePriority || 0) - (a.experiencePriority || 0);
+    if (stage === "0_4" && experienceDiff !== 0) return experienceDiff;
+
     const roleDiff = (b.rolePriority || 0) - (a.rolePriority || 0);
     if (roleDiff !== 0) return roleDiff;
 
-    const experienceDiff = (b.experiencePriority || 0) - (a.experiencePriority || 0);
     if (experienceDiff !== 0) return experienceDiff;
 
     const locationOrder = {

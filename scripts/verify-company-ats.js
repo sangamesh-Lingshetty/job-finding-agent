@@ -25,6 +25,9 @@ const PROMOTION_REPORT_PATH =
 const REPORT_PATH =
   process.env.REPORT_PATH ||
   path.join(process.cwd(), "reports", `phase6-ats-${SOURCE}-${OFFSET}-${LIMIT}.json`);
+const STARTUP_RADAR_REPORT_PATH =
+  process.env.STARTUP_RADAR_REPORT_PATH ||
+  path.join(process.cwd(), "reports", "startup-lead-radar.json");
 const INVALID_ATS_SLUGS = new Set([
   "embed",
   "job_board",
@@ -310,6 +313,40 @@ function parseWorkdayBoard(atsSlug = "") {
   }
 }
 
+function loadStartupPriorityCompanies(startupLeadCandidates = []) {
+  if (!fs.existsSync(STARTUP_RADAR_REPORT_PATH)) return [];
+
+  let report;
+  try {
+    report = JSON.parse(fs.readFileSync(STARTUP_RADAR_REPORT_PATH, "utf8"));
+  } catch (_) {
+    return [];
+  }
+
+  const byName = new Map(
+    startupLeadCandidates.map((company) => [companyNameKey(company), company]),
+  );
+
+  return (report.nextVerifierQueue || [])
+    .map((row) => {
+      const base = byName.get(companyNameKey({ name: row.company })) || {};
+      return {
+        ...base,
+        name: row.company,
+        priority: 2,
+        atsType: row.atsType || base.atsType || "unknown",
+        atsSlug: row.atsSlug || base.atsSlug || "",
+        careersUrl: row.url || base.careersUrl || "",
+        remoteIndiaConfidence: base.remoteIndiaConfidence || "unverified",
+        registryStatus: base.registryStatus || "candidate",
+        indiaHiring: base.indiaHiring || "unverified",
+        remotePolicy: base.remotePolicy || "india_only_until_verified",
+        seedSource: "startup-priority-radar",
+      };
+    })
+    .filter((company) => company.name && company.careersUrl);
+}
+
 async function validateCandidate(candidate, company = {}) {
   try {
     if (candidate.atsType === "greenhouse") {
@@ -483,13 +520,16 @@ function selectCompanies() {
   const includeRepoAts = process.env.INCLUDE_REPO_ATS !== "0";
   const seedCandidates = loadAllCandidateCompanies({ includeRepoAts });
   const startupLeadCandidates = loadStartupLeadCompanies();
+  const startupPriorityCandidates = loadStartupPriorityCompanies(startupLeadCandidates);
   const promotionStatusByName = loadPromotionStatusByName();
   const merged = [];
   const seen = new Set();
   const seenNames = new Set();
 
   const inputCompanies =
-    SOURCE === "startup_leads"
+    SOURCE === "startup_priority"
+      ? startupPriorityCandidates
+      : SOURCE === "startup_leads"
       ? startupLeadCandidates
       : [...PRODUCT_COMPANY_WATCHLIST, ...seedCandidates];
 
@@ -518,6 +558,7 @@ function selectCompanies() {
       return promotedStatus === SOURCE.replace("promotion_", "");
     }
     if (SOURCE === "seeds") return company.seedSource && company.seedSource !== "repo-company-registry";
+    if (SOURCE === "startup_priority") return company.seedSource === "startup-priority-radar";
     if (SOURCE === "startup_leads") return company.seedSource === "startup-lead-radar";
     if (SOURCE === "repo_ats") return company.seedSource === "repo-company-registry";
     if (SOURCE === "candidates") return company.registryStatus === "candidate";

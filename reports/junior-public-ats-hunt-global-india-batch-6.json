@@ -1,0 +1,524 @@
+{
+  "generatedAt": "2026-07-14T20:16:27.216Z",
+  "purpose": "Report-only hunt across known public ATS boards. A positive row must still be confirmed from the official company careers page before registry promotion.",
+  "mode": "exact_evidence_backed_leads",
+  "exactInputPath": "scripts\\junior-public-ats-exact-leads.json",
+  "candidatesChecked": 10,
+  "summary": {
+    "manual_open_level_review": 1,
+    "watch_junior_history": 2,
+    "error": 7
+  },
+  "verificationQueue": [
+    {
+      "company": "Ontic",
+      "atsType": "ashby",
+      "atsSlug": "Ontic",
+      "careersUrl": "https://ontic.co/company/careers/",
+      "discoveryEvidence": "Official Ontic career site and public Ashby board use the same company brand. India fit still requires live confirmation.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 15,
+      "radarJobs": 7,
+      "strictIndiaJobs": 6,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 1,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 3,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Noida / Pune",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        }
+      ],
+      "sampleJuniorJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Noida / Pune",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        }
+      ],
+      "sampleFreshIndiaJobs": [
+        {
+          "title": "Product Owner",
+          "location": "Pune, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "recent",
+          "posted": "2026-07-09",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.ashbyhq.com/Ontic/a436ccdb-f590-4cee-aa41-e7d696f6e44e"
+        },
+        {
+          "title": "Software Engineer",
+          "location": "Noida / Pune",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        },
+        {
+          "title": "Product Owner",
+          "location": "Noida, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.ashbyhq.com/Ontic/1c54cb1b-1011-49e7-8198-783bcd5b3292"
+        }
+      ],
+      "decision": "manual_open_level_review",
+      "error": ""
+    }
+  ],
+  "results": [
+    {
+      "company": "Ontic",
+      "atsType": "ashby",
+      "atsSlug": "Ontic",
+      "careersUrl": "https://ontic.co/company/careers/",
+      "discoveryEvidence": "Official Ontic career site and public Ashby board use the same company brand. India fit still requires live confirmation.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 15,
+      "radarJobs": 7,
+      "strictIndiaJobs": 6,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 1,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 3,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Noida / Pune",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        }
+      ],
+      "sampleJuniorJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Noida / Pune",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        }
+      ],
+      "sampleFreshIndiaJobs": [
+        {
+          "title": "Product Owner",
+          "location": "Pune, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "recent",
+          "posted": "2026-07-09",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.ashbyhq.com/Ontic/a436ccdb-f590-4cee-aa41-e7d696f6e44e"
+        },
+        {
+          "title": "Software Engineer",
+          "location": "Noida / Pune",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        },
+        {
+          "title": "Product Owner",
+          "location": "Noida, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.ashbyhq.com/Ontic/1c54cb1b-1011-49e7-8198-783bcd5b3292"
+        }
+      ],
+      "decision": "manual_open_level_review",
+      "error": ""
+    },
+    {
+      "company": "Netomi",
+      "atsType": "lever",
+      "atsSlug": "netomi",
+      "careersUrl": "https://www.netomi.com/careers",
+      "discoveryEvidence": "Netomi's official careers page leads to its public Lever board. The live board lists Remote - India SDE I Backend, SDE I Full Stack, SDET I, and experienced engineering roles.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 30,
+      "radarJobs": 26,
+      "strictIndiaJobs": 19,
+      "juniorMatches": 5,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 1,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [
+        {
+          "title": "SDE I - Backend",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-04-27",
+          "experience": "early",
+          "experienceEvidence": "About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, MGM, United, and others to enable agentic automation at scale across the entire customer journey. Our no-code",
+          "juniorTitle": true,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.lever.co/netomi/d61510b5-44ea-44c9-8441-097a48bf5e77"
+        },
+        {
+          "title": "SDE I - Frontend (Analytics team)",
+          "location": "Gurugram",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-05-14",
+          "experience": "early",
+          "experienceEvidence": "About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, MGM, United, and others to enable agentic automation at scale across the entire customer journey. Our no-code",
+          "juniorTitle": true,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.lever.co/netomi/cdeaeaff-68e0-4889-8bb6-a3b5e4a0819b"
+        },
+        {
+          "title": "SDE I (FullStack)",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-04-29",
+          "experience": "early",
+          "experienceEvidence": "About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, MGM, United, and others to enable agentic automation at scale across the entire customer journey. Our no-code",
+          "juniorTitle": true,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.lever.co/netomi/5dfe7149-e3e7-4063-be6f-440081b188b5"
+        },
+        {
+          "title": "SDE II - Frontend",
+          "location": "Gurugram",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-01-22",
+          "experience": "mid",
+          "experienceEvidence": "About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, MGM, United, and others to enable agentic automation at scale across the entire customer journey. Our no-code",
+          "juniorTitle": true,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.lever.co/netomi/dc2eac5f-f79b-4447-a054-510959d760e5"
+        },
+        {
+          "title": "Software Development Engineer In Test - I",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2026-03-06",
+          "experience": "unknown",
+          "experienceEvidence": "About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, MGM, United, and others to enable agentic automation at scale across the entire customer journey. Our no-code",
+          "juniorTitle": true,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.lever.co/netomi/68c751a3-9e26-45c2-a692-7fa9345f7394"
+        }
+      ],
+      "sampleFreshIndiaJobs": [
+        {
+          "title": "People Operations Specialist",
+          "location": "Gurugram",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-14",
+          "experience": "unknown",
+          "experienceEvidence": "About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, MGM, United, and others to enable agentic automation at scale across the entire customer journey. Our no-code",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.lever.co/netomi/fc5e1101-ed93-4a94-ba18-b81a0438a086"
+        }
+      ],
+      "decision": "watch_junior_history",
+      "error": ""
+    },
+    {
+      "company": "Skyflow",
+      "atsType": "ashby",
+      "atsSlug": "skyflow",
+      "careersUrl": "https://www.skyflow.com/careers",
+      "discoveryEvidence": "Skyflow's official careers page exposes its open roles. A current public Ashby role is explicitly Remote - India, and Skyflow documents a growing India team.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 6,
+      "radarJobs": 3,
+      "strictIndiaJobs": 3,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [
+        {
+          "title": "Sales Development Representative – US Market (Based in India)",
+          "location": "India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-06-15",
+          "experience": "unknown",
+          "experienceEvidence": "oss enterprise accounts. This is an exciting opportunity to work closely with Sales, Marketing, and senior leadership while gaining exposure to a fast-growing SaaS company serving some of the world's leading organizations. You'll be at the forefront of our outbound sales efforts, helpi",
+          "juniorTitle": true,
+          "profiles": [
+            "sales_growth"
+          ],
+          "url": "https://jobs.ashbyhq.com/skyflow/bb23965b-00d7-4c75-973a-e9c0ba593f39"
+        }
+      ],
+      "sampleFreshIndiaJobs": [],
+      "decision": "watch_junior_history",
+      "error": ""
+    },
+    {
+      "company": "Veeva Systems",
+      "atsType": "lever",
+      "atsSlug": "veeva",
+      "careersUrl": "https://careers.veeva.com/",
+      "discoveryEvidence": "Official company career site and current public Lever postings for Associate Software Engineer roles in Hyderabad, India.",
+      "officialCareers": {
+        "checked": false,
+        "confirmed": false,
+        "reason": "direct_ats_fetch_failed"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "error",
+      "error": "This operation was aborted"
+    },
+    {
+      "company": "Kobie",
+      "atsType": "lever",
+      "atsSlug": "kobie",
+      "careersUrl": "https://kobie.com/culture/",
+      "discoveryEvidence": "Official careers page confirms teammates in India; the public Lever board lists Bengaluru hybrid software roles, including a 3+ year Software Engineer opening.",
+      "officialCareers": {
+        "checked": false,
+        "confirmed": false,
+        "reason": "direct_ats_fetch_failed"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "error",
+      "error": "This operation was aborted"
+    },
+    {
+      "company": "FUTO",
+      "atsType": "lever",
+      "atsSlug": "futo-org",
+      "careersUrl": "https://careers.futo.tech/",
+      "discoveryEvidence": "Official careers page explicitly directs applicants to the public jobs.lever.co/futo-org board.",
+      "officialCareers": {
+        "checked": false,
+        "confirmed": false,
+        "reason": "direct_ats_fetch_failed"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "error",
+      "error": "This operation was aborted"
+    },
+    {
+      "company": "Comprinno",
+      "atsType": "keka",
+      "atsSlug": "comprinno.keka.com",
+      "careersUrl": "https://comprinno.net/careers/",
+      "discoveryEvidence": "Official careers page currently lists 0-6 month and 1-2 year India roles; a public Keka job detail URL was independently discovered.",
+      "officialCareers": {
+        "checked": false,
+        "confirmed": false,
+        "reason": "inspection_timeout"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "error",
+      "error": "inspection_timeout_18000ms"
+    },
+    {
+      "company": "Juniper Square",
+      "atsType": "ashby",
+      "atsSlug": "junipersquare",
+      "careersUrl": "https://www.junipersquare.com/careers/",
+      "discoveryEvidence": "Public Ashby board has previously shown an India-remote Software Engineer I role. Current availability and freshness still require live confirmation.",
+      "officialCareers": {
+        "checked": false,
+        "confirmed": false,
+        "reason": "inspection_timeout"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "error",
+      "error": "inspection_timeout_18000ms"
+    },
+    {
+      "company": "CertifID",
+      "atsType": "lever",
+      "atsSlug": "certifid",
+      "careersUrl": "https://www.certifid.com/company/careers",
+      "discoveryEvidence": "CertifID's official careers page links directly to its Lever jobs. Its current board lists Remote - India engineering roles, including a Software Engineer role requiring 3-5 years.",
+      "officialCareers": {
+        "checked": false,
+        "confirmed": false,
+        "reason": "inspection_timeout"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "error",
+      "error": "inspection_timeout_18000ms"
+    },
+    {
+      "company": "LiveKit",
+      "atsType": "ashby",
+      "atsSlug": "livekit",
+      "careersUrl": "https://livekit.com/careers",
+      "discoveryEvidence": "LiveKit's official careers page directly lists Remote India roles and links to its Ashby board, including engineering-adjacent and senior India-remote openings.",
+      "officialCareers": {
+        "checked": false,
+        "confirmed": false,
+        "reason": "inspection_timeout"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "error",
+      "error": "inspection_timeout_18000ms"
+    }
+  ]
+}

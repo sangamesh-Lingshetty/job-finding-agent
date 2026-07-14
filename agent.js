@@ -2554,7 +2554,7 @@ async function saveToJobCache(jobs) {
     Date.now() - CONFIG.ACTIVE_CACHE_WINDOW_HOURS * 60 * 60 * 1000,
   ).toISOString();
   const archiveCutoff = new Date(
-    Date.now() - recruiterEngine.CONFIG.MAX_CACHE_JOB_AGE_DAYS * 24 * 60 * 60 * 1000,
+    Date.now() - recruiterEngine.CONFIG.MAX_JOB_AGE_DAYS * 24 * 60 * 60 * 1000,
   ).toISOString();
 
   try {

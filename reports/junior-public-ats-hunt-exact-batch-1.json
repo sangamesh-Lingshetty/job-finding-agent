@@ -1,0 +1,331 @@
+{
+  "generatedAt": "2026-07-14T19:43:39.649Z",
+  "purpose": "Report-only hunt across known public ATS boards. A positive row must still be confirmed from the official company careers page before registry promotion.",
+  "mode": "exact_evidence_backed_leads",
+  "exactInputPath": "scripts\\junior-public-ats-exact-leads.json",
+  "candidatesChecked": 6,
+  "summary": {
+    "manual_open_level_review": 1,
+    "watch_junior_history": 3,
+    "ignore": 2
+  },
+  "verificationQueue": [
+    {
+      "company": "Ontic",
+      "atsType": "ashby",
+      "atsSlug": "Ontic",
+      "careersUrl": "https://ontic.co/company/careers/",
+      "discoveryEvidence": "Official Ontic career site and public Ashby board use the same company brand. India fit still requires live confirmation.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 15,
+      "radarJobs": 7,
+      "strictIndiaJobs": 6,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 1,
+      "freshExplicitJuniorMatches": 0,
+      "sampleFreshJuniorJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Noida / Pune",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        }
+      ],
+      "sampleJuniorJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Noida / Pune",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        }
+      ],
+      "decision": "manual_open_level_review",
+      "error": ""
+    }
+  ],
+  "results": [
+    {
+      "company": "Ontic",
+      "atsType": "ashby",
+      "atsSlug": "Ontic",
+      "careersUrl": "https://ontic.co/company/careers/",
+      "discoveryEvidence": "Official Ontic career site and public Ashby board use the same company brand. India fit still requires live confirmation.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 15,
+      "radarJobs": 7,
+      "strictIndiaJobs": 6,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 1,
+      "freshExplicitJuniorMatches": 0,
+      "sampleFreshJuniorJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Noida / Pune",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        }
+      ],
+      "sampleJuniorJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Noida / Pune",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "fresh",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        }
+      ],
+      "decision": "manual_open_level_review",
+      "error": ""
+    },
+    {
+      "company": "Veeva Systems",
+      "atsType": "lever",
+      "atsSlug": "veeva",
+      "careersUrl": "https://careers.veeva.com/",
+      "discoveryEvidence": "Official company career site and current public Lever postings for Associate Software Engineer roles in Hyderabad, India.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 794,
+      "radarJobs": 691,
+      "strictIndiaJobs": 28,
+      "juniorMatches": 8,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [
+        {
+          "title": "Associate Software Engineer - Release Engineer",
+          "location": "India - Hyderabad",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-02-19",
+          "experience": "early",
+          "experienceEvidence": "ne of the fastest-growing SaaS companies in history, we surpassed $3B in revenue in our last fiscal year with extensive growth potential ahead. At the heart of Veeva are our values: Do the Right Thing, Customer Success, Employee Success, and Speed. We're not just any public company –",
+          "juniorTitle": true,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.lever.co/veeva/90e4e761-8dce-407c-a8bb-73781cc8b0d0"
+        },
+        {
+          "title": "Associate Software Engineer - Test Automation",
+          "location": "India - Hyderabad",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2021-04-27",
+          "experience": "early",
+          "experienceEvidence": "ne of the fastest-growing SaaS companies in history, we surpassed $3B in revenue in our last fiscal year with extensive growth potential ahead. At the heart of Veeva are our values: Do the Right Thing, Customer Success, Employee Success, and Speed. We're not just any public company –",
+          "juniorTitle": true,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.lever.co/veeva/d0704c83-8c0f-4545-8a40-eb48bcfec299"
+        },
+        {
+          "title": "Associate Software Engineer - Test Automation (Infra)",
+          "location": "India - Hyderabad",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-02-19",
+          "experience": "early",
+          "experienceEvidence": "ne of the fastest-growing SaaS companies in history, we surpassed $3B in revenue in our last fiscal year with extensive growth potential ahead. At the heart of Veeva are our values: Do the Right Thing, Customer Success, Employee Success, and Speed. We're not just any public company –",
+          "juniorTitle": true,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.lever.co/veeva/026b7ed5-d247-4b64-974f-b90d8940584b"
+        },
+        {
+          "title": "Sales and Account Partner",
+          "location": "India - Bengaluru",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2025-08-19",
+          "experience": "unknown",
+          "experienceEvidence": "ne of the fastest-growing SaaS companies in history, we surpassed $3B in revenue in our last fiscal year with extensive growth potential ahead. At the heart of Veeva are our values: Do the Right Thing, Customer Success, Employee Success, and Speed. We're not just any public company –",
+          "juniorTitle": false,
+          "profiles": [
+            "sales_growth"
+          ],
+          "url": "https://jobs.lever.co/veeva/9b5dcc3a-2cb6-4b31-9c0e-6817566379fa"
+        },
+        {
+          "title": "Sales and Account Partner",
+          "location": "India - Delhi",
+          "locationStatus": "india_remote_verified",
+          "freshness": "archive",
+          "posted": "2025-08-19",
+          "experience": "unknown",
+          "experienceEvidence": "ne of the fastest-growing SaaS companies in history, we surpassed $3B in revenue in our last fiscal year with extensive growth potential ahead. At the heart of Veeva are our values: Do the Right Thing, Customer Success, Employee Success, and Speed. We're not just any public company –",
+          "juniorTitle": false,
+          "profiles": [
+            "sales_growth"
+          ],
+          "url": "https://jobs.lever.co/veeva/b86ae518-9518-4cf4-ab21-f02c7b8a91a0"
+        }
+      ],
+      "decision": "watch_junior_history",
+      "error": ""
+    },
+    {
+      "company": "Comprinno",
+      "atsType": "keka",
+      "atsSlug": "comprinno.keka.com",
+      "careersUrl": "https://comprinno.net/careers/",
+      "discoveryEvidence": "Official careers page currently lists 0-6 month and 1-2 year India roles; a public Keka job detail URL was independently discovered.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 27,
+      "radarJobs": 24,
+      "strictIndiaJobs": 24,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [
+        {
+          "title": "Sales Development Representative (Outbound)",
+          "location": "Pune, MH, India / Bengaluru, KA, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-02-12",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": true,
+          "profiles": [
+            "sales_growth"
+          ],
+          "url": "https://comprinno.keka.com/careers/jobdetails/127073"
+        }
+      ],
+      "decision": "watch_junior_history",
+      "error": ""
+    },
+    {
+      "company": "Kobie",
+      "atsType": "lever",
+      "atsSlug": "kobie",
+      "careersUrl": "https://kobie.com/culture/",
+      "discoveryEvidence": "Official careers page confirms teammates in India; the public Lever board lists Bengaluru hybrid software roles, including a 3+ year Software Engineer opening.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 24,
+      "radarJobs": 23,
+      "strictIndiaJobs": 12,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Bengaluru, Karnataka",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2025-11-12",
+          "experience": "unknown",
+          "experienceEvidence": "Join our India Tech Hub – Be among the first hires! Kobie, a 35-year veteran of the loyalty industry, a multi-year Forrester Leader, and USA Top Workplace is expanding its global footprint by establishing a Tech Hub in India. Kobie partners with gl",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.lever.co/kobie/e117ba1f-965f-4096-8ae2-ddaf243c1ae1"
+        }
+      ],
+      "decision": "watch_junior_history",
+      "error": ""
+    },
+    {
+      "company": "FUTO",
+      "atsType": "lever",
+      "atsSlug": "futo-org",
+      "careersUrl": "https://careers.futo.tech/",
+      "discoveryEvidence": "Official careers page explicitly directs applicants to the public jobs.lever.co/futo-org board.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 3,
+      "radarJobs": 2,
+      "strictIndiaJobs": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "decision": "ignore",
+      "error": ""
+    },
+    {
+      "company": "Juniper Square",
+      "atsType": "ashby",
+      "atsSlug": "junipersquare",
+      "careersUrl": "https://www.junipersquare.com/careers/",
+      "discoveryEvidence": "Public Ashby board has previously shown an India-remote Software Engineer I role. Current availability and freshness still require live confirmation.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 50,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "decision": "ignore",
+      "error": ""
+    }
+  ]
+}

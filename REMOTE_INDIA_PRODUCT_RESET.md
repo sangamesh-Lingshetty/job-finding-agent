@@ -48,6 +48,7 @@ The ProductCompanyRadar can fetch these company ATS types when a verified compan
 - Recruitee
 - SmartRecruiters
 - Freshteam
+- Personio
 
 The cache gate still decides what survives:
 
@@ -84,6 +85,121 @@ Do not add global sources back into the active path just to increase raw volume.
 `Jooble` remains audit/discovery-only. Use it to discover companies and supply
 patterns, not as a direct-send source, until jobs pass the same deterministic
 Remote India cache gate and company/source trust review.
+
+YC / startup job pages are also discovery-only unless the job is verified
+through a direct company or ATS source. They can reveal companies actively
+hiring in India, but they include old, senior, and mixed-location jobs, so they
+must not bypass the same freshness, India eligibility, and experience gates.
+
+## Freshness And 0-4 Quality Rule
+
+The live cache is a fresh-job cache, not an archive.
+
+- Cache writes now keep only `hot`, `fresh`, `recent`, and newly discovered jobs.
+- `older` jobs are not stored as cache-eligible rows.
+- Posted dates older than the fresh window are marked stale, even if the source
+  still returns the job.
+- Preview and Telegram should rank true 0-4 evidence above generic open-level
+  roles for 0-4 users.
+- Senior ladder signals such as `L4`, `P4`, `IC4`, `L5`, `P5`, `IC5`, staff,
+  principal, lead, architect, and explicit 5+ YOE remain hidden from 0-4 users.
+- Level-two/early-mid titles such as Software Engineer II, SDE II, L2/L3, P2/P3,
+  IC2/IC3, and Applied Scientist II can remain eligible for 0-4 when no senior
+  requirement is present.
+
+## 2026-07-12 Junior Supply Sprint
+
+Junior supply must grow through verified direct sources, not by sending API jobs
+directly.
+
+Discovery refresh:
+
+- `scripts/discover-junior-source-leads.js` now supports `ycIndia` and
+  `hnWhoIsHiring` as discovery-only channels.
+- `workAtStartupJson` is probed as a discovery-only channel. If the
+  `workatastartup.com/jobs.json` endpoint returns valid JSON, it can create
+  company leads. If it returns HTML, 404, or non-JSON, it is marked skipped and
+  nothing enters trusted delivery.
+- YC India is parsed from the official YC jobs page and remains discovery-only
+  because it includes senior, visa-restricted, and older jobs.
+- Hacker News Who Is Hiring is parsed as discovery-only. If a comment has a
+  careers/ATS link, that link is used as verification evidence; otherwise the
+  company is not promoted automatically.
+- Adzuna and Jooble remain lead discovery only.
+- Personio is now supported as a direct ATS type for verified companies using
+  public `*.jobs.personio.de/xml` feeds, but it is not a broad source. A
+  company must still prove official careers ownership, India eligibility,
+  freshness, and 0-4/open-level fit before promotion.
+
+Verification results from the current sprint:
+
+- API discovery refreshed: `777` raw jobs, `249` company leads.
+- HN/YC startup discovery: `97` raw jobs, `47` company leads.
+- HN/YC direct verification checked `4` startup leads and promoted `0`.
+- API/direct verification checked current lead slices and promoted `0`.
+- Current radar audit found one clean promotion: Canonical.
+
+Canonical promotion proof:
+
+- Official source: Greenhouse `canonical`
+- Raw direct ATS jobs: `300`
+- Strict India/global-eligible jobs: `76`
+- Fresh strict jobs: `1`
+- Fresh 0-4 match: `Graduate Software Engineer, Open Source and Linux,
+  Canonical Ubuntu`
+- Location: `Home based - Worldwide`
+- Posted: `2026-07-10`
+- Decision: promote from `remove_mvp` to `keep_watch`
+
+Do not promote companies from the junior lead queue unless direct careers/ATS
+verification proves fresh India-valid 0-4/open-level jobs.
+
+## Junior Supply Factory
+
+The junior lane now has a repeatable evidence workflow.
+
+Commands:
+
+```powershell
+npm run junior:discover
+npm run junior:verify
+npm run junior:audit-companies
+npm run junior:gold
+npm run junior:proof
+npm run junior:pipeline
+```
+
+What each step means:
+
+1. `junior:discover` finds company leads from Adzuna, Jooble, YC India, and HN
+   Who Is Hiring. These are not sendable jobs.
+2. `junior:verify` checks whether those leads have official careers/ATS proof.
+3. `junior:audit-companies` checks known radar companies for fresh 0-4 supply.
+4. `junior:gold` builds the Junior Gold Registry from all evidence reports.
+5. `junior:proof` builds the daily supply proof that answers whether the 0-4
+   lane is strong enough today.
+6. `junior:pipeline` summarizes the full supply factory: discovery channels,
+   verification decisions, Gold/Silver progress, and remaining gap to the first
+   30 proven junior-producing companies.
+
+Current proof after the first factory run:
+
+- Gold companies: `1`
+- Silver companies: `8`
+- Watch companies: `51`
+- Trusted fresh junior samples: `15`
+- Engineering 0-4 samples: `8`
+- Sales/Growth 0-4 samples: `7`
+
+Gold means repeat evidence. Silver means at least one trusted fresh junior sample.
+Watch means there is useful India/direct-source signal, but not enough fresh 0-4
+proof yet.
+
+This is the new supply target:
+
+- First target: `30` Gold/Silver junior-producing companies.
+- Strong target: `50-100` repeat junior producers.
+- Do not chase `1000` companies until the first `30` are proven.
 
 ## Current Cleanup Decision
 
@@ -1202,3 +1318,485 @@ Product rule:
 - A working ATS slug alone is not enough.
 - Official company careers proof is required before promotion, even when direct
   jobs look useful.
+## 2026-07-13 Fresh Junior Supply Engine Update
+
+Goal stayed strict: do not add job-board/API jobs directly. Use discovery only to
+find companies, then promote only direct ATS/company sources that prove fresh
+India-valid roles.
+
+Changes:
+
+- Added startup priority verification flow:
+  - `npm run startup:radar`
+  - `REGISTRY_SOURCE=startup_priority npm run startup:verify-priority`
+- `verify-company-ats.js` can now verify the scored startup priority queue from
+  `reports/startup-lead-radar.json` instead of following seed-file order.
+- `audit-junior-company-supply.js` now reads
+  `phase6-ats-startup-priority-*.json` reports so newly verified startup ATS
+  sources can be audited for junior supply before promotion.
+- Added relative ATS posted-date parsing for labels such as `Posted 3 Days Ago`.
+  This fixed Workday-style freshness where BrowserStack jobs were previously
+  treated as unknown freshness.
+- Promoted only `Nanonets` to live `keep_watch` after direct Greenhouse proof:
+  - raw jobs: `17`
+  - strict India jobs: `6`
+  - fresh strict jobs: `2`
+  - sample fresh role: `AI Sales Engineer`, Bengaluru, direct ATS, fresh
+
+Rejected/held:
+
+- Top `find_ats_now` startup slice did not produce supported public ATS access
+  yet, so no blind promotion.
+- Attentive.ai, Supabase, Locus, Scrut, and others remain watch/report-only until
+  they show fresh 0-4/open-level value strong enough for delivery.
+
+Product rule:
+
+> More supply is useful only when it increases fresh, direct-company,
+> India-valid jobs worth applying to today.
+
+## 2026-07-14 Global Remote India Eligible Radar
+
+Existing live source wiring was checked end to end.
+
+- `agent.js` still contains old generic RemoteOK, Himalayas, and Remotive
+  fetchers, but they are not in the live `fetchAllJobs` cache path.
+- The live cache path currently runs ProductCompanyRadar, RemotiveIndia,
+  TheMuseIndia, and AdzunaIndia.
+- Keep it that way. Do not re-add generic global remote boards directly to
+  cache or Telegram.
+
+Added report-only global discovery by reusing the junior discovery pipeline:
+
+- Command: `npm run global:discover`
+- Channels: `RemoteOKGlobal`, `HimalayasGlobal`, `RemotiveGlobal`
+- Output: `reports/global-remote-india-leads.json`
+
+Product rule:
+
+- Global remote boards are company/job lead discovery only.
+- Reject country-scoped roles: US-only, UK-only, Europe-only, Canada-only,
+  Australia-only, LATAM-only, work-auth/visa-restricted roles.
+- Reject false India matches like `Indiana`.
+- Keep only product lanes: engineering, AI/data, QA, implementation/product
+  support, sales, growth, and marketing.
+- Only promote a company if later ATS verification proves direct source +
+  India/open remote + fresh 0-4/open-level value.
+
+First clean run:
+
+- Raw leads: `11`
+- Scored leads: `3`
+- Companies ready for ATS verification: `0`
+
+Decision:
+
+- RemoteOK/Himalayas/Remotive global feeds are useful as a periodic discovery
+  check, but the current signal is too weak to become a live source.
+- If these boards reveal a strong company later, verify the official careers/ATS
+  page and promote the company into ProductCompanyRadar instead of sending the
+  job-board result.
+
+## 2026-07-14 Junior / Global Supply Sprint
+
+Goal:
+
+- Increase fresh 0-4/open-level supply without turning NextOffer into a generic
+  job board.
+- Use APIs and remote boards only for discovery.
+- Promote nothing unless direct ATS/company proof shows fresh India-valid jobs.
+
+Discovery results:
+
+- Global remote discovery:
+  - raw leads: `7`
+  - scored leads: `3`
+  - companies ready for ATS verification: `0`
+  - decision: keep RemoteOK/Himalayas/Remotive global as periodic discovery
+    only; not live cache sources.
+- Junior discovery:
+  - raw jobs: `668`
+  - scored jobs: `327`
+  - company leads surfaced: `243`
+  - verification queue: `78`
+  - channel proof:
+    - AdzunaIndia: `432`
+    - Jooble: `136`
+    - YC India: `15`
+    - HN Who Is Hiring: `85`
+    - WorkAtAStartup JSON: skipped with `HTTP 406`
+
+Verification results:
+
+- Junior verification slice `0-25`:
+  - checked/written: `20`
+  - manual keep-watch junior candidates: `2`
+  - rejected no strict India jobs: `2`
+  - rejected no verified direct source: `16`
+  - useful companies found: Point72 and Stripe, both already known/promoted.
+- Junior verification slice `25-50`:
+  - checked: `21`
+  - manual keep-watch candidate: `1`
+  - manual watch candidate: `1`
+  - rejected no strict India jobs: `2`
+  - rejected no verified direct source: `17`
+  - Granica had fresh strict India proof but no 0-4 proof; Veeva had junior
+    history but no fresh junior proof. Do not promote for the junior lane yet.
+- Startup priority verifier:
+  - checked: `25`
+  - working ATS patterns found: Keka, Ashby, Greenhouse, Freshteam, Lever,
+    Workable
+  - many top unknown startup leads still have no supported public ATS detected.
+
+Junior company supply audit:
+
+- ATS report audit slice `12-37`:
+  - junior gold: `1`
+  - junior watch: `9`
+  - senior heavy: `7`
+  - jobs exist but not junior fit: `7`
+  - no jobs: `1`
+- Best fresh junior/open signal:
+  - BrowserStack: `2` fresh junior/open samples
+  - WebEngage: `1` fresh junior/open sample
+  - Nanonets: `1` fresh junior/open sample
+  - GoKwik: `1` fresh junior/open sample
+  - Signzy: `1` fresh junior/open sample
+
+Pipeline result:
+
+- Junior Gold/Silver companies: `13`
+- First target: `30`
+- Remaining to first target: `17`
+
+Product decision:
+
+- No new global-remote company was promoted in this sprint.
+- The strongest supply still comes from verified direct ATS companies, not
+  generic remote boards.
+- Next sprint should focus on official careers/ATS verification for new
+  startup/product companies, especially Keka/Freshteam/Workday/Greenhouse/Ashby
+  companies with fresh 0-4/open-level India roles.
+
+## 2026-07-14 Startup Careers Verification Sprint: First 50
+
+Goal:
+
+- Verify the next 50 startup/product company careers pages before adding any
+  company to live ProductCompanyRadar.
+- Count only a working public ATS board as source proof. A company name,
+  funding signal, or job-board listing is not enough.
+
+Results:
+
+- Official careers pages checked: `50`
+- Working public ATS boards found: `11`
+- Confirmed ATS mix: Greenhouse, Ashby, Lever, Keka, and Workday.
+- Examples with direct source proof: Attentive.ai, Regrello, Yugabyte,
+  BrowserStack, Notion, Vercel, Sarvam AI, Sourcegraph, Grafana Labs, Sentry,
+  and Temporal.
+- Rapido and Moneyview show Darwinbox signals, but no clean public job payload
+  is available yet. They remain discovery leads, not live sources.
+
+Fresh 0-4 quality check:
+
+- The first completed direct-board checks found no fresh 0-4 match to promote:
+  Attentive.ai and Yugabyte remain watch candidates; Regrello is currently not
+  junior-fit.
+- No company was auto-promoted. This protects the product from turning a broad
+  startup list into noisy delivery.
+
+Reporting improvement:
+
+- `audit-junior-company-supply.js` now accepts
+  `JUNIOR_SUPPLY_ATS_REPORT_FILES`, so a sprint can audit only its own ATS
+  evidence instead of mixing historical reports.
+- Sprint evidence: `phase6-ats-startup-leads-sprint-0-25.json` and
+  `phase6-ats-startup-leads-sprint-25-25.json`.
+- Focused quality report: `junior-company-supply-startup-sprint-50-fast.json`.
+
+Next step:
+
+- Continue with the next official-careers batch, prioritizing Keka, Freshteam,
+  Workday, Greenhouse, and Ashby companies with an India office or an explicit
+  India/global-remote hiring signal.
+
+## 2026-07-15 Startup Careers Verification Sprint: Next 50
+
+Goal:
+
+- Continue source expansion for fresh India-valid 0-4/open-level supply.
+- Keep a company out of live delivery unless it proves repeated direct ATS
+  value, not simply an active careers page.
+
+Direct ATS proof:
+
+- Second 50 careers pages checked: `50`
+- Working direct boards found: `16`
+- Global/product boards: Docker, 1Password, Oyster, Supabase, Netlify, Render,
+  Twingate, Pinecone, Baseten, LangChain, and SigNoz.
+- India-product boards: Hevo Data (Lever), Scrut Automation (Keka), Open
+  Financial Technologies (Keka), Signzy (Keka), and Loop Health (Keka).
+
+Fresh junior audit of the confirmed India-product boards:
+
+- Signzy: 45 direct jobs, 36 strict India-valid, 4 junior/open matches, and
+  `1` fresh junior/open match. Keep as `junior_watch`; it does not yet show
+  enough repeated fresh junior supply for a stronger promotion.
+- Scrut Automation: 6 direct jobs, 4 strict India-valid, 2 junior/open matches,
+  `0` fresh junior matches. Keep as watch.
+- Loop Health: 32 direct jobs, 15 strict India-valid, 4 junior/open matches,
+  `0` fresh junior matches. Keep as watch.
+- Hevo Data: 40 direct jobs, 33 strict India-valid, but only 1 junior/open
+  match and `0` fresh junior matches. Keep as watch.
+- Open Financial Technologies: 1 direct India-valid job, senior-heavy. Do not
+  promote.
+
+Decision:
+
+- No new company was promoted from this batch.
+- The batch increased verified source coverage, but it did not create enough
+  fresh 0-4 supply to justify weaker quality rules.
+- Continue the company-verification sprint; target the remaining India-office
+  and explicitly India/global-remote companies, then promote only a company
+  that repeatedly shows fresh direct junior/open roles.
+
+## 2026-07-15 India Product Company Verification: 25-Company Slice
+
+High-signal India product companies checked:
+
+- Murf AI, Zepto, Porter, Apna, ShareChat, Pocket FM, CRED, Acko, Cashfree,
+  InMobi, Glance, MoEngage, WebEngage, Capillary, LeadSquared, Exotel, Gupshup,
+  Locus, FarEye, Shipsy, Netradyne, Fyle, Nanonets, Wysa, and Pixis.
+
+Direct ATS proof:
+
+- Glance: Greenhouse, 38 jobs
+- WebEngage: Keka, 18 jobs
+- Locus: Freshteam, 12 jobs
+- Nanonets: Greenhouse, 17 jobs
+- Porter, LeadSquared, and FarEye expose Darwinbox signals only; no clean
+  public job payload is available yet.
+
+Junior/freshness result:
+
+- Glance has 23 strict India-valid roles but is senior-heavy with `0` fresh
+  junior/open matches. It must not influence 0-4 delivery volume.
+- WebEngage and Nanonets were already proven watch sources with small fresh
+  junior signals; this verification did not create a new source.
+- Locus is a working Freshteam source, but it has not proven fresh junior supply
+  in the current audit window.
+
+Decision:
+
+- No new company promoted from this slice.
+- The live 0-4 product remains strict. Direct jobs are not enough; each source
+  must repeatedly produce fresh junior/open roles before it can improve user
+  delivery.
+
+## 2026-07-15 Source Access Diagnosis: Darwinbox and Custom Careers Pages
+
+Why jobs appear to be missing:
+
+- Many high-signal Indian companies do have careers pages, but a careers page
+  is not automatically a public, machine-readable jobs source.
+- The current trusted radar can read public Greenhouse, Ashby, Lever, Keka,
+  Freshteam, Workday, and other supported boards. It intentionally does not
+  invent job data from an inaccessible or ambiguous careers page.
+
+Darwinbox decision: `NO-GO`
+
+- The official Darwinbox recruitment APIs require authenticated customer access;
+  there is no universal free public job-list endpoint.
+- Official careers-page discovery found real Darwinbox tenants for Porter,
+  Moneyview, LeadSquared, FarEye, and Rapido.
+- The public endpoint probe found `0` usable job payloads across all five.
+- FarEye initially looked positive because Darwinbox returned a large generic
+  marketing page. The probe now rejects that false-positive shell.
+- Do not build a Darwinbox fetcher or add its tenants to live delivery.
+
+Official-careers structured-data experiment: report-only
+
+- Added `scripts/probe-official-careers-structured-data.js`.
+- It checks an official careers page for public `JobPosting` JSON-LD and direct
+  job-page links. Google requires `JobPosting` markup to represent the real,
+  single job page and include the original posted date, so it can be a
+  high-trust direct-source signal when present.
+- First 15 India-product careers pages produced `0` public JobPosting records.
+  PhonePe and CleverTap expose official openings pages but not a public job data
+  payload in their server-rendered HTML.
+
+Product decision:
+
+- Do not reintroduce generic job boards to make the count look larger.
+- Do not build a Darwinbox fetcher.
+- Continue to grow the radar only from public, company-owned job sources that
+  provide real location, description, and freshness evidence.
+- The next discovery sprint should prioritize companies already using a
+  supported public ATS, and companies whose individual official job pages prove
+  `JobPosting` data before any live integration is built.
+
+## 2026-07-15 Exact Public ATS Junior Hunt: No Guesswork
+
+The legacy board-slug list is not a source inventory. A first 50-board probe
+returned zero jobs for 47 guessed slugs. Do not use guessed Greenhouse, Ashby,
+Lever, or Workable slugs to grow the radar.
+
+New rule for junior source discovery:
+
+1. Find an exact public ATS board from an official company careers page or a
+   current direct job URL.
+2. Fetch the board live and apply India location and freshness rules.
+3. Automatic promotion requires official-careers ownership proof plus a fresh
+   role with explicit junior evidence (Associate, Intern, Software Engineer I,
+   or a verified early-career experience requirement).
+4. A fresh plain `Software Engineer` role with no stated experience is an
+   `manual_open_level_review`, not an automatic source promotion.
+
+Added report-only tooling:
+
+- `scripts/hunt-junior-public-ats.js` accepts
+  `JUNIOR_ATS_HUNT_EXACT_FILE` and writes only an audit report. It never writes
+  to the live cache.
+- `scripts/junior-public-ats-exact-leads.json` holds the small, evidence-backed
+  lead batch. It is not a live watchlist.
+- `reports/junior-public-ats-hunt-exact-batch-1.json` is the current evidence.
+
+Batch 1 result:
+
+- Ontic: official career page points to its Ashby board; 15 direct jobs, six
+  India-valid, and one fresh Software Engineer role in Noida/Pune posted on
+  2026-07-13. Its experience requirement is not stated, so it remains manual
+  open-level review and is not promoted yet.
+- Veeva: 794 direct Lever jobs and clear 1-2 year India engineering history,
+  but zero fresh junior jobs today. Watch only.
+- Comprinno: 27 direct Keka jobs and India junior hiring history, but zero
+  fresh junior jobs today. Watch only.
+- Kobie: 24 direct Lever jobs and Bengaluru hybrid 3+ year engineering
+  history, but zero fresh 0-4 jobs today. Watch only.
+- Juniper Square: no current India-valid direct roles. Ignore.
+
+Freshness and work-mode correction:
+
+- A generic use of the word `remote` in a job description can no longer turn an
+  India office job into `Remote India`. Remote now requires the location field
+  or an explicit `Remote India`, `India remote`, `work from home`, or `WFH`
+  claim. This preserves India onsite/hybrid supply while keeping badges honest.
+- Added a regression test for a Noida/Pune office role whose description merely
+  mentions remote stakeholders. The test suite passes 55/55.
+
+YC / Work at a Startup discovery check:
+
+- YC India returned 15 roles in this run but no junior India company lead passed
+  the discovery score.
+- `https://www.workatastartup.com/jobs.json` returned HTTP 406 instead of JSON
+  on 2026-07-15. Do not build a live source around that claimed endpoint.
+- YC remains discovery-only. It can suggest companies, but direct company ATS
+  verification remains the only path into NextOffer delivery.
+
+Next batch:
+
+- Continue exact ATS discovery for companies with an India office or explicitly
+  India/global-remote policy, targeting Keka, Freshteam, Workday, Greenhouse,
+  Ashby, and Lever.
+- Add no generic board as a live delivery source and do not revisit Darwinbox.
+
+## 2026-07-15 Junior Source Growth: Exact Batch 2 and Watchlist Refresh
+
+The source-growth target remains 13 proven junior producers, then 30, then 50.
+That count is evidence-based; it is not the number of company names in a file.
+
+Exact public ATS batch 2:
+
+- AHEAD was tested through `lever:thinkahead`. The board returned 114 direct
+  roles, including 40 India-valid roles and junior hiring history. Its official
+  careers page did not expose that exact Lever board, so the source was removed
+  from the candidate list. It is not eligible for live delivery.
+- Ontic remains manual open-level review: official Ashby ownership and a fresh
+  India role are proven, but the role does not state junior experience evidence.
+- Veeva, Comprinno, and Kobie remain watch-only. Each has direct board and
+  historic junior evidence, but no fresh junior role in this audit window.
+
+Existing public-ATS watchlist refresh:
+
+- Audited all 24 `watch` sources with `scripts/audit-junior-company-supply.js`
+  using the new report-only `JUNIOR_SUPPLY_REGISTRY_STATUSES` selector.
+- Results: 3 `junior_watch`, 13 `jobs_exist_not_junior_fit`, 5 `senior_heavy`,
+  and 3 `no_jobs`. No company produced a fresh 0-4 India-valid role today.
+- Attentive.ai, Supabase, and Scrut Automation have junior history but their
+  current junior/open roles are not fresh. They stay watch-only.
+
+Decision:
+
+- No source was promoted to live delivery from this work. That is correct: a
+  source earns promotion only through fresh, direct, India-valid junior output.
+- Keep the live cache and Telegram rules unchanged.
+- Repeat exact official-ATS discovery in small batches, then run this same
+  report-only audit. Do not turn custom careers pages, generic boards, or
+  unconfirmed slugs into data sources.
+
+## 2026-07-15 Global Remote India Sprint: Direct ATS Only
+
+Goal: expand beyond Indian companies only when a global company explicitly hires
+in India or has a real India-eligible remote policy. Generic remote-board rows
+remain discovery leads; they are never delivered to users.
+
+Verified global-company findings:
+
+- Skyflow: its official careers page confirms the public Ashby board. The board
+  has three India-valid roles, including Remote - India engineering, but no
+  fresh 0-4 role in the current window. Watch only.
+- CertifID: its official careers page confirms the public Lever board and
+  previously exposed Remote - India engineering roles. The live Lever API now
+  returns zero active jobs, so it is dormant and not a source.
+- Netomi: its official careers page confirms `lever:netomi`. The live board
+  has 30 direct roles, 19 India-valid, and five junior-style engineering roles
+  including Remote - India SDE I Backend, SDE I Full Stack, and SDET I.
+  Their ATS timestamps are March-May 2026, so all are archived. Do not send or
+  promote them despite their strong titles.
+- PlayPower Labs has live India-only remote roles visible on Ashby, including a
+  fresher Software Engineer role, but no official careers-page link to that
+  exact board has been confirmed. Keep it as a discovery lead, not a source.
+
+Decision:
+
+- No global company is added to the live radar from this sprint yet.
+- Search-engine crawl time is never freshness. The ATS posted timestamp is the
+  source of truth.
+- A global company earns promotion only when its official careers page proves
+  the exact public board and the live board produces a fresh explicit
+  India-remote or India-eligible job.
+
+## 2026-07-15 Remote India Exact ATS Batch: Freshness First
+
+The exact-company candidate list is report-only. It is not a live radar list.
+Each candidate must prove all of the following before a deliberate registry
+promotion: official careers ownership, exact public ATS board, explicit
+India-remote eligibility, and a current ATS timestamp.
+
+Audit improvements:
+
+- The verifier now records fresh India-valid roles separately from junior
+  matches, so a useful experienced-hire source is not incorrectly labelled as
+  useless just because it has no 0-4 role today.
+- A targeted verifier mode (`JUNIOR_ATS_HUNT_TARGETS`) lets one exact board be
+  checked without a slow unrelated ATS board blocking the report.
+- These are evidence labels only. They cannot add a company to live cache or
+  Telegram delivery.
+
+Current findings:
+
+- Ontic's official Ashby connection is confirmed. It has a fresh Software
+  Engineer role posted 2026-07-13, but it is India onsite (Noida/Pune), not
+  Remote India. It remains out of the Remote India live lane.
+- Confluent was added to the exact evidence queue as `ashby:confluent`. Its
+  live board currently has 32 direct roles and two India-remote roles, but
+  neither is fresh. Its careers page returned HTTP 429 during this verification,
+  so ownership must be rechecked later. Do not promote it.
+- Netomi retains historical Remote India SDE I evidence, but its jobs are
+  stale. It remains watch-only.
+
+Decision: no company was promoted from this batch. This is correct. The next
+batch targets only official public ATS boards that can prove a newly posted
+Remote India role; stale, onsite, restricted-country, or ownership-unverified
+jobs never enter live delivery.

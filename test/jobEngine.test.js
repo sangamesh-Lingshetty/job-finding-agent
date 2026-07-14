@@ -269,6 +269,22 @@ test("accepts explicit India onsite jobs as lower-priority verified supply", () 
   assert.equal(engine.isStrictIndiaCacheJob(job), true);
 });
 
+test("does not mislabel an India office role as remote from a generic JD mention", () => {
+  const job = {
+    id: "india-office-generic-remote-text",
+    title: "Software Engineer",
+    company: "Example",
+    location: "Noida / Pune, India",
+    description: "Build services with a distributed team and support remote stakeholders.",
+    source: "Ashby",
+    url: "https://example.com/india-office",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_onsite_verified");
+  assert.equal(engine.getTrustBadges(job, juniorIndiaUser)[0].label, "Onsite India");
+});
+
 test("accepts explicit India hybrid jobs with a clear hybrid badge", () => {
   const job = {
     id: "india-hybrid",
@@ -309,7 +325,7 @@ test("freshness separates source posted date from cache date", () => {
   assert.equal(engine.isFreshActiveJob(oldPostedFreshCache), false);
 });
 
-test("cache may keep 8-30 day active jobs but preview and delivery hide them", () => {
+test("cache rejects 8-30 day jobs instead of storing old active rows", () => {
   const olderActive = {
     id: "older-active",
     title: "Backend Engineer",
@@ -324,9 +340,49 @@ test("cache may keep 8-30 day active jobs but preview and delivery hide them", (
   };
 
   assert.equal(engine.getFreshnessInfo(olderActive).bucket, "older");
-  assert.equal(engine.isCacheFreshnessEligible(olderActive), true);
+  assert.equal(engine.isCacheFreshnessEligible(olderActive), false);
   assert.equal(engine.isPreviewFreshnessEligible(olderActive), false);
   assert.equal(engine.isFreshActiveJob(olderActive), false);
+});
+
+test("0-4 users do not see senior ladder titles without explicit years", () => {
+  const job = {
+    id: "l4-backend",
+    title: "Software Engineer L4",
+    company: "Example",
+    location: "Remote India",
+    description: "Build Node.js and TypeScript backend systems.",
+    source: "Greenhouse",
+    url: "https://example.com/l4-backend",
+    posted: new Date().toISOString(),
+  };
+
+  const fit = engine.getExperienceFit(job, juniorIndiaUser);
+
+  assert.equal(engine.classifyExperienceLevel(job), "senior");
+  assert.equal(fit.eligible, false);
+  assert.equal(fit.hidden, true);
+  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "level");
+});
+
+test("0-4 users can still see level two software engineering roles", () => {
+  const job = {
+    id: "software-engineer-l3",
+    title: "Software Engineer L3",
+    company: "Example",
+    location: "Bengaluru, India",
+    description: "Build Node.js and TypeScript backend systems.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/software-engineer-l3",
+    posted: new Date().toISOString(),
+  };
+
+  const fit = engine.getExperienceFit(job, juniorIndiaUser);
+
+  assert.equal(engine.classifyExperienceLevel(job), "mid");
+  assert.equal(fit.eligible, true);
+  assert.equal(fit.label, "0-4 fit");
+  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "");
 });
 
 test("jobs without posted date are fresh only when newly discovered", () => {
@@ -352,6 +408,26 @@ test("jobs without posted date are fresh only when newly discovered", () => {
   assert.equal(engine.isPreviewFreshnessEligible(newlyDiscovered), true);
   assert.equal(engine.getFreshnessInfo(unknownOld).bucket, "unknown_old");
   assert.equal(engine.isPreviewFreshnessEligible(unknownOld), false);
+});
+
+test("relative posted labels from ATS feeds count as real freshness", () => {
+  const job = {
+    id: "workday-relative-posted",
+    title: "Sales Development Representative",
+    company: "BrowserStack",
+    location: "Mumbai Remote",
+    description: "Remote India sales role.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/workday-relative-posted",
+    posted: "Posted 3 Days Ago",
+    first_seen: new Date().toISOString(),
+    last_seen: new Date().toISOString(),
+  };
+  const freshness = engine.getFreshnessInfo(job);
+
+  assert.equal(freshness.bucket, "fresh");
+  assert.ok(freshness.source_posted_at);
+  assert.equal(engine.isCacheFreshnessEligible(job), true);
 });
 
 test("Any experience users can see senior titles", () => {
@@ -896,6 +972,36 @@ test("scores fresh direct ATS India roles high enough for Telegram even with thi
   assert.ok(engine.scoreOpportunityForUser(job, fullStackIndiaUser) >= 76);
 });
 
+test("exact direct ATS 0-4 onsite roles clear Telegram score even when JD has thin stack text", () => {
+  const fullStackIndiaUser = {
+    id: "u8-exact-direct-ats-thin-stack-onsite",
+    job_role: "Full Stack Engineer",
+    keywords: ["nodejs", "aws", "llm", "database"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const now = new Date();
+  const posted = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString();
+  const job = {
+    id: "razorpay-full-stack-builder",
+    title: "Full Stack Builder",
+    company: "Razorpay",
+    location: "Bengaluru",
+    description:
+      "Build customer-facing product workflows with product and design teams.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/razorpay-full-stack-builder",
+    posted,
+    first_seen: now.toISOString(),
+    last_seen: now.toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, fullStackIndiaUser), "");
+  assert.equal(engine.getExperienceFit(job, fullStackIndiaUser).status, "open_level");
+  assert.equal(engine.getStackMatchWeight(job, fullStackIndiaUser), 0);
+  assert.ok(engine.scoreOpportunityForUser(job, fullStackIndiaUser) >= 76);
+});
+
 test("fresh direct ATS backend roles get freshness credit in delivery scoring", () => {
   const backendIndiaUser = {
     id: "u8-backend-fresh-score",
@@ -968,6 +1074,76 @@ test("explicit backend keyword broadens frontend profile to backend matches", ()
 
   assert.equal(engine.getProfileRejectionReason(job, frontendIndiaUser), "");
   assert.equal(engine.matchesJobForUser(job, frontendIndiaUser), true);
+});
+
+test("core engineering profiles accept backend frontend fullstack siblings as backup roles", () => {
+  const backendIndiaUser = {
+    id: "u9-backend-core-sibling",
+    job_role: "Backend Engineer",
+    keywords: ["node", "aws", "api"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const frontendJob = {
+    id: "frontend-backup-for-backend",
+    title: "Frontend Engineer",
+    company: "Example Product Company",
+    location: "Remote India",
+    description: "Build React and API-heavy product workflows for customers.",
+    source: "Ashby",
+    url: "https://example.com/frontend-backup",
+    posted: new Date().toISOString(),
+    first_seen: new Date().toISOString(),
+    last_seen: new Date().toISOString(),
+  };
+  const frontendIndiaUser = {
+    id: "u9-frontend-core-sibling",
+    job_role: "Frontend Engineer",
+    keywords: ["react", "javascript", "api"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const backendJob = {
+    id: "backend-backup-for-frontend",
+    title: "Backend Engineer",
+    company: "Example Product Company",
+    location: "Remote India",
+    description: "Build APIs for product surfaces used by web applications.",
+    source: "Greenhouse",
+    url: "https://example.com/backend-backup",
+    posted: new Date().toISOString(),
+    first_seen: new Date().toISOString(),
+    last_seen: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(frontendJob, backendIndiaUser), "");
+  assert.equal(engine.getProfileRejectionReason(backendJob, frontendIndiaUser), "");
+  assert.ok(engine.scoreOpportunityForUser(frontendJob, backendIndiaUser) >= 70);
+  assert.ok(engine.scoreOpportunityForUser(backendJob, frontendIndiaUser) >= 70);
+});
+
+test("core engineering sibling expansion still rejects devops when not selected", () => {
+  const backendIndiaUser = {
+    id: "u9-backend-not-devops",
+    job_role: "Backend Engineer",
+    keywords: ["node", "aws", "api"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const devopsJob = {
+    id: "devops-not-core-sibling",
+    title: "DevOps Engineer",
+    company: "Example Product Company",
+    location: "Remote India",
+    description: "Manage Kubernetes, Terraform, CI/CD, and cloud infrastructure.",
+    source: "Ashby",
+    url: "https://example.com/devops-not-core-sibling",
+    posted: new Date().toISOString(),
+    first_seen: new Date().toISOString(),
+    last_seen: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(devopsJob, backendIndiaUser), "role");
 });
 
 test("sales role accepts Remote India account executive jobs", () => {

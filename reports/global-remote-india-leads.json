@@ -1,0 +1,177 @@
+{
+  "generatedAt": "2026-07-14T17:19:38.409Z",
+  "purpose": "Discovery-only: use API results to find companies to verify via direct careers/ATS. Do not send these jobs directly.",
+  "channels": [
+    "remoteOkGlobal",
+    "himalayasGlobal",
+    "remotiveGlobal"
+  ],
+  "queryLimit": 10,
+  "rawJobs": 7,
+  "scoredJobs": 3,
+  "channelSummary": {
+    "remoteOkGlobal": {
+      "skipped": true,
+      "reason": "RemoteOK global failed: RemoteOK global HTTP 500: Configuration error. Please try again later.",
+      "jobs": 0
+    },
+    "himalayasGlobal": {
+      "skipped": false,
+      "reason": "",
+      "jobs": 0
+    },
+    "remotiveGlobal": {
+      "skipped": false,
+      "reason": "",
+      "jobs": 7
+    }
+  },
+  "topCompanyLeads": [
+    {
+      "company": "Credit Wellness, LLC",
+      "key": "credit-wellness",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "RemotiveGlobal"
+      ],
+      "queries": [
+        "software-dev"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Inside Sales Contractor",
+          "location": "Worldwide",
+          "source": "RemotiveGlobal",
+          "query": "software-dev",
+          "posted": "2026-07-08",
+          "ageDays": 6,
+          "score": 37,
+          "url": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Clerky, Inc.",
+      "key": "clerky",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "RemotiveGlobal"
+      ],
+      "queries": [
+        "software-dev"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Customer Operations & Writing Specialist",
+          "location": "Worldwide",
+          "source": "RemotiveGlobal",
+          "query": "software-dev",
+          "posted": "2026-07-02",
+          "ageDays": 12,
+          "score": 37,
+          "url": "https://remotive.com/remote-jobs/customer-service/customer-operations-writing-specialist-2090942"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Quinncia Inc",
+      "key": "quinncia",
+      "score": 29,
+      "jobs": 1,
+      "freshJobs": 0,
+      "juniorJobs": 0,
+      "sources": [
+        "RemotiveGlobal"
+      ],
+      "queries": [
+        "software-dev"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Frontend Developer",
+          "location": "Worldwide",
+          "source": "RemotiveGlobal",
+          "query": "software-dev",
+          "posted": "2026-06-16",
+          "ageDays": 28,
+          "score": 25,
+          "url": "https://remotive.com/remote-jobs/software-development/frontend-developer-2090991"
+        }
+      ],
+      "reasons": [
+        "india-location+25"
+      ],
+      "recommendedAction": "watch_company_only"
+    }
+  ],
+  "verificationQueue": [],
+  "verificationQueueTextPath": "reports/global-remote-india-leads-verification-queue.txt",
+  "topJobs": [
+    {
+      "id": "remotive-global:2086540",
+      "title": "Inside Sales Contractor",
+      "company": "Credit Wellness, LLC",
+      "location": "Worldwide",
+      "url": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540",
+      "source": "RemotiveGlobal",
+      "query": "software-dev",
+      "description": "CRM, google sheets, financial services, Inside Sales | About Us We are a financial services start up focusing on helping to improve consumer credit profiles. We are currently seeking KPI driven sales representatives looking to earn up to 45K in their first year while working remotely. We offer comprehensive training and continuous sales coaching to help you meet your financial goals. During our training period we offer a guaranteed training stipend while our trainees are acclimating to the position (*see weekly pay below). If you are a seasoned sales professional looking for the autonomy of a remote position combined with great compensation, we want to hear from you! Compensation Structure T",
+      "posted": "2026-07-08",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 6
+    },
+    {
+      "id": "remotive-global:2090942",
+      "title": "Customer Operations & Writing Specialist",
+      "company": "Clerky, Inc.",
+      "location": "Worldwide",
+      "url": "https://remotive.com/remote-jobs/customer-service/customer-operations-writing-specialist-2090942",
+      "source": "RemotiveGlobal",
+      "query": "software-dev",
+      "description": "AI/ML, startup, fundraising, testing | Here at Clerky, we build software to make legal paperwork easier for startups and their attorneys. We're profitable and growing sustainably. We're the most popular way for high-growth technology startups to form, and are also used by many top-tier startups for hiring and fundraising. As a Customer Operations & Writing Specialist at Clerky, you will be the voice of the company to thousands of startup founders, investors, and attorneys. These customers use Clerky to get critical legal paperwork done, often on a tight timeline. Our success is based on word-of-mouth, so we have a strong culture of providing world-class service (ask us about our satisfaction",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 12
+    },
+    {
+      "id": "remotive-global:2090991",
+      "title": "Frontend Developer",
+      "company": "Quinncia Inc",
+      "location": "Worldwide",
+      "url": "https://remotive.com/remote-jobs/software-development/frontend-developer-2090991",
+      "source": "RemotiveGlobal",
+      "query": "software-dev",
+      "description": "CSS, docker, frontend, graphql, javascript, react js, UI/UX, video, AI/ML, computer vision, Typescript , data visualization, NLP, testing, next.js, github, Webpack, jest, REST | (All applications will be considered ONLY through Wellfound. Please do not contact any employee of the company as no such contact/connection will be considered as an application for the job.) This posting is for a Frontend Developer, you would work alongside our team. We are a fully remote team so it does not matter which country or time zone you are in, as long as you are available from 10 AM to 1 PM (EST). We are NOT looking for part-time work, contractors, software development companies or consultants, so please o",
+      "posted": "2026-06-16",
+      "score": 25,
+      "reasons": [
+        "india-location+25"
+      ],
+      "ageDays": 28
+    }
+  ]
+}

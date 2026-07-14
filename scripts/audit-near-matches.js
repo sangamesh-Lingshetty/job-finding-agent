@@ -1,5 +1,7 @@
 require("dotenv").config();
 
+const fs = require("fs");
+const path = require("path");
 const {
   CONFIG,
   dedupeJobs,
@@ -24,16 +26,19 @@ const SUPABASE_KEY = process.env.SUPABASE_KEY;
 const AUDIT_INPUT = process.env.AUDIT_INPUT || "radar-live";
 const PAGE_SIZE = 1000;
 const MAX_ROWS = Number(process.env.AUDIT_MAX_ROWS || 10000);
-const MIN_NEAR_SCORE = Number(process.env.NEAR_MATCH_MIN_SCORE || 55);
-const MAX_NEAR_SCORE = Number(process.env.NEAR_MATCH_MAX_SCORE || 69);
+const MIN_NEAR_SCORE = Number(process.env.NEAR_MATCH_MIN_SCORE || 68);
+const MAX_NEAR_SCORE = Number(process.env.NEAR_MATCH_MAX_SCORE || 75);
+const MIN_APPLY_WINDOW_SCORE = Number(process.env.NEAR_MATCH_MIN_APPLY_WINDOW || 65);
 const MAX_RESULTS_PER_PROFILE = Number(process.env.NEAR_MATCH_LIMIT || 20);
 const REQUEST_TIMEOUT_MS = Number(process.env.AUDIT_REQUEST_TIMEOUT_MS || 20000);
+const REPORT_JSON = path.join(process.cwd(), "reports", "near-match-review-queue.json");
+const REPORT_MD = path.join(process.cwd(), "reports", "near-match-review-queue.md");
 
 const JUNIOR_FRIENDLY_PROFILES = [
   {
-    name: "Full Stack 0-4",
+    name: "Full Stack Node AWS LLM 0-4",
     job_role: "Full Stack Engineer",
-    keywords: ["node", "react", "javascript", "typescript", "aws", "mongodb"],
+    keywords: ["nodejs", "node", "express", "aws", "llm", "database", "javascript"],
     location: "India / Remote",
     experience_level: "0-4 years",
   },
@@ -113,7 +118,7 @@ async function loadRecentCacheJobs() {
   ).toISOString();
   const rows = [];
   const select =
-    "id,title,company,location,salary,url,source,description,posted,cached_at,first_seen,last_seen,status,role,level,skills,remote_scope,confidence,classification_version,company_registry_status,company_india_hiring,company_remote_policy,india_hiring_verified";
+    "id,title,company,location,salary,url,source,description,posted,cached_at,first_seen,last_seen,status,role,level,skills,remote_scope,confidence,classification_version";
   const sourceFilter =
     AUDIT_INPUT === "radar-cache" ? "&source=eq.ProductCompanyRadar" : "";
   const path = `job_cache?last_seen=gte.${encodeURIComponent(
@@ -177,6 +182,7 @@ function qualifiesAsNearMatch(job, user, gate) {
   if (!isVerifiedLocationEligibleForUser(job, user)) return false;
   if (!isDirectAtsJob(job)) return false;
   if (!isFreshActiveJob(job)) return false;
+  if ((gate.applyWindow?.score || 0) < MIN_APPLY_WINDOW_SCORE) return false;
 
   const juniorLevel =
     gate.experience.status === "experience_verified" ||
@@ -282,6 +288,7 @@ function printReport(report) {
   console.log(`Audit input: ${report.auditInput}`);
   console.log(`Rows checked: ${report.rowsChecked}`);
   console.log(`Near score band: ${MIN_NEAR_SCORE}-${MAX_NEAR_SCORE}`);
+  console.log(`Minimum apply-window score: ${MIN_APPLY_WINDOW_SCORE}`);
   console.log(`Generated: ${report.generatedAt}\n`);
 
   for (const profile of report.profiles) {
@@ -306,21 +313,71 @@ function printReport(report) {
   }
 }
 
+function writeReport(report) {
+  fs.mkdirSync(path.dirname(REPORT_JSON), { recursive: true });
+  fs.writeFileSync(REPORT_JSON, JSON.stringify(report, null, 2));
+
+  const lines = [
+    "# Near-Match Review Queue",
+    "",
+    `Generated: ${report.generatedAt}`,
+    `Audit input: ${report.auditInput}`,
+    `Rows checked: ${report.rowsChecked}`,
+    `Near score band: ${report.nearScoreBand}`,
+    `Minimum apply-window score: ${report.minApplyWindowScore}`,
+    "",
+    "Purpose: find fresh, India-valid, direct ATS, 0-4/open-level jobs that are close to Telegram quality but blocked by score or profile fit.",
+    "",
+  ];
+
+  for (const profile of report.profiles) {
+    lines.push(`## ${profile.profile}`);
+    lines.push(
+      `Near matches: ${profile.nearMatches.length}; rejected location=${profile.rejectedBreakdown.location}, level=${profile.rejectedBreakdown.level}, role=${profile.rejectedBreakdown.role}, lowScore=${profile.rejectedBreakdown.lowScore}`,
+    );
+    lines.push("");
+
+    if (!profile.nearMatches.length) {
+      lines.push("- No near matches found.");
+      lines.push("");
+      continue;
+    }
+
+    for (const item of profile.nearMatches.slice(0, 10)) {
+      lines.push(
+        `- [${item.score}/${item.applyWindowScore}] ${item.title} @ ${item.company} | ${item.location} | ${item.experience} | ${item.rejection}`,
+      );
+      lines.push(`  ${item.url}`);
+    }
+    lines.push("");
+  }
+
+  fs.writeFileSync(REPORT_MD, `${lines.join("\n")}\n`);
+  console.log(`Report saved: ${REPORT_MD}`);
+}
+
 async function main() {
   const jobs = await loadAuditJobs();
-  const profiles = JUNIOR_FRIENDLY_PROFILES.map((profile) =>
-    auditProfile(jobs, profile),
-  );
-
-  printReport({
+  const report = {
     generatedAt: new Date().toISOString(),
     auditInput: AUDIT_INPUT,
     rowsChecked: jobs.length,
-    profiles,
-  });
+    nearScoreBand: `${MIN_NEAR_SCORE}-${MAX_NEAR_SCORE}`,
+    minApplyWindowScore: MIN_APPLY_WINDOW_SCORE,
+    profiles: JUNIOR_FRIENDLY_PROFILES.map((profile) =>
+      auditProfile(jobs, profile),
+    ),
+  };
+
+  printReport(report);
+  writeReport(report);
 }
 
-main().catch((err) => {
-  console.error(err.message);
-  process.exitCode = 1;
-});
+main()
+  .then(() => {
+    process.exit(0);
+  })
+  .catch((err) => {
+    console.error(err.message);
+    process.exit(1);
+  });

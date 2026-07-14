@@ -1,6 +1,16 @@
 {
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "junior:discover": "node scripts/discover-junior-source-leads.js",
+    "junior:verify": "node scripts/verify-junior-source-leads.js",
+    "junior:audit-companies": "node scripts/audit-junior-company-supply.js",
+    "junior:gold": "node scripts/build-junior-gold-registry.js",
+    "junior:proof": "node scripts/build-daily-junior-proof-report.js",
+    "junior:pipeline": "node scripts/build-junior-supply-pipeline-report.js",
+    "global:discover": "node scripts/discover-global-remote-india-leads.js",
+    "near:matches": "node scripts/audit-near-matches.js",
+    "startup:radar": "node scripts/audit-startup-lead-radar.js",
+    "startup:verify-priority": "node scripts/verify-company-ats.js"
   },
   "dependencies": {
     "dotenv": "^17.4.2",

@@ -1,0 +1,2374 @@
+{
+  "generatedAt": "2026-07-12T14:54:14.622Z",
+  "purpose": "Discovery-only: use API results to find companies to verify via direct careers/ATS. Do not send these jobs directly.",
+  "channels": [
+    "ycIndia",
+    "hnWhoIsHiring"
+  ],
+  "queryLimit": 12,
+  "rawJobs": 97,
+  "scoredJobs": 47,
+  "channelSummary": {
+    "ycIndia": {
+      "skipped": false,
+      "reason": "",
+      "jobs": 15
+    },
+    "hnWhoIsHiring": {
+      "skipped": false,
+      "reason": "",
+      "jobs": 82
+    }
+  },
+  "topCompanyLeads": [
+    {
+      "company": "FUTO",
+      "key": "futo",
+      "score": 84,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 1,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 72,
+          "url": "https://news.ycombinator.com/item?id=48748378"
+        }
+      ],
+      "reasons": [
+        "junior-title+35",
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "verify_direct_ats_now"
+    },
+    {
+      "company": "ChainSecurity",
+      "key": "chainsecurity",
+      "score": 84,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 1,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 72,
+          "url": "https://news.ycombinator.com/item?id=48749799"
+        }
+      ],
+      "reasons": [
+        "junior-title+35",
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "verify_direct_ats_now"
+    },
+    {
+      "company": "MixRank (YC S11)",
+      "key": "mixrank-yc-s11",
+      "score": 84,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 1,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Junior Software Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 72,
+          "url": "https://news.ycombinator.com/item?id=48751634"
+        }
+      ],
+      "reasons": [
+        "junior-title+35",
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "verify_direct_ats_now"
+    },
+    {
+      "company": "Walmart Global Tech (International Digital Experiences)",
+      "key": "walmart-global-tech-international-digital-experiences",
+      "score": 84,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 1,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 72,
+          "url": "https://news.ycombinator.com/item?id=48753394"
+        }
+      ],
+      "reasons": [
+        "junior-title+35",
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "verify_direct_ats_now"
+    },
+    {
+      "company": "Wave",
+      "key": "wave",
+      "score": 62,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-09",
+          "ageDays": 3,
+          "score": 50,
+          "url": "https://news.ycombinator.com/item?id=48843116"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-3d+25"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Double Holo",
+      "key": "double-holo",
+      "score": 62,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-10",
+          "ageDays": 2,
+          "score": 50,
+          "url": "https://news.ycombinator.com/item?id=48855260"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-3d+25"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Qase",
+      "key": "qase",
+      "score": 62,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-10",
+          "ageDays": 2,
+          "score": 50,
+          "url": "https://news.ycombinator.com/item?id=48860201"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-3d+25"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "We The Flywheel",
+      "key": "we-the-flywheel",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48747990"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Twindo (Formerly Canvas; The Spatial Computing Company)",
+      "key": "twindo-formerly-canvas-the-spatial-computing-company",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Backend Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48748583"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Talk Machine",
+      "key": "talk-machine",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48749307"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Kadoa",
+      "key": "kadoa",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48749718"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "DuckDuckGo",
+      "key": "duckduckgo",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Backend Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48749755"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "ArtCraft",
+      "key": "artcraft",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Backend Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48750050"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Mitty",
+      "key": "mitty",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48750343"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Quantum Rise",
+      "key": "quantum-rise",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48750358"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Enveritas (YC S18, non-profit)",
+      "key": "enveritas-yc-s18-non-profit",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48750829"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Forecasting Research Institute (FRI)",
+      "key": "forecasting-research-institute-fri",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48751039"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "OpenRent",
+      "key": "openrent",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Full-Stack Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48752047"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Hiya",
+      "key": "hiya",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48752727"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Atria",
+      "key": "atria",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48752751"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Oneleet (YC S22)",
+      "key": "oneleet-yc-s22",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48752812"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Ojin",
+      "key": "ojin",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48753172"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Puma.tech",
+      "key": "puma-tech",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48753597"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Railway",
+      "key": "railway",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-01",
+          "ageDays": 11,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48754441"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Dashdoc",
+      "key": "dashdoc",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-02",
+          "ageDays": 10,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48756639"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Prophet Town LLC",
+      "key": "prophet-town",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-02",
+          "ageDays": 10,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48756697"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "ProxyBase ( https://proxybase.xyz )",
+      "key": "proxybase-https-proxybase-xyz",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Backend Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-02",
+          "ageDays": 10,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48756786"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Lago ( https://getlago.com/ )(YCS21)",
+      "key": "lago-https-getlago-com-ycs21",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-02",
+          "ageDays": 10,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48758289"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "I'm AI Engineer hands on 2 years of experience Location : India : prefera",
+      "key": "i-m-ai-engineer-hands-on-2-years-of-experience-location-india-prefera",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "India / Remote",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-02",
+          "ageDays": 10,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48760248"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Logen.io",
+      "key": "logen-io",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "India / Remote",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-02",
+          "ageDays": 10,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48760654"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Preferred Networks",
+      "key": "preferred-networks",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-02",
+          "ageDays": 10,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48761162"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Vertex Inc https://www.vertexinc.com/",
+      "key": "vertex-https-www-vertexinc-com",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-02",
+          "ageDays": 10,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48762195"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Kog ( https://kog.ai )",
+      "key": "kog-https-kog-ai",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-02",
+          "ageDays": 10,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48762916"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Baton",
+      "key": "baton",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-02",
+          "ageDays": 10,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48764138"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Beautiful.ai",
+      "key": "beautiful-ai",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-02",
+          "ageDays": 10,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48764209"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "PostHog",
+      "key": "posthog",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-02",
+          "ageDays": 10,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48765532"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "airCFO ( https://aircfo.com )",
+      "key": "aircfo-https-aircfo-com",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-02",
+          "ageDays": 10,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48768318"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Tax Rails",
+      "key": "tax-rails",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-03",
+          "ageDays": 9,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48770198"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Make Waves",
+      "key": "make-waves",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "full stack engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-04",
+          "ageDays": 8,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48783722"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Acme",
+      "key": "acme",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Full-Stack Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-05",
+          "ageDays": 7,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48792793"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Estuary",
+      "key": "estuary",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Full stack Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-06",
+          "ageDays": 6,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48805995"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Better Stack",
+      "key": "better-stack",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "software engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-06",
+          "ageDays": 6,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48806181"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Category Labs",
+      "key": "category-labs",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-06",
+          "ageDays": 6,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48809559"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Hive (S14) (www.hive.co)",
+      "key": "hive-s14-www-hive-co",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-06",
+          "ageDays": 6,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48811437"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "Assura Protect",
+      "key": "assura-protect",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-07",
+          "ageDays": 5,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48818190"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "LiveKit",
+      "key": "livekit",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "India / Remote",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-07",
+          "ageDays": 5,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48822697"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    },
+    {
+      "company": "IVPN",
+      "key": "ivpn",
+      "score": 49,
+      "jobs": 1,
+      "freshJobs": 1,
+      "juniorJobs": 0,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "queries": [
+        "Ask HN: Who is hiring? (July 2026)"
+      ],
+      "sampleJobs": [
+        {
+          "title": "Startup hiring roles",
+          "location": "Remote Worldwide",
+          "source": "HNWhoIsHiring",
+          "query": "Ask HN: Who is hiring? (July 2026)",
+          "posted": "2026-07-08",
+          "ageDays": 4,
+          "score": 37,
+          "url": "https://news.ycombinator.com/item?id=48837183"
+        }
+      ],
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "recommendedAction": "watch_company_only"
+    }
+  ],
+  "verificationQueue": [
+    {
+      "company": "FUTO",
+      "score": 84,
+      "freshJobs": 1,
+      "juniorJobs": 1,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "sampleTitles": [
+        "Startup hiring roles"
+      ],
+      "verifyQueries": [
+        "FUTO careers",
+        "FUTO jobs India",
+        "FUTO software engineer I India careers",
+        "FUTO associate software engineer careers",
+        "FUTO greenhouse ashby lever workday jobs"
+      ],
+      "nextStep": "Find official careers page and ATS slug. Promote nowhere until direct ATS fetch proves fresh India-valid 0-4/open-level roles."
+    },
+    {
+      "company": "ChainSecurity",
+      "score": 84,
+      "freshJobs": 1,
+      "juniorJobs": 1,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "sampleTitles": [
+        "Startup hiring roles"
+      ],
+      "verifyQueries": [
+        "ChainSecurity careers",
+        "ChainSecurity jobs India",
+        "ChainSecurity software engineer I India careers",
+        "ChainSecurity associate software engineer careers",
+        "ChainSecurity greenhouse ashby lever workday jobs"
+      ],
+      "nextStep": "Find official careers page and ATS slug. Promote nowhere until direct ATS fetch proves fresh India-valid 0-4/open-level roles."
+    },
+    {
+      "company": "MixRank (YC S11)",
+      "score": 84,
+      "freshJobs": 1,
+      "juniorJobs": 1,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "sampleTitles": [
+        "Junior Software Engineer"
+      ],
+      "verifyQueries": [
+        "MixRank (YC S11) careers",
+        "MixRank (YC S11) jobs India",
+        "MixRank (YC S11) software engineer I India careers",
+        "MixRank (YC S11) associate software engineer careers",
+        "MixRank (YC S11) greenhouse ashby lever workday jobs"
+      ],
+      "nextStep": "Find official careers page and ATS slug. Promote nowhere until direct ATS fetch proves fresh India-valid 0-4/open-level roles."
+    },
+    {
+      "company": "Walmart Global Tech (International Digital Experiences)",
+      "score": 84,
+      "freshJobs": 1,
+      "juniorJobs": 1,
+      "sources": [
+        "HNWhoIsHiring"
+      ],
+      "sampleTitles": [
+        "Software Engineer"
+      ],
+      "verifyQueries": [
+        "Walmart Global Tech (International Digital Experiences) careers",
+        "Walmart Global Tech (International Digital Experiences) jobs India",
+        "Walmart Global Tech (International Digital Experiences) software engineer I India careers",
+        "Walmart Global Tech (International Digital Experiences) associate software engineer careers",
+        "Walmart Global Tech (International Digital Experiences) greenhouse ashby lever workday jobs"
+      ],
+      "nextStep": "Find official careers page and ATS slug. Promote nowhere until direct ATS fetch proves fresh India-valid 0-4/open-level roles."
+    }
+  ],
+  "verificationQueueTextPath": "reports\\junior-source-discovery-startup-leads-verification-queue.txt",
+  "topJobs": [
+    {
+      "id": "hn-whoishiring:48748378",
+      "title": "Startup hiring roles",
+      "company": "FUTO",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48748378",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "FUTO | https://futo.tech | Austin, TX | REMOTE(Worldwide) or ONSITE | Full Time FUTO is an organization dedicated to developing, both through internal engineering and investment, technologies that frustrate centralization and industry consolidation. Our work consists of a combination of in-house engineering projects, targeted investments, generous grants, and multi-media public education efforts. Polycentric is an open-source distributed social network that lets users own their identity. The app gives communities a place to gather, post, and converse across a network of independent servers, with no single entity in control of the conversation. Polycentric gives users full sovereignty over th",
+      "posted": "2026-07-01",
+      "score": 72,
+      "reasons": [
+        "junior-title+35",
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48749799",
+      "title": "Startup hiring roles",
+      "company": "ChainSecurity",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48749799",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "ChainSecurity | Blockchain Security Engineer | Full-time | INTERNS , HYBRID/REMOTE, Zurich, Switzerland | VISA possible (for an employment) | https://chainsecurity.com/ ChainSecurity is a young and innovative cybersecurity company that operates in the blockchain and cryptocurrency space. Our mission is to make the blockchain space secure and trustworthy for people, companies, and governments alike. We are proud of our security experts from the renowned universities ETH Zurich, EPFL Lausanne and others. We are trusted by 100+ blockchain companies and established corporations with security audits and services. We have secured complex systems for top blockchain clients, such as decentralized fi",
+      "posted": "2026-07-01",
+      "score": 72,
+      "reasons": [
+        "junior-title+35",
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48751634",
+      "title": "Junior Software Engineer",
+      "company": "MixRank (YC S11)",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48751634",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "MixRank (YC S11) | Software Engineers | 100% Remote (Global) | Full-Time MixRank processes petabytes of data every month through web crawling. Hundreds of customers use our data products, including Google, Amazon, Facebook, Intel, and Adobe, across industries such as finance, recruiting, sales, marketing, and security. We’re a fully remote company with a global footprint across 20+ countries. We’re growing, profitable, employee-owned, and have no dependence on outside funding. Applicants from all geographies and backgrounds are welcome. We’re looking for passionate individuals for whom programming is not just a job, but something they genuinely love to do. We’re obsessed with computers, prog",
+      "posted": "2026-07-01",
+      "score": 72,
+      "reasons": [
+        "junior-title+35",
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48753394",
+      "title": "Software Engineer",
+      "company": "Walmart Global Tech (International Digital Experiences)",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48753394",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Walmart Global Tech (International Digital Experiences) | Frontend Software Engineer | Sunnyvale, CA (Onsite) What you’ll do - Build modern, scalable UIs with React, modular CSS, Redux, React Query, and GraphQL - Improve and refactor existing codebases with a focus on simplicity and performance - Partner closely with product, design, and UX to create intuitive customer experiences - Own features end-to-end and ship to large-scale production daily - Share knowledge and contribute to a strong engineering culture What we’re looking for 2+ years of software development experience. Experience building responsive SPAs with React (or similar frameworks). Solid understanding of JavaScript, React, an",
+      "posted": "2026-07-01",
+      "score": 72,
+      "reasons": [
+        "junior-title+35",
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48843116",
+      "title": "Startup hiring roles",
+      "company": "Wave",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48843116",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Wave | On-Premises SRE | Remote (EMEA) | Permanent (Full-time) | Salary up to $185,500 + equity We’re making Africa the first cashless continent. We build mobile financial services that radically simplify daily life: - Zero account fees and instant availability. - Unstoppable reliability, operating smoothly even where infrastructure struggles. - Massive scale: Since launching in Senegal in 2017, we’ve grown to serve millions of users across 9 countries—and we’re just getting started. We aren't just building a fintech app; we're building infrastructure for economic freedom. As a Lead On-Premises SRE, you will play a pivotal role in supporting our existing datacenter footprint and enabling fut",
+      "posted": "2026-07-09",
+      "score": 50,
+      "reasons": [
+        "india-location+25",
+        "fresh-3d+25"
+      ],
+      "ageDays": 3
+    },
+    {
+      "id": "hn-whoishiring:48855260",
+      "title": "Startup hiring roles",
+      "company": "Double Holo",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48855260",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Double Holo | Founding Mobile Engineer | Chattanooga, TN | ONSITE | $120k-150k | https://doubleholo.com Double Holo is the modern marketplace & intelligence platform for trading cards. New grads welcome to apply. You will own the React Native app end to end: architecture, releases, performance, and parity with a web product that ships daily. This is a founding engineer role at a high-growth startup. The hours are long, the surface area is huge, and the ownership is real. If you want scoped tickets and a roadmap handed to you, this is the wrong job. If you want to build the app an entire hobby checks before breakfast, keep reading. In person preferred but remote may be permitted for the right",
+      "posted": "2026-07-10",
+      "score": 50,
+      "reasons": [
+        "india-location+25",
+        "fresh-3d+25"
+      ],
+      "ageDays": 2
+    },
+    {
+      "id": "hn-whoishiring:48860201",
+      "title": "Startup hiring roles",
+      "company": "Qase",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48860201",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Qase | Developer Advocate | Technical Customer Support Specialist | REMOTE | Full-time Qase is how engineering teams verify the quality of AI-generated code, so their companies can safely adopt AI-accelerated workflows. Developer Advocate — US-based, remote (North America). We're building the space for how engineering teams verify the quality of AI-generated code. Looking for a QA/quality-engineering background with a genuine drive to evangelize — speaking, writing, community presence — either as an experienced developer advocate or a QA practitioner ready to grow into the role. https://wellfound.com/l/2CrUrV Technical Customer Support Specialist — Remote (South Africa, Philippines, Colombia",
+      "posted": "2026-07-10",
+      "score": 50,
+      "reasons": [
+        "india-location+25",
+        "fresh-3d+25"
+      ],
+      "ageDays": 2
+    },
+    {
+      "id": "hn-whoishiring:48747990",
+      "title": "Startup hiring roles",
+      "company": "We The Flywheel",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48747990",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "We The Flywheel | AI-Native Engineers & Operators | REMOTE (worldwide) | Contract / Part-time (10–40 hrs/wk) We're a remote-first digital product studio building across sports media, AI, fitness, and personal branding — 500+ web properties and deeply AI-native workflows. AI does the heavy lifting here, but it's the leverage, not the point: we hire for the human judgment, ingenuity, and taste on top of it. Open roles (remote, contract): - Agentic Engineer — ship real software with AI coding agents (Claude Code, Cursor, Aider). You're an engineer, not a prompt operator: basic technical foundation in databases, frameworks, integrations, APIs. &lt;30 hrs/wk. - Sr Agentic Engineer — architect and",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48748583",
+      "title": "Backend Engineer",
+      "company": "Twindo (Formerly Canvas; The Spatial Computing Company)",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48748583",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Twindo (Formerly Canvas; The Spatial Computing Company) | Full-time | Remote At Twindo, we’re working on spatial computing - using computer vision to 3D reconstruct and understand your surroundings so that software can operate over real-world spaces. Twindo brings together everything that professionals need to understand the spaces they design, build, and manage, without extra site visits or second-guessing. With a quick scan or plan upload, any space becomes structured, accurate, design-ready data your whole team can actually use. Senior Backend Engineer (LATAM Remote) For detailed information check out https://www.twindo.com/careers/ Keywords: 3D, computer vision, photogrammetry, geomatics",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48749307",
+      "title": "Startup hiring roles",
+      "company": "Talk Machine",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48749307",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Talk Machine | Founding Engineers | Remote (or London, Europe, Dubai) https://talkmachine.com/jobs/engineer https://talkmachine.com/jobs/mobile Hello. I'm the founder of Talk Machine, previously founded Citymapper. We had great success in posting here last time, and hired some members of our initial team. We have raised some additional financing now so would like to expand our team further. We're building a consumer voice product over email. We believe in real human voice and conversation on an internet dominated by text. We've also added some amazing consumer voice agents that let you talk to technology, such as your email, calendar and news. Please try them out on mobile at https://talkmac",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48749718",
+      "title": "Software Engineer",
+      "company": "Kadoa",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48749718",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Kadoa | Software & Data Engineers | Remote | Full-Time | https://kadoa.com Kadoa is the web data layer for finance. We use coding agents to build, monitor, and repair deterministic data pipelines for investment firms, so they can make faster and better decisions. All founders have spent years in the trenches writing web scraping and ETL code and still do it almost every single day. We are growing fast, have a drama-free and distraction-light environment, and try to minimize the distance between the code & data you ship and the customers who use it. We are looking for people who share our passion for software craftsmanship, data, and AI. We're a lean remote team and are looking for low-ego ge",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48749755",
+      "title": "Backend Engineer",
+      "company": "DuckDuckGo",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48749755",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "DuckDuckGo | Multiple Roles | Remote | Full-time | $178,500 - $243,800 USD + equity We are looking for candidates that are excited to join us on a mission to raise the standard of trust online. All of our roles are fully-remote, except where specific locations are noted. Compensation is transparent across the organization, and all team members within the same professional level and global region receive the same compensation. Senior Web Security Engineer, Browser Platform = $178,500 USD + equity https://jobs.ashbyhq.com/duck-duck-go/a447e823-fd8f-438f-909... Senior Backend Engineer - $178,500 USD + equity https://jobs.ashbyhq.com/duck-duck-go/53022b02-da3d-4fda-827... Senior Software Enginee",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48750050",
+      "title": "Backend Engineer",
+      "company": "ArtCraft",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48750050",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "ArtCraft | Backend Engineer (Rust, MySQL) | Remote (Global) / Onsite (SF Bay Area and Atlanta, Georgia) | https://github.com/storytold/artcraft | https://getartcraft.com We’re experienced artists and engineers building source available controllable AI for artists, filmmakers, musicians, and creatives. Many of the top artists in the expanding AI art industry use our tools. We’re building this for them as much as for ourselves. - https://www.youtube.com/watch?v=kzvQMdg66Go - https://www.youtube.com/watch?v=HDdsKJl92H4 - https://www.youtube.com/watch?v=VKKszcS6R0s - https://www.youtube.com/watch?v=oqoCWdOwr2U As a part of our work, we’re also building open source routing, model hosting, and mod",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48750343",
+      "title": "Startup hiring roles",
+      "company": "Mitty",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48750343",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Mitty | First Engineer| Honolulu, HI or REMOTE | Full-time | Base + Founding equity Hi I’m Devin. Do you love hard problems? Do you find yourself thinking about new ideas on a daily basis? If so, you are the person I’m looking for! Biz overview: Our phones camera rolls have 10,000+ photos and videos… most aren’t good but some are. Mitty analyzes the content, creates the idea from what exists, and edits the footage → presenting you with a finished video to post on social. Pretty neat huh! Well, that’s the idea. Also, hard to pull off, which is why I need you! I'm the founder. You will be the first technical hire and own everything technical — pick the stack, make the architecture calls, write",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48750358",
+      "title": "Startup hiring roles",
+      "company": "Quantum Rise",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48750358",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Quantum Rise | Chicago or NYC (preferred), Remote for the right candidate | Full-time | No visa sponsorship | https://www.quantumrise.com/ Quantum Rise is an AI-forward consulting startup serving the mid-market in the US. We see companies in multiple industries struggling to understand how to leverage artificial intelligence in their day-to-day operations, trying to understand what their existing workforce now needs to know, or trying to understand whether they're about to be disrupted and need to change how their existing processes work. Many have business problems which \"traditional\" machine learning could help with even prior to the current GenAI hype cycle, but for whatever reason hadn't",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48750829",
+      "title": "Software Engineer",
+      "company": "Enveritas (YC S18, non-profit)",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48750829",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Enveritas (YC S18, non-profit) | Backend Software Engineer | Remote (Global) | https://enveritas.org/jobs/ Enveritas is a 501(c)(3) nonprofit working on sustainability issues facing smallholder coffee farmers. We collect field data in 30+ countries and build systems for analyzing risks in coffee, cocoa, and tea supply chains (including EUDR-related deforestation checks). * Backend Software Engineer (Python, PostgreSQL/PostGIS, Docker, AWS, Terraform) - $135-$155k - https://enveritas.org/jobs/backend-software-eng/#10d7adef8us (worldwide remote)",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48751039",
+      "title": "Startup hiring roles",
+      "company": "Forecasting Research Institute (FRI)",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48751039",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Forecasting Research Institute (FRI) | Data Engineer | REMOTE | Full-time We're a ~20-person nonprofit doing forecasting research on high-stakes problems, including AI progress, biosecurity, and nuclear risk. We have dozens of active projects that generate forecasting data from surveys, expert panels, and AI systems. We're looking for our first dedicated data engineer. You'd start alongside an external vendor extending an existing warehouse, then take full ownership. Concretely, the work would involve building ELT pipelines from survey platforms and external sources into a cloud warehouse, maintaining a dimensional model, collaborating with analysts, and overseeing orchestration & monitoring",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48752047",
+      "title": "Full-Stack Engineer",
+      "company": "OpenRent",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48752047",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "OpenRent | London, UK | Full-Time | ONSITE+PART REMOTE | https://www.openrent.co.uk What sucked the last time you rented a house or flat? Come and fix it. OpenRent is force for good in an industry tarnished by rip-off agencies and one of the biggest UK websites by traffic. Enabled by an unrelenting focus on technology, we let more properties than any agency in the UK. In the last 12m we let over £50 billion worth of property, to over 8 million registered users, without ever charging any admin fees. You'll be working on solving every aspect of the rental journey, from models to predict the right price of a property, to building the future of property management, all to help tenants find their",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48752727",
+      "title": "Software Engineer",
+      "company": "Hiya",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48752727",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Hiya | Seattle/London | Full-time | Hybrid Hiya is a Seattle-based voice security company whose Voice Intelligence Platform protects over 500 million users worldwide from spam, fraud, and deepfake scam calls while helping businesses build trust with customers through verified caller ID. We are hiring across engineering and product, please view the job descriptions below and apply using these links if you are interested. Senior Software Engineer: https://jobs.ashbyhq.com/hiya/2de4d41b-a919-48c4-9a6c-e0d4f3... Sr.Product Manager: https://jobs.ashbyhq.com/hiya/77d23447-28c6-47d8-ba17-937dcc... Principal Product Manager: https://jobs.ashbyhq.com/hiya/a5b73022-e73e-47b7-ac24-911ed5...",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48752751",
+      "title": "Startup hiring roles",
+      "company": "Atria",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48752751",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Atria | Global Remote (almost anywhere) & Hybrid NYC | 11 Engineering roles Atria Health ( https://www.atria.org ) is doubling the size of our Engineering team with roles across disciplines (product eng, platform eng, ...) Our team is operating with the special combination of rigor, empathy, and innovation required to fuel a global shift from reactive sick care to preventative, precision healthcare. Technologies: Express, React, GCP, Terraform, DBT, MySQL, Snowflake Apply here: https://apply.workable.com/atria-health/ Learn more about our Engineering team here: https://share.atria.org/engineering A human will read every resume sent to hackernewshiring@atria.org",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48752812",
+      "title": "Software Engineer",
+      "company": "Oneleet (YC S22)",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48752812",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Oneleet (YC S22) | Multiple Roles | US & NATO Countries | Remote | Full-time Oneleet is an all-in-one cybersecurity startup that has built its own Attack Surface Monitoring (ASM), Code Scanner, Dependency Management, Endpoint Protection, and Compliance Platform. We recently raised a Series A and are growing at an rapid pace and working on some very exciting projects. What we're looking for: - Strong problem solvers who can work independently in a remote environment - Security-minded professionals passionate about building robust, scalable systems Tech stack: Go, TypeScript, React, Kubernetes Open role highlights: - Application Security Engineer: Help drive the design and implementation of bl",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48753172",
+      "title": "Startup hiring roles",
+      "company": "Ojin",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48753172",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Ojin | Product Engineer | HYBRID (Berlin) or REMOTE (CET ±2h) | Full-time Hi HN! I'm Seema, Tech Recruiter at Ojin, and we're looking for a Product Engineer to join our small team. We build the infrastructure that makes AI feel human — real-time AI agents with natural, lifelike conversation on a globally distributed GPU fabric. We've spent five years proving this works for enterprise customers and we're now opening it up as a developer platform — this is the team that will build it from the ground up. You'd own features end-to-end: interactive frontends through to Python-based agentic backends, working directly with the founders on a 15 person team. You help define the solution, design the a",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48753597",
+      "title": "Startup hiring roles",
+      "company": "Puma.tech",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48753597",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Puma.tech | Remote-first with PST overlap | iOS/MacOS, Android, Ai/ML, Growth | https://puma.tech Hi all, I’m Yuriy, founder of Puma.tech. Prev. worked at Cloudant (YC S08), Meteor (YC S11), Parse (YC S11, Facebook/Meta), and explored AI/ML (computer vision for self-driving cars). We have 2 products: 1. https://PumaBrowser.com : iOS & Android mobile browser with built in LLMs – private local alternative to ChatGPT. 1m+ downloads. 2. https://PumaAI.com : small research lab focused on privacy and reliability of AI based on our experience building Puma Browser. Open Roles: Eng (iOS/MacOS, Android, Ai/ML, Browser Extensions), Based Social Media Intern; Internships: Eng, Design, Growth We’ve rais",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48754441",
+      "title": "Startup hiring roles",
+      "company": "Railway",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48754441",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Railway | Infra Eng-Storage, Infra Eng-Observability, Brand Designer - Web, Infra Eng-General, Product Eng (full-stack) | REMOTE (Worldwide) | https://railway.com/careers Do you feel scared and alone when opening the AWS console? Do you wish you could just tell Claude to manage your infra, and it would just work? Do you dream of a future where software is abundant and developers and normies alike are free to build their wildest dreams? We're Railway, and we think infrastructure can be better. We're working at the forefront distributed systems engineering, interface design, and agentic computing to bring about the infrastructure platform we've always wanted. So far we've built out a platform ",
+      "posted": "2026-07-01",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 11
+    },
+    {
+      "id": "hn-whoishiring:48756639",
+      "title": "Software Engineer",
+      "company": "Dashdoc",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48756639",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Dashdoc | Product/Software Engineer, BeNeLux Expansion | Dutch-speaking | REMOTE / EU | Full-time | €50k–€80k | React, React Native, Python/Django, PostgreSQL, GCP Dashdoc is a SaaS Transport Management System for road freight. We help carriers and shippers run transport operations on one shared platform. We’re hiring a product-minded engineer to help us expand in Belgium and the Netherlands. Local specifics: e-CMR mandates, digital waste regulations, Dutch/Flemish accounting standards, regional carrier workflows often block deals or deployments. Your job is to find those blockers and turn them into shipped product. You’ll work directly with customers, sales, CSMs, and product. You’ll be abl",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 10
+    },
+    {
+      "id": "hn-whoishiring:48756697",
+      "title": "Startup hiring roles",
+      "company": "Prophet Town LLC",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48756697",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Prophet Town LLC | Various Software Engineering Roles | US – Remote and Hybrid | English fluency required | Full-time | $150K-$260K annual total comp (multiple) We are a people-first, boutique tech agency creating on-demand teams and software solutions for long-standing clients. These clients trust us to practice engineering excellence as though we were members of their own staff. Our leadership team is ex-Fortune 100 with software engineering backgrounds: we’re still coding. Notable recent projects include a gigantic ERP migration for Anduril Industries, and a skunkworks with Surge Labs helping to develop some of the frontier LLM models themselves (yes, seriously). This is a remote-first ag",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 10
+    },
+    {
+      "id": "hn-whoishiring:48756786",
+      "title": "Backend Engineer",
+      "company": "ProxyBase ( https://proxybase.xyz )",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48756786",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "ProxyBase ( https://proxybase.xyz ) | Rust Backend Engineers & Full-Stack Developers | Remote (Global) | Full-Time | $100k-$160k + Equity Hey HN, we’re ProxyBase. We’re building an API-first, fully headless SOCKS5 proxy network designed specifically for autonomous AI agents, LLM tool-calling, and large-scale web scraping. Most traditional proxy networks operate in a bit of a gray area—they buy bandwidth harvested from sneaky, hidden SDK bundles embedded inside free apps. We're doing things differently: 100% Ethical Sourcing: We pay our node operators directly. People run our open-source CLI client to share their bandwidth and earn microcredits in real-time. It’s fully transparent, consent-dr",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 10
+    },
+    {
+      "id": "hn-whoishiring:48758289",
+      "title": "Startup hiring roles",
+      "company": "Lago ( https://getlago.com/ )(YCS21)",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48758289",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Lago ( https://getlago.com/ )(YCS21) | Hiring in Paris and REMOTE in wider Europe | Hiring across product, engineering and GTM The Open Source, AI-native billing platform - Lago is the billing platform that gives teams full transparency, control and flexibility to manage and scale any pricing model. Trusted by PayPal, Synthesia, CoreWeave and Mistral.ai to handle their billing. Right now our hiring is deliberate and specific. We'd especially love to hear from applicants to our open Growth Chief of Staff, Engineering Squad Lead and Account Executive positions. All of our open roles here: https://jobs.ashbyhq.com/lago Listed - GTM: - Technical Account Executive - Forward Deployed Engineer - Gr",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 10
+    },
+    {
+      "id": "hn-whoishiring:48760248",
+      "title": "Startup hiring roles",
+      "company": "I'm AI Engineer hands on 2 years of experience Location : India : prefera",
+      "location": "India / Remote",
+      "url": "https://news.ycombinator.com/item?id=48760248",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "I'm AI Engineer hands on 2 years of experience Location : India Remote : preferable ok Tech stack : Python | Java | JavaScript | C | Go | C# | Spring Boot | React.js | HTML | CSS | SQL | MongoDB | H2 Database | TensorFlow | PyTorch | Machine Learning | Deep Learning | LangChain | LangGraph | CrewAI | AutoGen | RAG | LLMs | Google Gemini | Groq Llama 4 Maverick | ChromaDB | Vector Databases | Sentence Transformers | Hugging Face | OpenCV | Tesseract OCR | Whisper | FastAPI | Flask | Streamlit | REST APIs | Kafka | ETL Pipelines | Pandas | Knowledge Graphs | Docker | Kubernetes | AWS | Azure | Git | GitHub | Grafana | Prometheus | CI/CD | OAuth2 | Tableau | Excel | Replit | GitHub Copilot | Cl",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 10
+    },
+    {
+      "id": "hn-whoishiring:48760654",
+      "title": "Startup hiring roles",
+      "company": "Logen.io",
+      "location": "India / Remote",
+      "url": "https://news.ycombinator.com/item?id=48760654",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Logen.io | Founding Full-stack / AI Engineer | Bengaluru, India | REMOTE | Full-time / Contract Logen.io is building an AI app builder for real production apps — not just toy prototypes. The goal is to let users go from idea → working web app → deployable product, with auth, database, payments, custom domains, and editable app structure built in. We’re looking for a founding engineer who can own core product and infra areas end-to-end. You’ll work on: - AI app generation and iterative editing - Preview/deploy infrastructure - Generated app architecture and templates - Auth, DB, payments, storage, and custom domains - Making AI-built apps reliable, debuggable, and maintainable You should be: ",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 10
+    },
+    {
+      "id": "hn-whoishiring:48761162",
+      "title": "Startup hiring roles",
+      "company": "Preferred Networks",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48761162",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Preferred Networks | Tokyo or Remote in Japan | Full-time | https://www.preferred.jp/en Preferred Networks is an AI company based in Tokyo working across the stack, from AI chips and computing infrastructure to LLMs and products. You may already know us indirectly if you've used software we've built, such as Optuna or CuPy (or Chainer, back in the day). We are designing in-house chips (MN-Core series: https://mn-core.com/ ) and training LLMs (PLaMo series: https://huggingface.co/pfnet ), and our team is actively hiring for two roles related to these endeavors: - MN-Core LLM Serving Engine Engineer: Build software infrastructure to serve LLMs using our upcoming inference accelerator, MN-Core ",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 10
+    },
+    {
+      "id": "hn-whoishiring:48762195",
+      "title": "Startup hiring roles",
+      "company": "Vertex Inc https://www.vertexinc.com/",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48762195",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Vertex Inc https://www.vertexinc.com/ | AI Product Engineer | Full-time | US | $104.9k–$136.4k + bonus Vertex is hiring an AI Product Engineer to build production AI products for real enterprise workflows. You’ll work end-to-end: learn the domain, talk to users, design the UX, build the full-stack app, integrate LLMs/GenAI, and ship products used by customers and internal teams. Think human-in-the-loop review, decision support, workflow automation, escalation flows, and AI-native interfaces beyond chat. This is a high-ownership, high-visibility role for an early-career builder who has already shipped real things. We’re looking for 0–3 years of experience, strong product taste, full-stack abi",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 10
+    },
+    {
+      "id": "hn-whoishiring:48762916",
+      "title": "Startup hiring roles",
+      "company": "Kog ( https://kog.ai )",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48762916",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Kog ( https://kog.ai ) | GPU Engineer | Paris, France | REMOTE within a Europe-compatible timezone, one week per month onsite in Paris We are hiring a GPU Engineer to work on the fastest LLM inference engine on standard datacenter GPUs. You would own low-level kernel work in CUDA/PTX or HIP/CDNA ISA, the monokernel pipeline, profiling infrastructure inside it, scaling to the frontier MoE models that run in production, and building our own agents that optimize kernels and inference autonomously. We generate 3,000 tokens/s per request on 8x AMD MI300X and 2,100 on 8x NVIDIA H200, at batch size 1, FP16, no speculative decoding. At batch size 1, the decode is GEMV, so it is memory bandwidth boun",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 10
+    },
+    {
+      "id": "hn-whoishiring:48764138",
+      "title": "Software Engineer",
+      "company": "Baton",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48764138",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Baton | San Francisco, CA (Hybrid) and Remote | Full-Time Baton (baton.io) is Ryder's in-house product development group focused on harnessing emerging technologies to redefine transportation and logistics. With $10B in freight under management, our technology reaches every part of the U.S. economy. We design and ship category-defining software that enables Ryder and its 50,000+ customers—including some of the world's most well-known brands—to plan and execute freight intelligently, efficiently, and cost-effectively. Our work includes everything from customer-facing software to the data platform that will power the next era of innovation at Ryder. Baton's mission: enable supply chain on auto",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 10
+    },
+    {
+      "id": "hn-whoishiring:48764209",
+      "title": "Startup hiring roles",
+      "company": "Beautiful.ai",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48764209",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Beautiful.ai | Full-Time | Remote in US & CAN | SaaS B2B Presentation Software | Series B | 16M Funding | AI Industry 1. Account Executive | 140k - 240k USD Base Salary + Uncapped On-Target Commission at 50/50 Split | https://job-boards.greenhouse.io/beautifulai/jobs/4955956007 2. GTM Engineer | $80,000 - $120,000 USD Base Salary | https://job-boards.greenhouse.io/beautifulai/jobs/5055492007",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 10
+    },
+    {
+      "id": "hn-whoishiring:48765532",
+      "title": "Startup hiring roles",
+      "company": "PostHog",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48765532",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "PostHog | Full-Time | Product engineers, Technical CSMs, Technical AEs | REMOTE (all remote) | Hiring GMT-8 to GMT+2 PostHog makes dev tools that help product engineers build successful products. * we have a public handbook (posthog.com/handbook) if you want to learn how we work, pay and more in complete detail. * we are growing through more autonomy and transparency not through process. * we have a ton of scale and a bunch of super interesting technical problems to solve * we're building 20 more products over the next couple of years, so you could end up building one of those * public compensation calculator! see immediately what you'd get paid * we're hiring: product engineers, clickhouse ",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 10
+    },
+    {
+      "id": "hn-whoishiring:48768318",
+      "title": "Startup hiring roles",
+      "company": "airCFO ( https://aircfo.com )",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48768318",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "airCFO ( https://aircfo.com ) | Founding Engineer | Remote, UTC -8 - UTC +2 | Full-time, part-time possible for the right candidate airCFO is an AI-powered accounting & finance services partner to 300+ startups (current/former clients include Anthropic, Replit, Harmonic), and we are building a platform to supercharge our service's capabilities. We're hiring a founding engineer to build the systems behind it: a retrieval/RAG context layer over all our tools, and the internal apps (TypeScript, Node, Python/FastAPI, React, Postgres, Claude + MCP) our teams use daily. We want someone senior who drives coding agents hard but refuses to lose the plot — clean architecture and a real mental model of",
+      "posted": "2026-07-02",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 10
+    },
+    {
+      "id": "hn-whoishiring:48770198",
+      "title": "Startup hiring roles",
+      "company": "Tax Rails",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48770198",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Tax Rails | Ruby on Rails Engineer | Full-Time | REMOTE (UTC−8 to UTC+2) | $85k – $125k + Equity + benefits | https://taxrails.com Tax Rails is building TurboTax for payroll taxes — we simplify the payroll tax processes like e-filing and election filings into clean APIs. We're hiring a senior Rails engineer (4–10 yrs) to own features end-to-end: modeling gnarly tax workflows, document generation, e-file pipelines. Care about correctness — in tax, \"mostly right\" isn't right. No tax background needed. Email griffin [at] taxrails [dot] com with a short note, resume, and something you've built.",
+      "posted": "2026-07-03",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 9
+    },
+    {
+      "id": "hn-whoishiring:48783722",
+      "title": "full stack engineer",
+      "company": "Make Waves",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48783722",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Make Waves | https://makewaves.fm | multiple roles | FULLTIME (4-5 days), 4DWW | ONSITE - HYBRID - REMOTE (NL preferred, EU considered) | Amsterdam, NL We are a DIY distribution and promotion platform for independent artists and labels. In an industry that's notoriously over-complicated and dominated by players who only care about volume, we're building something kinder: a genuinely helpful way to release music and build a following. We already support more than 20,000 users in their music careers. In the Netherlands, we're a leading provider of independent digital music distribution, and we continue to grow steadily on an international scale. We are actively looking for a senior full stack ",
+      "posted": "2026-07-04",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 8
+    },
+    {
+      "id": "hn-whoishiring:48792793",
+      "title": "Full-Stack Engineer",
+      "company": "Acme",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48792793",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Acme | Remote / In-person (flexible) | Full-time | Founding Full-Stack Engineer Acme is building a product. We are an early-stage company at the ground floor — no code yet, no customers yet, just a clear vision and a bias for action. We are looking for a founding engineer who wants to build something from nothing: architect the system, write the first line of code, ship the first version, and grow alongside the company. What You'll Do: - Build the product end-to-end — from database schema and API design to frontend UI and deployment infrastructure - Make architectural decisions — choose the tech stack, set up CI/CD, monitoring, and dev environments - Ship iteratively — get working software i",
+      "posted": "2026-07-05",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 7
+    },
+    {
+      "id": "hn-whoishiring:48805995",
+      "title": "Full stack Engineer",
+      "company": "Estuary",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48805995",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Estuary | US-Based / Remote | Full-time – https://estuary.dev/ Estuary is a VC-backed, post–Series A startup powering right-time data replication and transform — from sub-second CDC replication to terabyte-scale OLAP data flows. We’re open-source, developer-first, and focused on making data movement radically simpler across both our Platform and Applications layers. We’re hiring for: Senior Systems Engineer — Capture & Materializations Design and build high-performance connectors that move data in and out of Estuary in real time. Work across APIs, databases, and streaming systems to ensure correctness, reliability, and scalability. This role is deeply systems-oriented, with a focus on data p",
+      "posted": "2026-07-06",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 6
+    },
+    {
+      "id": "hn-whoishiring:48806181",
+      "title": "software engineer",
+      "company": "Better Stack",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48806181",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Better Stack | https://betterstack.com/ | /^Full-?stack Engineer$/i | Remote (North America & Europe) We are software builders at :heart: CEO is a software engineer, COO is a software engineer, and you guessed it, CTO is an engineer, too. We are engineers, making the tools we always wanted. If you love building amazing software, you're at the right address. We are looking for software engineers who, given enough time, could build Better Stack on their own = looking for full-stack product engineer generalists to help us create high-quality software with exceptional UX, end-to-end. Apply at https://betterstack.com/careers/fullstack-engineer How we operate: https://betterstack.com/careers – htt",
+      "posted": "2026-07-06",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 6
+    },
+    {
+      "id": "hn-whoishiring:48809559",
+      "title": "Software Engineer",
+      "company": "Category Labs",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48809559",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Category Labs | https://www.category.xyz/ | Remote and NYC | Full Time | $200K USD+ Category Labs (formerly known as Monad Labs) is a team of systems engineers and researchers on a mission to design and build at the frontier of decentralized technology. We strive to design and build step-function improvements over existing blockchain solutions. After raising $225M in series A funding, led by Paradigm, we are growing our team. We’re the team behind Monad, a high-performance, EVM-compatible Layer 1 whose public mainnet is now live. We write the core software that runs it: a parallel-execution EVM, a custom state database, and a BFT consensus client, all developed in the open. Senior Software E",
+      "posted": "2026-07-06",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 6
+    },
+    {
+      "id": "hn-whoishiring:48811437",
+      "title": "Startup hiring roles",
+      "company": "Hive (S14) (www.hive.co)",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48811437",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Hive (S14) (www.hive.co) | Product & Engineering roles | Remote within Canada & US | Full-time We power marketing for 1,500+ live event brands across North America — festivals, venues, promoters, tours. 40M+ emails and SMS a month, billions of customer data points, real-time integrations with Ticketmaster, Eventbrite, Shopify, and 20+ others. We’re hiring across a few roles: Head of Product (PM, Design & PMM Leadership) Lead Product, Design, and Product Marketing as one customer-obsessed team. Build the operating rhythms, roadmap process, and feedback loops that turn strategy into shipped product. https://jobs.ashbyhq.com/hive.co/44a011c9-ba49-4b80-8b75-909... ... Senior Product Software Dev",
+      "posted": "2026-07-06",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 6
+    },
+    {
+      "id": "hn-whoishiring:48818190",
+      "title": "Startup hiring roles",
+      "company": "Assura Protect",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48818190",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "Assura Protect | Azure Data DevOps Engineer | London, UK | Remote | £60,000 - 95,669 | Full-Time Tech used: AWS, Azure, Big Data, Bash, CI/CD, Hadoop, Hive, Informatica We are seeking a highly skilled Azure Data / DevOps Engineer to join our dynamic team. In this role, we work on large-scale data projects within the Azure environment, focusing on cloud-based data solutions that deliver optimal performance and security. We offer an engaging environment where innovation meets technical excellence, with the opportunity to advance expertise in cloud-based data engineering and DevOps practices within a collaborative team setting. More details and option to apply: https://devitjobs.uk/jobs/Assura-",
+      "posted": "2026-07-07",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 5
+    },
+    {
+      "id": "hn-whoishiring:48822697",
+      "title": "Startup hiring roles",
+      "company": "LiveKit",
+      "location": "India / Remote",
+      "url": "https://news.ycombinator.com/item?id=48822697",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "LiveKit| http://livekit.io/ | VoiceAI | webRTC | Remote | Full Time LiveKit is building the infrastructure layer for the voice-driven era of computing. Our platform gives developers everything they need to build, test, deploy, scale, and observe agents in production. Hiring: &gt;&gt; Staff Developer Advocate - Community & Events: https://jobs.ashbyhq.com/livekit/8ce9b064-e20b-4c71-8c53-385... &gt;&gt; Staff Security Engineer: https://jobs.ashbyhq.com/livekit/efc06ff8-37c4-473e-8de8-bbb... &gt;&gt; Forward Deployed Engineer (Remote, NYC): https://jobs.ashbyhq.com/livekit/b889ef16-4d5d-4b71-b0a9-682... &gt;&gt; Forward Deployed Engineer (Remote, India): https://jobs.ashbyhq.com/livekit/2702511",
+      "posted": "2026-07-07",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 5
+    },
+    {
+      "id": "hn-whoishiring:48837183",
+      "title": "Startup hiring roles",
+      "company": "IVPN",
+      "location": "Remote Worldwide",
+      "url": "https://news.ycombinator.com/item?id=48837183",
+      "source": "HNWhoIsHiring",
+      "query": "Ask HN: Who is hiring? (July 2026)",
+      "description": "IVPN | Infrastructure Engineer / Sysadmin | Remote (UTC-1 to UTC+3 only) | Full-time | https://www.ivpn.net We are a privacy-focused B2C VPN, running since 2010, independently audited every year (#8 in progress this month), well-regarded in the privacy community. Alongside the VPN we run additional services: modDNS, Mailx and Portmaster. You'll partner with our senior infrastructure engineer and own day-to-day infra for IVPN and modDNS: rolling out a new immutable, diskless, bare-metal VPN gateway fleet, improving DNS routing, and automating whatever you can. Fully remote, high autonomy: maximum freedom, minimum meetings. Looking for: - 3+ yrs managing production Linux, including bare-metal ",
+      "posted": "2026-07-08",
+      "score": 37,
+      "reasons": [
+        "india-location+25",
+        "fresh-14d+12"
+      ],
+      "ageDays": 4
+    }
+  ]
+}

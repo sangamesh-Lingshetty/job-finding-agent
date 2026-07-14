@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-07-08T18:25:45.069Z",
+  "generatedAt": "2026-07-14T17:19:13.355Z",
   "sourceFile": "D:\\job hunting agent\\data\\company-seeds\\startup-leads.txt",
   "summary": {
     "total": 150,
     "byDecision": {
       "find_ats_now": 12,
-      "verify_jobs_now": 24,
-      "already_live_radar": 9,
-      "review_careers_page": 87,
-      "hold_low_signal": 18
+      "verify_jobs_now": 27,
+      "already_live_radar": 16,
+      "review_careers_page": 79,
+      "hold_low_signal": 16
     },
     "byExistingStatus": {
-      "new_lead": 35,
-      "candidate": 91,
-      "watch": 15,
-      "keep_watch": 9
+      "new_lead": 32,
+      "candidate": 83,
+      "watch": 19,
+      "keep_watch": 16
     }
   },
   "nextVerifierQueue": [
@@ -449,6 +449,96 @@
       ]
     },
     {
+      "company": "Jupiter",
+      "score": 101,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "fintech"
+      ],
+      "url": "https://jupiter.money/careers/",
+      "existingStatus": "watch",
+      "atsType": "keka",
+      "atsSlug": "jupiter.keka.com|b5279857-cf81-4dde-a215-fc48957ee2b5|default",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "fintech+9",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:keka+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Locus",
+      "score": 95,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-product-expansion",
+        "logistics"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "logistics-saas"
+      ],
+      "url": "https://locus.sh/careers/",
+      "existingStatus": "watch",
+      "atsType": "freshteam",
+      "atsSlug": "locus",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "logistics+4",
+        "india+24",
+        "bengaluru+16",
+        "logistics-saas+3",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:freshteam+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Ninjacart",
+      "score": 95,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-product-expansion",
+        "agritech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "agritech"
+      ],
+      "url": "https://www.ninjacart.com/careers/",
+      "existingStatus": "watch",
+      "atsType": "freshteam",
+      "atsSlug": "ninjacart",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "agritech+4",
+        "india+24",
+        "bengaluru+16",
+        "agritech+3",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:freshteam+16",
+        "watchlist+8"
+      ]
+    },
+    {
       "company": "Open Financial Technologies",
       "score": 93,
       "decision": "verify_jobs_now",
@@ -505,6 +595,36 @@
         "url+12",
         "known-careers-url+8",
         "known-ats:keka+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Sourcegraph",
+      "score": 91,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "global-remote-leads",
+        "devtools"
+      ],
+      "signals": [
+        "remote-friendly",
+        "devtools",
+        "ai"
+      ],
+      "url": "https://sourcegraph.com/jobs",
+      "existingStatus": "watch",
+      "atsType": "greenhouse",
+      "atsSlug": "sourcegraph91",
+      "notes": "verify India eligibility and fresh engineering roles",
+      "reasons": [
+        "global-remote-leads+4",
+        "devtools+4",
+        "remote-friendly+14",
+        "devtools+12",
+        "ai+13",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:greenhouse+16",
         "watchlist+8"
       ]
     },
@@ -629,122 +749,6 @@
         "url+12",
         "known-careers-url+8",
         "known-ats:ashby+16"
-      ]
-    },
-    {
-      "company": "Khatabook",
-      "score": 85,
-      "decision": "verify_jobs_now",
-      "sources": [
-        "india-product-expansion",
-        "fintech"
-      ],
-      "signals": [
-        "india",
-        "bengaluru",
-        "fintech"
-      ],
-      "url": "https://khatabook.com/careers/",
-      "existingStatus": "candidate",
-      "atsType": "greenhouse",
-      "atsSlug": "khatabook",
-      "notes": "verify fresh India roles",
-      "reasons": [
-        "india-product-expansion+4",
-        "fintech+4",
-        "india+24",
-        "bengaluru+16",
-        "fintech+9",
-        "url+12",
-        "known-ats:greenhouse+16"
-      ]
-    },
-    {
-      "company": "Sourcegraph",
-      "score": 83,
-      "decision": "verify_jobs_now",
-      "sources": [
-        "global-remote-leads",
-        "devtools"
-      ],
-      "signals": [
-        "remote-friendly",
-        "devtools",
-        "ai"
-      ],
-      "url": "https://sourcegraph.com/jobs",
-      "existingStatus": "candidate",
-      "atsType": "greenhouse",
-      "atsSlug": "sourcegraph91",
-      "notes": "verify India eligibility and fresh engineering roles",
-      "reasons": [
-        "global-remote-leads+4",
-        "devtools+4",
-        "remote-friendly+14",
-        "devtools+12",
-        "ai+13",
-        "url+12",
-        "known-careers-url+8",
-        "known-ats:greenhouse+16"
-      ]
-    },
-    {
-      "company": "LangChain",
-      "score": 83,
-      "decision": "verify_jobs_now",
-      "sources": [
-        "global-remote-leads",
-        "ai"
-      ],
-      "signals": [
-        "remote-friendly",
-        "ai",
-        "devtools"
-      ],
-      "url": "https://www.langchain.com/careers",
-      "existingStatus": "candidate",
-      "atsType": "ashby",
-      "atsSlug": "langchain",
-      "notes": "verify India eligibility and fresh engineering roles",
-      "reasons": [
-        "global-remote-leads+4",
-        "ai+4",
-        "remote-friendly+14",
-        "ai+13",
-        "devtools+12",
-        "url+12",
-        "known-careers-url+8",
-        "known-ats:ashby+16"
-      ]
-    },
-    {
-      "company": "1Password",
-      "score": 82,
-      "decision": "verify_jobs_now",
-      "sources": [
-        "global-remote-leads",
-        "security"
-      ],
-      "signals": [
-        "remote-friendly",
-        "security",
-        "saas"
-      ],
-      "url": "https://1password.com/careers",
-      "existingStatus": "watch",
-      "atsType": "ashby",
-      "atsSlug": "1password",
-      "notes": "verify India eligibility and fresh engineering roles",
-      "reasons": [
-        "global-remote-leads+4",
-        "security+4",
-        "remote-friendly+14",
-        "security+7",
-        "saas+9",
-        "url+12",
-        "known-careers-url+8",
-        "known-ats:ashby+16",
-        "watchlist+8"
       ]
     }
   ],
@@ -1180,6 +1184,96 @@
       ]
     },
     {
+      "company": "Jupiter",
+      "score": 101,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-product-expansion",
+        "fintech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "fintech"
+      ],
+      "url": "https://jupiter.money/careers/",
+      "existingStatus": "watch",
+      "atsType": "keka",
+      "atsSlug": "jupiter.keka.com|b5279857-cf81-4dde-a215-fc48957ee2b5|default",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "fintech+4",
+        "india+24",
+        "bengaluru+16",
+        "fintech+9",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:keka+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Locus",
+      "score": 95,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-product-expansion",
+        "logistics"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "logistics-saas"
+      ],
+      "url": "https://locus.sh/careers/",
+      "existingStatus": "watch",
+      "atsType": "freshteam",
+      "atsSlug": "locus",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "logistics+4",
+        "india+24",
+        "bengaluru+16",
+        "logistics-saas+3",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:freshteam+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Ninjacart",
+      "score": 95,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "india-product-expansion",
+        "agritech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "agritech"
+      ],
+      "url": "https://www.ninjacart.com/careers/",
+      "existingStatus": "watch",
+      "atsType": "freshteam",
+      "atsSlug": "ninjacart",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "agritech+4",
+        "india+24",
+        "bengaluru+16",
+        "agritech+3",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:freshteam+16",
+        "watchlist+8"
+      ]
+    },
+    {
       "company": "Open Financial Technologies",
       "score": 93,
       "decision": "verify_jobs_now",
@@ -1236,6 +1330,36 @@
         "url+12",
         "known-careers-url+8",
         "known-ats:keka+16",
+        "watchlist+8"
+      ]
+    },
+    {
+      "company": "Sourcegraph",
+      "score": 91,
+      "decision": "verify_jobs_now",
+      "sources": [
+        "global-remote-leads",
+        "devtools"
+      ],
+      "signals": [
+        "remote-friendly",
+        "devtools",
+        "ai"
+      ],
+      "url": "https://sourcegraph.com/jobs",
+      "existingStatus": "watch",
+      "atsType": "greenhouse",
+      "atsSlug": "sourcegraph91",
+      "notes": "verify India eligibility and fresh engineering roles",
+      "reasons": [
+        "global-remote-leads+4",
+        "devtools+4",
+        "remote-friendly+14",
+        "devtools+12",
+        "ai+13",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:greenhouse+16",
         "watchlist+8"
       ]
     },
@@ -1387,35 +1511,6 @@
         "bengaluru+16",
         "fintech+9",
         "url+12",
-        "known-ats:greenhouse+16"
-      ]
-    },
-    {
-      "company": "Sourcegraph",
-      "score": 83,
-      "decision": "verify_jobs_now",
-      "sources": [
-        "global-remote-leads",
-        "devtools"
-      ],
-      "signals": [
-        "remote-friendly",
-        "devtools",
-        "ai"
-      ],
-      "url": "https://sourcegraph.com/jobs",
-      "existingStatus": "candidate",
-      "atsType": "greenhouse",
-      "atsSlug": "sourcegraph91",
-      "notes": "verify India eligibility and fresh engineering roles",
-      "reasons": [
-        "global-remote-leads+4",
-        "devtools+4",
-        "remote-friendly+14",
-        "devtools+12",
-        "ai+13",
-        "url+12",
-        "known-careers-url+8",
         "known-ats:greenhouse+16"
       ]
     },
@@ -1961,6 +2056,38 @@
       ]
     },
     {
+      "company": "Glance",
+      "score": 120,
+      "decision": "already_live_radar",
+      "sources": [
+        "india-product-expansion",
+        "consumer"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "consumer",
+        "ai"
+      ],
+      "url": "https://glance.com/careers",
+      "existingStatus": "keep_watch",
+      "atsType": "greenhouse",
+      "atsSlug": "glance",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "consumer+4",
+        "india+24",
+        "bengaluru+16",
+        "consumer+3",
+        "ai+13",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:greenhouse+16",
+        "already-approved+20"
+      ]
+    },
+    {
       "company": "Signzy",
       "score": 110,
       "decision": "already_live_radar",
@@ -1987,6 +2114,126 @@
         "url+12",
         "known-careers-url+8",
         "known-ats:keka+16",
+        "already-approved+20"
+      ]
+    },
+    {
+      "company": "CloudSEK",
+      "score": 108,
+      "decision": "already_live_radar",
+      "sources": [
+        "india-startup-expansion",
+        "security"
+      ],
+      "signals": [
+        "india",
+        "security",
+        "ai"
+      ],
+      "url": "https://www.cloudsek.com/careers",
+      "existingStatus": "keep_watch",
+      "atsType": "greenhouse",
+      "atsSlug": "cloudsek",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-startup-expansion+4",
+        "security+4",
+        "india+24",
+        "security+7",
+        "ai+13",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:greenhouse+16",
+        "already-approved+20"
+      ]
+    },
+    {
+      "company": "WebEngage",
+      "score": 107,
+      "decision": "already_live_radar",
+      "sources": [
+        "india-product-expansion",
+        "saas"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "marketing-tech"
+      ],
+      "url": "https://webengage.com/careers/",
+      "existingStatus": "keep_watch",
+      "atsType": "keka",
+      "atsSlug": "webklipper.keka.com|db770a22-93d1-46f6-af73-c35e960ea796|default",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "saas+4",
+        "india+24",
+        "bengaluru+16",
+        "marketing-tech+3",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:keka+16",
+        "already-approved+20"
+      ]
+    },
+    {
+      "company": "Teachmint",
+      "score": 107,
+      "decision": "already_live_radar",
+      "sources": [
+        "india-product-expansion",
+        "edtech"
+      ],
+      "signals": [
+        "india",
+        "bengaluru",
+        "edtech"
+      ],
+      "url": "https://www.teachmint.com/careers/",
+      "existingStatus": "keep_watch",
+      "atsType": "keka",
+      "atsSlug": "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "edtech+4",
+        "india+24",
+        "bengaluru+16",
+        "edtech+3",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:keka+16",
+        "already-approved+20"
+      ]
+    },
+    {
+      "company": "Nanonets",
+      "score": 104,
+      "decision": "already_live_radar",
+      "sources": [
+        "india-product-expansion",
+        "ai"
+      ],
+      "signals": [
+        "india",
+        "ai",
+        "automation"
+      ],
+      "url": "https://nanonets.com/careers",
+      "existingStatus": "keep_watch",
+      "atsType": "greenhouse",
+      "atsSlug": "nanonets",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "ai+4",
+        "india+24",
+        "ai+13",
+        "automation+3",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:greenhouse+16",
         "already-approved+20"
       ]
     },
@@ -2049,6 +2296,36 @@
       ]
     },
     {
+      "company": "GoKwik",
+      "score": 100,
+      "decision": "already_live_radar",
+      "sources": [
+        "india-product-expansion",
+        "ecommerce"
+      ],
+      "signals": [
+        "india",
+        "fintech",
+        "ecommerce"
+      ],
+      "url": "https://www.gokwik.co/careers",
+      "existingStatus": "keep_watch",
+      "atsType": "keka",
+      "atsSlug": "gokwik.keka.com|19d678f6-8b79-4532-a5f0-d57b593a822e|default",
+      "notes": "verify fresh India roles",
+      "reasons": [
+        "india-product-expansion+4",
+        "ecommerce+4",
+        "india+24",
+        "fintech+9",
+        "ecommerce+3",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:keka+16",
+        "already-approved+20"
+      ]
+    },
+    {
       "company": "Loop Health",
       "score": 99,
       "decision": "already_live_radar",
@@ -2075,6 +2352,36 @@
         "url+12",
         "known-careers-url+8",
         "known-ats:keka+16",
+        "already-approved+20"
+      ]
+    },
+    {
+      "company": "ClickHouse",
+      "score": 93,
+      "decision": "already_live_radar",
+      "sources": [
+        "global-remote-leads",
+        "devtools"
+      ],
+      "signals": [
+        "remote-friendly",
+        "devtools",
+        "data"
+      ],
+      "url": "https://clickhouse.com/company/careers",
+      "existingStatus": "keep_watch",
+      "atsType": "greenhouse",
+      "atsSlug": "clickhouse",
+      "notes": "verify India eligibility and fresh engineering roles",
+      "reasons": [
+        "global-remote-leads+4",
+        "devtools+4",
+        "remote-friendly+14",
+        "devtools+12",
+        "data+3",
+        "url+12",
+        "known-careers-url+8",
+        "known-ats:greenhouse+16",
         "already-approved+20"
       ]
     },
@@ -2463,34 +2770,6 @@
       ]
     },
     {
-      "company": "Jupiter",
-      "score": 77,
-      "decision": "review_careers_page",
-      "sources": [
-        "india-product-expansion",
-        "fintech"
-      ],
-      "signals": [
-        "india",
-        "bengaluru",
-        "fintech"
-      ],
-      "url": "https://jupiter.money/careers/",
-      "existingStatus": "candidate",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "verify fresh India roles",
-      "reasons": [
-        "india-product-expansion+4",
-        "fintech+4",
-        "india+24",
-        "bengaluru+16",
-        "fintech+9",
-        "url+12",
-        "known-careers-url+8"
-      ]
-    },
-    {
       "company": "Fi Money",
       "score": 77,
       "decision": "review_careers_page",
@@ -2628,35 +2907,6 @@
         "startup+8",
         "url+12",
         "known-careers-url+8"
-      ]
-    },
-    {
-      "company": "Glance",
-      "score": 76,
-      "decision": "review_careers_page",
-      "sources": [
-        "india-product-expansion",
-        "consumer"
-      ],
-      "signals": [
-        "india",
-        "bengaluru",
-        "consumer",
-        "ai"
-      ],
-      "url": "https://glance.com/careers",
-      "existingStatus": "new_lead",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "verify fresh India roles",
-      "reasons": [
-        "india-product-expansion+4",
-        "consumer+4",
-        "india+24",
-        "bengaluru+16",
-        "consumer+3",
-        "ai+13",
-        "url+12"
       ]
     },
     {
@@ -2865,34 +3115,6 @@
       ]
     },
     {
-      "company": "CloudSEK",
-      "score": 72,
-      "decision": "review_careers_page",
-      "sources": [
-        "india-startup-expansion",
-        "security"
-      ],
-      "signals": [
-        "india",
-        "security",
-        "ai"
-      ],
-      "url": "https://www.cloudsek.com/careers",
-      "existingStatus": "candidate",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "verify fresh India roles",
-      "reasons": [
-        "india-startup-expansion+4",
-        "security+4",
-        "india+24",
-        "security+7",
-        "ai+13",
-        "url+12",
-        "known-careers-url+8"
-      ]
-    },
-    {
       "company": "Toddle",
       "score": 72,
       "decision": "review_careers_page",
@@ -2976,34 +3198,6 @@
       ]
     },
     {
-      "company": "WebEngage",
-      "score": 71,
-      "decision": "review_careers_page",
-      "sources": [
-        "india-product-expansion",
-        "saas"
-      ],
-      "signals": [
-        "india",
-        "bengaluru",
-        "marketing-tech"
-      ],
-      "url": "https://webengage.com/careers/",
-      "existingStatus": "candidate",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "verify fresh India roles",
-      "reasons": [
-        "india-product-expansion+4",
-        "saas+4",
-        "india+24",
-        "bengaluru+16",
-        "marketing-tech+3",
-        "url+12",
-        "known-careers-url+8"
-      ]
-    },
-    {
       "company": "LeadSquared",
       "score": 71,
       "decision": "review_careers_page",
@@ -3055,34 +3249,6 @@
         "india+24",
         "bengaluru+16",
         "communications+3",
-        "url+12",
-        "known-careers-url+8"
-      ]
-    },
-    {
-      "company": "Locus",
-      "score": 71,
-      "decision": "review_careers_page",
-      "sources": [
-        "india-product-expansion",
-        "logistics"
-      ],
-      "signals": [
-        "india",
-        "bengaluru",
-        "logistics-saas"
-      ],
-      "url": "https://locus.sh/careers/",
-      "existingStatus": "candidate",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "verify fresh India roles",
-      "reasons": [
-        "india-product-expansion+4",
-        "logistics+4",
-        "india+24",
-        "bengaluru+16",
-        "logistics-saas+3",
         "url+12",
         "known-careers-url+8"
       ]
@@ -3228,34 +3394,6 @@
       ]
     },
     {
-      "company": "Teachmint",
-      "score": 71,
-      "decision": "review_careers_page",
-      "sources": [
-        "india-product-expansion",
-        "edtech"
-      ],
-      "signals": [
-        "india",
-        "bengaluru",
-        "edtech"
-      ],
-      "url": "https://www.teachmint.com/careers/",
-      "existingStatus": "candidate",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "verify fresh India roles",
-      "reasons": [
-        "india-product-expansion+4",
-        "edtech+4",
-        "india+24",
-        "bengaluru+16",
-        "edtech+3",
-        "url+12",
-        "known-careers-url+8"
-      ]
-    },
-    {
       "company": "Newton School",
       "score": 71,
       "decision": "review_careers_page",
@@ -3279,34 +3417,6 @@
         "india+24",
         "bengaluru+16",
         "edtech+3",
-        "url+12",
-        "known-careers-url+8"
-      ]
-    },
-    {
-      "company": "Ninjacart",
-      "score": 71,
-      "decision": "review_careers_page",
-      "sources": [
-        "india-product-expansion",
-        "agritech"
-      ],
-      "signals": [
-        "india",
-        "bengaluru",
-        "agritech"
-      ],
-      "url": "https://www.ninjacart.com/careers/",
-      "existingStatus": "candidate",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "verify fresh India roles",
-      "reasons": [
-        "india-product-expansion+4",
-        "agritech+4",
-        "india+24",
-        "bengaluru+16",
-        "agritech+3",
         "url+12",
         "known-careers-url+8"
       ]
@@ -4469,33 +4579,6 @@
       ]
     },
     {
-      "company": "Nanonets",
-      "score": 60,
-      "decision": "review_careers_page",
-      "sources": [
-        "india-product-expansion",
-        "ai"
-      ],
-      "signals": [
-        "india",
-        "ai",
-        "automation"
-      ],
-      "url": "https://nanonets.com/careers",
-      "existingStatus": "new_lead",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "verify fresh India roles",
-      "reasons": [
-        "india-product-expansion+4",
-        "ai+4",
-        "india+24",
-        "ai+13",
-        "automation+3",
-        "url+12"
-      ]
-    },
-    {
       "company": "Truewind",
       "score": 58,
       "decision": "hold_low_signal",
@@ -4717,34 +4800,6 @@
       ]
     },
     {
-      "company": "ClickHouse",
-      "score": 57,
-      "decision": "hold_low_signal",
-      "sources": [
-        "global-remote-leads",
-        "devtools"
-      ],
-      "signals": [
-        "remote-friendly",
-        "devtools",
-        "data"
-      ],
-      "url": "https://clickhouse.com/company/careers",
-      "existingStatus": "candidate",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "verify India eligibility and fresh engineering roles",
-      "reasons": [
-        "global-remote-leads+4",
-        "devtools+4",
-        "remote-friendly+14",
-        "devtools+12",
-        "data+3",
-        "url+12",
-        "known-careers-url+8"
-      ]
-    },
-    {
       "company": "Neon",
       "score": 57,
       "decision": "hold_low_signal",
@@ -4854,33 +4909,6 @@
         "data+3",
         "url+12",
         "known-careers-url+8"
-      ]
-    },
-    {
-      "company": "GoKwik",
-      "score": 56,
-      "decision": "hold_low_signal",
-      "sources": [
-        "india-product-expansion",
-        "ecommerce"
-      ],
-      "signals": [
-        "india",
-        "fintech",
-        "ecommerce"
-      ],
-      "url": "https://www.gokwik.co/careers",
-      "existingStatus": "new_lead",
-      "atsType": "unknown",
-      "atsSlug": "",
-      "notes": "verify fresh India roles",
-      "reasons": [
-        "india-product-expansion+4",
-        "ecommerce+4",
-        "india+24",
-        "fintech+9",
-        "ecommerce+3",
-        "url+12"
       ]
     },
     {

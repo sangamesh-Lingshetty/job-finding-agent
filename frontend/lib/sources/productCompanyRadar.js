@@ -4,6 +4,7 @@ const {
   normalizeTerm,
   safeText,
 } = require("../jobEngine");
+const { parseStringPromise } = require("xml2js");
 
 const RADAR_FETCH_TIMEOUT = Number(process.env.RADAR_FETCH_TIMEOUT || CONFIG.FETCH_TIMEOUT);
 
@@ -178,11 +179,11 @@ const COMPANY_REGISTRY_DECISIONS = {
   GoKwik: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Teachmint: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   CloudSEK: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
-  Nanonets: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Nanonets: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Jupiter: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   ClickHouse: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Point72: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
-  Canonical: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
+  Canonical: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Dropbox: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
   Weave: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
 };
@@ -540,6 +541,87 @@ function normalizeSmartRecruitersJob(company, job) {
     india_hiring_verified: company.indiaHiring === "verified",
     description: safeText(job.jobAd?.sections?.jobDescription?.text || job.department?.label || "", 1800),
     posted: (job.releasedDate || job.createdOn || "").slice(0, 10),
+  };
+}
+
+function firstXmlValue(value) {
+  if (Array.isArray(value)) return firstXmlValue(value[0]);
+  if (value && typeof value === "object") {
+    if ("_" in value) return safeText(value._);
+    if ("$text" in value) return safeText(value.$text);
+  }
+  return safeText(value);
+}
+
+function collectXmlText(value, output = []) {
+  if (Array.isArray(value)) {
+    for (const item of value) collectXmlText(item, output);
+    return output;
+  }
+
+  if (!value || typeof value !== "object") {
+    const text = safeText(value);
+    if (text) output.push(text);
+    return output;
+  }
+
+  for (const entry of Object.values(value)) {
+    collectXmlText(entry, output);
+  }
+  return output;
+}
+
+function parsePersonioSlug(atsSlug = "") {
+  const raw = safeText(atsSlug).replace(/\/$/, "");
+  if (!raw) return null;
+
+  try {
+    const url = raw.startsWith("http") ? new URL(raw) : new URL(`https://${raw}`);
+    const host = url.host;
+    if (!host.endsWith(".jobs.personio.de")) return null;
+    return {
+      host,
+      xmlUrl: `https://${host}/xml`,
+      careersUrl: `https://${host}`,
+    };
+  } catch (_) {
+    const slug = raw.replace(/\.jobs\.personio\.de$/i, "");
+    if (!slug) return null;
+    return {
+      host: `${slug}.jobs.personio.de`,
+      xmlUrl: `https://${slug}.jobs.personio.de/xml`,
+      careersUrl: `https://${slug}.jobs.personio.de`,
+    };
+  }
+}
+
+function normalizePersonioJob(company, job) {
+  const board = parsePersonioSlug(company.atsSlug);
+  const id = firstXmlValue(job.id) || firstXmlValue(job.recruitingCategory) || firstXmlValue(job.name);
+  const office = firstXmlValue(job.office);
+  const location = [
+    office,
+    firstXmlValue(job.subcompany),
+    firstXmlValue(job.department),
+  ].filter(Boolean).join(", ");
+  const description = collectXmlText(job.jobDescriptions || job.description || job)
+    .filter(Boolean)
+    .join(" ");
+
+  return {
+    id: `radar-personio-${board?.host || company.name}-${id}`,
+    title: firstXmlValue(job.name || job.title),
+    company: company.name,
+    location: safeText(location || "Remote"),
+    salary: "",
+    url: firstXmlValue(job.recruitingUrl || job.url) || board?.careersUrl || company.careersUrl,
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText(description, 2400),
+    posted: firstXmlValue(job.createdAt || job.created_at || job.publishedAt || job.updatedAt).slice(0, 10),
   };
 }
 
@@ -975,6 +1057,28 @@ async function fetchCompanyJobs(company) {
     const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
     const postings = Array.isArray(data) ? data : data.content || data.postings || [];
     return postings.map((job) => normalizeSmartRecruitersJob(company, job));
+  }
+
+  if (company.atsType === "personio") {
+    const board = parsePersonioSlug(company.atsSlug);
+    if (!board) return [];
+    const res = await fetchWithTimeout(board.xmlUrl, {
+      headers: { Accept: "application/xml,text/xml;q=0.9,*/*;q=0.8" },
+    });
+    if (!res.ok) return [];
+    const xml = await res.text();
+    const data = await parseStringPromise(xml, {
+      explicitArray: true,
+      trim: true,
+      mergeAttrs: false,
+    });
+    const positions =
+      data?.["workzag-jobs"]?.position ||
+      data?.workzagJobs?.position ||
+      data?.positions?.position ||
+      data?.jobs?.job ||
+      [];
+    return positions.map((job) => normalizePersonioJob(company, job));
   }
 
   if (company.atsType === "keka") {

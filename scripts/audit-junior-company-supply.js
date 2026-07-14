@@ -30,6 +30,16 @@ const OUTPUT_PATH =
 const COMPANY_LIMIT = Number(process.env.COMPANY_LIMIT || 80);
 const COMPANY_OFFSET = Number(process.env.COMPANY_OFFSET || 0);
 const COMPANY_SOURCE = process.env.JUNIOR_SUPPLY_SOURCE || "watchlist";
+const REGISTRY_STATUSES = new Set(
+  String(process.env.JUNIOR_SUPPLY_REGISTRY_STATUSES || "")
+    .split(",")
+    .map((status) => status.trim())
+    .filter(Boolean),
+);
+const ATS_REPORT_FILES = String(process.env.JUNIOR_SUPPLY_ATS_REPORT_FILES || "")
+  .split(",")
+  .map((fileName) => fileName.trim())
+  .filter(Boolean);
 const INCLUDE_WATCH =
   process.env.JUNIOR_SUPPLY_INCLUDE_WATCH !== "0" &&
   process.env.JUNIOR_SUPPLY_APPROVED_ONLY !== "1";
@@ -147,6 +157,10 @@ function shouldAuditCompany(company) {
     return false;
   }
 
+  if (REGISTRY_STATUSES.size && !REGISTRY_STATUSES.has(company.registryStatus)) {
+    return false;
+  }
+
   if (isApprovedRegistryCompany(company)) return true;
   if (!INCLUDE_WATCH) return false;
 
@@ -188,22 +202,50 @@ function loadVerifiedAtsReportCompanies() {
   const companies = [];
   const seen = new Set();
 
-  const startupSummary = readJsonFile(path.join(reportDir, "startup-ats-verification-summary.json"));
-  for (const row of startupSummary?.verifiedAts || []) {
-    addReportCompany(companies, seen, {
-      name: row.company,
-      atsType: row.atsType,
-      atsSlug: row.atsSlug,
-      careersUrl: row.careersUrl || "",
-      verificationJobs: row.jobs || 0,
-      verificationReportFile: row.reportFile || "",
-    });
+  const reportFiles = ATS_REPORT_FILES.length
+    ? ATS_REPORT_FILES
+    : fs.existsSync(reportDir)
+      ? fs.readdirSync(reportDir)
+      : [];
+
+  const shouldRead = (fileName, pattern) =>
+    pattern.test(fileName) && (!ATS_REPORT_FILES.length || ATS_REPORT_FILES.includes(fileName));
+
+  if (!ATS_REPORT_FILES.length || ATS_REPORT_FILES.includes("startup-ats-verification-summary.json")) {
+    const startupSummary = readJsonFile(path.join(reportDir, "startup-ats-verification-summary.json"));
+    for (const row of startupSummary?.verifiedAts || []) {
+      addReportCompany(companies, seen, {
+        name: row.company,
+        atsType: row.atsType,
+        atsSlug: row.atsSlug,
+        careersUrl: row.careersUrl || "",
+        verificationJobs: row.jobs || 0,
+        verificationReportFile: row.reportFile || "",
+      });
+    }
   }
 
   if (!fs.existsSync(reportDir)) return companies;
 
-  for (const fileName of fs.readdirSync(reportDir)) {
-    if (!/^junior-source-ats-startup-.*\.json$/i.test(fileName)) continue;
+  for (const fileName of reportFiles) {
+    if (!shouldRead(fileName, /^junior-source-ats-startup-.*\.json$/i)) continue;
+    const report = readJsonFile(path.join(reportDir, fileName));
+    for (const row of report?.results || []) {
+      const best = (row.candidates || []).find((candidate) => candidate.works && candidate.jobs > 0);
+      if (!best) continue;
+      addReportCompany(companies, seen, {
+        name: row.company?.name,
+        atsType: best.atsType,
+        atsSlug: best.atsSlug,
+        careersUrl: row.company?.careersUrl || "",
+        verificationJobs: best.jobs || 0,
+        verificationReportFile: fileName,
+      });
+    }
+  }
+
+  for (const fileName of reportFiles) {
+    if (!shouldRead(fileName, /^phase6-ats-startup(?:[-_]priority|[-_]leads).*\.json$/i)) continue;
     const report = readJsonFile(path.join(reportDir, fileName));
     for (const row of report?.results || []) {
       const best = (row.candidates || []).find((candidate) => candidate.works && candidate.jobs > 0);

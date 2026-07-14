@@ -11,7 +11,7 @@ const REPORT_PATH =
 const QUERY_LIMIT = Number(process.env.JUNIOR_LEADS_QUERY_LIMIT || 12);
 const RESULT_LIMIT = Number(process.env.JUNIOR_LEADS_RESULT_LIMIT || 50);
 const FETCH_TIMEOUT = Number(process.env.JUNIOR_LEADS_FETCH_TIMEOUT || CONFIG.FETCH_TIMEOUT || 25000);
-const CHANNELS = (process.env.JUNIOR_LEADS_CHANNELS || "adzunaIndia,jooble")
+const CHANNELS = (process.env.JUNIOR_LEADS_CHANNELS || "adzunaIndia,jooble,ycIndia,workAtStartupJson,hnWhoIsHiring")
   .split(",")
   .map((channel) => channel.trim())
   .filter(Boolean);
@@ -120,6 +120,17 @@ const SENIOR_TITLE_TERMS = [
   "sde 3",
   "engineer iii",
   "software engineer iii",
+  "5+ years",
+  "6+ years",
+  "7+ years",
+  "8+ years",
+];
+
+const RESTRICTED_ELIGIBILITY_TERMS = [
+  "us citizen/visa only",
+  "us citizen",
+  "u.s. citizen",
+  "authorized to work in the us",
 ];
 
 const INDIA_TERMS = [
@@ -135,6 +146,121 @@ const INDIA_TERMS = [
   "gurgaon",
   "gurugram",
   "remote",
+  "worldwide",
+  "global",
+];
+
+const GLOBAL_REMOTE_ALLOW_TERMS = [
+  "worldwide",
+  "anywhere",
+  "global",
+  "work from anywhere",
+  "remote - anywhere",
+  "remote anywhere",
+  "international",
+  "apac",
+  "asia",
+  "india",
+  "no restriction",
+  "no restrictions",
+  "not restricted",
+  "remote",
+];
+
+const GLOBAL_REMOTE_REJECT_TERMS = [
+  "united states only",
+  "us only",
+  "u.s. only",
+  "usa only",
+  "canada only",
+  "uk only",
+  "united kingdom only",
+  "europe only",
+  "eu only",
+  "australia only",
+  "new zealand only",
+  "latin america only",
+  "latam only",
+  "philippines only",
+  "mexico only",
+  "brazil only",
+  "germany only",
+  "france only",
+  "spain only",
+  "portugal only",
+  "netherlands only",
+  "poland only",
+  "colombia only",
+  "must be located in the united states",
+  "must be based in the united states",
+  "must be authorized to work in the united states",
+  "must be authorized to work in the us",
+  "requires us work authorization",
+  "visa sponsorship is not available",
+  "we cannot sponsor visas",
+];
+
+const GLOBAL_REMOTE_COUNTRY_REJECT_RE = /\b(united states|usa|u\.s\.|us|canada|united kingdom|uk|europe|eu|australia|new zealand|latin america|latam|philippines|mexico|brazil|germany|france|spain|portugal|netherlands|poland|colombia)\b/i;
+
+const INDIA_OR_OPEN_LOCATION_RE =
+  /\b(india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|noida|gurgaon|gurugram|worldwide|anywhere|global|international|apac|asia)\b/i;
+
+const PRODUCT_LANE_TERMS = [
+  "software",
+  "developer",
+  "engineer",
+  "frontend",
+  "backend",
+  "full stack",
+  "fullstack",
+  "data scientist",
+  "data engineer",
+  "machine learning",
+  "ai engineer",
+  "ml engineer",
+  "qa",
+  "sdet",
+  "implementation engineer",
+  "product support",
+  "technical support",
+  "sales",
+  "account executive",
+  "business development",
+  "sdr",
+  "bdr",
+  "growth",
+  "marketing",
+  "product marketing",
+];
+
+const GLOBAL_NOISE_TITLE_TERMS = [
+  "tutor",
+  "teacher",
+  "writer",
+  "copywriter",
+  "office assistant",
+  "virtual assistant",
+  "data entry",
+  "apply here",
+  "application",
+  "the role",
+  "designer",
+  "creative strategist",
+];
+
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
 function sleep(ms) {
@@ -176,6 +302,21 @@ function normalizeText(value = "") {
     .trim();
 }
 
+function stripHtml(value = "") {
+  return safeText(value, 4000)
+    .replace(/<p>/gi, "\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;/g, "'")
+    .replace(/&#39;/g, "'")
+    .replace(/&#x2F;/g, "/")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function includesAny(text, terms) {
   const haystack = normalizeText(text);
   return terms.some((term) => haystack.includes(term));
@@ -203,9 +344,74 @@ function isBlockedCompany(company = "") {
 
 function isBlockedJob(job) {
   const title = normalizeText(job.title);
+  const text = normalizeText(`${job.title} ${job.description}`);
   if (includesAny(title, BLOCKED_TITLE_TERMS)) return true;
-  if (includesAny(title, SENIOR_TITLE_TERMS)) return true;
+  if (includesAny(text, SENIOR_TITLE_TERMS)) return true;
+  if (includesAny(text, RESTRICTED_ELIGIBILITY_TERMS)) return true;
   return isBlockedCompany(job.company);
+}
+
+function isRestrictedRemoteText(text = "") {
+  const value = normalizeText(text);
+  return (
+    /\bremote\s*\(?\s*(us|usa|u\.s\.|united states|canada|uk|europe|eu)\s*(only)?\)?\b/.test(value) ||
+    /\b(us|usa|u\.s\.|united states|canada|uk|europe|eu)\s+only\b/.test(value) ||
+    includesAny(value, GLOBAL_REMOTE_REJECT_TERMS) ||
+    includesAny(value, RESTRICTED_ELIGIBILITY_TERMS)
+  );
+}
+
+function hasIndiaOrOpenLocationSignal(text = "") {
+  return INDIA_OR_OPEN_LOCATION_RE.test(String(text || ""));
+}
+
+function hasProductLaneSignal(job) {
+  const title = normalizeText(job.title || "");
+  const text = normalizeText(`${job.title} ${job.description}`);
+  if (includesAny(title, GLOBAL_NOISE_TITLE_TERMS)) return false;
+  return includesAny(text, PRODUCT_LANE_TERMS);
+}
+
+function isGlobalRemoteIndiaEligibleLead(job) {
+  const location = normalizeText(job.location || "");
+  const text = normalizeText(`${job.title} ${job.location} ${job.description}`);
+
+  if (!location && !text) return false;
+  if (!hasProductLaneSignal(job)) return false;
+  if (isRestrictedRemoteText(`${location} ${text}`)) return false;
+
+  const hasRemoteSignal =
+    includesAny(`${location} ${text}`, GLOBAL_REMOTE_ALLOW_TERMS) ||
+    /\bremote\b/.test(`${location} ${text}`);
+
+  if (!hasRemoteSignal) return false;
+
+  if (GLOBAL_REMOTE_COUNTRY_REJECT_RE.test(location) && !hasIndiaOrOpenLocationSignal(location)) {
+    return false;
+  }
+
+  const hasHardCountryScope =
+    /\b(remote|located|based)\s+(in\s+)?(united states|usa|us|canada|uk|europe|eu|australia|new zealand|latin america|latam)\b/.test(
+      `${location} ${text}`,
+    );
+  const hasIndiaOrOpenScope =
+    hasIndiaOrOpenLocationSignal(`${location} ${text}`) || /\bremote\b/.test(location);
+
+  return !hasHardCountryScope || hasIndiaOrOpenScope;
+}
+
+function parseDateToIsoDay(value = "") {
+  if (!value) return "";
+  try {
+    const date =
+      typeof value === "number" || /^\d+$/.test(String(value))
+        ? new Date(Number(value) * 1000)
+        : new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    return date.toISOString().slice(0, 10);
+  } catch (_) {
+    return "";
+  }
 }
 
 function scoreJob(job) {
@@ -220,7 +426,7 @@ function scoreJob(job) {
     reasons.push("junior-title+35");
   }
 
-  if (includesAny(location, INDIA_TERMS)) {
+  if (hasIndiaOrOpenLocationSignal(location) || /\bremote\b/i.test(location)) {
     score += 25;
     reasons.push("india-location+25");
   }
@@ -367,10 +573,488 @@ async function fetchJooble() {
   return { skipped: false, jobs };
 }
 
+function decodeHtmlAttr(value = "") {
+  return String(value || "")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
+function relativeAgeToPosted(createdAt = "") {
+  const text = normalizeText(createdAt);
+  const match = text.match(/(?:about\s+)?(\d+)\s+(hour|day|week|month|year)/);
+  if (!match) return "";
+
+  const amount = Number(match[1]);
+  const unit = match[2];
+  if (!Number.isFinite(amount)) return "";
+
+  const days =
+    unit === "hour"
+      ? 0
+      : unit === "day"
+        ? amount
+        : unit === "week"
+          ? amount * 7
+          : unit === "month"
+            ? amount * 30
+            : amount * 365;
+
+  return new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+}
+
+function extractYcJobPostings(html = "") {
+  const match = String(html).match(/data-page="([\s\S]*?)"/);
+  if (!match) return [];
+
+  try {
+    const page = JSON.parse(decodeHtmlAttr(match[1]));
+    return Array.isArray(page?.props?.jobPostings) ? page.props.jobPostings : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+async function fetchYcIndia() {
+  const jobs = [];
+  const seen = new Set();
+
+  try {
+    const res = await fetchWithTimeout("https://www.ycombinator.com/jobs/location/india", {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36",
+        Accept: "text/html",
+      },
+    });
+    const html = await res.text();
+
+    if (!res.ok) {
+      throw new Error(`YCIndia HTTP ${res.status}: ${safeText(html, 160)}`);
+    }
+
+    for (const item of extractYcJobPostings(html)) {
+      const id = `yc:${item.id || item.url || `${item.companyName}:${item.title}`}`;
+      if (seen.has(id)) continue;
+      seen.add(id);
+
+      const location = safeText(item.location || "");
+      const description = [
+        item.companyOneLiner,
+        item.prettyRole,
+        item.roleSpecificType,
+        item.salaryRange,
+        item.minExperience ? `Experience: ${item.minExperience}` : "",
+        item.visa ? `Eligibility: ${item.visa}` : "",
+        item.companyBatchName ? `YC batch: ${item.companyBatchName}` : "",
+      ]
+        .filter(Boolean)
+        .join(" | ");
+
+      jobs.push(
+        normalizeJob({
+          id,
+          title: item.title,
+          company: item.companyName,
+          location,
+          url: item.url ? new URL(item.url, "https://www.ycombinator.com").toString() : "",
+          source: "YCIndia",
+          query: "yc-india",
+          description,
+          posted: relativeAgeToPosted(item.createdAt),
+        }),
+      );
+    }
+  } catch (err) {
+    console.error(`YCIndia failed: ${err.message}`);
+  }
+
+  return { skipped: false, jobs };
+}
+
+function normalizeWorkAtStartupItem(item = {}) {
+  const company =
+    item.companyName ||
+    item.company_name ||
+    item.company?.name ||
+    item.startup?.name ||
+    item.company ||
+    "";
+  const title = item.title || item.role || item.name || item.position || "";
+  const location =
+    item.location ||
+    item.locations?.join?.(", ") ||
+    item.company?.location ||
+    item.startup?.location ||
+    "";
+  const description = [
+    item.description,
+    item.descriptionPlain,
+    item.companyOneLiner,
+    item.company?.one_liner,
+    item.startup?.one_liner,
+    item.roleType,
+    item.roleSpecificType,
+    item.jobType,
+    item.minExperience ? `Experience: ${item.minExperience}` : "",
+    item.experience ? `Experience: ${item.experience}` : "",
+  ]
+    .filter(Boolean)
+    .join(" | ");
+  const url =
+    item.url ||
+    item.applyUrl ||
+    item.apply_url ||
+    item.path ||
+    "";
+
+  return normalizeJob({
+    id: `workatastartup:${item.id || item.uuid || url || `${company}:${title}`}`,
+    title,
+    company,
+    location,
+    url: url ? new URL(url, "https://www.workatastartup.com").toString() : "",
+    source: "WorkAtAStartup",
+    query: "workatastartup-json",
+    description,
+    posted: safeText(item.createdAt || item.created_at || item.postedAt || item.updatedAt || "").slice(0, 10),
+  });
+}
+
+function extractWorkAtStartupJobs(data) {
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data?.jobs)) return data.jobs;
+  if (Array.isArray(data?.jobPostings)) return data.jobPostings;
+  if (Array.isArray(data?.props?.jobPostings)) return data.props.jobPostings;
+  return [];
+}
+
+async function fetchWorkAtStartupJson() {
+  const jobs = [];
+
+  try {
+    const res = await fetchWithTimeout("https://www.workatastartup.com/jobs.json", {
+      headers: {
+        Accept: "application/json",
+      },
+    });
+    const contentType = res.headers.get("content-type") || "";
+    if (!contentType.includes("json")) {
+      const body = await res.text();
+      return {
+        skipped: true,
+        reason: `workatastartup jobs.json did not return JSON: HTTP ${res.status}, content-type=${contentType || "unknown"}, body=${safeText(body, 120)}`,
+        jobs,
+      };
+    }
+
+    const data = await readJsonResponse(res, "WorkAtAStartup jobs.json");
+    for (const item of extractWorkAtStartupJobs(data)) {
+      const job = normalizeWorkAtStartupItem(item);
+      if (!job.title || !job.company) continue;
+      const text = `${job.title} ${job.location} ${job.description}`;
+      if (!includesAny(text, INDIA_TERMS)) continue;
+      if (isRestrictedRemoteText(text)) continue;
+      jobs.push(job);
+    }
+  } catch (err) {
+    return {
+      skipped: true,
+      reason: `workatastartup jobs.json failed: ${err.message}`,
+      jobs,
+    };
+  }
+
+  return { skipped: false, jobs };
+}
+
+async function fetchRemoteOkGlobal() {
+  const jobs = [];
+  const seen = new Set();
+
+  try {
+    const res = await fetchWithTimeout("https://remoteok.com/api", {
+      headers: {
+        Accept: "application/json",
+      },
+    });
+    const data = await readJsonResponse(res, "RemoteOK global");
+
+    for (const item of Array.isArray(data) ? data.slice(1) : []) {
+      const id = `remoteok-global:${item.id || item.url || `${item.company}:${item.position}`}`;
+      if (!item.position || !item.company || seen.has(id)) continue;
+
+      const job = normalizeJob({
+        id,
+        title: item.position,
+        company: item.company,
+        location: item.location || "Remote",
+        url: item.url || item.apply_url || "",
+        source: "RemoteOKGlobal",
+        query: "global-remote-india-eligible",
+        description: stripHtml([item.tags?.join?.(", "), item.description].filter(Boolean).join(" | ")),
+        posted: parseDateToIsoDay(item.date),
+      });
+
+      if (!isGlobalRemoteIndiaEligibleLead(job)) continue;
+      seen.add(id);
+      jobs.push(job);
+    }
+  } catch (err) {
+    return {
+      skipped: true,
+      reason: `RemoteOK global failed: ${err.message}`,
+      jobs,
+    };
+  }
+
+  return { skipped: false, jobs };
+}
+
+async function fetchHimalayasGlobal() {
+  const jobs = [];
+  const seen = new Set();
+
+  for (const query of JUNIOR_QUERIES.slice(0, QUERY_LIMIT)) {
+    try {
+      const res = await fetchWithTimeout(
+        `https://himalayas.app/jobs/api?q=${encodeURIComponent(query)}`,
+        {
+          headers: {
+            Accept: "application/json",
+          },
+        },
+      );
+      const data = await readJsonResponse(res, `Himalayas global ${query}`);
+
+      for (const item of data?.jobs || []) {
+        const id = `himalayas-global:${item.id || item.slug || `${item.companyName}:${item.title}`}`;
+        if (!item.title || !item.companyName || seen.has(id)) continue;
+
+        const location = [
+          ...(Array.isArray(item.locationRestrictions) ? item.locationRestrictions : []),
+          ...(Array.isArray(item.timezoneRestrictions) ? item.timezoneRestrictions : []),
+        ]
+          .filter(Boolean)
+          .join(", ");
+
+        const job = normalizeJob({
+          id,
+          title: item.title,
+          company: item.companyName,
+          location: location || "Remote",
+          url: item.applicationLink || (item.slug ? `https://himalayas.app/jobs/${item.slug}` : ""),
+          source: "HimalayasGlobal",
+          query,
+          description: stripHtml(
+            [
+              item.seniority,
+              item.jobType,
+              item.categories?.join?.(", "),
+              item.description,
+            ]
+              .filter(Boolean)
+              .join(" | "),
+          ),
+          posted: parseDateToIsoDay(item.publicationDate || item.pubDate),
+        });
+
+        if (!isGlobalRemoteIndiaEligibleLead(job)) continue;
+        seen.add(id);
+        jobs.push(job);
+      }
+    } catch (err) {
+      console.error(`Himalayas global ${query} failed: ${err.message}`);
+    }
+
+    await sleep(250);
+  }
+
+  return { skipped: false, jobs };
+}
+
+async function fetchRemotiveGlobal() {
+  const jobs = [];
+  const seen = new Set();
+  const categories = ["software-dev", "sales", "marketing", "customer-support"];
+
+  for (const category of categories) {
+    try {
+      const res = await fetchWithTimeout(
+        `https://remotive.com/api/remote-jobs?category=${encodeURIComponent(category)}`,
+        {
+          headers: {
+            Accept: "application/json",
+          },
+        },
+      );
+      const data = await readJsonResponse(res, `Remotive global ${category}`);
+
+      for (const item of data?.jobs || []) {
+        const id = `remotive-global:${item.id || item.url || `${item.company_name}:${item.title}`}`;
+        if (!item.title || !item.company_name || seen.has(id)) continue;
+
+        const job = normalizeJob({
+          id,
+          title: item.title,
+          company: item.company_name,
+          location: item.candidate_required_location || "Remote",
+          url: item.url,
+          source: "RemotiveGlobal",
+          query: category,
+          description: stripHtml([item.tags?.join?.(", "), item.description].filter(Boolean).join(" | ")),
+          posted: parseDateToIsoDay(item.publication_date),
+        });
+
+        if (!isGlobalRemoteIndiaEligibleLead(job)) continue;
+        seen.add(id);
+        jobs.push(job);
+      }
+    } catch (err) {
+      console.error(`Remotive global ${category} failed: ${err.message}`);
+    }
+
+    await sleep(300);
+  }
+
+  return { skipped: false, jobs };
+}
+
+function currentHnHiringQuery() {
+  const now = new Date();
+  return `Ask HN: Who is hiring? (${MONTH_NAMES[now.getUTCMonth()]} ${now.getUTCFullYear()})`;
+}
+
+function walkHnComments(node, output = []) {
+  for (const child of node?.children || []) {
+    output.push(child);
+    walkHnComments(child, output);
+  }
+  return output;
+}
+
+function extractHnCompany(text = "") {
+  const cleaned = stripHtml(text);
+  const firstLine = cleaned.split(/\n| {2,}/).find(Boolean) || cleaned;
+  if (!firstLine.includes("|") && !firstLine.includes(" - ")) return "";
+  const firstPipe = firstLine.split("|")[0] || "";
+  const firstDash = firstLine.split(" - ")[0] || "";
+  const candidate = safeText(firstPipe.length <= 80 ? firstPipe : firstDash, 80);
+  const cleanedCandidate = candidate
+    .replace(/\b(we'?re|hiring|remote|onsite|hybrid|junior|senior)\b/gi, "")
+    .trim();
+
+  if (/^(opportunity|looking|role|roles|job|jobs)\b/i.test(cleanedCandidate)) return "";
+  return cleanedCandidate;
+}
+
+function extractHnTitle(text = "") {
+  const cleaned = stripHtml(text);
+  const roleMatch = cleaned.match(
+    /\b(associate software engineer|junior software engineer|software engineer i|software engineer|backend engineer|frontend engineer|full.?stack engineer|qa engineer|sdet|implementation engineer|product support engineer|sales development representative|business development representative|growth associate|marketing associate)\b/i,
+  );
+  return roleMatch ? roleMatch[1] : "Startup hiring roles";
+}
+
+function extractLinksFromHtml(value = "") {
+  const links = new Set();
+  for (const match of String(value || "").matchAll(/href=["']([^"']+)["']/gi)) {
+    links.add(
+      decodeHtmlAttr(match[1])
+        .replace(/^https?:\/\/news\.ycombinator\.com\/from\?site=/, "https://"),
+    );
+  }
+  for (const match of String(value || "").matchAll(/https?:\/\/[^\s"'<>]+/gi)) {
+    links.add(decodeHtmlAttr(match[0]));
+  }
+  return [...links].filter((url) => /^https?:\/\//i.test(url));
+}
+
+function pickHnEvidenceUrl(comment = {}) {
+  const links = extractLinksFromHtml(comment.text || "");
+  return (
+    links.find((url) =>
+      /\b(careers?|jobs?|greenhouse|ashby|lever|workable|freshteam|keka|workday|smartrecruiters|recruitee)\b/i.test(
+        url,
+      ),
+    ) ||
+    links[0] ||
+    `https://news.ycombinator.com/item?id=${comment.id}`
+  );
+}
+
+async function fetchHnWhoIsHiring() {
+  const jobs = [];
+  const query = currentHnHiringQuery();
+
+  try {
+    const searchParams = new URLSearchParams({
+      tags: "story",
+      query,
+    });
+    const searchRes = await fetchWithTimeout(
+      `https://hn.algolia.com/api/v1/search_by_date?${searchParams.toString()}`,
+    );
+    const searchData = await readJsonResponse(searchRes, "HN WhoIsHiring search");
+    const story =
+      (searchData.hits || []).find((hit) => normalizeText(hit.title) === normalizeText(query)) ||
+      (searchData.hits || []).find((hit) => /ask hn:\s*who is hiring/i.test(hit.title || ""));
+
+    if (!story?.objectID) return { skipped: false, jobs };
+
+    const itemRes = await fetchWithTimeout(`https://hn.algolia.com/api/v1/items/${story.objectID}`);
+    const item = await readJsonResponse(itemRes, "HN WhoIsHiring item");
+
+    for (const comment of walkHnComments(item)) {
+      const text = stripHtml(comment.text || "");
+      const normalized = normalizeText(text);
+      if (!text || text.length < 80) continue;
+      if (!/\b(remote|india|bengaluru|bangalore|hyderabad|pune|worldwide|global)\b/i.test(text)) {
+        continue;
+      }
+      if (isRestrictedRemoteText(text)) continue;
+      if (!/\b(hiring|role|roles|engineer|developer|sales|marketing|growth|support)\b/i.test(text)) {
+        continue;
+      }
+
+      const company = extractHnCompany(text);
+      if (!company || isBlockedCompany(company)) continue;
+
+      jobs.push(
+        normalizeJob({
+          id: `hn-whoishiring:${comment.id}`,
+          title: extractHnTitle(text),
+          company,
+          location: /\bindia|bengaluru|bangalore|hyderabad|pune/i.test(text)
+            ? "India / Remote"
+            : "Remote Worldwide",
+          url: pickHnEvidenceUrl(comment),
+          source: "HNWhoIsHiring",
+          query,
+          description: text,
+          posted: comment.created_at ? comment.created_at.slice(0, 10) : item.created_at?.slice(0, 10),
+        }),
+      );
+    }
+  } catch (err) {
+    console.error(`HNWhoIsHiring failed: ${err.message}`);
+  }
+
+  return { skipped: false, jobs };
+}
+
 async function fetchChannels() {
   const channelFetchers = {
     adzunaIndia: fetchAdzunaIndia,
     jooble: fetchJooble,
+    ycIndia: fetchYcIndia,
+    workAtStartupJson: fetchWorkAtStartupJson,
+    hnWhoIsHiring: fetchHnWhoIsHiring,
+    remoteOkGlobal: fetchRemoteOkGlobal,
+    himalayasGlobal: fetchHimalayasGlobal,
+    remotiveGlobal: fetchRemotiveGlobal,
   };
   const output = {};
 

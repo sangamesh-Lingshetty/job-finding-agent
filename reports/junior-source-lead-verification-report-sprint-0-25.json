@@ -1,0 +1,4531 @@
+{
+  "generatedAt": "2026-07-14T17:24:43.415Z",
+  "partial": true,
+  "purpose": "Verify API-discovered junior company leads through direct careers/ATS proof. Do not promote automatically.",
+  "inputPath": "D:\\job hunting agent\\reports\\junior-source-discovery-leads.json",
+  "offset": 0,
+  "limit": 25,
+  "sampleLinkLimit": 4,
+  "minScore": 70,
+  "promotionRule": "Only keep_watch candidates with verified direct source + strict India jobs + fresh 0-4/open/core/senior lane proof should be manually promoted.",
+  "summary": {
+    "manual_confirm_keep_watch_candidate_junior": 2,
+    "reject_no_strict_india_jobs": 2,
+    "reject_no_verified_direct_source": 16
+  },
+  "results": [
+    {
+      "company": "Point72",
+      "leadScore": 168,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "2027 Technology Development Intern – IIT Kanpur",
+        "2027 Technology Development Intern – IIT Hyderabad"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "2027 Technology Development Intern – IIT Kanpur",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5788472537?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5788472537?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "2027 Technology Development Intern – IIT Kanpur",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5788472537?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6InNCUGd4NmhfOFJHX0dQLXFySW0takEiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTgzMSwiZXhwIjoxNzg0NjU0NjMxLCJ0cyI6ImVjYzJmMWYzIn0.clJHLoxccaDaDRPNrFl3kCWQkjsTqRZ2lyd8D3XbJmg&from_adp=1&v=9AAC3D530C8C2CC816E9BDDB81396C9F5F5340C2&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5788472537?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6InNCUGd4NmhfOFJHX0dQLXFySW0takEiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTgzMSwiZXhwIjoxNzg0NjU0NjMxLCJ0cyI6ImVjYzJmMWYzIn0.clJHLoxccaDaDRPNrFl3kCWQkjsTqRZ2lyd8D3XbJmg&from_adp=1&v=9AAC3D530C8C2CC816E9BDDB81396C9F5F5340C2&se=",
+          "status": 403
+        },
+        {
+          "title": "2027 Technology Development Intern – IIT Hyderabad",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5788462952?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5788462952?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "2027 Technology Development Intern – IIT Hyderabad",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5788462952?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoidmxOZnlLaF84UkdvY2FmZW8yeWowUSIsInRzIjoiZWNjMmYxZjMiLCJpYXQiOjE3ODQwNDk4MzEsImV4cCI6MTc4NDY1NDYzMX0.k9IlNm-HosC8KUTj5P5SPMyNhH8JjmB5iMZy7XAZJ4M&from_adp=1&v=F35004DFB4798625B3CDC7CCE1B79CE7AE98A5C0&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5788462952?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoidmxOZnlLaF84UkdvY2FmZW8yeWowUSIsInRzIjoiZWNjMmYxZjMiLCJpYXQiOjE3ODQwNDk4MzEsImV4cCI6MTc4NDY1NDYzMX0.k9IlNm-HosC8KUTj5P5SPMyNhH8JjmB5iMZy7XAZJ4M&from_adp=1&v=F35004DFB4798625B3CDC7CCE1B79CE7AE98A5C0&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "point72",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": true,
+          "jobs": 233,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "point72",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "point72",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "point72",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "point72",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "point72",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "point72.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "point72.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "point72.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "point72",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "jobs": 233
+        }
+      ],
+      "directJobs": 233,
+      "radarCandidates": 104,
+      "strictIndiaEligible": 39,
+      "freshStrictIndia": 39,
+      "strictByLocation": {
+        "india_onsite_verified": 30,
+        "india_remote_verified": 9
+      },
+      "zeroToFourMatches": 10,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 10,
+          "freshMatches": 10,
+          "samples": [
+            {
+              "title": "Software Engineer, Equities Middle Office Systems",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_remote_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 92,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8377020002?gh_jid=8377020002",
+              "why": "location: Remote India - Remote India signal confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, remote india, open level"
+            },
+            {
+              "title": "Software Engineer, Back Office Systems",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 84,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8372908002?gh_jid=8372908002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, open level"
+            },
+            {
+              "title": "Software Engineer, Bpm",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 84,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8389781002?gh_jid=8389781002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, open level"
+            },
+            {
+              "title": "Software Engineer, Controllers Technology",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 84,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8568265002?gh_jid=8568265002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, open level"
+            },
+            {
+              "title": "Software Engineer, Investor and Fund Administration",
+              "company": "Point72",
+              "location": "India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 84,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8372903002?gh_jid=8372903002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, open level"
+            },
+            {
+              "title": "Software Engineer, Macro Middle Office",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 84,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8377024002?gh_jid=8377024002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, open level"
+            },
+            {
+              "title": "Software Engineer, Middle Office Systems - AI/ML",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 84,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8377036002?gh_jid=8377036002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, open level"
+            },
+            {
+              "title": "Software Engineer (.NET), Macro Middle Office",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 84,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8428205002?gh_jid=8428205002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, open level"
+            }
+          ]
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 6,
+          "freshMatches": 6,
+          "samples": [
+            {
+              "title": "Software Engineer, Risk Technology",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 96,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8568266002?gh_jid=8568266002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - Experience is not restricted for this lane\ntitle: software engineer, engineer\nstack: software engineer, python\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, experience open"
+            },
+            {
+              "title": "Software Engineer, Bpm",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 92,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8389781002?gh_jid=8389781002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - Experience is not restricted for this lane\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, experience open"
+            },
+            {
+              "title": "Software Engineer, Investor and Fund Administration",
+              "company": "Point72",
+              "location": "India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 92,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8372903002?gh_jid=8372903002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - Experience is not restricted for this lane\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, experience open"
+            },
+            {
+              "title": "QA Engineer",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "senior",
+              "requiredYears": {
+                "min": 5,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 90,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8551296002?gh_jid=8551296002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Experience is not restricted for this lane\ntitle: qa, engineer\nstack: qa\nrole: qa, engineer\nopportunity: posted 1d ago, direct ats, onsite india, senior experience"
+            },
+            {
+              "title": "Site Reliability Engineer",
+              "company": "Point72",
+              "location": "India",
+              "locationStatus": "india_remote_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 88,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/7825269002?gh_jid=7825269002",
+              "why": "location: Remote India - Remote India signal confirmed\nexperience: Open-Level Role - Experience is not restricted for this lane\ntitle: engineer\nrole: devops, engineer\nopportunity: posted 1d ago, direct ats, remote india, experience open"
+            },
+            {
+              "title": "Site Reliability Engineer",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 84,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8464116002?gh_jid=8464116002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - Experience is not restricted for this lane\ntitle: engineer\nstack: server, python\nrole: devops, engineer\nopportunity: posted 1d ago, direct ats, onsite india, experience open"
+            }
+          ]
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 12,
+          "freshMatches": 12,
+          "samples": [
+            {
+              "title": "Software Engineer, Equities Middle Office Systems",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_remote_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 94,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8377020002?gh_jid=8377020002",
+              "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, remote india, 4+ fit"
+            },
+            {
+              "title": "Software Engineer, Treasury Technology",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_remote_verified",
+              "experienceLevel": "senior",
+              "requiredYears": {
+                "min": 8,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 94,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8576953002?gh_jid=8576953002",
+              "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, remote india, 4+ fit"
+            },
+            {
+              "title": "Software Engineer, Macro Middle Office",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 90,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8377024002?gh_jid=8377024002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nstack: senior software engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, 4+ fit"
+            },
+            {
+              "title": "Software Engineer (.NET), Macro Middle Office",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 90,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8428205002?gh_jid=8428205002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nstack: senior software engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, 4+ fit"
+            },
+            {
+              "title": "Software Engineer, Back Office Systems",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 86,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8372908002?gh_jid=8372908002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, 4+ fit"
+            },
+            {
+              "title": "Software Engineer, Bpm",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 86,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8389781002?gh_jid=8389781002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, 4+ fit"
+            },
+            {
+              "title": "Software Engineer, Controllers Technology",
+              "company": "Point72",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 86,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8568265002?gh_jid=8568265002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, 4+ fit"
+            },
+            {
+              "title": "Software Engineer, Investor and Fund Administration",
+              "company": "Point72",
+              "location": "India",
+              "locationStatus": "india_onsite_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "score": 86,
+              "posted": "2026-07-13",
+              "url": "https://boards.greenhouse.io/point72/jobs/8372903002?gh_jid=8372903002",
+              "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, 4+ fit"
+            }
+          ]
+        }
+      },
+      "sampleStrictJobs": [
+        {
+          "title": "2027 Technology Development Intern – IIT Hyderabad",
+          "company": "Point72",
+          "location": "India, Bengaluru",
+          "locationStatus": "india_onsite_verified",
+          "experienceLevel": "early",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "score": 0,
+          "posted": "2026-07-13",
+          "url": "https://boards.greenhouse.io/point72/jobs/8617340002?gh_jid=8617340002",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\ntitle: intern\nstack: intern\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, 0 4 fit"
+        },
+        {
+          "title": "2027 Technology Development Intern – IIT Kanpur",
+          "company": "Point72",
+          "location": "India, Bengaluru",
+          "locationStatus": "india_onsite_verified",
+          "experienceLevel": "early",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "score": 0,
+          "posted": "2026-07-13",
+          "url": "https://boards.greenhouse.io/point72/jobs/8617343002?gh_jid=8617343002",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\ntitle: intern\nstack: intern\nrole: software, software engineer, engineer\nopportunity: posted 1d ago, direct ats, onsite india, 0 4 fit"
+        },
+        {
+          "title": "2027 Technology Development Intern – IIT Madras",
+          "company": "Point72",
+          "location": "India, Bengaluru",
+          "locationStatus": "india_onsite_verified",
+          "experienceLevel": "early",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "hot",
+          "freshnessLabel": "Posted 17h ago",
+          "score": 0,
+          "posted": "2026-07-14",
+          "url": "https://boards.greenhouse.io/point72/jobs/8617339002?gh_jid=8617339002",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\ntitle: intern\nstack: intern\nrole: software, software engineer, engineer\nopportunity: posted 17h ago, direct ats, onsite india, 0 4 fit"
+        },
+        {
+          "title": "Access and Identity Management - Business Analyst",
+          "company": "Point72",
+          "location": "Bengaluru, India",
+          "locationStatus": "india_remote_verified",
+          "experienceLevel": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "score": 0,
+          "posted": "2026-07-13",
+          "url": "https://boards.greenhouse.io/point72/jobs/8560137002?gh_jid=8560137002",
+          "why": "location: Remote India - Remote India signal confirmed\nexperience: Open-Level Role - No hard senior requirement found\nrole: unknown\nopportunity: posted 1d ago, direct ats, remote india, open level"
+        },
+        {
+          "title": "AI/ML – Investment Services",
+          "company": "Point72",
+          "location": "Bengaluru, India",
+          "locationStatus": "india_onsite_verified",
+          "experienceLevel": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "score": 0,
+          "posted": "2026-07-13",
+          "url": "https://boards.greenhouse.io/point72/jobs/8041300002?gh_jid=8041300002",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\nstack: backend\nrole: backend\nopportunity: posted 1d ago, direct ats, onsite india, open level"
+        },
+        {
+          "title": "Database Support Engineer",
+          "company": "Point72",
+          "location": "Bengaluru, India",
+          "locationStatus": "india_onsite_verified",
+          "experienceLevel": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "score": 0,
+          "posted": "2026-07-13",
+          "url": "https://boards.greenhouse.io/point72/jobs/8488671002?gh_jid=8488671002",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: engineer\nstack: qa\nrole: support, engineer\nopportunity: posted 1d ago, direct ats, onsite india, open level"
+        },
+        {
+          "title": "Data Reliability Engineer",
+          "company": "Point72",
+          "location": "Bengaluru, India",
+          "locationStatus": "india_onsite_verified",
+          "experienceLevel": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "score": 0,
+          "posted": "2026-07-13",
+          "url": "https://boards.greenhouse.io/point72/jobs/8236337002?gh_jid=8236337002",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: engineer\nrole: data, engineer\nopportunity: posted 1d ago, direct ats, onsite india, open level"
+        },
+        {
+          "title": "Identity Remediation & Onboarding Analyst",
+          "company": "Point72",
+          "location": "Bengaluru, India",
+          "locationStatus": "india_onsite_verified",
+          "experienceLevel": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "score": 0,
+          "posted": "2026-07-13",
+          "url": "https://boards.greenhouse.io/point72/jobs/8557641002?gh_jid=8557641002",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\nrole: unknown\nopportunity: posted 1d ago, direct ats, onsite india, open level"
+        },
+        {
+          "title": "Identity Remediation & Onboarding Lead",
+          "company": "Point72",
+          "location": "Bengaluru, India",
+          "locationStatus": "india_onsite_verified",
+          "experienceLevel": "senior",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "score": 0,
+          "posted": "2026-07-13",
+          "url": "https://boards.greenhouse.io/point72/jobs/8568264002?gh_jid=8568264002",
+          "why": "location: Onsite India - Onsite India location confirmed\nrole: management\nopportunity: posted 1d ago, direct ats, onsite india, senior manager role hidden"
+        },
+        {
+          "title": "IT Operation Engineer - Research",
+          "company": "Point72",
+          "location": "India",
+          "locationStatus": "india_onsite_verified",
+          "experienceLevel": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "score": 0,
+          "posted": "2026-07-13",
+          "url": "https://boards.greenhouse.io/point72/jobs/8342483002?gh_jid=8342483002",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: engineer\nrole: unknown, engineer\nopportunity: posted 1d ago, direct ats, onsite india, open level"
+        }
+      ],
+      "decision": "manual_confirm_keep_watch_candidate_junior"
+    },
+    {
+      "company": "Stripe",
+      "leadScore": 194,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Software Engineer, Intern",
+        "Software Engineer, Intern"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Software Engineer, Intern",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5797283415?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5797283415?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engineer, Intern",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5797283415?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTcwMSwiY2kiOiJMRDNkZXFoXzhSR3k2Y3hEd19FSzVRIiwiZXhwIjoxNzg0NjU0NTAxLCJ0cyI6ImVjYzJmMWYzIn0.egNdcOashiNQSFEM170WCVcPvkovrPjB4l2TYSBbbUU&from_adp=1&v=9FF9DC13BD6B6653606368BB7D3C6B0AF802F362&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5797283415?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTcwMSwiY2kiOiJMRDNkZXFoXzhSR3k2Y3hEd19FSzVRIiwiZXhwIjoxNzg0NjU0NTAxLCJ0cyI6ImVjYzJmMWYzIn0.egNdcOashiNQSFEM170WCVcPvkovrPjB4l2TYSBbbUU&from_adp=1&v=9FF9DC13BD6B6653606368BB7D3C6B0AF802F362&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Engineer, Intern",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5796793518?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5796793518?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engineer, Intern",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5796793518?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJjaSI6IjBrWmFlNmhfOFJHdVZaYXNQdE5HZWciLCJleHAiOjE3ODQ2NTQ1MDIsImlhdCI6MTc4NDA0OTcwMn0.HU6zEA98NsgZupDTB0wSzWrxfC25vmzaM3f_OefizWs&from_adp=1&v=F772378B8F4AAD9D2EC805E21D7E7E87F6CFFD58&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5796793518?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJjaSI6IjBrWmFlNmhfOFJHdVZaYXNQdE5HZWciLCJleHAiOjE3ODQ2NTQ1MDIsImlhdCI6MTc4NDA0OTcwMn0.HU6zEA98NsgZupDTB0wSzWrxfC25vmzaM3f_OefizWs&from_adp=1&v=F772378B8F4AAD9D2EC805E21D7E7E87F6CFFD58&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "stripe",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": true,
+          "jobs": 522,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "stripe",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "stripe",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "stripe",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "stripe",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "stripe",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "stripe.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "stripe.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "stripe.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "stripe",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "jobs": 522
+        }
+      ],
+      "directJobs": 522,
+      "radarCandidates": 462,
+      "strictIndiaEligible": 60,
+      "freshStrictIndia": 15,
+      "strictByLocation": {
+        "no_restriction_remote": 29,
+        "india_remote_verified": 31
+      },
+      "zeroToFourMatches": 6,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 6,
+          "freshMatches": 2,
+          "samples": [
+            {
+              "title": "Fullstack Engineer, Privy",
+              "company": "Stripe",
+              "location": "NYC-Privy, US-Remote",
+              "locationStatus": "no_restriction_remote",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "hot",
+              "freshnessLabel": "Posted 17h ago",
+              "score": 96,
+              "posted": "2026-07-14",
+              "url": "https://stripe.com/jobs/search?gh_jid=7091959",
+              "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Open-Level Role - No hard senior requirement found\ntitle: fullstack, engineer\nstack: fullstack\nrole: fullstack, engineer\nlocation: remote\nopportunity: posted 17h ago, direct ats, no restriction remote, open level"
+            },
+            {
+              "title": "Software Engineer, Intern",
+              "company": "Stripe",
+              "location": "Bengaluru",
+              "locationStatus": "india_remote_verified",
+              "experienceLevel": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "recent",
+              "freshnessLabel": "Posted 4d ago",
+              "score": 96,
+              "posted": "2026-07-10",
+              "url": "https://stripe.com/jobs/search?gh_jid=8031833",
+              "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Junior-friendly early-career role\ntitle: intern, software engineer, engineer\nstack: intern\nrole: software, software engineer, engineer\nopportunity: posted 4d ago, direct ats, remote india, 0 4 fit"
+            },
+            {
+              "title": "Full Stack Engineer, Billing",
+              "company": "Stripe",
+              "location": "N/A",
+              "locationStatus": "no_restriction_remote",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 18d ago",
+              "score": 84,
+              "posted": "2026-06-26",
+              "url": "https://stripe.com/jobs/search?gh_jid=6786324",
+              "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Open-Level Role - No hard senior requirement found\ntitle: full stack, engineer\nstack: backend, api, full stack\nrole: fullstack, engineer\nopportunity: direct ats, no restriction remote, open level"
+            },
+            {
+              "title": "Software Engineer, Data & AI",
+              "company": "Stripe",
+              "location": "Bengaluru",
+              "locationStatus": "india_remote_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 18d ago",
+              "score": 76,
+              "posted": "2026-06-26",
+              "url": "https://stripe.com/jobs/search?gh_jid=7529428",
+              "why": "location: Remote India - Remote India signal confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: direct ats, remote india, open level"
+            },
+            {
+              "title": "Software Engineer, Internal Systems",
+              "company": "Stripe",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_remote_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 8d ago",
+              "score": 76,
+              "posted": "2026-07-06",
+              "url": "https://stripe.com/jobs/search?gh_jid=7543868",
+              "why": "location: Remote India - Remote India signal confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: direct ats, remote india, open level"
+            },
+            {
+              "title": "Software Engineer, Security Analytics Infrastructure",
+              "company": "Stripe",
+              "location": "US - Remote",
+              "locationStatus": "no_restriction_remote",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 18d ago",
+              "score": 76,
+              "posted": "2026-06-26",
+              "url": "https://stripe.com/jobs/search?gh_jid=7826761",
+              "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer, engineer\nstack: server\nrole: software, software engineer, engineer\nlocation: remote\nopportunity: direct ats, no restriction remote, open level"
+            }
+          ]
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 4,
+          "freshMatches": 1,
+          "samples": [
+            {
+              "title": "Fullstack Engineer, Privy",
+              "company": "Stripe",
+              "location": "NYC-Privy, US-Remote",
+              "locationStatus": "no_restriction_remote",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "hot",
+              "freshnessLabel": "Posted 17h ago",
+              "score": 96,
+              "posted": "2026-07-14",
+              "url": "https://stripe.com/jobs/search?gh_jid=7091959",
+              "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Open-Level Role - Experience is not restricted for this lane\ntitle: fullstack, engineer\nstack: fullstack\nrole: fullstack, engineer\nlocation: remote\nopportunity: posted 17h ago, direct ats, no restriction remote, experience open"
+            },
+            {
+              "title": "Full Stack Engineer, Billing",
+              "company": "Stripe",
+              "location": "N/A",
+              "locationStatus": "no_restriction_remote",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 18d ago",
+              "score": 84,
+              "posted": "2026-06-26",
+              "url": "https://stripe.com/jobs/search?gh_jid=6786324",
+              "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Open-Level Role - Experience is not restricted for this lane\ntitle: full stack, engineer\nstack: backend, api, full stack\nrole: fullstack, engineer\nopportunity: direct ats, no restriction remote, experience open"
+            },
+            {
+              "title": "Software Engineer, Internal Systems",
+              "company": "Stripe",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_remote_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 8d ago",
+              "score": 84,
+              "posted": "2026-07-06",
+              "url": "https://stripe.com/jobs/search?gh_jid=7543868",
+              "why": "location: Remote India - Remote India signal confirmed\nexperience: Open-Level Role - Experience is not restricted for this lane\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: direct ats, remote india, experience open"
+            },
+            {
+              "title": "Software Engineer, Security Analytics Infrastructure",
+              "company": "Stripe",
+              "location": "US - Remote",
+              "locationStatus": "no_restriction_remote",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 18d ago",
+              "score": 84,
+              "posted": "2026-06-26",
+              "url": "https://stripe.com/jobs/search?gh_jid=7826761",
+              "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Open-Level Role - Experience is not restricted for this lane\ntitle: software engineer, engineer\nstack: software engineer, server\nrole: software, software engineer, engineer\nlocation: remote\nopportunity: direct ats, no restriction remote, experience open"
+            }
+          ]
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 4,
+          "freshMatches": 1,
+          "samples": [
+            {
+              "title": "Account Executive, Product Sales (BaaS)",
+              "company": "Stripe",
+              "location": "SF, NYC, remote",
+              "locationStatus": "no_restriction_remote",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 18d ago",
+              "score": 80,
+              "posted": "2026-06-26",
+              "url": "https://stripe.com/jobs/search?gh_jid=7456716",
+              "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Open-Level Role - No hard senior requirement found\ntitle: account executive, sales\nstack: account executive\nrole: sales, account executive\nlocation: remote\nopportunity: direct ats, no restriction remote, open level"
+            },
+            {
+              "title": "Operations Associate, GTM Accelerate (Bangalore)",
+              "company": "Stripe",
+              "location": "Bengaluru",
+              "locationStatus": "india_remote_verified",
+              "experienceLevel": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 18d ago",
+              "score": 80,
+              "posted": "2026-06-26",
+              "url": "https://stripe.com/jobs/search?gh_jid=7780256",
+              "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nrole: sales\nopportunity: direct ats, remote india, 0 4 fit"
+            },
+            {
+              "title": "Sales Compensation Analytics & Systems Specialist",
+              "company": "Stripe",
+              "location": "CHI, SF, NYC, SEA, US Remote",
+              "locationStatus": "no_restriction_remote",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "recent",
+              "freshnessLabel": "Posted 6d ago",
+              "score": 80,
+              "posted": "2026-07-08",
+              "url": "https://stripe.com/jobs/search?gh_jid=7739207",
+              "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Open-Level Role - No hard senior requirement found\ntitle: sales\nrole: sales\nlocation: remote\nopportunity: posted 6d ago, direct ats, no restriction remote, open level"
+            },
+            {
+              "title": "Global Sales Enablement Systems Administrator",
+              "company": "Stripe",
+              "location": "US-Remote",
+              "locationStatus": "no_restriction_remote",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 18d ago",
+              "score": 72,
+              "posted": "2026-06-26",
+              "url": "https://stripe.com/jobs/search?gh_jid=7993682",
+              "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Open-Level Role - No hard senior requirement found\ntitle: sales\nrole: sales\nlocation: remote\nopportunity: direct ats, no restriction remote, open level"
+            }
+          ]
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 7,
+          "freshMatches": 2,
+          "samples": [
+            {
+              "title": "Fullstack Engineer, Privy",
+              "company": "Stripe",
+              "location": "NYC-Privy, US-Remote",
+              "locationStatus": "no_restriction_remote",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "hot",
+              "freshnessLabel": "Posted 17h ago",
+              "score": 90,
+              "posted": "2026-07-14",
+              "url": "https://stripe.com/jobs/search?gh_jid=7091959",
+              "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Experience Verified - Fits selected experience\ntitle: engineer\nrole: fullstack, engineer\nlocation: remote\nopportunity: posted 17h ago, direct ats, no restriction remote, 4+ fit"
+            },
+            {
+              "title": "Software Engineer, Intern",
+              "company": "Stripe",
+              "location": "Bengaluru",
+              "locationStatus": "india_remote_verified",
+              "experienceLevel": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "recent",
+              "freshnessLabel": "Posted 4d ago",
+              "score": 86,
+              "posted": "2026-07-10",
+              "url": "https://stripe.com/jobs/search?gh_jid=8031833",
+              "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: posted 4d ago, direct ats, remote india, 4+ fit"
+            },
+            {
+              "title": "Staff Engineer, Data Engineering Solutions",
+              "company": "Stripe",
+              "location": "Bengaluru",
+              "locationStatus": "india_remote_verified",
+              "experienceLevel": "senior",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 18d ago",
+              "score": 82,
+              "posted": "2026-06-26",
+              "url": "https://stripe.com/jobs/search?gh_jid=7548037",
+              "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: staff engineer, engineer\nstack: staff engineer\nrole: backend, engineer\nopportunity: direct ats, remote india, 4+ fit"
+            },
+            {
+              "title": "Software Engineer, Data & AI",
+              "company": "Stripe",
+              "location": "Bengaluru",
+              "locationStatus": "india_remote_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 18d ago",
+              "score": 78,
+              "posted": "2026-06-26",
+              "url": "https://stripe.com/jobs/search?gh_jid=7529428",
+              "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: direct ats, remote india, 4+ fit"
+            },
+            {
+              "title": "Software Engineer, Internal Systems",
+              "company": "Stripe",
+              "location": "Bengaluru, India",
+              "locationStatus": "india_remote_verified",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 8d ago",
+              "score": 78,
+              "posted": "2026-07-06",
+              "url": "https://stripe.com/jobs/search?gh_jid=7543868",
+              "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nopportunity: direct ats, remote india, 4+ fit"
+            },
+            {
+              "title": "Software Engineer, Security Analytics Infrastructure",
+              "company": "Stripe",
+              "location": "US - Remote",
+              "locationStatus": "no_restriction_remote",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 18d ago",
+              "score": 74,
+              "posted": "2026-06-26",
+              "url": "https://stripe.com/jobs/search?gh_jid=7826761",
+              "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nrole: software, software engineer, engineer\nlocation: remote\nopportunity: direct ats, no restriction remote, 4+ fit"
+            },
+            {
+              "title": "Full Stack Engineer, Billing",
+              "company": "Stripe",
+              "location": "N/A",
+              "locationStatus": "no_restriction_remote",
+              "experienceLevel": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "freshness": "older",
+              "freshnessLabel": "Posted 18d ago",
+              "score": 70,
+              "posted": "2026-06-26",
+              "url": "https://stripe.com/jobs/search?gh_jid=6786324",
+              "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Experience Verified - Fits selected experience\ntitle: engineer\nrole: fullstack, engineer\nopportunity: direct ats, no restriction remote, 4+ fit"
+            }
+          ]
+        }
+      },
+      "sampleStrictJobs": [
+        {
+          "title": "Account Executive, Platforms (New Business)",
+          "company": "Stripe",
+          "location": "US-Remote",
+          "locationStatus": "no_restriction_remote",
+          "experienceLevel": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "older",
+          "freshnessLabel": "Posted 18d ago",
+          "score": 0,
+          "posted": "2026-06-26",
+          "url": "https://stripe.com/jobs/search?gh_jid=7298935",
+          "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Open-Level Role - No hard senior requirement found\nrole: sales\nlocation: remote\nopportunity: direct ats, no restriction remote, open level"
+        },
+        {
+          "title": "Account Executive, Product Sales (BaaS)",
+          "company": "Stripe",
+          "location": "SF, NYC, remote",
+          "locationStatus": "no_restriction_remote",
+          "experienceLevel": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "older",
+          "freshnessLabel": "Posted 18d ago",
+          "score": 0,
+          "posted": "2026-06-26",
+          "url": "https://stripe.com/jobs/search?gh_jid=7456716",
+          "why": "location: No-Restriction Remote - Remote job with no country restriction found\nexperience: Open-Level Role - No hard senior requirement found\nrole: sales\nlocation: remote\nopportunity: direct ats, no restriction remote, open level"
+        },
+        {
+          "title": "Accounts Receivable Manager",
+          "company": "Stripe",
+          "location": "Bengaluru",
+          "locationStatus": "india_remote_verified",
+          "experienceLevel": "manager",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "older",
+          "freshnessLabel": "Posted 18d ago",
+          "score": 0,
+          "posted": "2026-06-26",
+          "url": "https://stripe.com/jobs/search?gh_jid=7118945",
+          "why": "location: Remote India - Remote India signal confirmed\nrole: sales\nopportunity: direct ats, remote india, senior manager role hidden"
+        },
+        {
+          "title": "Administrative Coordinator",
+          "company": "Stripe",
+          "location": "Bengaluru",
+          "locationStatus": "india_remote_verified",
+          "experienceLevel": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "older",
+          "freshnessLabel": "Posted 18d ago",
+          "score": 0,
+          "posted": "2026-06-26",
+          "url": "https://stripe.com/jobs/search?gh_jid=7863507",
+          "why": "location: Remote India - Remote India signal confirmed\nexperience: Open-Level Role - No hard senior requirement found\nrole: sales\nopportunity: direct ats, remote india, open level"
+        },
+        {
+          "title": "Art Director",
+          "company": "Stripe",
+          "location": "Bengaluru",
+          "locationStatus": "india_remote_verified",
+          "experienceLevel": "manager",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "older",
+          "freshnessLabel": "Posted 18d ago",
+          "score": 0,
+          "posted": "2026-06-26",
+          "url": "https://stripe.com/jobs/search?gh_jid=7823683",
+          "why": "location: Remote India - Remote India signal confirmed\nrole: management\nopportunity: direct ats, remote india, senior manager role hidden"
+        },
+        {
+          "title": "Bridge - Operations Associate",
+          "company": "Stripe",
+          "location": "Bengaluru",
+          "locationStatus": "india_remote_verified",
+          "experienceLevel": "early",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "older",
+          "freshnessLabel": "Posted 18d ago",
+          "score": 0,
+          "posted": "2026-06-26",
+          "url": "https://stripe.com/jobs/search?gh_jid=7179634",
+          "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nrole: sales\nopportunity: direct ats, remote india, 0 4 fit"
+        },
+        {
+          "title": "CoE Data & Insights",
+          "company": "Stripe",
+          "location": "Bengaluru",
+          "locationStatus": "india_remote_verified",
+          "experienceLevel": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "older",
+          "freshnessLabel": "Posted 18d ago",
+          "score": 0,
+          "posted": "2026-06-26",
+          "url": "https://stripe.com/jobs/search?gh_jid=7839662",
+          "why": "location: Remote India - Remote India signal confirmed\nexperience: Open-Level Role - No hard senior requirement found\nrole: sales\nopportunity: direct ats, remote india, open level"
+        },
+        {
+          "title": "Contracting Operations Specialist",
+          "company": "Stripe",
+          "location": "Bengaluru",
+          "locationStatus": "india_remote_verified",
+          "experienceLevel": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "older",
+          "freshnessLabel": "Posted 18d ago",
+          "score": 0,
+          "posted": "2026-06-26",
+          "url": "https://stripe.com/jobs/search?gh_jid=7941890",
+          "why": "location: Remote India - Remote India signal confirmed\nexperience: Open-Level Role - No hard senior requirement found\nrole: sales\nopportunity: direct ats, remote india, open level"
+        },
+        {
+          "title": "Corporate Network Engineering Manager",
+          "company": "Stripe",
+          "location": "US Remote",
+          "locationStatus": "no_restriction_remote",
+          "experienceLevel": "manager",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "older",
+          "freshnessLabel": "Posted 18d ago",
+          "score": 0,
+          "posted": "2026-06-26",
+          "url": "https://stripe.com/jobs/search?gh_jid=7736482",
+          "why": "location: No-Restriction Remote - Remote job with no country restriction found\nrole: management\nlocation: remote\nopportunity: direct ats, no restriction remote, senior manager role hidden"
+        },
+        {
+          "title": "Data Analyst",
+          "company": "Stripe",
+          "location": "Bengaluru",
+          "locationStatus": "india_remote_verified",
+          "experienceLevel": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "freshness": "hot",
+          "freshnessLabel": "Posted 17h ago",
+          "score": 0,
+          "posted": "2026-07-14",
+          "url": "https://stripe.com/jobs/search?gh_jid=7794729",
+          "why": "location: Remote India - Remote India signal confirmed\nexperience: Open-Level Role - No hard senior requirement found\nrole: sales\nopportunity: posted 17h ago, direct ats, remote india, open level"
+        }
+      ],
+      "decision": "manual_confirm_keep_watch_candidate_junior"
+    },
+    {
+      "company": "Align Technology",
+      "leadScore": 194,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Associate Software Engineer, ServiceNow",
+        "Associate Software Engineer, ServiceNow"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Associate Software Engineer, ServiceNow",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5796414110?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5796414110?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Associate Software Engineer, ServiceNow",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5796414110?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTY3OSwiY2kiOiI2bjdSYmFoXzhSR3k2Y3hEd19FSzVRIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NDY1NDQ3OX0.vjNFEQBqdPdKjLowlN15-e0leIm6JH9zmQJa1-7GY8A&from_adp=1&v=BE32CFE80F474C4596F775D0B2C74B48E964D141&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5796414110?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTY3OSwiY2kiOiI2bjdSYmFoXzhSR3k2Y3hEd19FSzVRIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NDY1NDQ3OX0.vjNFEQBqdPdKjLowlN15-e0leIm6JH9zmQJa1-7GY8A&from_adp=1&v=BE32CFE80F474C4596F775D0B2C74B48E964D141&se=",
+          "status": 403
+        },
+        {
+          "title": "Associate Software Engineer, ServiceNow",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5796414126?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5796414126?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Associate Software Engineer, ServiceNow",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5796414126?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg0NjU0NDgxLCJpYXQiOjE3ODQwNDk2ODEsInR0IjoiYXBpIiwiY2kiOiJlSzNJYnFoXzhSR19HUC1xckltLWpBIn0.DGy5pV7xyPOWJFIa2g_m1EoWCVoUKA1XBH0SVJLHEeQ&from_adp=1&v=669D440298EA78D5AF3F37A054D78ACE5ED938CE&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5796414126?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg0NjU0NDgxLCJpYXQiOjE3ODQwNDk2ODEsInR0IjoiYXBpIiwiY2kiOiJlSzNJYnFoXzhSR19HUC1xckltLWpBIn0.DGy5pV7xyPOWJFIa2g_m1EoWCVoUKA1XBH0SVJLHEeQ&from_adp=1&v=669D440298EA78D5AF3F37A054D78ACE5ED938CE&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "align",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": true,
+          "jobs": 12,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "align",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "align",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "align",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "align",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "align",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "align.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "align.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "align.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "align",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "jobs": 12
+        }
+      ],
+      "directJobs": 12,
+      "radarCandidates": 6,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_strict_india_jobs"
+    },
+    {
+      "company": "Amazon",
+      "leadScore": 435,
+      "leadFreshJobs": 5,
+      "leadJuniorJobs": 4,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Software Development Engineer II, Prime Benefits",
+        "Software Dev Engineer I, L4",
+        "Software Development Engineer I, IN Payments, Use Cases -Tech",
+        "Software Dev Engineer I, L4 (FTC), Amazon Pay - Merchant Tech",
+        "Business Analyst II, TSE Product Analytics",
+        "Business Intelligence Engineer, Athena Science & Analytics (Minerva)"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Software Development Engineer II, Prime Benefits",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5784970517?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5784970517?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Development Engineer II, Prime Benefits",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5784970517?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6IlpyWkhTYWhfOFJHdVZaYXNQdE5HZWciLCJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQwNDk2MTgsImV4cCI6MTc4NDY1NDQxOH0.ikVuOInDp-Me8d6LeX2iV1o8M2pJRcb6rsWpbhAVwhQ&from_adp=1&v=A12101293173C6AEB034A9DD0B5C032902FD1107&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5784970517?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6IlpyWkhTYWhfOFJHdVZaYXNQdE5HZWciLCJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQwNDk2MTgsImV4cCI6MTc4NDY1NDQxOH0.ikVuOInDp-Me8d6LeX2iV1o8M2pJRcb6rsWpbhAVwhQ&from_adp=1&v=A12101293173C6AEB034A9DD0B5C032902FD1107&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Dev Engineer I, L4",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5794592161?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5794592161?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Dev Engineer I, L4",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5794592161?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTYxOSwiY2kiOiJxdDdRU2FoXzhSR19HUC1xckltLWpBIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NDY1NDQxOX0.PUkol2y7vTg3iQKDfwI3GGUK1dRWebAJGto2ab1od8Y&from_adp=1&v=811C06C59CC3A63180DBEFFB5EE9DDA641282AB8&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5794592161?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTYxOSwiY2kiOiJxdDdRU2FoXzhSR19HUC1xckltLWpBIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NDY1NDQxOX0.PUkol2y7vTg3iQKDfwI3GGUK1dRWebAJGto2ab1od8Y&from_adp=1&v=811C06C59CC3A63180DBEFFB5EE9DDA641282AB8&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Development Engineer I, IN Payments, Use Cases -Tech",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5787213812?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5787213812?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Development Engineer I, IN Payments, Use Cases -Tech",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5787213812?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTYyMCwiY2kiOiI4czlHU3FoXzhSR3k2Y3hEd19FSzVRIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NDY1NDQyMH0.Nn7J-Fx5QoPj8nSC2DtNfUdYw-aXFT4rys8Cl_bjGqA&from_adp=1&v=5CB54E052286643E0B2BDBFA84507CAC7B5F7AC8&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5787213812?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTYyMCwiY2kiOiI4czlHU3FoXzhSR3k2Y3hEd19FSzVRIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NDY1NDQyMH0.Nn7J-Fx5QoPj8nSC2DtNfUdYw-aXFT4rys8Cl_bjGqA&from_adp=1&v=5CB54E052286643E0B2BDBFA84507CAC7B5F7AC8&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Dev Engineer I, L4 (FTC), Amazon Pay - Merchant Tech",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5744256305?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5744256305?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Dev Engineer I, L4 (FTC), Amazon Pay - Merchant Tech",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5744256305?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQwNDk2MjEsImNpIjoiSmltdlNxaF84Ukd6b05YREpxYVZoQSIsImV4cCI6MTc4NDY1NDQyMX0.IzOQZkLVs6fDoAyEl045hGmELgOwK0ZIAE_reItPbIM&from_adp=1&v=99251F11E8355454144A8D699DFA2B969BDC3D50&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5744256305?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQwNDk2MjEsImNpIjoiSmltdlNxaF84Ukd6b05YREpxYVZoQSIsImV4cCI6MTc4NDY1NDQyMX0.IzOQZkLVs6fDoAyEl045hGmELgOwK0ZIAE_reItPbIM&from_adp=1&v=99251F11E8355454144A8D699DFA2B969BDC3D50&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "amazon",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "amazon",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "amazon",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "amazon",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "amazon",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "amazon",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "amazon.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": true,
+          "jobs": 3,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "amazon.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "amazon.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [
+        {
+          "atsType": "personio",
+          "atsSlug": "amazon.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "jobs": 3
+        }
+      ],
+      "directJobs": 3,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_strict_india_jobs"
+    },
+    {
+      "company": "Bright Vision Technologies",
+      "leadScore": 678,
+      "leadFreshJobs": 9,
+      "leadJuniorJobs": 5,
+      "leadSources": [
+        "Jooble"
+      ],
+      "leadSampleTitles": [
+        "SAP Fiori Developer",
+        "SAP Security & GRC Engineer",
+        "SDET Engineer",
+        "Service Mesh Engineer",
+        "Reinforcement Learning Engineer",
+        "Robotics Software Engineer"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "SAP Fiori Developer",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/2269192077232809669",
+          "finalUrl": "https://jooble.org/jdp/2269192077232809669",
+          "status": 403
+        },
+        {
+          "title": "SAP Security & GRC Engineer",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/198070581028662844",
+          "finalUrl": "https://jooble.org/jdp/198070581028662844",
+          "status": 403
+        },
+        {
+          "title": "SDET Engineer",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/1416804351855588914",
+          "finalUrl": "https://jooble.org/jdp/1416804351855588914",
+          "status": 403
+        },
+        {
+          "title": "Service Mesh Engineer",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/-2272743460918209728",
+          "finalUrl": "https://jooble.org/jdp/-2272743460918209728",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "brightvision",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "brightvision",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "brightvision",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "brightvision",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "brightvision",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "brightvision",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "brightvision.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "brightvision.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "brightvision.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Emerson",
+      "leadScore": 291,
+      "leadFreshJobs": 3,
+      "leadJuniorJobs": 3,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Graduate Engineer Trainee",
+        "Graduate Engineer Trainee",
+        "Graduate Engineer Trainee"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Graduate Engineer Trainee",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5798558338?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5798558338?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Graduate Engineer Trainee",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5798558338?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ0MjgsInRzIjoiZWNjMmYxZjMiLCJjaSI6IlV1RXFUNmhfOFJHeTZjeER3X0VLNVEiLCJpYXQiOjE3ODQwNDk2MjgsInR0IjoiYXBpIn0.bVW9hePhUvAkRG-2qlgrz0at6Mkh_ZYDjkiqv49VA2U&from_adp=1&v=4B3564DB80A88D4929C9375A324A8117EA47667D&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5798558338?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ0MjgsInRzIjoiZWNjMmYxZjMiLCJjaSI6IlV1RXFUNmhfOFJHeTZjeER3X0VLNVEiLCJpYXQiOjE3ODQwNDk2MjgsInR0IjoiYXBpIn0.bVW9hePhUvAkRG-2qlgrz0at6Mkh_ZYDjkiqv49VA2U&from_adp=1&v=4B3564DB80A88D4929C9375A324A8117EA47667D&se=",
+          "status": 403
+        },
+        {
+          "title": "Graduate Engineer Trainee",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5798419198?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5798419198?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Graduate Engineer Trainee",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5798419198?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ0MjksImlhdCI6MTc4NDA0OTYyOSwidHMiOiJlY2MyZjFmMyIsImNpIjoiSE1fUlQ2aF84UkdvY2FmZW8yeWowUSIsInR0IjoiYXBpIn0.TIdVEa36ccjEwwCASb8f5BncJKT8JFAbih8sFQ2Vbk0&from_adp=1&v=2E90549682F328A387F4B5A646F91E1E28197E18&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5798419198?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ0MjksImlhdCI6MTc4NDA0OTYyOSwidHMiOiJlY2MyZjFmMyIsImNpIjoiSE1fUlQ2aF84UkdvY2FmZW8yeWowUSIsInR0IjoiYXBpIn0.TIdVEa36ccjEwwCASb8f5BncJKT8JFAbih8sFQ2Vbk0&from_adp=1&v=2E90549682F328A387F4B5A646F91E1E28197E18&se=",
+          "status": 403
+        },
+        {
+          "title": "Graduate Engineer Trainee",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5797375418?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5797375418?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Graduate Engineer Trainee",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5797375418?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ0MzAsInRzIjoiZWNjMmYxZjMiLCJjaSI6InhyQTdVS2hfOFJHN25PMGdjZnZxaFEiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTYzMH0.HFjA6Y6gY7UR-uXnIr_JZPfwN-XALox9AQ4cAM0PA30&from_adp=1&v=4EA5F0AC81E0BFD4D956CA5CB4893849A8DCFF4F&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5797375418?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ0MzAsInRzIjoiZWNjMmYxZjMiLCJjaSI6InhyQTdVS2hfOFJHN25PMGdjZnZxaFEiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTYzMH0.HFjA6Y6gY7UR-uXnIr_JZPfwN-XALox9AQ4cAM0PA30&from_adp=1&v=4EA5F0AC81E0BFD4D956CA5CB4893849A8DCFF4F&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "emerson",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "emerson",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "emerson",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "emerson",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "emerson",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "emerson",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "emerson.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "emerson.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "emerson.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Honeywell",
+      "leadScore": 215,
+      "leadFreshJobs": 3,
+      "leadJuniorJobs": 3,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Software Engr II",
+        "Software Engr I",
+        "Software Engr I"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Software Engr II",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5797637846?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5797637846?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engr II",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5797637846?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6Imp1RjVWYWhfOFJHb2NhZmVvMnlqMFEiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTYzOSwiZXhwIjoxNzg0NjU0NDM5LCJ0cyI6ImVjYzJmMWYzIn0.la47uIw4yk6vV6YqdbBN0PKEhgWEKwqUm4LvtEwYE1k&from_adp=1&v=F64004B071F782A55F2195581FA44A6072C82167&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5797637846?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6Imp1RjVWYWhfOFJHb2NhZmVvMnlqMFEiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTYzOSwiZXhwIjoxNzg0NjU0NDM5LCJ0cyI6ImVjYzJmMWYzIn0.la47uIw4yk6vV6YqdbBN0PKEhgWEKwqUm4LvtEwYE1k&from_adp=1&v=F64004B071F782A55F2195581FA44A6072C82167&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Engr I",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5791470027?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5791470027?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engr I",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5791470027?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0MDQ5NjQwLCJleHAiOjE3ODQ2NTQ0NDAsInR0IjoiYXBpIiwiY2kiOiJIQkVDVnFoXzhSR29jYWZlbzJ5ajBRIn0.dQ3R8cvVFEgU9PnMUXS4QLfP_YvSBV9Vwd159qI_Jxg&from_adp=1&v=503A0D6B261E48DBC4536B21F39F34E770ADBA97&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5791470027?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0MDQ5NjQwLCJleHAiOjE3ODQ2NTQ0NDAsInR0IjoiYXBpIiwiY2kiOiJIQkVDVnFoXzhSR29jYWZlbzJ5ajBRIn0.dQ3R8cvVFEgU9PnMUXS4QLfP_YvSBV9Vwd159qI_Jxg&from_adp=1&v=503A0D6B261E48DBC4536B21F39F34E770ADBA97&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Engr I",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5790876429?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5790876429?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engr I",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5790876429?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoic0p0cVZxaF84UkdvY2FmZW8yeWowUSIsInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODQ2NTQ0NDAsImlhdCI6MTc4NDA0OTY0MH0.FlS6lh8JSlmzITgfsFEQ9300nb6H5YYnhIpC9y24uZI&from_adp=1&v=9908ACFBCDC19C337BB819BBF40A38A8DB105B84&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5790876429?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoic0p0cVZxaF84UkdvY2FmZW8yeWowUSIsInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODQ2NTQ0NDAsImlhdCI6MTc4NDA0OTY0MH0.FlS6lh8JSlmzITgfsFEQ9300nb6H5YYnhIpC9y24uZI&from_adp=1&v=9908ACFBCDC19C337BB819BBF40A38A8DB105B84&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "honeywell",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "honeywell",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "honeywell",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "honeywell",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "honeywell",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "honeywell",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "honeywell.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "honeywell.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "honeywell.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Eaton Corporation",
+      "leadScore": 256,
+      "leadFreshJobs": 3,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Associate Engineer_Aerospace",
+        "Associate Engineer",
+        "Engineer - Firmware Linux Development"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Associate Engineer_Aerospace",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5799532847?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5799532847?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Associate Engineer_Aerospace",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5799532847?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQwNDk2NDksImV4cCI6MTc4NDY1NDQ0OSwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIiwiY2kiOiJUR202VzZoXzhSR3VWWmFzUHROR2VnIn0.9WSxvODWTLbHe5YZ2TDbF27OCkO9UCo8fnVTmPPDdeU&from_adp=1&v=DE21AF92769BB9105BF964E0F664E1D204A56238&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5799532847?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQwNDk2NDksImV4cCI6MTc4NDY1NDQ0OSwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIiwiY2kiOiJUR202VzZoXzhSR3VWWmFzUHROR2VnIn0.9WSxvODWTLbHe5YZ2TDbF27OCkO9UCo8fnVTmPPDdeU&from_adp=1&v=DE21AF92769BB9105BF964E0F664E1D204A56238&se=",
+          "status": 403
+        },
+        {
+          "title": "Associate Engineer",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5797637545?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5797637545?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Associate Engineer",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5797637545?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6InlPaEZYS2hfOFJHX0dQLXFySW0takEiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTY1MCwiZXhwIjoxNzg0NjU0NDUwLCJ0cyI6ImVjYzJmMWYzIn0.CQ1c3EGz6kK7QS1Njzyt_DBZcxf1XwSb0-AehtVpc7g&from_adp=1&v=85CC42C9E9A9FBDBCA925099F7A50AE32C35203A&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5797637545?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6InlPaEZYS2hfOFJHX0dQLXFySW0takEiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTY1MCwiZXhwIjoxNzg0NjU0NDUwLCJ0cyI6ImVjYzJmMWYzIn0.CQ1c3EGz6kK7QS1Njzyt_DBZcxf1XwSb0-AehtVpc7g&from_adp=1&v=85CC42C9E9A9FBDBCA925099F7A50AE32C35203A&se=",
+          "status": 403
+        },
+        {
+          "title": "Engineer - Firmware Linux Development",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5799532834?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5799532834?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Engineer - Firmware Linux Development",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5799532834?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoiTUx6Y1hLaF84Ukd1Vlphc1B0TkdlZyIsInRzIjoiZWNjMmYxZjMiLCJpYXQiOjE3ODQwNDk2NTEsImV4cCI6MTc4NDY1NDQ1MX0.3Jv6wqvygTwJqwFx9iTuwE0rGScLQvWgCb3SKuhXxMU&from_adp=1&v=41F5E53613094640A4CF5EAC7DC3DBF73DBAC22D&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5799532834?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoiTUx6Y1hLaF84Ukd1Vlphc1B0TkdlZyIsInRzIjoiZWNjMmYxZjMiLCJpYXQiOjE3ODQwNDk2NTEsImV4cCI6MTc4NDY1NDQ1MX0.3Jv6wqvygTwJqwFx9iTuwE0rGScLQvWgCb3SKuhXxMU&from_adp=1&v=41F5E53613094640A4CF5EAC7DC3DBF73DBAC22D&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "eatoncorporation",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "eatoncorporation",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "eatoncorporation",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "eatoncorporation",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "eatoncorporation",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "eatoncorporation",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "eatoncorporation.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "eatoncorporation.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": "fetch failed"
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "eatoncorporation.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Mastercard",
+      "leadScore": 1000,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 15,
+      "leadSources": [
+        "AdzunaIndia",
+        "Jooble"
+      ],
+      "leadSampleTitles": [
+        "Software Engineer I",
+        "Software Engineer II",
+        "Software Engineer II (DevOps)",
+        "Software Engineer II",
+        "Software Engineer II",
+        "Software Engineer II (Mainframe Developer)"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Software Engineer I",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5794001838?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5794001838?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engineer I",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5794001838?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiY2kiOiJ0SklaWWFoXzhSR25UTUNzQkd5OWJBIiwiZXhwIjoxNzg0NjU0NDU4LCJpYXQiOjE3ODQwNDk2NTgsInR0IjoiYXBpIn0.SEdJ0Xdx9I0x5YjDTFXtFWzVxG7pcn3Ag195XbzQGCI&from_adp=1&v=9A0414753B0AEC1860B4AA01317B73BA8C35175D&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5794001838?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiY2kiOiJ0SklaWWFoXzhSR25UTUNzQkd5OWJBIiwiZXhwIjoxNzg0NjU0NDU4LCJpYXQiOjE3ODQwNDk2NTgsInR0IjoiYXBpIn0.SEdJ0Xdx9I0x5YjDTFXtFWzVxG7pcn3Ag195XbzQGCI&from_adp=1&v=9A0414753B0AEC1860B4AA01317B73BA8C35175D&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Engineer II",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/-4730910813186925496",
+          "finalUrl": "https://jooble.org/jdp/-4730910813186925496",
+          "status": 403
+        },
+        {
+          "title": "Software Engineer II (DevOps)",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/-6821177323689692847",
+          "finalUrl": "https://jooble.org/jdp/-6821177323689692847",
+          "status": 403
+        },
+        {
+          "title": "Software Engineer II",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/-5079994457861419687",
+          "finalUrl": "https://jooble.org/jdp/-5079994457861419687",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "mastercard",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "mastercard",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "mastercard",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "mastercard",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "mastercard",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "mastercard",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "mastercard.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "mastercard.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "mastercard.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Vertiv Group",
+      "leadScore": 258,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 3,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Associate Engineer Software",
+        "Engineer I Software Engineering IX",
+        "Associate Engineer Structural"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Associate Engineer Software",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5799163009?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5799163009?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Associate Engineer Software",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5799163009?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0MDQ5NjY4LCJleHAiOjE3ODQ2NTQ0NjgsInR0IjoiYXBpIiwiY2kiOiJWdHV3WnFoXzhSR29jYWZlbzJ5ajBRIn0.WDU3Jn9kYp-0OzHimmnIzdU2athbr54scqmDRjMTVOU&from_adp=1&v=1A8443D70E1EE35B0314F5E50C32AF1B8C03FA61&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5799163009?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0MDQ5NjY4LCJleHAiOjE3ODQ2NTQ0NjgsInR0IjoiYXBpIiwiY2kiOiJWdHV3WnFoXzhSR29jYWZlbzJ5ajBRIn0.WDU3Jn9kYp-0OzHimmnIzdU2athbr54scqmDRjMTVOU&from_adp=1&v=1A8443D70E1EE35B0314F5E50C32AF1B8C03FA61&se=",
+          "status": 403
+        },
+        {
+          "title": "Engineer I Software Engineering IX",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5796122948?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5796122948?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Engineer I Software Engineering IX",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5796122948?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ0NjgsImNpIjoidHVvMlo2aF84Ukc3bk8wZ2NmdnFoUSIsImlhdCI6MTc4NDA0OTY2OCwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.OxzxneY9i9rAoXeHjMK6rHrxFl0Dl7ty2ekIR8QHdIo&from_adp=1&v=0542ABEFF040C1D3AA8EF603E24673C1FDD53663&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5796122948?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ0NjgsImNpIjoidHVvMlo2aF84Ukc3bk8wZ2NmdnFoUSIsImlhdCI6MTc4NDA0OTY2OCwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.OxzxneY9i9rAoXeHjMK6rHrxFl0Dl7ty2ekIR8QHdIo&from_adp=1&v=0542ABEFF040C1D3AA8EF603E24673C1FDD53663&se=",
+          "status": 403
+        },
+        {
+          "title": "Associate Engineer Structural",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5778226134?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5778226134?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Associate Engineer Structural",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5778226134?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTY2OSwiY2kiOiJ2Rm1vWjZoXzhSR3k2Y3hEd19FSzVRIiwiZXhwIjoxNzg0NjU0NDY5LCJ0cyI6ImVjYzJmMWYzIn0.CtCyWA7RzXtpcpZDE5kaO3l88vOSvWfNJCdeRw4BuBU&from_adp=1&v=F0724EA39F9D835A17B29835863C0684707C1121&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5778226134?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTY2OSwiY2kiOiJ2Rm1vWjZoXzhSR3k2Y3hEd19FSzVRIiwiZXhwIjoxNzg0NjU0NDY5LCJ0cyI6ImVjYzJmMWYzIn0.CtCyWA7RzXtpcpZDE5kaO3l88vOSvWfNJCdeRw4BuBU&from_adp=1&v=F0724EA39F9D835A17B29835863C0684707C1121&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "vertiv",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "vertiv",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "vertiv",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "vertiv",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "vertiv",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "vertiv",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "vertiv.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "vertiv.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "vertiv.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "NCR Vyoix",
+      "leadScore": 194,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Software Engineer I - Angular",
+        "Software Quality Engineer I"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Software Engineer I - Angular",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5796405013?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5796405013?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engineer I - Angular",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5796405013?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJjaSI6ImlMZDFkYWhfOFJHem9OWERKcWFWaEEiLCJpYXQiOjE3ODQwNDk2OTIsImV4cCI6MTc4NDY1NDQ5Mn0.EmotNU2-uT0rMR00D95y_Zh_q5tF6dtSmkuzOB8GD6c&from_adp=1&v=ED9325BB5383591C1FAF6BCE4D487A64422245E4&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5796405013?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJjaSI6ImlMZDFkYWhfOFJHem9OWERKcWFWaEEiLCJpYXQiOjE3ODQwNDk2OTIsImV4cCI6MTc4NDY1NDQ5Mn0.EmotNU2-uT0rMR00D95y_Zh_q5tF6dtSmkuzOB8GD6c&from_adp=1&v=ED9325BB5383591C1FAF6BCE4D487A64422245E4&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Quality Engineer I",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5796404997?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5796404997?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Quality Engineer I",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5796404997?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ0OTMsImlhdCI6MTc4NDA0OTY5MywiY2kiOiJYZzhRZHFoXzhSR3pvTlhESnFhVmhBIiwidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIn0.4X2nfCKZ-bBe65PIwIzVvEfIClNxBOoEfKx76cP6z9w&from_adp=1&v=483B1CF906C1C61780DC361EC10FD6CD8196EA89&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5796404997?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ0OTMsImlhdCI6MTc4NDA0OTY5MywiY2kiOiJYZzhRZHFoXzhSR3pvTlhESnFhVmhBIiwidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIn0.4X2nfCKZ-bBe65PIwIzVvEfIClNxBOoEfKx76cP6z9w&from_adp=1&v=483B1CF906C1C61780DC361EC10FD6CD8196EA89&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "ncrvyoix",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "ncrvyoix",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "ncrvyoix",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "ncrvyoix",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "ncrvyoix",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "ncrvyoix",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "ncrvyoix.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "ncrvyoix.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "ncrvyoix.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Aristocrat",
+      "leadScore": 194,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Engineer I (QA)",
+        "Engineer I (QA)"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Engineer I (QA)",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5796513492?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5796513492?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Engineer I (QA)",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5796513492?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ1NTUsImlhdCI6MTc4NDA0OTc1NSwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIiwiY2kiOiJfbUxQbXFoXzhSR3VWWmFzUHROR2VnIn0.AHfLjOWQsbtcsaLZBJx6uZx42W-hDbdMTPpm94Rxkqw&from_adp=1&v=EFF8B513E80F38BFCD8B475856933B323D4817F0&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5796513492?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ1NTUsImlhdCI6MTc4NDA0OTc1NSwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIiwiY2kiOiJfbUxQbXFoXzhSR3VWWmFzUHROR2VnIn0.AHfLjOWQsbtcsaLZBJx6uZx42W-hDbdMTPpm94Rxkqw&from_adp=1&v=EFF8B513E80F38BFCD8B475856933B323D4817F0&se=",
+          "status": 403
+        },
+        {
+          "title": "Engineer I (QA)",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5796196107?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5796196107?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Engineer I (QA)",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5796196107?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiY2kiOiI3aGxrbTZoXzhSR25UTUNzQkd5OWJBIiwiZXhwIjoxNzg0NjU0NTU2LCJpYXQiOjE3ODQwNDk3NTYsInR0IjoiYXBpIn0.zPA1SRliIL-Cm9kE-HYSk0OF9kQ8EMALnfDzfdkvW9U&from_adp=1&v=1501CF9A326F9BF63FC5455277FF442EF1A4EE2B&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5796196107?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiY2kiOiI3aGxrbTZoXzhSR25UTUNzQkd5OWJBIiwiZXhwIjoxNzg0NjU0NTU2LCJpYXQiOjE3ODQwNDk3NTYsInR0IjoiYXBpIn0.zPA1SRliIL-Cm9kE-HYSk0OF9kQ8EMALnfDzfdkvW9U&from_adp=1&v=1501CF9A326F9BF63FC5455277FF442EF1A4EE2B&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "aristocrat",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "aristocrat",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "aristocrat",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "aristocrat",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "aristocrat",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "aristocrat",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "aristocrat.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "aristocrat.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "aristocrat.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Amgen",
+      "leadScore": 181,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Sr Associate Software Engineer",
+        "Associate Software Engineer CRM"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Sr Associate Software Engineer",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5797384748?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5797384748?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Sr Associate Software Engineer",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5797384748?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0MDQ5NzY0LCJleHAiOjE3ODQ2NTQ1NjQsInR0IjoiYXBpIiwiY2kiOiJYTGRFb0toXzhSR29jYWZlbzJ5ajBRIn0.0sNULYjVNlngWI0xSs-Kq-Pj9iTmwQ03UH1h8F5fMpo&from_adp=1&v=B703802FA7CC268704100BF3C34522CD537A6F32&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5797384748?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0MDQ5NzY0LCJleHAiOjE3ODQ2NTQ1NjQsInR0IjoiYXBpIiwiY2kiOiJYTGRFb0toXzhSR29jYWZlbzJ5ajBRIn0.0sNULYjVNlngWI0xSs-Kq-Pj9iTmwQ03UH1h8F5fMpo&from_adp=1&v=B703802FA7CC268704100BF3C34522CD537A6F32&se=",
+          "status": 403
+        },
+        {
+          "title": "Associate Software Engineer CRM",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5788379606?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5788379606?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Associate Software Engineer CRM",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5788379606?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJjaSI6ImNCZkdvS2hfOFJHem9OWERKcWFWaEEiLCJpYXQiOjE3ODQwNDk3NjUsImV4cCI6MTc4NDY1NDU2NX0.LdoWKJNZhUJeDMinhnGTVcJmAfdpOtSTvnqVrObrB20&from_adp=1&v=9914853E6216BD73C188F93BF6E7A0CCE40126BA&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5788379606?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJjaSI6ImNCZkdvS2hfOFJHem9OWERKcWFWaEEiLCJpYXQiOjE3ODQwNDk3NjUsImV4cCI6MTc4NDY1NDU2NX0.LdoWKJNZhUJeDMinhnGTVcJmAfdpOtSTvnqVrObrB20&from_adp=1&v=9914853E6216BD73C188F93BF6E7A0CCE40126BA&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "amgen",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "amgen",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "amgen",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "amgen",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "amgen",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "amgen",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "amgen.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "amgen.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "amgen.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "ADCI HYD 13 SEZ",
+      "leadScore": 181,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Software Development Engineer I, Amazon Payments",
+        "Software Development Engineer I, IN Payments, Use Cases -Tech"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Software Development Engineer I, Amazon Payments",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5799815415?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5799815415?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Development Engineer I, Amazon Payments",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5799815415?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0MDQ5Nzc3LCJleHAiOjE3ODQ2NTQ1NzcsInR0IjoiYXBpIiwiY2kiOiJYQ1RhcDZoXzhSR29jYWZlbzJ5ajBRIn0.ZlD1XdPxyZBfWQRFZHAe_WqJBArjpjwieH5ofeT_xLw&from_adp=1&v=A8DBE12EDF7D461447E40A0EA0BE4998A71EF46D&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5799815415?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0MDQ5Nzc3LCJleHAiOjE3ODQ2NTQ1NzcsInR0IjoiYXBpIiwiY2kiOiJYQ1RhcDZoXzhSR29jYWZlbzJ5ajBRIn0.ZlD1XdPxyZBfWQRFZHAe_WqJBArjpjwieH5ofeT_xLw&from_adp=1&v=A8DBE12EDF7D461447E40A0EA0BE4998A71EF46D&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Development Engineer I, IN Payments, Use Cases -Tech",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5786646904?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5786646904?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Development Engineer I, IN Payments, Use Cases -Tech",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5786646904?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ1NzgsImlhdCI6MTc4NDA0OTc3OCwiY2kiOiJ3UFZPcUtoXzhSRzduTzBnY2Z2cWhRIiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.viK77wZ-UseA182wKFymThZ05e2ntmxCcAqXhXdzJx8&from_adp=1&v=F93B6649EF6074167C17C3E9CF49849BC8214473&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5786646904?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ1NzgsImlhdCI6MTc4NDA0OTc3OCwiY2kiOiJ3UFZPcUtoXzhSRzduTzBnY2Z2cWhRIiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.viK77wZ-UseA182wKFymThZ05e2ntmxCcAqXhXdzJx8&from_adp=1&v=F93B6649EF6074167C17C3E9CF49849BC8214473&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "adcihyd13sez",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "adcihyd13sez",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "adcihyd13sez",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "adcihyd13sez",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "adcihyd13sez",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "adcihyd13sez",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "adcihyd13sez.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "adcihyd13sez.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "adcihyd13sez.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "American Express",
+      "leadScore": 181,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Software Engineer II",
+        "Software Engineer I"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Software Engineer II",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5798558934?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5798558934?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engineer II",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5798558934?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg0NjU0NTg3LCJjaSI6ImJJM0VyYWhfOFJHeTZjeER3X0VLNVEiLCJpYXQiOjE3ODQwNDk3ODcsInR0IjoiYXBpIn0.1I9GWOuIWgywtR4fXXMQ7Eymh3N2OpqdGA5TsdFtCic&from_adp=1&v=B97BC36C1C27FE9FD60DEA1AD80A379B5997E74F&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5798558934?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg0NjU0NTg3LCJjaSI6ImJJM0VyYWhfOFJHeTZjeER3X0VLNVEiLCJpYXQiOjE3ODQwNDk3ODcsInR0IjoiYXBpIn0.1I9GWOuIWgywtR4fXXMQ7Eymh3N2OpqdGA5TsdFtCic&from_adp=1&v=B97BC36C1C27FE9FD60DEA1AD80A379B5997E74F&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Engineer I",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5791037421?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5791037421?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engineer I",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5791037421?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTc4OCwiY2kiOiJicmxVcnFoXzhSR3k2Y3hEd19FSzVRIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NDY1NDU4OH0.JDWVi3lAMyy_vAbmzr2893XVwdv-9ZHSmzYyalcOMt0&from_adp=1&v=79A80E80674267B4295E3F6F360427F37FB0BFB3&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5791037421?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTc4OCwiY2kiOiJicmxVcnFoXzhSR3k2Y3hEd19FSzVRIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NDY1NDU4OH0.JDWVi3lAMyy_vAbmzr2893XVwdv-9ZHSmzYyalcOMt0&from_adp=1&v=79A80E80674267B4295E3F6F360427F37FB0BFB3&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "americanexpress",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "americanexpress",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "americanexpress",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "americanexpress",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "americanexpress",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "americanexpress",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "americanexpress.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "americanexpress.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "americanexpress.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "AspenTech",
+      "leadScore": 181,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Power Systems Engineer II",
+        "Software Quality Engineer I"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Power Systems Engineer II",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5797385633?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5797385633?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Power Systems Engineer II",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5797385633?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTgwMCwiZXhwIjoxNzg0NjU0NjAwLCJjaSI6IlN1N0R0YWhfOFJHblRNQ3NCR3k5YkEiLCJ0cyI6ImVjYzJmMWYzIn0.DbBUHYi-ZAGUhrBFanRrevgyzSqR2pODDmrpFXiizHg&from_adp=1&v=0F6E9A32CA67ADFE1F0A50F473D4A9B892886CE5&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5797385633?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTgwMCwiZXhwIjoxNzg0NjU0NjAwLCJjaSI6IlN1N0R0YWhfOFJHblRNQ3NCR3k5YkEiLCJ0cyI6ImVjYzJmMWYzIn0.DbBUHYi-ZAGUhrBFanRrevgyzSqR2pODDmrpFXiizHg&from_adp=1&v=0F6E9A32CA67ADFE1F0A50F473D4A9B892886CE5&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Quality Engineer I",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5794621935?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5794621935?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Quality Engineer I",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5794621935?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg0NjU0NjAzLCJpYXQiOjE3ODQwNDk4MDMsInR0IjoiYXBpIiwiY2kiOiJhcU5ndDZoXzhSR29jYWZlbzJ5ajBRIn0.14Hl20Uy87l1dzIGWtQKigUNieCnGM0N60I214peXiU&from_adp=1&v=B39D8984FBDEA9154B62B5277C1A6B5DDE76942B&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5794621935?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg0NjU0NjAzLCJpYXQiOjE3ODQwNDk4MDMsInR0IjoiYXBpIiwiY2kiOiJhcU5ndDZoXzhSR29jYWZlbzJ5ajBRIn0.14Hl20Uy87l1dzIGWtQKigUNieCnGM0N60I214peXiU&from_adp=1&v=B39D8984FBDEA9154B62B5277C1A6B5DDE76942B&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "aspentech",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "aspentech",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "aspentech",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "aspentech",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "aspentech",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "aspentech",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "aspentech.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "aspentech.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "aspentech.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Cornerstone OnDemand",
+      "leadScore": 168,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Junior Engineer",
+        "Junior Engineer"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Junior Engineer",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5793572427?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5793572427?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Junior Engineer",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5793572427?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ2MTEsInR0IjoiYXBpIiwiY2kiOiJCSm9IdktoXzhSRzduTzBnY2Z2cWhRIiwiaWF0IjoxNzg0MDQ5ODExLCJ0cyI6ImVjYzJmMWYzIn0.RHr8Wi-C9FYsgUFF4Qne8QLWTwrew4XhyC1hk0K-cXE&from_adp=1&v=3ED3237D0445732539659FE8E30C5D8D6D6AE095&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5793572427?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODQ2NTQ2MTEsInR0IjoiYXBpIiwiY2kiOiJCSm9IdktoXzhSRzduTzBnY2Z2cWhRIiwiaWF0IjoxNzg0MDQ5ODExLCJ0cyI6ImVjYzJmMWYzIn0.RHr8Wi-C9FYsgUFF4Qne8QLWTwrew4XhyC1hk0K-cXE&from_adp=1&v=3ED3237D0445732539659FE8E30C5D8D6D6AE095&se=",
+          "status": 403
+        },
+        {
+          "title": "Junior Engineer",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5793571734?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5793571734?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Junior Engineer",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5793571734?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6Im9raVN2S2hfOFJHem9OWERKcWFWaEEiLCJpYXQiOjE3ODQwNDk4MTIsImV4cCI6MTc4NDY1NDYxMiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.sk71BjD1YsBiG6Ifgsh4ipgu1R8rBeVB1bBfOhx6RxQ&from_adp=1&v=DA02A72C5061E52D51C9F80FEE70C2E1C7F2710A&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5793571734?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6Im9raVN2S2hfOFJHem9OWERKcWFWaEEiLCJpYXQiOjE3ODQwNDk4MTIsImV4cCI6MTc4NDY1NDYxMiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.sk71BjD1YsBiG6Ifgsh4ipgu1R8rBeVB1bBfOhx6RxQ&from_adp=1&v=DA02A72C5061E52D51C9F80FEE70C2E1C7F2710A&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "cornerstoneondemand",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "cornerstoneondemand",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "cornerstoneondemand",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "cornerstoneondemand",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "cornerstoneondemand",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "cornerstoneondemand",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "cornerstoneondemand.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "cornerstoneondemand.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "cornerstoneondemand.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Best Buy",
+      "leadScore": 168,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Software Engineer I",
+        "Software Engineer I"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Software Engineer I",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5792029074?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5792029074?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engineer I",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5792029074?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTgyMCwiZXhwIjoxNzg0NjU0NjIwLCJjaSI6ImtraVl3YWhfOFJHblRNQ3NCR3k5YkEiLCJ0cyI6ImVjYzJmMWYzIn0.KlSmgqXfEl7u1QEe4ynDTuijZEIiUzksScyJ6olKvFQ&from_adp=1&v=7DDE97496845E1AB57A76A87F7CBFFD9BDF049D1&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5792029074?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTgyMCwiZXhwIjoxNzg0NjU0NjIwLCJjaSI6ImtraVl3YWhfOFJHblRNQ3NCR3k5YkEiLCJ0cyI6ImVjYzJmMWYzIn0.KlSmgqXfEl7u1QEe4ynDTuijZEIiUzksScyJ6olKvFQ&from_adp=1&v=7DDE97496845E1AB57A76A87F7CBFFD9BDF049D1&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Engineer I",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5786396927?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5786396927?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engineer I",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5786396927?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQwNDk4MjEsInR0IjoiYXBpIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NDY1NDYyMSwiY2kiOiJ0aVlkd3FoXzhSR3k2Y3hEd19FSzVRIn0.1JI7hE44lakEdvRwojbx5FEcclbjdindf3QdThz040g&from_adp=1&v=A173EA587101CA63BE42109D48531A552A472547&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5786396927?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQwNDk4MjEsInR0IjoiYXBpIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NDY1NDYyMSwiY2kiOiJ0aVlkd3FoXzhSR3k2Y3hEd19FSzVRIn0.1JI7hE44lakEdvRwojbx5FEcclbjdindf3QdThz040g&from_adp=1&v=A173EA587101CA63BE42109D48531A552A472547&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "bestbuy",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "bestbuy",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "bestbuy",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "bestbuy",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "bestbuy",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "bestbuy",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "bestbuy.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "bestbuy.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "bestbuy.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Reliance Industries Limited",
+      "leadScore": 168,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Graduate Engineer Trainee ( 82773471 )",
+        "Graduate Engineer Trainee ( 82773428 )"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Graduate Engineer Trainee ( 82773471 )",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5792799031?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5792799031?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Graduate Engineer Trainee ( 82773471 )",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5792799031?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0MDQ5ODU4LCJleHAiOjE3ODQ2NTQ2NTgsInR0IjoiYXBpIiwiY2kiOiIxdGhjMktoXzhSR29jYWZlbzJ5ajBRIn0.NlxRAWQTVjU3A0XswheDpmOf6F-s6rAGxPRBQuJZ6Bo&from_adp=1&v=FE0FE3E70EC7C4CB56EF15DCF4A84686797FF89E&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5792799031?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0MDQ5ODU4LCJleHAiOjE3ODQ2NTQ2NTgsInR0IjoiYXBpIiwiY2kiOiIxdGhjMktoXzhSR29jYWZlbzJ5ajBRIn0.NlxRAWQTVjU3A0XswheDpmOf6F-s6rAGxPRBQuJZ6Bo&from_adp=1&v=FE0FE3E70EC7C4CB56EF15DCF4A84686797FF89E&se=",
+          "status": 403
+        },
+        {
+          "title": "Graduate Engineer Trainee ( 82773428 )",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5792257239?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5792257239?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Graduate Engineer Trainee ( 82773428 )",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5792257239?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTg1OSwiZXhwIjoxNzg0NjU0NjU5LCJjaSI6IldLYnUyS2hfOFJHblRNQ3NCR3k5YkEiLCJ0cyI6ImVjYzJmMWYzIn0.2MKSsVBBQbXnWehs8pLILt8ys7Js-9gbjKDjvLvpVlw&from_adp=1&v=622F87C322D41133A5C15C1F012F204221677917&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5792257239?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDA0OTg1OSwiZXhwIjoxNzg0NjU0NjU5LCJjaSI6IldLYnUyS2hfOFJHblRNQ3NCR3k5YkEiLCJ0cyI6ImVjYzJmMWYzIn0.2MKSsVBBQbXnWehs8pLILt8ys7Js-9gbjKDjvLvpVlw&from_adp=1&v=622F87C322D41133A5C15C1F012F204221677917&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "relianceindustries",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "relianceindustries",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "relianceindustries",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "relianceindustries",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "relianceindustries",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "relianceindustries",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "relianceindustries.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "relianceindustries.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "relianceindustries.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "reliance",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "reliance",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "reliance",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "reliance",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "reliance",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "reliance",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "reliance.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": "candidate did not pass same-company check"
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "reliance.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": "candidate did not pass same-company check"
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "reliance.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": "candidate did not pass same-company check"
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Funding Societies",
+      "leadScore": 168,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "Jooble"
+      ],
+      "leadSampleTitles": [
+        "Product Security Intern",
+        "Product Security Intern"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Product Security Intern",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/8336560962188985366",
+          "finalUrl": "https://jooble.org/jdp/8336560962188985366",
+          "status": 403
+        },
+        {
+          "title": "Product Security Intern",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/8655260588851198432",
+          "finalUrl": "https://jooble.org/jdp/8655260588851198432",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "fundingsocieties",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "fundingsocieties",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "fundingsocieties",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "fundingsocieties",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "fundingsocieties",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "fundingsocieties",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "fundingsocieties.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "fundingsocieties.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "fundingsocieties.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    }
+  ]
+}

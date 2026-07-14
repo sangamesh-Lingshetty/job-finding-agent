@@ -1175,9 +1175,9 @@ const CONFIG = {
 
   USER_ROLE_FAMILIES: {
     "Fresher / Associate Engineer": ["software", "backend", "frontend", "fullstack", "qa"],
-    "Backend Engineer": ["backend", "fullstack", "software"],
+    "Backend Engineer": ["backend", "fullstack", "software", "frontend"],
     "Full Stack Engineer": ["fullstack", "backend", "frontend", "software"],
-    "Frontend Engineer": ["frontend", "fullstack", "software"],
+    "Frontend Engineer": ["frontend", "fullstack", "software", "backend"],
     "DevOps / SRE": ["devops"],
     "DevOps Engineer": ["devops"],
     "Platform Engineer": ["devops", "software"],
@@ -1565,9 +1565,11 @@ function getIndiaEligibility(job) {
     CONFIG.LOCATION_RULES.INDIA_WORLDWIDE_PATTERNS,
   );
   const explicitIndiaEligibility = hasExplicitIndiaEligibility(fullText);
+  // A generic mention of "remote" in a job description must not relabel an
+  // India office role as remote. Require the location or an explicit India-WFH claim.
   const hasRemoteSignal =
-    hasAnyTerm(fullText, CONFIG.REMOTE_KEYWORDS) ||
     hasAnyTerm(locationText, CONFIG.REMOTE_KEYWORDS) ||
+    hasAnyTerm(fullText, ["remote india", "india remote", "work from home", "wfh"]) ||
     hasWorldwideSignal;
   const hasVerifiedCompanyIndiaProof =
     job.india_hiring_verified === true ||
@@ -1762,6 +1764,47 @@ function getAgeHours(value) {
   return (Date.now() - time) / (1000 * 60 * 60);
 }
 
+function parseRelativePostedAt(value = "", now = Date.now()) {
+  const text = normalizeTerm(value);
+  if (!text) return "";
+
+  if (/\b(just posted|posted today|today)\b/.test(text)) {
+    return new Date(now).toISOString();
+  }
+
+  const match = text.match(
+    /\bposted\s+(\d+)\+?\s*(minute|minutes|min|mins|hour|hours|hr|hrs|day|days|week|weeks)\s+ago\b/,
+  );
+  if (!match) return "";
+
+  const amount = Number(match[1]);
+  if (!Number.isFinite(amount)) return "";
+
+  const unit = match[2];
+  const multipliers = {
+    minute: 60 * 1000,
+    minutes: 60 * 1000,
+    min: 60 * 1000,
+    mins: 60 * 1000,
+    hour: 60 * 60 * 1000,
+    hours: 60 * 60 * 1000,
+    hr: 60 * 60 * 1000,
+    hrs: 60 * 60 * 1000,
+    day: 24 * 60 * 60 * 1000,
+    days: 24 * 60 * 60 * 1000,
+    week: 7 * 24 * 60 * 60 * 1000,
+    weeks: 7 * 24 * 60 * 60 * 1000,
+  };
+  const multiplier = multipliers[unit];
+  if (!multiplier) return "";
+
+  const boundaryBuffer =
+    unit === "day" || unit === "days" || unit === "week" || unit === "weeks"
+      ? 60 * 60 * 1000
+      : 0;
+  return new Date(now - Math.max(0, amount * multiplier - boundaryBuffer)).toISOString();
+}
+
 function formatAge(value, unit = "day") {
   const time = getDateTime(value);
   if (!time) return "";
@@ -1781,7 +1824,10 @@ function formatAge(value, unit = "day") {
 }
 
 function getSourcePostedAt(job = {}) {
-  return job.source_posted_at || job.sourcePostedAt || job.posted_at || job.posted || "";
+  const raw = job.source_posted_at || job.sourcePostedAt || job.posted_at || job.posted || "";
+  if (!raw) return "";
+  if (getDateTime(raw)) return raw;
+  return parseRelativePostedAt(raw);
 }
 
 function getFirstSeenAt(job = {}) {
@@ -1915,9 +1961,7 @@ function getFreshnessInfo(job = {}) {
 function isCacheFreshnessEligible(job) {
   const freshness = getFreshnessInfo(job);
 
-  return ["hot", "fresh", "recent", "older", "newly_discovered"].includes(
-    freshness.bucket,
-  );
+  return ["hot", "fresh", "recent", "newly_discovered"].includes(freshness.bucket);
 }
 
 function isPreviewFreshnessEligible(job) {
@@ -2172,6 +2216,18 @@ function getExperienceSignals(job) {
     "software engineer iii",
     "engineer 3",
     "engineer iii",
+    "l4",
+    "l5",
+    "l6",
+    "level 4",
+    "level 5",
+    "level 6",
+    "p4",
+    "p5",
+    "p6",
+    "ic4",
+    "ic5",
+    "ic6",
   ]);
   const staffPlusTitle = hasAnyTerm(title, [
     "staff",
@@ -2187,6 +2243,18 @@ function getExperienceSignals(job) {
     "software engineer iii",
     "engineer 3",
     "engineer iii",
+    "l4",
+    "l5",
+    "l6",
+    "level 4",
+    "level 5",
+    "level 6",
+    "p4",
+    "p5",
+    "p6",
+    "ic4",
+    "ic5",
+    "ic6",
     "director",
     "head of",
     "vp",
@@ -2196,6 +2264,20 @@ function getExperienceSignals(job) {
     "sde ii",
     "software engineer 2",
     "software engineer ii",
+    "engineer 2",
+    "engineer ii",
+    "l2",
+    "l3",
+    "level 2",
+    "level 3",
+    "p2",
+    "p3",
+    "ic2",
+    "ic3",
+    "applied scientist ii",
+    "research scientist ii",
+    "data scientist ii",
+    "scientist ii",
   ]);
   const entryTitle = hasAnyTerm(title, [
     "junior",
@@ -2933,6 +3015,28 @@ function scoreJobForUser(job, user) {
   );
 }
 
+function getExactDirectAtsRoleBoost(
+  job,
+  user,
+  classification,
+  allowedRoles,
+  roleTerms,
+  skillScore,
+  experienceFit,
+) {
+  if (!isDirectAtsJob(job)) return 0;
+  if (skillScore >= 8) return 0;
+  if (!["experience_verified", "open_level"].includes(experienceFit.status)) return 0;
+  if (!allowedRoles.includes(classification.role)) return 0;
+
+  const title = normalizeTerm(job.title || "");
+  const titleHasUserRole =
+    roleTerms.some((term) => includesTerm(title, term)) ||
+    classification.role === allowedRoles[0];
+
+  return titleHasUserRole ? 4 : 0;
+}
+
 function scoreOpportunityForUser(job, user, options = {}) {
   const text = getJobText(job);
   const title = normalizeTerm(job.title);
@@ -3017,10 +3121,25 @@ function scoreOpportunityForUser(job, user, options = {}) {
       : experienceFit.status === "stretch"
         ? -14
           : experienceFit.status === "open_level"
-            ? 2
+          ? 2
             : 4;
+  const exactDirectAtsRoleBoost = getExactDirectAtsRoleBoost(
+    job,
+    user,
+    classification,
+    allowedRoles,
+    roleTerms,
+    skillScore,
+    experienceFit,
+  );
   const baseScore =
-    roleScore + skillScore + locationScore + freshnessScore + sourceScore + experienceScore;
+    roleScore +
+    skillScore +
+    locationScore +
+    freshnessScore +
+    sourceScore +
+    experienceScore +
+    exactDirectAtsRoleBoost;
 
   return Math.max(0, Math.min(100, baseScore));
 }

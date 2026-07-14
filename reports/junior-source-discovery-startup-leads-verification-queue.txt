@@ -1,0 +1,27 @@
+Junior Source Verification Queue
+Discovery-only. Do not send these jobs directly.
+
+1. FUTO | score=84 | fresh=1 | junior=1 | sources=HNWhoIsHiring
+   sample: Startup hiring roles
+   search: FUTO careers
+   search: FUTO jobs India
+   search: FUTO software engineer I India careers
+
+2. ChainSecurity | score=84 | fresh=1 | junior=1 | sources=HNWhoIsHiring
+   sample: Startup hiring roles
+   search: ChainSecurity careers
+   search: ChainSecurity jobs India
+   search: ChainSecurity software engineer I India careers
+
+3. MixRank (YC S11) | score=84 | fresh=1 | junior=1 | sources=HNWhoIsHiring
+   sample: Junior Software Engineer
+   search: MixRank (YC S11) careers
+   search: MixRank (YC S11) jobs India
+   search: MixRank (YC S11) software engineer I India careers
+
+4. Walmart Global Tech (International Digital Experiences) | score=84 | fresh=1 | junior=1 | sources=HNWhoIsHiring
+   sample: Software Engineer
+   search: Walmart Global Tech (International Digital Experiences) careers
+   search: Walmart Global Tech (International Digital Experiences) jobs India
+   search: Walmart Global Tech (International Digital Experiences) software engineer I India careers
+

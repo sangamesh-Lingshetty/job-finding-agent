@@ -35,6 +35,7 @@ const SAMPLE_LINK_LIMIT = Number(process.env.JUNIOR_LEADS_SAMPLE_LINK_LIMIT || 4
 const FETCH_DELAY_MS = Number(process.env.JUNIOR_LEADS_VERIFY_DELAY_MS || 350);
 const FETCH_TIMEOUT = Number(process.env.JUNIOR_LEADS_VERIFY_TIMEOUT || CONFIG.FETCH_TIMEOUT || 25000);
 const MIN_SCORE = Number(process.env.JUNIOR_LEADS_VERIFY_MIN_SCORE || 70);
+const ALLOW_ATS_SLUG_GUESSES = process.env.ALLOW_ATS_SLUG_GUESSES === "true";
 
 const STRICT_LOCATION_STATUSES = new Set([
   "india_verified",
@@ -182,6 +183,7 @@ function detectAtsFromText(text = "", source = "html") {
     { atsType: "recruitee", regex: /https?:\/\/([^.\s"'/?]+)\.recruitee\.com/gi },
     { atsType: "smartrecruiters", regex: /api\.smartrecruiters\.com\/v1\/companies\/([^/\s"'?&]+)\/postings/gi },
     { atsType: "smartrecruiters", regex: /jobs\.smartrecruiters\.com\/([^/\s"'?&]+)/gi },
+    { atsType: "personio", regex: /https?:\/\/([^/\s"']+\.jobs\.personio\.de)(?:\/xml|\/job\/[^"'\s<>]*)?/gi },
     { atsType: "freshteam", regex: /https?:\/\/([^/\s"']+\.freshteam\.com)\/jobs(?:[/?#][^"'\s<>]*)?/gi },
     { atsType: "keka_embed", regex: /https?:\/\/([^/\s"']+\.keka\.com)\/careers\/api\/embedjobs\/js\/([a-f0-9-]+)/gi },
     { atsType: "keka", regex: /https?:\/\/([^/\s"']+\.keka\.com)\/careers(?:[/?#][^"'\s<>]*)?/gi },
@@ -347,6 +349,7 @@ function buildSlugGuessCandidates(companyName = "") {
     { atsType: "workable", atsSlug: variant, evidence: "validated slug guess", source: "slug-guess" },
     { atsType: "recruitee", atsSlug: variant, evidence: "validated slug guess", source: "slug-guess" },
     { atsType: "smartrecruiters", atsSlug: variant, evidence: "validated slug guess", source: "slug-guess" },
+    { atsType: "personio", atsSlug: `${variant}.jobs.personio.de`, evidence: "validated slug guess", source: "slug-guess" },
     { atsType: "freshteam", atsSlug: `${variant}.freshteam.com`, evidence: "validated slug guess", source: "slug-guess" },
     { atsType: "keka", atsSlug: `${variant}.keka.com`, evidence: "validated slug guess", source: "slug-guess" },
   ]);
@@ -382,8 +385,10 @@ async function collectCandidatesFromLeadLinks(lead) {
     await sleep(150);
   }
 
-  for (const candidate of buildSlugGuessCandidates(lead.company)) {
-    candidates.set(candidateKey(candidate), candidate);
+  if (ALLOW_ATS_SLUG_GUESSES) {
+    for (const candidate of buildSlugGuessCandidates(lead.company)) {
+      candidates.set(candidateKey(candidate), candidate);
+    }
   }
 
   return {
@@ -631,6 +636,7 @@ function buildReport(results, partial = false) {
     limit: LIMIT,
     sampleLinkLimit: SAMPLE_LINK_LIMIT,
     minScore: MIN_SCORE,
+    allowAtsSlugGuesses: ALLOW_ATS_SLUG_GUESSES,
     promotionRule:
       "Only keep_watch candidates with verified direct source + strict India jobs + fresh 0-4/open/core/senior lane proof should be manually promoted.",
     summary,

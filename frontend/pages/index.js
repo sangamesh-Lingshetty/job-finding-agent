@@ -20,120 +20,19 @@ const DEFAULT_PREVIEW_FORM = {
   experience_level: "0-4 years",
 };
 
-const INITIAL_PREVIEW_LANES = {
+const EMPTY_PREVIEW_LANES = {
   applyToday: [],
-  goodBackup: [
-    {
-      title: "Software Development Engineer - I",
-      company: "GoKwik",
-      location: "Bengaluru / Gurugram, India",
-      score: 98,
-      freshnessLabel: "Fresh role",
-      tier: "Direct Verified",
-      badges: ["Early Career Match", "Onsite India"],
-      url: "https://gokwik.keka.com/careers/jobdetails/152892",
-    },
-    {
-      title: "Software Engineer",
-      company: "NielsenIQ",
-      location: "Chennai, India",
-      score: 88,
-      freshnessLabel: "Fresh role",
-      tier: "Direct Verified",
-      badges: ["Open-Level Role", "Onsite India"],
-      url: "https://jobs.smartrecruiters.com/NielsenIQ/744000139549334-software-engineer",
-    },
-    {
-      title: "Software Engineer (Java and AWS)",
-      company: "Sophos",
-      location: "India",
-      score: 84,
-      freshnessLabel: "Recent",
-      tier: "Direct Verified",
-      badges: ["Open-Level Role", "Remote India"],
-      url: "https://jobs.lever.co/sophos/d99d071c-7388-4415-92c2-abc31dae6e02",
-    },
-    {
-      title: "Full Stack Engineer, Billing",
-      company: "Stripe",
-      location: "Worldwide remote",
-      score: 100,
-      freshnessLabel: "Recent",
-      tier: "Direct Verified",
-      badges: ["Open-Level Role", "No Restriction Remote"],
-      url: "https://stripe.com/jobs/search?gh_jid=6786324",
-    },
-    {
-      title: "Associate Software Engineer",
-      company: "Maersk",
-      location: "Bengaluru, India",
-      score: 100,
-      freshnessLabel: "Recent",
-      tier: "Direct Verified",
-      badges: ["Early Career Match", "Onsite India"],
-      url: "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103",
-    },
-    {
-      title: "Associate Engineer Software",
-      company: "Vertiv Group",
-      location: "Pune, India",
-      score: 94,
-      freshnessLabel: "Recent",
-      tier: "Direct Verified",
-      badges: ["Early Career Match", "Onsite India"],
-      url: "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20277203",
-    },
-    {
-      title: "Software Engineering Intern",
-      company: "Scrut Automation",
-      location: "India",
-      score: 90,
-      freshnessLabel: "Recent",
-      tier: "Direct Verified",
-      badges: ["Early Career Match", "India Valid"],
-      url: "https://scrut.keka.com/careers/jobdetails/151702",
-    },
-    {
-      title: "Software Engineer, Infrastructure",
-      company: "Notion",
-      location: "Hyderabad, India, Hybrid",
-      score: 78,
-      freshnessLabel: "Recent",
-      tier: "Direct Verified",
-      badges: ["Open-Level Role", "Hybrid India"],
-      url: "https://jobs.ashbyhq.com/notion/42f18ccd-c4c8-4a85-8c1f-de12c575fe87",
-    },
-    {
-      title: "Software Engineer, Apps",
-      company: "Headout",
-      location: "Bengaluru, India",
-      score: 100,
-      freshnessLabel: "Recent",
-      tier: "Direct Verified",
-      badges: ["Early Career Match", "Remote India"],
-      url: "https://job-boards.greenhouse.io/headoutlinkedin/jobs/4696465006",
-    },
-    {
-      title: "Software Engineer - Hypervisor",
-      company: "Rubrik",
-      location: "Bengaluru, India",
-      score: 80,
-      freshnessLabel: "Recent",
-      tier: "Direct Verified",
-      badges: ["Open-Level Role", "Onsite India"],
-      url: "https://www.rubrik.com/company/careers/departments/job.8050714?gh_jid=8050714",
-    },
-  ],
+  goodBackup: [],
   exploreOlder: [],
   verifiedWeb: [],
 };
 
-const INITIAL_PREVIEW_STATS = {
-  visibleCount: 10,
-  scanned: 1016,
-  matched: 17,
-  rejected: 999,
-};
+const PREVIEW_LOADING_STEPS = [
+  "Fetching direct company jobs",
+  "Checking India and remote eligibility",
+  "Removing stale, senior, and bad-fit roles",
+  "Ranking the top matched jobs",
+];
 
 const problemRows = [
   ["200+ applicants in first hour", "Direct from company ATS"],
@@ -146,7 +45,7 @@ const steps = [
   {
     number: "01",
     title: "Set your role once",
-    body: "Tell us your role, experience, and stack.",
+    body: "Tell us your role and experience level.",
   },
   {
     number: "02",
@@ -160,16 +59,23 @@ const steps = [
   },
 ];
 
+function keywordsForPreviewRole(role) {
+  if (role === "Remote India Engineering") {
+    return "software engineer, engineer, backend, frontend, full stack, platform, cloud, devops";
+  }
+
+  return "software engineer, associate software engineer, sde 1, java, python, javascript, react, node";
+}
+
 export default function Home() {
   const [previewForm, setPreviewForm] = useState(DEFAULT_PREVIEW_FORM);
   const [previewLoading, setPreviewLoading] = useState(false);
+  const [previewLoadingStep, setPreviewLoadingStep] = useState(0);
   const [previewError, setPreviewError] = useState("");
   const [previewDone, setPreviewDone] = useState(false);
-  const [previewNotice, setPreviewNotice] = useState(
-    "Latest verified sample.",
-  );
-  const [previewStats, setPreviewStats] = useState(INITIAL_PREVIEW_STATS);
-  const [previewLanes, setPreviewLanes] = useState(INITIAL_PREVIEW_LANES);
+  const [previewNotice, setPreviewNotice] = useState("");
+  const [previewStats, setPreviewStats] = useState(null);
+  const [previewLanes, setPreviewLanes] = useState(EMPTY_PREVIEW_LANES);
   const [form, setForm] = useState(initialForm);
   const [telegramUrl, setTelegramUrl] = useState("");
   const [telegramAppUrl, setTelegramAppUrl] = useState("");
@@ -207,27 +113,56 @@ export default function Home() {
     };
   }, [activationStatus, signupToken]);
 
+  useEffect(() => {
+    if (!previewLoading) {
+      setPreviewLoadingStep(0);
+      return undefined;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setPreviewLoadingStep((current) =>
+        Math.min(current + 1, PREVIEW_LOADING_STEPS.length - 1),
+      );
+    }, 900);
+
+    return () => window.clearInterval(intervalId);
+  }, [previewLoading]);
+
   function updateField(event) {
     const { name, value } = event.target;
-    setForm((current) => ({ ...current, [name]: value }));
+    setForm((current) => ({
+      ...current,
+      [name]: value,
+      ...(name === "job_role" ? { keywords: keywordsForPreviewRole(value) } : {}),
+    }));
   }
 
   function updatePreviewField(event) {
     const { name, value } = event.target;
-    setPreviewForm((current) => ({ ...current, [name]: value }));
+    setPreviewForm((current) => ({
+      ...current,
+      [name]: value,
+      ...(name === "job_role" ? { keywords: keywordsForPreviewRole(value) } : {}),
+    }));
   }
 
   async function loadPreview(nextPreviewForm) {
     setPreviewLoading(true);
+    setPreviewLoadingStep(0);
     setPreviewError("");
-    setPreviewNotice("Refreshing live preview...");
+    setPreviewNotice("");
     setPreviewDone(false);
+    setPreviewStats(null);
+    setPreviewLanes(EMPTY_PREVIEW_LANES);
 
     try {
       const response = await fetch("/api/preview-jobs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(nextPreviewForm),
+        body: JSON.stringify({
+          ...nextPreviewForm,
+          keywords: keywordsForPreviewRole(nextPreviewForm.job_role),
+        }),
       });
       const data = await response.json();
 
@@ -257,7 +192,9 @@ export default function Home() {
       setPreviewNotice("");
       setPreviewDone(true);
     } catch (err) {
-      setPreviewNotice("Live refresh is slow right now. Latest sample stays visible.");
+      setPreviewError(err.message || "Could not load preview.");
+      setPreviewStats(null);
+      setPreviewLanes(EMPTY_PREVIEW_LANES);
       setPreviewDone(true);
     } finally {
       setPreviewLoading(false);
@@ -463,16 +400,6 @@ export default function Home() {
                   <small className="role-availability-note">More roles coming soon</small>
                 </label>
                 <label>
-                  <span>Stack</span>
-                  <input
-                    name="keywords"
-                    type="text"
-                    value={previewForm.keywords}
-                    onChange={updatePreviewField}
-                    placeholder="react, node, python"
-                  />
-                </label>
-                <label>
                   <span>Experience</span>
                   <select
                     name="experience_level"
@@ -491,7 +418,7 @@ export default function Home() {
                   <strong>India / Remote</strong>
                 </div>
                 <button type="submit" disabled={previewLoading}>
-                  {previewLoading ? "Scanning..." : "Refresh live preview"}
+                  {previewLoading ? "Scanning..." : "Search jobs"}
                 </button>
               </form>
 
@@ -499,8 +426,24 @@ export default function Home() {
 
               {previewNotice ? <p className="preview-notice">{previewNotice}</p> : null}
 
-              {previewLoading && !previewStats ? (
-                <p className="preview-empty">Scanning fresh India-valid jobs...</p>
+              {previewLoading ? (
+                <div className="preview-loading-state" aria-live="polite">
+                  <strong>{PREVIEW_LOADING_STEPS[previewLoadingStep]}</strong>
+                  <span>
+                    We are reading direct company roles, checking fit, and preparing
+                    the strongest matches.
+                  </span>
+                  <div className="preview-loading-steps">
+                    {PREVIEW_LOADING_STEPS.map((step, index) => (
+                      <span
+                        className={index <= previewLoadingStep ? "active" : ""}
+                        key={step}
+                      >
+                        {step}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ) : null}
 
               {previewStats ? (
@@ -522,33 +465,42 @@ export default function Home() {
 
               {previewDone && !previewStats?.visibleCount ? (
                 <p className="preview-empty">
-                  No strong match cleared the preview yet. Try Software Engineer,
-                  Backend Engineer, or Full Stack Engineer.
+                  No strong match cleared the preview yet. Try Software Engineer or
+                  Remote India Engineering.
                 </p>
               ) : null}
 
-              <div className="preview-results">
-                {renderPreviewLane(
-                  "Apply Today",
-                  "Fresh exact matches.",
-                  previewLanes.applyToday,
-                )}
-                {renderPreviewLane(
-                  "Good Backup",
-                  "Direct India-valid matches.",
-                  previewLanes.goodBackup,
-                )}
-                {renderPreviewLane(
-                  "Explore Older",
-                  "Useful direct matches from the wider freshness window.",
-                  previewLanes.exploreOlder,
-                )}
-                {renderPreviewLane(
-                  "Verified Backup",
-                  "Strict researched jobs from trusted backup sources.",
-                  previewLanes.verifiedWeb,
-                )}
-              </div>
+              {!previewLoading && !previewDone ? (
+                <p className="preview-empty">
+                  Select a role and experience level, then search to see the current
+                  top matched jobs.
+                </p>
+              ) : null}
+
+              {previewDone && previewStats?.visibleCount ? (
+                <div className="preview-results">
+                  {renderPreviewLane(
+                    "Apply Today",
+                    "Fresh exact matches.",
+                    previewLanes.applyToday,
+                  )}
+                  {renderPreviewLane(
+                    "Good Backup",
+                    "Direct India-valid matches.",
+                    previewLanes.goodBackup,
+                  )}
+                  {renderPreviewLane(
+                    "Explore Older",
+                    "Useful direct matches from the wider freshness window.",
+                    previewLanes.exploreOlder,
+                  )}
+                  {renderPreviewLane(
+                    "Verified Backup",
+                    "Strict researched jobs from trusted backup sources.",
+                    previewLanes.verifiedWeb,
+                  )}
+                </div>
+              ) : null}
             </div>
           </section>
 
@@ -607,15 +559,15 @@ export default function Home() {
             <article className="telegram-card">
               <div className="telegram-head">
                 <span>NextOffer shortlist</span>
-                <strong>Score 91 - Apply Today</strong>
+                <strong>Score 98 - Good Backup</strong>
               </div>
               <div className="telegram-body">
-                <p>Stripe</p>
-                <h3>Full Stack Engineer</h3>
+                <p>GoKwik</p>
+                <h3>Software Development Engineer - I</h3>
                 <div className="tag-row" aria-label="Job trust signals">
                   <span>Direct ATS</span>
                   <span>India eligible</span>
-                  <span>Posted 2 days ago</span>
+                  <span>Posted 1 day ago</span>
                 </div>
               </div>
               <a href="#signup">Apply link</a>
@@ -965,7 +917,7 @@ export default function Home() {
 
         .preview-form {
           display: grid;
-          grid-template-columns: minmax(170px, 1fr) minmax(220px, 1.25fr) minmax(150px, 0.85fr) minmax(140px, 0.8fr) auto;
+          grid-template-columns: minmax(190px, 1.1fr) minmax(160px, 0.85fr) minmax(150px, 0.8fr) auto;
           gap: 12px;
           min-width: 0;
           padding: 20px;
@@ -1038,6 +990,49 @@ export default function Home() {
 
         .preview-empty {
           color: #cbd5e1;
+        }
+
+        .preview-loading-state {
+          display: grid;
+          gap: 12px;
+          margin: 20px;
+          padding: 18px;
+          border: 1px solid rgba(34, 197, 94, 0.22);
+          border-radius: 8px;
+          background: rgba(34, 197, 94, 0.06);
+        }
+
+        .preview-loading-state strong {
+          color: #ffffff;
+          font-size: 1rem;
+        }
+
+        .preview-loading-state > span {
+          color: #a7f3d0;
+          font-size: 0.92rem;
+        }
+
+        .preview-loading-steps {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 8px;
+        }
+
+        .preview-loading-steps span {
+          min-height: 42px;
+          padding: 10px;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 8px;
+          color: #94a3b8;
+          font-size: 0.76rem;
+          font-weight: 800;
+          line-height: 1.25;
+        }
+
+        .preview-loading-steps span.active {
+          border-color: rgba(34, 197, 94, 0.5);
+          color: #ffffff;
+          background: rgba(34, 197, 94, 0.12);
         }
 
         .preview-stats {
@@ -1819,6 +1814,10 @@ export default function Home() {
 
           .preview-form,
           .preview-stats {
+            grid-template-columns: 1fr;
+          }
+
+          .preview-loading-steps {
             grid-template-columns: 1fr;
           }
 

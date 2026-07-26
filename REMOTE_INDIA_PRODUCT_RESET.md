@@ -3718,3 +3718,26 @@ Reason:
 - Launch with the proven lanes only.
 - Do not let weak junior lanes create a trust problem before the product has
   enough exact-role supply.
+
+## 2026-07-26 Preview Search Flow Fix
+
+Implementation:
+
+- Public preview no longer shows a prefilled sample job list before the user
+  searches.
+- Preview now starts empty with an instruction to select role and experience,
+  then click `Search jobs`.
+- Keywords are hidden from the public preview form. The app still sends
+  role-derived internal keywords to `/api/preview-jobs`.
+- Loading now explains the scan stages:
+  - fetching direct company jobs
+  - checking India/remote eligibility
+  - removing stale, senior, and bad-fit roles
+  - ranking top matched jobs
+- The sample Telegram card now uses a launch-safe `Software Development
+  Engineer - I` example instead of a hidden `Full Stack Engineer` promise.
+
+Reason:
+
+- The preview must feel like a real live search, not a fake preloaded list.
+- Public controls should match the actual launch scope: role + experience only.

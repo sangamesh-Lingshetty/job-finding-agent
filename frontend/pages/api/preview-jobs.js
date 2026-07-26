@@ -206,6 +206,16 @@ function getPreviewText(value, fallback = "") {
   return fallback;
 }
 
+function getPreviewBadgeLabels(job, user) {
+  return getTrustBadges(job, user)
+    .map((badge) =>
+      getPreviewText(
+        badge?.label || badge?.name || badge?.title || badge?.type || badge,
+      ),
+    )
+    .filter(Boolean);
+}
+
 function isPreviewCacheJob(job) {
   return isPreviewFreshnessEligible(job);
 }
@@ -374,14 +384,13 @@ function buildPreviewJob(job, user, matchMode = "exact") {
 
   const locationFit = getLocationFit(job, user);
   const freshness = getFreshnessInfo(job);
-  const badges = getTrustBadges(job, user);
   const applyWindow = getApplyWindow(job, user, previewScore.score, { skipFresh: true });
 
   return {
     score: previewScore.score,
     tier: previewScore.tier,
     matched: formatMatchDetails(getMatchDetails(job, user)),
-    badges,
+    badges: getPreviewBadgeLabels(job, user),
     applyWindow,
     locationStatus: locationFit.status,
     freshnessBucket: freshness.bucket,
@@ -570,7 +579,7 @@ function buildPreviewQueueJob(item, user, lane) {
     tier: tierByLane[lane] || "Direct match",
     lane,
     matched: formatMatchDetails(item.details),
-    badges: getTrustBadges(job, user),
+    badges: getPreviewBadgeLabels(job, user),
     applyWindow: item.applyWindow,
     locationStatus: locationFit.status,
     freshnessBucket: freshness.bucket,

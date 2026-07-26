@@ -3741,3 +3741,248 @@ Reason:
 
 - The preview must feel like a real live search, not a fake preloaded list.
 - Public controls should match the actual launch scope: role + experience only.
+
+## 2026-07-26 End-to-End Repo Re-Read And Current Risk Status
+
+Purpose:
+
+- Treat the repo as high-blast-radius for the Remote India product reset.
+- This pass did not intentionally change product behavior. It updates this
+  tracker with the current repo state, launch boundary, and danger points.
+
+Read scope:
+
+- Reviewed the first-party repo map with `rg --files`: application runtime,
+  frontend pages, API routes, source fetchers, matching engine, scripts, tests,
+  SQL migrations, GitHub workflow, reports, seed data, and product reset docs.
+- Ignored generated/dependency/local-secret surfaces by policy and repo intent:
+  `node_modules`, `frontend/.next`, `.env`, `.env.local`, and local
+  `sent-jobs.json`.
+- Existing dirty files before this pass:
+  - `reports/role-release-readiness-latest.json`
+  - `reports/role-release-readiness-latest.md`
+- Those report files were not touched by this tracker update.
+
+Verification:
+
+- `npm.cmd test` passed.
+- Result: 112 tests passing, 0 failing.
+
+Active runtime:
+
+- GitHub Actions runs `node agent.js` on the daily schedule.
+- `agent.js` filters active users to India/Remote users, fetches through the
+  India-first job source path, saves only strict India cache rows, then sends
+  Telegram shortlists through `buildUserDecisionQueue`.
+- Public preview is cache-first. It only falls back to a live scan if the cache
+  cannot serve the request, then optionally uses the verified backup growth lane.
+- Signup hard-gates users to `India / Remote`.
+- Telegram `/start TOKEN` activation also hard-gates India/Remote users.
+- First-run Telegram delivery uses cached jobs plus the production decision
+  queue, not a broad live crawl.
+
+Active source path:
+
+- Current active fetch path is `fetchIndiaFirstJobs`.
+- Active source lanes:
+  - Product company radar
+  - Remotive India
+  - The Muse India
+  - Adzuna India
+  - Adzuna verified India
+  - Wellfound verified research
+  - Cutshort verified India
+- Broad/global fetchers still exist in code, but they are dormant for the
+  current launch path.
+- `agent2.js` is legacy and dangerous for this reset because it can reintroduce
+  the old broad/global multi-source bot behavior. Do not run it for launch.
+
+Product company radar state:
+
+- Registry rows: 148 total.
+- Approved `keep_watch`: 62.
+- Other registry states: 38 `watch`, 46 `candidate`, 2 `remove_mvp`.
+- ATS mix in the registry:
+  - Greenhouse: 69
+  - Ashby: 29
+  - Lever: 14
+  - Unknown/manual: 14
+  - Keka: 10
+  - Workday: 6
+  - SmartRecruiters: 2
+  - Freshteam: 2
+  - Oracle Cloud: 1
+  - Workable: 1
+- Startup radar company set size: 54.
+- Default radar behavior uses approved companies only.
+- `RADAR_INCLUDE_UNPROVEN=1` is audit-only danger. Do not use it for production
+  cache warm, preview, or Telegram delivery.
+
+Current public product call:
+
+- Code currently exposes only these public launch roles:
+  - `Remote India Engineering`
+  - `Software Engineer`
+- Do not expand the public dropdown from a single optimistic report.
+- There is a report conflict that must be resolved before any broader launch:
+  - `role-release-readiness-latest` uses the production decision queue over a
+    short cache window and reports many exact roles as launchable, but also says
+    junior `Software Engineer` only has 4/4 near-current candidates and should
+    be hidden for junior or positioned as senior-stronger.
+  - `role-supply-inventory-latest` uses a broader 20-day/custom inventory view
+    and says `Remote India Engineering` plus `Software Engineer` can reach 10,
+    while most exact junior roles remain thin or hidden.
+  - Some inventory samples look noisy, so it should not be treated as the only
+    source of truth.
+- Safe launch framing remains broad Remote India engineering plus careful
+  Software Engineer wording.
+- Unsafe claims right now:
+  - `10 jobs for every role`
+  - `Full Stack 0-4 is ready`
+  - `Backend 0-4 is ready`
+  - `Frontend 0-4 is ready`
+  - Any exact-role guarantee not rechecked through the production queue.
+
+Junior supply state:
+
+- Latest role-first junior gold pipeline found:
+  - 48 role leads
+  - 20 inspected leads
+  - 10 direct ATS resolved leads
+  - 4 gold junior producer companies
+  - 1 new seed candidate added
+- Current junior producer proof:
+  - Scrut Automation
+  - Vertiv Group
+  - Ecolab
+  - Maersk
+- Keep watching or repairing:
+  - Disney
+  - LSEG
+  - unknown ATS slug cases
+  - Comprinno stale proof
+  - Canonical slow-watch proof
+- Latest radar scout report is targeted/partial, not a full promotion baseline:
+  approved companies measured 1, verification candidates checked 0, promoted 0.
+
+Backup and cache lanes:
+
+- Verified backup sources remain separate from the core product-company radar
+  lane.
+- Do not promote Himalayas, Remotive, Cutshort, Adzuna, or any verified-web
+  backup source into active Telegram delivery without passing the explicit
+  backup lane rules and source labels.
+- `scripts/warm-strict-india-cache.js` writes Supabase cache unless
+  `WARM_REPORT_ONLY=1` is set. Treat it as an operational write script, not a
+  harmless audit.
+- Cache writes must continue to pass `isStrictIndiaCacheJob` and the freshness
+  gates before being trusted.
+
+Danger points found:
+
+- Landing copy still needs claim verification before launch. Current visible
+  claims such as `287 companies monitored` and `9,500+ jobs scanned daily`
+  should be checked against the active approved scan path, not the old broad
+  source universe.
+- `agent.js` and `frontend/pages/api/webhook.js` still contain legacy/broad
+  fetching code around the active reset path. It is not the current launch path,
+  but it is high-risk if reused casually.
+- Several user-facing strings and docs contain mojibake/encoding artifacts.
+  This is mostly cosmetic, but it matters anywhere rendered publicly or sent in
+  Telegram.
+- Role audit reports currently disagree. Do not make launch/product decisions
+  from only one report.
+- Report-generating scripts can overwrite latest report files. Run them
+  deliberately and note the timestamp in this tracker when they become the new
+  source of truth.
+
+Operating rule from here:
+
+- Keep future product changes small and verified.
+- Start from the current public role options and the production decision queue.
+- Before changing launch roles, reconcile `npm run release:roles` and
+  `npm run release:roles:exact` against the same cache/window, then update this
+  tracker again.
+- Before changing sources, prove the lane with report-only mode first, then
+  cache, then preview, then Telegram.
+
+## 2026-07-26 Preview Client Crash Hotfix
+
+Incident:
+
+- User-reported mobile preview search crash on `nextjoboffer.vercel.app`.
+- Screenshot showed the Next/Vercel client-side exception screen after running
+  preview search.
+- The product did not stay in the loading/result state, so the user saw a full
+  application error instead of jobs or a recoverable preview message.
+
+Root cause found:
+
+- Preview API jobs included `badges` from `getTrustBadges`.
+- `getTrustBadges` returns badge objects with fields such as `label` and
+  `detail`.
+- The landing preview UI rendered `job.badges` directly inside JSX tags.
+- Once real preview results arrived, React attempted to render an object as a
+  child and the browser crashed the page.
+
+Fix:
+
+- `frontend/pages/api/preview-jobs.js`
+  - Added `getPreviewBadgeLabels`.
+  - Both preview job builders now return `badges` as plain label strings.
+- `frontend/pages/index.js`
+  - Added preview response normalization for lanes, jobs, badge labels, text
+    fields, numeric scores, and URLs.
+  - Added defensive lane rendering so missing or malformed lanes cannot call
+    `.length` on a bad value.
+  - Added invalid JSON response handling so API/server errors become a preview
+    error message instead of a client crash.
+  - Kept the loading panel active until the request resolves and added a short
+    minimum loading display so cached responses do not flash past the user.
+  - Added fallback support for an older flat `jobs` response shape.
+
+Verification:
+
+- `npm.cmd test` passed.
+- Result: 112 tests passing, 0 failing.
+- `npm.cmd --prefix frontend run build` passed.
+- Next build compiled and generated all pages successfully.
+
+Behavior boundary:
+
+- No matching/scoring/source logic was intentionally changed.
+- This is a preview UI/API-shape hardening fix only.
+- Existing dirty report files were still left untouched:
+  - `reports/role-release-readiness-latest.json`
+  - `reports/role-release-readiness-latest.md`
+
+## 2026-07-26 Preview Loading UX Correction
+
+User correction:
+
+- The preview loading UI should not show four separate step boxes.
+- It should show one single loading message that changes dynamically until the
+  preview API returns data.
+
+Implementation:
+
+- `frontend/pages/index.js`
+  - Removed the separate visual loading-step grid.
+  - Kept one dynamic loading text bound to the current scan stage.
+  - Gated preview errors, notices, stats, empty state, and result lanes behind
+    `!previewLoading`.
+  - Result: while the request is active, the preview panel shows only the single
+    changing loading text. After the request completes, it switches to jobs,
+    empty state, or error.
+
+Verification:
+
+- `npm.cmd test` passed.
+- Result: 112 tests passing, 0 failing.
+- `npm.cmd --prefix frontend run build` passed.
+- Next build compiled and generated all pages successfully.
+
+Behavior boundary:
+
+- No API, source, matching, scoring, cache, signup, or Telegram behavior was
+  intentionally changed.

@@ -33,6 +33,67 @@ const PREVIEW_LOADING_STEPS = [
   "Removing stale, senior, and bad-fit roles",
   "Ranking the top matched jobs",
 ];
+const MIN_PREVIEW_LOADING_MS = 1200;
+
+function getPreviewTextValue(value, fallback = "") {
+  if (value === null || value === undefined) return fallback;
+  if (typeof value === "string") return value.trim() || fallback;
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
+
+  if (typeof value === "object") {
+    return getPreviewTextValue(
+      value.label || value.name || value.title || value.text || value.value,
+      fallback,
+    );
+  }
+
+  return fallback;
+}
+
+function normalizePreviewBadge(badge) {
+  return getPreviewTextValue(badge);
+}
+
+function normalizePreviewJob(job = {}) {
+  const badges = Array.isArray(job.badges)
+    ? job.badges.map(normalizePreviewBadge).filter(Boolean)
+    : [];
+  const score = Number(job.score);
+
+  return {
+    ...job,
+    score: Number.isFinite(score) ? score : 0,
+    tier: getPreviewTextValue(job.tier),
+    freshnessLabel: getPreviewTextValue(job.freshnessLabel),
+    badges,
+    company: getPreviewTextValue(job.company, "Company not listed"),
+    title: getPreviewTextValue(job.title, "Untitled role"),
+    location: getPreviewTextValue(job.location, "India / Remote"),
+    url: typeof job.url === "string" ? job.url : "",
+  };
+}
+
+function normalizePreviewLane(lane) {
+  return Array.isArray(lane) ? lane.filter(Boolean).map(normalizePreviewJob) : [];
+}
+
+async function readJsonResponse(response) {
+  const text = await response.text();
+  if (!text) return {};
+
+  try {
+    return JSON.parse(text);
+  } catch (_) {
+    if (!response.ok) {
+      return { error: "Could not load preview. Try again." };
+    }
+    throw new Error("Preview returned an invalid response. Try again.");
+  }
+}
+
+function wait(ms) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
 
 const problemRows = [
   ["200+ applicants in first hour", "Direct from company ATS"],
@@ -147,6 +208,7 @@ export default function Home() {
   }
 
   async function loadPreview(nextPreviewForm) {
+    const startedAt = Date.now();
     setPreviewLoading(true);
     setPreviewLoadingStep(0);
     setPreviewError("");
@@ -164,18 +226,28 @@ export default function Home() {
           keywords: keywordsForPreviewRole(nextPreviewForm.job_role),
         }),
       });
-      const data = await response.json();
+      const data = await readJsonResponse(response);
 
       if (!response.ok) {
         throw new Error(data.error || data.message || "Could not load preview.");
       }
 
       const lanes = {
-        applyToday: data.applyToday || [],
-        goodBackup: data.goodBackup || [],
-        exploreOlder: data.exploreOlder || [],
-        verifiedWeb: data.verifiedWeb || [],
+        applyToday: normalizePreviewLane(data.applyToday),
+        goodBackup: normalizePreviewLane(data.goodBackup),
+        exploreOlder: normalizePreviewLane(data.exploreOlder),
+        verifiedWeb: normalizePreviewLane(data.verifiedWeb),
       };
+      const fallbackJobs = normalizePreviewLane(data.jobs);
+      if (
+        fallbackJobs.length &&
+        !lanes.applyToday.length &&
+        !lanes.goodBackup.length &&
+        !lanes.exploreOlder.length &&
+        !lanes.verifiedWeb.length
+      ) {
+        lanes.goodBackup = fallbackJobs;
+      }
       const visibleCount =
         lanes.applyToday.length +
         lanes.goodBackup.length +
@@ -185,11 +257,11 @@ export default function Home() {
       setPreviewLanes(lanes);
       setPreviewStats({
         visibleCount,
-        scanned: data.totalScanned || 0,
-        matched: data.totalMatched || 0,
-        rejected: data.totalRejected || 0,
+        scanned: Number(data.totalScanned) || 0,
+        matched: Number(data.totalMatched) || 0,
+        rejected: Number(data.totalRejected) || 0,
       });
-      setPreviewNotice("");
+      setPreviewNotice(getPreviewTextValue(data.message));
       setPreviewDone(true);
     } catch (err) {
       setPreviewError(err.message || "Could not load preview.");
@@ -197,6 +269,10 @@ export default function Home() {
       setPreviewLanes(EMPTY_PREVIEW_LANES);
       setPreviewDone(true);
     } finally {
+      const remainingMs = MIN_PREVIEW_LOADING_MS - (Date.now() - startedAt);
+      if (remainingMs > 0) {
+        await wait(remainingMs);
+      }
       setPreviewLoading(false);
     }
   }
@@ -269,30 +345,31 @@ export default function Home() {
   }
 
   function renderPreviewJob(job, index) {
+    const safeJob = normalizePreviewJob(job);
     const tags = [
-      job.tier,
-      job.freshnessLabel,
-      ...(job.badges || []),
+      safeJob.tier,
+      safeJob.freshnessLabel,
+      ...safeJob.badges,
     ].filter(Boolean);
 
     return (
-      <article className="preview-job" key={`${job.url || job.title}-${index}`}>
+      <article className="preview-job" key={`${safeJob.url || safeJob.title}-${index}`}>
         <div className="preview-job-top">
-          <span>{job.freshnessLabel || "Fresh role"}</span>
-          <strong>{job.score ? `${job.score}/100` : "Direct"}</strong>
+          <span>{safeJob.freshnessLabel || "Fresh role"}</span>
+          <strong>{safeJob.score ? `${safeJob.score}/100` : "Direct"}</strong>
         </div>
-        <p>{job.company || "Company not listed"}</p>
-        <h3>{job.title || "Untitled role"}</h3>
+        <p>{safeJob.company}</p>
+        <h3>{safeJob.title}</h3>
         <div className="preview-job-meta">
-          <span>{job.location || "India / Remote"}</span>
+          <span>{safeJob.location}</span>
         </div>
         <div className="preview-tags">
-          {tags.slice(0, 3).map((tag) => (
-            <span key={tag}>{tag}</span>
+          {tags.slice(0, 3).map((tag, tagIndex) => (
+            <span key={`${tag}-${tagIndex}`}>{tag}</span>
           ))}
         </div>
-        {job.url ? (
-          <a href={job.url} target="_blank" rel="noreferrer">
+        {safeJob.url ? (
+          <a href={safeJob.url} target="_blank" rel="noreferrer">
             View job
           </a>
         ) : null}
@@ -301,7 +378,8 @@ export default function Home() {
   }
 
   function renderPreviewLane(title, description, jobs) {
-    if (!jobs.length) return null;
+    const safeJobs = Array.isArray(jobs) ? jobs : [];
+    if (!safeJobs.length) return null;
 
     return (
       <div className="preview-lane" key={title}>
@@ -310,9 +388,9 @@ export default function Home() {
             <p>{title}</p>
             <h3>{description}</h3>
           </div>
-          <span>{jobs.length} shown</span>
+          <span>{safeJobs.length} shown</span>
         </div>
-        <div className="preview-grid">{jobs.map(renderPreviewJob)}</div>
+        <div className="preview-grid">{safeJobs.map(renderPreviewJob)}</div>
       </div>
     );
   }
@@ -422,31 +500,21 @@ export default function Home() {
                 </button>
               </form>
 
-              {previewError ? <p className="preview-error">{previewError}</p> : null}
+              {!previewLoading && previewError ? (
+                <p className="preview-error">{previewError}</p>
+              ) : null}
 
-              {previewNotice ? <p className="preview-notice">{previewNotice}</p> : null}
+              {!previewLoading && previewNotice ? (
+                <p className="preview-notice">{previewNotice}</p>
+              ) : null}
 
               {previewLoading ? (
                 <div className="preview-loading-state" aria-live="polite">
-                  <strong>{PREVIEW_LOADING_STEPS[previewLoadingStep]}</strong>
-                  <span>
-                    We are reading direct company roles, checking fit, and preparing
-                    the strongest matches.
-                  </span>
-                  <div className="preview-loading-steps">
-                    {PREVIEW_LOADING_STEPS.map((step, index) => (
-                      <span
-                        className={index <= previewLoadingStep ? "active" : ""}
-                        key={step}
-                      >
-                        {step}
-                      </span>
-                    ))}
-                  </div>
+                  <span>{PREVIEW_LOADING_STEPS[previewLoadingStep]}</span>
                 </div>
               ) : null}
 
-              {previewStats ? (
+              {!previewLoading && previewStats ? (
                 <div className="preview-stats">
                   <div>
                     <strong>{previewStats.visibleCount}</strong>
@@ -463,7 +531,7 @@ export default function Home() {
                 </div>
               ) : null}
 
-              {previewDone && !previewStats?.visibleCount ? (
+              {!previewLoading && previewDone && !previewStats?.visibleCount ? (
                 <p className="preview-empty">
                   No strong match cleared the preview yet. Try Software Engineer or
                   Remote India Engineering.
@@ -477,7 +545,7 @@ export default function Home() {
                 </p>
               ) : null}
 
-              {previewDone && previewStats?.visibleCount ? (
+              {!previewLoading && previewDone && previewStats?.visibleCount ? (
                 <div className="preview-results">
                   {renderPreviewLane(
                     "Apply Today",
@@ -993,8 +1061,9 @@ export default function Home() {
         }
 
         .preview-loading-state {
-          display: grid;
-          gap: 12px;
+          display: flex;
+          min-height: 78px;
+          align-items: center;
           margin: 20px;
           padding: 18px;
           border: 1px solid rgba(34, 197, 94, 0.22);
@@ -1002,37 +1071,12 @@ export default function Home() {
           background: rgba(34, 197, 94, 0.06);
         }
 
-        .preview-loading-state strong {
+        .preview-loading-state span {
           color: #ffffff;
-          font-size: 1rem;
-        }
-
-        .preview-loading-state > span {
-          color: #a7f3d0;
-          font-size: 0.92rem;
-        }
-
-        .preview-loading-steps {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 8px;
-        }
-
-        .preview-loading-steps span {
-          min-height: 42px;
-          padding: 10px;
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 8px;
-          color: #94a3b8;
-          font-size: 0.76rem;
-          font-weight: 800;
-          line-height: 1.25;
-        }
-
-        .preview-loading-steps span.active {
-          border-color: rgba(34, 197, 94, 0.5);
-          color: #ffffff;
-          background: rgba(34, 197, 94, 0.12);
+          font-size: 0.98rem;
+          font-weight: 850;
+          line-height: 1.4;
+          overflow-wrap: anywhere;
         }
 
         .preview-stats {
@@ -1814,10 +1858,6 @@ export default function Home() {
 
           .preview-form,
           .preview-stats {
-            grid-template-columns: 1fr;
-          }
-
-          .preview-loading-steps {
             grid-template-columns: 1fr;
           }
 

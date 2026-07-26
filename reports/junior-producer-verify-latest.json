@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-07-20T16:40:46.990Z",
+  "purpose": "Junior Producer verification summary. Use this to promote only direct ATS companies with real fresher/0-4 India proof.",
+  "input": {
+    "offset": 4,
+    "limit": 1,
+    "leads": [
+      "Vertiv Group"
+    ]
+  },
+  "verificationSummary": {
+    "reject_no_verified_direct_source": 1
+  },
+  "candidateOutputPath": "D:\\job hunting agent\\data\\company-seeds\\junior-producer-direct-ats-candidates.json",
+  "candidateRows": 0,
+  "promotedToCandidateFile": [],
+  "topResults": [
+    {
+      "company": "Vertiv Group",
+      "decision": "reject_no_verified_direct_source",
+      "directJobs": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "zeroToFourMatches": 0,
+      "zeroToFourFreshMatches": 0,
+      "verifiedCandidates": [],
+      "samples": []
+    }
+  ],
+  "rule": [
+    "Do not promote raw web leads.",
+    "Promote only verified direct ATS companies with India/Remote or India office roles.",
+    "For the 0-4 lane, require junior, graduate, associate, SDE I, Software Engineer I, Engineer I, or explicit 0-4 YOE proof.",
+    "Use the candidate file as scout input, not as automatic production promotion."
+  ]
+}

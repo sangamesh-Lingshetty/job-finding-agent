@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Karat",
+    "atsType": "greenhouse",
+    "atsSlug": "karat",
+    "careersUrl": "https://karat.com/careers/",
+    "discoveryEvidence": "Official Karat careers page plus an exact public Greenhouse role labelled Remote (India - Bangalore only). Senior eligibility and live freshness still require direct-board proof.",
+    "priority": 1
+  },
+  {
+    "name": "Precision Medicine Group",
+    "atsType": "greenhouse",
+    "atsSlug": "precisionmedicinegroup",
+    "careersUrl": "https://careers.precisiongroupcompanies.com/",
+    "discoveryEvidence": "Official Precision careers site plus an exact public Greenhouse board with current Remote, India Product Solutions engineering roles. This is a possible 0-4 source only after live timestamp and ownership proof.",
+    "priority": 1
+  },
+  {
+    "name": "MariaDB",
+    "atsType": "greenhouse",
+    "atsSlug": "mariadbplc",
+    "careersUrl": "https://mariadb.com/about-us/careers/",
+    "discoveryEvidence": "Official MariaDB careers page lists Remote - India engineering openings and must prove its public Greenhouse board and current freshness before delivery.",
+    "priority": 1
+  },
+  {
+    "name": "CertifID",
+    "atsType": "lever",
+    "atsSlug": "certifid",
+    "careersUrl": "https://www.certifid.com/company/careers",
+    "discoveryEvidence": "Official company careers page and public Lever board with Remote - India engineering evidence. Direct board data decides whether a current 2-6 or senior role is sendable.",
+    "priority": 1
+  },
+  {
+    "name": "Confluent",
+    "atsType": "ashby",
+    "atsSlug": "confluent",
+    "careersUrl": "https://www.confluent.io/careers/",
+    "discoveryEvidence": "Official Confluent careers evidence and public Ashby roles explicitly labelled Remote, India. Only fresh direct roles may pass the live radar gate.",
+    "priority": 1
+  },
+  {
+    "name": "AlphaSense",
+    "atsType": "greenhouse",
+    "atsSlug": "alphasense",
+    "careersUrl": "https://www.alpha-sense.com/careers/",
+    "discoveryEvidence": "Exact public Greenhouse roles are labelled Remote - India. Official careers ownership, timestamp, and role-level proof are still required.",
+    "priority": 2
+  },
+  {
+    "name": "Bugcrowd",
+    "atsType": "greenhouse",
+    "atsSlug": "bugcrowd",
+    "careersUrl": "https://www.bugcrowd.com/careers/",
+    "discoveryEvidence": "Exact public Greenhouse roles have been labelled Remote - India. The report-only audit must confirm company ownership and current India-valid evidence.",
+    "priority": 2
+  },
+  {
+    "name": "Veza",
+    "atsType": "greenhouse",
+    "atsSlug": "veza",
+    "careersUrl": "https://veza.com/company/careers/",
+    "discoveryEvidence": "Official Veza careers page and an exact public Greenhouse Backend Engineer role labelled Remote, India. Real published time and role fit still decide promotion.",
+    "priority": 1
+  },
+  {
+    "name": "66degrees",
+    "atsType": "greenhouse",
+    "atsSlug": "66degrees",
+    "careersUrl": "https://www.66degrees.com/careers",
+    "discoveryEvidence": "Official 66degrees careers page and exact public Greenhouse board with Bengaluru/Pune engineering and AI roles. Onsite or hybrid work mode must remain honestly labelled.",
+    "priority": 1
+  },
+  {
+    "name": "SupplyHouse.com",
+    "atsType": "greenhouse",
+    "atsSlug": "supplyhouse",
+    "careersUrl": "https://www.supplyhouse.com/careers",
+    "discoveryEvidence": "Official SupplyHouse careers page and an exact public Greenhouse role explicitly requiring full-time India-based remote work. Location and published time remain mandatory promotion checks.",
+    "priority": 1
+  }
+]

@@ -11,6 +11,116 @@ const juniorIndiaUser = {
   experience_level: "0-2 years",
 };
 
+test("decision queue keeps Apply Today exact, direct, remote, and company-capped", () => {
+  const now = new Date().toISOString();
+  const recentBackup = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
+  const exactJob = (id, specialty) => ({
+    id,
+    title: `Backend Engineer - ${specialty}`,
+    company: "Anchor Systems",
+    location: "Remote India",
+    description: "Build Node.js and TypeScript APIs for a product engineering team.",
+    source: "ProductCompanyRadar",
+    url: `https://example.com/${id}`,
+    posted: now,
+    first_seen: now,
+    last_seen: now,
+  });
+  const queue = engine.buildUserDecisionQueue(
+    [
+      exactJob("exact-one", "Payments"),
+      exactJob("exact-two", "Platform"),
+      exactJob("exact-three", "Data Services"),
+      {
+        id: "full-stack-backup",
+        title: "Full Stack Engineer",
+        company: "Backup Co",
+        location: "Remote India",
+        description: "Build Node.js, TypeScript APIs, and product workflows.",
+        source: "Ashby",
+        url: "https://example.com/full-stack-backup",
+        posted: recentBackup,
+        first_seen: now,
+        last_seen: now,
+      },
+      {
+        id: "onsite-backup",
+        title: "Backend Engineer",
+        company: "India Product Co",
+        location: "Bengaluru, India",
+        description: "Build Node.js and TypeScript platform APIs.",
+        source: "Greenhouse",
+        url: "https://example.com/onsite-backup",
+        posted: recentBackup,
+        first_seen: now,
+        last_seen: now,
+      },
+    ],
+    juniorIndiaUser,
+  );
+
+  assert.equal(queue.applyToday.length, 2);
+  assert.ok(queue.applyToday.every((item) => item.roleMatch === "exact"));
+  assert.ok(queue.applyToday.every((item) => item.directAts));
+  assert.ok(queue.applyToday.every((item) => item.locationFit.status === "india_remote_verified"));
+  assert.ok(queue.goodBackup.some((item) => item.job.id === "full-stack-backup"));
+  assert.ok(queue.goodBackup.some((item) => item.job.id === "onsite-backup"));
+});
+
+test("decision queue reports stale, wrong-role, and location rejects without filling the queue", () => {
+  const now = new Date();
+  const fresh = now.toISOString();
+  const stale = new Date(now.getTime() - 15 * 24 * 60 * 60 * 1000).toISOString();
+  const queue = engine.buildUserDecisionQueue(
+    [
+      {
+        id: "stale-job",
+        title: "Backend Engineer",
+        company: "Old Co",
+        location: "Remote India",
+        description: "Build Node.js APIs.",
+        source: "Lever",
+        url: "https://example.com/stale-job",
+        posted: stale,
+        first_seen: stale,
+        last_seen: fresh,
+      },
+      {
+        id: "wrong-role",
+        title: "Account Executive",
+        company: "Sales Co",
+        location: "Remote India",
+        description: "Sell enterprise software to customers.",
+        source: "Lever",
+        url: "https://example.com/wrong-role",
+        posted: fresh,
+        first_seen: fresh,
+        last_seen: fresh,
+      },
+      {
+        id: "wrong-location",
+        title: "Backend Engineer",
+        company: "US Co",
+        location: "Remote USA",
+        description: "Build Node.js APIs for the US market.",
+        source: "Lever",
+        url: "https://example.com/wrong-location",
+        posted: fresh,
+        first_seen: fresh,
+        last_seen: fresh,
+      },
+    ],
+    juniorIndiaUser,
+  );
+
+  assert.equal(queue.applyToday.length, 0);
+  assert.equal(queue.goodBackup.length, 0);
+  assert.equal(queue.report.show, true);
+  assert.equal(queue.breakdown.freshness, 1);
+  assert.equal(queue.breakdown.role, 1);
+  assert.equal(queue.breakdown.location, 1);
+});
+
 test("rejects Dublin jobs for India remote users before scoring", () => {
   const job = {
     id: "stripe-dublin",
@@ -96,6 +206,23 @@ test("rejects plain remote jobs with US-only restrictions", () => {
   assert.equal(engine.isVerifiedLocationEligibleForUser(job, juniorIndiaUser), false);
 });
 
+test("rejects US-Remote location labels for India users", () => {
+  const job = {
+    id: "stripe-privy-us-remote",
+    title: "Fullstack Engineer, Privy",
+    company: "Stripe",
+    location: "NYC-Privy, US-Remote",
+    description: "Build product systems with React, TypeScript, and APIs.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/stripe-privy-us-remote",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_rejected");
+  assert.equal(engine.isVerifiedLocationEligibleForUser(job, juniorIndiaUser), false);
+  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "location");
+});
+
 test("verifies global remote only when registry has India hiring proof", () => {
   const job = {
     id: "global-verified-company",
@@ -131,6 +258,17 @@ test("rejects region/timezone restricted roles even when company has India proof
 
   assert.equal(engine.getIndiaEligibility(job).status, "india_rejected");
   assert.equal(engine.matchesJobForUser(job, juniorIndiaUser), false);
+
+  const amerRemoteJob = {
+    ...job,
+    id: "global-company-amer-remote",
+    location: "AMER, Remote",
+    description: "Remote engineering role for the AMER region.",
+    url: "https://example.com/amer-remote",
+  };
+
+  assert.equal(engine.getIndiaEligibility(amerRemoteJob).status, "india_rejected");
+  assert.equal(engine.matchesJobForUser(amerRemoteJob, juniorIndiaUser), false);
 });
 
 test("rejects non-India remote locations even when company text mentions India", () => {
@@ -159,6 +297,23 @@ test("rejects country-scoped remote Europe roles for India users", () => {
     description: "Build Node.js and TypeScript services.",
     source: "ProductCompanyRadar",
     url: "https://example.com/spain",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_rejected");
+  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "location");
+  assert.equal(engine.matchesJobForUser(job, juniorIndiaUser), false);
+});
+
+test("rejects Romania onsite locations for India users even when the role is software", () => {
+  const job = {
+    id: "cluj-romania-fullstack",
+    title: "Fullstack Developer",
+    company: "Example",
+    location: "Cluj Napoca, Romania",
+    description: "Build React and Node.js product systems with a distributed team.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/cluj-romania",
     posted: new Date().toISOString(),
   };
 
@@ -410,7 +565,7 @@ test("jobs without posted date are fresh only when newly discovered", () => {
   assert.equal(engine.isPreviewFreshnessEligible(unknownOld), false);
 });
 
-test("relative posted labels from ATS feeds count as real freshness", () => {
+test("relative ATS posted labels can reach Telegram backup but stay out of Apply Today", () => {
   const job = {
     id: "workday-relative-posted",
     title: "Sales Development Representative",
@@ -425,9 +580,526 @@ test("relative posted labels from ATS feeds count as real freshness", () => {
   };
   const freshness = engine.getFreshnessInfo(job);
 
-  assert.equal(freshness.bucket, "fresh");
+  assert.equal(freshness.bucket, "recent");
   assert.ok(freshness.source_posted_at);
   assert.equal(engine.isCacheFreshnessEligible(job), true);
+  assert.equal(engine.isDeliveryFreshnessEligible(job), true);
+  assert.equal(engine.isApplyTodayFreshnessEligible(job), false);
+});
+
+test("Apply Today, Telegram, and preview use separate bounded freshness windows", () => {
+  const baseJob = {
+    id: "two-day-ttl",
+    title: "Backend Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Build Node.js APIs.",
+    source: "Greenhouse",
+    url: "https://example.com/two-day-ttl",
+    first_seen: new Date(Date.now() - 47 * 60 * 60 * 1000).toISOString(),
+    last_seen: new Date().toISOString(),
+  };
+  const stillFresh = {
+    ...baseJob,
+    posted: new Date(Date.now() - 47 * 60 * 60 * 1000).toISOString(),
+  };
+  const recentDelivery = {
+    ...baseJob,
+    id: "four-day-delivery",
+    url: "https://example.com/four-day-delivery",
+    posted: new Date(Date.now() - 49 * 60 * 60 * 1000).toISOString(),
+  };
+  const deliveryBackup = {
+    ...baseJob,
+    id: "five-day-delivery-backup",
+    url: "https://example.com/five-day-delivery-backup",
+    posted: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+  };
+  const previewOnly = {
+    ...baseJob,
+    id: "eighteen-day-preview",
+    url: "https://example.com/eighteen-day-preview",
+    posted: new Date(Date.now() - 18 * 24 * 60 * 60 * 1000).toISOString(),
+  };
+
+  assert.equal(engine.isFreshActiveJob(stillFresh), true);
+  assert.equal(engine.isPreviewFreshnessEligible(stillFresh), true);
+  assert.equal(engine.isApplyTodayFreshnessEligible(stillFresh), true);
+  assert.equal(engine.isFreshActiveJob(recentDelivery), true);
+  assert.equal(engine.isApplyTodayFreshnessEligible(recentDelivery), false);
+  assert.equal(engine.isPreviewFreshnessEligible(recentDelivery), true);
+  assert.equal(engine.isFreshActiveJob(deliveryBackup), true);
+  assert.equal(engine.isApplyTodayFreshnessEligible(deliveryBackup), false);
+  assert.equal(engine.isPreviewActiveJob(deliveryBackup), true);
+  assert.equal(engine.isFreshActiveJob(previewOnly), false);
+  assert.equal(engine.isPreviewActiveJob(previewOnly), true);
+  assert.equal(engine.isPreviewFreshnessEligible(previewOnly), true);
+});
+
+test("preview shows 2-7 day direct matches as Good Backup, never Apply Today", () => {
+  const now = new Date().toISOString();
+  const backupJob = {
+    id: "preview-good-backup",
+    title: "Backend Engineer",
+    company: "Direct India Co",
+    location: "Remote India",
+    description: "Build Node.js and TypeScript APIs for a product engineering team.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/preview-good-backup",
+    posted: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    first_seen: now,
+    last_seen: now,
+  };
+
+  const previewQueue = engine.buildUserDecisionQueue([backupJob], juniorIndiaUser, {
+    freshnessWindow: "preview",
+  });
+  const telegramQueue = engine.buildUserDecisionQueue([backupJob], juniorIndiaUser);
+
+  assert.equal(previewQueue.applyToday.length, 0);
+  assert.equal(previewQueue.goodBackup.length, 1);
+  assert.equal(previewQueue.goodBackup[0].job.id, backupJob.id);
+  assert.equal(telegramQueue.applyToday.length, 0);
+  assert.equal(telegramQueue.goodBackup.length, 1);
+  assert.equal(telegramQueue.goodBackup[0].job.id, backupJob.id);
+});
+
+test("preview separates 8-20 day direct matches into Explore Older", () => {
+  const now = new Date().toISOString();
+  const recentBackup = {
+    id: "preview-recent-backup",
+    title: "Backend Engineer",
+    company: "Recent Direct Co",
+    location: "Remote India",
+    description: "Build Node.js and TypeScript APIs for product teams.",
+    source: "Ashby",
+    url: "https://example.com/preview-recent-backup",
+    posted: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    first_seen: now,
+    last_seen: now,
+  };
+  const olderMatch = {
+    id: "preview-explore-older",
+    title: "Backend Engineer",
+    company: "Older Direct Co",
+    location: "Remote India",
+    description: "Build Node.js and TypeScript APIs for product teams.",
+    source: "Greenhouse",
+    url: "https://example.com/preview-explore-older",
+    posted: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    first_seen: now,
+    last_seen: now,
+  };
+  const tooOldMatch = {
+    ...olderMatch,
+    id: "preview-too-old",
+    company: "Too Old Direct Co",
+    url: "https://example.com/preview-too-old",
+    posted: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),
+  };
+  const twentyDayMatch = {
+    ...olderMatch,
+    id: "preview-explore-twenty-day",
+    company: "Twenty Day Direct Co",
+    url: "https://example.com/preview-explore-twenty-day",
+    posted: new Date(Date.now() - 18 * 24 * 60 * 60 * 1000).toISOString(),
+  };
+
+  const previewQueue = engine.buildUserDecisionQueue(
+    [recentBackup, olderMatch, twentyDayMatch, tooOldMatch],
+    juniorIndiaUser,
+    {
+      freshnessWindow: "preview",
+      exploreOlderLimit: 5,
+    },
+  );
+
+  assert.equal(engine.isPreviewFreshnessEligible(olderMatch), true);
+  assert.equal(engine.isPreviewFreshnessEligible(twentyDayMatch), true);
+  assert.equal(engine.isPreviewFreshnessEligible(tooOldMatch), false);
+  assert.equal(engine.isPreviewGoodBackupFreshnessEligible(olderMatch), false);
+  assert.equal(engine.isPreviewExploreOlderFreshnessEligible(olderMatch), true);
+  assert.equal(engine.isPreviewExploreOlderFreshnessEligible(twentyDayMatch), true);
+  assert.equal(engine.isPreviewExploreOlderFreshnessEligible(tooOldMatch), false);
+  assert.deepEqual(
+    previewQueue.goodBackup.map((item) => item.job.id),
+    [recentBackup.id],
+  );
+  assert.deepEqual(
+    previewQueue.exploreOlder.map((item) => item.job.id),
+    [olderMatch.id, twentyDayMatch.id],
+  );
+});
+
+test("preview keeps verified web growth jobs separate from direct ATS lanes", () => {
+  const now = new Date().toISOString();
+  const verifiedWebJob = {
+    id: "verified-web-software-i",
+    title: "Software Engineer I",
+    company: "Verified Web Co",
+    location: "Remote India",
+    description:
+      "0-2 years experience building Java, Python, and API features for product engineering teams.",
+    source: "AdzunaVerifiedIndia",
+    url: "https://example.com/verified-web-software-i",
+    posted: now,
+    first_seen: now,
+    last_seen: now,
+  };
+
+  const softwareJuniorUser = {
+    id: "u1-software-junior-web-separate",
+    job_role: "Software Engineer",
+    keywords: ["software engineer", "java", "python"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+
+  const previewQueue = engine.buildUserDecisionQueue([verifiedWebJob], softwareJuniorUser, {
+    freshnessWindow: "preview",
+    verifiedWebLimit: 5,
+  });
+
+  assert.equal(engine.isDirectAtsJob(verifiedWebJob), false);
+  assert.equal(engine.isVerifiedWebSourceJob(verifiedWebJob), true);
+  assert.equal(previewQueue.goodBackup.length, 0);
+  assert.equal(previewQueue.verifiedWeb.length, 1);
+  assert.equal(previewQueue.verifiedWeb[0].job.id, verifiedWebJob.id);
+});
+
+test("verified junior backup can fill adjacent software-family roles for Software Engineer users", () => {
+  const now = new Date().toISOString();
+  const verifiedWebJob = {
+    id: "cutshort-junior-backend",
+    title: "Junior Backend Engineer",
+    company: "Remote Startup Co",
+    location: "Remote India",
+    description:
+      "1-3 years experience building software products, APIs, JavaScript, Python, and backend services.",
+    source: "CutshortVerifiedIndia",
+    url: "https://cutshort.io/job/junior-backend-example",
+    posted: now,
+    first_seen: now,
+    last_seen: now,
+  };
+  const softwareJuniorUser = {
+    id: "u1-software-junior-cutshort",
+    job_role: "Software Engineer",
+    keywords: ["software engineer", "javascript", "python", "api"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+
+  const previewQueue = engine.buildUserDecisionQueue([verifiedWebJob], softwareJuniorUser, {
+    freshnessWindow: "preview",
+    verifiedWebLimit: 5,
+  });
+
+  assert.equal(engine.isVerifiedWebSourceJob(verifiedWebJob), true);
+  assert.equal(previewQueue.goodBackup.length, 0);
+  assert.equal(previewQueue.verifiedWeb.length, 1);
+  assert.equal(previewQueue.verifiedWeb[0].roleMatch, "adjacent");
+});
+
+test("verified junior backup uses a strict 14-day freshness window", () => {
+  const softwareJuniorUser = {
+    id: "u1-software-junior-web",
+    job_role: "Software Engineer",
+    keywords: ["software engineer", "java", "python"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const backupJob = (id, ageDays) => ({
+    id,
+    title: "Associate Software Engineer",
+    company: `Verified Backup Co ${id}`,
+    location: "Remote India",
+    description: "0-2 years experience building software products, APIs, and backend services.",
+    source: "AdzunaVerifiedIndia",
+    url: `https://example.com/${id}`,
+    posted: new Date(Date.now() - ageDays * 24 * 60 * 60 * 1000).toISOString(),
+  });
+
+  const previewQueue = engine.buildUserDecisionQueue(
+    [backupJob("within-window", 13), backupJob("outside-window", 15)],
+    softwareJuniorUser,
+    {
+      freshnessWindow: "preview",
+      verifiedWebLimit: 5,
+    },
+  );
+
+  assert.deepEqual(
+    previewQueue.verifiedWeb.map((item) => item.job.id),
+    ["within-window"],
+  );
+  assert.equal(engine.isVerifiedJuniorBackupFreshnessEligible(backupJob("fresh-check", 13)), true);
+  assert.equal(engine.isVerifiedJuniorBackupFreshnessEligible(backupJob("stale-check", 15)), false);
+});
+
+test("verified junior backup rejects onsite-only research rows", () => {
+  const softwareJuniorUser = {
+    id: "u1-software-junior",
+    job_role: "Software Engineer",
+    keywords: ["software engineer", "backend", "frontend"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const now = new Date().toISOString();
+  const onsiteResearchJob = {
+    id: "wellfound-onsite-only",
+    title: "Software Developer",
+    company: "Onsite Research Co",
+    location: "Mumbai, India",
+    description: "Wellfound verified research. In-office Mumbai role with 2-4 years building product APIs.",
+    source: "WellfoundVerifiedResearch",
+    url: "https://example.com/wellfound-onsite-only",
+    posted: now,
+    first_seen: now,
+    last_seen: now,
+  };
+  const vagueWfhResearchJob = {
+    id: "wellfound-vague-wfh",
+    title: "Software Developer Intern",
+    company: "Vague WFH Research Co",
+    location: "Bengaluru, India",
+    description:
+      "Wellfound verified research. Bengaluru role with work from home flexibility and 0-2 years building product APIs.",
+    source: "WellfoundVerifiedResearch",
+    url: "https://example.com/wellfound-vague-wfh",
+    posted: now,
+    first_seen: now,
+    last_seen: now,
+  };
+  const remoteResearchJob = {
+    id: "wellfound-remote-india",
+    title: "Software Developer",
+    company: "Remote Research Co",
+    location: "Remote India",
+    description: "Wellfound verified research. Remote India role with 2-4 years building product APIs.",
+    source: "WellfoundVerifiedResearch",
+    url: "https://example.com/wellfound-remote-india",
+    posted: now,
+    first_seen: now,
+    last_seen: now,
+  };
+
+  const previewQueue = engine.buildUserDecisionQueue(
+    [onsiteResearchJob, vagueWfhResearchJob, remoteResearchJob],
+    softwareJuniorUser,
+    {
+      freshnessWindow: "preview",
+      verifiedWebLimit: 5,
+      maxPerCompany: 1,
+    },
+  );
+
+  assert.deepEqual(
+    previewQueue.verifiedWeb.map((item) => item.job.id),
+    ["wellfound-remote-india"],
+  );
+  assert.equal(previewQueue.report.verifiedWebCandidates, 1);
+});
+
+test("preview dedupes repeated same-company role variants before filling the list", () => {
+  const now = new Date().toISOString();
+  const duplicateRole = (id, specialty, location = "Bangalore, India") => ({
+    id,
+    title: `Associate Software Engineer - ${specialty}`,
+    company: "Repeat Co",
+    location,
+    description: "0-2 years building JavaScript and APIs for product engineering teams.",
+    source: "ProductCompanyRadar",
+    url: `https://example.com/${id}`,
+    posted: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    first_seen: now,
+    last_seen: now,
+  });
+  const otherCompanyJob = {
+    id: "other-company-software",
+    title: "Software Engineer I",
+    company: "Different Co",
+    location: "Remote India",
+    description: "0-2 years building Python and APIs for product engineering teams.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/other-company-software",
+    posted: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    first_seen: now,
+    last_seen: now,
+  };
+
+  const previewQueue = engine.buildUserDecisionQueue(
+    [
+      duplicateRole("repeat-one", "Frontend"),
+      duplicateRole("repeat-two", "Backend", "Hyderabad, India"),
+      duplicateRole("repeat-three", "Platform", "Pune, India"),
+      otherCompanyJob,
+    ],
+    {
+      ...juniorIndiaUser,
+      job_role: "Software Engineer",
+      keywords: ["software engineer", "javascript", "python", "api"],
+      experience_level: "0-4 years",
+    },
+    {
+      freshnessWindow: "preview",
+      goodBackupLimit: 5,
+      maxPerCompany: 2,
+    },
+  );
+
+  const shownIds = previewQueue.goodBackup.map((item) => item.job.id);
+
+  assert.equal(shownIds.filter((id) => id.startsWith("repeat-")).length, 1);
+  assert.ok(shownIds.includes(otherCompanyJob.id));
+  assert.equal(previewQueue.hiddenByCompany["repeat co"], 2);
+});
+
+test("preview prioritizes Remote India over onsite backup roles for junior software users", () => {
+  const now = new Date().toISOString();
+  const posted = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
+  const juniorSoftwareUser = {
+    ...juniorIndiaUser,
+    job_role: "Software Engineer",
+    keywords: ["software engineer", "javascript", "python", "api"],
+    experience_level: "0-4 years",
+  };
+  const remoteJob = {
+    id: "remote-india-associate",
+    title: "Associate Software Engineer",
+    company: "Remote Product Co",
+    location: "Remote India",
+    description: "0-2 years building APIs and product features.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/remote-india-associate",
+    posted,
+    first_seen: now,
+    last_seen: now,
+  };
+  const onsiteJob = {
+    id: "onsite-india-associate",
+    title: "Associate Software Engineer",
+    company: "Onsite Product Co",
+    location: "Bengaluru, India",
+    description: "0-2 years building APIs and product features.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/onsite-india-associate",
+    posted,
+    first_seen: now,
+    last_seen: now,
+  };
+
+  const previewQueue = engine.buildUserDecisionQueue([onsiteJob, remoteJob], juniorSoftwareUser, {
+    freshnessWindow: "preview",
+    applyTodayLimit: 0,
+    goodBackupLimit: 2,
+    maxPerCompany: 1,
+  });
+
+  assert.deepEqual(
+    previewQueue.goodBackup.map((item) => item.job.id),
+    ["remote-india-associate", "onsite-india-associate"],
+  );
+});
+
+test("preview one-company cap keeps the best job and hides same-company repeats", () => {
+  const now = new Date().toISOString();
+  const posted = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
+  const juniorSoftwareUser = {
+    ...juniorIndiaUser,
+    job_role: "Software Engineer",
+    keywords: ["software engineer", "javascript", "python", "api"],
+    experience_level: "0-4 years",
+  };
+  const repeatJob = (id, title) => ({
+    id,
+    title,
+    company: "Repeat Product Co",
+    location: "Remote India",
+    description: "0-2 years building APIs and product features.",
+    source: "ProductCompanyRadar",
+    url: `https://example.com/${id}`,
+    posted,
+    first_seen: now,
+    last_seen: now,
+  });
+  const otherCompanyJob = {
+    id: "different-company-remote",
+    title: "Associate Software Engineer",
+    company: "Different Product Co",
+    location: "Remote India",
+    description: "0-2 years building APIs and product features.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/different-company-remote",
+    posted,
+    first_seen: now,
+    last_seen: now,
+  };
+
+  const previewQueue = engine.buildUserDecisionQueue(
+    [
+      repeatJob("repeat-associate", "Associate Software Engineer"),
+      repeatJob("repeat-sde-one", "Software Engineer I"),
+      otherCompanyJob,
+    ],
+    juniorSoftwareUser,
+    {
+      freshnessWindow: "preview",
+      applyTodayLimit: 0,
+      goodBackupLimit: 3,
+      maxPerCompany: 1,
+    },
+  );
+
+  const shownIds = previewQueue.goodBackup.map((item) => item.job.id);
+
+  assert.equal(shownIds.filter((id) => id.startsWith("repeat-")).length, 1);
+  assert.ok(shownIds.includes(otherCompanyJob.id));
+  assert.equal(previewQueue.hiddenByCompany["repeat product co"], 1);
+});
+
+test("0-4 Software Engineer users reject customer engineering automation testing roles", () => {
+  const softwareJuniorUser = {
+    id: "u1-software-junior",
+    job_role: "Software Engineer",
+    keywords: ["software engineer", "backend", "frontend"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "browserstack-customer-engineering-sde",
+    title: "SDE - Customer Engineering | Automation Testing - Selenium | Pre-sales & Post-sales |",
+    company: "BrowserStack",
+    location: "Mumbai Remote",
+    description: "Work with customer teams on automation testing, Selenium, pre-sales and post-sales delivery.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/browserstack-customer-engineering-sde",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, softwareJuniorUser, { skipFresh: true }), "role");
+});
+
+test("QA/SDET users can still accept automation testing roles", () => {
+  const qaJuniorUser = {
+    id: "u1-qa-junior",
+    job_role: "QA / SDET",
+    keywords: ["qa", "sdet", "automation testing", "selenium"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "qa-automation",
+    title: "SDET - Automation Testing - Selenium",
+    company: "Quality Co",
+    location: "Remote India",
+    description: "Build test automation for product quality teams.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/qa-automation",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, qaJuniorUser, { skipFresh: true }), "");
 });
 
 test("Any experience users can see senior titles", () => {
@@ -594,7 +1266,33 @@ test("0-4 users reject senior requirements hidden in normal engineer titles", ()
   assert.equal(engine.getProfileRejectionReason(minimumFiveJob, juniorFriendlyIndiaUser), "level");
 });
 
-test("0-4 users reject lead and sde iii titles", () => {
+test("0-4 users reject open-level titles when JD describes a senior IC role", () => {
+  const juniorFriendlyIndiaUser = {
+    id: "u1-0-4-hidden-senior-ic",
+    job_role: "Software Engineer",
+    keywords: ["react", "node"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "open-title-senior-ic-description",
+    title: "Java Fullstack Engineer with React",
+    company: "Example",
+    location: "Chennai, India",
+    description:
+      "The Fullstack Engineer within the product R&D organization is a senior individual contributor role responsible for designing, developing, and scaling backend services.",
+    source: "SmartRecruiters",
+    url: "https://example.com/open-title-senior-ic-description",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.classifyExperienceLevel(job), "senior");
+  assert.equal(engine.getExperienceFit(job, juniorFriendlyIndiaUser).status, "experience_rejected");
+  assert.equal(engine.getProfileRejectionReason(job, juniorFriendlyIndiaUser), "level");
+  assert.equal(engine.matchesJobForUser(job, juniorFriendlyIndiaUser), false);
+});
+
+test("0-4 users reject lead, staff-plus, and sde iii+ titles", () => {
   const juniorFriendlyIndiaUser = {
     id: "u1-0-4-lead",
     job_role: "Backend Engineer",
@@ -622,9 +1320,53 @@ test("0-4 users reject lead and sde iii titles", () => {
     url: "https://example.com/sde-iii-0-4",
     posted: new Date().toISOString(),
   };
+  const sdeFourJob = {
+    id: "sde-four-for-0-4",
+    title: "SDE IV - Platform",
+    company: "Example",
+    location: "Remote India",
+    description: "Own platform services.",
+    source: "Greenhouse",
+    url: "https://example.com/sde-iv-0-4",
+    posted: new Date().toISOString(),
+  };
+  const mtsThreeJob = {
+    id: "mts-three-for-0-4",
+    title: "Member of Technical Staff 3",
+    company: "Example",
+    location: "Bengaluru",
+    description: "Build Node.js and TypeScript systems.",
+    source: "Lever",
+    url: "https://example.com/mts-three-0-4",
+    posted: new Date().toISOString(),
+  };
+  const staffApplicationJob = {
+    id: "staff-application-for-0-4",
+    title: "Staff Application Engineer",
+    company: "Example",
+    location: "Pune, India, Remote",
+    description: "Build application platform systems.",
+    source: "Ashby",
+    url: "https://example.com/staff-application-0-4",
+    posted: new Date().toISOString(),
+  };
+  const staffNetworkJob = {
+    id: "staff-network-for-0-4",
+    title: "Staff Network Reliability Engineer",
+    company: "Example",
+    location: "Bangalore, India, Hybrid",
+    description: "Own network reliability systems.",
+    source: "Ashby",
+    url: "https://example.com/staff-network-0-4",
+    posted: new Date().toISOString(),
+  };
 
   assert.equal(engine.getExperienceFit(leadJob, juniorFriendlyIndiaUser).status, "experience_rejected");
   assert.equal(engine.getExperienceFit(sdeThreeJob, juniorFriendlyIndiaUser).status, "experience_rejected");
+  assert.equal(engine.getExperienceFit(sdeFourJob, juniorFriendlyIndiaUser).status, "experience_rejected");
+  assert.equal(engine.getExperienceFit(mtsThreeJob, juniorFriendlyIndiaUser).status, "experience_rejected");
+  assert.equal(engine.getExperienceFit(staffApplicationJob, juniorFriendlyIndiaUser).status, "experience_rejected");
+  assert.equal(engine.getExperienceFit(staffNetworkJob, juniorFriendlyIndiaUser).status, "experience_rejected");
 });
 
 test("0-4 users still accept explicit 2-4 year ranges", () => {
@@ -649,6 +1391,223 @@ test("0-4 users still accept explicit 2-4 year ranges", () => {
   const fit = engine.getExperienceFit(job, juniorFriendlyIndiaUser);
   assert.equal(fit.status, "experience_verified");
   assert.equal(fit.label, "0-4 fit");
+});
+
+test("0-4 users treat months-based experience as early-career proof", () => {
+  const earlyCareerUser = {
+    id: "u1-months-experience",
+    job_role: "Software Engineer",
+    keywords: "react native, typescript, mobile apps",
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "months-mobile-engineer",
+    title: "Software Engineer, Apps",
+    company: "Example",
+    location: "Bengaluru",
+    description:
+      "Build mobile app features with React Native and TypeScript. 6+ months of experience building mobile apps is required.",
+    source: "Greenhouse",
+    url: "https://example.com/months-mobile-engineer",
+    posted: new Date().toISOString(),
+  };
+
+  const fit = engine.getExperienceFit(job, earlyCareerUser);
+  const earlyFit = engine.getEarlyCareerFit(job, earlyCareerUser);
+
+  assert.equal(engine.classifyExperienceLevel(job), "early");
+  assert.equal(fit.status, "experience_verified");
+  assert.equal(fit.label, "0-4 fit");
+  assert.equal(earlyFit.matched, true);
+  assert.equal(engine.getProfileRejectionReason(job, earlyCareerUser), "");
+});
+
+test("0-4 software engineer lane recognizes alternate early-career titles", () => {
+  const earlyCareerUser = {
+    id: "u1-early-software",
+    job_role: "Software Engineer",
+    keywords: "",
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "product-engineer-early",
+    title: "Product Engineer",
+    company: "Example Product Co",
+    location: "Remote India",
+    description:
+      "Early career role for 1-3 years experience building Python APIs and customer-facing product systems.",
+    source: "Ashby",
+    url: "https://example.com/product-engineer-early",
+    posted: new Date().toISOString(),
+  };
+
+  const earlyFit = engine.getEarlyCareerFit(job, earlyCareerUser);
+  const badges = engine.getTrustBadges(job, earlyCareerUser).map((badge) => badge.label);
+
+  assert.equal(engine.classifyJob(job).role, "software");
+  assert.equal(engine.getProfileRejectionReason(job, earlyCareerUser), "");
+  assert.equal(earlyFit.matched, true);
+  assert.ok(badges.includes("Early Career Match"));
+  assert.equal(engine.matchesJobForUser(job, earlyCareerUser), true);
+});
+
+test("0-4 software engineer lane accepts safe India junior title patterns", () => {
+  const earlyCareerUser = {
+    id: "u1-safe-junior-patterns",
+    job_role: "Software Engineer",
+    keywords: "",
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const now = new Date().toISOString();
+  const titles = [
+    "Member of Technical Staff",
+    "Engineer 1",
+    "Technology Analyst",
+    "Programmer Analyst",
+  ];
+
+  for (const [index, title] of titles.entries()) {
+    const job = {
+      id: `safe-junior-pattern-${index}`,
+      title,
+      company: `Safe Pattern Co ${index}`,
+      location: "Bengaluru, India",
+      description: "Build software products, APIs, services, and internal engineering systems.",
+      source: "Greenhouse",
+      url: `https://example.com/safe-junior-pattern-${index}`,
+      posted: now,
+    };
+
+    assert.equal(engine.classifyJob(job).role, "software", title);
+    assert.equal(engine.getProfileRejectionReason(job, earlyCareerUser), "", title);
+    assert.equal(engine.getEarlyCareerFit(job, earlyCareerUser).matched, true, title);
+    assert.equal(engine.matchesJobForUser(job, earlyCareerUser), true, title);
+  }
+});
+
+test("0-4 software engineer lane accepts software engineering internships only", () => {
+  const earlyCareerUser = {
+    id: "u1-software-internship",
+    job_role: "Software Engineer",
+    keywords: "software engineer, backend, frontend, full stack, java, python, react, node",
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const now = new Date().toISOString();
+  const softwareIntern = {
+    id: "software-engineering-intern",
+    title: "Software Engineering Intern",
+    company: "Scrut Automation",
+    location: "Remote India",
+    description:
+      "6 month software engineering internship for students or recent graduates building product features and APIs.",
+    source: "ProductCompanyRadar",
+    url: "https://scrut.keka.com/careers/jobdetails/151702",
+    posted: now,
+  };
+  const visualIntern = {
+    ...softwareIntern,
+    id: "visual-design-intern",
+    title: "Visual Design Intern",
+    description: "Internship for visual design, brand systems, and creative assets.",
+    url: "https://example.com/visual-design-intern",
+  };
+
+  assert.equal(engine.classifyJob(softwareIntern).role, "software");
+  assert.equal(engine.getProfileRejectionReason(softwareIntern, earlyCareerUser), "");
+  assert.equal(engine.getEarlyCareerFit(softwareIntern, earlyCareerUser).matched, true);
+  assert.equal(engine.matchesJobForUser(softwareIntern, earlyCareerUser), true);
+  assert.equal(engine.getProfileRejectionReason(visualIntern, earlyCareerUser), "role");
+  assert.equal(engine.matchesJobForUser(visualIntern, earlyCareerUser), false);
+});
+
+test("0-4 software engineer lane rejects non-software generic engineer titles", () => {
+  const earlyCareerUser = {
+    id: "u1-non-software-engineer-patterns",
+    job_role: "Software Engineer",
+    keywords: "software engineer, backend, frontend, full stack, java, python, react, node",
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const now = new Date().toISOString();
+  const rejectedTitles = [
+    "Engineer I - Field Services - Projects",
+    "Associate Engineer Mechanical Engineering",
+    "Associate Engineer Test",
+    "Engineer BIM Management",
+    "Graduate Engineer BIM Management",
+    "Graduate Engineer Trainee - Purchase PTM",
+  ];
+
+  for (const [index, title] of rejectedTitles.entries()) {
+    const job = {
+      id: `non-software-junior-pattern-${index}`,
+      title,
+      company: `Industrial Co ${index}`,
+      location: "Pune, India",
+      description: "Early career engineering role for onsite product operations.",
+      source: "ProductCompanyRadar",
+      url: `https://example.com/non-software-junior-pattern-${index}`,
+      posted: now,
+    };
+
+    assert.equal(engine.getProfileRejectionReason(job, earlyCareerUser), "role", title);
+    assert.equal(engine.matchesJobForUser(job, earlyCareerUser), false, title);
+  }
+});
+
+test("0-4 software engineer queue fills ten strong direct early-career roles", () => {
+  const earlyCareerUser = {
+    id: "u1-early-queue",
+    job_role: "Software Engineer",
+    keywords: "",
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const now = new Date().toISOString();
+  const titles = [
+    "Software Engineer I",
+    "SDE-1",
+    "Associate Software Engineer",
+    "Graduate Engineer Trainee",
+    "New Grad Software Engineer",
+    "Product Engineer",
+    "Junior Developer",
+    "Software Development Engineer I",
+    "Founding Engineer",
+    "Software Engineer II",
+  ];
+  const jobs = titles.map((title, index) => ({
+    id: `early-${index}`,
+    title,
+    company: `Early Co ${index}`,
+    location: "Remote India",
+    description:
+      "0-2 years or 1-3 years experience building APIs, product features, and reliable software systems.",
+    source: index % 3 === 0 ? "Greenhouse" : index % 3 === 1 ? "Ashby" : "Lever",
+    url: `https://example.com/early-${index}`,
+    posted: now,
+    first_seen: now,
+    last_seen: now,
+  }));
+
+  const queue = engine.buildUserDecisionQueue(jobs, earlyCareerUser, {
+    applyTodayLimit: 5,
+    goodBackupLimit: 5,
+    maxPerCompany: 2,
+  });
+  const shown = [...queue.applyToday, ...queue.goodBackup];
+
+  assert.equal(queue.totalQualified, 10);
+  assert.equal(queue.applyToday.length, 5);
+  assert.equal(queue.goodBackup.length, 5);
+  assert.equal(shown.length, 10);
+  assert.ok(shown.every((item) => item.directAts));
+  assert.ok(shown.every((item) => item.locationFit.status === "india_remote_verified"));
+  assert.ok(shown.filter((item) => item.earlyCareerFit.matched).length >= 8);
 });
 
 test("fresher associate lane accepts associate software engineer roles", () => {
@@ -807,6 +1766,75 @@ test("rejects devops roles for full stack users", () => {
   };
 
   assert.equal(engine.getProfileRejectionReason(job, fullStackIndiaUser), "role");
+});
+
+test("rejects customer-engineering QA roles for junior full stack users", () => {
+  const fullStackIndiaUser = {
+    id: "u4-customer-qa",
+    job_role: "Full Stack Engineer",
+    keywords: ["full stack", "react", "node", "api"],
+    location: "India / Remote",
+    experience_level: "0-2 years",
+  };
+
+  const job = {
+    id: "browserstack-customer-engineering",
+    title: "SDE - Customer Engineering | Automation Testing - Selenium | Pre-sales & Post-sales |",
+    company: "BrowserStack",
+    location: "Mumbai Remote",
+    description: "Customer engineering role focused on automation testing and pre-sales delivery.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/browserstack-customer-engineering",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, fullStackIndiaUser), "role");
+});
+
+test("rejects field-service engineer roles for junior full stack users", () => {
+  const fullStackIndiaUser = {
+    id: "u4-field-service",
+    job_role: "Full Stack Engineer",
+    keywords: ["full stack", "react", "node", "api"],
+    location: "India / Remote",
+    experience_level: "0-2 years",
+  };
+
+  const job = {
+    id: "field-service-engineer",
+    title: "Engineer I - Field Service",
+    company: "Vertiv Group",
+    location: "Chennai, India",
+    description: "Field service role for deployed infrastructure systems.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/field-service-engineer",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, fullStackIndiaUser), "role");
+});
+
+test("rejects generic staff engineer titles for junior full stack users", () => {
+  const fullStackIndiaUser = {
+    id: "u4-staff-leak",
+    job_role: "Full Stack Engineer",
+    keywords: ["node", "react", "typescript"],
+    location: "India / Remote",
+    experience_level: "0-2 years",
+  };
+
+  const job = {
+    id: "staff-data-privacy-engineer",
+    title: "Staff Data Privacy Engineer",
+    company: "Example",
+    location: "Bengaluru",
+    description: "Build full stack privacy tooling with APIs and web dashboards.",
+    source: "Greenhouse",
+    url: "https://example.com/staff-data-privacy-engineer",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getProfileRejectionReason(job, fullStackIndiaUser), "level");
 });
 
 test("accepts a real full stack India remote job", () => {
@@ -981,7 +2009,7 @@ test("exact direct ATS 0-4 onsite roles clear Telegram score even when JD has th
     experience_level: "0-4 years",
   };
   const now = new Date();
-  const posted = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString();
+  const posted = new Date(now.getTime() - 36 * 60 * 60 * 1000).toISOString();
   const job = {
     id: "razorpay-full-stack-builder",
     title: "Full Stack Builder",

@@ -1,0 +1,443 @@
+{
+  "generatedAt": "2026-07-15T17:57:00.232Z",
+  "purpose": "Report-only promotion gate. A company enters the live Remote India radar only after an intentional registry edit following official-careers, strict Remote India, direct-ATS, and 48-hour freshness proof.",
+  "scope": {
+    "allowedRegistryStatuses": [
+      "candidate",
+      "watch"
+    ],
+    "strictRemoteIndiaStatuses": [
+      "india_remote_verified",
+      "global_india_eligible"
+    ],
+    "maxJobAgeHours": 48,
+    "candidateCount": 20
+  },
+  "summary": {
+    "needs_board_reverification": 3,
+    "reject_no_remote_india_supply": 17
+  },
+  "promotionQueue": [],
+  "results": [
+    {
+      "company": "Sense",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "sense",
+      "careersUrl": "https://www.sensehq.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_board_reverification"
+    },
+    {
+      "company": "Swiggy",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "swiggy",
+      "careersUrl": "https://careers.swiggy.com/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_board_reverification"
+    },
+    {
+      "company": "Scrut Automation",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "keka",
+      "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
+      "careersUrl": "https://www.scrut.io/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 6,
+      "radarJobs": 4,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Velocity",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "velocity",
+      "careersUrl": "https://velocity.in/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_careers_http_404"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_board_reverification"
+    },
+    {
+      "company": "1Password",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "ashby",
+      "atsSlug": "1password",
+      "careersUrl": "https://1password.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 63,
+      "radarJobs": 2,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Baseten",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "ashby",
+      "atsSlug": "baseten",
+      "careersUrl": "https://www.baseten.co/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 71,
+      "radarJobs": 2,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Apna",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "workable",
+      "atsSlug": "apna",
+      "careersUrl": "https://apna.co/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 3,
+      "radarJobs": 1,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Attentive.ai",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "keka",
+      "atsSlug": "attentiveos.keka.com",
+      "careersUrl": "https://www.attentive.ai/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 20,
+      "radarJobs": 17,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Docker",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "ashby",
+      "atsSlug": "docker",
+      "careersUrl": "https://www.docker.com/career-openings/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 51,
+      "radarJobs": 49,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "LangChain",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "ashby",
+      "atsSlug": "langchain",
+      "careersUrl": "https://www.langchain.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 96,
+      "radarJobs": 5,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Mercury",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "greenhouse",
+      "atsSlug": "mercury",
+      "careersUrl": "https://mercury.com/jobs",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 58,
+      "radarJobs": 44,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Modern Treasury",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "ashby",
+      "atsSlug": "moderntreasury",
+      "careersUrl": "https://www.moderntreasury.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 7,
+      "radarJobs": 4,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Grafana Labs",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "greenhouse",
+      "atsSlug": "grafanalabs",
+      "careersUrl": "https://grafana.com/about/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 106,
+      "radarJobs": 45,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Pinecone",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "ashby",
+      "atsSlug": "pinecone",
+      "careersUrl": "https://www.pinecone.io/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 4,
+      "radarJobs": 2,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Netlify",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "greenhouse",
+      "atsSlug": "netlify",
+      "careersUrl": "https://www.netlify.com/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 4,
+      "radarJobs": 4,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Oyster",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "ashby",
+      "atsSlug": "oyster",
+      "careersUrl": "https://www.oysterhr.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 10,
+      "radarJobs": 8,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Render",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "ashby",
+      "atsSlug": "render",
+      "careersUrl": "https://render.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 28,
+      "radarJobs": 2,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Ramp",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "ashby",
+      "atsSlug": "ramp",
+      "careersUrl": "https://ramp.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 125,
+      "radarJobs": 5,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Recharge",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "ashby",
+      "atsSlug": "recharge",
+      "careersUrl": "https://getrecharge.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 2,
+      "radarJobs": 1,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Regrello",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "lever",
+      "atsSlug": "regrello",
+      "careersUrl": "https://www.regrello.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 14,
+      "radarJobs": 7,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    }
+  ]
+}

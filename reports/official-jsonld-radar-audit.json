@@ -1,0 +1,170 @@
+{
+  "generatedAt": "2026-07-15T19:16:45.311Z",
+  "purpose": "Report-only proof for direct official JobPosting JSON-LD. A positive candidate still needs an intentional registry promotion before live cache or Telegram delivery.",
+  "candidatesChecked": 10,
+  "summary": {
+    "no_fresh_official_jsonld_jobs": 10
+  },
+  "results": [
+    {
+      "company": "CleverTap",
+      "careersUrl": "https://clevertap.com/current-openings/",
+      "officialHosts": [
+        "clevertap.com"
+      ],
+      "reason": "Existing India SaaS lead with an official current openings page.",
+      "rawFreshJobPostings": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "freshJobs": 0,
+      "juniorMatches": [],
+      "seniorMatches": [],
+      "decision": "no_fresh_official_jsonld_jobs",
+      "error": ""
+    },
+    {
+      "company": "PhonePe",
+      "careersUrl": "https://www.phonepe.com/careers/job-openings/",
+      "officialHosts": [
+        "www.phonepe.com"
+      ],
+      "reason": "Existing India product lead with an official job openings page.",
+      "rawFreshJobPostings": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "freshJobs": 0,
+      "juniorMatches": [],
+      "seniorMatches": [],
+      "decision": "no_fresh_official_jsonld_jobs",
+      "error": ""
+    },
+    {
+      "company": "CRED",
+      "careersUrl": "https://cred.club/careers",
+      "officialHosts": [
+        "cred.club"
+      ],
+      "reason": "Existing Bengaluru fintech/product lead.",
+      "rawFreshJobPostings": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "freshJobs": 0,
+      "juniorMatches": [],
+      "seniorMatches": [],
+      "decision": "no_fresh_official_jsonld_jobs",
+      "error": ""
+    },
+    {
+      "company": "Zepto",
+      "careersUrl": "https://www.zeptonow.com/careers",
+      "officialHosts": [
+        "www.zeptonow.com"
+      ],
+      "reason": "Existing India consumer startup lead.",
+      "rawFreshJobPostings": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "freshJobs": 0,
+      "juniorMatches": [],
+      "seniorMatches": [],
+      "decision": "no_fresh_official_jsonld_jobs",
+      "error": ""
+    },
+    {
+      "company": "Sprinto",
+      "careersUrl": "https://sprinto.com/careers/",
+      "officialHosts": [
+        "sprinto.com"
+      ],
+      "reason": "Existing India SaaS/security startup lead.",
+      "rawFreshJobPostings": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "freshJobs": 0,
+      "juniorMatches": [],
+      "seniorMatches": [],
+      "decision": "no_fresh_official_jsonld_jobs",
+      "error": ""
+    },
+    {
+      "company": "Multiplier",
+      "careersUrl": "https://www.usemultiplier.com/careers",
+      "officialHosts": [
+        "www.usemultiplier.com"
+      ],
+      "reason": "Existing global remote-friendly India hiring lead.",
+      "rawFreshJobPostings": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "freshJobs": 0,
+      "juniorMatches": [],
+      "seniorMatches": [],
+      "decision": "no_fresh_official_jsonld_jobs",
+      "error": ""
+    },
+    {
+      "company": "Yellow.ai",
+      "careersUrl": "https://yellow.ai/careers/",
+      "officialHosts": [
+        "yellow.ai"
+      ],
+      "reason": "Existing India AI SaaS lead.",
+      "rawFreshJobPostings": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "freshJobs": 0,
+      "juniorMatches": [],
+      "seniorMatches": [],
+      "decision": "no_fresh_official_jsonld_jobs",
+      "error": ""
+    },
+    {
+      "company": "Observe.AI",
+      "careersUrl": "https://www.observe.ai/careers",
+      "officialHosts": [
+        "www.observe.ai"
+      ],
+      "reason": "Existing India AI SaaS lead.",
+      "rawFreshJobPostings": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "freshJobs": 0,
+      "juniorMatches": [],
+      "seniorMatches": [],
+      "decision": "no_fresh_official_jsonld_jobs",
+      "error": ""
+    },
+    {
+      "company": "MoEngage",
+      "careersUrl": "https://www.moengage.com/careers/",
+      "officialHosts": [
+        "www.moengage.com"
+      ],
+      "reason": "Existing Bengaluru SaaS/product lead.",
+      "rawFreshJobPostings": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "freshJobs": 0,
+      "juniorMatches": [],
+      "seniorMatches": [],
+      "decision": "no_fresh_official_jsonld_jobs",
+      "error": ""
+    },
+    {
+      "company": "Cashfree Payments",
+      "careersUrl": "https://www.cashfree.com/careers/",
+      "officialHosts": [
+        "www.cashfree.com"
+      ],
+      "reason": "Existing Bengaluru payments/product lead.",
+      "rawFreshJobPostings": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "freshJobs": 0,
+      "juniorMatches": [],
+      "seniorMatches": [],
+      "decision": "no_fresh_official_jsonld_jobs",
+      "error": ""
+    }
+  ]
+}

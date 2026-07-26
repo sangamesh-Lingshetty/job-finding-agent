@@ -1,0 +1,1143 @@
+{
+  "generatedAt": "2026-07-15T17:51:22.709Z",
+  "purpose": "Report-only promotion gate. A company enters the live Remote India radar only after an intentional registry edit following official-careers, strict Remote India, direct-ATS, and 48-hour freshness proof.",
+  "scope": {
+    "allowedRegistryStatuses": [
+      "keep_watch"
+    ],
+    "strictRemoteIndiaStatuses": [
+      "india_remote_verified",
+      "global_india_eligible"
+    ],
+    "maxJobAgeHours": 48,
+    "candidateCount": 38
+  },
+  "summary": {
+    "watch_remote_india_history": 9,
+    "promotion_candidate_junior": 1,
+    "promotion_candidate_general": 1,
+    "reject_no_remote_india_supply": 15,
+    "needs_official_careers_proof": 9,
+    "inspection_timeout": 3
+  },
+  "promotionQueue": [
+    {
+      "company": "BrowserStack",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "high",
+      "atsType": "workday",
+      "atsSlug": "https://browserstack.wd3.myworkdayjobs.com/External",
+      "careersUrl": "https://www.browserstack.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 20,
+      "radarJobs": 14,
+      "strictRemoteIndiaJobs": 10,
+      "freshRemoteIndiaJobs": 2,
+      "freshJuniorOrOpenJobs": 1,
+      "sampleFreshRemoteIndiaJobs": [
+        {
+          "title": "Account Manager - Strategic Sales",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15T17:49:48.355Z",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "manager",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Manager---Strategic-Sales_JR103457"
+        },
+        {
+          "title": "Sales Development Representative",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-13T18:49:48.360Z",
+          "firstSeenAt": "",
+          "freshness": "fresh",
+          "experience": "unknown",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Sales-Development-Representative_JR103458"
+        }
+      ],
+      "sampleFreshJuniorOrOpenJobs": [
+        {
+          "title": "Sales Development Representative",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-13T18:49:48.365Z",
+          "firstSeenAt": "",
+          "freshness": "fresh",
+          "experience": "unknown",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Sales-Development-Representative_JR103458"
+        }
+      ],
+      "decision": "promotion_candidate_junior"
+    },
+    {
+      "company": "Canonical",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "high",
+      "atsType": "greenhouse",
+      "atsSlug": "canonical",
+      "careersUrl": "https://canonical.com/careers/all",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 301,
+      "radarJobs": 262,
+      "strictRemoteIndiaJobs": 1,
+      "freshRemoteIndiaJobs": 1,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [
+        {
+          "title": "Manager of Enterprise Open Source Sales Team",
+          "location": "Home based - Worldwide",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "manager",
+          "url": "https://job-boards.greenhouse.io/canonical/jobs/7267884"
+        }
+      ],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "promotion_candidate_general"
+    }
+  ],
+  "results": [
+    {
+      "company": "Twilio",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "twilio",
+      "careersUrl": "https://www.twilio.com/en-us/company/jobs",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 164,
+      "radarJobs": 67,
+      "strictRemoteIndiaJobs": 19,
+      "freshRemoteIndiaJobs": 14,
+      "freshJuniorOrOpenJobs": 3,
+      "sampleFreshRemoteIndiaJobs": [
+        {
+          "title": "Applications Engineer 2",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "mid",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/7781659"
+        },
+        {
+          "title": "Applications Engineer 2",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "mid",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/7781652"
+        },
+        {
+          "title": "Associate Application Engineer",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "early",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/8048659"
+        },
+        {
+          "title": "Manager, Software Engineering (L4)",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "manager",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/6849268"
+        },
+        {
+          "title": "Senior Network Engineer",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "senior",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/7657993"
+        }
+      ],
+      "sampleFreshJuniorOrOpenJobs": [
+        {
+          "title": "Associate Application Engineer",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "early",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/8048659"
+        },
+        {
+          "title": "Systems Ops Administrator",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "unknown",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/7837165"
+        },
+        {
+          "title": "Technical Support Engineer 1",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "unknown",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/8016229"
+        }
+      ],
+      "decision": "watch_remote_india_history"
+    },
+    {
+      "company": "BrowserStack",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "high",
+      "atsType": "workday",
+      "atsSlug": "https://browserstack.wd3.myworkdayjobs.com/External",
+      "careersUrl": "https://www.browserstack.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 20,
+      "radarJobs": 14,
+      "strictRemoteIndiaJobs": 10,
+      "freshRemoteIndiaJobs": 2,
+      "freshJuniorOrOpenJobs": 1,
+      "sampleFreshRemoteIndiaJobs": [
+        {
+          "title": "Account Manager - Strategic Sales",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15T17:49:48.355Z",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "manager",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Manager---Strategic-Sales_JR103457"
+        },
+        {
+          "title": "Sales Development Representative",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-13T18:49:48.360Z",
+          "firstSeenAt": "",
+          "freshness": "fresh",
+          "experience": "unknown",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Sales-Development-Representative_JR103458"
+        }
+      ],
+      "sampleFreshJuniorOrOpenJobs": [
+        {
+          "title": "Sales Development Representative",
+          "location": "Mumbai Remote",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-13T18:49:48.365Z",
+          "firstSeenAt": "",
+          "freshness": "fresh",
+          "experience": "unknown",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Sales-Development-Representative_JR103458"
+        }
+      ],
+      "decision": "promotion_candidate_junior"
+    },
+    {
+      "company": "Zscaler",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "zscaler",
+      "careersUrl": "https://www.zscaler.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 335,
+      "radarJobs": 223,
+      "strictRemoteIndiaJobs": 3,
+      "freshRemoteIndiaJobs": 3,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [
+        {
+          "title": "Lead Technical Enablement Engineer",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-14",
+          "firstSeenAt": "",
+          "freshness": "fresh",
+          "experience": "senior",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5149189007"
+        },
+        {
+          "title": "Sr. Staff Integration Engineer (Security Platform and Data Pipelines)",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-14",
+          "firstSeenAt": "",
+          "freshness": "fresh",
+          "experience": "senior",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5089117007"
+        },
+        {
+          "title": "Staff Business Systems Analyst",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-14",
+          "firstSeenAt": "",
+          "freshness": "fresh",
+          "experience": "senior",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5167455007"
+        }
+      ],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "watch_remote_india_history"
+    },
+    {
+      "company": "GitLab",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "high",
+      "atsType": "greenhouse",
+      "atsSlug": "gitlab",
+      "careersUrl": "https://about.gitlab.com/jobs/all-jobs/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 167,
+      "radarJobs": 71,
+      "strictRemoteIndiaJobs": 22,
+      "freshRemoteIndiaJobs": 2,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [
+        {
+          "title": "Engineering Manager, Cell Infrastructure",
+          "location": "Remote, Bangalore",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-14",
+          "firstSeenAt": "",
+          "freshness": "fresh",
+          "experience": "manager",
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615946002"
+        },
+        {
+          "title": "Manager, Engineering, Nonlinear Productivity (Friction Elimination & Solutions)",
+          "location": "Remote, Bangalore",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "manager",
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8632388002"
+        }
+      ],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "watch_remote_india_history"
+    },
+    {
+      "company": "Airbnb",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "low",
+      "atsType": "greenhouse",
+      "atsSlug": "airbnb",
+      "careersUrl": "https://careers.airbnb.com/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 201,
+      "radarJobs": 90,
+      "strictRemoteIndiaJobs": 2,
+      "freshRemoteIndiaJobs": 2,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [
+        {
+          "title": "Senior Software Engineer, (Python, GenAI, MCP)",
+          "location": "Remote - Bangalore, India",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-14",
+          "firstSeenAt": "",
+          "freshness": "fresh",
+          "experience": "senior",
+          "url": "https://careers.airbnb.com/positions/7556182?gh_jid=7556182"
+        },
+        {
+          "title": "Senior Staff Software Engineer, Payments",
+          "location": "Remote - Bangalore, India",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "senior",
+          "url": "https://careers.airbnb.com/positions/7525479?gh_jid=7525479"
+        }
+      ],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "watch_remote_india_history"
+    },
+    {
+      "company": "ClickHouse",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "clickhouse",
+      "careersUrl": "https://clickhouse.com/company/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 176,
+      "radarJobs": 166,
+      "strictRemoteIndiaJobs": 8,
+      "freshRemoteIndiaJobs": 1,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [
+        {
+          "title": "Partner Sales Director-India",
+          "location": "India (Remote)",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-14",
+          "firstSeenAt": "",
+          "freshness": "fresh",
+          "experience": "manager",
+          "url": "https://job-boards.greenhouse.io/clickhouse/jobs/6001185004"
+        }
+      ],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "watch_remote_india_history"
+    },
+    {
+      "company": "Canonical",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "high",
+      "atsType": "greenhouse",
+      "atsSlug": "canonical",
+      "careersUrl": "https://canonical.com/careers/all",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 301,
+      "radarJobs": 262,
+      "strictRemoteIndiaJobs": 1,
+      "freshRemoteIndiaJobs": 1,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [
+        {
+          "title": "Manager of Enterprise Open Source Sales Team",
+          "location": "Home based - Worldwide",
+          "locationStatus": "india_remote_verified",
+          "locationReason": "Remote India signal confirmed",
+          "sourcePostedAt": "2026-07-15",
+          "firstSeenAt": "",
+          "freshness": "hot",
+          "experience": "manager",
+          "url": "https://job-boards.greenhouse.io/canonical/jobs/7267884"
+        }
+      ],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "promotion_candidate_general"
+    },
+    {
+      "company": "CloudSEK",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "high",
+      "atsType": "greenhouse",
+      "atsSlug": "cloudsek",
+      "careersUrl": "https://www.cloudsek.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 30,
+      "radarJobs": 28,
+      "strictRemoteIndiaJobs": 6,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "watch_remote_india_history"
+    },
+    {
+      "company": "Cloudflare",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "cloudflare",
+      "careersUrl": "https://www.cloudflare.com/careers/jobs/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 266,
+      "radarJobs": 83,
+      "strictRemoteIndiaJobs": 4,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "watch_remote_india_history"
+    },
+    {
+      "company": "CrowdStrike",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "workday",
+      "atsSlug": "crowdstrike.wd5.myworkdayjobs.com|crowdstrike|crowdstrikecareers",
+      "careersUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 20,
+      "radarJobs": 4,
+      "strictRemoteIndiaJobs": 2,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "watch_remote_india_history"
+    },
+    {
+      "company": "Five9",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "five9",
+      "careersUrl": "https://www.five9.com/about/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 157,
+      "radarJobs": 83,
+      "strictRemoteIndiaJobs": 1,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "watch_remote_india_history"
+    },
+    {
+      "company": "GoKwik",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "high",
+      "atsType": "keka",
+      "atsSlug": "gokwik.keka.com|19d678f6-8b79-4532-a5f0-d57b593a822e|default",
+      "careersUrl": "https://www.gokwik.co/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 17,
+      "radarJobs": 14,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Signzy",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "high",
+      "atsType": "keka",
+      "atsSlug": "signzy.keka.com|54e30b3d-e138-4862-8055-8b2ce8c31009|default",
+      "careersUrl": "https://www.signzy.com/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 45,
+      "radarJobs": 36,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "HackerRank",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "high",
+      "atsType": "greenhouse",
+      "atsSlug": "hackerrank",
+      "careersUrl": "https://www.hackerrank.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 36,
+      "radarJobs": 5,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Postman",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "high",
+      "atsType": "greenhouse",
+      "atsSlug": "postman",
+      "careersUrl": "https://www.postman.com/company/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 118,
+      "radarJobs": 108,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Glance",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "high",
+      "atsType": "greenhouse",
+      "atsSlug": "glance",
+      "careersUrl": "https://glance.com/careers",
+      "officialCareers": {
+        "checked": false,
+        "confirmed": false,
+        "reason": "inspection_timeout"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "inspection_timeout"
+    },
+    {
+      "company": "WebEngage",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "high",
+      "atsType": "keka",
+      "atsSlug": "webklipper.keka.com|db770a22-93d1-46f6-af73-c35e960ea796|default",
+      "careersUrl": "https://webengage.com/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_careers_fetch_failed:AbortError"
+      },
+      "directJobs": 18,
+      "radarJobs": 17,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Datadog",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "datadog",
+      "careersUrl": "https://careers.datadoghq.com/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 420,
+      "radarJobs": 17,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Loop Health",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "keka",
+      "atsSlug": "loop.keka.com|3c648902-7075-4758-8ad3-c077e36641f4|default",
+      "careersUrl": "https://www.loophealth.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 35,
+      "radarJobs": 17,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Elastic",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "elastic",
+      "careersUrl": "https://www.elastic.co/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 174,
+      "radarJobs": 48,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Nanonets",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "nanonets",
+      "careersUrl": "https://nanonets.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 17,
+      "radarJobs": 12,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Okta",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "okta",
+      "careersUrl": "https://www.okta.com/company/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 347,
+      "radarJobs": 163,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "MongoDB",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "mongodb",
+      "careersUrl": "https://www.mongodb.com/careers/jobs",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_careers_fetch_failed:AbortError"
+      },
+      "directJobs": 386,
+      "radarJobs": 38,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Mindtickle",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "lever",
+      "atsSlug": "mindtickle",
+      "careersUrl": "https://www.mindtickle.com/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 21,
+      "radarJobs": 17,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Point72",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "point72",
+      "careersUrl": "https://careers.point72.com/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 234,
+      "radarJobs": 104,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Razorpay",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "razorpaysoftwareprivatelimited",
+      "careersUrl": "https://razorpay.com/jobs/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 20,
+      "radarJobs": 19,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Rubrik",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "rubrik",
+      "careersUrl": "https://www.rubrik.com/company/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_careers_http_403"
+      },
+      "directJobs": 99,
+      "radarJobs": 28,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Teachmint",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "keka",
+      "atsSlug": "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default",
+      "careersUrl": "https://www.teachmint.com/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 25,
+      "radarJobs": 7,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Yugabyte",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "yugabyte",
+      "careersUrl": "https://www.yugabyte.com/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 20,
+      "radarJobs": 13,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Sophos",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "lever",
+      "atsSlug": "sophos",
+      "careersUrl": "https://careers.sophos.com/",
+      "officialCareers": {
+        "checked": false,
+        "confirmed": false,
+        "reason": "inspection_timeout"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "inspection_timeout"
+    },
+    {
+      "company": "Almabase",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "ashby",
+      "atsSlug": "Almabase",
+      "careersUrl": "https://www.almabase.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 5,
+      "radarJobs": 2,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Druva",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "greenhouse",
+      "atsSlug": "druva",
+      "careersUrl": "https://www.druva.com/about/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 26,
+      "radarJobs": 12,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Notion",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "low",
+      "atsType": "ashby",
+      "atsSlug": "notion",
+      "careersUrl": "https://www.notion.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 142,
+      "radarJobs": 20,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Hevo Data",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "lever",
+      "atsSlug": "hevodata",
+      "careersUrl": "https://hevodata.com/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 40,
+      "radarJobs": 35,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Sarvam AI",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "ashby",
+      "atsSlug": "sarvam",
+      "careersUrl": "https://www.sarvam.ai/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 64,
+      "radarJobs": 62,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "SigNoz",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "ashby",
+      "atsSlug": "SigNoz",
+      "careersUrl": "https://signoz.io/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 12,
+      "radarJobs": 12,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Stripe",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "low",
+      "atsType": "greenhouse",
+      "atsSlug": "stripe",
+      "careersUrl": "https://stripe.com/jobs",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 523,
+      "radarJobs": 464,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Paytm",
+      "registryStatus": "keep_watch",
+      "remoteIndiaConfidence": "unverified",
+      "atsType": "lever",
+      "atsSlug": "paytm",
+      "careersUrl": "https://paytm.com/careers/",
+      "officialCareers": {
+        "checked": false,
+        "confirmed": false,
+        "reason": "inspection_timeout"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "inspection_timeout"
+    }
+  ]
+}

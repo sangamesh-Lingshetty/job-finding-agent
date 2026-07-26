@@ -5,6 +5,7 @@ const path = require("node:path");
 
 const {
   CONFIG,
+  buildUserDecisionQueue,
   dedupeJobs,
   formatMatchDetails,
   getApplyWindow,
@@ -15,7 +16,6 @@ const {
   getProfileRejectionReason,
   isFreshActiveJob,
   isVerifiedLocationEligibleForUser,
-  matchesJobForUser,
   scoreOpportunityForUser,
 } = require("../frontend/lib/jobEngine");
 
@@ -141,7 +141,6 @@ async function main() {
     telegramScorePass: 0,
     applyWindowPass: 0,
   };
-  const candidates = [];
   const rejectedSamples = {};
 
   for (const job of jobs) {
@@ -153,11 +152,6 @@ async function main() {
       counts.profileRejected[reason] = (counts.profileRejected[reason] || 0) + 1;
       rejectedSamples[reason] ||= [];
       if (rejectedSamples[reason].length < 5) rejectedSamples[reason].push(summarizeJob(job));
-      continue;
-    }
-
-    if (!matchesJobForUser(job, USER)) {
-      counts.profileRejected.match = (counts.profileRejected.match || 0) + 1;
       continue;
     }
 
@@ -174,17 +168,25 @@ async function main() {
     if ((item.applyWindowScore || 0) >= TELEGRAM_MIN_APPLY_WINDOW_SCORE) {
       counts.applyWindowPass += 1;
     }
-    candidates.push(item);
   }
 
-  const shortlist = sortShortlist(
-    candidates.filter(
-      (item) =>
-        item.score >= TELEGRAM_MIN_SCORE &&
-        item.applyWindowScore >= TELEGRAM_MIN_APPLY_WINDOW_SCORE,
-    ),
-  ).map(({ raw, ...item }) => item);
-  const backups = sortShortlist(candidates)
+  const applyTodayLimit = Math.min(MAX_JOBS_PER_USER, 5);
+  const decisionQueue = buildUserDecisionQueue(jobs, USER, {
+    applyTodayLimit,
+    goodBackupLimit: MAX_JOBS_PER_USER,
+    maxPerCompany: 1,
+  });
+  const selectedQueue = [...decisionQueue.applyToday, ...decisionQueue.goodBackup].slice(
+    0,
+    MAX_JOBS_PER_USER,
+  );
+  const shortlist = selectedQueue.map((item) => summarizeJob(item.job, item.score));
+  const backups = sortShortlist(
+    [...decisionQueue.applyToday, ...decisionQueue.goodBackup].map((item) => ({
+      raw: item.job,
+      ...summarizeJob(item.job, item.score),
+    })),
+  )
     .slice(0, 20)
     .map(({ raw, ...item }) => item);
 
@@ -198,6 +200,16 @@ async function main() {
       maxJobsPerUser: MAX_JOBS_PER_USER,
     },
     counts,
+    deliveryQueue: {
+      totalScanned: decisionQueue.totalScanned,
+      totalQualified: decisionQueue.totalQualified,
+      totalRejected: decisionQueue.totalRejected,
+      applyToday: decisionQueue.applyToday.length,
+      goodBackup: decisionQueue.goodBackup.length,
+      selected: shortlist.length,
+      breakdown: decisionQueue.breakdown,
+      hiddenByCompany: decisionQueue.hiddenByCompany || {},
+    },
     telegramShortlist: shortlist.slice(0, MAX_JOBS_PER_USER),
     backupCandidates: backups,
     rejectedSamples,
@@ -208,7 +220,9 @@ async function main() {
 
   console.log("Single profile shortlist diagnosis");
   console.log(`Raw=${counts.raw}, freshActive=${counts.freshActive}, verifiedLocation=${counts.verifiedLocation}`);
-  console.log(`matched=${counts.matched}, opportunity=${counts.opportunity}, telegramScorePass=${counts.telegramScorePass}, applyWindowPass=${counts.applyWindowPass}`);
+  console.log(
+    `deliveryQualified=${decisionQueue.totalQualified}, applyToday=${decisionQueue.applyToday.length}, goodBackup=${decisionQueue.goodBackup.length}`,
+  );
   console.log(`shortlist=${report.telegramShortlist.length}`);
   for (const job of report.telegramShortlist.slice(0, 10)) {
     console.log(`- [${job.score}/${job.applyWindowScore}] ${job.title} @ ${job.company} | ${job.location} | ${job.freshnessLabel}`);
@@ -216,7 +230,11 @@ async function main() {
   console.log(`Report: ${REPORT_PATH}`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main()
+  .then(() => {
+    process.exit(0);
+  })
+  .catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });

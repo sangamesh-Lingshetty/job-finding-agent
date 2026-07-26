@@ -1,0 +1,182 @@
+{
+  "generatedAt": "2026-07-25T19:16:38.973Z",
+  "input": "radar",
+  "reportOnly": false,
+  "chunkSize": 10,
+  "startOffset": 0,
+  "plannedCompanies": 61,
+  "totalEligibleCompanies": 61,
+  "chunksPlanned": 7,
+  "chunksCompleted": 7,
+  "chunksFailed": 0,
+  "rawJobs": 1044,
+  "uniqueJobs": 935,
+  "strictUniqueJobs": 799,
+  "strictJobsSeenAcrossChunks": 799,
+  "savedJobs": 799,
+  "maxPerUser": 10,
+  "chunks": [
+    {
+      "chunkIndex": 1,
+      "companyOffset": 0,
+      "companies": [
+        "GitLab",
+        "Canonical",
+        "BrowserStack",
+        "Postman",
+        "HackerRank",
+        "NielsenIQ",
+        "Redwood Software",
+        "Skylo",
+        "Ontic",
+        "Mindtickle"
+      ],
+      "rawJobs": 124,
+      "uniqueJobs": 112,
+      "strictCount": 111,
+      "savedCount": 111,
+      "durationMs": 24373,
+      "error": ""
+    },
+    {
+      "chunkIndex": 2,
+      "companyOffset": 10,
+      "companies": [
+        "Netomi",
+        "MongoDB",
+        "Elastic",
+        "Cloudflare",
+        "Datadog",
+        "Okta",
+        "Rubrik",
+        "CrowdStrike",
+        "Light & Wonder",
+        "Maersk"
+      ],
+      "rawJobs": 98,
+      "uniqueJobs": 93,
+      "strictCount": 81,
+      "savedCount": 81,
+      "durationMs": 23326,
+      "error": ""
+    },
+    {
+      "chunkIndex": 3,
+      "companyOffset": 20,
+      "companies": [
+        "Vertiv Group",
+        "Twilio",
+        "Zscaler",
+        "Sophos",
+        "Five9",
+        "Airbnb",
+        "Stripe",
+        "Notion",
+        "Razorpay",
+        "Druva"
+      ],
+      "rawJobs": 220,
+      "uniqueJobs": 179,
+      "strictCount": 91,
+      "savedCount": 91,
+      "durationMs": 18659,
+      "error": ""
+    },
+    {
+      "chunkIndex": 4,
+      "companyOffset": 30,
+      "companies": [
+        "Scrut Automation",
+        "Signzy",
+        "Loop Health",
+        "Glance",
+        "WebEngage",
+        "GoKwik",
+        "Teachmint",
+        "Nanonets",
+        "66degrees",
+        "CloudSEK"
+      ],
+      "rawJobs": 134,
+      "uniqueJobs": 117,
+      "strictCount": 116,
+      "savedCount": 116,
+      "durationMs": 10509,
+      "error": ""
+    },
+    {
+      "chunkIndex": 5,
+      "companyOffset": 40,
+      "companies": [
+        "Paytm",
+        "Hevo Data",
+        "Almabase",
+        "SigNoz",
+        "ClickHouse",
+        "Point72",
+        "Sarvam AI",
+        "Yugabyte",
+        "Kobie",
+        "Comprinno"
+      ],
+      "rawJobs": 357,
+      "uniqueJobs": 345,
+      "strictCount": 333,
+      "savedCount": 333,
+      "durationMs": 29393,
+      "error": ""
+    },
+    {
+      "chunkIndex": 6,
+      "companyOffset": 50,
+      "companies": [
+        "Skyflow",
+        "LiveKit",
+        "Zeta",
+        "Headout",
+        "Karat",
+        "Precision Medicine Group",
+        "MariaDB",
+        "AlphaSense",
+        "Drivetrain",
+        "Inflection.io"
+      ],
+      "rawJobs": 108,
+      "uniqueJobs": 86,
+      "strictCount": 64,
+      "savedCount": 64,
+      "durationMs": 12212,
+      "error": ""
+    },
+    {
+      "chunkIndex": 7,
+      "companyOffset": 60,
+      "companies": [
+        "Kantiv"
+      ],
+      "rawJobs": 3,
+      "uniqueJobs": 3,
+      "strictCount": 3,
+      "savedCount": 3,
+      "durationMs": 1659,
+      "error": ""
+    }
+  ],
+  "sourceQuality": [
+    {
+      "source": "ProductCompanyRadar",
+      "raw": 935,
+      "explicit": 787,
+      "noRestriction": 12,
+      "sendable": 799,
+      "possible": 0,
+      "rejected": 136,
+      "profileStrong": 445,
+      "rejection": {
+        "role": 281,
+        "blocked": 32,
+        "location": 136
+      }
+    }
+  ]
+}

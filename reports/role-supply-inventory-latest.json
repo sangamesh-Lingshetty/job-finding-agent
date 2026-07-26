@@ -1,0 +1,1155 @@
+{
+  "generatedAt": "2026-07-26T07:29:31.179Z",
+  "cacheRows": 500,
+  "config": {
+    "previewDays": 20,
+    "telegramDays": 14,
+    "goodBackupDays": 7,
+    "applyTodayDays": 2
+  },
+  "roles": [
+    {
+      "role": "Remote India Engineering",
+      "junior": {
+        "eligible": 37,
+        "directEligible": 33,
+        "remoteEligible": 8,
+        "applyToday": 10,
+        "goodBackup": 22,
+        "previewVisible": 10,
+        "telegramVisible": 10,
+        "companies": 25,
+        "samples": [
+          {
+            "title": "Engineer I - Field Service",
+            "company": "Vertiv Group",
+            "location": "Chennai, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276694"
+          },
+          {
+            "title": "SDE 1-Android Developer",
+            "company": "Teachmint",
+            "location": "Bangalore, KA, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://teachmint.keka.com/careers/jobdetails/135709"
+          },
+          {
+            "title": "AI Applications Engineer",
+            "company": "Five9",
+            "location": "India, Chennai (Hybrid)",
+            "source": "ProductCompanyRadar",
+            "ageDays": 3,
+            "sourceKind": "direct_ats",
+            "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6123058004"
+          },
+          {
+            "title": "Operations Engineer, BizTech",
+            "company": "Airbnb",
+            "location": "Remote - India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://careers.airbnb.com/positions/8083137?gh_jid=8083137"
+          },
+          {
+            "title": "Supportability Engineer 3",
+            "company": "Twilio",
+            "location": "Remote - India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/twilio/jobs/7520866"
+          }
+        ]
+      },
+      "senior": {
+        "eligible": 57,
+        "directEligible": 54,
+        "remoteEligible": 12,
+        "applyToday": 7,
+        "goodBackup": 36,
+        "previewVisible": 10,
+        "telegramVisible": 10,
+        "companies": 24,
+        "samples": [
+          {
+            "title": "SIEM & SecOps Engineer II",
+            "company": "Zeta",
+            "location": "Hyderabad",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.lever.co/zeta/f140e9d7-8d0c-4e24-bace-8568385b6f5c"
+          },
+          {
+            "title": "AI Applications Engineer",
+            "company": "Five9",
+            "location": "India, Chennai (Hybrid)",
+            "source": "ProductCompanyRadar",
+            "ageDays": 3,
+            "sourceKind": "direct_ats",
+            "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6123058004"
+          },
+          {
+            "title": "Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization)",
+            "company": "GitLab",
+            "location": "Remote, Bangalore",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615319002"
+          },
+          {
+            "title": "Senior Application Engineer, Zuora Billing",
+            "company": "Twilio",
+            "location": "Remote - India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/twilio/jobs/8048661"
+          },
+          {
+            "title": "SDE III - Backend Commerce",
+            "company": "Glance",
+            "location": "Bangalore",
+            "source": "ProductCompanyRadar",
+            "ageDays": 8,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/glance/jobs/7657117"
+          }
+        ]
+      },
+      "decision": "launch_for_0_4"
+    },
+    {
+      "role": "Fresher / Associate Engineer",
+      "junior": {
+        "eligible": 11,
+        "directEligible": 11,
+        "remoteEligible": 0,
+        "applyToday": 3,
+        "goodBackup": 4,
+        "previewVisible": 3,
+        "telegramVisible": 3,
+        "companies": 3,
+        "samples": [
+          {
+            "title": "Engineer I - Field Service",
+            "company": "Vertiv Group",
+            "location": "Chennai, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276694"
+          },
+          {
+            "title": "SDE 1-Android Developer",
+            "company": "Teachmint",
+            "location": "Bangalore, KA, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://teachmint.keka.com/careers/jobdetails/135709"
+          },
+          {
+            "title": "Software Engineering Intern",
+            "company": "Scrut Automation",
+            "location": "India, DL, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 9,
+            "sourceKind": "direct_ats",
+            "url": "https://scrut.keka.com/careers/jobdetails/151702"
+          }
+        ]
+      },
+      "senior": {
+        "eligible": 7,
+        "directEligible": 5,
+        "remoteEligible": 0,
+        "applyToday": 1,
+        "goodBackup": 3,
+        "previewVisible": 5,
+        "telegramVisible": 5,
+        "companies": 5,
+        "samples": [
+          {
+            "title": "Sr Software Engineer - Backend Engineer | IND",
+            "company": "Five9",
+            "location": "India, Bengaluru",
+            "source": "ProductCompanyRadar",
+            "ageDays": 6,
+            "sourceKind": "direct_ats",
+            "url": "https://www.five9.com/about/careers/job-detail?gh_jid=5732057004"
+          },
+          {
+            "title": "SDE III - Backend Commerce",
+            "company": "Glance",
+            "location": "Bangalore",
+            "source": "ProductCompanyRadar",
+            "ageDays": 8,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/glance/jobs/7657117"
+          },
+          {
+            "title": "Senior Software Engineer in Test",
+            "company": "Okta",
+            "location": "Bengaluru, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 9,
+            "sourceKind": "direct_ats",
+            "url": "https://www.okta.com/company/careers/opportunity/7840415?gh_jid=7840415"
+          },
+          {
+            "title": "Software Engineer III - Big Data",
+            "company": "JPMorgan Chase",
+            "location": "Hyderabad, India",
+            "source": "TheMuseIndia",
+            "ageDays": 1,
+            "sourceKind": "other",
+            "url": "https://www.themuse.com/jobs/jpmorganchase/software-engineer-iii-big-data-ad65f5"
+          },
+          {
+            "title": "Software Engineer II B - GBS IND",
+            "company": "Bank of America",
+            "location": "Chennai, India, Hyderabad, India",
+            "source": "TheMuseIndia",
+            "ageDays": 4,
+            "sourceKind": "other",
+            "url": "https://www.themuse.com/jobs/bankofamerica/software-engineer-ii-b-gbs-ind-6923f3"
+          }
+        ]
+      },
+      "decision": "thin_0_4_hide_10_claim"
+    },
+    {
+      "role": "Software Engineer",
+      "junior": {
+        "eligible": 13,
+        "directEligible": 12,
+        "remoteEligible": 2,
+        "applyToday": 3,
+        "goodBackup": 9,
+        "previewVisible": 10,
+        "telegramVisible": 10,
+        "companies": 11,
+        "samples": [
+          {
+            "title": "SDE 1-Android Developer",
+            "company": "Teachmint",
+            "location": "Bangalore, KA, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://teachmint.keka.com/careers/jobdetails/135709"
+          },
+          {
+            "title": "Software Engineer Atlas",
+            "company": "Rubrik",
+            "location": "Bengaluru",
+            "source": "ProductCompanyRadar",
+            "ageDays": 3,
+            "sourceKind": "direct_ats",
+            "url": "https://www.rubrik.com/company/careers/departments/job.8076301?gh_jid=8076301"
+          },
+          {
+            "title": "Software Engineering Intern",
+            "company": "Scrut Automation",
+            "location": "India, DL, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 9,
+            "sourceKind": "direct_ats",
+            "url": "https://scrut.keka.com/careers/jobdetails/151702"
+          },
+          {
+            "title": "Engineer I Software Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 18,
+            "sourceKind": "direct_ats",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276045"
+          },
+          {
+            "title": "Software Engineer",
+            "company": "Ontic",
+            "location": "Noida / Pune, OnSite",
+            "source": "ProductCompanyRadar",
+            "ageDays": 13,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+          }
+        ]
+      },
+      "senior": {
+        "eligible": 22,
+        "directEligible": 19,
+        "remoteEligible": 4,
+        "applyToday": 4,
+        "goodBackup": 14,
+        "previewVisible": 10,
+        "telegramVisible": 10,
+        "companies": 14,
+        "samples": [
+          {
+            "title": "Sr Software Engineer - Backend Engineer | IND",
+            "company": "Five9",
+            "location": "India, Bengaluru",
+            "source": "ProductCompanyRadar",
+            "ageDays": 6,
+            "sourceKind": "direct_ats",
+            "url": "https://www.five9.com/about/careers/job-detail?gh_jid=5732057004"
+          },
+          {
+            "title": "Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization)",
+            "company": "GitLab",
+            "location": "Remote, Bangalore",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615319002"
+          },
+          {
+            "title": "Senior Application Engineer, Zuora Billing",
+            "company": "Twilio",
+            "location": "Remote - India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/twilio/jobs/8048661"
+          },
+          {
+            "title": "SDE III - Backend Commerce",
+            "company": "Glance",
+            "location": "Bangalore",
+            "source": "ProductCompanyRadar",
+            "ageDays": 8,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/glance/jobs/7657117"
+          },
+          {
+            "title": "Senior Software Engineer in Test",
+            "company": "Okta",
+            "location": "Bengaluru, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 9,
+            "sourceKind": "direct_ats",
+            "url": "https://www.okta.com/company/careers/opportunity/7840415?gh_jid=7840415"
+          }
+        ]
+      },
+      "decision": "launch_for_0_4"
+    },
+    {
+      "role": "Backend Engineer",
+      "junior": {
+        "eligible": 1,
+        "directEligible": 1,
+        "remoteEligible": 0,
+        "applyToday": 1,
+        "goodBackup": 1,
+        "previewVisible": 1,
+        "telegramVisible": 1,
+        "companies": 1,
+        "samples": [
+          {
+            "title": "Application Engineer - Backend",
+            "company": "GoKwik",
+            "location": "Bangalore, KA, India / Gurugram, HR, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://gokwik.keka.com/careers/jobdetails/152888"
+          }
+        ]
+      },
+      "senior": {
+        "eligible": 6,
+        "directEligible": 6,
+        "remoteEligible": 1,
+        "applyToday": 2,
+        "goodBackup": 4,
+        "previewVisible": 5,
+        "telegramVisible": 5,
+        "companies": 5,
+        "samples": [
+          {
+            "title": "Sr Software Engineer - Backend Engineer | IND",
+            "company": "Five9",
+            "location": "India, Bengaluru",
+            "source": "ProductCompanyRadar",
+            "ageDays": 6,
+            "sourceKind": "direct_ats",
+            "url": "https://www.five9.com/about/careers/job-detail?gh_jid=5732057004"
+          },
+          {
+            "title": "Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization)",
+            "company": "GitLab",
+            "location": "Remote, Bangalore",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615319002"
+          },
+          {
+            "title": "SDE III - Backend Commerce",
+            "company": "Glance",
+            "location": "Bangalore",
+            "source": "ProductCompanyRadar",
+            "ageDays": 8,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/glance/jobs/7657117"
+          },
+          {
+            "title": "Staff Backend Engineer",
+            "company": "Okta",
+            "location": "Bengaluru, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://www.okta.com/company/careers/opportunity/8077094?gh_jid=8077094"
+          },
+          {
+            "title": "Backend - Engineering Manager",
+            "company": "Paytm",
+            "location": "Bengaluru, Karnataka",
+            "source": "ProductCompanyRadar",
+            "ageDays": 10,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.lever.co/paytm/03f256bd-ba54-4fd3-84c0-cea409d4b989"
+          }
+        ]
+      },
+      "decision": "hide_from_public_dropdown"
+    },
+    {
+      "role": "Full Stack Engineer",
+      "junior": {
+        "eligible": 0,
+        "directEligible": 0,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 0,
+        "previewVisible": 0,
+        "telegramVisible": 0,
+        "companies": 0,
+        "samples": []
+      },
+      "senior": {
+        "eligible": 3,
+        "directEligible": 3,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 3,
+        "previewVisible": 2,
+        "telegramVisible": 2,
+        "companies": 2,
+        "samples": [
+          {
+            "title": "Fullstack Staff Software Engineer - PAM",
+            "company": "Okta",
+            "location": "Bengaluru, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 4,
+            "sourceKind": "direct_ats",
+            "url": "https://www.okta.com/company/careers/opportunity/8077108?gh_jid=8077108"
+          },
+          {
+            "title": "Staff Data Privacy Engineer",
+            "company": "Razorpay",
+            "location": "Bengaluru",
+            "source": "ProductCompanyRadar",
+            "ageDays": 4,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4717436005"
+          }
+        ]
+      },
+      "decision": "hide_from_public_dropdown"
+    },
+    {
+      "role": "Frontend Engineer",
+      "junior": {
+        "eligible": 0,
+        "directEligible": 0,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 0,
+        "previewVisible": 0,
+        "telegramVisible": 0,
+        "companies": 0,
+        "samples": []
+      },
+      "senior": {
+        "eligible": 1,
+        "directEligible": 1,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 1,
+        "previewVisible": 1,
+        "telegramVisible": 1,
+        "companies": 1,
+        "samples": [
+          {
+            "title": "Senior Software Engineer - Frontend",
+            "company": "SigNoz",
+            "location": "India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 5,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.ashbyhq.com/SigNoz/bb540719-7344-4e98-88b9-92446d58f437"
+          }
+        ]
+      },
+      "decision": "hide_from_public_dropdown"
+    },
+    {
+      "role": "AI / ML Engineer",
+      "junior": {
+        "eligible": 2,
+        "directEligible": 2,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 1,
+        "previewVisible": 2,
+        "telegramVisible": 1,
+        "companies": 2,
+        "samples": [
+          {
+            "title": "AI Applications Engineer",
+            "company": "Five9",
+            "location": "India, Chennai (Hybrid)",
+            "source": "ProductCompanyRadar",
+            "ageDays": 3,
+            "sourceKind": "direct_ats",
+            "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6123058004"
+          },
+          {
+            "title": "AI/ML Engineer",
+            "company": "66degrees",
+            "location": "India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 20,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/66degrees/jobs/6109357004"
+          }
+        ]
+      },
+      "senior": {
+        "eligible": 3,
+        "directEligible": 3,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 1,
+        "previewVisible": 2,
+        "telegramVisible": 2,
+        "companies": 2,
+        "samples": [
+          {
+            "title": "AI Applications Engineer",
+            "company": "Five9",
+            "location": "India, Chennai (Hybrid)",
+            "source": "ProductCompanyRadar",
+            "ageDays": 3,
+            "sourceKind": "direct_ats",
+            "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6123058004"
+          },
+          {
+            "title": "AI/ML Engineer",
+            "company": "66degrees",
+            "location": "India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 20,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/66degrees/jobs/6109357004"
+          }
+        ]
+      },
+      "decision": "hide_from_public_dropdown"
+    },
+    {
+      "role": "Data Engineer",
+      "junior": {
+        "eligible": 0,
+        "directEligible": 0,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 0,
+        "previewVisible": 0,
+        "telegramVisible": 0,
+        "companies": 0,
+        "samples": []
+      },
+      "senior": {
+        "eligible": 4,
+        "directEligible": 4,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 2,
+        "previewVisible": 4,
+        "telegramVisible": 4,
+        "companies": 4,
+        "samples": [
+          {
+            "title": "SDE III - Data Engineering",
+            "company": "Glance",
+            "location": "Bangalore",
+            "source": "ProductCompanyRadar",
+            "ageDays": 8,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/glance/jobs/8054886"
+          },
+          {
+            "title": "Sr. Data Engineer",
+            "company": "Five9",
+            "location": "India, Bengaluru",
+            "source": "ProductCompanyRadar",
+            "ageDays": 3,
+            "sourceKind": "direct_ats",
+            "url": "https://www.five9.com/about/careers/job-detail?gh_jid=5729806004"
+          },
+          {
+            "title": "Senior Software Test Engineer (ETL Testing, Python, Pyspark, Azure databricks)",
+            "company": "NielsenIQ",
+            "location": "Chennai, TN, in",
+            "source": "ProductCompanyRadar",
+            "ageDays": 4,
+            "sourceKind": "direct_ats",
+            "url": "https://api.smartrecruiters.com/v1/companies/NielsenIQ/postings/744000139068959"
+          },
+          {
+            "title": "Senior Data Engineer",
+            "company": "Skylo",
+            "location": "Bangalore, India, Hybrid",
+            "source": "ProductCompanyRadar",
+            "ageDays": 13,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.ashbyhq.com/skylo/aa4fd9ed-4586-408c-9b9f-ec1d8c48ebcb"
+          }
+        ]
+      },
+      "decision": "hide_from_public_dropdown"
+    },
+    {
+      "role": "DevOps / SRE",
+      "junior": {
+        "eligible": 2,
+        "directEligible": 2,
+        "remoteEligible": 0,
+        "applyToday": 1,
+        "goodBackup": 2,
+        "previewVisible": 2,
+        "telegramVisible": 2,
+        "companies": 2,
+        "samples": [
+          {
+            "title": "AI Applications Engineer",
+            "company": "Five9",
+            "location": "India, Chennai (Hybrid)",
+            "source": "ProductCompanyRadar",
+            "ageDays": 3,
+            "sourceKind": "direct_ats",
+            "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6123058004"
+          },
+          {
+            "title": "Site Reliability Engineer - Dedicated Hosted Runners",
+            "company": "GitLab",
+            "location": "Bangalore, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/gitlab/jobs/8644274002"
+          }
+        ]
+      },
+      "senior": {
+        "eligible": 8,
+        "directEligible": 8,
+        "remoteEligible": 2,
+        "applyToday": 0,
+        "goodBackup": 6,
+        "previewVisible": 5,
+        "telegramVisible": 5,
+        "companies": 5,
+        "samples": [
+          {
+            "title": "AI Applications Engineer",
+            "company": "Five9",
+            "location": "India, Chennai (Hybrid)",
+            "source": "ProductCompanyRadar",
+            "ageDays": 3,
+            "sourceKind": "direct_ats",
+            "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6123058004"
+          },
+          {
+            "title": "Staff Cloud Engineer - AWS",
+            "company": "Skylo",
+            "location": "Mountain View, CA, Hybrid",
+            "source": "ProductCompanyRadar",
+            "ageDays": 10,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.ashbyhq.com/skylo/edd3726a-2ffc-4ac7-bcdc-65b24d113695"
+          },
+          {
+            "title": "Software Engineer (SRE)",
+            "company": "Sophos",
+            "location": "India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 3,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.lever.co/sophos/664e763e-d211-4017-a25a-38095c9bc818"
+          },
+          {
+            "title": "Senior DevOps Engineer",
+            "company": "GoKwik",
+            "location": "Gurugram, HR, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 3,
+            "sourceKind": "direct_ats",
+            "url": "https://gokwik.keka.com/careers/jobdetails/129201"
+          },
+          {
+            "title": "Lead Site Reliability Engineer",
+            "company": "Zeta",
+            "location": "Hyderabad",
+            "source": "ProductCompanyRadar",
+            "ageDays": 4,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.lever.co/zeta/5eb7a75b-312c-4759-8813-70e67b5d4109"
+          }
+        ]
+      },
+      "decision": "hide_from_public_dropdown"
+    },
+    {
+      "role": "Platform Engineer",
+      "junior": {
+        "eligible": 0,
+        "directEligible": 0,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 0,
+        "previewVisible": 0,
+        "telegramVisible": 0,
+        "companies": 0,
+        "samples": []
+      },
+      "senior": {
+        "eligible": 0,
+        "directEligible": 0,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 0,
+        "previewVisible": 0,
+        "telegramVisible": 0,
+        "companies": 0,
+        "samples": []
+      },
+      "decision": "hide_from_public_dropdown"
+    },
+    {
+      "role": "Cloud Engineer",
+      "junior": {
+        "eligible": 0,
+        "directEligible": 0,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 0,
+        "previewVisible": 0,
+        "telegramVisible": 0,
+        "companies": 0,
+        "samples": []
+      },
+      "senior": {
+        "eligible": 1,
+        "directEligible": 1,
+        "remoteEligible": 1,
+        "applyToday": 0,
+        "goodBackup": 0,
+        "previewVisible": 1,
+        "telegramVisible": 1,
+        "companies": 1,
+        "samples": [
+          {
+            "title": "Staff Cloud Engineer - AWS",
+            "company": "Skylo",
+            "location": "Mountain View, CA, Hybrid",
+            "source": "ProductCompanyRadar",
+            "ageDays": 10,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.ashbyhq.com/skylo/edd3726a-2ffc-4ac7-bcdc-65b24d113695"
+          }
+        ]
+      },
+      "decision": "hide_from_public_dropdown"
+    },
+    {
+      "role": "QA / SDET",
+      "junior": {
+        "eligible": 4,
+        "directEligible": 4,
+        "remoteEligible": 1,
+        "applyToday": 0,
+        "goodBackup": 1,
+        "previewVisible": 3,
+        "telegramVisible": 2,
+        "companies": 3,
+        "samples": [
+          {
+            "title": "Engineer I Test Engineering",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 10,
+            "sourceKind": "direct_ats",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20264233"
+          },
+          {
+            "title": "QA & Release Engineer",
+            "company": "MariaDB",
+            "location": "Remote - India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 18,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.eu.greenhouse.io/mariadbplc/jobs/4914982101"
+          },
+          {
+            "title": "SDET II",
+            "company": "CloudSEK",
+            "location": "Bengaluru, Karnataka, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 6,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/cloudsek/jobs/6119356004"
+          }
+        ]
+      },
+      "senior": {
+        "eligible": 5,
+        "directEligible": 5,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 2,
+        "previewVisible": 4,
+        "telegramVisible": 4,
+        "companies": 4,
+        "samples": [
+          {
+            "title": "Head of QA & Product Support",
+            "company": "CloudSEK",
+            "location": "Bengaluru, Karnataka, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 3,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/cloudsek/jobs/6123259004"
+          },
+          {
+            "title": "Senior Software Test Engineer (ETL Testing, Python, Pyspark, Azure databricks)",
+            "company": "NielsenIQ",
+            "location": "Chennai, TN, in",
+            "source": "ProductCompanyRadar",
+            "ageDays": 4,
+            "sourceKind": "direct_ats",
+            "url": "https://api.smartrecruiters.com/v1/companies/NielsenIQ/postings/744000139068959"
+          },
+          {
+            "title": "Senior QA Engineer",
+            "company": "Skylo",
+            "location": "Bangalore, India, Hybrid",
+            "source": "ProductCompanyRadar",
+            "ageDays": 10,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.ashbyhq.com/skylo/3729a168-f8f5-40a4-b312-06405c70f4b5"
+          },
+          {
+            "title": "QA Engineer(Databricks)",
+            "company": "66degrees",
+            "location": "Bengaluru,KA,India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 11,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/66degrees/jobs/6116507004"
+          }
+        ]
+      },
+      "decision": "thin_0_4_hide_10_claim"
+    },
+    {
+      "role": "Security Engineer",
+      "junior": {
+        "eligible": 0,
+        "directEligible": 0,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 0,
+        "previewVisible": 0,
+        "telegramVisible": 0,
+        "companies": 0,
+        "samples": []
+      },
+      "senior": {
+        "eligible": 1,
+        "directEligible": 1,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 1,
+        "previewVisible": 1,
+        "telegramVisible": 1,
+        "companies": 1,
+        "samples": [
+          {
+            "title": "Product Security Engineer II",
+            "company": "Zeta",
+            "location": "Hyderabad",
+            "source": "ProductCompanyRadar",
+            "ageDays": 5,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.lever.co/zeta/e21ca17d-7bf2-4781-94bb-bcfc8943aae0"
+          }
+        ]
+      },
+      "decision": "hide_from_public_dropdown"
+    },
+    {
+      "role": "Mobile Developer",
+      "junior": {
+        "eligible": 1,
+        "directEligible": 1,
+        "remoteEligible": 0,
+        "applyToday": 1,
+        "goodBackup": 1,
+        "previewVisible": 1,
+        "telegramVisible": 1,
+        "companies": 1,
+        "samples": [
+          {
+            "title": "SDE 1-Android Developer",
+            "company": "Teachmint",
+            "location": "Bangalore, KA, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://teachmint.keka.com/careers/jobdetails/135709"
+          }
+        ]
+      },
+      "senior": {
+        "eligible": 7,
+        "directEligible": 7,
+        "remoteEligible": 3,
+        "applyToday": 1,
+        "goodBackup": 4,
+        "previewVisible": 3,
+        "telegramVisible": 3,
+        "companies": 3,
+        "samples": [
+          {
+            "title": "SIEM & SecOps Engineer II",
+            "company": "Zeta",
+            "location": "Hyderabad",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.lever.co/zeta/f140e9d7-8d0c-4e24-bace-8568385b6f5c"
+          },
+          {
+            "title": "Staff Network Reliability Engineer, Incident Management",
+            "company": "Skylo",
+            "location": "Bangalore, India, Hybrid",
+            "source": "ProductCompanyRadar",
+            "ageDays": 11,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.ashbyhq.com/skylo/7142d751-c6a0-4795-83c7-b000d1118986"
+          },
+          {
+            "title": "SDE 2-Android Developer",
+            "company": "Teachmint",
+            "location": "Bangalore, KA, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 5,
+            "sourceKind": "direct_ats",
+            "url": "https://teachmint.keka.com/careers/jobdetails/110919"
+          }
+        ]
+      },
+      "decision": "hide_from_public_dropdown"
+    },
+    {
+      "role": "Sales / Business Development",
+      "junior": {
+        "eligible": 7,
+        "directEligible": 6,
+        "remoteEligible": 2,
+        "applyToday": 2,
+        "goodBackup": 6,
+        "previewVisible": 6,
+        "telegramVisible": 5,
+        "companies": 6,
+        "samples": [
+          {
+            "title": "AI Transformation Intern – Global Customer Engineering, Service Sales (Fall 2026)",
+            "company": "Cloudflare",
+            "location": "In-Office",
+            "source": "ProductCompanyRadar",
+            "ageDays": 20,
+            "sourceKind": "direct_ats",
+            "url": "https://boards.greenhouse.io/cloudflare/jobs/8044395?gh_jid=8044395"
+          },
+          {
+            "title": "Sales Territory Analyst",
+            "company": "NielsenIQ",
+            "location": "Pune, MH, in",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000139522107-sales-territory-analyst"
+          },
+          {
+            "title": "PreSales Consultant (West - Mumbai)",
+            "company": "Signzy",
+            "location": "Mumbai, MH, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 4,
+            "sourceKind": "direct_ats",
+            "url": "https://signzy.keka.com/careers/jobdetails/135485"
+          },
+          {
+            "title": "Enterprise Account Executive",
+            "company": "Postman",
+            "location": "Bengaluru, Karnataka, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 5,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/postman/jobs/7802294003"
+          },
+          {
+            "title": "Business Development Representative - (US Region)",
+            "company": "WebEngage",
+            "location": "Bengaluru, KA, India / Gurugram, HR, India / Mumbai, MH, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 5,
+            "sourceKind": "direct_ats",
+            "url": "https://webklipper.keka.com/careers/jobdetails/81002"
+          }
+        ]
+      },
+      "senior": {
+        "eligible": 14,
+        "directEligible": 13,
+        "remoteEligible": 3,
+        "applyToday": 2,
+        "goodBackup": 10,
+        "previewVisible": 9,
+        "telegramVisible": 9,
+        "companies": 9,
+        "samples": [
+          {
+            "title": "Senior Named Account Executive, Minneapolis",
+            "company": "Cloudflare",
+            "location": "Distributed",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://boards.greenhouse.io/cloudflare/jobs/8082742?gh_jid=8082742"
+          },
+          {
+            "title": "Senior Solutions Architect (Pre-Sales)",
+            "company": "MongoDB",
+            "location": "São Paulo",
+            "source": "ProductCompanyRadar",
+            "ageDays": 5,
+            "sourceKind": "direct_ats",
+            "url": "https://www.mongodb.com/careers/job/?gh_jid=8050412"
+          },
+          {
+            "title": "Enterprise Sales Manager, Pune",
+            "company": "Signzy",
+            "location": "Pune, MH, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 2,
+            "sourceKind": "direct_ats",
+            "url": "https://signzy.keka.com/careers/jobdetails/135771"
+          },
+          {
+            "title": "GTM AI Manager, Sales Analytics",
+            "company": "Zscaler",
+            "location": "Bangalore, IND",
+            "source": "ProductCompanyRadar",
+            "ageDays": 3,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/zscaler/jobs/5147265007"
+          },
+          {
+            "title": "Enterprise Sales Manager – Diagnostics",
+            "company": "Loop Health",
+            "location": "Mumbai, MH, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 5,
+            "sourceKind": "direct_ats",
+            "url": "https://loop.keka.com/careers/jobdetails/152297"
+          }
+        ]
+      },
+      "decision": "thin_0_4_hide_10_claim"
+    },
+    {
+      "role": "Marketing / Growth",
+      "junior": {
+        "eligible": 2,
+        "directEligible": 2,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 1,
+        "previewVisible": 1,
+        "telegramVisible": 1,
+        "companies": 1,
+        "samples": [
+          {
+            "title": "Intern - AI Search & SEO",
+            "company": "GoKwik",
+            "location": "Gurugram, HR, India",
+            "source": "ProductCompanyRadar",
+            "ageDays": 4,
+            "sourceKind": "direct_ats",
+            "url": "https://gokwik.keka.com/careers/jobdetails/152137"
+          }
+        ]
+      },
+      "senior": {
+        "eligible": 3,
+        "directEligible": 3,
+        "remoteEligible": 0,
+        "applyToday": 0,
+        "goodBackup": 2,
+        "previewVisible": 2,
+        "telegramVisible": 1,
+        "companies": 2,
+        "samples": [
+          {
+            "title": "Manager, Retention and Growth",
+            "company": "Razorpay",
+            "location": "Mumbai",
+            "source": "ProductCompanyRadar",
+            "ageDays": 4,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4715755005"
+          },
+          {
+            "title": "Manager, Data Analytics (Growth)",
+            "company": "Headout",
+            "location": "Bengaluru",
+            "source": "ProductCompanyRadar",
+            "ageDays": 19,
+            "sourceKind": "direct_ats",
+            "url": "https://job-boards.greenhouse.io/headoutlinkedin/jobs/4694927006"
+          }
+        ]
+      },
+      "decision": "hide_from_public_dropdown"
+    }
+  ]
+}

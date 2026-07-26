@@ -1,5 +1,15 @@
 require("dotenv").config();
 
+const fs = require("fs");
+const path = require("path");
+
+process.env.RADAR_COMPANY_CONCURRENCY ||= "4";
+process.env.RADAR_COMPANY_TIMEOUT_MS ||= "25000";
+process.env.GREENHOUSE_DETAIL_LIMIT ||= "8";
+process.env.GREENHOUSE_DETAIL_CONCURRENCY ||= "4";
+process.env.WORKDAY_SEARCH_LIMIT ||= "10";
+process.env.WORKDAY_DETAIL_LIMIT ||= "4";
+
 const {
   CONFIG,
   dedupeJobs,
@@ -14,14 +24,27 @@ const {
 const {
   fetchHimalayasIndia,
   fetchIndiaFirstJobs,
-  fetchProductCompanyJobs,
 } = require("../frontend/lib/jobSources");
+const {
+  PRODUCT_COMPANY_WATCHLIST,
+  fetchProductCompanyJobs,
+  isApprovedRegistryCompany,
+} = require("../frontend/lib/sources/productCompanyRadar");
 
 const SUPABASE_URL = process.env.SUPABASE_URL?.replace(/\/$/, "");
 const SUPABASE_KEY = process.env.SUPABASE_KEY;
 const WARM_INPUT = process.env.WARM_INPUT || "india-first";
 const REPORT_ONLY = process.env.WARM_REPORT_ONLY === "1";
 const MIN_PROFILE_SCORE = Number(process.env.WARM_MIN_PROFILE_SCORE || CONFIG.MIN_SCORE);
+const WARM_RADAR_CHUNK_SIZE = Number(process.env.WARM_RADAR_CHUNK_SIZE || 10);
+const WARM_RADAR_START_OFFSET = Number(process.env.WARM_RADAR_START_OFFSET || 0);
+const WARM_RADAR_MAX_COMPANIES = process.env.WARM_RADAR_MAX_COMPANIES
+  ? Number(process.env.WARM_RADAR_MAX_COMPANIES)
+  : null;
+const WARM_RADAR_CHUNK_DELAY_MS = Number(process.env.WARM_RADAR_CHUNK_DELAY_MS || 1000);
+const WARM_RADAR_REPORT_JSON =
+  process.env.WARM_RADAR_REPORT_JSON ||
+  path.join("reports", "warm-strict-india-cache-radar-latest.json");
 
 const INDIA_SEED_USERS = [
   {
@@ -103,6 +126,10 @@ async function supabaseRequest(path, options = {}) {
   return data;
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function getCachedJobs(ids) {
   const rows = [];
 
@@ -125,11 +152,11 @@ async function getCachedJobs(ids) {
   return rows;
 }
 
-async function saveStrictJobs(jobs) {
-  const now = new Date().toISOString();
+function strictCacheJobs(jobs) {
   const seenIds = new Set();
   const seenUrls = new Set();
-  const strict = dedupeJobs(jobs).filter((job) => {
+
+  return dedupeJobs(jobs).filter((job) => {
     if (!job.id || !job.url || seenIds.has(job.id) || seenUrls.has(job.url)) {
       return false;
     }
@@ -138,6 +165,11 @@ async function saveStrictJobs(jobs) {
     seenUrls.add(job.url);
     return isStrictIndiaCacheJob(job);
   });
+}
+
+async function saveStrictJobs(jobs) {
+  const now = new Date().toISOString();
+  const strict = strictCacheJobs(jobs);
   const existingRows = await getCachedJobs(strict.map((job) => job.id));
   const existingById = new Map(existingRows.map((row) => [row.id, row]));
   const rows = strict.map((job) => {
@@ -295,11 +327,216 @@ function printSourceQualityReport(jobs) {
   return rows;
 }
 
+function eligibleRadarCompanies() {
+  const priorityLimit = Number(process.env.RADAR_PRIORITY_LIMIT || 3);
+  const includeUnproven = process.env.RADAR_INCLUDE_UNPROVEN === "1";
+
+  return PRODUCT_COMPANY_WATCHLIST.filter(
+    (company) =>
+      company.priority <= priorityLimit &&
+      (includeUnproven || isApprovedRegistryCompany(company)),
+  );
+}
+
+function buildRadarWarmReport({
+  allEligible,
+  plannedCompanies,
+  totalChunks,
+  chunkReports,
+  failedChunks,
+  rawTotal,
+  allJobs,
+  strictTotal,
+  savedTotal,
+  sourceQuality = [],
+  partial = false,
+}) {
+  const unique = dedupeJobs(allJobs);
+  const strictUnique = strictCacheJobs(unique);
+
+  return {
+    generatedAt: new Date().toISOString(),
+    input: WARM_INPUT,
+    reportOnly: REPORT_ONLY,
+    partial,
+    chunkSize: WARM_RADAR_CHUNK_SIZE,
+    startOffset: Math.max(0, WARM_RADAR_START_OFFSET),
+    plannedCompanies: plannedCompanies.length,
+    totalEligibleCompanies: allEligible.length,
+    chunksPlanned: totalChunks,
+    chunksCompleted: chunkReports.filter((chunk) => !chunk.error).length,
+    chunksFailed: failedChunks,
+    rawJobs: rawTotal,
+    uniqueJobs: unique.length,
+    strictUniqueJobs: strictUnique.length,
+    strictJobsSeenAcrossChunks: strictTotal,
+    savedJobs: savedTotal,
+    maxPerUser: CONFIG.MAX_JOBS_PER_USER,
+    chunks: chunkReports,
+    sourceQuality,
+  };
+}
+
+function writeRadarWarmReport(report) {
+  const outputPath = path.resolve(WARM_RADAR_REPORT_JSON);
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+  fs.writeFileSync(outputPath, `${JSON.stringify(report, null, 2)}\n`);
+  console.log(
+    `${report.partial ? "Partial r" : "R"}adar warm report written: ${path.relative(
+      process.cwd(),
+      outputPath,
+    )}`,
+  );
+}
+
+async function warmRadarInChunks() {
+  if (!Number.isFinite(WARM_RADAR_CHUNK_SIZE) || WARM_RADAR_CHUNK_SIZE <= 0) {
+    throw new Error("WARM_RADAR_CHUNK_SIZE must be a positive number.");
+  }
+
+  const allEligible = eligibleRadarCompanies();
+  const startOffset = Math.max(0, WARM_RADAR_START_OFFSET);
+  const maxCompanies =
+    Number.isFinite(WARM_RADAR_MAX_COMPANIES) && WARM_RADAR_MAX_COMPANIES > 0
+      ? WARM_RADAR_MAX_COMPANIES
+      : null;
+  const plannedCompanies =
+    maxCompanies === null
+      ? allEligible.slice(startOffset)
+      : allEligible.slice(startOffset, startOffset + maxCompanies);
+  const totalChunks = Math.ceil(plannedCompanies.length / WARM_RADAR_CHUNK_SIZE);
+  const allJobs = [];
+  const chunkReports = [];
+  let rawTotal = 0;
+  let savedTotal = 0;
+  let strictTotal = 0;
+  let failedChunks = 0;
+
+  console.log(
+    `Fetching radar sources in chunks: companies=${plannedCompanies.length}/${allEligible.length}, ` +
+      `startOffset=${startOffset}, chunkSize=${WARM_RADAR_CHUNK_SIZE}, reportOnly=${REPORT_ONLY}`,
+  );
+
+  for (let offset = 0; offset < plannedCompanies.length; offset += WARM_RADAR_CHUNK_SIZE) {
+    const chunkIndex = Math.floor(offset / WARM_RADAR_CHUNK_SIZE) + 1;
+    const companyOffset = startOffset + offset;
+    const companies = plannedCompanies.slice(offset, offset + WARM_RADAR_CHUNK_SIZE);
+    const startedAt = Date.now();
+    const companyNames = companies.map((company) => company.name);
+
+    console.log(
+      `\nRadar chunk ${chunkIndex}/${totalChunks}: offset=${companyOffset}, ` +
+        `companies=${companyNames.join(", ")}`,
+    );
+
+    try {
+      const chunkJobs = await fetchProductCompanyJobs({
+        companyOffset,
+        companyLimit: companies.length,
+      });
+      const uniqueChunk = dedupeJobs(chunkJobs);
+      const strictChunk = strictCacheJobs(uniqueChunk);
+      let saved = { strictCount: strictChunk.length, savedCount: 0 };
+
+      rawTotal += chunkJobs.length;
+      allJobs.push(...uniqueChunk);
+      strictTotal += strictChunk.length;
+
+      if (REPORT_ONLY) {
+        console.log(
+          `Radar chunk ${chunkIndex}/${totalChunks} report-only: ` +
+            `raw=${chunkJobs.length}, unique=${uniqueChunk.length}, sendable=${strictChunk.length}`,
+        );
+      } else {
+        saved = await saveStrictJobs(uniqueChunk);
+        savedTotal += saved.savedCount;
+        console.log(
+          `Radar chunk ${chunkIndex}/${totalChunks} saved: ` +
+            `raw=${chunkJobs.length}, unique=${uniqueChunk.length}, ` +
+            `sendable=${saved.strictCount}, saved=${saved.savedCount}`,
+        );
+      }
+
+      chunkReports.push({
+        chunkIndex,
+        companyOffset,
+        companies: companyNames,
+        rawJobs: chunkJobs.length,
+        uniqueJobs: uniqueChunk.length,
+        strictCount: saved.strictCount,
+        savedCount: saved.savedCount,
+        durationMs: Date.now() - startedAt,
+        error: "",
+      });
+    } catch (err) {
+      failedChunks += 1;
+      console.error(`Radar chunk ${chunkIndex}/${totalChunks} failed: ${err.message}`);
+      chunkReports.push({
+        chunkIndex,
+        companyOffset,
+        companies: companyNames,
+        rawJobs: 0,
+        uniqueJobs: 0,
+        strictCount: 0,
+        savedCount: 0,
+        durationMs: Date.now() - startedAt,
+        error: err.message,
+      });
+    }
+
+    writeRadarWarmReport(
+      buildRadarWarmReport({
+        allEligible,
+        plannedCompanies,
+        totalChunks,
+        chunkReports,
+        failedChunks,
+        rawTotal,
+        allJobs,
+        strictTotal,
+        savedTotal,
+        partial: true,
+      }),
+    );
+
+    if (offset + WARM_RADAR_CHUNK_SIZE < plannedCompanies.length && WARM_RADAR_CHUNK_DELAY_MS > 0) {
+      await sleep(WARM_RADAR_CHUNK_DELAY_MS);
+    }
+  }
+
+  const unique = dedupeJobs(allJobs);
+  const strictUnique = strictCacheJobs(unique);
+  const qualityRows = printSourceQualityReport(unique);
+  const report = buildRadarWarmReport({
+    allEligible,
+    plannedCompanies,
+    totalChunks,
+    chunkReports,
+    failedChunks,
+    rawTotal,
+    allJobs,
+    strictTotal,
+    savedTotal,
+    sourceQuality: qualityRows,
+    partial: false,
+  });
+
+  writeRadarWarmReport(report);
+  console.log(
+    `\nRadar cache warm complete: raw=${rawTotal}, unique=${unique.length}, ` +
+      `sendable=${strictUnique.length}, sendableAcrossChunks=${strictTotal}, saved=${savedTotal}, ` +
+      `chunks=${chunkReports.length}, failed=${failedChunks}`,
+  );
+
+  return report;
+}
+
 async function main() {
   console.log(`Fetching ${WARM_INPUT} sources...`);
   let jobs;
   if (WARM_INPUT === "radar") {
-    jobs = await fetchProductCompanyJobs();
+    await warmRadarInChunks();
+    return;
   } else if (WARM_INPUT === "himalayas-india") {
     jobs = await fetchHimalayasIndia(INDIA_SOURCE_AUDIT_QUERIES);
   } else {
@@ -322,7 +559,11 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error(err.message);
-  process.exitCode = 1;
-});
+main()
+  .then(() => {
+    process.exit(0);
+  })
+  .catch((err) => {
+    console.error(err.message);
+    process.exit(1);
+  });

@@ -1,0 +1,4177 @@
+{
+  "generatedAt": "2026-07-26T06:14:09.373Z",
+  "purpose": "Role-first junior supply: exact role URLs -> direct ATS proof -> trusted 0-4 India Software Engineer producer seeds.",
+  "targetUser": {
+    "id": "role-first-junior-gold-software-0-4",
+    "job_role": "Software Engineer",
+    "keywords": "software engineer, associate software engineer, software engineer i, sde i, sde 1, backend, frontend, full stack, fullstack, mobile, react native, java, python, javascript, react, node",
+    "location": "India / Remote",
+    "experience_level": "0-4 years"
+  },
+  "config": {
+    "roleLimit": 20,
+    "roleOffset": 0,
+    "fetchTimeoutMs": 25000,
+    "companyTimeoutMs": 30000,
+    "rateLimitMs": 600,
+    "manualRoleLeads": "data\\company-seeds\\role-first-junior-role-leads.json",
+    "seedOutput": "data\\company-seeds\\role-first-junior-direct-ats-candidates.json"
+  },
+  "summary": {
+    "roleLeadsFound": 48,
+    "roleLeadsInspected": 20,
+    "directAtsResolved": 10,
+    "goldRoleProducers": 4,
+    "seedCandidatesTotal": 1,
+    "seedCandidatesAdded": 1,
+    "decisions": {
+      "gold_role_producer": 4,
+      "reject_stale_or_outside_preview_window": 3,
+      "reject_no_direct_ats_from_role_url": 10,
+      "watch_open_level_profile_match": 1,
+      "watch_stale_junior_producer": 1,
+      "reject_no_0_4_profile_match": 1
+    }
+  },
+  "juniorProducerScorecard": {
+    "rows": [
+      {
+        "company": "Vertiv Group",
+        "atsType": "oracle_cloud",
+        "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
+        "decisionCounts": {
+          "gold_role_producer": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 104,
+        "radarJobs": 56,
+        "strictIndia": 37,
+        "previewActiveStrictIndia": 17,
+        "previewProfileMatches": 3,
+        "trustedPreviewJunior": 3,
+        "staleTrustedJunior": 4,
+        "exactRoleMatches": 2,
+        "queueQualified": 2,
+        "producerScore": 715,
+        "nextAction": "keep_high_priority_junior_producer",
+        "leadSamples": [
+          {
+            "title": "Associate Engineer Software",
+            "location": "Pune, India",
+            "posted": "2026-07-11",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
+          }
+        ],
+        "visibleJuniorSamples": [
+          {
+            "title": "Engineer I Software Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-07-08",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 18d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276045"
+          },
+          {
+            "title": "Associate Engineer Software",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-07-20",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 6d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20277203"
+          }
+        ],
+        "staleJuniorSamples": [
+          {
+            "title": "Engineer I Engineering Management IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-06-26",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 30d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20274775"
+          },
+          {
+            "title": "Engineer I Reliability Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-06-23",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 33d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275149"
+          },
+          {
+            "title": "Engineer I Fluid Dynamics Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-06-22",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 34d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20274322"
+          },
+          {
+            "title": "Engineer I Fluid Dynamics Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-06-22",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 34d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20274324"
+          }
+        ],
+        "openLevelSamples": [],
+        "repairNotes": []
+      },
+      {
+        "company": "Disney.Wd5.Myworkdayjobs.Com",
+        "atsType": "workday",
+        "atsSlug": "disney.wd5.myworkdayjobs.com|disney|disneycareerdc",
+        "decisionCounts": {
+          "watch_open_level_profile_match": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 97,
+        "radarJobs": 16,
+        "strictIndia": 16,
+        "previewActiveStrictIndia": 14,
+        "previewProfileMatches": 2,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 10,
+        "queueQualified": 1,
+        "producerScore": 291,
+        "nextAction": "inspect_jd_for_hard_0_4_proof_before_delivery",
+        "leadSamples": [
+          {
+            "title": "Product Software Engineer I",
+            "location": "India",
+            "posted": "2026-07-19",
+            "url": "https://www.adzuna.in/details/5806557829?utm_medium=api&utm_source=ecc2f1f3"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [
+          {
+            "title": "Product Software Engineer II",
+            "company": "Disney.Wd5.Myworkdayjobs.Com",
+            "location": "Bangalore, India",
+            "posted": "Posted 2 Days Ago",
+            "freshness": "fresh",
+            "freshnessLabel": "Posted 1d ago",
+            "locationStatus": "india_remote_verified",
+            "experience": "mid",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": false,
+            "previewScore": 100,
+            "previewTier": "Strong",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151932"
+          },
+          {
+            "title": "Product Software Engineer II",
+            "company": "Disney.Wd5.Myworkdayjobs.Com",
+            "location": "Bangalore, India",
+            "posted": "Posted 2 Days Ago",
+            "freshness": "fresh",
+            "freshnessLabel": "Posted 1d ago",
+            "locationStatus": "india_remote_verified",
+            "experience": "mid",
+            "requiredYears": {
+              "min": 3,
+              "max": null
+            },
+            "hardJuniorProof": false,
+            "previewScore": 100,
+            "previewTier": "Strong",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151925"
+          }
+        ],
+        "repairNotes": [
+          {
+            "decision": "watch_open_level_profile_match",
+            "lead": "Product Software Engineer I",
+            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
+          }
+        ]
+      },
+      {
+        "company": "Maersk",
+        "atsType": "workday",
+        "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
+        "decisionCounts": {
+          "gold_role_producer": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 48,
+        "radarJobs": 12,
+        "strictIndia": 12,
+        "previewActiveStrictIndia": 10,
+        "previewProfileMatches": 1,
+        "trustedPreviewJunior": 1,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 2,
+        "queueQualified": 1,
+        "producerScore": 217,
+        "nextAction": "keep_high_priority_junior_producer",
+        "leadSamples": [
+          {
+            "title": "Associate Software Engineer",
+            "location": "India",
+            "posted": "2026-07-20",
+            "url": "https://www.adzuna.in/details/5807448098?utm_medium=api&utm_source=ecc2f1f3"
+          }
+        ],
+        "visibleJuniorSamples": [
+          {
+            "title": "Associate Software Engineer",
+            "company": "Maersk",
+            "location": "India, Bengaluru, 560064",
+            "posted": "Posted 10 Days Ago",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 9d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
+          }
+        ],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": []
+      },
+      {
+        "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+        "atsType": "workday",
+        "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+        "decisionCounts": {
+          "gold_role_producer": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 84,
+        "radarJobs": 17,
+        "strictIndia": 17,
+        "previewActiveStrictIndia": 5,
+        "previewProfileMatches": 1,
+        "trustedPreviewJunior": 1,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 1,
+        "queueQualified": 1,
+        "producerScore": 202,
+        "nextAction": "keep_high_priority_junior_producer",
+        "leadSamples": [
+          {
+            "title": "Associate Software Engineer",
+            "location": "India",
+            "posted": "2026-07-21",
+            "url": "https://www.adzuna.in/details/5808495076?utm_medium=api&utm_source=ecc2f1f3"
+          }
+        ],
+        "visibleJuniorSamples": [
+          {
+            "title": "Associate Software Engineer",
+            "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+            "location": "IND - Karnataka - Bangalore - EDC",
+            "posted": "Posted 16 Days Ago",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 15d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "stale",
+            "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+          }
+        ],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": []
+      },
+      {
+        "company": "Scrut Automation",
+        "atsType": "keka",
+        "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
+        "decisionCounts": {
+          "gold_role_producer": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 8,
+        "radarJobs": 6,
+        "strictIndia": 6,
+        "previewActiveStrictIndia": 3,
+        "previewProfileMatches": 1,
+        "trustedPreviewJunior": 1,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 1,
+        "queueQualified": 1,
+        "producerScore": 184,
+        "nextAction": "keep_high_priority_junior_producer",
+        "leadSamples": [
+          {
+            "title": "Software Engineering Intern",
+            "location": "India, DL, India",
+            "posted": "2026-07-17",
+            "url": "https://scrut.keka.com/careers/jobdetails/151702"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": []
+      },
+      {
+        "company": "Comprinno",
+        "atsType": "keka",
+        "atsSlug": "comprinno.keka.com",
+        "decisionCounts": {
+          "watch_stale_junior_producer": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 26,
+        "radarJobs": 23,
+        "strictIndia": 23,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 1,
+        "exactRoleMatches": 1,
+        "queueQualified": 0,
+        "producerScore": 103,
+        "nextAction": "watch_daily_for_fresh_junior_reopen",
+        "leadSamples": [
+          {
+            "title": "Software Developer Internship",
+            "location": "Pune, MH, India",
+            "posted": "2026-06-13",
+            "url": "https://comprinno.keka.com/careers/jobdetails/134170"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "watch_stale_junior_producer",
+            "lead": "Software Developer Internship",
+            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
+          }
+        ]
+      },
+      {
+        "company": "Canonical",
+        "atsType": "greenhouse",
+        "atsSlug": "canonical",
+        "decisionCounts": {
+          "reject_stale_or_outside_preview_window": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 30,
+        "radarJobs": 30,
+        "strictIndia": 30,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 45,
+        "nextAction": "not_fresh_today_keep_slow_watch",
+        "leadSamples": [
+          {
+            "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+            "location": "Home based - Worldwide",
+            "posted": "2026-07-10",
+            "url": "https://job-boards.greenhouse.io/canonical/jobs/7957239"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_stale_or_outside_preview_window",
+            "lead": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
+          }
+        ]
+      },
+      {
+        "company": "Light & Wonder",
+        "atsType": "workday",
+        "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|LightWonderExternalCareers",
+        "decisionCounts": {
+          "reject_stale_or_outside_preview_window": 2
+        },
+        "roleLeadsInspected": 2,
+        "directJobs": 43,
+        "radarJobs": 9,
+        "strictIndia": 9,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 24,
+        "nextAction": "not_fresh_today_keep_slow_watch",
+        "leadSamples": [
+          {
+            "title": "Associate Software Engineer",
+            "location": "India",
+            "posted": "2026-07-21",
+            "url": "https://www.adzuna.in/details/5808487307?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer",
+            "location": "India",
+            "posted": "2026-07-19",
+            "url": "https://www.adzuna.in/details/5806557528?utm_medium=api&utm_source=ecc2f1f3"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_stale_or_outside_preview_window",
+            "lead": "Associate Software Engineer",
+            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
+          },
+          {
+            "decision": "reject_stale_or_outside_preview_window",
+            "lead": "Associate Software Engineer",
+            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
+          }
+        ]
+      },
+      {
+        "company": "Lseg.Wd3.Myworkdayjobs.Com",
+        "atsType": "workday",
+        "atsSlug": "lseg.wd3.myworkdayjobs.com|lseg|careers",
+        "decisionCounts": {
+          "reject_no_0_4_profile_match": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 86,
+        "radarJobs": 8,
+        "strictIndia": 8,
+        "previewActiveStrictIndia": 8,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 23,
+        "nextAction": "repair_role_or_0_4_classifier_for_this_company",
+        "leadSamples": [
+          {
+            "title": "Associate Software Engineer",
+            "location": "India",
+            "posted": "2026-07-18",
+            "url": "https://www.adzuna.in/details/5805363138?utm_medium=api&utm_source=ecc2f1f3"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_0_4_profile_match",
+            "lead": "Associate Software Engineer",
+            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
+          }
+        ]
+      },
+      {
+        "company": "Unknown company",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 10
+        },
+        "roleLeadsInspected": 10,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Software Engineer I/II (AI Platform)",
+            "location": "India",
+            "posted": "2026-07-20",
+            "url": "https://www.adzuna.in/details/5807443532?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Software Engineer I",
+            "location": "India",
+            "posted": "2026-07-19",
+            "url": "https://www.adzuna.in/details/5806478624?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Frontend Developer Intern (React.js) 6 months",
+            "location": "Rameshnagar, Bangalore",
+            "posted": "2026-07-19",
+            "url": "https://www.adzuna.in/details/5806675541?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer Full Stack and Cloud Pune India Office",
+            "location": "Pune, Maharashtra",
+            "posted": "2026-07-18",
+            "url": "https://www.adzuna.in/details/5805535218?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer",
+            "location": "Pune, Maharashtra",
+            "posted": "2026-07-18",
+            "url": "https://www.adzuna.in/details/5805357290?utm_medium=api&utm_source=ecc2f1f3"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Software Engineer I/II (AI Platform)",
+            "reason": "direct ATS did not produce strict India junior supply"
+          },
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Software Engineer I",
+            "reason": "direct ATS did not produce strict India junior supply"
+          },
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Frontend Developer Intern (React.js) 6 months",
+            "reason": "direct ATS did not produce strict India junior supply"
+          },
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Associate Software Engineer Full Stack and Cloud Pune India Office",
+            "reason": "direct ATS did not produce strict India junior supply"
+          },
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Associate Software Engineer",
+            "reason": "direct ATS did not produce strict India junior supply"
+          },
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Software Engineer I - DaWinci (Hybrid Work Model)",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      }
+    ],
+    "activeJuniorProducers": [
+      {
+        "company": "Vertiv Group",
+        "atsType": "oracle_cloud",
+        "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
+        "decisionCounts": {
+          "gold_role_producer": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 104,
+        "radarJobs": 56,
+        "strictIndia": 37,
+        "previewActiveStrictIndia": 17,
+        "previewProfileMatches": 3,
+        "trustedPreviewJunior": 3,
+        "staleTrustedJunior": 4,
+        "exactRoleMatches": 2,
+        "queueQualified": 2,
+        "producerScore": 715,
+        "nextAction": "keep_high_priority_junior_producer",
+        "leadSamples": [
+          {
+            "title": "Associate Engineer Software",
+            "location": "Pune, India",
+            "posted": "2026-07-11",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
+          }
+        ],
+        "visibleJuniorSamples": [
+          {
+            "title": "Engineer I Software Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-07-08",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 18d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276045"
+          },
+          {
+            "title": "Associate Engineer Software",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-07-20",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 6d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20277203"
+          }
+        ],
+        "staleJuniorSamples": [
+          {
+            "title": "Engineer I Engineering Management IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-06-26",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 30d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20274775"
+          },
+          {
+            "title": "Engineer I Reliability Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-06-23",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 33d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275149"
+          },
+          {
+            "title": "Engineer I Fluid Dynamics Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-06-22",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 34d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20274322"
+          },
+          {
+            "title": "Engineer I Fluid Dynamics Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-06-22",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 34d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20274324"
+          }
+        ],
+        "openLevelSamples": [],
+        "repairNotes": []
+      },
+      {
+        "company": "Maersk",
+        "atsType": "workday",
+        "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
+        "decisionCounts": {
+          "gold_role_producer": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 48,
+        "radarJobs": 12,
+        "strictIndia": 12,
+        "previewActiveStrictIndia": 10,
+        "previewProfileMatches": 1,
+        "trustedPreviewJunior": 1,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 2,
+        "queueQualified": 1,
+        "producerScore": 217,
+        "nextAction": "keep_high_priority_junior_producer",
+        "leadSamples": [
+          {
+            "title": "Associate Software Engineer",
+            "location": "India",
+            "posted": "2026-07-20",
+            "url": "https://www.adzuna.in/details/5807448098?utm_medium=api&utm_source=ecc2f1f3"
+          }
+        ],
+        "visibleJuniorSamples": [
+          {
+            "title": "Associate Software Engineer",
+            "company": "Maersk",
+            "location": "India, Bengaluru, 560064",
+            "posted": "Posted 10 Days Ago",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 9d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
+          }
+        ],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": []
+      },
+      {
+        "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+        "atsType": "workday",
+        "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+        "decisionCounts": {
+          "gold_role_producer": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 84,
+        "radarJobs": 17,
+        "strictIndia": 17,
+        "previewActiveStrictIndia": 5,
+        "previewProfileMatches": 1,
+        "trustedPreviewJunior": 1,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 1,
+        "queueQualified": 1,
+        "producerScore": 202,
+        "nextAction": "keep_high_priority_junior_producer",
+        "leadSamples": [
+          {
+            "title": "Associate Software Engineer",
+            "location": "India",
+            "posted": "2026-07-21",
+            "url": "https://www.adzuna.in/details/5808495076?utm_medium=api&utm_source=ecc2f1f3"
+          }
+        ],
+        "visibleJuniorSamples": [
+          {
+            "title": "Associate Software Engineer",
+            "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+            "location": "IND - Karnataka - Bangalore - EDC",
+            "posted": "Posted 16 Days Ago",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 15d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "stale",
+            "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+          }
+        ],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": []
+      },
+      {
+        "company": "Scrut Automation",
+        "atsType": "keka",
+        "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
+        "decisionCounts": {
+          "gold_role_producer": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 8,
+        "radarJobs": 6,
+        "strictIndia": 6,
+        "previewActiveStrictIndia": 3,
+        "previewProfileMatches": 1,
+        "trustedPreviewJunior": 1,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 1,
+        "queueQualified": 1,
+        "producerScore": 184,
+        "nextAction": "keep_high_priority_junior_producer",
+        "leadSamples": [
+          {
+            "title": "Software Engineering Intern",
+            "location": "India, DL, India",
+            "posted": "2026-07-17",
+            "url": "https://scrut.keka.com/careers/jobdetails/151702"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": []
+      }
+    ],
+    "staleJuniorProducers": [
+      {
+        "company": "Comprinno",
+        "atsType": "keka",
+        "atsSlug": "comprinno.keka.com",
+        "decisionCounts": {
+          "watch_stale_junior_producer": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 26,
+        "radarJobs": 23,
+        "strictIndia": 23,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 1,
+        "exactRoleMatches": 1,
+        "queueQualified": 0,
+        "producerScore": 103,
+        "nextAction": "watch_daily_for_fresh_junior_reopen",
+        "leadSamples": [
+          {
+            "title": "Software Developer Internship",
+            "location": "Pune, MH, India",
+            "posted": "2026-06-13",
+            "url": "https://comprinno.keka.com/careers/jobdetails/134170"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "watch_stale_junior_producer",
+            "lead": "Software Developer Internship",
+            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
+          }
+        ]
+      }
+    ],
+    "classifierRepairQueue": [
+      {
+        "company": "Disney.Wd5.Myworkdayjobs.Com",
+        "atsType": "workday",
+        "atsSlug": "disney.wd5.myworkdayjobs.com|disney|disneycareerdc",
+        "decisionCounts": {
+          "watch_open_level_profile_match": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 97,
+        "radarJobs": 16,
+        "strictIndia": 16,
+        "previewActiveStrictIndia": 14,
+        "previewProfileMatches": 2,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 10,
+        "queueQualified": 1,
+        "producerScore": 291,
+        "nextAction": "inspect_jd_for_hard_0_4_proof_before_delivery",
+        "leadSamples": [
+          {
+            "title": "Product Software Engineer I",
+            "location": "India",
+            "posted": "2026-07-19",
+            "url": "https://www.adzuna.in/details/5806557829?utm_medium=api&utm_source=ecc2f1f3"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [
+          {
+            "title": "Product Software Engineer II",
+            "company": "Disney.Wd5.Myworkdayjobs.Com",
+            "location": "Bangalore, India",
+            "posted": "Posted 2 Days Ago",
+            "freshness": "fresh",
+            "freshnessLabel": "Posted 1d ago",
+            "locationStatus": "india_remote_verified",
+            "experience": "mid",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": false,
+            "previewScore": 100,
+            "previewTier": "Strong",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151932"
+          },
+          {
+            "title": "Product Software Engineer II",
+            "company": "Disney.Wd5.Myworkdayjobs.Com",
+            "location": "Bangalore, India",
+            "posted": "Posted 2 Days Ago",
+            "freshness": "fresh",
+            "freshnessLabel": "Posted 1d ago",
+            "locationStatus": "india_remote_verified",
+            "experience": "mid",
+            "requiredYears": {
+              "min": 3,
+              "max": null
+            },
+            "hardJuniorProof": false,
+            "previewScore": 100,
+            "previewTier": "Strong",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151925"
+          }
+        ],
+        "repairNotes": [
+          {
+            "decision": "watch_open_level_profile_match",
+            "lead": "Product Software Engineer I",
+            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
+          }
+        ]
+      },
+      {
+        "company": "Lseg.Wd3.Myworkdayjobs.Com",
+        "atsType": "workday",
+        "atsSlug": "lseg.wd3.myworkdayjobs.com|lseg|careers",
+        "decisionCounts": {
+          "reject_no_0_4_profile_match": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 86,
+        "radarJobs": 8,
+        "strictIndia": 8,
+        "previewActiveStrictIndia": 8,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 23,
+        "nextAction": "repair_role_or_0_4_classifier_for_this_company",
+        "leadSamples": [
+          {
+            "title": "Associate Software Engineer",
+            "location": "India",
+            "posted": "2026-07-18",
+            "url": "https://www.adzuna.in/details/5805363138?utm_medium=api&utm_source=ecc2f1f3"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_0_4_profile_match",
+            "lead": "Associate Software Engineer",
+            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
+          }
+        ]
+      }
+    ],
+    "fetchRepairQueue": [
+      {
+        "company": "Unknown company",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 10
+        },
+        "roleLeadsInspected": 10,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Software Engineer I/II (AI Platform)",
+            "location": "India",
+            "posted": "2026-07-20",
+            "url": "https://www.adzuna.in/details/5807443532?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Software Engineer I",
+            "location": "India",
+            "posted": "2026-07-19",
+            "url": "https://www.adzuna.in/details/5806478624?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Frontend Developer Intern (React.js) 6 months",
+            "location": "Rameshnagar, Bangalore",
+            "posted": "2026-07-19",
+            "url": "https://www.adzuna.in/details/5806675541?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer Full Stack and Cloud Pune India Office",
+            "location": "Pune, Maharashtra",
+            "posted": "2026-07-18",
+            "url": "https://www.adzuna.in/details/5805535218?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer",
+            "location": "Pune, Maharashtra",
+            "posted": "2026-07-18",
+            "url": "https://www.adzuna.in/details/5805357290?utm_medium=api&utm_source=ecc2f1f3"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Software Engineer I/II (AI Platform)",
+            "reason": "direct ATS did not produce strict India junior supply"
+          },
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Software Engineer I",
+            "reason": "direct ATS did not produce strict India junior supply"
+          },
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Frontend Developer Intern (React.js) 6 months",
+            "reason": "direct ATS did not produce strict India junior supply"
+          },
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Associate Software Engineer Full Stack and Cloud Pune India Office",
+            "reason": "direct ATS did not produce strict India junior supply"
+          },
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Associate Software Engineer",
+            "reason": "direct ATS did not produce strict India junior supply"
+          },
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Software Engineer I - DaWinci (Hybrid Work Model)",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      }
+    ]
+  },
+  "seedCandidatesAdded": [
+    {
+      "name": "Ecolab.Wd1.Myworkdayjobs.Com",
+      "atsType": "workday",
+      "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+      "careersUrl": "",
+      "priority": 1,
+      "remoteIndiaConfidence": "medium",
+      "registryStatus": "candidate",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_only_until_verified",
+      "seedSource": "role-first-junior-gold-pipeline",
+      "discoveryEvidence": "https://www.adzuna.in/details/5808495076?utm_medium=api&utm_source=ecc2f1f3",
+      "proofTitle": "Associate Software Engineer",
+      "proofPosted": "Posted 16 Days Ago",
+      "candidateSlug": "ecolab-wd1-myworkdayjobs-com"
+    }
+  ],
+  "seedCandidates": [
+    {
+      "name": "Ecolab.Wd1.Myworkdayjobs.Com",
+      "atsType": "workday",
+      "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+      "careersUrl": "",
+      "priority": 1,
+      "remoteIndiaConfidence": "medium",
+      "registryStatus": "candidate",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_only_until_verified",
+      "seedSource": "role-first-junior-gold-pipeline",
+      "discoveryEvidence": "https://www.adzuna.in/details/5808495076?utm_medium=api&utm_source=ecc2f1f3",
+      "proofTitle": "Associate Software Engineer",
+      "proofPosted": "Posted 16 Days Ago",
+      "candidateSlug": "ecolab-wd1-myworkdayjobs-com"
+    }
+  ],
+  "results": [
+    {
+      "lead": {
+        "title": "Software Engineering Intern",
+        "company": "Scrut Automation",
+        "location": "India, DL, India",
+        "posted": "2026-07-17",
+        "description": "Title: Software Engineering Intern Duration: 6 months Location: Remote Job Description The Role: We are looking to urgently onboard a talented Software Engineering Intern to join our Engineering team. This is a great opportunity for students or recent graduates who are passionate about technology, h",
+        "score": 597,
+        "source": "productCompanyRadar-live",
+        "sourceFile": "data\\company-seeds\\role-first-junior-role-leads.json",
+        "sourcePath": "$",
+        "url": "https://scrut.keka.com/careers/jobdetails/151702",
+        "inspectionScore": 150
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://scrut.keka.com/careers/jobdetails/151702",
+          "finalUrl": "https://scrut.keka.com/careers/jobdetails/151702",
+          "status": 200,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "keka",
+          "atsSlug": "scrut.keka.com",
+          "evidence": "https://scrut.keka.com/careers/jobdetails/151702",
+          "source": "role-final-url"
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "cdn.keka.com",
+          "evidence": "https://cdn.keka.com/careers/v/2026/",
+          "source": "role-html"
+        }
+      ],
+      "inspections": [
+        {
+          "company": "Scrut Automation",
+          "atsType": "keka",
+          "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
+          "candidate": {
+            "atsType": "keka",
+            "atsSlug": "scrut.keka.com",
+            "evidence": "https://scrut.keka.com/careers/jobdetails/151702",
+            "source": "role-final-url",
+            "resolvedAtsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
+            "resolvedFromRadar": true
+          },
+          "stats": {
+            "directJobs": 8,
+            "radarJobs": 6,
+            "strictIndia": 6,
+            "previewActiveStrictIndia": 3,
+            "previewProfileMatches": 1,
+            "trustedPreviewJunior": 1,
+            "staleTrustedJunior": 0,
+            "exactRoleMatches": 1,
+            "queueQualified": 1
+          },
+          "decision": "gold_role_producer",
+          "queue": {
+            "totalQualified": 1,
+            "applyToday": [],
+            "goodBackup": [],
+            "exploreOlder": [
+              {
+                "title": "Software Engineering Intern",
+                "company": "Scrut Automation",
+                "location": "India, DL, India",
+                "posted": "2026-07-17",
+                "score": 98,
+                "roleMatch": "exact",
+                "hardJuniorProof": true,
+                "url": "https://scrut.keka.com/careers/jobdetails/151702"
+              }
+            ],
+            "verifiedWeb": [],
+            "rejects": {}
+          },
+          "trustedVisibleJobs": [
+            {
+              "title": "Software Engineering Intern",
+              "company": "Scrut Automation",
+              "location": "India, DL, India",
+              "posted": "2026-07-17",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 9d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://scrut.keka.com/careers/jobdetails/151702"
+            }
+          ],
+          "staleJuniorJobs": [],
+          "exactRoleMatches": [
+            {
+              "title": "Software Engineering Intern",
+              "company": "Scrut Automation",
+              "location": "India, DL, India",
+              "posted": "2026-07-17",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 9d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://scrut.keka.com/careers/jobdetails/151702"
+            }
+          ],
+          "samplePreviewProfileMatches": [
+            {
+              "title": "Software Engineering Intern",
+              "company": "Scrut Automation",
+              "location": "India, DL, India",
+              "posted": "2026-07-17",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 9d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://scrut.keka.com/careers/jobdetails/151702"
+            }
+          ]
+        },
+        {
+          "company": "Scrut Automation",
+          "atsType": "keka",
+          "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
+          "candidate": {
+            "atsType": "keka",
+            "atsSlug": "cdn.keka.com",
+            "evidence": "https://cdn.keka.com/careers/v/2026/",
+            "source": "role-html",
+            "resolvedAtsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
+            "resolvedFromRadar": true
+          },
+          "stats": {
+            "directJobs": 8,
+            "radarJobs": 6,
+            "strictIndia": 6,
+            "previewActiveStrictIndia": 3,
+            "previewProfileMatches": 1,
+            "trustedPreviewJunior": 1,
+            "staleTrustedJunior": 0,
+            "exactRoleMatches": 1,
+            "queueQualified": 1
+          },
+          "decision": "gold_role_producer",
+          "queue": {
+            "totalQualified": 1,
+            "applyToday": [],
+            "goodBackup": [],
+            "exploreOlder": [
+              {
+                "title": "Software Engineering Intern",
+                "company": "Scrut Automation",
+                "location": "India, DL, India",
+                "posted": "2026-07-17",
+                "score": 98,
+                "roleMatch": "exact",
+                "hardJuniorProof": true,
+                "url": "https://scrut.keka.com/careers/jobdetails/151702"
+              }
+            ],
+            "verifiedWeb": [],
+            "rejects": {}
+          },
+          "trustedVisibleJobs": [
+            {
+              "title": "Software Engineering Intern",
+              "company": "Scrut Automation",
+              "location": "India, DL, India",
+              "posted": "2026-07-17",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 9d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://scrut.keka.com/careers/jobdetails/151702"
+            }
+          ],
+          "staleJuniorJobs": [],
+          "exactRoleMatches": [
+            {
+              "title": "Software Engineering Intern",
+              "company": "Scrut Automation",
+              "location": "India, DL, India",
+              "posted": "2026-07-17",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 9d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://scrut.keka.com/careers/jobdetails/151702"
+            }
+          ],
+          "samplePreviewProfileMatches": [
+            {
+              "title": "Software Engineering Intern",
+              "company": "Scrut Automation",
+              "location": "India, DL, India",
+              "posted": "2026-07-17",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 9d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://scrut.keka.com/careers/jobdetails/151702"
+            }
+          ]
+        }
+      ],
+      "best": {
+        "company": "Scrut Automation",
+        "atsType": "keka",
+        "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
+        "candidate": {
+          "atsType": "keka",
+          "atsSlug": "scrut.keka.com",
+          "evidence": "https://scrut.keka.com/careers/jobdetails/151702",
+          "source": "role-final-url",
+          "resolvedAtsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
+          "resolvedFromRadar": true
+        },
+        "stats": {
+          "directJobs": 8,
+          "radarJobs": 6,
+          "strictIndia": 6,
+          "previewActiveStrictIndia": 3,
+          "previewProfileMatches": 1,
+          "trustedPreviewJunior": 1,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 1,
+          "queueQualified": 1
+        },
+        "decision": "gold_role_producer",
+        "queue": {
+          "totalQualified": 1,
+          "applyToday": [],
+          "goodBackup": [],
+          "exploreOlder": [
+            {
+              "title": "Software Engineering Intern",
+              "company": "Scrut Automation",
+              "location": "India, DL, India",
+              "posted": "2026-07-17",
+              "score": 98,
+              "roleMatch": "exact",
+              "hardJuniorProof": true,
+              "url": "https://scrut.keka.com/careers/jobdetails/151702"
+            }
+          ],
+          "verifiedWeb": [],
+          "rejects": {}
+        },
+        "trustedVisibleJobs": [
+          {
+            "title": "Software Engineering Intern",
+            "company": "Scrut Automation",
+            "location": "India, DL, India",
+            "posted": "2026-07-17",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 9d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://scrut.keka.com/careers/jobdetails/151702"
+          }
+        ],
+        "staleJuniorJobs": [],
+        "exactRoleMatches": [
+          {
+            "title": "Software Engineering Intern",
+            "company": "Scrut Automation",
+            "location": "India, DL, India",
+            "posted": "2026-07-17",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 9d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://scrut.keka.com/careers/jobdetails/151702"
+          }
+        ],
+        "samplePreviewProfileMatches": [
+          {
+            "title": "Software Engineering Intern",
+            "company": "Scrut Automation",
+            "location": "India, DL, India",
+            "posted": "2026-07-17",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 9d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://scrut.keka.com/careers/jobdetails/151702"
+          }
+        ]
+      },
+      "decision": "gold_role_producer"
+    },
+    {
+      "lead": {
+        "title": "Associate Engineer Software",
+        "company": "Vertiv Group",
+        "location": "Pune, India",
+        "posted": "2026-07-11",
+        "description": "SW Engineer (Full Stack Python Software Developer) Overview: We are seeking a highly skilled and proactive Full Stack Python Software Developer who can independently refactor, enhance, and build scalable applications across both backend and frontend layers. The ideal candidate will have strong expertise in Python, data processing, and modern web development frameworks, along with the ability to design robust, testable, and maintainable systems.",
+        "score": 591,
+        "source": "productCompanyRadar-live",
+        "sourceFile": "data\\company-seeds\\role-first-junior-role-leads.json",
+        "sourcePath": "$",
+        "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610",
+        "inspectionScore": 150
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610",
+          "finalUrl": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610",
+          "status": 200,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "oracle_cloud",
+          "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
+          "evidence": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX",
+          "source": "role-final-url"
+        }
+      ],
+      "inspections": [
+        {
+          "company": "Vertiv Group",
+          "atsType": "oracle_cloud",
+          "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
+          "candidate": {
+            "atsType": "oracle_cloud",
+            "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
+            "evidence": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX",
+            "source": "role-final-url",
+            "resolvedAtsSlug": "egup.fa.us2.oraclecloud.com|CX",
+            "resolvedFromRadar": true
+          },
+          "stats": {
+            "directJobs": 104,
+            "radarJobs": 56,
+            "strictIndia": 37,
+            "previewActiveStrictIndia": 17,
+            "previewProfileMatches": 3,
+            "trustedPreviewJunior": 3,
+            "staleTrustedJunior": 4,
+            "exactRoleMatches": 2,
+            "queueQualified": 2
+          },
+          "decision": "gold_role_producer",
+          "queue": {
+            "totalQualified": 2,
+            "applyToday": [],
+            "goodBackup": [
+              {
+                "title": "Associate Engineer Software",
+                "company": "Vertiv Group",
+                "location": "Pune, India",
+                "posted": "2026-07-20",
+                "score": 100,
+                "roleMatch": "exact",
+                "hardJuniorProof": true,
+                "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20277203"
+              }
+            ],
+            "exploreOlder": [],
+            "verifiedWeb": [],
+            "rejects": {}
+          },
+          "trustedVisibleJobs": [
+            {
+              "title": "Engineer I Software Engineering IX",
+              "company": "Vertiv Group",
+              "location": "Pune, India",
+              "posted": "2026-07-08",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 18d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "stale",
+              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276045"
+            },
+            {
+              "title": "Associate Engineer Software",
+              "company": "Vertiv Group",
+              "location": "Pune, India",
+              "posted": "2026-07-20",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 6d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20277203"
+            },
+            {
+              "title": "Associate Engineer Software",
+              "company": "Vertiv Group",
+              "location": "Pune, India",
+              "posted": "2026-07-11",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 15d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "stale",
+              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
+            }
+          ],
+          "staleJuniorJobs": [
+            {
+              "title": "Engineer I Engineering Management IX",
+              "company": "Vertiv Group",
+              "location": "Pune, India",
+              "posted": "2026-06-26",
+              "freshness": "archive",
+              "freshnessLabel": "Posted 30d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "stale",
+              "deliveryRejectionReason": "stale",
+              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20274775"
+            },
+            {
+              "title": "Engineer I Reliability Engineering IX",
+              "company": "Vertiv Group",
+              "location": "Pune, India",
+              "posted": "2026-06-23",
+              "freshness": "archive",
+              "freshnessLabel": "Posted 33d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "stale",
+              "deliveryRejectionReason": "stale",
+              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275149"
+            },
+            {
+              "title": "Engineer I Fluid Dynamics Engineering IX",
+              "company": "Vertiv Group",
+              "location": "Pune, India",
+              "posted": "2026-06-22",
+              "freshness": "archive",
+              "freshnessLabel": "Posted 34d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "stale",
+              "deliveryRejectionReason": "stale",
+              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20274322"
+            },
+            {
+              "title": "Engineer I Fluid Dynamics Engineering IX",
+              "company": "Vertiv Group",
+              "location": "Pune, India",
+              "posted": "2026-06-22",
+              "freshness": "archive",
+              "freshnessLabel": "Posted 34d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "stale",
+              "deliveryRejectionReason": "stale",
+              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20274324"
+            }
+          ],
+          "exactRoleMatches": [
+            {
+              "title": "Associate Engineer Software",
+              "company": "Vertiv Group",
+              "location": "Pune, India",
+              "posted": "2026-07-20",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 6d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20277203"
+            },
+            {
+              "title": "Associate Engineer Software",
+              "company": "Vertiv Group",
+              "location": "Pune, India",
+              "posted": "2026-07-11",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 15d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "stale",
+              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
+            }
+          ],
+          "samplePreviewProfileMatches": [
+            {
+              "title": "Engineer I Software Engineering IX",
+              "company": "Vertiv Group",
+              "location": "Pune, India",
+              "posted": "2026-07-08",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 18d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "stale",
+              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276045"
+            },
+            {
+              "title": "Associate Engineer Software",
+              "company": "Vertiv Group",
+              "location": "Pune, India",
+              "posted": "2026-07-20",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 6d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20277203"
+            },
+            {
+              "title": "Associate Engineer Software",
+              "company": "Vertiv Group",
+              "location": "Pune, India",
+              "posted": "2026-07-11",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 15d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "stale",
+              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
+            }
+          ]
+        }
+      ],
+      "best": {
+        "company": "Vertiv Group",
+        "atsType": "oracle_cloud",
+        "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
+        "candidate": {
+          "atsType": "oracle_cloud",
+          "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
+          "evidence": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX",
+          "source": "role-final-url",
+          "resolvedAtsSlug": "egup.fa.us2.oraclecloud.com|CX",
+          "resolvedFromRadar": true
+        },
+        "stats": {
+          "directJobs": 104,
+          "radarJobs": 56,
+          "strictIndia": 37,
+          "previewActiveStrictIndia": 17,
+          "previewProfileMatches": 3,
+          "trustedPreviewJunior": 3,
+          "staleTrustedJunior": 4,
+          "exactRoleMatches": 2,
+          "queueQualified": 2
+        },
+        "decision": "gold_role_producer",
+        "queue": {
+          "totalQualified": 2,
+          "applyToday": [],
+          "goodBackup": [
+            {
+              "title": "Associate Engineer Software",
+              "company": "Vertiv Group",
+              "location": "Pune, India",
+              "posted": "2026-07-20",
+              "score": 100,
+              "roleMatch": "exact",
+              "hardJuniorProof": true,
+              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20277203"
+            }
+          ],
+          "exploreOlder": [],
+          "verifiedWeb": [],
+          "rejects": {}
+        },
+        "trustedVisibleJobs": [
+          {
+            "title": "Engineer I Software Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-07-08",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 18d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276045"
+          },
+          {
+            "title": "Associate Engineer Software",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-07-20",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 6d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20277203"
+          },
+          {
+            "title": "Associate Engineer Software",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-07-11",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 15d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
+          }
+        ],
+        "staleJuniorJobs": [
+          {
+            "title": "Engineer I Engineering Management IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-06-26",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 30d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20274775"
+          },
+          {
+            "title": "Engineer I Reliability Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-06-23",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 33d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275149"
+          },
+          {
+            "title": "Engineer I Fluid Dynamics Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-06-22",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 34d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20274322"
+          },
+          {
+            "title": "Engineer I Fluid Dynamics Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-06-22",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 34d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20274324"
+          }
+        ],
+        "exactRoleMatches": [
+          {
+            "title": "Associate Engineer Software",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-07-20",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 6d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20277203"
+          },
+          {
+            "title": "Associate Engineer Software",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-07-11",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 15d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
+          }
+        ],
+        "samplePreviewProfileMatches": [
+          {
+            "title": "Engineer I Software Engineering IX",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-07-08",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 18d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276045"
+          },
+          {
+            "title": "Associate Engineer Software",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-07-20",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 6d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20277203"
+          },
+          {
+            "title": "Associate Engineer Software",
+            "company": "Vertiv Group",
+            "location": "Pune, India",
+            "posted": "2026-07-11",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 15d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "stale",
+            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
+          }
+        ]
+      },
+      "decision": "gold_role_producer"
+    },
+    {
+      "lead": {
+        "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+        "company": "Canonical",
+        "location": "Home based - Worldwide",
+        "posted": "2026-07-10",
+        "description": "",
+        "score": 100,
+        "source": "daily-junior-supply-proof.json",
+        "sourceFile": "reports\\daily-junior-supply-proof.json",
+        "sourcePath": "$.topSamples[3]",
+        "url": "https://job-boards.greenhouse.io/canonical/jobs/7957239",
+        "inspectionScore": 130
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://job-boards.greenhouse.io/canonical/jobs/7957239",
+          "finalUrl": "https://job-boards.greenhouse.io/canonical/jobs/7957239",
+          "status": 200,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "canonical",
+          "evidence": "job-boards.greenhouse.io/canonical",
+          "source": "role-html"
+        }
+      ],
+      "inspections": [
+        {
+          "company": "Canonical",
+          "atsType": "greenhouse",
+          "atsSlug": "canonical",
+          "candidate": {
+            "atsType": "greenhouse",
+            "atsSlug": "canonical",
+            "evidence": "job-boards.greenhouse.io/canonical",
+            "source": "role-html",
+            "resolvedAtsSlug": "canonical",
+            "resolvedFromRadar": true
+          },
+          "stats": {
+            "directJobs": 30,
+            "radarJobs": 30,
+            "strictIndia": 30,
+            "previewActiveStrictIndia": 0,
+            "previewProfileMatches": 0,
+            "trustedPreviewJunior": 0,
+            "staleTrustedJunior": 0,
+            "exactRoleMatches": 0,
+            "queueQualified": 0
+          },
+          "decision": "reject_stale_or_outside_preview_window",
+          "queue": {
+            "totalQualified": 0,
+            "applyToday": [],
+            "goodBackup": [],
+            "exploreOlder": [],
+            "verifiedWeb": [],
+            "rejects": {}
+          },
+          "trustedVisibleJobs": [],
+          "staleJuniorJobs": [],
+          "exactRoleMatches": [],
+          "samplePreviewProfileMatches": []
+        }
+      ],
+      "best": {
+        "company": "Canonical",
+        "atsType": "greenhouse",
+        "atsSlug": "canonical",
+        "candidate": {
+          "atsType": "greenhouse",
+          "atsSlug": "canonical",
+          "evidence": "job-boards.greenhouse.io/canonical",
+          "source": "role-html",
+          "resolvedAtsSlug": "canonical",
+          "resolvedFromRadar": true
+        },
+        "stats": {
+          "directJobs": 30,
+          "radarJobs": 30,
+          "strictIndia": 30,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0
+        },
+        "decision": "reject_stale_or_outside_preview_window",
+        "queue": {
+          "totalQualified": 0,
+          "applyToday": [],
+          "goodBackup": [],
+          "exploreOlder": [],
+          "verifiedWeb": [],
+          "rejects": {}
+        },
+        "trustedVisibleJobs": [],
+        "staleJuniorJobs": [],
+        "exactRoleMatches": [],
+        "samplePreviewProfileMatches": []
+      },
+      "decision": "reject_stale_or_outside_preview_window"
+    },
+    {
+      "lead": {
+        "title": "Associate Software Engineer",
+        "company": "",
+        "location": "India",
+        "posted": "2026-07-21",
+        "description": "",
+        "score": 85,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[9].sampleJobs[0]",
+        "url": "https://www.adzuna.in/details/5808487307?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 127
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5808487307?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5808487307?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 404,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "workday",
+          "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|lightwonderexternalcareers",
+          "evidence": "https://lnw.wd5.myworkdayjobs.com/lightwonderexternalcareers",
+          "source": "role-html"
+        }
+      ],
+      "inspections": [
+        {
+          "company": "Light & Wonder",
+          "atsType": "workday",
+          "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|LightWonderExternalCareers",
+          "candidate": {
+            "atsType": "workday",
+            "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|lightwonderexternalcareers",
+            "evidence": "https://lnw.wd5.myworkdayjobs.com/lightwonderexternalcareers",
+            "source": "role-html",
+            "resolvedAtsSlug": "lnw.wd5.myworkdayjobs.com|lnw|LightWonderExternalCareers",
+            "resolvedFromRadar": true
+          },
+          "stats": {
+            "directJobs": 43,
+            "radarJobs": 9,
+            "strictIndia": 9,
+            "previewActiveStrictIndia": 0,
+            "previewProfileMatches": 0,
+            "trustedPreviewJunior": 0,
+            "staleTrustedJunior": 0,
+            "exactRoleMatches": 0,
+            "queueQualified": 0
+          },
+          "decision": "reject_stale_or_outside_preview_window",
+          "queue": {
+            "totalQualified": 0,
+            "applyToday": [],
+            "goodBackup": [],
+            "exploreOlder": [],
+            "verifiedWeb": [],
+            "rejects": {}
+          },
+          "trustedVisibleJobs": [],
+          "staleJuniorJobs": [],
+          "exactRoleMatches": [],
+          "samplePreviewProfileMatches": []
+        }
+      ],
+      "best": {
+        "company": "Light & Wonder",
+        "atsType": "workday",
+        "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|LightWonderExternalCareers",
+        "candidate": {
+          "atsType": "workday",
+          "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|lightwonderexternalcareers",
+          "evidence": "https://lnw.wd5.myworkdayjobs.com/lightwonderexternalcareers",
+          "source": "role-html",
+          "resolvedAtsSlug": "lnw.wd5.myworkdayjobs.com|lnw|LightWonderExternalCareers",
+          "resolvedFromRadar": true
+        },
+        "stats": {
+          "directJobs": 43,
+          "radarJobs": 9,
+          "strictIndia": 9,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0
+        },
+        "decision": "reject_stale_or_outside_preview_window",
+        "queue": {
+          "totalQualified": 0,
+          "applyToday": [],
+          "goodBackup": [],
+          "exploreOlder": [],
+          "verifiedWeb": [],
+          "rejects": {}
+        },
+        "trustedVisibleJobs": [],
+        "staleJuniorJobs": [],
+        "exactRoleMatches": [],
+        "samplePreviewProfileMatches": []
+      },
+      "decision": "reject_stale_or_outside_preview_window"
+    },
+    {
+      "lead": {
+        "title": "Associate Software Engineer",
+        "company": "",
+        "location": "India",
+        "posted": "2026-07-21",
+        "description": "",
+        "score": 85,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[26].sampleJobs[0]",
+        "url": "https://www.adzuna.in/details/5808495076?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 127
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5808495076?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5808495076?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 404,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "workday",
+          "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+          "evidence": "https://ecolab.wd1.myworkdayjobs.com/ecolab_external",
+          "source": "role-html"
+        }
+      ],
+      "inspections": [
+        {
+          "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+          "atsType": "workday",
+          "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+          "candidate": {
+            "atsType": "workday",
+            "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+            "evidence": "https://ecolab.wd1.myworkdayjobs.com/ecolab_external",
+            "source": "role-html",
+            "resolvedAtsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+            "resolvedFromRadar": false
+          },
+          "stats": {
+            "directJobs": 84,
+            "radarJobs": 17,
+            "strictIndia": 17,
+            "previewActiveStrictIndia": 5,
+            "previewProfileMatches": 1,
+            "trustedPreviewJunior": 1,
+            "staleTrustedJunior": 0,
+            "exactRoleMatches": 1,
+            "queueQualified": 1
+          },
+          "decision": "gold_role_producer",
+          "queue": {
+            "totalQualified": 1,
+            "applyToday": [],
+            "goodBackup": [],
+            "exploreOlder": [
+              {
+                "title": "Associate Software Engineer",
+                "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+                "location": "IND - Karnataka - Bangalore - EDC",
+                "posted": "Posted 16 Days Ago",
+                "score": 100,
+                "roleMatch": "exact",
+                "hardJuniorProof": true,
+                "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+              }
+            ],
+            "verifiedWeb": [],
+            "rejects": {}
+          },
+          "trustedVisibleJobs": [
+            {
+              "title": "Associate Software Engineer",
+              "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+              "location": "IND - Karnataka - Bangalore - EDC",
+              "posted": "Posted 16 Days Ago",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 15d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "stale",
+              "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+            }
+          ],
+          "staleJuniorJobs": [],
+          "exactRoleMatches": [
+            {
+              "title": "Associate Software Engineer",
+              "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+              "location": "IND - Karnataka - Bangalore - EDC",
+              "posted": "Posted 16 Days Ago",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 15d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "stale",
+              "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+            }
+          ],
+          "samplePreviewProfileMatches": [
+            {
+              "title": "Associate Software Engineer",
+              "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+              "location": "IND - Karnataka - Bangalore - EDC",
+              "posted": "Posted 16 Days Ago",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 15d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "stale",
+              "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+            }
+          ]
+        }
+      ],
+      "best": {
+        "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+        "atsType": "workday",
+        "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+        "candidate": {
+          "atsType": "workday",
+          "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+          "evidence": "https://ecolab.wd1.myworkdayjobs.com/ecolab_external",
+          "source": "role-html",
+          "resolvedAtsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+          "resolvedFromRadar": false
+        },
+        "stats": {
+          "directJobs": 84,
+          "radarJobs": 17,
+          "strictIndia": 17,
+          "previewActiveStrictIndia": 5,
+          "previewProfileMatches": 1,
+          "trustedPreviewJunior": 1,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 1,
+          "queueQualified": 1
+        },
+        "decision": "gold_role_producer",
+        "queue": {
+          "totalQualified": 1,
+          "applyToday": [],
+          "goodBackup": [],
+          "exploreOlder": [
+            {
+              "title": "Associate Software Engineer",
+              "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+              "location": "IND - Karnataka - Bangalore - EDC",
+              "posted": "Posted 16 Days Ago",
+              "score": 100,
+              "roleMatch": "exact",
+              "hardJuniorProof": true,
+              "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+            }
+          ],
+          "verifiedWeb": [],
+          "rejects": {}
+        },
+        "trustedVisibleJobs": [
+          {
+            "title": "Associate Software Engineer",
+            "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+            "location": "IND - Karnataka - Bangalore - EDC",
+            "posted": "Posted 16 Days Ago",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 15d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "stale",
+            "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+          }
+        ],
+        "staleJuniorJobs": [],
+        "exactRoleMatches": [
+          {
+            "title": "Associate Software Engineer",
+            "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+            "location": "IND - Karnataka - Bangalore - EDC",
+            "posted": "Posted 16 Days Ago",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 15d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "stale",
+            "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+          }
+        ],
+        "samplePreviewProfileMatches": [
+          {
+            "title": "Associate Software Engineer",
+            "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+            "location": "IND - Karnataka - Bangalore - EDC",
+            "posted": "Posted 16 Days Ago",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 15d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "stale",
+            "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+          }
+        ]
+      },
+      "decision": "gold_role_producer"
+    },
+    {
+      "lead": {
+        "title": "Associate Software Engineer",
+        "company": "",
+        "location": "India",
+        "posted": "2026-07-20",
+        "description": "",
+        "score": 85,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[6].sampleJobs[0]",
+        "url": "https://www.adzuna.in/details/5807448098?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 127
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5807448098?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5807448098?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 404,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "workday",
+          "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|maersk_manual",
+          "evidence": "https://maersk.wd3.myworkdayjobs.com/maersk_manual",
+          "source": "role-html"
+        }
+      ],
+      "inspections": [
+        {
+          "company": "Maersk",
+          "atsType": "workday",
+          "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
+          "candidate": {
+            "atsType": "workday",
+            "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|maersk_manual",
+            "evidence": "https://maersk.wd3.myworkdayjobs.com/maersk_manual",
+            "source": "role-html",
+            "resolvedAtsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
+            "resolvedFromRadar": true
+          },
+          "stats": {
+            "directJobs": 48,
+            "radarJobs": 12,
+            "strictIndia": 12,
+            "previewActiveStrictIndia": 10,
+            "previewProfileMatches": 1,
+            "trustedPreviewJunior": 1,
+            "staleTrustedJunior": 0,
+            "exactRoleMatches": 2,
+            "queueQualified": 1
+          },
+          "decision": "gold_role_producer",
+          "queue": {
+            "totalQualified": 1,
+            "applyToday": [],
+            "goodBackup": [],
+            "exploreOlder": [
+              {
+                "title": "Associate Software Engineer",
+                "company": "Maersk",
+                "location": "India, Bengaluru, 560064",
+                "posted": "Posted 10 Days Ago",
+                "score": 100,
+                "roleMatch": "exact",
+                "hardJuniorProof": true,
+                "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
+              }
+            ],
+            "verifiedWeb": [],
+            "rejects": {}
+          },
+          "trustedVisibleJobs": [
+            {
+              "title": "Associate Software Engineer",
+              "company": "Maersk",
+              "location": "India, Bengaluru, 560064",
+              "posted": "Posted 10 Days Ago",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 9d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
+            }
+          ],
+          "staleJuniorJobs": [],
+          "exactRoleMatches": [
+            {
+              "title": "Associate Software Engineer",
+              "company": "Maersk",
+              "location": "India, Bengaluru, 560064",
+              "posted": "Posted 10 Days Ago",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 9d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
+            },
+            {
+              "title": "Associate Software Engineer",
+              "company": "Maersk",
+              "location": "India, Pune, 411014",
+              "posted": "Posted 11 Days Ago",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 10d ago",
+              "locationStatus": "india_remote_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": 5,
+                "max": null
+              },
+              "hardJuniorProof": false,
+              "previewScore": 0,
+              "previewTier": "",
+              "rejectionReason": "level",
+              "deliveryRejectionReason": "level",
+              "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R188339-1"
+            }
+          ],
+          "samplePreviewProfileMatches": [
+            {
+              "title": "Associate Software Engineer",
+              "company": "Maersk",
+              "location": "India, Bengaluru, 560064",
+              "posted": "Posted 10 Days Ago",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 9d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "early",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 82,
+              "previewTier": "Onsite India",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
+            }
+          ]
+        }
+      ],
+      "best": {
+        "company": "Maersk",
+        "atsType": "workday",
+        "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
+        "candidate": {
+          "atsType": "workday",
+          "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|maersk_manual",
+          "evidence": "https://maersk.wd3.myworkdayjobs.com/maersk_manual",
+          "source": "role-html",
+          "resolvedAtsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
+          "resolvedFromRadar": true
+        },
+        "stats": {
+          "directJobs": 48,
+          "radarJobs": 12,
+          "strictIndia": 12,
+          "previewActiveStrictIndia": 10,
+          "previewProfileMatches": 1,
+          "trustedPreviewJunior": 1,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 2,
+          "queueQualified": 1
+        },
+        "decision": "gold_role_producer",
+        "queue": {
+          "totalQualified": 1,
+          "applyToday": [],
+          "goodBackup": [],
+          "exploreOlder": [
+            {
+              "title": "Associate Software Engineer",
+              "company": "Maersk",
+              "location": "India, Bengaluru, 560064",
+              "posted": "Posted 10 Days Ago",
+              "score": 100,
+              "roleMatch": "exact",
+              "hardJuniorProof": true,
+              "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
+            }
+          ],
+          "verifiedWeb": [],
+          "rejects": {}
+        },
+        "trustedVisibleJobs": [
+          {
+            "title": "Associate Software Engineer",
+            "company": "Maersk",
+            "location": "India, Bengaluru, 560064",
+            "posted": "Posted 10 Days Ago",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 9d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
+          }
+        ],
+        "staleJuniorJobs": [],
+        "exactRoleMatches": [
+          {
+            "title": "Associate Software Engineer",
+            "company": "Maersk",
+            "location": "India, Bengaluru, 560064",
+            "posted": "Posted 10 Days Ago",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 9d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
+          },
+          {
+            "title": "Associate Software Engineer",
+            "company": "Maersk",
+            "location": "India, Pune, 411014",
+            "posted": "Posted 11 Days Ago",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 10d ago",
+            "locationStatus": "india_remote_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": 5,
+              "max": null
+            },
+            "hardJuniorProof": false,
+            "previewScore": 0,
+            "previewTier": "",
+            "rejectionReason": "level",
+            "deliveryRejectionReason": "level",
+            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R188339-1"
+          }
+        ],
+        "samplePreviewProfileMatches": [
+          {
+            "title": "Associate Software Engineer",
+            "company": "Maersk",
+            "location": "India, Bengaluru, 560064",
+            "posted": "Posted 10 Days Ago",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 9d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "early",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 82,
+            "previewTier": "Onsite India",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
+          }
+        ]
+      },
+      "decision": "gold_role_producer"
+    },
+    {
+      "lead": {
+        "title": "Software Engineer I/II (AI Platform)",
+        "company": "",
+        "location": "India",
+        "posted": "2026-07-20",
+        "description": "",
+        "score": 85,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[34].sampleJobs[0]",
+        "url": "https://www.adzuna.in/details/5807443532?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 127
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5807443532?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5807443532?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Product Software Engineer I",
+        "company": "",
+        "location": "India",
+        "posted": "2026-07-19",
+        "description": "",
+        "score": 85,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[5].sampleJobs[0]",
+        "url": "https://www.adzuna.in/details/5806557829?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 127
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5806557829?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5806557829?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 404,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "workday",
+          "atsSlug": "disney.wd5.myworkdayjobs.com|disney|disneycareerdc",
+          "evidence": "https://disney.wd5.myworkdayjobs.com/disneycareerdc",
+          "source": "role-html"
+        }
+      ],
+      "inspections": [
+        {
+          "company": "Disney.Wd5.Myworkdayjobs.Com",
+          "atsType": "workday",
+          "atsSlug": "disney.wd5.myworkdayjobs.com|disney|disneycareerdc",
+          "candidate": {
+            "atsType": "workday",
+            "atsSlug": "disney.wd5.myworkdayjobs.com|disney|disneycareerdc",
+            "evidence": "https://disney.wd5.myworkdayjobs.com/disneycareerdc",
+            "source": "role-html",
+            "resolvedAtsSlug": "disney.wd5.myworkdayjobs.com|disney|disneycareerdc",
+            "resolvedFromRadar": false
+          },
+          "stats": {
+            "directJobs": 97,
+            "radarJobs": 16,
+            "strictIndia": 16,
+            "previewActiveStrictIndia": 14,
+            "previewProfileMatches": 2,
+            "trustedPreviewJunior": 0,
+            "staleTrustedJunior": 0,
+            "exactRoleMatches": 10,
+            "queueQualified": 1
+          },
+          "decision": "watch_open_level_profile_match",
+          "queue": {
+            "totalQualified": 1,
+            "applyToday": [
+              {
+                "title": "Product Software Engineer II",
+                "company": "Disney.Wd5.Myworkdayjobs.Com",
+                "location": "Bangalore, India",
+                "posted": "Posted 2 Days Ago",
+                "score": 100,
+                "roleMatch": "exact",
+                "hardJuniorProof": false,
+                "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151932"
+              }
+            ],
+            "goodBackup": [],
+            "exploreOlder": [],
+            "verifiedWeb": [],
+            "rejects": {}
+          },
+          "trustedVisibleJobs": [],
+          "staleJuniorJobs": [],
+          "exactRoleMatches": [
+            {
+              "title": "Senior Product Software Engineer II (Machine Learning)",
+              "company": "Disney.Wd5.Myworkdayjobs.Com",
+              "location": "Bangalore, India",
+              "posted": "Posted Yesterday",
+              "freshness": "unknown",
+              "freshnessLabel": "Freshness unknown",
+              "locationStatus": "india_remote_verified",
+              "experience": "senior",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": false,
+              "previewScore": 0,
+              "previewTier": "",
+              "rejectionReason": "stale",
+              "deliveryRejectionReason": "stale",
+              "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Senior-Product-Software-Engineer-II--Machine-Learning-_10151961"
+            },
+            {
+              "title": "Product Software Engineer II",
+              "company": "Disney.Wd5.Myworkdayjobs.Com",
+              "location": "Bangalore, India",
+              "posted": "Posted 2 Days Ago",
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "locationStatus": "india_remote_verified",
+              "experience": "mid",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": false,
+              "previewScore": 100,
+              "previewTier": "Strong",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151932"
+            },
+            {
+              "title": "Product Software Engineer II",
+              "company": "Disney.Wd5.Myworkdayjobs.Com",
+              "location": "Bangalore, India",
+              "posted": "Posted 2 Days Ago",
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "locationStatus": "india_remote_verified",
+              "experience": "mid",
+              "requiredYears": {
+                "min": 3,
+                "max": null
+              },
+              "hardJuniorProof": false,
+              "previewScore": 100,
+              "previewTier": "Strong",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151925"
+            },
+            {
+              "title": "Sr Product Software Engineer II",
+              "company": "Disney.Wd5.Myworkdayjobs.Com",
+              "location": "Bangalore, India",
+              "posted": "Posted 3 Days Ago",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 2d ago",
+              "locationStatus": "india_remote_verified",
+              "experience": "senior",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": false,
+              "previewScore": 0,
+              "previewTier": "",
+              "rejectionReason": "level",
+              "deliveryRejectionReason": "level",
+              "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Sr-Product-Software-Engineer-II_10138764"
+            },
+            {
+              "title": "Sr Product Software Engineer I",
+              "company": "Disney.Wd5.Myworkdayjobs.Com",
+              "location": "Bangalore, India",
+              "posted": "Posted 3 Days Ago",
+              "freshness": "recent",
+              "freshnessLabel": "Posted 2d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "senior",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": false,
+              "previewScore": 0,
+              "previewTier": "",
+              "rejectionReason": "level",
+              "deliveryRejectionReason": "level",
+              "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Sr-Product-Software-Engineer-I_10152016"
+            }
+          ],
+          "samplePreviewProfileMatches": [
+            {
+              "title": "Product Software Engineer II",
+              "company": "Disney.Wd5.Myworkdayjobs.Com",
+              "location": "Bangalore, India",
+              "posted": "Posted 2 Days Ago",
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "locationStatus": "india_remote_verified",
+              "experience": "mid",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": false,
+              "previewScore": 100,
+              "previewTier": "Strong",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151932"
+            },
+            {
+              "title": "Product Software Engineer II",
+              "company": "Disney.Wd5.Myworkdayjobs.Com",
+              "location": "Bangalore, India",
+              "posted": "Posted 2 Days Ago",
+              "freshness": "fresh",
+              "freshnessLabel": "Posted 1d ago",
+              "locationStatus": "india_remote_verified",
+              "experience": "mid",
+              "requiredYears": {
+                "min": 3,
+                "max": null
+              },
+              "hardJuniorProof": false,
+              "previewScore": 100,
+              "previewTier": "Strong",
+              "rejectionReason": "",
+              "deliveryRejectionReason": "",
+              "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151925"
+            }
+          ]
+        }
+      ],
+      "best": {
+        "company": "Disney.Wd5.Myworkdayjobs.Com",
+        "atsType": "workday",
+        "atsSlug": "disney.wd5.myworkdayjobs.com|disney|disneycareerdc",
+        "candidate": {
+          "atsType": "workday",
+          "atsSlug": "disney.wd5.myworkdayjobs.com|disney|disneycareerdc",
+          "evidence": "https://disney.wd5.myworkdayjobs.com/disneycareerdc",
+          "source": "role-html",
+          "resolvedAtsSlug": "disney.wd5.myworkdayjobs.com|disney|disneycareerdc",
+          "resolvedFromRadar": false
+        },
+        "stats": {
+          "directJobs": 97,
+          "radarJobs": 16,
+          "strictIndia": 16,
+          "previewActiveStrictIndia": 14,
+          "previewProfileMatches": 2,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 10,
+          "queueQualified": 1
+        },
+        "decision": "watch_open_level_profile_match",
+        "queue": {
+          "totalQualified": 1,
+          "applyToday": [
+            {
+              "title": "Product Software Engineer II",
+              "company": "Disney.Wd5.Myworkdayjobs.Com",
+              "location": "Bangalore, India",
+              "posted": "Posted 2 Days Ago",
+              "score": 100,
+              "roleMatch": "exact",
+              "hardJuniorProof": false,
+              "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151932"
+            }
+          ],
+          "goodBackup": [],
+          "exploreOlder": [],
+          "verifiedWeb": [],
+          "rejects": {}
+        },
+        "trustedVisibleJobs": [],
+        "staleJuniorJobs": [],
+        "exactRoleMatches": [
+          {
+            "title": "Senior Product Software Engineer II (Machine Learning)",
+            "company": "Disney.Wd5.Myworkdayjobs.Com",
+            "location": "Bangalore, India",
+            "posted": "Posted Yesterday",
+            "freshness": "unknown",
+            "freshnessLabel": "Freshness unknown",
+            "locationStatus": "india_remote_verified",
+            "experience": "senior",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": false,
+            "previewScore": 0,
+            "previewTier": "",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Senior-Product-Software-Engineer-II--Machine-Learning-_10151961"
+          },
+          {
+            "title": "Product Software Engineer II",
+            "company": "Disney.Wd5.Myworkdayjobs.Com",
+            "location": "Bangalore, India",
+            "posted": "Posted 2 Days Ago",
+            "freshness": "fresh",
+            "freshnessLabel": "Posted 1d ago",
+            "locationStatus": "india_remote_verified",
+            "experience": "mid",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": false,
+            "previewScore": 100,
+            "previewTier": "Strong",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151932"
+          },
+          {
+            "title": "Product Software Engineer II",
+            "company": "Disney.Wd5.Myworkdayjobs.Com",
+            "location": "Bangalore, India",
+            "posted": "Posted 2 Days Ago",
+            "freshness": "fresh",
+            "freshnessLabel": "Posted 1d ago",
+            "locationStatus": "india_remote_verified",
+            "experience": "mid",
+            "requiredYears": {
+              "min": 3,
+              "max": null
+            },
+            "hardJuniorProof": false,
+            "previewScore": 100,
+            "previewTier": "Strong",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151925"
+          },
+          {
+            "title": "Sr Product Software Engineer II",
+            "company": "Disney.Wd5.Myworkdayjobs.Com",
+            "location": "Bangalore, India",
+            "posted": "Posted 3 Days Ago",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 2d ago",
+            "locationStatus": "india_remote_verified",
+            "experience": "senior",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": false,
+            "previewScore": 0,
+            "previewTier": "",
+            "rejectionReason": "level",
+            "deliveryRejectionReason": "level",
+            "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Sr-Product-Software-Engineer-II_10138764"
+          },
+          {
+            "title": "Sr Product Software Engineer I",
+            "company": "Disney.Wd5.Myworkdayjobs.Com",
+            "location": "Bangalore, India",
+            "posted": "Posted 3 Days Ago",
+            "freshness": "recent",
+            "freshnessLabel": "Posted 2d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "senior",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": false,
+            "previewScore": 0,
+            "previewTier": "",
+            "rejectionReason": "level",
+            "deliveryRejectionReason": "level",
+            "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Sr-Product-Software-Engineer-I_10152016"
+          }
+        ],
+        "samplePreviewProfileMatches": [
+          {
+            "title": "Product Software Engineer II",
+            "company": "Disney.Wd5.Myworkdayjobs.Com",
+            "location": "Bangalore, India",
+            "posted": "Posted 2 Days Ago",
+            "freshness": "fresh",
+            "freshnessLabel": "Posted 1d ago",
+            "locationStatus": "india_remote_verified",
+            "experience": "mid",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": false,
+            "previewScore": 100,
+            "previewTier": "Strong",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151932"
+          },
+          {
+            "title": "Product Software Engineer II",
+            "company": "Disney.Wd5.Myworkdayjobs.Com",
+            "location": "Bangalore, India",
+            "posted": "Posted 2 Days Ago",
+            "freshness": "fresh",
+            "freshnessLabel": "Posted 1d ago",
+            "locationStatus": "india_remote_verified",
+            "experience": "mid",
+            "requiredYears": {
+              "min": 3,
+              "max": null
+            },
+            "hardJuniorProof": false,
+            "previewScore": 100,
+            "previewTier": "Strong",
+            "rejectionReason": "",
+            "deliveryRejectionReason": "",
+            "url": "https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Bangalore-India/Product-Software-Engineer-II_10151925"
+          }
+        ]
+      },
+      "decision": "watch_open_level_profile_match"
+    },
+    {
+      "lead": {
+        "title": "Associate Software Engineer",
+        "company": "",
+        "location": "India",
+        "posted": "2026-07-19",
+        "description": "",
+        "score": 85,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[9].sampleJobs[1]",
+        "url": "https://www.adzuna.in/details/5806557528?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 127
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5806557528?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5806557528?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 404,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "workday",
+          "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|lightwonderexternalcareers",
+          "evidence": "https://lnw.wd5.myworkdayjobs.com/lightwonderexternalcareers",
+          "source": "role-html"
+        }
+      ],
+      "inspections": [
+        {
+          "company": "Light & Wonder",
+          "atsType": "workday",
+          "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|LightWonderExternalCareers",
+          "candidate": {
+            "atsType": "workday",
+            "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|lightwonderexternalcareers",
+            "evidence": "https://lnw.wd5.myworkdayjobs.com/lightwonderexternalcareers",
+            "source": "role-html",
+            "resolvedAtsSlug": "lnw.wd5.myworkdayjobs.com|lnw|LightWonderExternalCareers",
+            "resolvedFromRadar": true
+          },
+          "stats": {
+            "directJobs": 43,
+            "radarJobs": 9,
+            "strictIndia": 9,
+            "previewActiveStrictIndia": 0,
+            "previewProfileMatches": 0,
+            "trustedPreviewJunior": 0,
+            "staleTrustedJunior": 0,
+            "exactRoleMatches": 0,
+            "queueQualified": 0
+          },
+          "decision": "reject_stale_or_outside_preview_window",
+          "queue": {
+            "totalQualified": 0,
+            "applyToday": [],
+            "goodBackup": [],
+            "exploreOlder": [],
+            "verifiedWeb": [],
+            "rejects": {}
+          },
+          "trustedVisibleJobs": [],
+          "staleJuniorJobs": [],
+          "exactRoleMatches": [],
+          "samplePreviewProfileMatches": []
+        }
+      ],
+      "best": {
+        "company": "Light & Wonder",
+        "atsType": "workday",
+        "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|LightWonderExternalCareers",
+        "candidate": {
+          "atsType": "workday",
+          "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|lightwonderexternalcareers",
+          "evidence": "https://lnw.wd5.myworkdayjobs.com/lightwonderexternalcareers",
+          "source": "role-html",
+          "resolvedAtsSlug": "lnw.wd5.myworkdayjobs.com|lnw|LightWonderExternalCareers",
+          "resolvedFromRadar": true
+        },
+        "stats": {
+          "directJobs": 43,
+          "radarJobs": 9,
+          "strictIndia": 9,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0
+        },
+        "decision": "reject_stale_or_outside_preview_window",
+        "queue": {
+          "totalQualified": 0,
+          "applyToday": [],
+          "goodBackup": [],
+          "exploreOlder": [],
+          "verifiedWeb": [],
+          "rejects": {}
+        },
+        "trustedVisibleJobs": [],
+        "staleJuniorJobs": [],
+        "exactRoleMatches": [],
+        "samplePreviewProfileMatches": []
+      },
+      "decision": "reject_stale_or_outside_preview_window"
+    },
+    {
+      "lead": {
+        "title": "Software Engineer I",
+        "company": "",
+        "location": "India",
+        "posted": "2026-07-19",
+        "description": "",
+        "score": 85,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[11].sampleJobs[0]",
+        "url": "https://www.adzuna.in/details/5806478624?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 127
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5806478624?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5806478624?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Frontend Developer Intern (React.js) 6 months",
+        "company": "",
+        "location": "Rameshnagar, Bangalore",
+        "posted": "2026-07-19",
+        "description": "",
+        "score": 85,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[42].sampleJobs[0]",
+        "url": "https://www.adzuna.in/details/5806675541?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 127
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5806675541?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5806675541?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 404,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Software Developer Internship",
+        "company": "",
+        "location": "Pune, MH, India",
+        "posted": "2026-06-13",
+        "description": "",
+        "score": 0,
+        "source": "junior-public-ats-hunt-latest.json",
+        "sourceFile": "reports\\junior-public-ats-hunt-latest.json",
+        "sourcePath": "$.results[4].sampleJuniorJobs[0]",
+        "url": "https://comprinno.keka.com/careers/jobdetails/134170",
+        "inspectionScore": 120
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://comprinno.keka.com/careers/jobdetails/134170",
+          "finalUrl": "https://comprinno.keka.com/careers/jobdetails/134170",
+          "status": 200,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "keka",
+          "atsSlug": "comprinno.keka.com",
+          "evidence": "https://comprinno.keka.com/careers/content/images/linkedin-thumbnail.png",
+          "source": "role-html"
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "cdn.keka.com",
+          "evidence": "https://cdn.keka.com/careers/v/2026/",
+          "source": "role-html"
+        }
+      ],
+      "inspections": [
+        {
+          "company": "Comprinno",
+          "atsType": "keka",
+          "atsSlug": "comprinno.keka.com",
+          "candidate": {
+            "atsType": "keka",
+            "atsSlug": "comprinno.keka.com",
+            "evidence": "https://comprinno.keka.com/careers/content/images/linkedin-thumbnail.png",
+            "source": "role-html",
+            "resolvedAtsSlug": "comprinno.keka.com",
+            "resolvedFromRadar": true
+          },
+          "stats": {
+            "directJobs": 26,
+            "radarJobs": 23,
+            "strictIndia": 23,
+            "previewActiveStrictIndia": 0,
+            "previewProfileMatches": 0,
+            "trustedPreviewJunior": 0,
+            "staleTrustedJunior": 1,
+            "exactRoleMatches": 1,
+            "queueQualified": 0
+          },
+          "decision": "watch_stale_junior_producer",
+          "queue": {
+            "totalQualified": 0,
+            "applyToday": [],
+            "goodBackup": [],
+            "exploreOlder": [],
+            "verifiedWeb": [],
+            "rejects": {}
+          },
+          "trustedVisibleJobs": [],
+          "staleJuniorJobs": [
+            {
+              "title": "Software Developer Internship",
+              "company": "Comprinno",
+              "location": "Pune, MH, India",
+              "posted": "2026-06-13",
+              "freshness": "archive",
+              "freshnessLabel": "Posted 43d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 72,
+              "previewTier": "Onsite India",
+              "rejectionReason": "stale",
+              "deliveryRejectionReason": "stale",
+              "url": "https://comprinno.keka.com/careers/jobdetails/134170"
+            }
+          ],
+          "exactRoleMatches": [
+            {
+              "title": "Software Developer Internship",
+              "company": "Comprinno",
+              "location": "Pune, MH, India",
+              "posted": "2026-06-13",
+              "freshness": "archive",
+              "freshnessLabel": "Posted 43d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 72,
+              "previewTier": "Onsite India",
+              "rejectionReason": "stale",
+              "deliveryRejectionReason": "stale",
+              "url": "https://comprinno.keka.com/careers/jobdetails/134170"
+            }
+          ],
+          "samplePreviewProfileMatches": []
+        },
+        {
+          "company": "Comprinno",
+          "atsType": "keka",
+          "atsSlug": "comprinno.keka.com",
+          "candidate": {
+            "atsType": "keka",
+            "atsSlug": "cdn.keka.com",
+            "evidence": "https://cdn.keka.com/careers/v/2026/",
+            "source": "role-html",
+            "resolvedAtsSlug": "comprinno.keka.com",
+            "resolvedFromRadar": true
+          },
+          "stats": {
+            "directJobs": 26,
+            "radarJobs": 23,
+            "strictIndia": 23,
+            "previewActiveStrictIndia": 0,
+            "previewProfileMatches": 0,
+            "trustedPreviewJunior": 0,
+            "staleTrustedJunior": 1,
+            "exactRoleMatches": 1,
+            "queueQualified": 0
+          },
+          "decision": "watch_stale_junior_producer",
+          "queue": {
+            "totalQualified": 0,
+            "applyToday": [],
+            "goodBackup": [],
+            "exploreOlder": [],
+            "verifiedWeb": [],
+            "rejects": {}
+          },
+          "trustedVisibleJobs": [],
+          "staleJuniorJobs": [
+            {
+              "title": "Software Developer Internship",
+              "company": "Comprinno",
+              "location": "Pune, MH, India",
+              "posted": "2026-06-13",
+              "freshness": "archive",
+              "freshnessLabel": "Posted 43d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 72,
+              "previewTier": "Onsite India",
+              "rejectionReason": "stale",
+              "deliveryRejectionReason": "stale",
+              "url": "https://comprinno.keka.com/careers/jobdetails/134170"
+            }
+          ],
+          "exactRoleMatches": [
+            {
+              "title": "Software Developer Internship",
+              "company": "Comprinno",
+              "location": "Pune, MH, India",
+              "posted": "2026-06-13",
+              "freshness": "archive",
+              "freshnessLabel": "Posted 43d ago",
+              "locationStatus": "india_onsite_verified",
+              "experience": "unknown",
+              "requiredYears": {
+                "min": null,
+                "max": null
+              },
+              "hardJuniorProof": true,
+              "previewScore": 72,
+              "previewTier": "Onsite India",
+              "rejectionReason": "stale",
+              "deliveryRejectionReason": "stale",
+              "url": "https://comprinno.keka.com/careers/jobdetails/134170"
+            }
+          ],
+          "samplePreviewProfileMatches": []
+        }
+      ],
+      "best": {
+        "company": "Comprinno",
+        "atsType": "keka",
+        "atsSlug": "comprinno.keka.com",
+        "candidate": {
+          "atsType": "keka",
+          "atsSlug": "comprinno.keka.com",
+          "evidence": "https://comprinno.keka.com/careers/content/images/linkedin-thumbnail.png",
+          "source": "role-html",
+          "resolvedAtsSlug": "comprinno.keka.com",
+          "resolvedFromRadar": true
+        },
+        "stats": {
+          "directJobs": 26,
+          "radarJobs": 23,
+          "strictIndia": 23,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 1,
+          "exactRoleMatches": 1,
+          "queueQualified": 0
+        },
+        "decision": "watch_stale_junior_producer",
+        "queue": {
+          "totalQualified": 0,
+          "applyToday": [],
+          "goodBackup": [],
+          "exploreOlder": [],
+          "verifiedWeb": [],
+          "rejects": {}
+        },
+        "trustedVisibleJobs": [],
+        "staleJuniorJobs": [
+          {
+            "title": "Software Developer Internship",
+            "company": "Comprinno",
+            "location": "Pune, MH, India",
+            "posted": "2026-06-13",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 43d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "unknown",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 72,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://comprinno.keka.com/careers/jobdetails/134170"
+          }
+        ],
+        "exactRoleMatches": [
+          {
+            "title": "Software Developer Internship",
+            "company": "Comprinno",
+            "location": "Pune, MH, India",
+            "posted": "2026-06-13",
+            "freshness": "archive",
+            "freshnessLabel": "Posted 43d ago",
+            "locationStatus": "india_onsite_verified",
+            "experience": "unknown",
+            "requiredYears": {
+              "min": null,
+              "max": null
+            },
+            "hardJuniorProof": true,
+            "previewScore": 72,
+            "previewTier": "Onsite India",
+            "rejectionReason": "stale",
+            "deliveryRejectionReason": "stale",
+            "url": "https://comprinno.keka.com/careers/jobdetails/134170"
+          }
+        ],
+        "samplePreviewProfileMatches": []
+      },
+      "decision": "watch_stale_junior_producer"
+    },
+    {
+      "lead": {
+        "title": "Associate Software Engineer Full Stack and Cloud Pune India Office",
+        "company": "",
+        "location": "Pune, Maharashtra",
+        "posted": "2026-07-18",
+        "description": "",
+        "score": 85,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[30].sampleJobs[0]",
+        "url": "https://www.adzuna.in/details/5805535218?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 112
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5805535218?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5805535218?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Associate Software Engineer",
+        "company": "",
+        "location": "India",
+        "posted": "2026-07-18",
+        "description": "",
+        "score": 85,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[31].sampleJobs[0]",
+        "url": "https://www.adzuna.in/details/5805363138?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 112
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5805363138?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5805363138?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 404,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "workday",
+          "atsSlug": "lseg.wd3.myworkdayjobs.com|lseg|careers",
+          "evidence": "https://lseg.wd3.myworkdayjobs.com/careers",
+          "source": "role-html"
+        }
+      ],
+      "inspections": [
+        {
+          "company": "Lseg.Wd3.Myworkdayjobs.Com",
+          "atsType": "workday",
+          "atsSlug": "lseg.wd3.myworkdayjobs.com|lseg|careers",
+          "candidate": {
+            "atsType": "workday",
+            "atsSlug": "lseg.wd3.myworkdayjobs.com|lseg|careers",
+            "evidence": "https://lseg.wd3.myworkdayjobs.com/careers",
+            "source": "role-html",
+            "resolvedAtsSlug": "lseg.wd3.myworkdayjobs.com|lseg|careers",
+            "resolvedFromRadar": false
+          },
+          "stats": {
+            "directJobs": 86,
+            "radarJobs": 8,
+            "strictIndia": 8,
+            "previewActiveStrictIndia": 8,
+            "previewProfileMatches": 0,
+            "trustedPreviewJunior": 0,
+            "staleTrustedJunior": 0,
+            "exactRoleMatches": 0,
+            "queueQualified": 0
+          },
+          "decision": "reject_no_0_4_profile_match",
+          "queue": {
+            "totalQualified": 0,
+            "applyToday": [],
+            "goodBackup": [],
+            "exploreOlder": [],
+            "verifiedWeb": [],
+            "rejects": {}
+          },
+          "trustedVisibleJobs": [],
+          "staleJuniorJobs": [],
+          "exactRoleMatches": [],
+          "samplePreviewProfileMatches": []
+        }
+      ],
+      "best": {
+        "company": "Lseg.Wd3.Myworkdayjobs.Com",
+        "atsType": "workday",
+        "atsSlug": "lseg.wd3.myworkdayjobs.com|lseg|careers",
+        "candidate": {
+          "atsType": "workday",
+          "atsSlug": "lseg.wd3.myworkdayjobs.com|lseg|careers",
+          "evidence": "https://lseg.wd3.myworkdayjobs.com/careers",
+          "source": "role-html",
+          "resolvedAtsSlug": "lseg.wd3.myworkdayjobs.com|lseg|careers",
+          "resolvedFromRadar": false
+        },
+        "stats": {
+          "directJobs": 86,
+          "radarJobs": 8,
+          "strictIndia": 8,
+          "previewActiveStrictIndia": 8,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0
+        },
+        "decision": "reject_no_0_4_profile_match",
+        "queue": {
+          "totalQualified": 0,
+          "applyToday": [],
+          "goodBackup": [],
+          "exploreOlder": [],
+          "verifiedWeb": [],
+          "rejects": {}
+        },
+        "trustedVisibleJobs": [],
+        "staleJuniorJobs": [],
+        "exactRoleMatches": [],
+        "samplePreviewProfileMatches": []
+      },
+      "decision": "reject_no_0_4_profile_match"
+    },
+    {
+      "lead": {
+        "title": "Associate Software Engineer",
+        "company": "",
+        "location": "Pune, Maharashtra",
+        "posted": "2026-07-18",
+        "description": "",
+        "score": 85,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[32].sampleJobs[0]",
+        "url": "https://www.adzuna.in/details/5805357290?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 112
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5805357290?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5805357290?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Software Engineer I - DaWinci (Hybrid Work Model)",
+        "company": "",
+        "location": "Pune, Maharashtra",
+        "posted": "2026-07-18",
+        "description": "",
+        "score": 85,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[35].sampleJobs[0]",
+        "url": "https://www.adzuna.in/details/5805406064?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 112
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5805406064?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5805406064?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Software Engineer I, ITC",
+        "company": "",
+        "location": "India",
+        "posted": "2026-07-18",
+        "description": "",
+        "score": 85,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[36].sampleJobs[0]",
+        "url": "https://www.adzuna.in/details/5805402029?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 112
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5805402029?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5805402029?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Software Engineer I",
+        "company": "",
+        "location": "India",
+        "posted": "2026-07-17",
+        "description": "",
+        "score": 72,
+        "source": "Jooble",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[4].sampleJobs[2]",
+        "url": "https://jooble.org/jdp/3067700705545004025",
+        "inspectionScore": 109
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://jooble.org/jdp/3067700705545004025",
+          "finalUrl": "https://jooble.org/jdp/3067700705545004025",
+          "status": 403,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Associate Software Engineer",
+        "company": "",
+        "location": "India",
+        "posted": "2026-07-17",
+        "description": "",
+        "score": 72,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[6].sampleJobs[1]",
+        "url": "https://www.adzuna.in/details/5803871940?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 109
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5803871940?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5803871940?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Associate Software Engineer",
+        "company": "",
+        "location": "Hyderabad, Telangana",
+        "posted": "2026-07-17",
+        "description": "",
+        "score": 72,
+        "source": "AdzunaIndia",
+        "sourceFile": "reports\\junior-source-discovery-leads.json",
+        "sourcePath": "$.topCompanyLeads[48].sampleJobs[0]",
+        "url": "https://www.adzuna.in/details/5804686541?utm_medium=api&utm_source=ecc2f1f3",
+        "inspectionScore": 109
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://www.adzuna.in/details/5804686541?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5804686541?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200,
+          "source": "role-url"
+        }
+      ],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    }
+  ]
+}

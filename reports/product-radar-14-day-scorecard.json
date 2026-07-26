@@ -1,0 +1,1545 @@
+{
+  "generatedAt": "2026-07-15T18:59:01.603Z",
+  "purpose": "Read-only evidence scorecard for Product Company Radar supply. It does not modify cache rows, source status, ranking, or Telegram delivery.",
+  "window": {
+    "days": 14,
+    "from": "2026-07-01T18:52:25.054Z",
+    "cacheRows": 950,
+    "notes": [
+      "A fresh junior match means the job was first observed within the product freshness allowance and passes an existing 0-4 role/experience/profile check.",
+      "The scorecard recommends review only. It never auto-removes a live source because hiring cadence is uneven."
+    ]
+  },
+  "summary": {
+    "observedJobs": 950,
+    "freshJuniorMatches": 27,
+    "remoteJobs": 151,
+    "hybridJobs": 0,
+    "onsiteJobs": 799,
+    "keep_producing": 9,
+    "watch_producing": 6,
+    "watch_no_fresh_0_4_in_window": 23
+  },
+  "profiles": [
+    {
+      "key": "software_0_4",
+      "label": "Software Engineer 0-4"
+    },
+    {
+      "key": "backend_0_4",
+      "label": "Backend 0-4"
+    },
+    {
+      "key": "fullstack_0_4",
+      "label": "Full Stack 0-4"
+    },
+    {
+      "key": "frontend_0_4",
+      "label": "Frontend 0-4"
+    },
+    {
+      "key": "sales_growth_0_4",
+      "label": "Sales / Growth 0-4"
+    }
+  ],
+  "companies": [
+    {
+      "company": "Twilio",
+      "observedJobs": 20,
+      "directAtsJobs": 20,
+      "firstSeen48h": 3,
+      "firstSeen7d": 8,
+      "freshAtDiscovery": 6,
+      "juniorMatches": 4,
+      "freshJuniorMatches": 4,
+      "remoteJobs": 20,
+      "hybridJobs": 0,
+      "onsiteJobs": 0,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 4,
+        "backend_0_4": 3,
+        "fullstack_0_4": 3,
+        "frontend_0_4": 3,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 4,
+        "backend_0_4": 3,
+        "fullstack_0_4": 3,
+        "frontend_0_4": 3,
+        "sales_growth_0_4": 0
+      },
+      "samples": [
+        {
+          "title": "Associate Application Engineer",
+          "location": "Remote - India",
+          "workMode": "remote",
+          "firstSeen": "2026-07-14T05:36:38.954+00:00",
+          "posted": "2026-07-14",
+          "profiles": [
+            "Software Engineer 0-4"
+          ],
+          "score": 78,
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/8048659"
+        },
+        {
+          "title": "Software Engineer (L3)",
+          "location": "Remote - India",
+          "workMode": "remote",
+          "firstSeen": "2026-07-09T06:50:00.22+00:00",
+          "posted": "2026-07-09",
+          "profiles": [
+            "Software Engineer 0-4",
+            "Backend 0-4",
+            "Full Stack 0-4",
+            "Frontend 0-4"
+          ],
+          "score": 88,
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/7996779"
+        },
+        {
+          "title": "Software Engineer P2",
+          "location": "Remote - India",
+          "workMode": "remote",
+          "firstSeen": "2026-07-08T19:12:05.48+00:00",
+          "posted": "2026-07-08",
+          "profiles": [
+            "Software Engineer 0-4",
+            "Backend 0-4",
+            "Full Stack 0-4",
+            "Frontend 0-4"
+          ],
+          "score": 88,
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/8009055"
+        },
+        {
+          "title": "Software Engineer (L2)",
+          "location": "Remote - India",
+          "workMode": "remote",
+          "firstSeen": "2026-07-06T19:04:25.913+00:00",
+          "posted": "2026-07-06",
+          "profiles": [
+            "Software Engineer 0-4",
+            "Backend 0-4",
+            "Full Stack 0-4",
+            "Frontend 0-4"
+          ],
+          "score": 88,
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/8044652"
+        }
+      ],
+      "decision": "keep_producing"
+    },
+    {
+      "company": "GitLab",
+      "observedJobs": 29,
+      "directAtsJobs": 29,
+      "firstSeen48h": 6,
+      "firstSeen7d": 7,
+      "freshAtDiscovery": 9,
+      "juniorMatches": 8,
+      "freshJuniorMatches": 3,
+      "remoteJobs": 29,
+      "hybridJobs": 0,
+      "onsiteJobs": 0,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 3,
+        "backend_0_4": 2,
+        "fullstack_0_4": 3,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 5
+      },
+      "freshProfileMatches": {
+        "software_0_4": 2,
+        "backend_0_4": 1,
+        "fullstack_0_4": 2,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 1
+      },
+      "samples": [
+        {
+          "title": "Intermediate Fullstack Engineer - Data Products",
+          "location": "Remote, India",
+          "workMode": "remote",
+          "firstSeen": "2026-07-14T05:36:38.954+00:00",
+          "posted": "2026-07-13",
+          "profiles": [
+            "Software Engineer 0-4",
+            "Full Stack 0-4"
+          ],
+          "score": 84,
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8623751002"
+        },
+        {
+          "title": "Intermediate Backend Engineer - Analytics Instrumentation",
+          "location": "Remote, India",
+          "workMode": "remote",
+          "firstSeen": "2026-07-14T05:36:38.954+00:00",
+          "posted": "2026-07-13",
+          "profiles": [
+            "Software Engineer 0-4",
+            "Backend 0-4",
+            "Full Stack 0-4"
+          ],
+          "score": 84,
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615389002"
+        },
+        {
+          "title": "New Business Account Executive - Southern California",
+          "location": "Remote",
+          "workMode": "remote",
+          "firstSeen": "2026-07-08T05:37:06.351+00:00",
+          "posted": "2026-07-07",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 72,
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615797002"
+        }
+      ],
+      "decision": "keep_producing"
+    },
+    {
+      "company": "Stripe",
+      "observedJobs": 70,
+      "directAtsJobs": 70,
+      "firstSeen48h": 6,
+      "firstSeen7d": 16,
+      "freshAtDiscovery": 18,
+      "juniorMatches": 10,
+      "freshJuniorMatches": 2,
+      "remoteJobs": 35,
+      "hybridJobs": 0,
+      "onsiteJobs": 35,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 6,
+        "backend_0_4": 3,
+        "fullstack_0_4": 2,
+        "frontend_0_4": 2,
+        "sales_growth_0_4": 4
+      },
+      "freshProfileMatches": {
+        "software_0_4": 2,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [
+        {
+          "title": "Software Engineer, Intern",
+          "location": "Bengaluru",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-10T06:50:42.121+00:00",
+          "posted": "2026-07-10",
+          "profiles": [
+            "Software Engineer 0-4"
+          ],
+          "score": 80,
+          "url": "https://stripe.com/jobs/search?gh_jid=8031833"
+        },
+        {
+          "title": "Software Engineer, Internal Systems",
+          "location": "Bengaluru, India",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-05T19:02:59.729+00:00",
+          "posted": "2026-07-06",
+          "profiles": [
+            "Software Engineer 0-4"
+          ],
+          "score": 76,
+          "url": "https://stripe.com/jobs/search?gh_jid=7543868"
+        }
+      ],
+      "decision": "keep_producing"
+    },
+    {
+      "company": "Zscaler",
+      "observedJobs": 74,
+      "directAtsJobs": 74,
+      "firstSeen48h": 4,
+      "firstSeen7d": 11,
+      "freshAtDiscovery": 7,
+      "juniorMatches": 8,
+      "freshJuniorMatches": 2,
+      "remoteJobs": 5,
+      "hybridJobs": 0,
+      "onsiteJobs": 69,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 3,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 5
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 2
+      },
+      "samples": [
+        {
+          "title": "Account Executive - Enterprise",
+          "location": "Mumbai, IND",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-15T05:37:30.045+00:00",
+          "posted": "2026-07-15",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 88,
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5159492007"
+        },
+        {
+          "title": "Account Executive - Majors",
+          "location": "Mumbai, IND",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-15T05:37:30.045+00:00",
+          "posted": "2026-07-15",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 88,
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5119841007"
+        }
+      ],
+      "decision": "keep_producing"
+    },
+    {
+      "company": "Rubrik",
+      "observedJobs": 27,
+      "directAtsJobs": 27,
+      "firstSeen48h": 2,
+      "firstSeen7d": 8,
+      "freshAtDiscovery": 18,
+      "juniorMatches": 2,
+      "freshJuniorMatches": 2,
+      "remoteJobs": 7,
+      "hybridJobs": 0,
+      "onsiteJobs": 20,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 1,
+        "backend_0_4": 1,
+        "fullstack_0_4": 1,
+        "frontend_0_4": 1,
+        "sales_growth_0_4": 1
+      },
+      "freshProfileMatches": {
+        "software_0_4": 1,
+        "backend_0_4": 1,
+        "fullstack_0_4": 1,
+        "frontend_0_4": 1,
+        "sales_growth_0_4": 1
+      },
+      "samples": [
+        {
+          "title": "Software Engineer - Hypervisor",
+          "location": "Bangalore",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-15T05:37:30.045+00:00",
+          "posted": "2026-07-14",
+          "profiles": [
+            "Software Engineer 0-4",
+            "Backend 0-4",
+            "Full Stack 0-4",
+            "Frontend 0-4"
+          ],
+          "score": 96,
+          "url": "https://www.rubrik.com/company/careers/departments/job.8050714?gh_jid=8050714"
+        },
+        {
+          "title": "Inside Sales Engineer (Remote)",
+          "location": "Northeast",
+          "workMode": "remote",
+          "firstSeen": "2026-07-08T05:37:06.351+00:00",
+          "posted": "2026-07-07",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 80,
+          "url": "https://www.rubrik.com/company/careers/departments/job.7964089?gh_jid=7964089"
+        }
+      ],
+      "decision": "keep_producing"
+    },
+    {
+      "company": "MongoDB",
+      "observedJobs": 41,
+      "directAtsJobs": 41,
+      "firstSeen48h": 0,
+      "firstSeen7d": 6,
+      "freshAtDiscovery": 35,
+      "juniorMatches": 4,
+      "freshJuniorMatches": 2,
+      "remoteJobs": 5,
+      "hybridJobs": 0,
+      "onsiteJobs": 36,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 4
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 2
+      },
+      "samples": [
+        {
+          "title": "Sales Development Representative",
+          "location": "Gurugram",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-05T19:02:06.943+00:00",
+          "posted": "2026-07-06",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 76,
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=7318036"
+        },
+        {
+          "title": "Sales Support Associate",
+          "location": "Gurugram",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-05T19:02:06.943+00:00",
+          "posted": "2026-07-06",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 72,
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=7110155"
+        }
+      ],
+      "decision": "keep_producing"
+    },
+    {
+      "company": "CrowdStrike",
+      "observedJobs": 11,
+      "directAtsJobs": 11,
+      "firstSeen48h": 2,
+      "firstSeen7d": 5,
+      "freshAtDiscovery": 11,
+      "juniorMatches": 2,
+      "freshJuniorMatches": 2,
+      "remoteJobs": 7,
+      "hybridJobs": 0,
+      "onsiteJobs": 4,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 2
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 2
+      },
+      "samples": [
+        {
+          "title": "Regional Sales Engineer (Remote, AUS)",
+          "location": "2 Locations",
+          "workMode": "remote",
+          "firstSeen": "2026-07-06T06:52:18.515+00:00",
+          "posted": "Posted Today",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 92,
+          "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/Australia---Melbourne/Regional-Sales-Engineer--Remote--AUS-_R29201-1"
+        },
+        {
+          "title": "Corporate Account Executive, Kolkata (Remote, IND)",
+          "location": "India - Remote",
+          "workMode": "remote",
+          "firstSeen": "2026-07-05T19:02:05.033+00:00",
+          "posted": "Posted Today",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 96,
+          "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/India---Remote/Corporate-Account-Executive--Remote--IND-_R27406"
+        }
+      ],
+      "decision": "keep_producing"
+    },
+    {
+      "company": "BrowserStack",
+      "observedJobs": 11,
+      "directAtsJobs": 11,
+      "firstSeen48h": 1,
+      "firstSeen7d": 5,
+      "freshAtDiscovery": 11,
+      "juniorMatches": 2,
+      "freshJuniorMatches": 2,
+      "remoteJobs": 11,
+      "hybridJobs": 0,
+      "onsiteJobs": 0,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 2
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 2
+      },
+      "samples": [
+        {
+          "title": "Sales Development Representative",
+          "location": "Mumbai Remote",
+          "workMode": "remote",
+          "firstSeen": "2026-07-10T06:50:42.121+00:00",
+          "posted": "Posted 5 Days Ago",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 84,
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Sales-Development-Representative_JR103516"
+        },
+        {
+          "title": "Sales Development Representative (SDR)",
+          "location": "Mumbai Remote",
+          "workMode": "remote",
+          "firstSeen": "2026-07-05T19:01:42.491+00:00",
+          "posted": "Posted 5 Days Ago",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 84,
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Sales-Development-Representative--SDR-_JR103465"
+        }
+      ],
+      "decision": "keep_producing"
+    },
+    {
+      "company": "Sarvam AI",
+      "observedJobs": 68,
+      "directAtsJobs": 68,
+      "firstSeen48h": 1,
+      "firstSeen7d": 2,
+      "freshAtDiscovery": 9,
+      "juniorMatches": 15,
+      "freshJuniorMatches": 2,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 68,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 9,
+        "backend_0_4": 4,
+        "fullstack_0_4": 13,
+        "frontend_0_4": 4,
+        "sales_growth_0_4": 1
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 1,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 1
+      },
+      "samples": [
+        {
+          "title": "Forward Deployed Engineer",
+          "location": "Bengaluru",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-08T05:37:06.351+00:00",
+          "posted": "2026-07-07",
+          "profiles": [
+            "Full Stack 0-4"
+          ],
+          "score": 72,
+          "url": "https://jobs.ashbyhq.com/sarvam/81ee59c9-c296-4ff0-9012-4e0f51b4a7f7"
+        },
+        {
+          "title": "Business Development Representative",
+          "location": "Bengaluru",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-05T19:02:37.205+00:00",
+          "posted": "2026-07-05",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 76,
+          "url": "https://jobs.ashbyhq.com/sarvam/ccfc0dbf-cf76-439a-aaea-f622daae614b"
+        }
+      ],
+      "decision": "keep_producing"
+    },
+    {
+      "company": "GoKwik",
+      "observedJobs": 9,
+      "directAtsJobs": 9,
+      "firstSeen48h": 4,
+      "firstSeen7d": 9,
+      "freshAtDiscovery": 8,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 1,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 9,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 1
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 1
+      },
+      "samples": [
+        {
+          "title": "Associate - Inside Sales",
+          "location": "Gurugram, HR, India",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-14T05:36:38.954+00:00",
+          "posted": "2026-07-14",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 96,
+          "url": "https://gokwik.keka.com/careers/jobdetails/150453"
+        }
+      ],
+      "decision": "watch_producing"
+    },
+    {
+      "company": "Razorpay",
+      "observedJobs": 22,
+      "directAtsJobs": 22,
+      "firstSeen48h": 0,
+      "firstSeen7d": 7,
+      "freshAtDiscovery": 11,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 1,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 22,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 1,
+        "backend_0_4": 0,
+        "fullstack_0_4": 1,
+        "frontend_0_4": 1,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 1,
+        "backend_0_4": 0,
+        "fullstack_0_4": 1,
+        "frontend_0_4": 1,
+        "sales_growth_0_4": 0
+      },
+      "samples": [
+        {
+          "title": "Full Stack Builder",
+          "location": "Bengaluru",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-10T06:50:42.121+00:00",
+          "posted": "2026-07-09",
+          "profiles": [
+            "Software Engineer 0-4",
+            "Full Stack 0-4",
+            "Frontend 0-4"
+          ],
+          "score": 76,
+          "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4712960005"
+        }
+      ],
+      "decision": "watch_producing"
+    },
+    {
+      "company": "WebEngage",
+      "observedJobs": 7,
+      "directAtsJobs": 7,
+      "firstSeen48h": 2,
+      "firstSeen7d": 7,
+      "freshAtDiscovery": 2,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 1,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 7,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 1
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 1
+      },
+      "samples": [
+        {
+          "title": "Sales Development Representative",
+          "location": "Bengaluru, KA, India / Mumbai, MH, India / Gurugram, HR, India",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-15T05:37:30.045+00:00",
+          "posted": "2026-07-13",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 76,
+          "url": "https://webklipper.keka.com/careers/jobdetails/79810"
+        }
+      ],
+      "decision": "watch_producing"
+    },
+    {
+      "company": "Elastic",
+      "observedJobs": 20,
+      "directAtsJobs": 20,
+      "firstSeen48h": 1,
+      "firstSeen7d": 5,
+      "freshAtDiscovery": 7,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 1,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 20,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 1
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 1
+      },
+      "samples": [
+        {
+          "title": "Revenue Analyst",
+          "location": "Bangalore, India",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-15T05:37:30.045+00:00",
+          "posted": "2026-07-14",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 84,
+          "url": "https://jobs.elastic.co/jobs?gh_jid=8054405&gh_jid=8054405"
+        }
+      ],
+      "decision": "watch_producing"
+    },
+    {
+      "company": "Loop Health",
+      "observedJobs": 4,
+      "directAtsJobs": 4,
+      "firstSeen48h": 1,
+      "firstSeen7d": 4,
+      "freshAtDiscovery": 1,
+      "juniorMatches": 2,
+      "freshJuniorMatches": 1,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 4,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 1,
+        "backend_0_4": 0,
+        "fullstack_0_4": 1,
+        "frontend_0_4": 1,
+        "sales_growth_0_4": 1
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 1
+      },
+      "samples": [
+        {
+          "title": "Sales Development Representative",
+          "location": "Mumbai, MH, India / Bengaluru, KA, India",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-15T05:37:30.045+00:00",
+          "posted": "2026-07-15",
+          "profiles": [
+            "Sales / Growth 0-4"
+          ],
+          "score": 96,
+          "url": "https://loop.keka.com/careers/jobdetails/151217"
+        }
+      ],
+      "decision": "watch_producing"
+    },
+    {
+      "company": "Postman",
+      "observedJobs": 19,
+      "directAtsJobs": 19,
+      "firstSeen48h": 0,
+      "firstSeen7d": 1,
+      "freshAtDiscovery": 3,
+      "juniorMatches": 3,
+      "freshJuniorMatches": 1,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 19,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 3,
+        "backend_0_4": 0,
+        "fullstack_0_4": 1,
+        "frontend_0_4": 1,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 1,
+        "backend_0_4": 0,
+        "fullstack_0_4": 1,
+        "frontend_0_4": 1,
+        "sales_growth_0_4": 0
+      },
+      "samples": [
+        {
+          "title": "Software Engineer (Fullstack, frontend-heavy), Integrations",
+          "location": "Bengaluru, Karnataka, India",
+          "workMode": "onsite",
+          "firstSeen": "2026-07-10T06:50:42.121+00:00",
+          "posted": "2026-07-10",
+          "profiles": [
+            "Software Engineer 0-4",
+            "Full Stack 0-4",
+            "Frontend 0-4"
+          ],
+          "score": 85,
+          "url": "https://job-boards.greenhouse.io/postman/jobs/7799606003"
+        }
+      ],
+      "decision": "watch_producing"
+    },
+    {
+      "company": "Point72",
+      "observedJobs": 38,
+      "directAtsJobs": 38,
+      "firstSeen48h": 0,
+      "firstSeen7d": 38,
+      "freshAtDiscovery": 0,
+      "juniorMatches": 9,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 38,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 9,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Paytm",
+      "observedJobs": 144,
+      "directAtsJobs": 144,
+      "firstSeen48h": 10,
+      "firstSeen7d": 31,
+      "freshAtDiscovery": 24,
+      "juniorMatches": 3,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 144,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 2,
+        "backend_0_4": 1,
+        "fullstack_0_4": 2,
+        "frontend_0_4": 1,
+        "sales_growth_0_4": 1
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Cloudflare",
+      "observedJobs": 33,
+      "directAtsJobs": 33,
+      "firstSeen48h": 0,
+      "firstSeen7d": 31,
+      "freshAtDiscovery": 5,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 22,
+      "hybridJobs": 0,
+      "onsiteJobs": 11,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 1,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Glance",
+      "observedJobs": 23,
+      "directAtsJobs": 23,
+      "firstSeen48h": 0,
+      "firstSeen7d": 23,
+      "freshAtDiscovery": 6,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 23,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Signzy",
+      "observedJobs": 15,
+      "directAtsJobs": 15,
+      "firstSeen48h": 0,
+      "firstSeen7d": 15,
+      "freshAtDiscovery": 8,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 15,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 1
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Okta",
+      "observedJobs": 97,
+      "directAtsJobs": 97,
+      "firstSeen48h": 3,
+      "firstSeen7d": 7,
+      "freshAtDiscovery": 6,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 97,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 1,
+        "backend_0_4": 0,
+        "fullstack_0_4": 1,
+        "frontend_0_4": 1,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Airbnb",
+      "observedJobs": 10,
+      "directAtsJobs": 10,
+      "firstSeen48h": 0,
+      "firstSeen7d": 5,
+      "freshAtDiscovery": 3,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 1,
+      "hybridJobs": 0,
+      "onsiteJobs": 9,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 1,
+        "backend_0_4": 1,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "ClickHouse",
+      "observedJobs": 5,
+      "directAtsJobs": 5,
+      "firstSeen48h": 1,
+      "firstSeen7d": 5,
+      "freshAtDiscovery": 3,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 3,
+      "hybridJobs": 0,
+      "onsiteJobs": 2,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "CloudSEK",
+      "observedJobs": 4,
+      "directAtsJobs": 4,
+      "firstSeen48h": 1,
+      "firstSeen7d": 4,
+      "freshAtDiscovery": 1,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 4,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Teachmint",
+      "observedJobs": 3,
+      "directAtsJobs": 3,
+      "firstSeen48h": 0,
+      "firstSeen7d": 3,
+      "freshAtDiscovery": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 3,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Yugabyte",
+      "observedJobs": 2,
+      "directAtsJobs": 2,
+      "firstSeen48h": 0,
+      "firstSeen7d": 2,
+      "freshAtDiscovery": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 2,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Hevo Data",
+      "observedJobs": 30,
+      "directAtsJobs": 30,
+      "firstSeen48h": 0,
+      "firstSeen7d": 1,
+      "freshAtDiscovery": 2,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 30,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 1
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Five9",
+      "observedJobs": 26,
+      "directAtsJobs": 26,
+      "firstSeen48h": 0,
+      "firstSeen7d": 1,
+      "freshAtDiscovery": 1,
+      "juniorMatches": 4,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 1,
+      "hybridJobs": 0,
+      "onsiteJobs": 25,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 4,
+        "backend_0_4": 2,
+        "fullstack_0_4": 3,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Sophos",
+      "observedJobs": 23,
+      "directAtsJobs": 23,
+      "firstSeen48h": 0,
+      "firstSeen7d": 1,
+      "freshAtDiscovery": 3,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 23,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Druva",
+      "observedJobs": 11,
+      "directAtsJobs": 11,
+      "firstSeen48h": 0,
+      "firstSeen7d": 1,
+      "freshAtDiscovery": 3,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 11,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Notion",
+      "observedJobs": 3,
+      "directAtsJobs": 3,
+      "firstSeen48h": 0,
+      "firstSeen7d": 1,
+      "freshAtDiscovery": 0,
+      "juniorMatches": 2,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 3,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 2,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Canonical",
+      "observedJobs": 1,
+      "directAtsJobs": 1,
+      "firstSeen48h": 1,
+      "firstSeen7d": 1,
+      "freshAtDiscovery": 0,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 1,
+      "hybridJobs": 0,
+      "onsiteJobs": 0,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 1,
+        "backend_0_4": 1,
+        "fullstack_0_4": 1,
+        "frontend_0_4": 1,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Nanonets",
+      "observedJobs": 1,
+      "directAtsJobs": 1,
+      "firstSeen48h": 1,
+      "firstSeen7d": 1,
+      "freshAtDiscovery": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 1,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Mindtickle",
+      "observedJobs": 21,
+      "directAtsJobs": 21,
+      "firstSeen48h": 0,
+      "firstSeen7d": 0,
+      "freshAtDiscovery": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 21,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "SigNoz",
+      "observedJobs": 12,
+      "directAtsJobs": 12,
+      "firstSeen48h": 0,
+      "firstSeen7d": 0,
+      "freshAtDiscovery": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 12,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Datadog",
+      "observedJobs": 10,
+      "directAtsJobs": 10,
+      "firstSeen48h": 0,
+      "firstSeen7d": 0,
+      "freshAtDiscovery": 7,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 2,
+      "hybridJobs": 0,
+      "onsiteJobs": 8,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 1
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "HackerRank",
+      "observedJobs": 4,
+      "directAtsJobs": 4,
+      "firstSeen48h": 0,
+      "firstSeen7d": 0,
+      "freshAtDiscovery": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 2,
+      "hybridJobs": 0,
+      "onsiteJobs": 2,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    },
+    {
+      "company": "Almabase",
+      "observedJobs": 2,
+      "directAtsJobs": 2,
+      "firstSeen48h": 0,
+      "firstSeen7d": 0,
+      "freshAtDiscovery": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "remoteJobs": 0,
+      "hybridJobs": 0,
+      "onsiteJobs": 2,
+      "otherLocationJobs": 0,
+      "profileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "freshProfileMatches": {
+        "software_0_4": 0,
+        "backend_0_4": 0,
+        "fullstack_0_4": 0,
+        "frontend_0_4": 0,
+        "sales_growth_0_4": 0
+      },
+      "samples": [],
+      "decision": "watch_no_fresh_0_4_in_window"
+    }
+  ]
+}

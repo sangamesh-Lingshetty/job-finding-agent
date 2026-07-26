@@ -101,15 +101,15 @@ const CONFIG = {
   ADZUNA_APP_KEY: process.env.ADZUNA_APP_KEY,
 
   MAX_JOBS_PER_USER: 5,
-  FIRST_RUN_JOBS_PER_USER: 10,
+  FIRST_RUN_JOBS_PER_USER: 5,
   FIRST_RUN_CACHE_SCAN_LIMIT: 8000,
   FIRST_RUN_CACHE_WINDOW_DAYS: 4,
   FIRST_RUN_CACHE_PAGE_SIZE: 1000,
   FETCH_TIMEOUT: 12000,
-  CRON_SCHEDULE: process.env.CRON_SCHEDULE || "0 8 * * *",
+  CRON_SCHEDULE: process.env.CRON_SCHEDULE || "30 8 * * *",
   CRON_TIMEZONE: process.env.CRON_TIMEZONE || "Asia/Kolkata",
-  MAX_JOB_AGE_DAYS: 7,
-  MAX_FIRST_SEEN_AGE_DAYS: 7,
+  MAX_JOB_AGE_DAYS: 2,
+  MAX_FIRST_SEEN_AGE_DAYS: 2,
   ACTIVE_CACHE_WINDOW_HOURS: 36,
   MIN_SCORE: 70,
   SOURCE_COUNT: 4,
@@ -1958,31 +1958,14 @@ async function loadFirstRunCacheJobs() {
 }
 
 function scoreFirstRunJobs(jobs, user, sentIds) {
-  const unique = dedupeJobs(jobs || []);
-  const freshActive = unique.filter(recruiterEngine.isFreshActiveJob);
-  const verifiedLocation = freshActive.filter((job) =>
-    recruiterEngine.isVerifiedLocationEligibleForUser(job, user),
-  );
-  const matched = verifiedLocation.filter((job) =>
-    recruiterEngine.matchesJobForUser(job, user),
-  );
+  const queue = recruiterEngine.buildUserDecisionQueue(jobs, user, {
+    applyTodayLimit: CONFIG.FIRST_RUN_JOBS_PER_USER,
+    goodBackupLimit: CONFIG.FIRST_RUN_JOBS_PER_USER,
+    maxPerCompany: 1,
+    excludeJobIds: sentIds,
+  });
 
-  return matched
-    .map((job) => ({
-      job,
-      score: recruiterEngine.scoreOpportunityForUser(job, user),
-      details: recruiterEngine.getMatchDetails(job, user),
-    }))
-    .filter((item) => item.score >= CONFIG.MIN_SCORE)
-    .filter((item) => !sentIds.has(item.job.id))
-    .sort((a, b) => {
-      const scoreDiff = b.score - a.score;
-      if (scoreDiff !== 0) return scoreDiff;
-
-      const aFirstSeen = new Date(a.job.first_seen || a.job.posted || 0).getTime() || 0;
-      const bFirstSeen = new Date(b.job.first_seen || b.job.posted || 0).getTime() || 0;
-      return bFirstSeen - aFirstSeen;
-    });
+  return [...queue.applyToday, ...queue.goodBackup].slice(0, CONFIG.FIRST_RUN_JOBS_PER_USER);
 }
 
 async function runFirstJobsForUser(user, chatId) {
@@ -1994,7 +1977,7 @@ async function runFirstJobsForUser(user, chatId) {
   if (toSend.length === 0) {
     await sendTelegram(
       chatId,
-      "✅ Scan complete.\n\nNo strong matches found right now for your stack. You will get tomorrow's batch at 8am IST.",
+      "✅ Scan complete.\n\nNo fresh exact-role match cleared the strict queue yet. We will keep watching and alert you when one does.",
     );
     return;
   }
@@ -2012,8 +1995,8 @@ async function runFirstJobsForUser(user, chatId) {
 
   await sendTelegram(
     chatId,
-    `✅ Done! Sent ${sent} jobs matched to your stack.\n\n` +
-      "Next batch arrives tomorrow at 8am IST.\n" +
+    `✅ Done! Sent ${sent} fresh direct-company match${sent === 1 ? "" : "es"}.\n\n` +
+      "Future alerts arrive only when a new job clears the strict queue.\n" +
       "Tap ✅ Applied or ⏭ Skip on each job to track your progress.",
   );
 }

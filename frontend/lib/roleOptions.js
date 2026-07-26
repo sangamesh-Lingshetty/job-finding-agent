@@ -16,3 +16,8 @@ export const ROLE_OPTIONS = [
   "Sales / Business Development",
   "Marketing / Growth",
 ];
+
+export const PUBLIC_LAUNCH_ROLE_OPTIONS = [
+  "Remote India Engineering",
+  "Software Engineer",
+];

@@ -26,7 +26,7 @@ const LIMIT = Number(process.env.JUNIOR_ATS_HUNT_LIMIT || 60);
 const CONCURRENCY = Number(process.env.JUNIOR_ATS_HUNT_CONCURRENCY || 5);
 const INSPECTION_TIMEOUT_MS = Number(process.env.JUNIOR_ATS_HUNT_TIMEOUT || 20000);
 const TYPES = new Set(
-  String(process.env.JUNIOR_ATS_HUNT_TYPES || "greenhouse,ashby,lever,workable,keka,freshteam,workday")
+  String(process.env.JUNIOR_ATS_HUNT_TYPES || "greenhouse,ashby,lever,workable,keka,freshteam,workday,smartrecruiters")
     .split(",")
     .map((value) => value.trim())
     .filter(Boolean),
@@ -52,6 +52,7 @@ const ATS_HOSTS = {
   greenhouse: "greenhouse.io",
   keka: "keka.com",
   lever: "lever.co",
+  smartrecruiters: "smartrecruiters.com",
   workable: "workable.com",
   workday: "myworkdayjobs.com",
 };

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "CleverTap",
+    "careersUrl": "https://clevertap.com/current-openings/",
+    "officialHosts": ["clevertap.com"],
+    "reason": "Existing India SaaS lead with an official current openings page."
+  },
+  {
+    "name": "PhonePe",
+    "careersUrl": "https://www.phonepe.com/careers/job-openings/",
+    "officialHosts": ["www.phonepe.com"],
+    "reason": "Existing India product lead with an official job openings page."
+  },
+  {
+    "name": "CRED",
+    "careersUrl": "https://cred.club/careers",
+    "officialHosts": ["cred.club"],
+    "reason": "Existing Bengaluru fintech/product lead."
+  },
+  {
+    "name": "Zepto",
+    "careersUrl": "https://www.zeptonow.com/careers",
+    "officialHosts": ["www.zeptonow.com"],
+    "reason": "Existing India consumer startup lead."
+  },
+  {
+    "name": "Sprinto",
+    "careersUrl": "https://sprinto.com/careers/",
+    "officialHosts": ["sprinto.com"],
+    "reason": "Existing India SaaS/security startup lead."
+  },
+  {
+    "name": "Multiplier",
+    "careersUrl": "https://www.usemultiplier.com/careers",
+    "officialHosts": ["www.usemultiplier.com"],
+    "reason": "Existing global remote-friendly India hiring lead."
+  },
+  {
+    "name": "Yellow.ai",
+    "careersUrl": "https://yellow.ai/careers/",
+    "officialHosts": ["yellow.ai"],
+    "reason": "Existing India AI SaaS lead."
+  },
+  {
+    "name": "Observe.AI",
+    "careersUrl": "https://www.observe.ai/careers",
+    "officialHosts": ["www.observe.ai"],
+    "reason": "Existing India AI SaaS lead."
+  },
+  {
+    "name": "MoEngage",
+    "careersUrl": "https://www.moengage.com/careers/",
+    "officialHosts": ["www.moengage.com"],
+    "reason": "Existing Bengaluru SaaS/product lead."
+  },
+  {
+    "name": "Cashfree Payments",
+    "careersUrl": "https://www.cashfree.com/careers/",
+    "officialHosts": ["www.cashfree.com"],
+    "reason": "Existing Bengaluru payments/product lead."
+  }
+]

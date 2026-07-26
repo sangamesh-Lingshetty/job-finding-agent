@@ -6,7 +6,7 @@ export default function Document() {
       <Head>
         <link rel="icon" href="/nextoffer-icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/nextoffer-icon.svg" />
-        <meta name="theme-color" content="#0F6F5C" />
+        <meta name="theme-color" content="#071113" />
       </Head>
       <body>
         <Main />

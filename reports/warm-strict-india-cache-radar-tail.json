@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-07-25T19:21:24.623Z",
+  "input": "radar",
+  "reportOnly": false,
+  "partial": false,
+  "chunkSize": 10,
+  "startOffset": 50,
+  "plannedCompanies": 11,
+  "totalEligibleCompanies": 61,
+  "chunksPlanned": 2,
+  "chunksCompleted": 2,
+  "chunksFailed": 0,
+  "rawJobs": 111,
+  "uniqueJobs": 89,
+  "strictUniqueJobs": 67,
+  "strictJobsSeenAcrossChunks": 67,
+  "savedJobs": 67,
+  "maxPerUser": 10,
+  "chunks": [
+    {
+      "chunkIndex": 1,
+      "companyOffset": 50,
+      "companies": [
+        "Skyflow",
+        "LiveKit",
+        "Zeta",
+        "Headout",
+        "Karat",
+        "Precision Medicine Group",
+        "MariaDB",
+        "AlphaSense",
+        "Drivetrain",
+        "Inflection.io"
+      ],
+      "rawJobs": 108,
+      "uniqueJobs": 86,
+      "strictCount": 64,
+      "savedCount": 64,
+      "durationMs": 27945,
+      "error": ""
+    },
+    {
+      "chunkIndex": 2,
+      "companyOffset": 60,
+      "companies": [
+        "Kantiv"
+      ],
+      "rawJobs": 3,
+      "uniqueJobs": 3,
+      "strictCount": 3,
+      "savedCount": 3,
+      "durationMs": 4044,
+      "error": ""
+    }
+  ],
+  "sourceQuality": [
+    {
+      "source": "ProductCompanyRadar",
+      "raw": 89,
+      "explicit": 67,
+      "noRestriction": 0,
+      "sendable": 67,
+      "possible": 0,
+      "rejected": 22,
+      "profileStrong": 34,
+      "rejection": {
+        "location": 22,
+        "role": 26,
+        "blocked": 1
+      }
+    }
+  ]
+}

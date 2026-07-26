@@ -160,13 +160,14 @@ Optional for `agent.js`:
 FINDWORK_API_KEY=
 ADZUNA_APP_ID=
 ADZUNA_APP_KEY=
-CRON_SCHEDULE=0 8 * * *
+CRON_SCHEDULE=30 8 * * *
 CRON_TIMEZONE=Asia/Kolkata
 SOURCE_DIAGNOSTICS=true
 ```
 
 `FINDWORK_API_KEY` is available from `findwork.dev/register`; no credit card is required.
-GitHub Actions is scheduled in UTC at `02:30`, which is `08:00` IST.
+GitHub Actions runs the Free daily digest at `03:00` UTC, which is `08:30`
+IST. Faster two-hour polling is reserved for a future Pro instant-alert mode.
 
 ---
 

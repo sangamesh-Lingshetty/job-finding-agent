@@ -1,0 +1,19 @@
+
+> dev
+> next dev -p 3002
+
+   ▲ Next.js 15.5.19
+   - Local:        http://localhost:3002
+   - Network:      http://192.168.0.104:3002
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 5.4s
+ ○ Compiling / ...
+ ✓ Compiled / in 4s (300 modules)
+ HEAD / 200 in 4715ms
+ GET / 200 in 584ms
+ ○ Compiling /api/preview-jobs ...
+ ✓ Compiled /api/preview-jobs in 5s (149 modules)
+ POST /api/preview-jobs 200 in 94730ms
+[?25h

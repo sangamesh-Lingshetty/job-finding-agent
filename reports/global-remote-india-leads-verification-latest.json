@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-07-20T18:43:56.895Z",
+  "partial": false,
+  "purpose": "Verify API-discovered junior company leads through direct careers/ATS proof. Do not promote automatically.",
+  "inputPath": "reports\\global-remote-india-leads.json",
+  "offset": 0,
+  "limit": 10,
+  "sampleLinkLimit": 4,
+  "minScore": 70,
+  "allowAtsSlugGuesses": false,
+  "promotionRule": "Only keep_watch candidates with verified direct source + strict India jobs + fresh 0-4/open/core/senior lane proof should be manually promoted.",
+  "summary": {
+    "reject_no_verified_direct_source": 1
+  },
+  "results": [
+    {
+      "company": "Work Force Nexus",
+      "leadScore": 84,
+      "leadFreshJobs": 1,
+      "leadJuniorJobs": 1,
+      "leadSources": [
+        "RemoteOKGlobal"
+      ],
+      "leadSampleTitles": [
+        "Junior QA Tester"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Junior QA Tester",
+          "source": "RemoteOKGlobal",
+          "inputUrl": "https://remoteOK.com/remote-jobs/remote-junior-qa-tester-work-force-nexus-1134935",
+          "finalUrl": "https://remoteok.com/remote-jobs/remote-junior-qa-tester-work-force-nexus-1134935",
+          "status": 200
+        }
+      ],
+      "candidatesChecked": [],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    }
+  ]
+}

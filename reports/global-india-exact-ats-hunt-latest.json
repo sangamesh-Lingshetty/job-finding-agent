@@ -1,0 +1,350 @@
+{
+  "generatedAt": "2026-07-20T18:38:50.672Z",
+  "purpose": "Report-only hunt across known public ATS boards. A positive row must still be confirmed from the official company careers page before registry promotion.",
+  "mode": "exact_evidence_backed_leads",
+  "exactInputPath": "data\\company-seeds\\global-india-exact-ats-candidates.json",
+  "candidatesChecked": 10,
+  "summary": {
+    "watch_junior_history": 2,
+    "india_jobs_not_junior_fit": 4,
+    "ignore": 2,
+    "error": 2
+  },
+  "verificationQueue": [],
+  "results": [
+    {
+      "company": "66degrees",
+      "atsType": "greenhouse",
+      "atsSlug": "66degrees",
+      "careersUrl": "https://www.66degrees.com/careers",
+      "discoveryEvidence": "Official 66degrees careers page and exact public Greenhouse board with Bengaluru/Pune engineering and AI roles. Onsite or hybrid work mode must remain honestly labelled.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 16,
+      "radarJobs": 16,
+      "strictIndiaJobs": 16,
+      "juniorMatches": 3,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 1,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [
+        {
+          "title": "Full Stack Engineer (Python, React)",
+          "location": "Bengaluru, Pune",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-01-24",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://job-boards.greenhouse.io/66degrees/jobs/5780886004"
+        },
+        {
+          "title": "QA Engineer(Databricks)",
+          "location": "Bengaluru,KA,India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "recent",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://job-boards.greenhouse.io/66degrees/jobs/6116507004"
+        },
+        {
+          "title": "Software Engineer (.Net Developer)",
+          "location": "Bengaluru, Pune",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "archive",
+          "posted": "2026-05-19",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://job-boards.greenhouse.io/66degrees/jobs/5999655004"
+        }
+      ],
+      "sampleFreshIndiaJobs": [
+        {
+          "title": "Databricks Tester, Contract",
+          "location": "Remote, India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "hot",
+          "posted": "2026-07-20",
+          "experience": "unknown",
+          "experienceEvidence": "est advancements in cloud technology. With our unmatched engineering capabilities and vast industry experience, we help the world&#39;s leading brands transform their business challenges into opportunities and shape the future of work.&lt;/p&gt; &lt;p&gt;At 66deg",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://job-boards.greenhouse.io/66degrees/jobs/6119413004"
+        }
+      ],
+      "decision": "watch_junior_history",
+      "error": ""
+    },
+    {
+      "company": "MariaDB",
+      "atsType": "greenhouse",
+      "atsSlug": "mariadbplc",
+      "careersUrl": "https://mariadb.com/about-us/careers/",
+      "discoveryEvidence": "Official MariaDB careers page lists Remote - India engineering openings and must prove its public Greenhouse board and current freshness before delivery.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 4,
+      "radarJobs": 4,
+      "strictIndiaJobs": 4,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 1,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [
+        {
+          "title": "QA & Release Engineer",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "recent",
+          "posted": "2026-07-08",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://job-boards.eu.greenhouse.io/mariadbplc/jobs/4914982101"
+        }
+      ],
+      "sampleFreshIndiaJobs": [
+        {
+          "title": "Professional Services Consultant",
+          "location": "Remote - India",
+          "locationStatus": "india_remote_verified",
+          "freshness": "recent",
+          "posted": "2026-07-17",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://job-boards.eu.greenhouse.io/mariadbplc/jobs/4930391101"
+        }
+      ],
+      "decision": "watch_junior_history",
+      "error": ""
+    },
+    {
+      "company": "SupplyHouse.com",
+      "atsType": "greenhouse",
+      "atsSlug": "supplyhouse",
+      "careersUrl": "https://www.supplyhouse.com/careers",
+      "discoveryEvidence": "Official SupplyHouse careers page and an exact public Greenhouse role explicitly requiring full-time India-based remote work. Location and published time remain mandatory promotion checks.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_careers_http_403"
+      },
+      "directJobs": 5,
+      "radarJobs": 5,
+      "strictIndiaJobs": 5,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "india_jobs_not_junior_fit",
+      "error": ""
+    },
+    {
+      "company": "Confluent",
+      "atsType": "ashby",
+      "atsSlug": "confluent",
+      "careersUrl": "https://www.confluent.io/careers/",
+      "discoveryEvidence": "Official Confluent careers evidence and public Ashby roles explicitly labelled Remote, India. Only fresh direct roles may pass the live radar gate.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_careers_http_429"
+      },
+      "directJobs": 31,
+      "radarJobs": 17,
+      "strictIndiaJobs": 3,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "india_jobs_not_junior_fit",
+      "error": ""
+    },
+    {
+      "company": "Karat",
+      "atsType": "greenhouse",
+      "atsSlug": "karat",
+      "careersUrl": "https://karat.com/careers/",
+      "discoveryEvidence": "Official Karat careers page plus an exact public Greenhouse role labelled Remote (India - Bangalore only). Senior eligibility and live freshness still require direct-board proof.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 1,
+      "radarJobs": 1,
+      "strictIndiaJobs": 1,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "india_jobs_not_junior_fit",
+      "error": ""
+    },
+    {
+      "company": "Bugcrowd",
+      "atsType": "greenhouse",
+      "atsSlug": "bugcrowd",
+      "careersUrl": "https://www.bugcrowd.com/careers/",
+      "discoveryEvidence": "Exact public Greenhouse roles have been labelled Remote - India. The report-only audit must confirm company ownership and current India-valid evidence.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 1,
+      "radarJobs": 1,
+      "strictIndiaJobs": 1,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "india_jobs_not_junior_fit",
+      "error": ""
+    },
+    {
+      "company": "CertifID",
+      "atsType": "lever",
+      "atsSlug": "certifid",
+      "careersUrl": "https://www.certifid.com/company/careers",
+      "discoveryEvidence": "Official company careers page and public Lever board with Remote - India engineering evidence. Direct board data decides whether a current 2-6 or senior role is sendable.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "ignore",
+      "error": ""
+    },
+    {
+      "company": "Veza",
+      "atsType": "greenhouse",
+      "atsSlug": "veza",
+      "careersUrl": "https://veza.com/company/careers/",
+      "discoveryEvidence": "Official Veza careers page and an exact public Greenhouse Backend Engineer role labelled Remote, India. Real published time and role fit still decide promotion.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "ignore",
+      "error": ""
+    },
+    {
+      "company": "Precision Medicine Group",
+      "atsType": "greenhouse",
+      "atsSlug": "precisionmedicinegroup",
+      "careersUrl": "https://careers.precisiongroupcompanies.com/",
+      "discoveryEvidence": "Official Precision careers site plus an exact public Greenhouse board with current Remote, India Product Solutions engineering roles. This is a possible 0-4 source only after live timestamp and ownership proof.",
+      "officialCareers": {
+        "checked": false,
+        "confirmed": false,
+        "reason": "direct_ats_fetch_failed"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "error",
+      "error": "This operation was aborted"
+    },
+    {
+      "company": "AlphaSense",
+      "atsType": "greenhouse",
+      "atsSlug": "alphasense",
+      "careersUrl": "https://www.alpha-sense.com/careers/",
+      "discoveryEvidence": "Exact public Greenhouse roles are labelled Remote - India. Official careers ownership, timestamp, and role-level proof are still required.",
+      "officialCareers": {
+        "checked": false,
+        "confirmed": false,
+        "reason": "direct_ats_fetch_failed"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "juniorMatches": 0,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 0,
+      "freshExperiencedIndiaJobs": 0,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [],
+      "sampleFreshIndiaJobs": [],
+      "decision": "error",
+      "error": "This operation was aborted"
+    }
+  ]
+}

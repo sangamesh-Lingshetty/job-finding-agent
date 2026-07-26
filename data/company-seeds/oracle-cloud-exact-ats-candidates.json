@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Vertiv Group",
+    "priority": 1,
+    "atsType": "oracle_cloud",
+    "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
+    "careersUrl": "https://www.vertiv.com/en-in/about/career-center/",
+    "remoteIndiaConfidence": "medium",
+    "registryStatus": "candidate",
+    "indiaHiring": "possible",
+    "remotePolicy": "india_only_until_verified",
+    "discoveryEvidence": "Official Vertiv career center uses Oracle Cloud Candidate Experience. The public CE API returned direct India requisitions including Associate Engineer Software in Pune and Engineer I Software Engineering IX in Pune. Radar Scout must re-check current freshness, India eligibility, and 0-4 fit before promotion."
+  }
+]

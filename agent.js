@@ -34,10 +34,10 @@ const CONFIG = {
     process.env.TELEGRAM_MIN_APPLY_WINDOW_SCORE || 65,
   ),
   FETCH_TIMEOUT: 12000,
-  CRON_SCHEDULE: process.env.CRON_SCHEDULE || "0 8 * * *",
+  CRON_SCHEDULE: process.env.CRON_SCHEDULE || "30 8 * * *",
   CRON_TIMEZONE: process.env.CRON_TIMEZONE || "Asia/Kolkata",
-  MAX_JOB_AGE_DAYS: 7,
-  MAX_FIRST_SEEN_AGE_DAYS: 7,
+  MAX_JOB_AGE_DAYS: 2,
+  MAX_FIRST_SEEN_AGE_DAYS: 2,
   ACTIVE_CACHE_WINDOW_HOURS: 36,
   MIN_SCORE: 70,
   SOURCE_COUNT: 4,
@@ -1648,10 +1648,18 @@ const JUNIOR_INDIA_SEARCH_QUERIES = [
   "junior software engineer",
   "full stack",
   "software engineer i",
+  "software development engineer i",
+  "sde 1",
+  "sde-1",
   "frontend",
+  "new grad software engineer",
+  "early career software engineer",
   "graduate engineer trainee",
   "trainee software engineer",
   "entry level software engineer",
+  "product engineer",
+  "founding engineer",
+  "1-3 years software engineer",
   "implementation engineer",
   "qa engineer",
   "sales development representative",
@@ -2451,6 +2459,143 @@ function printCacheQualityReport(report) {
   }
 }
 
+function getReportTime(value) {
+  const time = new Date(value || 0).getTime();
+  return Number.isFinite(time) && time > 0 ? time : 0;
+}
+
+function writeDeliveryQualityReport(report) {
+  try {
+    const reportPath = path.join(process.cwd(), "reports", "delivery-quality-latest.json");
+    fs.mkdirSync(path.dirname(reportPath), { recursive: true });
+    fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+    return reportPath;
+  } catch (err) {
+    console.warn("Delivery quality report write skipped:", err.message);
+    return "";
+  }
+}
+
+function buildDeliveryQualityReport(allJobs, cachedJobs, userRuns) {
+  const now = Date.now();
+  const sourceMap = new Map();
+  const detectionLatencyHours = [];
+  const directJobs = dedupeJobs(cachedJobs || []).filter(recruiterEngine.isDirectAtsJob);
+  const assignedBySource = {};
+
+  for (const job of directJobs) {
+    const source = String(job.source || "Unknown");
+    const stats = sourceMap.get(source) || {
+      source,
+      freshDirectJobs: 0,
+      firstSeen2h: 0,
+      firstSeen24h: 0,
+      remote: 0,
+      hybrid: 0,
+      onsite: 0,
+    };
+    sourceMap.set(source, stats);
+    stats.freshDirectJobs += 1;
+
+    const firstSeenAt = getReportTime(job.first_seen || job.cached_at);
+    const firstSeenAgeHours = firstSeenAt ? Math.max(0, (now - firstSeenAt) / 3600000) : null;
+    if (firstSeenAgeHours !== null && firstSeenAgeHours <= 2) stats.firstSeen2h += 1;
+    if (firstSeenAgeHours !== null && firstSeenAgeHours <= 24) stats.firstSeen24h += 1;
+
+    const status = recruiterEngine.getLocationFit(job, CACHE_AUDIT_USER).status;
+    if (["india_remote_verified", "india_verified", "global_india_eligible", "no_restriction_remote"].includes(status)) {
+      stats.remote += 1;
+    } else if (status === "india_hybrid_verified") {
+      stats.hybrid += 1;
+    } else if (status === "india_onsite_verified") {
+      stats.onsite += 1;
+    }
+
+    const postedAt = getReportTime(job.posted);
+    if (postedAt && firstSeenAt) {
+      const latencyHours = (firstSeenAt - postedAt) / 3600000;
+      if (latencyHours >= -30 && latencyHours <= 72) {
+        detectionLatencyHours.push(Math.max(0, latencyHours));
+      }
+    }
+  }
+
+  const users = userRuns.map((run) => {
+    for (const source of run.applyTodaySources) {
+      assignedBySource[source] = (assignedBySource[source] || 0) + 1;
+    }
+
+    return {
+      userId: run.userId,
+      role: run.role,
+      experience: run.experience,
+      newApplyToday: run.newApplyToday,
+      newGoodBackup: run.newGoodBackup,
+      freshQualified: run.freshQualified,
+      sentNow: run.sentCount,
+      alreadySentBlocked: run.alreadySentBlocked,
+      rejectionBreakdown: run.rejectionBreakdown,
+    };
+  });
+  const usersWithNewApplyToday = users.filter((user) => user.newApplyToday > 0).length;
+  const sortedLatency = detectionLatencyHours.sort((a, b) => a - b);
+  const percentile = (fraction) => {
+    if (!sortedLatency.length) return null;
+    return Number(
+      sortedLatency[Math.min(sortedLatency.length - 1, Math.floor(sortedLatency.length * fraction))].toFixed(1),
+    );
+  };
+
+  return {
+    generatedAt: new Date(now).toISOString(),
+    purpose:
+      "Run-local evidence for new direct-job supply and user-level novelty. It is generated from the existing scanner state and never adds a database crawl or changes delivery.",
+    scan: {
+      rawJobs: allJobs.length,
+      cacheEligibleJobs: (cachedJobs || []).length,
+      freshDirectJobs: directJobs.length,
+      activeUsers: users.length,
+      usersWithNewApplyToday,
+      usersWithoutNewApplyToday: Math.max(0, users.length - usersWithNewApplyToday),
+    },
+    detectionLatency: {
+      samples: sortedLatency.length,
+      medianHours: percentile(0.5),
+      p90Hours: percentile(0.9),
+      within2h: sortedLatency.filter((hours) => hours <= 2).length,
+      within6h: sortedLatency.filter((hours) => hours <= 6).length,
+      within24h: sortedLatency.filter((hours) => hours <= 24).length,
+    },
+    sourceYield: [...sourceMap.values()].sort((a, b) => {
+      if (b.freshDirectJobs !== a.freshDirectJobs) return b.freshDirectJobs - a.freshDirectJobs;
+      return b.firstSeen24h - a.firstSeen24h;
+    }),
+    applyTodayAssignmentsBySource: assignedBySource,
+    users: users.sort((a, b) => {
+      if (a.newApplyToday !== b.newApplyToday) return a.newApplyToday - b.newApplyToday;
+      return a.freshQualified - b.freshQualified;
+    }),
+    decision:
+      "Review seven consecutive reports before promoting another source cohort. Source growth is justified only by additional new Apply Today jobs for target users, never raw board volume.",
+  };
+}
+
+function printDeliveryQualityReport(report, reportPath) {
+  console.log("\nDelivery quality proof:");
+  console.log(
+    `- Fresh direct jobs: ${report.scan.freshDirectJobs}; users with new Apply Today: ${report.scan.usersWithNewApplyToday}/${report.scan.activeUsers}`,
+  );
+  console.log(
+    `- Detection latency: median=${report.detectionLatency.medianHours ?? "n/a"}h, p90=${report.detectionLatency.p90Hours ?? "n/a"}h, samples=${report.detectionLatency.samples}`,
+  );
+  console.log(
+    `- Apply Today source assignments: ${topCounts(report.applyTodayAssignmentsBySource)
+      .map((item) => `${item.name} ${item.count}`)
+      .join(", ") || "none"}`,
+  );
+  if (reportPath) console.log(`- Report: ${reportPath}`);
+}
+
 async function saveToJobCache(jobs) {
   const seenUrls = new Set();
   const seenIds = new Set();
@@ -2554,7 +2699,7 @@ async function saveToJobCache(jobs) {
     Date.now() - CONFIG.ACTIVE_CACHE_WINDOW_HOURS * 60 * 60 * 1000,
   ).toISOString();
   const archiveCutoff = new Date(
-    Date.now() - recruiterEngine.CONFIG.MAX_JOB_AGE_DAYS * 24 * 60 * 60 * 1000,
+    Date.now() - recruiterEngine.CONFIG.PREVIEW_MAX_JOB_AGE_DAYS * 24 * 60 * 60 * 1000,
   ).toISOString();
 
   try {
@@ -2758,68 +2903,10 @@ function escapeHtml(value = "") {
     .replace(/"/g, "&quot;");
 }
 
-function getTelegramLocationPriority(job, user) {
-  const { status } = recruiterEngine.getLocationFit(job, user);
-  const priorities = {
-    india_remote_verified: 6,
-    india_verified: 6,
-    global_india_eligible: 5,
-    no_restriction_remote: 4,
-    india_hybrid_verified: 3,
-    india_onsite_verified: 2,
-  };
-
-  return priorities[status] || 0;
-}
-
-function getFirstSeenTime(job) {
-  return new Date(job.first_seen || job.posted || 0).getTime() || 0;
-}
-
-function buildTelegramShortlist(scored, user, sentJobs) {
-  return scored
-    .filter((item) => !sentJobs.has(item.job.id))
-    .map((item) => {
-      const applyWindow = recruiterEngine.getApplyWindow(
-        item.job,
-        user,
-        item.score,
-      );
-
-      return {
-        ...item,
-        applyWindow,
-        freshness: recruiterEngine.getFreshnessInfo(item.job),
-        locationPriority: getTelegramLocationPriority(item.job, user),
-      };
-    })
-    .filter((item) => item.score >= CONFIG.TELEGRAM_MIN_SCORE)
-    .filter(
-      (item) =>
-        (item.applyWindow?.score || 0) >=
-        CONFIG.TELEGRAM_MIN_APPLY_WINDOW_SCORE,
-    )
-    .sort((a, b) => {
-      const applyWindowDiff =
-        (b.applyWindow?.score || 0) - (a.applyWindow?.score || 0);
-      if (applyWindowDiff !== 0) return applyWindowDiff;
-
-      const freshnessDiff = (b.freshness?.rank || 0) - (a.freshness?.rank || 0);
-      if (freshnessDiff !== 0) return freshnessDiff;
-
-      const locationDiff = b.locationPriority - a.locationPriority;
-      if (locationDiff !== 0) return locationDiff;
-
-      const scoreDiff = b.score - a.score;
-      if (scoreDiff !== 0) return scoreDiff;
-
-      return getFirstSeenTime(b.job) - getFirstSeenTime(a.job);
-    });
-}
-
 async function runForUser(user, jobs) {
   const sentJobs = await getSentJobIds(user.id);
   const uniqueJobs = dedupeJobs(jobs);
+  const applyTodayLimit = Math.min(CONFIG.MAX_JOBS_PER_USER, 5);
   const freshActive = uniqueJobs.filter(recruiterEngine.isFreshActiveJob);
   const locationEligible = freshActive.filter((job) =>
     recruiterEngine.isLocationEligibleForUser(job, user),
@@ -2837,32 +2924,21 @@ async function runForUser(user, jobs) {
   const matched = verifiedLocationEligible.filter((job) =>
     recruiterEngine.matchesJobForUser(job, user),
   );
-  const scored = matched
-    .map((job) => ({
-      job,
-      score: recruiterEngine.scoreOpportunityForUser(job, user),
-      details: recruiterEngine.getMatchDetails(job, user),
-    }))
-    .filter((item) => item.score >= CONFIG.MIN_SCORE)
-    .sort((a, b) => {
-      const freshnessDiff =
-        recruiterEngine.getFreshnessInfo(b.job).rank -
-        recruiterEngine.getFreshnessInfo(a.job).rank;
-      if (freshnessDiff !== 0) return freshnessDiff;
-
-      const scoreDiff = b.score - a.score;
-      if (scoreDiff !== 0) return scoreDiff;
-
-      return getFirstSeenTime(b.job) - getFirstSeenTime(a.job);
-    });
-
-  const fresh = scored.filter((item) => !sentJobs.has(item.job.id));
-  const shortlisted = buildTelegramShortlist(scored, user, sentJobs);
-  const finalJobs = shortlisted.slice(0, CONFIG.MAX_JOBS_PER_USER);
+  const decisionQueue = recruiterEngine.buildUserDecisionQueue(uniqueJobs, user, {
+    applyTodayLimit,
+    goodBackupLimit: CONFIG.MAX_JOBS_PER_USER,
+    maxPerCompany: 1,
+    excludeJobIds: sentJobs,
+  });
+  const shortlisted = [...decisionQueue.applyToday, ...decisionQueue.goodBackup].slice(
+    0,
+    CONFIG.MAX_JOBS_PER_USER,
+  );
+  const finalJobs = shortlisted;
   let sentCount = 0;
 
   console.log(
-    `${user.email || user.id}: raw=${jobs.length}, unique=${uniqueJobs.length}, freshActive=${freshActive.length}, locationEligible=${locationEligible.length}, indiaPossible=${indiaPossible}, verifiedLocation=${verifiedLocationEligible.length}, experienceHidden=${experienceHidden.length}, experienceEligible=${experienceEligible.length}, matched=${matched.length}, opportunity=${scored.length}, unsent=${fresh.length}, telegramShortlist=${shortlisted.length}, telegramCap=${CONFIG.MAX_JOBS_PER_USER}`,
+    `${user.email || user.id}: raw=${jobs.length}, unique=${uniqueJobs.length}, freshActive=${freshActive.length}, locationEligible=${locationEligible.length}, indiaPossible=${indiaPossible}, verifiedLocation=${verifiedLocationEligible.length}, experienceHidden=${experienceHidden.length}, experienceEligible=${experienceEligible.length}, matched=${matched.length}, freshQualified=${decisionQueue.totalQualified}, applyToday=${decisionQueue.applyToday.length}, goodBackup=${decisionQueue.goodBackup.length}, telegramShortlist=${shortlisted.length}, alreadySent=${decisionQueue.breakdown.alreadySent}, telegramCap=${CONFIG.MAX_JOBS_PER_USER}`,
   );
 
   for (const item of finalJobs) {
@@ -2875,27 +2951,38 @@ async function runForUser(user, jobs) {
     }
   }
 
-  const summary = `📊 <b>Next Offer — Run Complete</b>
+  if (sentCount > 0) {
+    const summary = `📊 <b>Next Offer — Apply Today</b>
 
-📦 Raw: ${jobs.length} jobs from ${CONFIG.SOURCE_COUNT} sources
-🎯 Matched your stack: ${matched.length}
-⭐ Opportunity jobs: ${scored.length}
-🆕 Sent today: ${sentCount}`;
+📦 Fresh direct matches: ${shortlisted.length}
+🆕 Sent now: ${sentCount}
+🛡️ Only exact-role, India-eligible, direct-company jobs cleared this alert.`;
 
-  const belowTargetNote =
-    shortlisted.length > 0 && sentCount < CONFIG.TELEGRAM_MIN_JOBS
-      ? "\n\nOnly the jobs that cleared the high-quality Telegram bar were sent."
-      : "";
-  const summaryWithQuality = `${summary}
-High-quality shortlist: ${shortlisted.length}${belowTargetNote}`;
+    await sendTelegramSafe(
+      user.telegram_chat_id,
+      summary,
+      `Summary send failed for ${user.email || user.id}`,
+    );
+  }
 
-  await sendTelegramSafe(
-    user.telegram_chat_id,
-    summaryWithQuality,
-    `Summary send failed for ${user.email || user.id}`,
-  );
-
-  return sentCount;
+  return {
+    sentCount,
+    userId: user.id,
+    role: user.job_role || "",
+    experience: user.experience_level || "",
+    newApplyToday: decisionQueue.applyToday.length,
+    newGoodBackup: decisionQueue.goodBackup.length,
+    freshQualified: decisionQueue.totalQualified,
+    alreadySentBlocked: decisionQueue.breakdown.alreadySent,
+    applyTodaySources: decisionQueue.applyToday.map((item) => item.job.source || "Unknown"),
+    rejectionBreakdown: {
+      freshness: decisionQueue.breakdown.freshness,
+      location: decisionQueue.breakdown.location,
+      role: decisionQueue.breakdown.role,
+      level: decisionQueue.breakdown.level,
+      lowScore: decisionQueue.breakdown.lowScore,
+    },
+  };
 }
 
 async function run() {
@@ -2921,10 +3008,17 @@ async function run() {
   console.log(`Raw jobs: ${allJobs.length}`);
 
   let totalSent = 0;
+  const userRuns = [];
 
   for (const user of users) {
-    totalSent += await runForUser(user, cachedJobs || allJobs);
+    const userRun = await runForUser(user, cachedJobs || allJobs);
+    totalSent += userRun.sentCount;
+    userRuns.push(userRun);
   }
+
+  const deliveryQuality = buildDeliveryQualityReport(allJobs, cachedJobs || allJobs, userRuns);
+  const deliveryReportPath = writeDeliveryQualityReport(deliveryQuality);
+  printDeliveryQualityReport(deliveryQuality, deliveryReportPath);
 
   console.log(`\nComplete. Sent ${totalSent} jobs across ${users.length} users.\n`);
 }

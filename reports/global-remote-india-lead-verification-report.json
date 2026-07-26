@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-07-16T17:25:12.797Z",
+  "partial": false,
+  "purpose": "Verify API-discovered junior company leads through direct careers/ATS proof. Do not promote automatically.",
+  "inputPath": "reports/global-remote-india-leads.json",
+  "offset": 0,
+  "limit": 4,
+  "sampleLinkLimit": 4,
+  "minScore": 70,
+  "allowAtsSlugGuesses": false,
+  "promotionRule": "Only keep_watch candidates with verified direct source + strict India jobs + fresh 0-4/open/core/senior lane proof should be manually promoted.",
+  "summary": {},
+  "results": []
+}

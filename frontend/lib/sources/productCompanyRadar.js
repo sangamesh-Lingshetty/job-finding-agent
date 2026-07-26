@@ -5,8 +5,53 @@ const {
   safeText,
 } = require("../jobEngine");
 const { parseStringPromise } = require("xml2js");
+const {
+  extractJobPostings,
+  extractOfficialJobLinks,
+  isFreshJobPosting,
+  stableJobId,
+} = require("./officialCareersJsonLd");
 
 const RADAR_FETCH_TIMEOUT = Number(process.env.RADAR_FETCH_TIMEOUT || CONFIG.FETCH_TIMEOUT);
+const SMARTRECRUITERS_DETAIL_LIMIT = Number(process.env.SMARTRECRUITERS_DETAIL_LIMIT || 20);
+const OFFICIAL_JSONLD_DETAIL_LIMIT = Number(process.env.OFFICIAL_JSONLD_DETAIL_LIMIT || 30);
+const GREENHOUSE_DETAIL_LIMIT = Number(process.env.GREENHOUSE_DETAIL_LIMIT || 30);
+const GREENHOUSE_DETAIL_CONCURRENCY = Number(process.env.GREENHOUSE_DETAIL_CONCURRENCY || 4);
+const GREENHOUSE_LIST_WITH_CONTENT = process.env.GREENHOUSE_LIST_WITH_CONTENT === "1";
+const RADAR_COMPANY_CONCURRENCY = Number(process.env.RADAR_COMPANY_CONCURRENCY || 4);
+const RADAR_COMPANY_TIMEOUT_MS = Number(process.env.RADAR_COMPANY_TIMEOUT_MS || 45000);
+const WORKDAY_SEARCH_LIMIT = Number(process.env.WORKDAY_SEARCH_LIMIT || 20);
+const WORKDAY_SEARCH_CONCURRENCY = Number(process.env.WORKDAY_SEARCH_CONCURRENCY || 4);
+const WORKDAY_SEARCH_TIMEOUT = Number(
+  process.env.WORKDAY_SEARCH_TIMEOUT || Math.min(RADAR_FETCH_TIMEOUT, 8000),
+);
+const WORKDAY_DETAIL_LIMIT = Number(process.env.WORKDAY_DETAIL_LIMIT || 10);
+const WORKDAY_DETAIL_CONCURRENCY = Number(process.env.WORKDAY_DETAIL_CONCURRENCY || 4);
+const WORKDAY_DETAIL_TIMEOUT = Number(
+  process.env.WORKDAY_DETAIL_TIMEOUT || Math.min(RADAR_FETCH_TIMEOUT, 8000),
+);
+const ORACLE_CLOUD_SEARCH_LIMIT = Number(process.env.ORACLE_CLOUD_SEARCH_LIMIT || 25);
+const WORKDAY_SEARCH_TERMS = [
+  "",
+  "software engineer",
+  "associate software engineer",
+  "software engineer i",
+  "sde",
+  "junior engineer",
+  "graduate engineer",
+  "backend engineer",
+  "frontend engineer",
+  "full stack engineer",
+  "product engineer",
+];
+const ORACLE_CLOUD_SEARCH_TERMS = [
+  "software engineer",
+  "associate software engineer",
+  "software",
+  "engineer i",
+  "sde",
+  "developer",
+];
 
 const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "GitLab", priority: 1, atsType: "greenhouse", atsSlug: "gitlab", careersUrl: "https://about.gitlab.com/jobs/all-jobs/", remoteIndiaConfidence: "high" },
@@ -17,7 +62,12 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Freshworks", priority: 1, atsType: "greenhouse", atsSlug: "freshworks", careersUrl: "https://www.freshworks.com/company/careers/", remoteIndiaConfidence: "high" },
   { name: "Postman", priority: 1, atsType: "greenhouse", atsSlug: "postman", careersUrl: "https://www.postman.com/company/careers/", remoteIndiaConfidence: "high" },
   { name: "HackerRank", priority: 1, atsType: "greenhouse", atsSlug: "hackerrank", careersUrl: "https://www.hackerrank.com/careers", remoteIndiaConfidence: "high" },
+  { name: "NielsenIQ", priority: 1, atsType: "smartrecruiters", atsSlug: "NielsenIQ", careersUrl: "https://nielseniq.com/global/en/careers/careers-in-india/", remoteIndiaConfidence: "medium" },
+  { name: "Redwood Software", priority: 3, atsType: "greenhouse", atsSlug: "redwoodsoftware", careersUrl: "https://www.redwood.com/careers/", remoteIndiaConfidence: "medium" },
+  { name: "Skylo", priority: 1, atsType: "ashby", atsSlug: "skylo", careersUrl: "https://www.skylo.tech/careers", remoteIndiaConfidence: "medium" },
+  { name: "Ontic", priority: 3, atsType: "ashby", atsSlug: "Ontic", careersUrl: "https://ontic.co/company/careers/", remoteIndiaConfidence: "medium" },
   { name: "Mindtickle", priority: 1, atsType: "lever", atsSlug: "mindtickle", careersUrl: "https://www.mindtickle.com/careers/", remoteIndiaConfidence: "medium" },
+  { name: "Netomi", priority: 2, atsType: "lever", atsSlug: "netomi", careersUrl: "https://www.netomi.com/careers", remoteIndiaConfidence: "high" },
   { name: "Zuddl", priority: 1, atsType: "greenhouse", atsSlug: "zuddl", careersUrl: "https://www.zuddl.com/careers", remoteIndiaConfidence: "high" },
   { name: "MongoDB", priority: 1, atsType: "greenhouse", atsSlug: "mongodb", careersUrl: "https://www.mongodb.com/careers/jobs", remoteIndiaConfidence: "medium" },
   { name: "Elastic", priority: 1, atsType: "greenhouse", atsSlug: "elastic", careersUrl: "https://www.elastic.co/careers", remoteIndiaConfidence: "medium" },
@@ -33,6 +83,10 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Avalara", priority: 2, atsType: "greenhouse", atsSlug: "avalara", careersUrl: "https://www.avalara.com/us/en/about/careers.html", remoteIndiaConfidence: "medium" },
   { name: "Rubrik", priority: 2, atsType: "greenhouse", atsSlug: "rubrik", careersUrl: "https://www.rubrik.com/company/careers", remoteIndiaConfidence: "medium" },
   { name: "CrowdStrike", priority: 2, atsType: "workday", atsSlug: "crowdstrike.wd5.myworkdayjobs.com|crowdstrike|crowdstrikecareers", careersUrl: "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers", remoteIndiaConfidence: "medium" },
+  { name: "Light & Wonder", priority: 2, atsType: "workday", atsSlug: "lnw.wd5.myworkdayjobs.com|lnw|LightWonderExternalCareers", careersUrl: "https://lnw.wd5.myworkdayjobs.com/LightWonderExternalCareers", remoteIndiaConfidence: "medium" },
+  { name: "Maersk", priority: 2, atsType: "workday", atsSlug: "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual", careersUrl: "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual", remoteIndiaConfidence: "medium" },
+  { name: "Vertiv Group", priority: 2, atsType: "oracle_cloud", atsSlug: "egup.fa.us2.oraclecloud.com|CX", careersUrl: "https://www.vertiv.com/en-in/about/career-center/", remoteIndiaConfidence: "medium" },
+  { name: "Ecolab", priority: 2, atsType: "workday", atsSlug: "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external", careersUrl: "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External", remoteIndiaConfidence: "medium" },
   { name: "Salesforce", priority: 2, atsType: "greenhouse", atsSlug: "salesforce", careersUrl: "https://careers.salesforce.com/", remoteIndiaConfidence: "medium" },
   { name: "Nutanix", priority: 2, atsType: "greenhouse", atsSlug: "nutanix", careersUrl: "https://www.nutanix.com/company/careers", remoteIndiaConfidence: "medium" },
   { name: "Zoom", priority: 2, atsType: "greenhouse", atsSlug: "zoom", careersUrl: "https://careers.zoom.us/", remoteIndiaConfidence: "medium" },
@@ -78,6 +132,7 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "GoKwik", priority: 3, atsType: "keka", atsSlug: "gokwik.keka.com|19d678f6-8b79-4532-a5f0-d57b593a822e|default", careersUrl: "https://www.gokwik.co/careers", remoteIndiaConfidence: "high" },
   { name: "Teachmint", priority: 3, atsType: "keka", atsSlug: "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default", careersUrl: "https://www.teachmint.com/careers/", remoteIndiaConfidence: "medium" },
   { name: "Nanonets", priority: 3, atsType: "greenhouse", atsSlug: "nanonets", careersUrl: "https://nanonets.com/careers", remoteIndiaConfidence: "medium" },
+  { name: "66degrees", priority: 3, atsType: "greenhouse", atsSlug: "66degrees", careersUrl: "https://www.66degrees.com/careers", remoteIndiaConfidence: "medium" },
   { name: "CloudSEK", priority: 3, atsType: "greenhouse", atsSlug: "cloudsek", careersUrl: "https://www.cloudsek.com/careers", remoteIndiaConfidence: "high" },
   { name: "Jupiter", priority: 3, atsType: "keka", atsSlug: "jupiter.keka.com|b5279857-cf81-4dde-a215-fc48957ee2b5|default", careersUrl: "https://jupiter.money/careers/", remoteIndiaConfidence: "medium" },
   { name: "Supabase", priority: 3, atsType: "ashby", atsSlug: "supabase", careersUrl: "https://supabase.com/careers", remoteIndiaConfidence: "unverified" },
@@ -119,6 +174,34 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Uniphore", priority: 3, atsType: "workday", atsSlug: "uniphore.wd503.myworkdayjobs.com|uniphore|Uniphore", careersUrl: "https://uniphore.wd503.myworkdayjobs.com/Uniphore", remoteIndiaConfidence: "unverified" },
   { name: "Locus", priority: 3, atsType: "freshteam", atsSlug: "locus", careersUrl: "https://locus.freshteam.com/jobs", remoteIndiaConfidence: "medium" },
   { name: "Ninjacart", priority: 3, atsType: "freshteam", atsSlug: "ninjacart", careersUrl: "https://ninjacart.freshteam.com/jobs", remoteIndiaConfidence: "medium" },
+  { name: "Veeva Systems", priority: 2, atsType: "lever", atsSlug: "veeva", careersUrl: "https://careers.veeva.com/", remoteIndiaConfidence: "medium" },
+  { name: "Kobie", priority: 2, atsType: "lever", atsSlug: "kobie", careersUrl: "https://kobie.com/culture/", remoteIndiaConfidence: "medium" },
+  { name: "Comprinno", priority: 2, atsType: "keka", atsSlug: "comprinno.keka.com", careersUrl: "https://comprinno.net/careers/", remoteIndiaConfidence: "medium" },
+  { name: "Skyflow", priority: 2, atsType: "ashby", atsSlug: "skyflow", careersUrl: "https://www.skyflow.com/careers", remoteIndiaConfidence: "high" },
+  { name: "CertifID", priority: 2, atsType: "lever", atsSlug: "certifid", careersUrl: "https://www.certifid.com/company/careers", remoteIndiaConfidence: "high" },
+  { name: "LiveKit", priority: 2, atsType: "ashby", atsSlug: "livekit", careersUrl: "https://livekit.com/careers", remoteIndiaConfidence: "medium" },
+  { name: "Zeta", priority: 2, atsType: "lever", atsSlug: "zeta", careersUrl: "https://www.zeta.tech/in/careers/work-with-us", remoteIndiaConfidence: "medium" },
+  { name: "Headout", priority: 1, atsType: "greenhouse", atsSlug: "headoutlinkedin", careersUrl: "https://www.headout.com/careers/", remoteIndiaConfidence: "medium" },
+  { name: "Karat", priority: 2, atsType: "greenhouse", atsSlug: "karat", careersUrl: "https://karat.com/careers/", remoteIndiaConfidence: "medium" },
+  { name: "Precision Medicine Group", priority: 2, atsType: "greenhouse", atsSlug: "precisionmedicinegroup", careersUrl: "https://careers.precisiongroupcompanies.com/", remoteIndiaConfidence: "medium" },
+  { name: "MariaDB", priority: 2, atsType: "greenhouse", atsSlug: "mariadbplc", careersUrl: "https://mariadb.com/about-us/careers/", remoteIndiaConfidence: "medium" },
+  { name: "AlphaSense", priority: 2, atsType: "greenhouse", atsSlug: "alphasense", careersUrl: "https://www.alpha-sense.com/careers/", remoteIndiaConfidence: "medium" },
+  { name: "Bugcrowd", priority: 3, atsType: "greenhouse", atsSlug: "bugcrowd", careersUrl: "https://www.bugcrowd.com/careers/", remoteIndiaConfidence: "medium" },
+  { name: "Veza", priority: 2, atsType: "greenhouse", atsSlug: "veza", careersUrl: "https://veza.com/company/careers/", remoteIndiaConfidence: "high" },
+  { name: "CertifyOS", priority: 3, atsType: "ashby", atsSlug: "certifyos", careersUrl: "https://www.certifyos.com/company/careers", remoteIndiaConfidence: "medium" },
+  { name: "Harvey", priority: 3, atsType: "ashby", atsSlug: "harvey", careersUrl: "https://www.harvey.ai/careers", remoteIndiaConfidence: "medium" },
+  { name: "NETGEAR", priority: 3, atsType: "ashby", atsSlug: "netgear", careersUrl: "https://www.netgear.com/about/careers/", remoteIndiaConfidence: "medium" },
+  { name: "d-Matrix", priority: 3, atsType: "ashby", atsSlug: "d-Matrix", careersUrl: "https://www.d-matrix.ai/careers/", remoteIndiaConfidence: "medium" },
+  { name: "Reo.Dev", priority: 3, atsType: "ashby", atsSlug: "reo-dev", careersUrl: "https://www.reo.dev/careers", remoteIndiaConfidence: "medium" },
+  { name: "FUTO", priority: 3, atsType: "lever", atsSlug: "futo-org", careersUrl: "https://careers.futo.tech/", remoteIndiaConfidence: "unverified" },
+  { name: "Juniper Square", priority: 3, atsType: "ashby", atsSlug: "junipersquare", careersUrl: "https://www.junipersquare.com/careers/", remoteIndiaConfidence: "unverified" },
+  { name: "Drivetrain", priority: 1, atsType: "lever", atsSlug: "drivetrain", careersUrl: "https://www.drivetrain.ai/careers", remoteIndiaConfidence: "high" },
+  { name: "Lucidworks", priority: 1, atsType: "lever", atsSlug: "lucidworks", careersUrl: "https://lucidworks.com/company/careers", remoteIndiaConfidence: "medium" },
+  { name: "Inflection.io", priority: 1, atsType: "ashby", atsSlug: "inflectionio", careersUrl: "https://www.inflection.io/careers", remoteIndiaConfidence: "high" },
+  { name: "Kantiv", priority: 2, atsType: "ashby", atsSlug: "kantiv", careersUrl: "https://www.kantiv.com/careers", remoteIndiaConfidence: "high" },
+  { name: "Socure", priority: 2, atsType: "ashby", atsSlug: "socure", careersUrl: "https://www.socure.com/company/careers", remoteIndiaConfidence: "medium" },
+  { name: "SupplyHouse.com", priority: 2, atsType: "greenhouse", atsSlug: "supplyhouse", careersUrl: "https://www.supplyhouse.com/careers", remoteIndiaConfidence: "medium" },
+  { name: "Blueberry Digital Labs", priority: 3, atsType: "smartrecruiters", atsSlug: "blueberrydigitallabs", careersUrl: "https://careers.smartrecruiters.com/BlueberryLabsPrivateLimited", remoteIndiaConfidence: "medium" },
 ];
 
 const COMPANY_REGISTRY_DECISIONS = {
@@ -137,6 +220,8 @@ const COMPANY_REGISTRY_DECISIONS = {
   HackerRank: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Cloudflare: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Mindtickle: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Netomi: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Ontic: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Sophos: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Razorpay: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Druva: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
@@ -155,8 +240,13 @@ const COMPANY_REGISTRY_DECISIONS = {
   Mercury: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Ramp: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Paytm: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  "Redwood Software": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   BrowserStack: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   CrowdStrike: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  "Light & Wonder": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Maersk: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "Vertiv Group": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Ecolab: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Notion: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   "Hevo Data": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Almabase: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
@@ -170,7 +260,7 @@ const COMPANY_REGISTRY_DECISIONS = {
   Locus: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Ninjacart: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   "Attentive.ai": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
-  "Scrut Automation": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  "Scrut Automation": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Signzy: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   "Loop Health": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   "Open Financial Technologies": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
@@ -180,10 +270,41 @@ const COMPANY_REGISTRY_DECISIONS = {
   Teachmint: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   CloudSEK: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Nanonets: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  "66degrees": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Jupiter: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   ClickHouse: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Point72: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Canonical: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  NielsenIQ: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Skylo: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "Veeva Systems": { status: "watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Kobie: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Comprinno: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Skyflow: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  CertifID: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  LiveKit: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Zeta: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Headout: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Karat: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "Precision Medicine Group": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  MariaDB: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  AlphaSense: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Bugcrowd: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Veza: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  CertifyOS: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Harvey: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  NETGEAR: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  "d-Matrix": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  "Reo.Dev": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  FUTO: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  "Juniper Square": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Drivetrain: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Lucidworks: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  "Inflection.io": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Kantiv: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Socure: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  "SupplyHouse.com": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  "Blueberry Digital Labs": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Dropbox: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
   Weave: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
 };
@@ -193,31 +314,47 @@ const STARTUP_RADAR_COMPANY_NAMES = new Set([
   "Apna",
   "Attentive.ai",
   "Baseten",
+  "Blueberry Digital Labs",
   "BrowserStack",
   "ClickHouse",
   "CloudSEK",
+  "CertifID",
+  "CertifyOS",
   "Docker",
+  "Drivetrain",
+  "d-Matrix",
+  "FUTO",
   "Glance",
   "GoKwik",
   "Grafana Labs",
+  "Headout",
   "Hevo Data",
+  "Inflection.io",
   "Jupiter",
+  "Kantiv",
   "LangChain",
   "Loop Health",
   "Locus",
+  "LiveKit",
+  "Lucidworks",
   "Nanonets",
+  "Netomi",
   "Netlify",
+  "Ontic",
   "Ninjacart",
   "Notion",
   "Oyster",
   "Pinecone",
+  "Reo.Dev",
   "Regrello",
   "Render",
   "Sarvam AI",
   "Sentry",
   "Signzy",
   "SigNoz",
+  "Skylo",
   "Scrut Automation",
+  "Socure",
   "Open Financial Technologies",
   "Sourcegraph",
   "Supabase",
@@ -329,11 +466,14 @@ const LOCATION_REJECT_TERMS = [
   "united kingdom only",
   "europe only",
   "remote europe",
+  "remote romania",
+  "romania",
+  "cluj",
+  "cluj napoca",
   "australia only",
   "must be authorized to work in the us",
   "requires us work authorization",
   "us citizen",
-  "hybrid -",
 ];
 
 const LOCATION_ALLOW_TERMS = [
@@ -361,9 +501,9 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchWithTimeout(url, options = {}) {
+async function fetchWithTimeout(url, options = {}, timeoutMs = RADAR_FETCH_TIMEOUT) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), RADAR_FETCH_TIMEOUT);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     return await fetch(url, {
@@ -425,9 +565,106 @@ function normalizeGreenhouseJob(company, job) {
     company_india_hiring: company.indiaHiring,
     company_remote_policy: company.remotePolicy,
     india_hiring_verified: company.indiaHiring === "verified",
-    description: safeText(job.content, 1800),
-    posted: job.updated_at ? job.updated_at.slice(0, 10) : "",
+    description: safeText(job.content, 8000),
+    // Board-list `updated_at` changes when a company edits a job. Only the
+    // individual job record's `first_published` is a trustworthy posted date.
+    posted: job.first_published ? job.first_published.slice(0, 10) : "",
   };
+}
+
+const INDIA_LOCATION_PATTERN = /\b(?:india|bangalore|bengaluru|hyderabad|pune|mumbai|delhi|new delhi|noida|gurgaon|gurugram|chennai|ahmedabad|kochi|kolkata)\b/i;
+const OPEN_REMOTE_PATTERN = /\b(?:remote|worldwide|global|anywhere|work from home|wfh)\b/i;
+const FOREIGN_REMOTE_PATTERN = /\b(?:united states|\bu\.?s\.?a?\b|canada|united kingdom|\bu\.?k\.?\b|europe|emea|australia|new zealand|latin america|latam)\b/i;
+
+function greenhouseDetailPriority(company, job) {
+  const normalized = normalizeGreenhouseJob(company, job);
+  const title = normalizeTerm(normalized.title);
+  const location = normalizeTerm(normalized.location);
+  const text = normalizeTerm(`${normalized.title} ${normalized.location} ${normalized.description}`);
+  const hasRoleTitle = hasAny(title, RADAR_ROLE_TERMS);
+  const hasRoleText = hasRoleTitle || hasAny(text, RADAR_ROLE_TERMS);
+  const unknownOrGenericLocation =
+    !location ||
+    location === "n/a" ||
+    location === "n a" ||
+    location === "remote" ||
+    location === "multiple locations" ||
+    /\b\d+\s+locations?\b/i.test(location);
+
+  if (!hasRoleText) return null;
+  if (hasAny(title, REJECT_TERMS)) return null;
+  if (hasAny(text, LOCATION_REJECT_TERMS)) return null;
+
+  if (INDIA_LOCATION_PATTERN.test(text)) return 0;
+
+  if (
+    company.remotePolicy === "india_or_global_ok" &&
+    OPEN_REMOTE_PATTERN.test(text) &&
+    !FOREIGN_REMOTE_PATTERN.test(text)
+  ) {
+    return 1;
+  }
+
+  if (
+    company.indiaHiring === "verified" &&
+    hasRoleTitle &&
+    unknownOrGenericLocation &&
+    !FOREIGN_REMOTE_PATTERN.test(text)
+  ) {
+    return 2;
+  }
+
+  return null;
+}
+
+async function mapWithConcurrency(items, concurrency, iteratee) {
+  const results = [];
+  let cursor = 0;
+
+  async function worker() {
+    while (cursor < items.length) {
+      const index = cursor;
+      cursor += 1;
+      results[index] = await iteratee(items[index]);
+    }
+  }
+
+  await Promise.all(
+    Array.from({ length: Math.min(Math.max(1, concurrency), items.length) }, worker),
+  );
+  return results;
+}
+
+async function fetchGreenhouseJobDetail(company, job) {
+  const url = `https://boards-api.greenhouse.io/v1/boards/${company.atsSlug}/jobs/${job.id}`;
+  const res = await fetchWithTimeout(url);
+  if (!res.ok) return null;
+  return readJson(res, `ProductCompanyRadar ${company.name} job ${job.id}`);
+}
+
+async function fetchGreenhouseJobs(company) {
+  const url =
+    `https://boards-api.greenhouse.io/v1/boards/${company.atsSlug}/jobs` +
+    (GREENHOUSE_LIST_WITH_CONTENT ? "?content=true" : "");
+  const res = await fetchWithTimeout(url);
+  if (!res.ok) return [];
+
+  const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
+  const selected = (data.jobs || [])
+    .map((job) => ({ job, priority: greenhouseDetailPriority(company, job) }))
+    .filter((item) => item.priority !== null)
+    .sort((a, b) => a.priority - b.priority)
+    .slice(0, GREENHOUSE_DETAIL_LIMIT);
+
+  const details = await mapWithConcurrency(
+    selected,
+    GREENHOUSE_DETAIL_CONCURRENCY,
+    async ({ job }) => fetchGreenhouseJobDetail(company, job),
+  );
+
+  // A failed detail request is intentionally omitted. Falling back to
+  // `updated_at` would turn an old edited job into a false fresh job.
+  return details.filter(Boolean).map((job) => normalizeGreenhouseJob(company, job));
 }
 
 function normalizeAshbyJob(company, job) {
@@ -440,6 +677,11 @@ function normalizeAshbyJob(company, job) {
     job.location,
     ...(Array.isArray(job.secondaryLocations) ? job.secondaryLocations : []),
   ].filter(Boolean);
+  const workplaceType = safeText(job.workplaceType || "");
+  const hasWorkplaceType = locations.some(
+    (location) => normalizeTerm(location) === normalizeTerm(workplaceType),
+  );
+  if (workplaceType && !hasWorkplaceType) locations.push(workplaceType);
 
   return {
     id: `radar-ashby-${company.atsSlug}-${job.id}`,
@@ -533,7 +775,7 @@ function normalizeSmartRecruitersJob(company, job) {
     company: company.name,
     location: safeText(location || "Remote"),
     salary: "",
-    url: job.ref || job.applyUrl || company.careersUrl,
+    url: job.postingUrl || job.applyUrl || job.ref || company.careersUrl,
     source: "ProductCompanyRadar",
     company_registry_status: company.registryStatus,
     company_india_hiring: company.indiaHiring,
@@ -541,6 +783,33 @@ function normalizeSmartRecruitersJob(company, job) {
     india_hiring_verified: company.indiaHiring === "verified",
     description: safeText(job.jobAd?.sections?.jobDescription?.text || job.department?.label || "", 1800),
     posted: (job.releasedDate || job.createdOn || "").slice(0, 10),
+  };
+}
+
+function isSmartRecruitersDetailCandidate(job = {}) {
+  const location = normalizeTerm(
+    [job.location?.city, job.location?.region, job.location?.country].filter(Boolean).join(" "),
+  );
+
+  return hasAny(location, LOCATION_ALLOW_TERMS);
+}
+
+async function fetchSmartRecruitersPostingDetail(company, job) {
+  const postingId = job.id || job.uuid;
+  if (!postingId) return job;
+
+  const url = job.ref ||
+    `https://api.smartrecruiters.com/v1/companies/${company.atsSlug}/postings/${postingId}`;
+  const response = await fetchWithTimeout(url);
+  if (!response.ok) return job;
+
+  const detail = await readJson(response, `ProductCompanyRadar ${company.name}`);
+  return {
+    ...job,
+    ...detail,
+    location: detail.location || job.location,
+    releasedDate: detail.releasedDate || job.releasedDate,
+    ref: detail.ref || job.ref,
   };
 }
 
@@ -976,36 +1245,390 @@ function normalizeWorkdayJob(company, job) {
   const board = parseWorkdayBoard(company.atsSlug);
   const origin = board ? `https://${board.host}` : company.careersUrl;
   const externalPath = safeText(job.externalPath);
-  const jobId = job.bulletFields?.[0] || externalPath || job.title;
+  const jobId = job.jobReqId || job.bulletFields?.[0] || externalPath || job.title;
+  const location = safeText(job.location || job.locationsText || "Remote");
 
   return {
     id: `radar-workday-${board?.tenant || company.name}-${jobId}`,
     title: safeText(job.title),
     company: company.name,
-    location: safeText(job.locationsText || "Remote"),
+    location,
     salary: "",
-    url: externalPath ? `${origin}${externalPath}` : company.careersUrl,
+    url: job.externalUrl || (externalPath ? `${origin}${externalPath}` : company.careersUrl),
     source: "ProductCompanyRadar",
     company_registry_status: company.registryStatus,
     company_india_hiring: company.indiaHiring,
     company_remote_policy: company.remotePolicy,
     india_hiring_verified: company.indiaHiring === "verified",
-    description: safeText([job.title, job.locationsText, job.postedOn].filter(Boolean).join(" - "), 1800),
-    posted: safeText(job.postedOn),
+    description: safeText(
+      [job.jobDescription, job.description, job.title, location, job.postedOn]
+        .filter(Boolean)
+        .join(" - "),
+      8000,
+    ),
+    posted: safeText(job.postedOn || job.posted || job.startDate),
   };
 }
 
+function workdayDetailPriority(company, job = {}) {
+  const normalized = normalizeWorkdayJob(company, job);
+  const title = normalizeTerm(normalized.title);
+  const text = normalizeTerm(`${normalized.title} ${normalized.location} ${normalized.description}`);
+
+  if (!hasAny(title, RADAR_ROLE_TERMS) && !hasAny(text, RADAR_ROLE_TERMS)) return null;
+  if (hasAny(title, REJECT_TERMS)) return null;
+
+  if (INDIA_LOCATION_PATTERN.test(text)) return 0;
+
+  if (
+    company.remotePolicy === "india_or_global_ok" &&
+    OPEN_REMOTE_PATTERN.test(text) &&
+    !FOREIGN_REMOTE_PATTERN.test(text)
+  ) {
+    return 1;
+  }
+
+  if (company.indiaHiring === "verified" && /\b\d+\s+locations?\b/i.test(normalized.location)) {
+    return 2;
+  }
+
+  return null;
+}
+
+async function fetchWorkdayJobDetail(company, board, job) {
+  const externalPath = safeText(job.externalPath);
+  if (!externalPath) return job;
+
+  try {
+    const url = `https://${board.host}/wday/cxs/${board.tenant}/${board.site}${externalPath}`;
+    const res = await fetchWithTimeout(
+      url,
+      {
+        headers: { Accept: "application/json" },
+      },
+      WORKDAY_DETAIL_TIMEOUT,
+    );
+    if (!res.ok) return job;
+
+    const data = await readJson(res, `ProductCompanyRadar ${company.name} Workday detail`);
+    const info = data?.jobPostingInfo;
+    if (!info) return job;
+
+    return {
+      ...job,
+      title: info.title || job.title,
+      jobDescription: info.jobDescription || job.jobDescription,
+      location: info.location || job.location,
+      locationsText: info.location || info.locationsText || job.locationsText,
+      postedOn: info.postedOn || info.posted || job.postedOn,
+      posted: info.posted || job.posted,
+      startDate: info.startDate || job.startDate,
+      jobReqId: info.jobReqId || job.jobReqId,
+      externalUrl: info.externalUrl || job.externalUrl,
+    };
+  } catch (_) {
+    return job;
+  }
+}
+
+function parseOracleCloudBoard(atsSlug = "") {
+  const raw = safeText(atsSlug);
+  if (!raw) return null;
+
+  if (raw.includes("|")) {
+    const [host, siteNumber = "CX"] = raw.split("|").map((part) => part.trim()).filter(Boolean);
+    if (host) {
+      return {
+        host: host.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+        siteNumber,
+      };
+    }
+  }
+
+  try {
+    const url = new URL(raw.startsWith("http") ? raw : `https://${raw}`);
+    if (!url.host.endsWith(".oraclecloud.com")) return null;
+    const siteNumber =
+      url.pathname.match(/\/sites\/([^/\s?#]+)/i)?.[1] ||
+      url.search.match(/siteNumber=([^,&]+)/i)?.[1] ||
+      "CX";
+    return {
+      host: url.host,
+      siteNumber: decodeURIComponent(siteNumber),
+    };
+  } catch (_) {
+    return null;
+  }
+}
+
+function formatOracleCloudLocation(job = {}) {
+  const locations = [
+    job.PrimaryLocation,
+    job.WorkLocation,
+    job.WorkLocationName,
+    job.PrimaryLocationCountry === "IN" && !safeText(job.PrimaryLocation).includes("India")
+      ? "India"
+      : "",
+    job.WorkplaceType,
+  ]
+    .map((value) => safeText(value))
+    .filter(Boolean);
+  return [...new Set(locations)].join(", ") || "Remote";
+}
+
+function normalizeOracleCloudJob(company, job) {
+  const board = parseOracleCloudBoard(company.atsSlug);
+  const host = board?.host || company.name;
+  const siteNumber = board?.siteNumber || "CX";
+  const jobId = safeText(job.Id || job.RequisitionId || job.Title);
+  const origin = board ? `https://${board.host}` : company.careersUrl;
+  const description = [
+    job.ShortDescriptionStr,
+    job.ExternalResponsibilitiesStr,
+    job.ExternalQualificationsStr,
+    job.JobFamily ? `Job family: ${job.JobFamily}` : "",
+    job.JobFunction ? `Job function: ${job.JobFunction}` : "",
+    job.WorkerType ? `Worker type: ${job.WorkerType}` : "",
+    job.JobSchedule ? `Schedule: ${job.JobSchedule}` : "",
+    job.Department ? `Department: ${job.Department}` : "",
+    job.Organization ? `Organization: ${job.Organization}` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return {
+    id: `radar-oracle-cloud-${host}-${jobId}`,
+    title: safeText(job.Title),
+    company: company.name,
+    location: formatOracleCloudLocation(job),
+    salary: "",
+    url: jobId
+      ? `${origin}/hcmUI/CandidateExperience/en/sites/${siteNumber}/job/${jobId}`
+      : company.careersUrl,
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText(description, 1800),
+    posted: safeText(job.PostedDate || job.PostingStartDate || "").slice(0, 10),
+  };
+}
+
+async function fetchWorkdaySearch(company, board, searchText) {
+  try {
+    const url = `https://${board.host}/wday/cxs/${board.tenant}/${board.site}/jobs`;
+    const res = await fetchWithTimeout(
+      url,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          limit: WORKDAY_SEARCH_LIMIT,
+          offset: 0,
+          searchText,
+        }),
+      },
+      WORKDAY_SEARCH_TIMEOUT,
+    );
+    if (!res.ok) return [];
+    const data = await readJson(
+      res,
+      `ProductCompanyRadar ${company.name} Workday search ${searchText || "all"}`,
+    );
+    return Array.isArray(data?.jobPostings) ? data.jobPostings : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+async function fetchWorkdayJobs(company) {
+  const board = parseWorkdayBoard(company.atsSlug);
+  if (!board) return [];
+
+  const jobMap = new Map();
+  const searchedTerms = [...new Set(WORKDAY_SEARCH_TERMS.map((term) => safeText(term)))];
+
+  const searchResults = await mapWithConcurrency(
+    searchedTerms,
+    WORKDAY_SEARCH_CONCURRENCY,
+    async (searchText) => ({
+      searchText,
+      jobs: await fetchWorkdaySearch(company, board, searchText),
+    }),
+  );
+
+  for (const result of searchResults) {
+    const jobs = result.jobs || [];
+    for (const job of jobs) {
+      const key =
+        safeText(job.externalPath) ||
+        safeText(job.id) ||
+        safeText(`${job.title}-${job.locationsText}-${job.postedOn}`);
+      if (key && !jobMap.has(key)) {
+        jobMap.set(key, job);
+      }
+    }
+  }
+
+  const jobs = [...jobMap.values()];
+  const selected = jobs
+    .map((job) => ({ job, priority: workdayDetailPriority(company, job) }))
+    .filter((item) => item.priority !== null)
+    .sort((left, right) => left.priority - right.priority)
+    .slice(0, WORKDAY_DETAIL_LIMIT);
+  const selectedKeys = new Set(
+    selected.map(({ job }) => safeText(job.externalPath) || safeText(job.id) || safeText(job.title)),
+  );
+  const detailJobs = await mapWithConcurrency(
+    selected,
+    WORKDAY_DETAIL_CONCURRENCY,
+    async ({ job }) => fetchWorkdayJobDetail(company, board, job),
+  );
+  const detailsByKey = new Map(
+    detailJobs.map((job) => [
+      safeText(job.externalPath) || safeText(job.id) || safeText(job.title),
+      job,
+    ]),
+  );
+
+  return jobs.map((job) => {
+    const key = safeText(job.externalPath) || safeText(job.id) || safeText(job.title);
+    if (selectedKeys.has(key) && detailsByKey.has(key)) {
+      return normalizeWorkdayJob(company, detailsByKey.get(key));
+    }
+    return normalizeWorkdayJob(company, job);
+  });
+}
+
+async function fetchOracleCloudSearch(company, board, searchText) {
+  const finder = `findReqs;siteNumber=${encodeURIComponent(board.siteNumber)},keyword=${encodeURIComponent(searchText)}`;
+  const url =
+    `https://${board.host}/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions` +
+    `?onlyData=true&expand=requisitionList&limit=${ORACLE_CLOUD_SEARCH_LIMIT}&finder=${finder}`;
+  const res = await fetchWithTimeout(url, {
+    headers: { Accept: "application/json" },
+  });
+  if (!res.ok) return [];
+  const data = await readJson(
+    res,
+    `ProductCompanyRadar ${company.name} Oracle Cloud search ${searchText}`,
+  );
+  return (data?.items || []).flatMap((item) =>
+    Array.isArray(item?.requisitionList) ? item.requisitionList : [],
+  );
+}
+
+async function fetchOracleCloudJobs(company) {
+  const board = parseOracleCloudBoard(company.atsSlug || company.careersUrl);
+  if (!board) return [];
+
+  const jobMap = new Map();
+  const searchedTerms = [...new Set(ORACLE_CLOUD_SEARCH_TERMS.map((term) => safeText(term)))];
+
+  const searchResults = await Promise.allSettled(
+    searchedTerms.map(async (searchText) => ({
+      searchText,
+      jobs: await fetchOracleCloudSearch(company, board, searchText),
+    })),
+  );
+
+  for (const result of searchResults) {
+    if (result.status === "rejected") {
+      console.warn(`ProductCompanyRadar ${company.name} Oracle Cloud search failed: ${result.reason.message}`);
+      continue;
+    }
+
+    const jobs = result.value.jobs || [];
+    for (const job of jobs) {
+      const key =
+        safeText(job.Id) ||
+        safeText(job.RequisitionId) ||
+        safeText(`${job.Title}-${job.PrimaryLocation}-${job.PostedDate}`);
+      if (key && !jobMap.has(key)) {
+        jobMap.set(key, job);
+      }
+    }
+  }
+
+  return [...jobMap.values()].map((job) => normalizeOracleCloudJob(company, job));
+}
+
+function normalizeOfficialJsonLdJob(company, job) {
+  return {
+    id: `radar-official-jsonld-${stableJobId(company, job)}`,
+    title: safeText(job.title),
+    company: company.name,
+    location: safeText(job.location || "Remote"),
+    salary: "",
+    url: job.url || company.careersUrl,
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText(
+      [
+        job.description,
+        job.employmentType ? `Employment type: ${job.employmentType}` : "",
+      ]
+        .filter(Boolean)
+        .join(" "),
+      2400,
+    ),
+    posted: safeText(job.datePosted).slice(0, 10),
+  };
+}
+
+async function readOfficialJsonLdPage(company, url, allowPageUrlFallback = false) {
+  const res = await fetchWithTimeout(url, {
+    headers: { Accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8" },
+  });
+  if (!res.ok) return { jobs: [], links: [] };
+
+  const html = await res.text();
+  return {
+    jobs: extractJobPostings(html, res.url || url, company, { allowPageUrlFallback }),
+    links: extractOfficialJobLinks(html, res.url || url, company, OFFICIAL_JSONLD_DETAIL_LIMIT),
+  };
+}
+
+async function fetchOfficialJsonLdJobs(company) {
+  const indexUrl = company.careersUrl || company.atsSlug;
+  if (!indexUrl) return [];
+
+  const index = await readOfficialJsonLdPage(company, indexUrl);
+  const configuredDetails = Array.isArray(company.officialJobUrls) ? company.officialJobUrls : [];
+  const detailUrls = [...new Set([...configuredDetails, ...index.links])]
+    .slice(0, OFFICIAL_JSONLD_DETAIL_LIMIT);
+  const detailPages = await Promise.all(
+    detailUrls.map((url) => readOfficialJsonLdPage(company, url, true)),
+  );
+  const jobsByUrl = new Map();
+
+  for (const job of [...index.jobs, ...detailPages.flatMap((page) => page.jobs)]) {
+    if (!job.url || !isFreshJobPosting(job, CONFIG.PREVIEW_MAX_JOB_AGE_DAYS * 24)) continue;
+    jobsByUrl.set(job.url, job);
+  }
+
+  return [...jobsByUrl.values()].map((job) => normalizeOfficialJsonLdJob(company, job));
+}
+
 async function fetchCompanyJobs(company) {
-  if (!company.atsSlug || company.atsType === "unknown" || company.atsType === "custom") {
+  if (
+    (!company.atsSlug && company.atsType !== "official_jsonld") ||
+    company.atsType === "unknown" ||
+    company.atsType === "custom"
+  ) {
     return [];
   }
 
+  if (company.atsType === "official_jsonld") {
+    return fetchOfficialJsonLdJobs(company);
+  }
+
   if (company.atsType === "greenhouse") {
-    const url = `https://boards-api.greenhouse.io/v1/boards/${company.atsSlug}/jobs?content=true`;
-    const res = await fetchWithTimeout(url);
-    if (!res.ok) return [];
-    const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
-    return (data.jobs || []).map((job) => normalizeGreenhouseJob(company, job));
+    return fetchGreenhouseJobs(company);
   }
 
   if (company.atsType === "ashby") {
@@ -1056,7 +1679,20 @@ async function fetchCompanyJobs(company) {
     if (!res.ok) return [];
     const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
     const postings = Array.isArray(data) ? data : data.content || data.postings || [];
-    return postings.map((job) => normalizeSmartRecruitersJob(company, job));
+    const eligibleDetails = postings
+      .filter(isSmartRecruitersDetailCandidate)
+      .slice(0, SMARTRECRUITERS_DETAIL_LIMIT);
+    const detailedPostings = await Promise.all(
+      eligibleDetails.map((job) => fetchSmartRecruitersPostingDetail(company, job)),
+    );
+    const detailsById = new Map(
+      detailedPostings.map((job) => [String(job.id || job.uuid), job]),
+    );
+
+    const enrichedPostings = postings.map((job) =>
+      detailsById.get(String(job.id || job.uuid)) || job,
+    );
+    return enrichedPostings.map((job) => normalizeSmartRecruitersJob(company, job));
   }
 
   if (company.atsType === "personio") {
@@ -1137,24 +1773,28 @@ async function fetchCompanyJobs(company) {
   }
 
   if (company.atsType === "workday") {
-    const board = parseWorkdayBoard(company.atsSlug);
-    if (!board) return [];
-    const url = `https://${board.host}/wday/cxs/${board.tenant}/${board.site}/jobs`;
-    const res = await fetchWithTimeout(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        limit: 20,
-        offset: 0,
-        searchText: "",
-      }),
-    });
-    if (!res.ok) return [];
-    const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
-    return (data.jobPostings || []).map((job) => normalizeWorkdayJob(company, job));
+    return fetchWorkdayJobs(company);
+  }
+
+  if (company.atsType === "oracle_cloud") {
+    return fetchOracleCloudJobs(company);
   }
 
   return [];
+}
+
+async function fetchCompanyJobsWithinTimeout(company, timeoutMs) {
+  let timeoutId;
+  try {
+    return await Promise.race([
+      fetchCompanyJobs(company),
+      new Promise((resolve) => {
+        timeoutId = setTimeout(() => resolve(null), timeoutMs);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 async function fetchProductCompanyJobs(options = {}) {
@@ -1176,24 +1816,39 @@ async function fetchProductCompanyJobs(options = {}) {
       ? eligibleCompanies.slice(companyOffset)
       : eligibleCompanies.slice(companyOffset, companyOffset + companyLimit);
   const jobs = [];
-  let activeCompaniesCount = 0;
-
-  for (const company of companies) {
+  const concurrency = Number(options.concurrency || process.env.RADAR_COMPANY_CONCURRENCY || RADAR_COMPANY_CONCURRENCY);
+  const companyTimeoutMs = Number(
+    options.companyTimeoutMs || process.env.RADAR_COMPANY_TIMEOUT_MS || RADAR_COMPANY_TIMEOUT_MS,
+  );
+  const results = await mapWithConcurrency(companies, concurrency, async (company) => {
     try {
-      const companyJobs = await fetchCompanyJobs(company);
+      const companyJobs = await fetchCompanyJobsWithinTimeout(company, companyTimeoutMs);
+      if (!Array.isArray(companyJobs)) {
+        console.error(`ProductCompanyRadar ${company.name} timed out after ${companyTimeoutMs}ms`);
+        return { active: false, jobs: [] };
+      }
       const filtered = companyJobs.filter(isRadarCandidate);
 
-      if (companyJobs.length) activeCompaniesCount += 1;
-      jobs.push(...filtered);
+      return {
+        active: companyJobs.length > 0,
+        jobs: filtered,
+      };
     } catch (err) {
       console.error(`ProductCompanyRadar ${company.name} failed:`, err.message);
+      return { active: false, jobs: [] };
+    } finally {
+      await sleep(200);
     }
+  });
 
-    await sleep(200);
+  let activeCompaniesCount = 0;
+  for (const result of results) {
+    if (result.active) activeCompaniesCount += 1;
+    jobs.push(...result.jobs);
   }
 
   console.log(
-    `ProductCompanyRadar: ${jobs.length} jobs from ${activeCompaniesCount}/${companies.length} companies (offset=${companyOffset}, total=${eligibleCompanies.length})`,
+    `ProductCompanyRadar: ${jobs.length} jobs from ${activeCompaniesCount}/${companies.length} companies (offset=${companyOffset}, total=${eligibleCompanies.length}, concurrency=${concurrency})`,
   );
 
   return jobs;
@@ -1206,6 +1861,10 @@ module.exports = {
   fetchCompanyJobs,
   fetchProductCompanyJobs,
   isApprovedRegistryCompany,
+  normalizeGreenhouseJob,
+  normalizeAshbyJob,
+  normalizeOracleCloudJob,
+  greenhouseDetailPriority,
   isRadarCandidate,
   isStartupRadarCompany,
 };

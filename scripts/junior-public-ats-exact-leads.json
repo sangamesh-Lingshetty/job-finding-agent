@@ -86,5 +86,21 @@
     "careersUrl": "https://www.confluent.io/careers/",
     "discoveryEvidence": "Confluent's official careers site is the ownership proof to verify against its public Ashby board. Public Ashby roles explicitly state Remote India; live timestamps and eligibility must still pass before any promotion.",
     "priority": 1
+  },
+  {
+    "name": "Zeta",
+    "atsType": "lever",
+    "atsSlug": "zeta",
+    "careersUrl": "https://www.zeta.tech/in/careers/work-with-us",
+    "discoveryEvidence": "Zeta's official India careers page lists its live opportunities. Its public Lever board currently has a fresh Bangalore Intern role, which must remain explicitly India onsite unless the source location states otherwise.",
+    "priority": 1
+  },
+  {
+    "name": "NielsenIQ",
+    "atsType": "smartrecruiters",
+    "atsSlug": "NielsenIQ",
+    "careersUrl": "https://nielseniq.com/global/en/careers/careers-in-india/",
+    "discoveryEvidence": "NielsenIQ's official India careers page directs candidates to current India openings. Its public SmartRecruiters board currently exposes newly posted Pune Software Engineer roles with Angular, TypeScript, Node.js, REST APIs, Python, and FastAPI.",
+    "priority": 1
   }
 ]

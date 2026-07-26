@@ -143,6 +143,13 @@ function isLikelySameCompany(companyName, candidate) {
   if (slug && (slug.includes(company) || company.includes(slug))) return true;
   if (evidence && evidence.includes(company)) return true;
   if (candidate.source === "lead-final-url") return true;
+  if (
+    candidate.atsType === "oracle_cloud" &&
+    /oraclecloud\.com/i.test(candidate.evidence || "") &&
+    candidate.source !== "slug-guess"
+  ) {
+    return true;
+  }
   return false;
 }
 
@@ -188,6 +195,8 @@ function detectAtsFromText(text = "", source = "html") {
     { atsType: "keka_embed", regex: /https?:\/\/([^/\s"']+\.keka\.com)\/careers\/api\/embedjobs\/js\/([a-f0-9-]+)/gi },
     { atsType: "keka", regex: /https?:\/\/([^/\s"']+\.keka\.com)\/careers(?:[/?#][^"'\s<>]*)?/gi },
     { atsType: "workday", regex: /https?:\/\/([^/\s"']*myworkdayjobs\.com)\/([^/\s"'?#]+)/gi },
+    { atsType: "oracle_cloud", regex: /https?:\/\/([^/\s"']+\.oraclecloud\.com)\/hcmUI\/CandidateExperience\/[^/\s"']+\/sites\/([^/\s"'?#]+)/gi },
+    { atsType: "oracle_cloud", regex: /https?:\/\/([^/\s"']+\.oraclecloud\.com)\/hcmRestApi\/resources\/[^"'\s<>]+?siteNumber(?:=|%3D)([^,&"'\s<>%]+)/gi },
   ];
 
   for (const pattern of patterns) {
@@ -207,6 +216,10 @@ function detectAtsFromText(text = "", source = "html") {
         );
       } else if (pattern.atsType === "freshteam") {
         addCandidate(candidates, "freshteam", decodeURIComponent(match[1]), match[0], source);
+      } else if (pattern.atsType === "oracle_cloud") {
+        const host = decodeURIComponent(match[1]).replace(/^https?:\/\//, "");
+        const siteNumber = decodeURIComponent(match[2] || "CX");
+        addCandidate(candidates, "oracle_cloud", `${host}|${siteNumber}`, match[0], source);
       } else {
         addCandidate(candidates, pattern.atsType, decodeURIComponent(match[1]), match[0], source);
       }
@@ -710,4 +723,6 @@ async function main() {
 main().catch((err) => {
   console.error(err);
   process.exit(1);
+}).then(() => {
+  process.exit(0);
 });

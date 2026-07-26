@@ -49,6 +49,53 @@ The ProductCompanyRadar can fetch these company ATS types when a verified compan
 - SmartRecruiters
 - Freshteam
 - Personio
+- Oracle Cloud Candidate Experience
+- Official company `JobPosting` JSON-LD, when the company-owned careers page
+  exposes a real posted timestamp and direct official job URL
+
+## 2026-07-17 Supply Expansion Rule
+
+The ProductCompanyRadar was expanded with exact ATS boards from evidence-backed
+India/global-India hiring leads, not generic job-board feeds.
+
+Promoted live `keep_watch` sources from this sprint:
+
+- Kobie
+- Comprinno
+- Skyflow
+- LiveKit
+- Zeta
+- Karat
+- Precision Medicine Group
+- MariaDB
+- AlphaSense
+
+Kept as watch-only, not live delivery, because they were either noisy, empty,
+or not yet strong enough today:
+
+- Veeva Systems
+- CertifID
+- Veza
+- Bugcrowd
+- CertifyOS
+- Harvey
+- NETGEAR
+- d-Matrix
+- Reo.Dev
+- FUTO
+- Juniper Square
+
+Read-only validation result for the promoted batch:
+
+- 151 direct ATS jobs returned
+- 139 radar-candidate jobs returned
+- 89 strict India-valid jobs returned
+- 1 clear Software Engineer 0-4 match returned today
+
+This is useful for broader India-valid/senior/general supply, but it does not
+solve the junior 0-4 bottleneck by itself. Future source expansion must keep
+targeting companies that repeatedly produce fresh associate, SDE I/II, junior,
+implementation, support, SDR/BDR, and growth roles.
 
 The cache gate still decides what survives:
 
@@ -95,10 +142,16 @@ must not bypass the same freshness, India eligibility, and experience gates.
 
 The live cache is a fresh-job cache, not an archive.
 
-- Cache writes now keep only `hot`, `fresh`, `recent`, and newly discovered jobs.
-- `older` jobs are not stored as cache-eligible rows.
-- Posted dates older than the fresh window are marked stale, even if the source
-  still returns the job.
+- `Apply Today` means a direct ATS/company role with an explicit posted date no
+  older than 48 hours. It must also pass India eligibility, experience, role,
+  and score checks.
+- `Good Backup` in the preview can show the same trusted job types through 7
+  days old. It never includes unclear-location or stale archive jobs.
+- Telegram has a stricter 4-day ceiling. It sends `Apply Today` roles first,
+  then only direct, India-valid backup roles that still clear the profile gate.
+- Cache writes keep only `hot`, `fresh`, `recent` (2-7 days), and newly
+  discovered jobs. Jobs older than 7 days are marked stale even if the source
+  still returns them.
 - Preview and Telegram should rank true 0-4 evidence above generic open-level
   roles for 0-4 users.
 - Senior ladder signals such as `L4`, `P4`, `IC4`, `L5`, `P5`, `IC5`, staff,
@@ -106,6 +159,11 @@ The live cache is a fresh-job cache, not an archive.
 - Level-two/early-mid titles such as Software Engineer II, SDE II, L2/L3, P2/P3,
   IC2/IC3, and Applied Scientist II can remain eligible for 0-4 when no senior
   requirement is present.
+
+Source monitoring and live-job eligibility are separate on purpose. A company
+with an official, exact ATS board and documented India 0-4 hiring history may
+enter `keep_watch` so the next opening is detected. It does not count as fresh
+junior proof, and its older roles still cannot enter cache, preview, or Telegram.
 
 ## 2026-07-12 Junior Supply Sprint
 
@@ -153,6 +211,21 @@ Canonical promotion proof:
 
 Do not promote companies from the junior lead queue unless direct careers/ATS
 verification proves fresh India-valid 0-4/open-level jobs.
+
+## 2026-07-17 Junior Monitoring Batch
+
+Two exact company boards were added to `keep_watch` after source verification:
+
+- Netomi: public Lever board `netomi`; active Remote India SDE I/backend/full-
+  stack history, including documented 1-3 and 2-3 YOE requirements.
+- Ontic: official India careers page and public Ashby board `Ontic`; documented
+  0-2 engineering hiring in Pune/Noida.
+- Redwood Software: official careers page links directly to Greenhouse
+  `redwoodsoftware`; documented Associate Software Engineer hiring in Hyderabad.
+
+Neither company had a current 0-4 role inside the fresh window on this audit.
+They are monitors for the next fresh opening only. The cache freshness, India
+eligibility, and seniority gates remain unchanged.
 
 ## Junior Supply Factory
 
@@ -1800,3 +1873,1848 @@ Decision: no company was promoted from this batch. This is correct. The next
 batch targets only official public ATS boards that can prove a newly posted
 Remote India role; stale, onsite, restricted-country, or ownership-unverified
 jobs never enter live delivery.
+
+## 2026-07-15 Hirebase Discovery Proof: Rejected As A Live Source
+
+Hirebase was tested only through its documented free first-page search API. It
+was never added to the live cache or Telegram pipeline.
+
+The report queried Remote India engineering, AI/ML, and sales/marketing lanes:
+
+- 30 raw results returned.
+- 22 were stale or had no usable timestamp under the 48-hour product rule.
+- 2 were known aggregators (Jobgether).
+- 5 were not direct supported ATS evidence.
+- 1 apparent fresh Ashby lead was a staffing/recruiting intermediary (Hire
+  Hangar), not the direct hiring company, and was rejected.
+- Final official-careers verification queue: 0.
+
+The report-only script `scripts/audit-hirebase-discovery.js` now rejects stale
+rows, aggregators, recruiting agencies, non-direct ATS links, non-India remote
+rows, and Workday tenant/company identity mismatches. Its output is
+`reports/hirebase-remote-india-discovery-audit.json`.
+
+Decision: do not integrate Hirebase into the live product and do not request an
+API key or paid plan. It can remain an optional future company-lead discovery
+tool, but direct official ATS verification remains the only supply path that
+earns user trust.
+
+## 2026-07-15 Radar Supply Gate: Baseline Before Company Growth
+
+The claim that NextOffer has "only 26 companies" is not accurate enough to
+drive an engineering decision. The repository currently contains a 110-company
+watchlist, while 38 companies have earned `keep_watch` live-radar status. The
+gap is proof, not a missing list of names.
+
+New report-only tools:
+
+- `scripts/audit-remote-india-radar-candidates.js` checks an existing candidate
+  against all source gates: official careers-page ownership, exact public ATS,
+  strict `india_remote_verified` or `global_india_eligible` location, and the
+  48-hour freshness rule. It never writes cache rows, changes registry status,
+  or sends Telegram messages.
+- `scripts/discover-public-ats-from-careers.js` scans an existing unknown-ATS
+  candidate's official careers page for a public ATS link. A discovery is only
+  a lead. It still needs the promotion audit before a source can enter live
+  delivery. Generic Greenhouse embed scripts are explicitly ignored.
+
+Live 48-hour baseline (`reports/remote-india-radar-live-baseline.json`):
+
+- 38 approved boards were checked.
+- 25 fresh strict-Remote-India roles were present across seven companies.
+- Four were early-career or open-level according to the existing experience
+  classifier: three at Twilio and one at BrowserStack.
+- Fresh roles came from Twilio (14), Zscaler (3), BrowserStack (2), GitLab (2),
+  Airbnb (2), Canonical (1), and ClickHouse (1).
+
+Candidate verification result:
+
+- The first 20 existing `candidate` / `watch` boards yielded zero promotion
+  candidates. Fifteen had broken or unproven Greenhouse board details; Jupiter,
+  Locus, Ninjacart, and Open Financial Technologies had public boards but no
+  current strict Remote India roles.
+- A focused second batch of 20 India/startup/global candidates also yielded
+  zero promotion candidates. Some had live direct boards, but none had a fresh
+  strict Remote India role in this audit window.
+- The 14 India-product companies with no configured ATS were checked through
+  their official careers pages. No supported public ATS board was exposed.
+  CleverTap exposes Darwinbox only; Darwinbox remains discovery-only until a
+  stable public job payload is proven.
+
+Decision:
+
+- No company was promoted and no live source was added from these batches.
+  That is correct behavior, not a failed cache or filtering problem.
+- Do not grow the live list to 260 by adding names. A source counts only after
+  it demonstrably increases fresh strict-Remote-India output, with priority on
+  0-4/open-level roles.
+- The next company lead must arrive with an official career URL and an exact
+  public ATS board, then pass this same report-only gate. Generic remote APIs,
+  unsupported ATS pages, stale jobs, and country-restricted remote roles stay
+  out of live delivery.
+
+## 2026-07-15 Junior Supply Unlock: SmartRecruiters And NielsenIQ
+
+SmartRecruiters is now a verified direct-ATS lane, not a generic job board.
+Its public Posting API provides a board listing and a public posting-detail
+endpoint. NextOffer now fetches the detail only for India-relevant postings,
+so experience, stack, direct-apply URL, and freshness are read from the actual
+ATS job description rather than inferred from a title.
+
+NielsenIQ promotion proof (`reports/junior-public-ats-nielseniq-verification.json`):
+
+- NielsenIQ's official India careers page exposes the company SmartRecruiters
+  board. Official ownership check: passed.
+- The live board returned 100 current ATS postings, with 11 India-valid roles.
+- Eight India roles were fresh under the 48-hour rule. Three fresh engineering
+  roles are 0-4/open-level matches for the existing profile rules.
+- The fresh engineering roles are Pune onsite and are labeled
+  `india_onsite_verified`. They are never presented as Remote India.
+- For a 0-4 Full Stack profile with Node.js, TypeScript, React, APIs, and
+  JavaScript, the three fresh software roles scored 100, 100, and 88. Senior
+  and non-engineering roles were rejected by the same matching rules.
+
+Live registry decision:
+
+- NielsenIQ is now `keep_watch` with `indiaHiring: verified` and an
+  `india_only_until_verified` remote policy. It is a Product Company Radar
+  source, not a Startup Radar source and not a remote-only claim.
+- The source supplies direct SmartRecruiters job URLs. It does not deliver
+  copied job-board rows or API search results.
+
+Related checks:
+
+- Altisource has official SmartRecruiters ownership and a 2-3 year Bengaluru
+  full-stack role, but its source timestamp is May 2026. It remains out because
+  freshness failed.
+- Zeta has a fresh Bangalore internship on a public Lever board, but its
+  official careers page does not expose that exact board and the title is too
+  generic to call it an engineering match. It remains a non-live lead.
+
+Next source work stays focused: find official SmartRecruiters, Keka, Freshteam,
+Workday, Greenhouse, Ashby, or Lever boards that produce fresh India roles,
+then promote one verified source at a time. The success metric is additional
+fresh matched jobs, never a larger unverified company list.
+
+## 2026-07-15 Exact Junior Lead Recheck
+
+The complete report-only recheck (`reports/junior-public-ats-exact-leads-latest.json`)
+covered all 13 evidence-backed junior leads after the SmartRecruiters work:
+
+- One promotion candidate: NielsenIQ. It is already promoted through the proof
+  above.
+- Five sources remain watch-only because they have junior history but no fresh
+  junior India role in this audit window: Comprinno, Kobie, Ontic, Skyflow, and
+  Netomi.
+- Two have India jobs that are not junior-fit, two have no India result, and
+  three have a current board or ownership failure.
+
+Decision: no second source was promoted merely to increase a count. Future
+work must discover new official boards that can add fresh 0-4 India jobs, while
+the watch-only sources continue to be rechecked by the normal radar.
+
+## 2026-07-16 Product Radar Evidence Scorecard
+
+Company count is no longer treated as proof of supply. The new read-only
+`scripts/audit-product-radar-performance.js` checks the previous 14 days of
+`ProductCompanyRadar` cache history and groups evidence by company.
+
+For each company it records:
+
+- Direct ATS jobs first observed in the window.
+- Jobs first seen in the past 48 hours and seven days.
+- Jobs that were fresh when NextOffer first found them.
+- 0-4/open-level matches by Software, Backend, Full Stack, Frontend, and
+  Sales/Growth profile.
+- Remote, hybrid, and onsite supply separately, so onsite volume cannot be
+  passed off as Remote India supply.
+
+It returns a review recommendation only:
+
+- `keep_producing`: at least two fresh 0-4 matches in the evidence window.
+- `watch_producing`: one fresh 0-4 match.
+- `watch_no_fresh_0_4_in_window`: no junior output after a full observation
+  window.
+- `insufficient_history`: not enough time has elapsed to judge the source.
+
+The scorecard never modifies cache rows, live registry status, ranking, or
+Telegram. GitHub Actions now runs it after each agent run and preserves the
+result as a 30-day workflow artifact. Analytics failure is non-blocking: job
+delivery continues, while the workflow makes the missing evidence visible.
+
+## 2026-07-16 Official Careers JSON-LD Radar
+
+Some companies publish individual job pages on their own careers domain instead
+of using a public ATS board. NextOffer now has a narrow direct-source adapter
+for those pages. This is not a generic web scraper and it is not a new live
+job board.
+
+The adapter accepts a job only when all of these are true:
+
+1. It is parsed from Schema.org `JobPosting` JSON-LD on the approved official
+   company domain.
+2. It has a direct official application/job URL on that company domain. External
+   job-board URLs are rejected.
+3. It has a real `datePosted`, is within the same 48-hour freshness rule, and
+   is not expired according to `validThrough` when that field is present.
+4. It then passes the existing deterministic India location, role, and
+   freshness cache gates before it can reach preview or Telegram.
+
+Experience is not decided by this adapter. The existing profile filters still
+apply after ingestion: 0-4 users reject verified senior requirements, while
+4+ and senior users can receive valid senior roles. This keeps one trusted
+source pipeline for both audiences without weakening either gate.
+
+Report-only command:
+
+```powershell
+npm run jsonld:audit
+```
+
+It reads `data/company-seeds/official-jsonld-candidates.json` and writes
+`reports/official-jsonld-radar-audit.json`. It never writes the cache, changes
+registry status, or sends Telegram messages.
+
+First batch result on 2026-07-16:
+
+- Audited 10 existing India/product/global-remote company leads: CleverTap,
+  PhonePe, CRED, Zepto, Sprinto, Multiplier, Yellow.ai, Observe.AI, MoEngage,
+  and Cashfree Payments.
+- Fresh official JSON-LD jobs found: `0`.
+- Junior 0-4 matches: `0`.
+- Senior 4+ matches: `0`.
+- Live promotions: `0`.
+
+Decision: retain the adapter and use it only for future official-careers leads
+that prove the complete chain. Do not promote these ten companies from a
+company name or a static careers page. The next source batch must still find
+exact official job pages or public ATS boards with fresh India-valid evidence.
+
+## 2026-07-16 Global India Exact-ATS Batch
+
+Global remote boards remain discovery-only. The batch used their role/location
+signals to find exact public company boards, then audited those boards directly.
+No role from a remote board was sent or cached by that discovery step.
+
+Freshness correction for Greenhouse:
+
+- Greenhouse board-list `updated_at` can change when an employer edits an old
+  opening. It is not treated as a posted date.
+- ProductCompanyRadar now requests the individual Greenhouse job record for
+  India and genuinely open-remote candidates and uses `first_published` only.
+- If the individual record cannot be fetched, the job is omitted rather than
+  being falsely marked fresh from `updated_at`.
+- This applies to both 0-4 and senior users. Experience matching happens only
+  after real freshness is established.
+
+Report-only audit input:
+
+```powershell
+$env:JUNIOR_ATS_HUNT_EXACT_FILE='data/company-seeds/global-india-exact-ats-candidates.json'
+node scripts\hunt-junior-public-ats.js
+```
+
+Audit decision:
+
+- Promoted: `66degrees`.
+  - Official careers page references its Greenhouse board.
+  - 18 direct India engineering/AI jobs were verified.
+  - Fresh proof: `QA Engineer (Databricks)`, Bengaluru, published 2026-07-15.
+  - It is correctly labelled `India onsite`, not remote.
+  - It is a `keep_watch` source with `india_only_until_verified`, so an
+    unproven global-remote claim can never be inferred from the company.
+- Not promoted: Karat, Precision Medicine Group, MariaDB, CertifID, Confluent,
+  Bugcrowd, Veza, AlphaSense, and SupplyHouse.com. They were stale, lacked
+  official-ATS ownership proof, had no matching role lane, or had no current
+  direct jobs. They remain audit evidence, not user supply.
+
+This is the promotion rule for global companies: exact official careers proof,
+direct ATS proof, real first-published freshness, and an India-valid job. All
+four are required before cache or Telegram delivery.
+
+## 2026-07-16 India Exact-ATS Batch 3
+
+This report-only batch checked six public Ashby boards discovered from official
+company career pages. Generic search results were not used as user jobs.
+
+- Promoted: `Skylo`.
+  - Skylo's official careers page exposes its exact public Ashby board.
+  - The board has 12 India-valid jobs and four real fresh roles dated July 15-16.
+  - The fresh examples are senior QA and network reliability work in Bengaluru.
+    They are suitable only for matching senior profiles, never used as proof of
+    0-4 supply.
+  - Ashby source normalization now preserves `workplaceType`. Skylo's job data
+    says `Hybrid`, so the product labels these as `Hybrid India`, never Remote
+    India or Onsite India.
+  - Skylo is `keep_watch`, `indiaHiring: verified`, and
+    `india_only_until_verified`. It has not proven a Remote India policy.
+
+- Not promoted: CertifyOS, Harvey, NETGEAR, d-Matrix, and Reo.Dev.
+  - They were stale, lacked a confirmed official-careers-to-board connection,
+    or did not produce a matching fresh lane. Reo.Dev's fresh DevOps role was
+    not promoted because its official careers page does not expose the exact
+    Ashby board.
+
+The report remains at `reports/india-exact-ats-batch-3-audit.json`. This batch
+adds one real senior/hybrid source without weakening freshness, location truth,
+or the junior gate.
+
+## 2026-07-16 Decision Queue Alignment
+
+Preview and Telegram now use one shared, deterministic decision queue. This is
+not a new source or a cache-rule change: the live cache remains limited to
+fresh jobs (at most 48 hours old or newly discovered in the same window).
+
+The user-facing lanes are deliberately small:
+
+- **Apply Today:** maximum five direct-company jobs, score at least 80, exact
+  role family, verified India/global-open remote eligibility, eligible or
+  open-level experience, and a strong Apply Window. A company can contribute
+  at most two jobs.
+- **Good Backup:** maximum five still-fresh, direct-company jobs that are
+  valid but adjacent in role or India hybrid/onsite. They are visibly labelled
+  as backup and are never sent as perfect matches.
+- **Agent Report:** when fewer than three jobs clear Apply Today, the preview
+  shows the real rejection counts for freshness, location, role, experience,
+  and low signal. A short queue is therefore evidence of a strict decision,
+  not a silent empty result.
+
+Telegram now sends Apply Today only, using the same queue and the same
+two-jobs-per-company cap. It does not send a recurring "no jobs" alert every
+scheduled scan; no-message is better than alert spam. The website preview is
+where the explanatory report lives.
+
+This change deliberately does **not** add 3-7 day-old roles as backup filler
+and does **not** lower any India location gate. Freshness and direct-source
+truth remain more important than making the list look large.
+
+## 2026-07-17 Delivery Proof Sprint
+
+The next bottleneck is not another public job feed. The evidence scorecard had
+only 27 fresh 0-4 matches across all tracked profiles in its 14-day window, so
+NextOffer must not claim a guaranteed 5-10 perfect jobs per user per day.
+
+The product promise remains: send a small number of new direct-company jobs
+when they genuinely clear the user's gates. It is worth paying for only after
+we can prove that promise for a narrow cohort, starting with India-based 0-4
+Backend and Full Stack engineers.
+
+Two correctness changes support this proof sprint:
+
+1. The new-user Telegram first-run path now uses the same shared **Apply
+   Today** queue as scheduled delivery. It is capped at five, direct ATS only,
+   exact role only, remote India/global-open only, and two jobs per company.
+   A signup can no longer receive a broader legacy batch that disagrees with
+   preview or normal Telegram delivery.
+2. The existing agent now writes a run-local delivery report after each
+   scheduled scan. It reuses the queue and sent-job checks already performed
+   for real delivery, so it does not add another database crawl. The report
+   records fresh direct supply, source yield, source-posted-to-first-seen
+   latency, new Apply Today/Good Backup counts per active user, and jobs
+   blocked because that user already received them. It writes
+   `reports/delivery-quality-latest.json` without changing cache rows, users,
+   sent jobs, registry status, or Telegram.
+
+The GitHub workflow preserves the report for 30 days after every agent run.
+For seven consecutive days, review the report and actual Applied/Skip feedback
+before adding another company batch. The source-expansion decision must be
+based on additional **new Apply Today** jobs for target users, not raw board
+volume. Wellfound and other generic job boards remain discovery-only unless a
+supported partnership/feed and direct ATS verification are available.
+
+## 2026-07-17 Free Daily Digest and Future Pro Alerts
+
+Free is a single daily decision run at **08:30 IST**. It refreshes the strict
+direct-company cache, removes stale or duplicate jobs, and sends each active
+user up to five new **Apply Today** matches. It is a daily shortlist, not a
+promise that every user will receive a message every day.
+
+The two-hour scanner is not active for Free users. It is reserved for a future
+Pro mode: poll approved direct ATS boards every two hours, deduplicate against
+the cache and sent-job history, then alert a user only when a new job clears
+the same strict Apply Today gate. Pro will sell speed, never extra noisy jobs.
+
+## 2026-07-19 Codex Product Build: Radar Scout Command
+
+The product now has one master report-only command for the source growth loop:
+
+```powershell
+npm run radar:scout
+```
+
+This command implements the product architecture:
+
+```text
+Scout -> Verify -> Promote -> Measure
+```
+
+What it does:
+
+1. Measures the current approved ProductCompanyRadar supply for the target
+   profile: `Software Engineer`, `0-4 years`, `India / Remote`.
+2. Verifies a bounded batch of non-approved but exact/direct ATS candidates
+   from the existing ProductCompanyRadar watch/candidate entries and exact ATS
+   seed files.
+3. Fetches direct ATS jobs only. It does not treat Wellfound, YC, Adzuna,
+   Internshala, or any external search/API row as trusted delivery.
+4. Runs the same preview decision queue used by the product, including senior
+   rejection, India eligibility, 20-day preview lanes, and early-career fit.
+5. Writes durable reports:
+
+```text
+reports/radar-scout/latest.json
+reports/radar-scout/latest.md
+reports/radar-scout/passed.json
+reports/radar-scout/failed.json
+reports/radar-scout/promotion-candidates.json
+```
+
+Promotion rule:
+
+- `passed.json` means the company produced at least one live preview-qualified
+  0-4 Software Engineer match from a supported direct ATS.
+- `promotion-candidates.json` is a review queue, not an automatic registry
+  edit.
+- A company still enters `ProductCompanyRadar` only through an intentional code
+  change after reviewing the direct ATS proof.
+- `failed.json` must not be deleted. It is the repair backlog: dead ATS, stale
+  boards, no India roles, no 0-4 matches, or wrong-role supply.
+
+Useful bounded runs:
+
+```powershell
+# Default bounded scout
+npm run radar:scout
+
+# Check only specific companies or boards
+$env:RADAR_SCOUT_TARGETS="Light & Wonder,Confluent,Drivetrain"; npm run radar:scout
+
+# Increase/decrease verification batch size
+$env:RADAR_SCOUT_VERIFY_LIMIT="50"; npm run radar:scout
+```
+
+Decision metric:
+
+The source-growth decision is no longer "how many companies are in the file".
+It is:
+
+```text
+How many additional preview-qualified 0-4 India Software Engineer jobs did a
+verified direct source add?
+```
+
+This is the clean path to improve main job listings without polluting the
+premium radar. Discovery APIs and startup lists can create leads, but only this
+proof loop can promote supply.
+
+## 2026-07-19 Codex Product Build: Best Jobs Shortlist
+
+The agent now has a separate command for the actual best jobs list:
+
+```powershell
+npm run radar:shortlist
+```
+
+This is different from `radar:scout`:
+
+- `radar:scout` answers which companies should be promoted or repaired.
+- `radar:shortlist` answers what the user should see right now.
+
+What `radar:shortlist` does:
+
+1. Fetches live jobs from approved ProductCompanyRadar companies only.
+2. Applies the same strict 0-4, senior-rejection, India eligibility, freshness,
+   and role-fit gates used by preview.
+3. Builds user-facing lanes:
+   - `Apply Today`
+   - `Good Backup`
+   - `Explore Older`
+   - `Verified India Web Backup`
+4. Keeps direct product-company jobs as the premium list.
+5. Keeps verified web/API-discovered jobs in a separate backup lane until the
+   company earns direct ATS promotion.
+6. Writes:
+
+```text
+reports/product-jobs-shortlist-latest.json
+reports/product-jobs-shortlist-latest.md
+```
+
+This is the command to use when asking:
+
+```text
+What are the strongest correct jobs my agent can show for a 0-4 India Software
+Engineer right now?
+```
+
+The brutal product rule remains unchanged: if the direct list is short, the
+answer is not to hide it with bad jobs. The answer is to show the direct list,
+show verified backup separately, and use `radar:scout` plus `failed.json` to
+grow the verified company supply.
+
+## 2026-07-19 Codex Product Build: Company Diversity And Source Bridge
+
+Two product-quality fixes now protect the 0-4 Software Engineer preview from
+looking large but repetitive.
+
+Decision queue diversity:
+
+- The shared preview/Telegram decision queue now hides repeated same-company
+  role variants before filling the list.
+- Generic early-career families such as Associate Software Engineer, Software
+  Engineer I, and SDE I collapse to one visible role per company.
+- Truly different specialized roles remain eligible. For example, Backend
+  Engineer - Payments and Backend Engineer - Platform can both show when they
+  clear the normal company cap.
+- The preview API and shortlist report expose `hiddenByCompany`, so the agent
+  can explain when supply exists but is hidden to avoid one-company overload.
+
+Verified web to radar bridge:
+
+```powershell
+npm run radar:web-candidates
+```
+
+This command reads `reports/verified-web-direct-ats-verification.json` and
+writes:
+
+```text
+data/company-seeds/verified-web-direct-ats-candidates.json
+```
+
+It only carries companies with working direct ATS proof into the scout candidate
+pool. It does not promote them, write cache rows, or send user jobs.
+
+`radar:scout` now reads this candidate file together with the existing exact
+ATS seed files. The source-income loop is therefore:
+
+```text
+Verified India Web backup -> direct ATS verification -> radar candidate file
+-> radar:scout -> manual ProductCompanyRadar promotion only after fresh 0-4
+India proof.
+```
+
+Current bridge result:
+
+- Discovered direct ATS repair candidates from latest verification report: `1`
+- Added scout candidate: Blueberry Digital Labs on SmartRecruiters
+- Promotion decision today: not promoted. Its direct board works, but the
+  direct jobs are stale; it remains a repair/watch candidate, not premium
+  supply.
+
+This is the correct growth shape: external/web sources increase candidate
+income, but ProductCompanyRadar stays clean and premium.
+
+## 2026-07-19 Codex Product Build: Safer 0-4 Unlock
+
+The live preview/scout review showed that count alone is not the product
+quality target. Some suggested "0-4 fixes" would have increased volume by
+letting sales, manager, staff, or US-remote roles leak into the Software
+Engineer lane. That is rejected.
+
+What changed:
+
+- Preview freshness is now `20` days, but only the `Explore Older` lane expands.
+  Apply Today remains 0-2 days and Good Backup remains 0-7 days.
+- The 0-4 Software Engineer matcher now recognizes additional India-common
+  junior/open engineering titles: Member of Technical Staff, Engineer 1,
+  Technology Analyst, and Programmer Analyst.
+- Plain Member of Technical Staff is no longer misclassified as senior only
+  because it contains the word "staff". Staff Engineer, Principal, Lead,
+  Architect, Manager, MTS 3, and 5+ YOE signals remain rejected for 0-4 users.
+- Location quality was tightened: `US-Remote`/`NYC ... US-Remote` location
+  labels are rejected for India users instead of being treated as
+  no-restriction remote.
+- Preview copy now says 8-20 days for Explore Older so the product explains the
+  lane honestly.
+
+This is the intended rule: increase qualified count only through safe
+open-level engineering recognition and a clearly separated older lane, never by
+weakening senior rejection or foreign-remote rejection.
+
+Live measurement after the patch:
+
+- `npm test`: `75/75` passing.
+- `npm run radar:scout`: approved measured `54`, candidate promotions `0`,
+  current strict scout preview `5`.
+- `npm run radar:shortlist`: direct product jobs `1242`, strict India direct
+  jobs `960`, direct preview-qualified jobs `9`, verified web backup jobs `85`,
+  total visible shortlist jobs `14`.
+- Newly useful direct older lane example: CrowdStrike Software Developer -
+  Network Automation, India - Bangalore, 16 days old.
+- Removed quality leak: Stripe/Privy `NYC ... US-Remote` is rejected as a
+  restricted location for India users.
+
+Interpretation: this patch improved user-facing quality and count, but it did
+not prove that the large zero-match companies are secretly full of safe junior
+software roles. Many still fail because their current India openings are sales,
+manager, staff, stale, or wrong-role supply. The next growth step must repair
+sources and find fresh junior-producing companies, not relax gates.
+
+## 2026-07-20 Codex Product Build: Radar Source Priority
+
+The next 7-day sprint is source quality, not raw source count.
+
+New command:
+
+```powershell
+npm run radar:source-priority
+```
+
+This command reads the latest shortlist, radar scout, and verified-web promotion
+reports, then writes:
+
+```text
+reports/radar-source-priority-latest.json
+reports/radar-source-priority-latest.md
+```
+
+What it answers:
+
+1. Why raw direct jobs collapse into a small visible list.
+2. How many ProductCompanyRadar entries are actually approved active ATS
+   companies.
+3. Which approved companies already produce correct 0-4 India Software
+   Engineer jobs.
+4. Which approved companies have India jobs but are mostly stale, senior,
+   sales, ops, or wrong-role supply.
+5. Which verified-web backup companies should be converted into direct ATS
+   proof before any ProductCompanyRadar promotion.
+6. Which failed scout candidates are wasting verification capacity because the
+   ATS is dead, empty, stale, or not matching the target profile.
+
+Current registry reality in this checkout:
+
+- `PRODUCT_COMPANY_WATCHLIST` entries: `137`
+- Approved active ATS companies measured by the live shortlist/scout: `54`
+
+So the product growth target is not "make the file bigger." The target is:
+
+```text
+54 approved producers -> 80-100 approved producers that repeatedly create
+fresh 0-4 India Software Engineer matches.
+```
+
+Daily operating order:
+
+1. Run `npm run radar:shortlist`.
+2. Run `npm run radar:scout`.
+3. Run `npm run radar:source-priority`.
+4. Repair dead/high-value candidates first.
+5. Verify direct ATS proof for the top verified-web companies.
+6. Promote only companies that add at least one fresh preview-qualified direct
+   ATS 0-4 India Software Engineer job.
+
+This keeps the premium radar clean while still increasing source income every
+week.
+
+## 2026-07-20 Codex Product Build: Early Career Producer Radar
+
+The fresher product issue is now explicit: a generic product-company radar is
+not enough. Many famous companies produce large India job volume, but the 0-4
+Software Engineer preview still feels bad when most cards are senior,
+intermediate, finance-domain, sales, or vague open-level roles.
+
+New command:
+
+```powershell
+npm run radar:early-career-producers
+```
+
+It writes:
+
+```text
+reports/early-career-producer-radar-latest.json
+reports/early-career-producer-radar-latest.md
+```
+
+This report ranks companies by fresher-producing proof, not raw volume.
+
+Promotion rule for the 0-4 Software Engineer lane:
+
+- Do not promote from job count alone.
+- Promote only after direct ATS proof has a live India/Remote role with a
+  junior, graduate, associate, SDE I, Software Engineer I, Engineer I, or 0-4
+  YOE signal.
+- Keep open-level jobs out of Good Backup for Software Engineer 0-4 unless the
+  title/JD proves early-career fit.
+- A company with many India jobs but mostly senior/sales/finance roles is not
+  fresher supply.
+
+The 7-day source sprint target is:
+
+```text
+54 approved active ATS companies -> 80-100 verified early-career producers
+```
+
+The daily workflow becomes:
+
+1. Run `npm run radar:shortlist` when live fetch is healthy.
+2. Run `npm run radar:scout` for full source measurement.
+3. Run `npm run radar:source-priority`.
+4. Run `npm run radar:early-career-producers`.
+5. Verify the top direct ATS candidates from the producer queue.
+6. Promote only companies that add real fresher supply.
+
+## 2026-07-20 Codex Product Build: Junior Producer Verify
+
+New command:
+
+```powershell
+npm run radar:junior-verify
+```
+
+This command turns the early-career producer queue into direct ATS proof.
+
+Pipeline:
+
+```text
+early-career-producer-radar-latest.json
+-> junior-producer-verification-input.json
+-> junior-producer-direct-ats-verification.json
+-> junior-producer-direct-ats-candidates.json
+-> radar:scout
+```
+
+Default behavior:
+
+- Verifies the top `8` junior-producer leads.
+- Uses the existing deep direct-ATS verifier.
+- Allows ATS slug guesses, but does not promote from guesses automatically.
+- Writes a junior-specific candidate seed file:
+
+```text
+data/company-seeds/junior-producer-direct-ats-candidates.json
+```
+
+`radar:scout` now reads this junior candidate seed file. This means a company
+must still pass the same direct ATS, India eligibility, freshness, and 0-4
+preview gates before it becomes a promotion candidate.
+
+Useful bounded runs:
+
+```powershell
+$env:JUNIOR_PRODUCER_VERIFY_LIMIT="5"; npm run radar:junior-verify
+$env:JUNIOR_PRODUCER_VERIFY_OFFSET="8"; $env:JUNIOR_PRODUCER_VERIFY_LIMIT="8"; npm run radar:junior-verify
+```
+
+This is the main junior-supply growth loop. The product should not add more
+generic companies until this queue is worked through.
+
+## 2026-07-20 Codex Product Build: Oracle Cloud CE Adapter
+
+The junior supply bottleneck exposed another source gap: some high-volume
+company careers sites use Oracle Cloud Candidate Experience, not Greenhouse,
+Ashby, Lever, Workday, Keka, or Freshteam. Those companies were being rejected
+as `reject_no_verified_direct_source` even when a public Oracle Cloud careers
+API was available.
+
+What changed:
+
+- `ProductCompanyRadar` now supports `atsType: "oracle_cloud"` with slugs in
+  this format:
+
+```text
+oracle-host.oraclecloud.com|SITE_NUMBER
+```
+
+- The fetcher reads Oracle's public Candidate Experience requisition search
+  with `expand=requisitionList`, preserving direct title, location, posted date,
+  public apply URL, and description fields.
+- `radar:scout`, `radar:junior-verify`, and the older company ATS verifier can
+  now detect and verify Oracle Cloud CE careers links.
+- Exact Oracle Cloud proof candidates live in:
+
+```text
+data/company-seeds/oracle-cloud-exact-ats-candidates.json
+```
+
+- This does not promote any Oracle company automatically. It only lets the
+  existing Scout -> Verify -> Promote -> Measure loop see real jobs that were
+  previously invisible.
+
+Concrete proof from this build:
+
+- Vertiv's Oracle Cloud CE endpoint returned public requisitions, including a
+  fresh India role titled `Associate Engineer Software` in Pune with a posted
+  date of `2026-07-20`.
+- This is exactly the type of source adapter that can increase fresher supply
+  without relaxing the seniority/location gates.
+- Vertiv Group was promoted to `keep_watch` after the adapter and role cleanup
+  proved a fresh direct 0-4 Software Engineer match. It uses
+  `india_only_until_verified`, so the product may show explicit India office
+  roles but must not label Vertiv as Remote India until the role itself proves
+  that.
+
+Rule:
+
+- Add Oracle Cloud companies only through verified direct careers proof.
+- Promote only when `radar:scout` proves India eligibility, freshness, and
+  0-4 Software Engineer fit.
+
+## 2026-07-21 Codex Product Build: Junior Global Startup Supply Pass
+
+Goal:
+
+- Increase the 0-4 India/Remote Software Engineer supply chain without adding
+  fake volume.
+- Prefer direct company ATS proof over job-board snippets.
+- Reject open-level titles when the JD secretly describes a senior role.
+
+Live discovery/verification run:
+
+```powershell
+$env:JUNIOR_ATS_HUNT_EXACT_FILE="scripts\junior-public-ats-exact-leads.json"; node scripts\hunt-junior-public-ats.js
+npm run global:discover
+$env:JUNIOR_LEADS_INPUT="reports\global-remote-india-leads.json"; node scripts\verify-junior-source-leads.js
+```
+
+What the data showed:
+
+- Netomi still has strong historical `Remote - India` SDE I roles, but no fresh
+  junior match cleared the current freshness window.
+- NielsenIQ had one true fresh 0-4 Software Engineer role after the stricter
+  senior-JD rejection removed a false positive.
+- Generic global job-board discovery found one QA lead, but it failed direct
+  source verification and was not promoted.
+- Emergence has real India-remote junior roles, but the current SDE I and intern
+  software roles are outside the preview freshness window, so it remains watch
+  material rather than immediate production supply.
+- Headout has a direct Greenhouse board with a fresh Bengaluru role:
+  `Software Engineer, Apps`, posted `2026-07-13`, with `6+ months of experience`
+  in the JD. This is valid 0-4 onsite India product supply.
+
+Code changes:
+
+- `jobEngine` now treats months-based requirements like `6+ months of
+  experience` as early-career proof.
+- `jobEngine` now rejects plain/open-level titles for 0-4 users when the JD says
+  the role is a senior/staff/principal/lead individual contributor role.
+- `Headout` was promoted into `ProductCompanyRadar` as `keep_watch` with
+  `india_only_until_verified`, so only explicit India/Remote India role
+  locations can pass.
+
+Rule:
+
+- Do not count a company as junior supply because it has many India jobs.
+- Count it only when a direct role has fresh source timestamp, India/Remote India
+  eligibility, and junior proof from title, explicit YOE, or months-based
+  experience text.
+
+## 2026-07-21 Codex Product Build: Role-First Junior Gold Pipeline
+
+Problem:
+
+- Company-first scouting finds a lot of India jobs, but junior software supply is
+  rare and easy to pollute with senior/open-level roles.
+- For the 0-4 Software Engineer lane, raw company volume is not enough. The
+  product needs exact junior role proof first.
+
+New command:
+
+```powershell
+npm run junior:role-first
+```
+
+Full measurement loop:
+
+```powershell
+npm run junior:role-first-full
+```
+
+Pipeline:
+
+```text
+exact junior/open-level role URLs from reports/manual leads
+-> detect direct ATS/company board
+-> fetch direct company jobs
+-> apply existing radar filters
+-> require preview-active India/Remote India 0-4 match
+-> require hard junior proof
+-> write role-first seed producers
+-> radar:scout measures them
+```
+
+Generated files:
+
+```text
+reports/role-first-junior-gold-pipeline-latest.json
+reports/role-first-junior-gold-pipeline-latest.md
+data/company-seeds/role-first-junior-direct-ats-candidates.json
+```
+
+`radar:scout` now reads:
+
+```text
+data/company-seeds/role-first-junior-direct-ats-candidates.json
+```
+
+Gold rule:
+
+- Start from an exact role URL, not a generic company name.
+- Resolve a direct ATS source such as Ashby, Greenhouse, Lever, SmartRecruiters,
+  Workable, Workday, Oracle Cloud CE, Freshteam, Keka, Personio, or Recruitee.
+- Fetch the company's direct job feed.
+- Promote only when the direct feed contains a preview-active India/Remote India
+  Software Engineer 0-4 match with hard junior proof.
+
+Hard junior proof means at least one of:
+
+- Title proof: `Software Engineer I`, `SDE I`, `Associate Software Engineer`,
+  `Junior Software Engineer`, `Graduate Engineer`, `Trainee`, `Apprentice`,
+  or software/developer internship.
+- JD proof: `0-2 years`, `1-3 years`, `2-4 years`, `3+ years`, or months-based
+  proof such as `6+ months of experience`.
+- Existing `jobEngine` early-career classifier agrees.
+
+Strict rejection:
+
+- Do not promote `Senior`, `Staff`, `Principal`, `Lead`, `Architect`, `Manager`,
+  `Intermediate`, `Mid-Level`, `SDE II`, `SDE III`, or `5+ years` roles into the
+  junior gold seed.
+- Do not promote sales, marketing, customer ops, product manager, data analyst,
+  finance, or plain QA tester roles for the Software Engineer 0-4 lane.
+- Do not use RemoteOK/Remotive/Wellfound rows directly for users. They are only
+  role leads. Direct ATS proof is mandatory before promotion.
+
+Why this matters:
+
+- The old source-growth loop asked, "Which companies might hire juniors?"
+- The new role-first loop asks, "Which exact junior roles exist right now, and
+  which direct company boards produced them?"
+- That is the correct path to a trusted 10-job 0-4 Software Engineer preview:
+  find live junior roles first, then promote only repeat producers.
+
+Live result from the first role-first run:
+
+```text
+Role leads found: 13
+Role leads inspected: 8
+Direct ATS resolved: 8
+Gold role producers: 1
+New seed candidates added: 0
+```
+
+Gold proof:
+
+- `Headout` (`greenhouse:headoutlinkedin`) produced `Software Engineer, Apps`,
+  Bengaluru, posted `2026-07-13`, with hard junior proof from `6+ months of
+  experience`.
+- It did not create a new seed row because Headout is already approved in
+  `ProductCompanyRadar`. That is correct: the role-first pipeline must not
+  duplicate known producers.
+
+Watch/reject proof:
+
+- `Twilio` had `Associate Application Engineer`, Remote India, and hard junior
+  proof, but it did not clear the Software Engineer profile gate.
+- `Notion`, `NielsenIQ`, and `Ontic` had current open-level Software Engineer
+  matches, but no hard junior proof in the direct feed.
+- `Comprinno` and `Netomi` remain stale junior-producer watch items.
+- `Point72` finance-domain Software Engineer roles are blocked from the
+  role-first junior gold lane.
+
+## 2026-07-21 Codex Product Build: Live Product Radar Junior Lead Discovery
+
+Problem:
+
+- Role-first verification was correct, but it was mostly reading stale reports.
+- The product needed a live source-income step that mines the existing
+  `ProductCompanyRadar` direct ATS companies for exact junior role URLs.
+- This must feed the existing role-first verifier, not create a separate
+  disconnected source.
+
+New command:
+
+```powershell
+npm run junior:role-discover
+```
+
+Updated full loop:
+
+```powershell
+npm run junior:role-first-full
+```
+
+The full loop now means:
+
+```text
+ProductCompanyRadar live direct ATS
+-> role-first-junior-role-leads.json
+-> junior:role-first
+-> radar:scout
+```
+
+Generated files:
+
+```text
+reports/role-first-junior-lead-discovery-latest.json
+reports/role-first-junior-lead-discovery-latest.md
+data/company-seeds/role-first-junior-role-leads.json
+```
+
+Live targeted discovery result:
+
+```text
+Companies inspected: 8
+Direct jobs read: 293
+Radar jobs read: 72
+Useful role leads: 8
+Fresh junior gold leads written: 1
+```
+
+Then a slower Vertiv-only retry found another gold lead.
+
+Current role-first input now includes:
+
+- `Headout` - `Software Engineer, Apps`, Bengaluru, posted `2026-07-13`,
+  Greenhouse, hard proof from `6+ months of experience`.
+- `Vertiv Group` - `Associate Engineer Software`, Pune, posted `2026-07-11`,
+  Oracle Cloud CE, hard junior/software proof.
+
+Role-first verification result after this build:
+
+```text
+Role leads found: 14
+Role leads inspected: 8
+Direct ATS resolved: 8
+Gold role producers: 2
+```
+
+Gold producers:
+
+- `Vertiv Group` (`oracle_cloud:egup.fa.us2.oraclecloud.com|CX`)
+  - `Associate Engineer Software`, Pune, posted `2026-07-20`
+  - `Associate Engineer Software`, Pune, posted `2026-07-11`
+  - `Engineer I Software Engineering IX`, Pune, posted `2026-07-08`
+- `Headout` (`greenhouse:headoutlinkedin`)
+  - `Software Engineer, Apps`, Bengaluru, posted `2026-07-13`
+
+Full radar scout after this supply pass:
+
+```text
+Approved companies measured: 56
+Current approved preview qualified: 6
+```
+
+Important product reading:
+
+- This is progress, but still below the 10-job trust target.
+- The correct next action is to keep discovering fresh exact junior role URLs
+  from live direct ProductCompanyRadar companies and targeted startup sources.
+- Do not relax senior/open-level gates to fake the count.
+
+## 2026-07-21 Codex Product Build: Honest Junior Visible Supply Gate
+
+Problem found during live scouting:
+
+- The scout was counting `totalQualified` open-level roles as promotion-ready
+  even when those roles were not actually visible in Apply Today, Good Backup,
+  Explore Older, or Verified Web.
+- This made candidates like Supabase and Reo.Dev look like promotion passes even
+  though their current roles lacked hard early-career proof.
+- CertifyOS also exposed a senior leak: `Staff Application Engineer` was not
+  covered by the staff-plus rejection list.
+- `AMER, Remote` was being treated too generously for India users.
+
+Changes made:
+
+- `junior:role-discover` can now run against approved, watch, or all radar
+  companies through `ROLE_FIRST_DISCOVERY_SCOPE`, while still writing only exact
+  fresh junior gold leads.
+- Software internships are now recognized only when the title is clearly
+  software, for example `Software Engineering Intern`, `Software Engineer
+  Intern`, `Software Developer Intern`, or `SDE Intern`.
+- Non-software internships like visual design internships remain rejected.
+- Staff-plus rejection now covers `Staff Application Engineer`, staff network
+  engineer variants, staff systems, cloud, security, mobile, and infrastructure
+  engineer variants.
+- `AMER`, `AMER Remote`, and related remote-region labels are rejected for India
+  users unless the job has a real India/global eligibility signal.
+- `radar:scout` promotion now uses visible preview-lane supply, not inflated
+  open-level qualified count.
+
+Promotion made:
+
+- `Scrut Automation` moved from `watch` to `keep_watch` after direct Keka proof:
+  - `Software Engineering Intern`
+  - India location
+  - posted `2026-07-17`
+  - direct URL: `https://scrut.keka.com/careers/jobdetails/151702`
+
+Candidates intentionally not promoted after stricter gates:
+
+- `CertifyOS`: blocked because `Staff Application Engineer` is staff-level.
+- `Supabase`: remains watch because current visible match is open-level without
+  hard early-career proof.
+- `Reo.Dev`: remains watch because current Backend Engineer match is open-level
+  without hard early-career proof.
+
+Latest honest full scout:
+
+```text
+Approved companies measured: 57
+Current visible junior preview jobs: 3
+```
+
+Visible direct junior-lane jobs:
+
+- `Associate Engineer Software` - Vertiv Group - Pune, India - posted
+  `2026-07-20`
+- `Software Engineering Intern` - Scrut Automation - India - posted
+  `2026-07-17`
+- `Software Engineer, Apps` - Headout - Bengaluru - posted `2026-07-13`
+
+Product reading:
+
+- The old higher counts were partly inflated by open-level roles that would not
+  actually appear in the junior lanes.
+- The product is now more honest and safer, but supply is still not enough.
+- Next move: discover more exact junior role URLs from India startup-heavy
+  sources, then promote only companies that produce visible junior-lane jobs.
+
+## 2026-07-21 Codex Product Build: Workday Junior Hunt And False-Positive Cleanup
+
+Problem found:
+
+- External junior discovery surfaced real direct Workday evidence for `Maersk`
+  Associate Software Engineer roles in India, but Maersk was not in
+  `ProductCompanyRadar`.
+- Workday search results were thin because the adapter only carried list-card
+  text. When detail JSON was available, the engine was not using the actual JD
+  to prove or reject 0-4 fit.
+- A newly surfaced BrowserStack role looked like an SDE role, but the title was
+  `Customer Engineering`, `Automation Testing`, and `Pre-sales & Post-sales`.
+  That is not a clean Software Engineer 0-4 match for a normal SWE user.
+
+Changes made:
+
+- Added `Maersk` as a verified `keep_watch` Workday producer:
+  - ATS: `maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual`
+  - Policy: `india_only_until_verified`
+  - Proof role: `Associate Software Engineer`, Bengaluru, direct Workday,
+    posted `Posted 6 Days Ago`.
+- Workday ingestion now enriches selected software/India/open-remote jobs with
+  Workday detail JSON when available.
+- Workday search and detail fetches are bounded, parallel, and best-effort, so
+  a slow Workday detail page cannot fail the whole company fetch.
+- The 0-4 Software Engineer gate now rejects customer-engineering,
+  pre-sales/post-sales, and automation-testing/QA delivery titles unless the
+  user explicitly asked for QA/SDET or that customer-engineering lane.
+
+Latest approved-only full scout after this cleanup:
+
+```text
+Approved companies measured: 58
+Current visible junior preview jobs: 5
+```
+
+Visible direct junior-lane jobs:
+
+- `Associate Engineer Software` - Vertiv Group - Pune, India - posted
+  `2026-07-20`
+- `Associate Software Engineer` - Maersk - Bengaluru, India - posted
+  `Posted 6 Days Ago`
+- `Software Engineering Intern` - Scrut Automation - India - posted
+  `2026-07-17`
+- `Software Engineer - Hypervisor` - Rubrik - Bangalore - posted `2026-07-14`
+- `Software Engineer, Apps` - Headout - Bengaluru - posted `2026-07-13`
+
+Product reading:
+
+- This was a quality-first supply gain: Maersk added one trusted role, while
+  BrowserStack was removed from the visible count because it was a false SWE
+  positive.
+- The junior lane is still below the 10-job trust target. The next supply sprint
+  should continue exact-role hunting and only promote companies that produce
+  visible junior-lane jobs after direct ATS verification.
+
+## 2026-07-23 Release Move: 14-Day Verified Junior Backup
+
+Competitor/product learning:
+
+- Public remote-job platforms that publish many listings are not relying only on
+  direct ATS feeds. They combine research, active-job verification, fake-listing
+  removal, and recruiter submissions.
+- NextOffer should not fake direct-company proof to match that volume. The right
+  release shape is two trust lanes in one 10-job preview.
+
+Release rule implemented:
+
+- `Direct Verified` remains first: approved ProductCompanyRadar company ATS
+  jobs, strict India/Remote India/onsite/hybrid eligibility, and 0-4 fit.
+- `Verified Junior Backup` fills only the remaining slots up to 10 jobs.
+- Backup jobs must be exact junior software titles from external research:
+  `Associate Software Engineer`, `Software Engineer I`, `SDE I`, `Junior`,
+  `Graduate Software Engineer`, `Software Engineering Intern`, or equivalent.
+- Backup jobs must be posted inside 14 days.
+- Backup jobs remain separated and labelled. They are not treated as premium
+  direct ATS supply until direct company proof promotes the producer.
+
+Quality cleanup:
+
+- Generic `Graduate Engineer Trainee` roles no longer pass the 0-4 Software
+  Engineer lane unless the title is explicitly software.
+- Purchase, procurement, supply-chain, manufacturing, mechanical, electrical,
+  QA/SDET, customer-engineering, and pre-sales/post-sales title leaks are
+  rejected for normal Software Engineer users.
+
+Fast release check:
+
+```text
+Command: PRODUCT_SHORTLIST_COMPANY_LIMIT=0 npm run radar:shortlist
+Verified junior backup candidates fetched: 30
+Visible backup jobs: 10
+```
+
+Sample visible backup roles from the check:
+
+- `Software Engineering Intern` - AutoStore System - Bangalore - posted
+  `2026-07-23`
+- `Software Engineer I` - American Express - Chennai - posted `2026-07-23`
+- `Software Engineer I/II (AI Platform)` - Liberty Wireless Technologies -
+  India - posted `2026-07-20`
+- `Product Software Engineer I` - The Walt Disney Company - India - posted
+  `2026-07-19`
+- `Associate Software Engineer` - KLA - India - posted `2026-07-15`
+- `Graduate Software Engineer` - Hewlett Packard Enterprise - Bangalore -
+  posted `2026-07-15`
+- `Software Development Engineer I` - Expedia - Gurgaon - posted `2026-07-19`
+- `Software Engineer I - DaWinci` - Quorum Software - Pune - posted
+  `2026-07-18`
+- `Associate Software Engineer` - Ecolab - India - posted `2026-07-21`
+- `Associate Software Engineer` - Light & Wonder - India - posted
+  `2026-07-21`
+
+Brutal product reading:
+
+- This is the fastest safe release path: users see useful volume now, while
+  trust is protected by lane labels.
+- The next operational loop is to convert the highest-performing backup
+  companies into direct radar producers one by one.
+
+## 2026-07-24 Source Income Move: Wellfound Research + Cutshort Gate
+
+Problem:
+
+- Direct ATS supply is still the premium moat, but it is not enough by itself
+  for a release-quality 0-4 Software Engineer preview every day.
+- Wellfound has strong current startup/fresher rows, but direct Node fetch hits
+  a bot challenge today, so it cannot be a normal live scraper yet.
+- Cutshort is fetchable, but the public remote page is mostly senior/service
+  noise unless filtered very aggressively.
+
+Decision:
+
+- Add a small `WellfoundVerifiedResearch` seed file for manually verified,
+  current junior/startup roles from Wellfound.
+- Keep it in `Verified Junior Backup`; never label these rows as direct ATS.
+- Add `CutshortVerifiedIndia` as a live parser, but only allow:
+  - product or product-and-services companies
+  - `remote_only`
+  - no hiring-for-client/agency/staffing/recruiting rows
+  - no senior, staff, principal, lead, architect, QA/SDET, sales engineering,
+    or services noise
+  - 0-4 structured experience
+  - strict 14-day freshness
+- Allow adjacent software-family backup roles, such as junior backend or full
+  stack, for a Software Engineer 0-4 user only inside the verified backup lane.
+  The role still needs early-career proof, India/remote eligibility, and a high
+  score.
+
+Files:
+
+```text
+data/verified-junior-backup-research.json
+frontend/lib/jobSources.js
+frontend/lib/jobEngine.js
+frontend/pages/api/preview-jobs.js
+test/jobSources.test.js
+test/jobEngine.test.js
+```
+
+Fast live result:
+
+```text
+Verified junior research rows passing product gates: 10
+Cutshort strict live contribution today: 0
+Combined verified backup candidates: 40
+Visible shortlist jobs: 10
+```
+
+Current visible backup examples:
+
+- `Software Developer Engineer` - Perfx - Remote India
+- `Software Engineering Intern` - AutoStore System - Bengaluru
+- `Software Engineer I` - American Express - Chennai
+- `AI Software Developer` - Bitkraft Technologies - Mumbai
+- `Software Developer - Intern` - LedgersCFO - Remote India / Bengaluru
+- `Software Engineer I/II (AI Platform)` - Liberty Wireless Technologies -
+  India
+- `Product Software Engineer I` - The Walt Disney Company - India
+- `Junior Software Developer (MES Support)` - Noviga Automations - Remote India
+- `Associate Software Engineer` - KLA - India
+- `Graduate Software Engineer` - Hewlett Packard Enterprise - Bengaluru
+
+Product reading:
+
+- This is the correct competitor-style research layer: verified research first,
+  deterministic filters second, direct-ATS promotion later.
+- Cutshort should not be trusted for volume. It is a strict opportunistic source.
+- Wellfound is valuable, but until direct fetch is reliable it should be refreshed
+  as a small research seed every day during the release sprint.
+- The next direct-source move is to convert the best Wellfound/Adzuna backup
+  producers into ProductCompanyRadar sources where possible.
+
+## 2026-07-24 Product Radar Startup/Product Producer Expansion
+
+Goal:
+
+- Increase junior 0-4 supply through the existing ProductCompanyRadar, not a
+  separate feed.
+- Promote only direct company ATS sources with India/Remote India proof.
+- Keep weaker direct leads as watch-only until they produce fresh visible
+  junior-lane roles.
+
+Promoted live `keep_watch` producers:
+
+- Drivetrain - Lever board from exact ATS candidate batch, India/Remote India
+  proof.
+- Inflection.io - Ashby board from exact ATS candidate batch, India remote
+  engineering proof.
+- Kantiv - Ashby board from exact ATS candidate batch, Remote India proof.
+
+Watch-only direct leads:
+
+- Veeva Systems - Lever board has exact India associate software engineering
+  proof, but the board is very large and the visible associate software rows are
+  stale today. Keep watch-only until fresh roles appear.
+- Lucidworks - Lever board was discovered from exact India evidence, but the
+  live board returned zero jobs today. Keep watch-only until the board is active
+  again.
+- Socure - Ashby board has India remote proof, but current visible roles skew
+  senior.
+- SupplyHouse.com - Greenhouse board has India remote proof, but current visible
+  roles skew senior/non-junior.
+- Blueberry Digital Labs - SmartRecruiters board has direct ATS proof and at
+  least one 0-4 signal, but no fresh strict India proof today.
+
+Live probe on 2026-07-24:
+
+- Drivetrain: 34 direct jobs, 27 India-like rows, 0 quick junior-signal rows.
+- Inflection.io: 2 direct jobs, 1 India-like row, 0 quick junior-signal rows.
+- Kantiv: 4 direct jobs, 4 India-like rows, 0 quick junior-signal rows.
+- Veeva Systems: 823 direct rows; exact India associate software engineering
+  rows exist, but they are stale for the 14-20 day preview window.
+- Lucidworks: 0 direct rows from the current Lever board.
+- Socure: 96 direct rows, 10 India-like rows, current roles skew senior.
+- SupplyHouse.com: 6 direct rows, 6 India-like rows, current roles skew senior
+  or non-junior.
+- Blueberry Digital Labs: 10 direct rows, 8 India-like rows, junior-looking rows
+  are old or non-software.
+
+Not promoted:
+
+- Toddle - useful startup signal, but no supported direct ATS proof yet.
+- Jobgether rows - job platform/research layer only, not ProductCompanyRadar.
+- Custom-only careers pages without supported parser proof - keep in research
+  backlog until a direct ATS or official JSON-LD source is verified.
+
+Quality rule:
+
+- More companies is not the win by itself. A company becomes premium only after
+  direct ATS proof plus India/Remote India proof. Companies with stale, senior,
+  or weak junior evidence stay `watch` so they do not pollute user delivery.
+
+## 2026-07-24 Junior List Trust Gate: Remote-First, No Repeats
+
+Problem:
+
+- A 0-4 Software Engineer user should not see one company repeated multiple
+  times in the visible list.
+- External researched backup rows should not show onsite-only or vague WFH jobs
+  as if they are strong Remote India jobs.
+- When two jobs are both valid, Remote India should win before onsite/hybrid
+  backup rows.
+
+Implemented rule:
+
+- Preview, product shortlist, Telegram delivery, and first-run Telegram now use
+  `maxPerCompany: 1`.
+- The decision queue now ranks location strength before freshness inside the
+  valid freshness window, after exact role and junior proof.
+- `Verified Junior Backup` is stricter than direct ATS backup:
+  - must be 14-day fresh
+  - must have hard 0-4/junior proof
+  - must be India eligible
+  - must have `Remote`, `Remote India`, `Worldwide`, `Global`, `Anywhere`,
+    `WFH`, or equivalent in the displayed location label
+  - onsite-only and vague description-only WFH rows are blocked from this lane
+- Direct ProductCompanyRadar jobs can still show India onsite/hybrid in
+  `Good Backup` or `Explore Older`, because they are direct company proof.
+
+Validation:
+
+```text
+npm.cmd test
+103/103 passing
+
+npm.cmd run radar:shortlist
+Product companies checked: 61
+Direct product jobs fetched: 0 (sandbox fetch failures)
+Verified junior backup jobs fetched: 10
+Visible shortlist jobs: 7
+```
+
+Visible verified backup after the stricter gate:
+
+- `Software Developer Engineer` - Perfx - Remote India
+- `Software Developer - Intern` - LedgersCFO - Remote India / Bengaluru
+- `Junior Software Developer (MES Support)` - Noviga Automations - Remote India
+- `Associate Software Engineer, Frontend` - Toddle - Remote India
+- `Full Stack Developer Intern` - StructAI - Remote India / Worldwide
+- `Full Stack Developer Intern` - Grovyn - Remote India / Worldwide
+- `Full-Stack Software Engineer (AI-Native)` - Celeix Digital - Remote India /
+  Worldwide
+
+Removed from visible backup by this rule:
+
+- `AI Software Developer` - Bitkraft Technologies - Mumbai onsite
+- `Full Stack Developer Intern` - Efficient Capital Labs - Bengaluru with WFH
+  flexibility in description but no remote signal in displayed location
+
+Product reading:
+
+- This deliberately lowers visible count from 9 to 7 in the sandbox run, but
+  the list is more trustworthy: no repeated company rows and no weak external
+  onsite backup pretending to be Remote India.
+- The next growth move is not relaxing this gate. It is adding more exact,
+  fresh, Remote India junior role URLs into verified research and promoting
+  only producers with direct ATS proof.
+
+## 2026-07-25 Radar Fetch Repair And Full Stack 0-2 Measurement
+
+Problem:
+
+- The timeout list was being treated like dead supply, but the real issue was
+  fetch reliability and oversized ATS reads.
+- Greenhouse boards were using the heavy list endpoint with content, then
+  fetching detail pages. This made large boards such as Stripe, GitLab,
+  Canonical, MongoDB, Okta, Zscaler, and similar companies expensive to scan.
+- Full Stack 0-2 also exposed two trust leaks:
+  - `SDE - Customer Engineering | Automation Testing | Pre-sales & Post-sales`
+    was not a normal full-stack software role.
+  - `Engineer I - Field Service` was not software/product engineering.
+
+Changes:
+
+- `ProductCompanyRadar` now uses the lightweight Greenhouse job list by default
+  and fetches detail pages only for selected India/open-remote engineering
+  candidates.
+- Unknown or `N/A` Greenhouse locations at verified India-hiring companies can
+  still be inspected by detail fetch, so roles like Stripe's open-location
+  engineering postings are not missed.
+- Product radar company fetching now has bounded company concurrency and a
+  per-company timeout instead of one sequential full-radar crawl.
+- Added `npm run radar:fetch-health` for a read-only health report that shows:
+  ATS URL, probe status, raw jobs, product-radar jobs, strict India jobs,
+  Full Stack 0-2 qualified jobs, and Software 0-4 qualified jobs.
+- Core early-career software searches now reject customer-engineering,
+  pre-sales/post-sales, QA automation, and field-service engineer titles unless
+  the user explicitly asked for those lanes.
+- Cache warm defaults were made lighter for radar mode, but the full 61-company
+  report-only warm still exceeded the current execution window. Cache warming
+  should be run in chunks or moved to a dedicated longer ops job before relying
+  on Telegram cache counts.
+
+Live fetch-health result for the previous timeout list:
+
+```text
+Companies checked: 22
+Probe reachable: 21
+Fetcher reachable: 22
+Raw ATS probe jobs: 4,454
+Product radar jobs returned: 874
+Strict India jobs: 564
+Preview-active jobs: 146
+Full Stack 0-2 qualified: 3
+Software 0-4 qualified: 4
+```
+
+Full Stack Engineer, 0-2 years, India/Remote live preview after quality fix:
+
+```text
+Product companies checked: 61
+Direct product jobs fetched: 1,081
+Strict India direct jobs: 905
+Direct preview-qualified jobs: 16
+Verified web jobs fetched: 44
+Visible preview jobs: 10
+Apply Today: 0
+Good Backup: 5
+Explore Older: 5
+Verified Junior Backup visible: 0
+```
+
+Visible direct roles after the quality fix:
+
+- `Software Development Engineer - I` - GoKwik - Bengaluru/Gurugram - posted 1d
+  ago
+- `Associate Engineer Software` - Vertiv Group - Pune - posted 5d ago
+- `Software Engineer (Java and AWS)` - Sophos - India - posted 2d ago
+- `Software Engineer, Infrastructure` - Notion - Hyderabad hybrid - posted 5d
+  ago
+- `Software Engineer` - NielsenIQ - Chennai - posted 1d ago
+- `Forward Deployed Engineer` - Sarvam AI - Bengaluru onsite - posted 18d ago
+- `Software Engineer, Apps` - Headout - Bengaluru - posted 12d ago
+- `Software Engineer, Intern` - Stripe - Bengaluru - posted 15d ago
+- `Software Engineer - Hypervisor` - Rubrik - Bangalore - posted 11d ago
+- `Software Engineering Intern` - Scrut Automation - India - posted 8d ago
+
+Telegram cache reality:
+
+```text
+Current Supabase cache diagnosis for Full Stack 0-2 still returns 2 jobs:
+- Application Engineer - Backend - GoKwik
+- Full Stack Engineer, Billing - Stripe
+```
+
+Product reading:
+
+- Preview is now release-shaped for this profile, but it is not yet a perfect
+  Remote India full-stack list. Several roles are adjacent/open-level and some
+  are onsite or hybrid.
+- Telegram remains behind the repaired live radar until the cache is rebuilt
+  from the new fetch path.
+- The next source move is still junior/full-stack producer expansion, but the
+  immediate ops move is chunked cache warming so Telegram reflects the repaired
+  radar without sending stale or noisy roles.
+
+## 2026-07-26 Chunked Cache Warm And Telegram Delivery Catch-Up
+
+Problem:
+
+- Preview had enough live supply, but Telegram delivery was reading from a
+  cache that was not fully rebuilt from the repaired ProductCompanyRadar path.
+- `warm-strict-india-cache.js` fetched the whole radar first and wrote to
+  `job_cache` only at the end. If the full crawl exceeded the execution
+  window, Telegram got none of the later producer results.
+- The diagnosis script also undercounted Telegram because it used the older
+  `matchesJobForUser` gate instead of the production `buildUserDecisionQueue`
+  path.
+- Daily Telegram reserved five slots for Apply Today and capped Good Backup at
+  five, so unused Apply Today slots could not be filled by strong backup roles.
+
+Changes:
+
+- Radar cache warming now runs in chunks, defaulting to 10 companies at a time.
+- Each chunk writes strict India jobs to Supabase immediately, then writes a
+  partial JSON report. A timeout no longer loses already fetched jobs.
+- Chunked radar warm supports:
+  - `WARM_RADAR_CHUNK_SIZE`
+  - `WARM_RADAR_START_OFFSET`
+  - `WARM_RADAR_MAX_COMPANIES`
+  - `WARM_RADAR_REPORT_JSON`
+- The warmer forces CLI exit after completion so long-lived network handles do
+  not make successful runs look timed out.
+- Daily Telegram can now fill unused Apply Today slots with Good Backup up to
+  the daily cap.
+- Telegram delivery backup freshness is now 14 days by default, while Apply
+  Today remains the strict 0-2 day lane.
+- `diagnose-single-profile-shortlist.js` now reports the same delivery queue
+  logic used by the production agent.
+
+Live cache warm result:
+
+```text
+Chunks 1-5 saved before the outer timeout:
+- Raw jobs: 933
+- Unique jobs: 846
+- Strict India unique jobs: 732
+- Saved jobs: 732
+- Completed chunks: 5/7
+
+Tail chunks 6-7 completed separately:
+- Raw jobs: 111
+- Unique jobs: 89
+- Strict India jobs: 67
+- Saved jobs: 67
+
+Total strict jobs saved from the chunked radar warm: 799
+```
+
+Full Stack Engineer, 0-2 years, India/Remote Telegram diagnosis after cache
+warm and 14-day backup window:
+
+```text
+Raw cache jobs scanned: 1,016
+Fresh active jobs: 382
+Verified-location jobs: 988
+Delivery qualified: 17
+Apply Today: 0
+Good Backup: 10
+Telegram shortlist: 10
+```
+
+Current Telegram shortlist for this profile:
+
+- `Full Stack Engineer, Billing` - Stripe - posted 3d ago
+- `Software Engineer, Apps` - Headout - posted 12d ago
+- `Software Development Engineer - I` - GoKwik - posted 1d ago
+- `Associate Software Engineer` - Maersk - posted 9d ago
+- `Associate Engineer Software` - Vertiv Group - posted 5d ago
+- `Software Engineering Intern` - Scrut Automation - posted 8d ago
+- `Software Engineer (Java and AWS)` - Sophos - posted 2d ago
+- `Software Engineer, Infrastructure` - Notion - posted 5d ago
+- `Software Engineer` - NielsenIQ - posted 1d ago
+- `Software Engineer - Hypervisor` - Rubrik - posted 5d ago
+
+Product reading:
+
+- The cache/delivery gap is fixed for this profile: Telegram now has 10
+  delivery candidates from the existing radar.
+- Brutal truth: this is still not 10 perfect fresh Remote India full-stack
+  roles. It is 10 direct, India-valid, early-career/open-level software roles
+  inside a 14-day delivery window, with some onsite/hybrid and adjacent matches.
+- The next growth move should return to producer expansion, but only after
+  preserving this daily measurement as the baseline.
+
+## 2026-07-26 Verified Remote Backup Source Audit
+
+Decision:
+
+- Do not disturb the working direct ATS/ProductCompanyRadar delivery path.
+- Himalayas and Remotive are not promoted into active Telegram delivery yet.
+- They must first pass a report-only audit as `Verified Remote Backup`
+  candidates.
+
+Himalayas repair:
+
+- `fetchHimalayasIndia` now uses the current Himalayas Search API:
+  `https://himalayas.app/jobs/api/search`.
+- The audit fetch is restricted to:
+  - Full Time jobs
+  - Entry-level or Mid-level seniority
+  - India-restricted or worldwide remote jobs
+  - engineering/software signals
+- Empty location is not used as a generic trust signal. Himalayas `[]`
+  `locationRestrictions` is accepted only because the official API defines it
+  as worldwide.
+
+Audit commands:
+
+```powershell
+npm run backup:himalayas
+npm run backup:remotive
+npm run backup:audit
+```
+
+Reports:
+
+```text
+reports/verified-remote-backup-source-audit.json
+reports/verified-remote-backup-source-audit.md
+```
+
+Promotion rule:
+
+- If a source produces at least 5 safe `Full Stack Engineer / Software
+  Engineer, 0-4 years, India / Remote` backup candidates after the existing
+  location, freshness, role, seniority, and score gates, it can be considered
+  for a separate `Verified Remote Backup` lane.
+- Direct ATS remains the premium lane. External remote boards must stay clearly
+  labelled and must not be mixed into `Apply Today`.
+
+## 2026-07-26 Junior Supply MVP Step 1
+
+Decision:
+
+- Current good direct ATS/ProductCompanyRadar delivery must not be disturbed.
+- The next 0-4 improvement is additive: strengthen the existing role-first
+  junior pipeline, then use its scorecard to decide the next company/radar
+  repair.
+- Do not add broad job-board volume into Telegram just because 0-4 supply is
+  low.
+
+Implementation:
+
+- `scripts/build-role-first-junior-gold-pipeline.js` now resolves short role
+  ATS URLs back to known ProductCompanyRadar companies before fetching.
+- This matters for sources such as Keka, where an exact role URL may expose
+  only `scrut.keka.com`, while the working radar fetch needs the full registry
+  slug:
+  `scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default`.
+- The role-first report now includes a `juniorProducerScorecard` with:
+  - active junior producer companies
+  - stale junior producers to watch daily
+  - classifier/role repair companies
+  - fetch or exact ATS slug repair companies
+- Ecolab was promoted as a single `keep_watch` ProductCompanyRadar row after
+  targeted scout proof:
+  - ATS: `workday`
+  - Slug: `ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external`
+  - Direct jobs: `84`
+  - Strict India jobs: `17`
+  - Preview-qualified 0-4 job: `1`
+  - Proof role: `Associate Software Engineer`, Bangalore, direct Workday
+  - Policy: `india_only_until_verified`
+
+Correct operating loop:
+
+```powershell
+npm run junior:role-discover
+npm run junior:role-first
+npm run radar:scout
+```
+
+Read the role-first scorecard first. Promote or repair only companies that
+show direct ATS proof of real India/Remote 0-4 software roles. If a company has
+India jobs but no hard junior proof, it is not counted as fresher supply until
+the JD proves 0-4 eligibility.
+
+## 2026-07-26 Role Supply Release Check
+
+Decision:
+
+- Do not market every dropdown role as strong yet.
+- The public launch should focus on the roles that have enough visible 0-4
+  supply now:
+  - `Remote India Engineering`
+  - `Software Engineer`
+- The broader exact full-stack persona is usable for the current Telegram
+  delivery path, but it should be positioned as a software/general engineering
+  shortlist until the per-role exact audit is stable.
+
+Latest role inventory:
+
+- Report: `reports/role-supply-inventory-latest.md`
+- Cache rows scanned: `500`
+- Preview window: `20 days`
+- Telegram window: `14 days`
+- Visible cap: `10 jobs`, one per company
+
+0-4 launch-ready inventory:
+
+- `Remote India Engineering`: `37` eligible, `10` preview, `10` Telegram
+- `Software Engineer`: `13` eligible, `10` preview, `10` Telegram
+
+0-4 thin or hide for now:
+
+- `Fresher / Associate Engineer`: `11` eligible, `3` preview, `3` Telegram
+- `Backend Engineer`: `1` preview / Telegram
+- `Full Stack Engineer`: `0` preview / Telegram in strict inventory
+- `Frontend Engineer`: `0`
+- `AI / ML Engineer`: `2` preview, `1` Telegram
+- `Data Engineer`: `0`
+- `DevOps / SRE`: `2`
+- `Platform Engineer`: `0`
+- `Cloud Engineer`: `0`
+- `QA / SDET`: `3` preview, `2` Telegram
+- `Security Engineer`: `0`
+- `Mobile Developer`: `1`
+- `Marketing / Growth`: `1`
+
+Senior / 4+ inventory:
+
+- Strongest lanes: `Remote India Engineering`, `Software Engineer`
+- Usable but not yet 10: `Sales / Business Development`
+- Thin: `Backend`, `Fresher / Associate`, `Data`, `DevOps`, `QA`, `Mobile`
+- Very thin: `Full Stack`, `Frontend`, `AI / ML`, `Cloud`, `Security`,
+  `Marketing`
+
+Exact full-stack persona proof:
+
+- Report: `reports/fullstack-0-2-telegram-after-14day-delivery.json`
+- Target: `Full Stack Engineer`, `0-2 years`, `India / Remote`
+- Raw cache jobs: `1016`
+- Matched jobs: `17`
+- Qualified jobs: `17`
+- Telegram selected: `10`
+- Apply Today: `0`
+- Good Backup: `10`
+
+Brutal product call:
+
+- It is okay to publish a controlled launch for `Software Engineer / Remote
+  India Engineering`.
+- Do not publish broad claims like "10 fresh jobs for every role" yet.
+- Hide or collapse weak dropdown roles behind one broader engineering search
+  until the exact per-role decision-queue audit completes reliably.
+
+## 2026-07-26 Role Release Readiness Audit
+
+Decision:
+
+- Do not market every dropdown role yet.
+- Current strongest public 0-4 lane is `Software Engineer`.
+- `Remote India Engineering` has enough volume, but the sample mix is broad
+  and should be positioned as a broad engineering lane, not a perfect
+  software-only promise.
+- Exact 0-4 `Backend Engineer`, `Full Stack Engineer`, `Frontend Engineer`,
+  `AI / ML Engineer`, `Data Engineer`, `DevOps / SRE`, `Platform Engineer`,
+  `Cloud Engineer`, `Security Engineer`, and `Mobile Developer` are still too
+  thin to claim 10 strong daily matches.
+
+Audit command:
+
+```powershell
+npm run release:roles
+```
+
+Reports:
+
+```text
+reports/role-supply-inventory-latest.json
+reports/role-supply-inventory-latest.md
+```
+
+Latest 500-row strict title/role inventory:
+
+| Role | 0-4 preview | 0-4 Telegram | 4+ preview | 4+ Telegram | Decision |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Remote India Engineering | 10 | 10 | 10 | 10 | launch_for_0_4_broad_only |
+| Software Engineer | 10 | 10 | 10 | 10 | launch_for_0_4 |
+| Fresher / Associate Engineer | 3 | 3 | 5 | 5 | thin_hide_10_claim |
+| Backend Engineer | 1 | 1 | 5 | 5 | hide_for_now |
+| Full Stack Engineer | 0 | 0 | 2 | 2 | hide_for_now |
+| Frontend Engineer | 0 | 0 | 1 | 1 | hide_for_now |
+| AI / ML Engineer | 2 | 1 | 2 | 2 | hide_for_now |
+| Data Engineer | 0 | 0 | 4 | 4 | hide_for_now |
+| DevOps / SRE | 2 | 2 | 5 | 5 | hide_for_now |
+| Platform Engineer | 0 | 0 | 0 | 0 | hide_for_now |
+| Cloud Engineer | 0 | 0 | 1 | 1 | hide_for_now |
+| QA / SDET | 3 | 2 | 4 | 4 | thin_hide_10_claim |
+| Security Engineer | 0 | 0 | 1 | 1 | hide_for_now |
+| Mobile Developer | 1 | 1 | 3 | 3 | hide_for_now |
+| Sales / Business Development | 6 | 5 | 9 | 9 | not_core_engineering |
+| Marketing / Growth | 1 | 1 | 2 | 1 | not_core_engineering |
+
+Launch call:
+
+- Safe to publish around: `Fresh India tech/software jobs` and `Software
+  Engineer 0-4`.
+- Not safe to publish around: `Full Stack 0-4`, `Frontend 0-4`, `Backend 0-4`,
+  or `10 jobs for every role`.
+- Next supply work must target exact role producers, especially full-stack,
+  frontend, and backend junior roles. Broad engineering volume alone is not the
+  moat.
+
+## 2026-07-26 Controlled Launch Dropdown
+
+Implementation:
+
+- `frontend/lib/roleOptions.js` keeps the full internal `ROLE_OPTIONS` list for
+  admin tools, audits, and future role expansion.
+- Public landing/signup now uses `PUBLIC_LAUNCH_ROLE_OPTIONS` only:
+  - `Remote India Engineering`
+  - `Software Engineer`
+- `frontend/pages/index.js` now defaults preview to `Software Engineer` instead
+  of `Full Stack Engineer`.
+- Public preview and signup role dropdowns show the helper line:
+  `More roles coming soon`.
+
+Reason:
+
+- Launch with the proven lanes only.
+- Do not let weak junior lanes create a trust problem before the product has
+  enough exact-role supply.

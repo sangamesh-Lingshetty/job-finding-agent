@@ -1,0 +1,1372 @@
+{
+  "generatedAt": "2026-07-21T18:41:20.646Z",
+  "purpose": "Live ProductCompanyRadar -> exact junior role leads -> existing role-first verification input.",
+  "targetUser": {
+    "id": "role-first-discovery-software-0-4",
+    "job_role": "Software Engineer",
+    "keywords": "software engineer, associate software engineer, software engineer i, sde i, sde 1, backend, frontend, full stack, fullstack, mobile, react native, java, python, javascript, react, node",
+    "location": "India / Remote",
+    "experience_level": "0-4 years"
+  },
+  "complete": true,
+  "config": {
+    "companyLimit": 120,
+    "companyOffset": 0,
+    "targets": [],
+    "discoveryScope": "watch",
+    "concurrency": 4,
+    "companyTimeoutMs": 60000,
+    "maxLeadsPerCompany": 3,
+    "roleLeadsOutput": "data\\company-seeds\\role-first-junior-role-leads.json"
+  },
+  "summary": {
+    "companiesInspected": 66,
+    "directJobs": 1067,
+    "radarJobs": 326,
+    "usefulLeads": 9,
+    "roleFirstReadyLeads": 0,
+    "decisions": {
+      "fresh_open_level_watch": 2,
+      "stale_junior_watch": 7
+    }
+  },
+  "roleFirstReadyLeads": [],
+  "usefulLeads": [
+    {
+      "title": "Backend Engineer Q2-02",
+      "company": "Reo.Dev",
+      "location": "Bengaluru, OnSite",
+      "posted": "2026-07-16",
+      "description": "Please read this Job Description carefully before applying for this role! Job Function: Engineering Job Title: Software Engineer Location: Bangalore, India( Hybrid) 👋 MEET REO.DEV http://Reo.Dev - Origins: Reo.Dev http://Reo.Dev was founded in March 2023 by Achintya https://www.linkedin.com/in/achintyagupta/, Gaurav https://www.linkedin.com/in/jgaurav/ and Piyush https://www.linkedin.com/in/piyush-agarwal-21244213/ – All of them are 2nd time Entrepreneurs [read more on the Founding team below] - Value Prop: Reo.Dev http://Reo.Dev provides Sales and Marketing Intelligence for Developer Tool companies. Developer Tool companies use the Intelligence provided by Reo.Dev http://Reo.Dev to grow their Developer Adoption and Revenue. We are a “Category creator” and currently no other company offers the capabilities Reo.Dev http://Reo.Dev does - Customers: Our Customer base includes some of the most respected DevTool companies [see more details below]. All of our Customers are in the US and EU. We are hugely Customer centric and satisfaction scores are very high. [read more on customer feedback below] - Traction: We have grown 850% year-on-year [2024 vs 2023]. We price at a Premium and have 90%+ Gross margin - Funding: We are funded by the most reputed VCs from India and the US [see more on Fundraise below] ORIGINS AND VALUE PROP 🏗️ ABOUT THE DEVELOPER TOOLS INDUSTRY: Developer tools is a $500 billion industry, generates $50B in revenue annually and has been growing at 22% year on year. Source https://tylerjewell.substack.com/p/the-developer-led-landscape-20-08-28 By definition, this industry is at the frontier of technology. Innovation happens extremely fast in this industry. Teams need to have a strong technological background to build for this industry Developer tools can sc",
+      "url": "https://jobs.ashbyhq.com/reo-dev/e8d4aead-5ddf-4565-8617-094311cbf27d",
+      "source": "productCompanyRadar-live",
+      "sourceCompany": {
+        "name": "Reo.Dev",
+        "atsType": "ashby",
+        "atsSlug": "reo-dev",
+        "registryStatus": "watch",
+        "priority": 3
+      },
+      "discoveryDecision": "fresh_open_level_watch",
+      "score": 400,
+      "freshness": "recent",
+      "freshnessLabel": "Posted 5d ago",
+      "locationStatus": "india_hybrid_verified",
+      "experience": "unknown",
+      "requiredYears": {
+        "min": null,
+        "max": null
+      },
+      "previewScore": 86,
+      "previewTier": "Hybrid India",
+      "profileRejection": "",
+      "hardJuniorProof": false,
+      "reasons": [
+        "india_hybrid_verified",
+        "recent",
+        "software-0-4-profile-match"
+      ]
+    },
+    {
+      "title": "Supalite Engineer",
+      "company": "Supabase",
+      "location": "Remote",
+      "posted": "2026-07-17",
+      "description": "ABOUT SUPABASE Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. ABOUT THE ROLE We're looking for engineers to join the team building Supabase Lite https://www.npmjs.com/package/@supabase/lite, a lightweight, TypeScript-native implementation of Supabase. It runs interchangeably on SQLite and Postgres and ships a PostgREST and Auth compatible API, so applications written against @supabase/supabase-js work as-is. It exists because AI builders and platform partners need a database they can give to every prototype without the cost or the wait: sub-second provisioning, a footprint small enough to run inside a sandbox, and an upgrade path to full Supabase when an app graduates to production. This is a role with a lot of agency. Small team, working product, patterns still to be set - you'll own large areas end to end and make real decisions from day one. WHAT YOU'LL BE RESPONSIBLE FOR In this role, you'll: - Grow API compatibility with the Supabase client, keeping behavior faithful to hosted Supabase and backed by conformance tests - Bring more of the Supabase stack to SQLite - Build and harden the path for upgrading a project from Supabase Lite to full Supabase - Own the developer experience end to end: the CLI, local tooling, and docs - Build and harden the hosted offering on a scale-to-zero, near-zero-cost footing, kept loosely coupled so the implementation can be swapped without a rewrite - Work directly with design partners and turn real-world migration and integration friction into a sharper product - Engage with the open-source community and contribute back to t",
+      "url": "https://jobs.ashbyhq.com/supabase/b75ba81e-54cc-4393-a575-bc41776b0113",
+      "source": "productCompanyRadar-live",
+      "sourceCompany": {
+        "name": "Supabase",
+        "atsType": "ashby",
+        "atsSlug": "supabase",
+        "registryStatus": "watch",
+        "priority": 3
+      },
+      "discoveryDecision": "fresh_open_level_watch",
+      "score": 399,
+      "freshness": "recent",
+      "freshnessLabel": "Posted 4d ago",
+      "locationStatus": "no_restriction_remote",
+      "experience": "unknown",
+      "requiredYears": {
+        "min": null,
+        "max": null
+      },
+      "previewScore": 84,
+      "previewTier": "Open Remote",
+      "profileRejection": "",
+      "hardJuniorProof": false,
+      "reasons": [
+        "no_restriction_remote",
+        "recent",
+        "software-0-4-profile-match"
+      ]
+    },
+    {
+      "title": "Software Engineer - Auth",
+      "company": "Supabase",
+      "location": "Remote",
+      "posted": "2026-04-08",
+      "description": "ABOUT SUPABASE Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. ABOUT THE ROLE Auth https://supabase.com/auth, written in Go https://github.com/supabase/auth (server) and with client libraries for TypeScript https://github.com/supabase/auth-js, SSR https://github.com/supabase/ssr and for other frameworks and technologies, is one of the most popular products in the Supabase stack. We are seeking someone to help us build new and maintain existing Auth features. WHAT YOU’LL BE RESPONSIBLE FOR - Designing and implementing secure, scalable authentication features in Go and TypeScript. - Working across the stack: from server-side protocols to client-side libraries for frameworks like Next.js. - Owning the performance, reliability, and scalability of the Auth server across Supabase's infrastructure. - Contributing to the evolution of our Auth architecture, including support for OAuth, OIDC, SAML, and other protocols. - Planning and executing safe database migrations across a large fleet of Postgres instances. - Building and improving observability: metrics, tracing, alerting, and dashboards to keep the system healthy at scale. - Writing and reviewing RFCs as part of our product development process. - Collaborating with engineers across Supabase to ensure a seamless experience for developers using our tools. - Supporting the community and responding to developer feedback on GitHub, Discord, and other channels. YOU MIGHT BE A GOOD FIT IF YOU - (Required) Have 4+ years of professional experience writing and shipping Go in production. - (Required) Have 2+ years of profess",
+      "url": "https://jobs.ashbyhq.com/supabase/e569b7f7-fa8f-4139-86f6-4f52b456882d",
+      "source": "productCompanyRadar-live",
+      "sourceCompany": {
+        "name": "Supabase",
+        "atsType": "ashby",
+        "atsSlug": "supabase",
+        "registryStatus": "watch",
+        "priority": 3
+      },
+      "discoveryDecision": "stale_junior_watch",
+      "score": 284,
+      "freshness": "archive",
+      "freshnessLabel": "Posted 104d ago",
+      "locationStatus": "no_restriction_remote",
+      "experience": "early",
+      "requiredYears": {
+        "min": 4,
+        "max": null
+      },
+      "previewScore": 84,
+      "previewTier": "Open Remote",
+      "profileRejection": "",
+      "hardJuniorProof": true,
+      "reasons": [
+        "no_restriction_remote",
+        "hard-junior-proof",
+        "software-0-4-profile-match"
+      ]
+    },
+    {
+      "title": "Law School Student Ambassador",
+      "company": "Harvey",
+      "location": "Remote",
+      "posted": "2026-06-25",
+      "description": "WHY HARVEY At Harvey, we’re transforming how legal and professional services operate. By combining frontier agentic AI, an enterprise-grade platform, and deep domain expertise, we’re reshaping how critical knowledge work gets done for decades to come. This is a rare chance to help build a generational company at a true inflection point. With 1500+ customers in 60+ countries, strong product-market fit, and world-class investor support, we’re scaling fast and defining a new category in real time. The work is ambitious, the bar is high, and the opportunity for growth — personal, professional, and financial — is unmatched. Our team moves fast, takes ownership, and is deeply committed to the mission — operating with intensity, staying close to our customers, and pushing each other for excellence. We live by three values: Decisiveness, Simplicity, and Job's Not Finished. We act quickly on clear judgment over perfect information, we believe simplicity is what scales, and we're never satisfied with where we are. If you want to do the best work of your career alongside people who share that drive, we'd love to build with you. At Harvey, the future of professional services is being written today — and we’re just getting started. ROLE OVERVIEW The Law School Student Ambassador is a current JD candidate who serves as Harvey's on-campus champion, connecting the product with the student community at their law school. This role sits within the Law School Partnerships team, whose mission is to make Harvey an indispensable part of legal education by embedding the platform into how students learn and work. By building peer-to-peer awareness and hosting hands-on programming, the Ambassador accelerates student adoption and generates insights that shape Harvey's academic go-to-market strate",
+      "url": "https://jobs.ashbyhq.com/harvey/a194c24f-38ee-4c7e-908b-060a16dfaa9d",
+      "source": "productCompanyRadar-live",
+      "sourceCompany": {
+        "name": "Harvey",
+        "atsType": "ashby",
+        "atsSlug": "harvey",
+        "registryStatus": "watch",
+        "priority": 3
+      },
+      "discoveryDecision": "stale_junior_watch",
+      "score": 200,
+      "freshness": "older",
+      "freshnessLabel": "Posted 26d ago",
+      "locationStatus": "no_restriction_remote",
+      "experience": "unknown",
+      "requiredYears": {
+        "min": null,
+        "max": null
+      },
+      "previewScore": 0,
+      "previewTier": "",
+      "profileRejection": "role",
+      "hardJuniorProof": true,
+      "reasons": [
+        "no_restriction_remote",
+        "hard-junior-proof",
+        "profile-role"
+      ]
+    },
+    {
+      "title": "Visual Design Intern",
+      "company": "Attentive.ai",
+      "location": "Noida, UP, India",
+      "posted": "2026-06-11",
+      "description": "Attentive.ai is a fast-growing vertical SaaS firm, funded by Peak XV (Surge), InfoEdge, Vertex Ventures, and Tenacity Ventures that provides innovative software solutions for the landscape, paving & construction industries in the United States and Canada. Our mission is to help businesses in this sp",
+      "url": "https://attentiveos.keka.com/careers/jobdetails/144399",
+      "source": "productCompanyRadar-live",
+      "sourceCompany": {
+        "name": "Attentive.ai",
+        "atsType": "keka",
+        "atsSlug": "attentiveos.keka.com",
+        "registryStatus": "watch",
+        "priority": 3
+      },
+      "discoveryDecision": "stale_junior_watch",
+      "score": 200,
+      "freshness": "archive",
+      "freshnessLabel": "Posted 40d ago",
+      "locationStatus": "india_onsite_verified",
+      "experience": "early",
+      "requiredYears": {
+        "min": null,
+        "max": null
+      },
+      "previewScore": 0,
+      "previewTier": "",
+      "profileRejection": "role",
+      "hardJuniorProof": true,
+      "reasons": [
+        "india_onsite_verified",
+        "hard-junior-proof",
+        "profile-role"
+      ]
+    },
+    {
+      "title": "Associate Brand Marketing",
+      "company": "Reo.Dev",
+      "location": "Bengaluru, OnSite",
+      "posted": "2026-05-14",
+      "description": "MEET REO.DEV http://Reo.Dev - Origins: Reo.Dev http://Reo.Dev was founded in March 2023 by Achintya https://www.linkedin.com/in/achintyagupta/, Gaurav https://www.linkedin.com/in/jgaurav/ and Piyush https://www.linkedin.com/in/piyush-agarwal-21244213/ – All of them are 2nd time Entrepreneurs [read more on the Founding team below] - Value Prop: Reo.Dev http://Reo.Dev provides Revenue Intelligence for Developer tool companies. We are category creators and currently no other company has the capabilities Reo.Dev http://Reo.Dev has. Our closest parallel is 6sense.com http://6sense.com which operates in the B2B SaaS industry and does not serve DevTool companies - Customers: Our Customer base includes some of the most respected DevTool companies [see more details below]. All of our Customers are in the US and EU. We are hugely Customer centric and satisfaction scores are very high. [read more on customer feedback below] - Traction: We have grown 5X in 2024 vs. Dec’2023 and are on track to grow 10X in 2024 vs. Dec’2023. We price at a Premium and have 90%+ Gross margin - Funding: We are funded by the most reputed VCs from India and the US [see more on Fundraise below] ORIGINS AND VALUE PROP 🏗️ ABOUT THE DEVELOPER TOOLS INDUSTRY: Developer tools is a $500 billion industry, generates $50B in revenue annually and has been growing at 22% year on year. Source https://tylerjewell.substack.com/p/the-developer-led-landscape-20-08-28 By definition, this industry is at the frontier of technology. Innovation happens extremely fast in this industry. Teams need to have a strong technological background to build for this industry Developer tools can scale up globally, generate strong revenue and have high profit margins 🏆 REO.DEV http://Reo.Dev VALUE PROP Reo.Dev http://Reo.Dev is a modern",
+      "url": "https://jobs.ashbyhq.com/reo-dev/c4ded599-6b75-45ad-8cb1-e86e2caff2aa",
+      "source": "productCompanyRadar-live",
+      "sourceCompany": {
+        "name": "Reo.Dev",
+        "atsType": "ashby",
+        "atsSlug": "reo-dev",
+        "registryStatus": "watch",
+        "priority": 3
+      },
+      "discoveryDecision": "stale_junior_watch",
+      "score": 200,
+      "freshness": "archive",
+      "freshnessLabel": "Posted 68d ago",
+      "locationStatus": "india_onsite_verified",
+      "experience": "early",
+      "requiredYears": {
+        "min": null,
+        "max": null
+      },
+      "previewScore": 0,
+      "previewTier": "",
+      "profileRejection": "role",
+      "hardJuniorProof": true,
+      "reasons": [
+        "india_onsite_verified",
+        "hard-junior-proof",
+        "profile-role"
+      ]
+    },
+    {
+      "title": "Embedded Firmware Engineer, I",
+      "company": "NETGEAR",
+      "location": "Chennai, India, OnSite",
+      "posted": "2026-04-01",
+      "description": "Role Overview We are seeking an Embedded Linux Firmware Engineer to develop next-generation Intelligent PDUs (Power Distribution Units) used in Audio/Video racks, enterprise IT racks, and edge infrastructure environments. This role focuses primarily on embedded Linux application firmware, middleware services, backend feature development, and embedded web UI integration. The engineer will build customer-facing PDU functionality such as outlet scheduling, monitoring, telemetry, configuration management, sensor integration, and network management services by leveraging BSP and Hardware Abstraction Layer (HAL) APIs. The ideal candidate has strong experience in embedded Linux systems, C/C++ development, networking protocols, and feature-level embedded application development. Responsibilities Embedded Linux Application & Middleware Development - Develop embedded C/C++ applications and middleware services on Linux-based PDU platforms - Implement customer-facing features such as: - Outlet scheduling - Outlet grouping and sequencing - Power event monitoring - Threshold configuration - Sensor monitoring - Alerting and notifications - Design and maintain backend service architecture for long-running embedded applications - Integrate and utilize BSP/HAL APIs for hardware operations such as: - Outlet on/off control - Sensor access - Power telemetry retrieval Networking & Remote Management - Implement and maintain: - SNMP (v1/v2c/v3) - Modbus TCP - MQTT - HTTPS/REST APIs - WebSocket or embedded web communication interfaces - Develop network configuration and management features: - DHCP/static IP - DNS/NTP - Remote/Cloud access - Device discovery - Ensure reliability and stability of long-running network services - Implement secure communication using TLS/certificate-based authentica",
+      "url": "https://jobs.ashbyhq.com/netgear/849172b4-fc51-4a62-9013-c0a9ae6fcdb0",
+      "source": "productCompanyRadar-live",
+      "sourceCompany": {
+        "name": "NETGEAR",
+        "atsType": "ashby",
+        "atsSlug": "netgear",
+        "registryStatus": "watch",
+        "priority": 3
+      },
+      "discoveryDecision": "stale_junior_watch",
+      "score": 200,
+      "freshness": "archive",
+      "freshnessLabel": "Posted 111d ago",
+      "locationStatus": "india_onsite_verified",
+      "experience": "early",
+      "requiredYears": {
+        "min": null,
+        "max": null
+      },
+      "previewScore": 0,
+      "previewTier": "",
+      "profileRejection": "role",
+      "hardJuniorProof": true,
+      "reasons": [
+        "india_onsite_verified",
+        "hard-junior-proof",
+        "profile-role"
+      ]
+    },
+    {
+      "title": "Associate Commercial Counsel",
+      "company": "Harvey",
+      "location": "Remote",
+      "posted": "2026-01-21",
+      "description": "WHY HARVEY At Harvey, we’re transforming how legal and professional services operate. By combining frontier agentic AI, an enterprise-grade platform, and deep domain expertise, we’re reshaping how critical knowledge work gets done for decades to come. This is a rare chance to help build a generational company at a true inflection point. With 1500+ customers in 60+ countries, strong product-market fit, and world-class investor support, we’re scaling fast and defining a new category in real time. The work is ambitious, the bar is high, and the opportunity for growth — personal, professional, and financial — is unmatched. Our team moves fast, takes ownership, and is deeply committed to the mission — operating with intensity, staying close to our customers, and pushing each other for excellence. We live by three values: Decisiveness, Simplicity, and Job's Not Finished. We act quickly on clear judgment over perfect information, we believe simplicity is what scales, and we're never satisfied with where we are. If you want to do the best work of your career alongside people who share that drive, we'd love to build with you. At Harvey, the future of professional services is being written today — and we’re just getting started. ROLE OVERVIEW We are looking for a lawyer to join our legal team to expand our commercial function. You will interface with our go-to-market, business and cross-functional teams (including Engineering, Product and Security) to help ensure the fast, efficient execution of our agreements with customers. WHAT YOU'LL DO Generative AI has the power to greatly change the world and directly impact how things get done. Harvey is at the forefront of this change, and our mission is to make generative AI actionable and useful for our customers. This is a fast moving",
+      "url": "https://jobs.ashbyhq.com/harvey/14db71df-d597-4adb-961f-f197eaf174f1",
+      "source": "productCompanyRadar-live",
+      "sourceCompany": {
+        "name": "Harvey",
+        "atsType": "ashby",
+        "atsSlug": "harvey",
+        "registryStatus": "watch",
+        "priority": 3
+      },
+      "discoveryDecision": "stale_junior_watch",
+      "score": 200,
+      "freshness": "archive",
+      "freshnessLabel": "Posted 181d ago",
+      "locationStatus": "no_restriction_remote",
+      "experience": "early",
+      "requiredYears": {
+        "min": null,
+        "max": null
+      },
+      "previewScore": 0,
+      "previewTier": "",
+      "profileRejection": "role",
+      "hardJuniorProof": true,
+      "reasons": [
+        "no_restriction_remote",
+        "hard-junior-proof",
+        "profile-role"
+      ]
+    },
+    {
+      "title": "Inside Sales Associate",
+      "company": "Apna",
+      "location": "India",
+      "posted": "",
+      "description": "",
+      "url": "https://apply.workable.com/apna/j/85602B8CEC",
+      "source": "productCompanyRadar-live",
+      "sourceCompany": {
+        "name": "Apna",
+        "atsType": "workable",
+        "atsSlug": "apna",
+        "registryStatus": "watch",
+        "priority": 3
+      },
+      "discoveryDecision": "stale_junior_watch",
+      "score": 200,
+      "freshness": "unknown",
+      "freshnessLabel": "Freshness unknown",
+      "locationStatus": "india_onsite_verified",
+      "experience": "early",
+      "requiredYears": {
+        "min": null,
+        "max": null
+      },
+      "previewScore": 0,
+      "previewTier": "",
+      "profileRejection": "role",
+      "hardJuniorProof": true,
+      "reasons": [
+        "india_onsite_verified",
+        "hard-junior-proof",
+        "profile-role"
+      ]
+    }
+  ],
+  "companyResults": [
+    {
+      "company": "Atlassian",
+      "atsType": "greenhouse",
+      "atsSlug": "atlassian",
+      "priority": 1,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Automattic",
+      "atsType": "greenhouse",
+      "atsSlug": "automattic",
+      "priority": 1,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Confluent",
+      "atsType": "greenhouse",
+      "atsSlug": "confluent",
+      "priority": 1,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Couchbase",
+      "atsType": "greenhouse",
+      "atsSlug": "couchbase",
+      "priority": 1,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Freshworks",
+      "atsType": "greenhouse",
+      "atsSlug": "freshworks",
+      "priority": 1,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "HashiCorp",
+      "atsType": "greenhouse",
+      "atsSlug": "hashicorp",
+      "priority": 1,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "ServiceNow",
+      "atsType": "greenhouse",
+      "atsSlug": "servicenow",
+      "priority": 1,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Zapier",
+      "atsType": "greenhouse",
+      "atsSlug": "zapier",
+      "priority": 1,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Zuddl",
+      "atsType": "greenhouse",
+      "atsSlug": "zuddl",
+      "priority": 1,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Akamai",
+      "atsType": "greenhouse",
+      "atsSlug": "akamai",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Avalara",
+      "atsType": "greenhouse",
+      "atsSlug": "avalara",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "CertifID",
+      "atsType": "lever",
+      "atsSlug": "certifid",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Egnyte",
+      "atsType": "greenhouse",
+      "atsSlug": "egnyte",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "HubSpot",
+      "atsType": "greenhouse",
+      "atsSlug": "hubspot",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Indeed",
+      "atsType": "greenhouse",
+      "atsSlug": "indeed",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Nutanix",
+      "atsType": "greenhouse",
+      "atsSlug": "nutanix",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Palo Alto Networks",
+      "atsType": "greenhouse",
+      "atsSlug": "paloaltonetworks",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Rapid7",
+      "atsType": "greenhouse",
+      "atsSlug": "rapid7",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Salesforce",
+      "atsType": "greenhouse",
+      "atsSlug": "salesforce",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "SentinelOne",
+      "atsType": "greenhouse",
+      "atsSlug": "sentinelone",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Shopify",
+      "atsType": "greenhouse",
+      "atsSlug": "shopify",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Snowflake",
+      "atsType": "greenhouse",
+      "atsSlug": "snowflake",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Veeva Systems",
+      "atsType": "lever",
+      "atsSlug": "veeva",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {
+        "reject_fetch_error": 1
+      },
+      "leads": [],
+      "error": "company_fetch_timeout_60000ms"
+    },
+    {
+      "company": "Veza",
+      "atsType": "greenhouse",
+      "atsSlug": "veza",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Zoom",
+      "atsType": "greenhouse",
+      "atsSlug": "zoom",
+      "priority": 2,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "1Password",
+      "atsType": "ashby",
+      "atsSlug": "1password",
+      "priority": 3,
+      "directJobs": 67,
+      "radarJobs": 18,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Apna",
+      "atsType": "workable",
+      "atsSlug": "apna",
+      "priority": 3,
+      "directJobs": 6,
+      "radarJobs": 1,
+      "decisions": {
+        "stale_junior_watch": 1
+      },
+      "leads": [
+        {
+          "title": "Inside Sales Associate",
+          "company": "Apna",
+          "location": "India",
+          "posted": "",
+          "description": "",
+          "url": "https://apply.workable.com/apna/j/85602B8CEC",
+          "source": "productCompanyRadar-live",
+          "sourceCompany": {
+            "name": "Apna",
+            "atsType": "workable",
+            "atsSlug": "apna",
+            "registryStatus": "watch",
+            "priority": 3
+          },
+          "discoveryDecision": "stale_junior_watch",
+          "score": 200,
+          "freshness": "unknown",
+          "freshnessLabel": "Freshness unknown",
+          "locationStatus": "india_onsite_verified",
+          "experience": "early",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "previewScore": 0,
+          "previewTier": "",
+          "profileRejection": "role",
+          "hardJuniorProof": true,
+          "reasons": [
+            "india_onsite_verified",
+            "hard-junior-proof",
+            "profile-role"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Attentive.ai",
+      "atsType": "keka",
+      "atsSlug": "attentiveos.keka.com",
+      "priority": 3,
+      "directJobs": 18,
+      "radarJobs": 15,
+      "decisions": {
+        "stale_junior_watch": 1
+      },
+      "leads": [
+        {
+          "title": "Visual Design Intern",
+          "company": "Attentive.ai",
+          "location": "Noida, UP, India",
+          "posted": "2026-06-11",
+          "description": "Attentive.ai is a fast-growing vertical SaaS firm, funded by Peak XV (Surge), InfoEdge, Vertex Ventures, and Tenacity Ventures that provides innovative software solutions for the landscape, paving & construction industries in the United States and Canada. Our mission is to help businesses in this sp",
+          "url": "https://attentiveos.keka.com/careers/jobdetails/144399",
+          "source": "productCompanyRadar-live",
+          "sourceCompany": {
+            "name": "Attentive.ai",
+            "atsType": "keka",
+            "atsSlug": "attentiveos.keka.com",
+            "registryStatus": "watch",
+            "priority": 3
+          },
+          "discoveryDecision": "stale_junior_watch",
+          "score": 200,
+          "freshness": "archive",
+          "freshnessLabel": "Posted 40d ago",
+          "locationStatus": "india_onsite_verified",
+          "experience": "early",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "previewScore": 0,
+          "previewTier": "",
+          "profileRejection": "role",
+          "hardJuniorProof": true,
+          "reasons": [
+            "india_onsite_verified",
+            "hard-junior-proof",
+            "profile-role"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Baseten",
+      "atsType": "ashby",
+      "atsSlug": "baseten",
+      "priority": 3,
+      "directJobs": 71,
+      "radarJobs": 2,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Bugcrowd",
+      "atsType": "greenhouse",
+      "atsSlug": "bugcrowd",
+      "priority": 3,
+      "directJobs": 1,
+      "radarJobs": 1,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "CertifyOS",
+      "atsType": "ashby",
+      "atsSlug": "certifyos",
+      "priority": 3,
+      "directJobs": 9,
+      "radarJobs": 5,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Cimpress",
+      "atsType": "greenhouse",
+      "atsSlug": "cimpress",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "d-Matrix",
+      "atsType": "ashby",
+      "atsSlug": "d-Matrix",
+      "priority": 3,
+      "directJobs": 43,
+      "radarJobs": 8,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Docker",
+      "atsType": "ashby",
+      "atsSlug": "docker",
+      "priority": 3,
+      "directJobs": 53,
+      "radarJobs": 52,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "FUTO",
+      "atsType": "lever",
+      "atsSlug": "futo-org",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {
+        "reject_fetch_error": 1
+      },
+      "leads": [],
+      "error": "This operation was aborted"
+    },
+    {
+      "company": "Grafana Labs",
+      "atsType": "greenhouse",
+      "atsSlug": "grafanalabs",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Harvey",
+      "atsType": "ashby",
+      "atsSlug": "harvey",
+      "priority": 3,
+      "directJobs": 341,
+      "radarJobs": 58,
+      "decisions": {
+        "stale_junior_watch": 2
+      },
+      "leads": [
+        {
+          "title": "Law School Student Ambassador",
+          "company": "Harvey",
+          "location": "Remote",
+          "posted": "2026-06-25",
+          "description": "WHY HARVEY At Harvey, we’re transforming how legal and professional services operate. By combining frontier agentic AI, an enterprise-grade platform, and deep domain expertise, we’re reshaping how critical knowledge work gets done for decades to come. This is a rare chance to help build a generational company at a true inflection point. With 1500+ customers in 60+ countries, strong product-market fit, and world-class investor support, we’re scaling fast and defining a new category in real time. The work is ambitious, the bar is high, and the opportunity for growth — personal, professional, and financial — is unmatched. Our team moves fast, takes ownership, and is deeply committed to the mission — operating with intensity, staying close to our customers, and pushing each other for excellence. We live by three values: Decisiveness, Simplicity, and Job's Not Finished. We act quickly on clear judgment over perfect information, we believe simplicity is what scales, and we're never satisfied with where we are. If you want to do the best work of your career alongside people who share that drive, we'd love to build with you. At Harvey, the future of professional services is being written today — and we’re just getting started. ROLE OVERVIEW The Law School Student Ambassador is a current JD candidate who serves as Harvey's on-campus champion, connecting the product with the student community at their law school. This role sits within the Law School Partnerships team, whose mission is to make Harvey an indispensable part of legal education by embedding the platform into how students learn and work. By building peer-to-peer awareness and hosting hands-on programming, the Ambassador accelerates student adoption and generates insights that shape Harvey's academic go-to-market strate",
+          "url": "https://jobs.ashbyhq.com/harvey/a194c24f-38ee-4c7e-908b-060a16dfaa9d",
+          "source": "productCompanyRadar-live",
+          "sourceCompany": {
+            "name": "Harvey",
+            "atsType": "ashby",
+            "atsSlug": "harvey",
+            "registryStatus": "watch",
+            "priority": 3
+          },
+          "discoveryDecision": "stale_junior_watch",
+          "score": 200,
+          "freshness": "older",
+          "freshnessLabel": "Posted 26d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "previewScore": 0,
+          "previewTier": "",
+          "profileRejection": "role",
+          "hardJuniorProof": true,
+          "reasons": [
+            "no_restriction_remote",
+            "hard-junior-proof",
+            "profile-role"
+          ]
+        },
+        {
+          "title": "Associate Commercial Counsel",
+          "company": "Harvey",
+          "location": "Remote",
+          "posted": "2026-01-21",
+          "description": "WHY HARVEY At Harvey, we’re transforming how legal and professional services operate. By combining frontier agentic AI, an enterprise-grade platform, and deep domain expertise, we’re reshaping how critical knowledge work gets done for decades to come. This is a rare chance to help build a generational company at a true inflection point. With 1500+ customers in 60+ countries, strong product-market fit, and world-class investor support, we’re scaling fast and defining a new category in real time. The work is ambitious, the bar is high, and the opportunity for growth — personal, professional, and financial — is unmatched. Our team moves fast, takes ownership, and is deeply committed to the mission — operating with intensity, staying close to our customers, and pushing each other for excellence. We live by three values: Decisiveness, Simplicity, and Job's Not Finished. We act quickly on clear judgment over perfect information, we believe simplicity is what scales, and we're never satisfied with where we are. If you want to do the best work of your career alongside people who share that drive, we'd love to build with you. At Harvey, the future of professional services is being written today — and we’re just getting started. ROLE OVERVIEW We are looking for a lawyer to join our legal team to expand our commercial function. You will interface with our go-to-market, business and cross-functional teams (including Engineering, Product and Security) to help ensure the fast, efficient execution of our agreements with customers. WHAT YOU'LL DO Generative AI has the power to greatly change the world and directly impact how things get done. Harvey is at the forefront of this change, and our mission is to make generative AI actionable and useful for our customers. This is a fast moving",
+          "url": "https://jobs.ashbyhq.com/harvey/14db71df-d597-4adb-961f-f197eaf174f1",
+          "source": "productCompanyRadar-live",
+          "sourceCompany": {
+            "name": "Harvey",
+            "atsType": "ashby",
+            "atsSlug": "harvey",
+            "registryStatus": "watch",
+            "priority": 3
+          },
+          "discoveryDecision": "stale_junior_watch",
+          "score": 200,
+          "freshness": "archive",
+          "freshnessLabel": "Posted 181d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "early",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "previewScore": 0,
+          "previewTier": "",
+          "profileRejection": "role",
+          "hardJuniorProof": true,
+          "reasons": [
+            "no_restriction_remote",
+            "hard-junior-proof",
+            "profile-role"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Juniper Square",
+      "atsType": "ashby",
+      "atsSlug": "junipersquare",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {
+        "reject_fetch_error": 1
+      },
+      "leads": [],
+      "error": "This operation was aborted"
+    },
+    {
+      "company": "Jupiter",
+      "atsType": "keka",
+      "atsSlug": "jupiter.keka.com|b5279857-cf81-4dde-a215-fc48957ee2b5|default",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {
+        "reject_fetch_error": 1
+      },
+      "leads": [],
+      "error": "This operation was aborted"
+    },
+    {
+      "company": "LangChain",
+      "atsType": "ashby",
+      "atsSlug": "langchain",
+      "priority": 3,
+      "directJobs": 91,
+      "radarJobs": 28,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Locus",
+      "atsType": "freshteam",
+      "atsSlug": "locus",
+      "priority": 3,
+      "directJobs": 10,
+      "radarJobs": 7,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Mercury",
+      "atsType": "greenhouse",
+      "atsSlug": "mercury",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Miro",
+      "atsType": "greenhouse",
+      "atsSlug": "miro",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Modern Treasury",
+      "atsType": "ashby",
+      "atsSlug": "moderntreasury",
+      "priority": 3,
+      "directJobs": 7,
+      "radarJobs": 4,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "NETGEAR",
+      "atsType": "ashby",
+      "atsSlug": "netgear",
+      "priority": 3,
+      "directJobs": 32,
+      "radarJobs": 26,
+      "decisions": {
+        "stale_junior_watch": 1
+      },
+      "leads": [
+        {
+          "title": "Embedded Firmware Engineer, I",
+          "company": "NETGEAR",
+          "location": "Chennai, India, OnSite",
+          "posted": "2026-04-01",
+          "description": "Role Overview We are seeking an Embedded Linux Firmware Engineer to develop next-generation Intelligent PDUs (Power Distribution Units) used in Audio/Video racks, enterprise IT racks, and edge infrastructure environments. This role focuses primarily on embedded Linux application firmware, middleware services, backend feature development, and embedded web UI integration. The engineer will build customer-facing PDU functionality such as outlet scheduling, monitoring, telemetry, configuration management, sensor integration, and network management services by leveraging BSP and Hardware Abstraction Layer (HAL) APIs. The ideal candidate has strong experience in embedded Linux systems, C/C++ development, networking protocols, and feature-level embedded application development. Responsibilities Embedded Linux Application & Middleware Development - Develop embedded C/C++ applications and middleware services on Linux-based PDU platforms - Implement customer-facing features such as: - Outlet scheduling - Outlet grouping and sequencing - Power event monitoring - Threshold configuration - Sensor monitoring - Alerting and notifications - Design and maintain backend service architecture for long-running embedded applications - Integrate and utilize BSP/HAL APIs for hardware operations such as: - Outlet on/off control - Sensor access - Power telemetry retrieval Networking & Remote Management - Implement and maintain: - SNMP (v1/v2c/v3) - Modbus TCP - MQTT - HTTPS/REST APIs - WebSocket or embedded web communication interfaces - Develop network configuration and management features: - DHCP/static IP - DNS/NTP - Remote/Cloud access - Device discovery - Ensure reliability and stability of long-running network services - Implement secure communication using TLS/certificate-based authentica",
+          "url": "https://jobs.ashbyhq.com/netgear/849172b4-fc51-4a62-9013-c0a9ae6fcdb0",
+          "source": "productCompanyRadar-live",
+          "sourceCompany": {
+            "name": "NETGEAR",
+            "atsType": "ashby",
+            "atsSlug": "netgear",
+            "registryStatus": "watch",
+            "priority": 3
+          },
+          "discoveryDecision": "stale_junior_watch",
+          "score": 200,
+          "freshness": "archive",
+          "freshnessLabel": "Posted 111d ago",
+          "locationStatus": "india_onsite_verified",
+          "experience": "early",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "previewScore": 0,
+          "previewTier": "",
+          "profileRejection": "role",
+          "hardJuniorProof": true,
+          "reasons": [
+            "india_onsite_verified",
+            "hard-junior-proof",
+            "profile-role"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Netlify",
+      "atsType": "greenhouse",
+      "atsSlug": "netlify",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Ninjacart",
+      "atsType": "freshteam",
+      "atsSlug": "ninjacart",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {
+        "reject_fetch_error": 1
+      },
+      "leads": [],
+      "error": "This operation was aborted"
+    },
+    {
+      "company": "Open Financial Technologies",
+      "atsType": "keka",
+      "atsSlug": "openfinancial.keka.com|161570d3-d2be-4e8c-b233-d006f70cd371|default",
+      "priority": 3,
+      "directJobs": 1,
+      "radarJobs": 1,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Oyster",
+      "atsType": "ashby",
+      "atsSlug": "oyster",
+      "priority": 3,
+      "directJobs": 16,
+      "radarJobs": 12,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Pinecone",
+      "atsType": "ashby",
+      "atsSlug": "pinecone",
+      "priority": 3,
+      "directJobs": 5,
+      "radarJobs": 2,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Ramp",
+      "atsType": "ashby",
+      "atsSlug": "ramp",
+      "priority": 3,
+      "directJobs": 121,
+      "radarJobs": 11,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Recharge",
+      "atsType": "ashby",
+      "atsSlug": "recharge",
+      "priority": 3,
+      "directJobs": 2,
+      "radarJobs": 1,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Regrello",
+      "atsType": "lever",
+      "atsSlug": "regrello",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {
+        "reject_fetch_error": 1
+      },
+      "leads": [],
+      "error": "This operation was aborted"
+    },
+    {
+      "company": "Render",
+      "atsType": "ashby",
+      "atsSlug": "render",
+      "priority": 3,
+      "directJobs": 29,
+      "radarJobs": 2,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Reo.Dev",
+      "atsType": "ashby",
+      "atsSlug": "reo-dev",
+      "priority": 3,
+      "directJobs": 6,
+      "radarJobs": 4,
+      "decisions": {
+        "fresh_open_level_watch": 1,
+        "stale_junior_watch": 1
+      },
+      "leads": [
+        {
+          "title": "Backend Engineer Q2-02",
+          "company": "Reo.Dev",
+          "location": "Bengaluru, OnSite",
+          "posted": "2026-07-16",
+          "description": "Please read this Job Description carefully before applying for this role! Job Function: Engineering Job Title: Software Engineer Location: Bangalore, India( Hybrid) 👋 MEET REO.DEV http://Reo.Dev - Origins: Reo.Dev http://Reo.Dev was founded in March 2023 by Achintya https://www.linkedin.com/in/achintyagupta/, Gaurav https://www.linkedin.com/in/jgaurav/ and Piyush https://www.linkedin.com/in/piyush-agarwal-21244213/ – All of them are 2nd time Entrepreneurs [read more on the Founding team below] - Value Prop: Reo.Dev http://Reo.Dev provides Sales and Marketing Intelligence for Developer Tool companies. Developer Tool companies use the Intelligence provided by Reo.Dev http://Reo.Dev to grow their Developer Adoption and Revenue. We are a “Category creator” and currently no other company offers the capabilities Reo.Dev http://Reo.Dev does - Customers: Our Customer base includes some of the most respected DevTool companies [see more details below]. All of our Customers are in the US and EU. We are hugely Customer centric and satisfaction scores are very high. [read more on customer feedback below] - Traction: We have grown 850% year-on-year [2024 vs 2023]. We price at a Premium and have 90%+ Gross margin - Funding: We are funded by the most reputed VCs from India and the US [see more on Fundraise below] ORIGINS AND VALUE PROP 🏗️ ABOUT THE DEVELOPER TOOLS INDUSTRY: Developer tools is a $500 billion industry, generates $50B in revenue annually and has been growing at 22% year on year. Source https://tylerjewell.substack.com/p/the-developer-led-landscape-20-08-28 By definition, this industry is at the frontier of technology. Innovation happens extremely fast in this industry. Teams need to have a strong technological background to build for this industry Developer tools can sc",
+          "url": "https://jobs.ashbyhq.com/reo-dev/e8d4aead-5ddf-4565-8617-094311cbf27d",
+          "source": "productCompanyRadar-live",
+          "sourceCompany": {
+            "name": "Reo.Dev",
+            "atsType": "ashby",
+            "atsSlug": "reo-dev",
+            "registryStatus": "watch",
+            "priority": 3
+          },
+          "discoveryDecision": "fresh_open_level_watch",
+          "score": 400,
+          "freshness": "recent",
+          "freshnessLabel": "Posted 5d ago",
+          "locationStatus": "india_hybrid_verified",
+          "experience": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "previewScore": 86,
+          "previewTier": "Hybrid India",
+          "profileRejection": "",
+          "hardJuniorProof": false,
+          "reasons": [
+            "india_hybrid_verified",
+            "recent",
+            "software-0-4-profile-match"
+          ]
+        },
+        {
+          "title": "Associate Brand Marketing",
+          "company": "Reo.Dev",
+          "location": "Bengaluru, OnSite",
+          "posted": "2026-05-14",
+          "description": "MEET REO.DEV http://Reo.Dev - Origins: Reo.Dev http://Reo.Dev was founded in March 2023 by Achintya https://www.linkedin.com/in/achintyagupta/, Gaurav https://www.linkedin.com/in/jgaurav/ and Piyush https://www.linkedin.com/in/piyush-agarwal-21244213/ – All of them are 2nd time Entrepreneurs [read more on the Founding team below] - Value Prop: Reo.Dev http://Reo.Dev provides Revenue Intelligence for Developer tool companies. We are category creators and currently no other company has the capabilities Reo.Dev http://Reo.Dev has. Our closest parallel is 6sense.com http://6sense.com which operates in the B2B SaaS industry and does not serve DevTool companies - Customers: Our Customer base includes some of the most respected DevTool companies [see more details below]. All of our Customers are in the US and EU. We are hugely Customer centric and satisfaction scores are very high. [read more on customer feedback below] - Traction: We have grown 5X in 2024 vs. Dec’2023 and are on track to grow 10X in 2024 vs. Dec’2023. We price at a Premium and have 90%+ Gross margin - Funding: We are funded by the most reputed VCs from India and the US [see more on Fundraise below] ORIGINS AND VALUE PROP 🏗️ ABOUT THE DEVELOPER TOOLS INDUSTRY: Developer tools is a $500 billion industry, generates $50B in revenue annually and has been growing at 22% year on year. Source https://tylerjewell.substack.com/p/the-developer-led-landscape-20-08-28 By definition, this industry is at the frontier of technology. Innovation happens extremely fast in this industry. Teams need to have a strong technological background to build for this industry Developer tools can scale up globally, generate strong revenue and have high profit margins 🏆 REO.DEV http://Reo.Dev VALUE PROP Reo.Dev http://Reo.Dev is a modern",
+          "url": "https://jobs.ashbyhq.com/reo-dev/c4ded599-6b75-45ad-8cb1-e86e2caff2aa",
+          "source": "productCompanyRadar-live",
+          "sourceCompany": {
+            "name": "Reo.Dev",
+            "atsType": "ashby",
+            "atsSlug": "reo-dev",
+            "registryStatus": "watch",
+            "priority": 3
+          },
+          "discoveryDecision": "stale_junior_watch",
+          "score": 200,
+          "freshness": "archive",
+          "freshnessLabel": "Posted 68d ago",
+          "locationStatus": "india_onsite_verified",
+          "experience": "early",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "previewScore": 0,
+          "previewTier": "",
+          "profileRejection": "role",
+          "hardJuniorProof": true,
+          "reasons": [
+            "india_onsite_verified",
+            "hard-junior-proof",
+            "profile-role"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Sense",
+      "atsType": "greenhouse",
+      "atsSlug": "sense",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Sentry",
+      "atsType": "ashby",
+      "atsSlug": "sentry",
+      "priority": 3,
+      "directJobs": 50,
+      "radarJobs": 7,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Slack",
+      "atsType": "greenhouse",
+      "atsSlug": "slack",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {
+        "reject_fetch_error": 1
+      },
+      "leads": [],
+      "error": "This operation was aborted"
+    },
+    {
+      "company": "Sourcegraph",
+      "atsType": "greenhouse",
+      "atsSlug": "sourcegraph91",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {
+        "reject_fetch_error": 1
+      },
+      "leads": [],
+      "error": "This operation was aborted"
+    },
+    {
+      "company": "Supabase",
+      "atsType": "ashby",
+      "atsSlug": "supabase",
+      "priority": 3,
+      "directJobs": 55,
+      "radarJobs": 53,
+      "decisions": {
+        "fresh_open_level_watch": 1,
+        "stale_junior_watch": 1
+      },
+      "leads": [
+        {
+          "title": "Supalite Engineer",
+          "company": "Supabase",
+          "location": "Remote",
+          "posted": "2026-07-17",
+          "description": "ABOUT SUPABASE Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. ABOUT THE ROLE We're looking for engineers to join the team building Supabase Lite https://www.npmjs.com/package/@supabase/lite, a lightweight, TypeScript-native implementation of Supabase. It runs interchangeably on SQLite and Postgres and ships a PostgREST and Auth compatible API, so applications written against @supabase/supabase-js work as-is. It exists because AI builders and platform partners need a database they can give to every prototype without the cost or the wait: sub-second provisioning, a footprint small enough to run inside a sandbox, and an upgrade path to full Supabase when an app graduates to production. This is a role with a lot of agency. Small team, working product, patterns still to be set - you'll own large areas end to end and make real decisions from day one. WHAT YOU'LL BE RESPONSIBLE FOR In this role, you'll: - Grow API compatibility with the Supabase client, keeping behavior faithful to hosted Supabase and backed by conformance tests - Bring more of the Supabase stack to SQLite - Build and harden the path for upgrading a project from Supabase Lite to full Supabase - Own the developer experience end to end: the CLI, local tooling, and docs - Build and harden the hosted offering on a scale-to-zero, near-zero-cost footing, kept loosely coupled so the implementation can be swapped without a rewrite - Work directly with design partners and turn real-world migration and integration friction into a sharper product - Engage with the open-source community and contribute back to t",
+          "url": "https://jobs.ashbyhq.com/supabase/b75ba81e-54cc-4393-a575-bc41776b0113",
+          "source": "productCompanyRadar-live",
+          "sourceCompany": {
+            "name": "Supabase",
+            "atsType": "ashby",
+            "atsSlug": "supabase",
+            "registryStatus": "watch",
+            "priority": 3
+          },
+          "discoveryDecision": "fresh_open_level_watch",
+          "score": 399,
+          "freshness": "recent",
+          "freshnessLabel": "Posted 4d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "unknown",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "previewScore": 84,
+          "previewTier": "Open Remote",
+          "profileRejection": "",
+          "hardJuniorProof": false,
+          "reasons": [
+            "no_restriction_remote",
+            "recent",
+            "software-0-4-profile-match"
+          ]
+        },
+        {
+          "title": "Software Engineer - Auth",
+          "company": "Supabase",
+          "location": "Remote",
+          "posted": "2026-04-08",
+          "description": "ABOUT SUPABASE Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search. All services are deeply integrated and designed for growth. ABOUT THE ROLE Auth https://supabase.com/auth, written in Go https://github.com/supabase/auth (server) and with client libraries for TypeScript https://github.com/supabase/auth-js, SSR https://github.com/supabase/ssr and for other frameworks and technologies, is one of the most popular products in the Supabase stack. We are seeking someone to help us build new and maintain existing Auth features. WHAT YOU’LL BE RESPONSIBLE FOR - Designing and implementing secure, scalable authentication features in Go and TypeScript. - Working across the stack: from server-side protocols to client-side libraries for frameworks like Next.js. - Owning the performance, reliability, and scalability of the Auth server across Supabase's infrastructure. - Contributing to the evolution of our Auth architecture, including support for OAuth, OIDC, SAML, and other protocols. - Planning and executing safe database migrations across a large fleet of Postgres instances. - Building and improving observability: metrics, tracing, alerting, and dashboards to keep the system healthy at scale. - Writing and reviewing RFCs as part of our product development process. - Collaborating with engineers across Supabase to ensure a seamless experience for developers using our tools. - Supporting the community and responding to developer feedback on GitHub, Discord, and other channels. YOU MIGHT BE A GOOD FIT IF YOU - (Required) Have 4+ years of professional experience writing and shipping Go in production. - (Required) Have 2+ years of profess",
+          "url": "https://jobs.ashbyhq.com/supabase/e569b7f7-fa8f-4139-86f6-4f52b456882d",
+          "source": "productCompanyRadar-live",
+          "sourceCompany": {
+            "name": "Supabase",
+            "atsType": "ashby",
+            "atsSlug": "supabase",
+            "registryStatus": "watch",
+            "priority": 3
+          },
+          "discoveryDecision": "stale_junior_watch",
+          "score": 284,
+          "freshness": "archive",
+          "freshnessLabel": "Posted 104d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "early",
+          "requiredYears": {
+            "min": 4,
+            "max": null
+          },
+          "previewScore": 84,
+          "previewTier": "Open Remote",
+          "profileRejection": "",
+          "hardJuniorProof": true,
+          "reasons": [
+            "no_restriction_remote",
+            "hard-junior-proof",
+            "software-0-4-profile-match"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Swiggy",
+      "atsType": "greenhouse",
+      "atsSlug": "swiggy",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Temporal",
+      "atsType": "greenhouse",
+      "atsSlug": "temporaltechnologies",
+      "priority": 3,
+      "directJobs": 2,
+      "radarJobs": 2,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Twingate",
+      "atsType": "lever",
+      "atsSlug": "twingate",
+      "priority": 3,
+      "directJobs": 3,
+      "radarJobs": 2,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Uniphore",
+      "atsType": "workday",
+      "atsSlug": "uniphore.wd503.myworkdayjobs.com|uniphore|Uniphore",
+      "priority": 3,
+      "directJobs": 26,
+      "radarJobs": 2,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Velocity",
+      "atsType": "greenhouse",
+      "atsSlug": "velocity",
+      "priority": 3,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Vercel",
+      "atsType": "greenhouse",
+      "atsSlug": "vercel",
+      "priority": 3,
+      "directJobs": 2,
+      "radarJobs": 2,
+      "decisions": {},
+      "leads": []
+    }
+  ]
+}

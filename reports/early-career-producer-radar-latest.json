@@ -1,0 +1,2599 @@
+{
+  "generatedAt": "2026-07-20T15:48:11.378Z",
+  "purpose": "Early-career producer radar for the 0-4 India Software Engineer product lane. This ranks companies by fresher-producing proof, not raw job volume.",
+  "registry": {
+    "totalRegistryEntries": 137,
+    "approvedActiveWithAts": 54
+  },
+  "sourceCoverage": {
+    "sourcePriorityGeneratedAt": "2026-07-19T19:15:00.850Z",
+    "latestScoutGeneratedAt": "2026-07-19T19:38:17.255Z",
+    "latestScoutWasTargeted": true,
+    "latestScoutTargets": [
+      "canonical",
+      "gitlab",
+      "point72",
+      "stripe",
+      "okta",
+      "twilio"
+    ],
+    "warning": "Latest radar-scout report is targeted. Run a full radar:scout before final promotion decisions."
+  },
+  "approvedEarlyCareerRows": [
+    {
+      "company": "GitLab",
+      "atsType": "greenhouse",
+      "atsSlug": "gitlab",
+      "currentBucket": "producer",
+      "directJobs": 21,
+      "strictIndiaJobs": 21,
+      "previewActiveJobs": 11,
+      "previewQualifiedJobs": 2,
+      "producerScore": 71,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Director, Engineering, Platform Operations & Productivity",
+          "reason": "stale",
+          "location": "Bangalore, India",
+          "posted": "2026-07-13",
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8626772002"
+        },
+        {
+          "title": "Director, Support (Bengaluru)",
+          "reason": "role",
+          "location": "Bangalore, India",
+          "posted": "2026-07-16",
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8629019002"
+        },
+        {
+          "title": "Engineering Manager, Cell Infrastructure",
+          "reason": "stale",
+          "location": "Bangalore, India",
+          "posted": "2026-07-06",
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615946002"
+        }
+      ]
+    },
+    {
+      "company": "MariaDB",
+      "atsType": "greenhouse",
+      "atsSlug": "mariadbplc",
+      "currentBucket": "producer",
+      "directJobs": 4,
+      "strictIndiaJobs": 4,
+      "previewActiveJobs": 2,
+      "previewQualifiedJobs": 1,
+      "producerScore": 47,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Professional Services Consultant",
+          "reason": "role",
+          "location": "Remote - India",
+          "posted": "2026-07-17",
+          "url": "https://job-boards.eu.greenhouse.io/mariadbplc/jobs/4930391101"
+        },
+        {
+          "title": "QA & Release Engineer",
+          "reason": "stale",
+          "location": "Remote - India",
+          "posted": "2026-07-08",
+          "url": "https://job-boards.eu.greenhouse.io/mariadbplc/jobs/4914982101"
+        }
+      ]
+    },
+    {
+      "company": "Ontic",
+      "atsType": "ashby",
+      "atsSlug": "Ontic",
+      "currentBucket": "producer",
+      "directJobs": 14,
+      "strictIndiaJobs": 7,
+      "previewActiveJobs": 4,
+      "previewQualifiedJobs": 1,
+      "producerScore": 46,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Product Owner",
+          "reason": "stale",
+          "location": "Pune, India",
+          "posted": "2026-07-09",
+          "url": "https://jobs.ashbyhq.com/Ontic/a436ccdb-f590-4cee-aa41-e7d696f6e44e"
+        },
+        {
+          "title": "Software Engineer",
+          "reason": "stale",
+          "location": "Noida / Pune, OnSite",
+          "posted": "2026-07-13",
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        },
+        {
+          "title": "Product Owner",
+          "reason": "stale",
+          "location": "Noida, India",
+          "posted": "2026-07-13",
+          "url": "https://jobs.ashbyhq.com/Ontic/1c54cb1b-1011-49e7-8198-783bcd5b3292"
+        }
+      ]
+    },
+    {
+      "company": "Light & Wonder",
+      "atsType": "workday",
+      "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|LightWonderExternalCareers",
+      "currentBucket": "producer",
+      "directJobs": 55,
+      "strictIndiaJobs": 13,
+      "previewActiveJobs": 9,
+      "previewQualifiedJobs": 1,
+      "producerScore": 42,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Data Engineer |Snowflake| Python | SQL| Data Modelling | PowerBI / Tableau",
+          "reason": "role",
+          "location": "Bangalore, India",
+          "posted": "Posted 2 Days Ago",
+          "url": "https://lnw.wd5.myworkdayjobs.com/job/Bangalore-India/Data-Engineer_R321928"
+        },
+        {
+          "title": "ASSOCIATE SOFTWARE ENGINEER",
+          "reason": "unknown",
+          "location": "Bangalore, India",
+          "posted": "Posted 3 Days Ago",
+          "url": "https://lnw.wd5.myworkdayjobs.com/job/Bangalore-India/ASSOCIATE-SOFTWARE-ENGINEER_R322508"
+        },
+        {
+          "title": "ASSOCIATE SOFTWARE ENGINEER",
+          "reason": "unknown",
+          "location": "Bangalore, India",
+          "posted": "Posted 3 Days Ago",
+          "url": "https://lnw.wd5.myworkdayjobs.com/job/Bangalore-India/ASSOCIATE-SOFTWARE-ENGINEER_R322501"
+        }
+      ]
+    },
+    {
+      "company": "Twilio",
+      "atsType": "greenhouse",
+      "atsSlug": "twilio",
+      "currentBucket": "producer",
+      "directJobs": 19,
+      "strictIndiaJobs": 19,
+      "previewActiveJobs": 6,
+      "previewQualifiedJobs": 1,
+      "producerScore": 42,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Applications Engineer 2",
+          "reason": "stale",
+          "location": "Remote - India",
+          "posted": "2026-06-30",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/7781659"
+        },
+        {
+          "title": "Associate Application Engineer",
+          "reason": "stale",
+          "location": "Remote - India",
+          "posted": "2026-07-13",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/8048659"
+        },
+        {
+          "title": "Senior Application Engineer, Zuora Billing",
+          "reason": "level",
+          "location": "Remote - India",
+          "posted": "2026-07-17",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/8048661"
+        }
+      ]
+    },
+    {
+      "company": "Razorpay",
+      "atsType": "greenhouse",
+      "atsSlug": "razorpaysoftwareprivatelimited",
+      "currentBucket": "producer",
+      "directJobs": 22,
+      "strictIndiaJobs": 16,
+      "previewActiveJobs": 12,
+      "previewQualifiedJobs": 1,
+      "producerScore": 30,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Account Manager, Banking Alliance",
+          "reason": "stale",
+          "location": "Mumbai",
+          "posted": "2026-07-13",
+          "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4711522005"
+        },
+        {
+          "title": "Associate Manager, Startup Accounts",
+          "reason": "stale",
+          "location": "Bengaluru",
+          "posted": "2026-07-03",
+          "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4711971005"
+        },
+        {
+          "title": "Design Builder",
+          "reason": "stale",
+          "location": "Bengaluru",
+          "posted": "2026-07-15",
+          "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4712114005"
+        }
+      ]
+    },
+    {
+      "company": "Sarvam AI",
+      "atsType": "ashby",
+      "atsSlug": "sarvam",
+      "currentBucket": "producer",
+      "directJobs": 63,
+      "strictIndiaJobs": 63,
+      "previewActiveJobs": 8,
+      "previewQualifiedJobs": 1,
+      "producerScore": 30,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Product Operations & Analytics Intern",
+          "reason": "role",
+          "location": "Bengaluru, OnSite",
+          "posted": "2026-07-19",
+          "url": "https://jobs.ashbyhq.com/sarvam/6a5df2a7-5335-41b7-9b50-7f2f5de26d18"
+        },
+        {
+          "title": "Senior Manager, Growth Marketing (Performance)",
+          "reason": "stale",
+          "location": "Bengaluru, OnSite",
+          "posted": "2026-07-05",
+          "url": "https://jobs.ashbyhq.com/sarvam/ad1549b6-3022-46b6-a5b7-01d5b11198df"
+        },
+        {
+          "title": "Senior Manager, Growth Marketing (Organic)",
+          "reason": "stale",
+          "location": "Bengaluru, OnSite",
+          "posted": "2026-07-05",
+          "url": "https://jobs.ashbyhq.com/sarvam/781b1d5a-b585-4fbd-afe0-e6e4a997482e"
+        }
+      ]
+    },
+    {
+      "company": "CrowdStrike",
+      "atsType": "workday",
+      "atsSlug": "crowdstrike.wd5.myworkdayjobs.com|crowdstrike|crowdstrikecareers",
+      "currentBucket": "producer",
+      "directJobs": 83,
+      "strictIndiaJobs": 16,
+      "previewActiveJobs": 15,
+      "previewQualifiedJobs": 1,
+      "producerScore": 16,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Corporate Account Executive, Kolkata (Remote, IND)",
+          "reason": "stale",
+          "location": "India - Remote",
+          "posted": "Posted 5 Days Ago",
+          "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/India---Remote/Corporate-Account-Executive--Remote--IND-_R27406"
+        },
+        {
+          "title": "Corporate Account Manager, Hyderabad (Remote)",
+          "reason": "stale",
+          "location": "India - Bangalore",
+          "posted": "Posted 5 Days Ago",
+          "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/India---Bangalore/Corporate-Account-Executive_R27404-1"
+        },
+        {
+          "title": "Sr. AI Engineer - 2.00 pm to 11.00 pm IST (Remote, IND)",
+          "reason": "role",
+          "location": "India - Remote",
+          "posted": "Posted 2 Days Ago",
+          "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/India---Remote/AI-Engineer-Remote--IND-_R29106"
+        }
+      ]
+    },
+    {
+      "company": "Point72",
+      "atsType": "greenhouse",
+      "atsSlug": "point72",
+      "currentBucket": "stale_watch",
+      "directJobs": 30,
+      "strictIndiaJobs": 30,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 15,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Comprinno",
+      "atsType": "keka",
+      "atsSlug": "comprinno.keka.com",
+      "currentBucket": "stale_watch",
+      "directJobs": 26,
+      "strictIndiaJobs": 23,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 15,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Canonical",
+      "atsType": "greenhouse",
+      "atsSlug": "canonical",
+      "currentBucket": "stale_watch",
+      "directJobs": 30,
+      "strictIndiaJobs": 16,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 15,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Kobie",
+      "atsType": "lever",
+      "atsSlug": "kobie",
+      "currentBucket": "stale_watch",
+      "directJobs": 24,
+      "strictIndiaJobs": 12,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 12,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Druva",
+      "atsType": "greenhouse",
+      "atsSlug": "druva",
+      "currentBucket": "stale_watch",
+      "directJobs": 10,
+      "strictIndiaJobs": 10,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 10,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Yugabyte",
+      "atsType": "greenhouse",
+      "atsSlug": "yugabyte",
+      "currentBucket": "stale_watch",
+      "directJobs": 10,
+      "strictIndiaJobs": 10,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 10,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Datadog",
+      "atsType": "greenhouse",
+      "atsSlug": "datadog",
+      "currentBucket": "stale_watch",
+      "directJobs": 30,
+      "strictIndiaJobs": 9,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 9,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Postman",
+      "atsType": "greenhouse",
+      "atsSlug": "postman",
+      "currentBucket": "stale_watch",
+      "directJobs": 30,
+      "strictIndiaJobs": 5,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 5,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Precision Medicine Group",
+      "atsType": "greenhouse",
+      "atsSlug": "precisionmedicinegroup",
+      "currentBucket": "noisy_repair",
+      "directJobs": 12,
+      "strictIndiaJobs": 12,
+      "previewActiveJobs": 4,
+      "previewQualifiedJobs": 0,
+      "producerScore": 4,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Analyst, Business & Competitive Intelligence",
+          "reason": "role",
+          "location": "Remote, India",
+          "posted": "2026-07-16",
+          "url": "https://job-boards.greenhouse.io/precisionmedicinegroup/jobs/6117565004"
+        },
+        {
+          "title": "Analyst, Business & Competitive Intelligence",
+          "reason": "stale",
+          "location": "Remote, India",
+          "posted": "2026-07-02",
+          "url": "https://job-boards.greenhouse.io/precisionmedicinegroup/jobs/6107497004"
+        },
+        {
+          "title": "QA Engineer I",
+          "reason": "stale",
+          "location": "Remote, India",
+          "posted": "2026-07-02",
+          "url": "https://job-boards.greenhouse.io/precisionmedicinegroup/jobs/6105760004"
+        }
+      ]
+    },
+    {
+      "company": "Teachmint",
+      "atsType": "keka",
+      "atsSlug": "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default",
+      "currentBucket": "stale_watch",
+      "directJobs": 25,
+      "strictIndiaJobs": 4,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 4,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Notion",
+      "atsType": "ashby",
+      "atsSlug": "notion",
+      "currentBucket": "stale_watch",
+      "directJobs": 140,
+      "strictIndiaJobs": 3,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 3,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Almabase",
+      "atsType": "ashby",
+      "atsSlug": "Almabase",
+      "currentBucket": "stale_watch",
+      "directJobs": 4,
+      "strictIndiaJobs": 2,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 2,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "LiveKit",
+      "atsType": "ashby",
+      "atsSlug": "livekit",
+      "currentBucket": "stale_watch",
+      "directJobs": 29,
+      "strictIndiaJobs": 2,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 2,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Netomi",
+      "atsType": "lever",
+      "atsSlug": "netomi",
+      "currentBucket": "noisy_repair",
+      "directJobs": 27,
+      "strictIndiaJobs": 19,
+      "previewActiveJobs": 3,
+      "previewQualifiedJobs": 0,
+      "producerScore": 1,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Agentic Product Manager",
+          "reason": "stale",
+          "location": "Gurugram",
+          "posted": "2026-07-02",
+          "url": "https://jobs.lever.co/netomi/a8cc0d22-25b4-48f4-a6b1-0d1fd37bcc84"
+        },
+        {
+          "title": "People Consultant",
+          "reason": "stale",
+          "location": "Gurugram",
+          "posted": "2026-07-14",
+          "url": "https://jobs.lever.co/netomi/fc5e1101-ed93-4a94-ba18-b81a0438a086"
+        },
+        {
+          "title": "Software Architect",
+          "reason": "level",
+          "location": "Remote - India",
+          "posted": "2026-07-16",
+          "url": "https://jobs.lever.co/netomi/c48f606c-74ad-45fb-9973-e748e1cafb71"
+        }
+      ]
+    },
+    {
+      "company": "Karat",
+      "atsType": "greenhouse",
+      "atsSlug": "karat",
+      "currentBucket": "stale_watch",
+      "directJobs": 1,
+      "strictIndiaJobs": 1,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 1,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Paytm",
+      "atsType": "lever",
+      "atsSlug": "paytm",
+      "currentBucket": "noisy_repair",
+      "directJobs": 234,
+      "strictIndiaJobs": 178,
+      "previewActiveJobs": 48,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Account Executive - AI Agentic Enterprise Sales (Dubai)",
+          "reason": "stale",
+          "location": "Dubai",
+          "posted": "2026-07-03",
+          "url": "https://jobs.lever.co/paytm/9eed4fec-73f7-4114-a5d3-b2f689c92e8c"
+        },
+        {
+          "title": "Accounts Payable Specialist",
+          "reason": "stale",
+          "location": "Noida, Uttar Pradesh",
+          "posted": "2026-06-30",
+          "url": "https://jobs.lever.co/paytm/8182f4b5-4dcb-4d3d-87fc-93a0d8730d3d"
+        },
+        {
+          "title": "Ad Sales (KAM) - DM/ Sr. Manager - Paytm Ads - Ahmedabad & Pune",
+          "reason": "role",
+          "location": "Ahmedabad, Gujarat",
+          "posted": "2026-07-16",
+          "url": "https://jobs.lever.co/paytm/6a58ff15-c57c-40bc-948f-e958875bc2a7"
+        }
+      ]
+    },
+    {
+      "company": "BrowserStack",
+      "atsType": "workday",
+      "atsSlug": "https://browserstack.wd3.myworkdayjobs.com/External",
+      "currentBucket": "noisy_repair",
+      "directJobs": 31,
+      "strictIndiaJobs": 22,
+      "previewActiveJobs": 14,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Lead - Sales Strategy & Operations",
+          "reason": "role",
+          "location": "Mumbai Remote",
+          "posted": "Posted 2 Days Ago",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Lead---Sales-Strategy---Operations---Location---Mumbai--_JR102911"
+        },
+        {
+          "title": "Account Manager - Strategic Sales",
+          "reason": "role",
+          "location": "Mumbai Remote",
+          "posted": "Posted 4 Days Ago",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Manager---Strategic-Sales_JR103457"
+        },
+        {
+          "title": "Account Manager - Strategic Sales",
+          "reason": "stale",
+          "location": "Mumbai Remote",
+          "posted": "Posted 5 Days Ago",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Manager---Strategic-Sales_JR103459"
+        }
+      ]
+    },
+    {
+      "company": "GoKwik",
+      "atsType": "keka",
+      "atsSlug": "gokwik.keka.com|19d678f6-8b79-4532-a5f0-d57b593a822e|default",
+      "currentBucket": "noisy_repair",
+      "directJobs": 21,
+      "strictIndiaJobs": 18,
+      "previewActiveJobs": 14,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Assistant Manager - Sales",
+          "reason": "role",
+          "location": "Gurugram, HR, India",
+          "posted": "2026-07-17",
+          "url": "https://gokwik.keka.com/careers/jobdetails/151672"
+        },
+        {
+          "title": "Intern - Offline Marketing",
+          "reason": "role",
+          "location": "Bangalore, KA, India / Gurugram, HR, India",
+          "posted": "2026-07-17",
+          "url": "https://gokwik.keka.com/careers/jobdetails/151549"
+        },
+        {
+          "title": "Manager - Retention Marketing",
+          "reason": "role",
+          "location": "Bangalore, KA, India / Gurugram, HR, India",
+          "posted": "2026-07-16",
+          "url": "https://gokwik.keka.com/careers/jobdetails/151458"
+        }
+      ]
+    },
+    {
+      "company": "Signzy",
+      "atsType": "keka",
+      "atsSlug": "signzy.keka.com|54e30b3d-e138-4862-8055-8b2ce8c31009|default",
+      "currentBucket": "noisy_repair",
+      "directJobs": 45,
+      "strictIndiaJobs": 36,
+      "previewActiveJobs": 11,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Business Development Specialist - US",
+          "reason": "stale",
+          "location": "Gurugram, Haryana, India",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134200"
+        },
+        {
+          "title": "Lead Generation Associate",
+          "reason": "stale",
+          "location": "Bangalore, KA, India",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134197"
+        },
+        {
+          "title": "Partnership Intern",
+          "reason": "stale",
+          "location": "Mumbai, MH, India",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134195"
+        }
+      ]
+    },
+    {
+      "company": "Five9",
+      "atsType": "greenhouse",
+      "atsSlug": "five9",
+      "currentBucket": "noisy_repair",
+      "directJobs": 30,
+      "strictIndiaJobs": 30,
+      "previewActiveJobs": 10,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Apprentice- Technical Support",
+          "reason": "stale",
+          "location": "India, Bengaluru (Onsite)",
+          "posted": "2026-07-08",
+          "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6111442004"
+        },
+        {
+          "title": "Data Engineer II",
+          "reason": "stale",
+          "location": "India, Bengaluru (Hybrid)",
+          "posted": "2026-07-15",
+          "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6116766004"
+        },
+        {
+          "title": "Data Engineer II",
+          "reason": "stale",
+          "location": "India, Chennai",
+          "posted": "2026-07-15",
+          "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6116746004"
+        }
+      ]
+    },
+    {
+      "company": "Skylo",
+      "atsType": "ashby",
+      "atsSlug": "skylo",
+      "currentBucket": "noisy_repair",
+      "directJobs": 37,
+      "strictIndiaJobs": 30,
+      "previewActiveJobs": 10,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Director, Cloud Infrastructure",
+          "reason": "stale",
+          "location": "Bangalore, India, Hybrid",
+          "posted": "2026-07-13",
+          "url": "https://jobs.ashbyhq.com/skylo/0f8bd1fe-0f6b-4215-9edc-48ebccaa69a0"
+        },
+        {
+          "title": "Senior QA Engineer",
+          "reason": "role",
+          "location": "Bangalore, India, Hybrid",
+          "posted": "2026-07-16",
+          "url": "https://jobs.ashbyhq.com/skylo/3729a168-f8f5-40a4-b312-06405c70f4b5"
+        },
+        {
+          "title": "Senior Data Engineer",
+          "reason": "stale",
+          "location": "Bangalore, India, Hybrid",
+          "posted": "2026-07-13",
+          "url": "https://jobs.ashbyhq.com/skylo/aa4fd9ed-4586-408c-9b9f-ec1d8c48ebcb"
+        }
+      ]
+    },
+    {
+      "company": "Zscaler",
+      "atsType": "greenhouse",
+      "atsSlug": "zscaler",
+      "currentBucket": "noisy_repair",
+      "directJobs": 30,
+      "strictIndiaJobs": 30,
+      "previewActiveJobs": 10,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Account Executive - Commercial",
+          "reason": "stale",
+          "location": "Mumbai, IND",
+          "posted": "2026-07-10",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5164593007"
+        },
+        {
+          "title": "Account Executive - Enterprise",
+          "reason": "stale",
+          "location": "Mumbai, IND",
+          "posted": "2026-07-09",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5062571007"
+        },
+        {
+          "title": "Account Executive - Enterprise",
+          "reason": "stale",
+          "location": "Mumbai, IND",
+          "posted": "2026-07-15",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5159492007"
+        }
+      ]
+    },
+    {
+      "company": "Glance",
+      "atsType": "greenhouse",
+      "atsSlug": "glance",
+      "currentBucket": "noisy_repair",
+      "directJobs": 30,
+      "strictIndiaJobs": 26,
+      "previewActiveJobs": 9,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Applied Scientist II - Recommendation Systems",
+          "reason": "stale",
+          "location": "Bangalore",
+          "posted": "2026-07-10",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7528886"
+        },
+        {
+          "title": "Manager - Analytics",
+          "reason": "role",
+          "location": "Bangalore",
+          "posted": "2026-07-16",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7984355"
+        },
+        {
+          "title": "SDE III - Backend Commerce",
+          "reason": "level",
+          "location": "Bangalore",
+          "posted": "2026-07-18",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7657117"
+        }
+      ]
+    },
+    {
+      "company": "MongoDB",
+      "atsType": "greenhouse",
+      "atsSlug": "mongodb",
+      "currentBucket": "noisy_repair",
+      "directJobs": 30,
+      "strictIndiaJobs": 28,
+      "previewActiveJobs": 8,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Advisory Partner Solutions Architect",
+          "reason": "stale",
+          "location": "India",
+          "posted": "2026-07-14",
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=8050418"
+        },
+        {
+          "title": "Director, Solutions Architecture",
+          "reason": "role",
+          "location": "Bengaluru",
+          "posted": "2026-07-16",
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=8066684"
+        },
+        {
+          "title": "Enterprise Account Executive, Acquisition",
+          "reason": "stale",
+          "location": "Gurugram",
+          "posted": "2026-07-09",
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=7811528"
+        }
+      ]
+    },
+    {
+      "company": "Elastic",
+      "atsType": "greenhouse",
+      "atsSlug": "elastic",
+      "currentBucket": "noisy_repair",
+      "directJobs": 22,
+      "strictIndiaJobs": 18,
+      "previewActiveJobs": 7,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Billing Operations Analyst",
+          "reason": "stale",
+          "location": "Bangalore, India",
+          "posted": "2026-07-09",
+          "url": "https://jobs.elastic.co/jobs?gh_jid=8049188&gh_jid=8049188"
+        },
+        {
+          "title": "Procurement Operations Manager",
+          "reason": "role",
+          "location": "Bangalore, India",
+          "posted": "2026-07-16",
+          "url": "https://jobs.elastic.co/jobs?gh_jid=8028992&gh_jid=8028992"
+        },
+        {
+          "title": "Revenue Analyst",
+          "reason": "stale",
+          "location": "Bangalore, India",
+          "posted": "2026-07-14",
+          "url": "https://jobs.elastic.co/jobs?gh_jid=8054405&gh_jid=8054405"
+        }
+      ]
+    },
+    {
+      "company": "Stripe",
+      "atsType": "greenhouse",
+      "atsSlug": "stripe",
+      "currentBucket": "noisy_repair",
+      "directJobs": 30,
+      "strictIndiaJobs": 28,
+      "previewActiveJobs": 6,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Bridge Operations Associate",
+          "reason": "stale",
+          "location": "Bengaluru",
+          "posted": "2026-07-15",
+          "url": "https://stripe.com/jobs/search?gh_jid=7957302"
+        },
+        {
+          "title": "Financial Analyst, Business F&S",
+          "reason": "stale",
+          "location": "Bengaluru",
+          "posted": "2026-07-15",
+          "url": "https://stripe.com/jobs/search?gh_jid=8066264"
+        },
+        {
+          "title": "Fraud Operations Team Lead",
+          "reason": "stale",
+          "location": "Bengaluru",
+          "posted": "2026-07-14",
+          "url": "https://stripe.com/jobs/search?gh_jid=8063857"
+        }
+      ]
+    },
+    {
+      "company": "Zeta",
+      "atsType": "lever",
+      "atsSlug": "zeta",
+      "currentBucket": "noisy_repair",
+      "directJobs": 19,
+      "strictIndiaJobs": 19,
+      "previewActiveJobs": 6,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Intern",
+          "reason": "stale",
+          "location": "Bangalore - DD",
+          "posted": "2026-07-15",
+          "url": "https://jobs.lever.co/zeta/b77cd6e4-ffd6-44f6-9b7e-18bf34f75b48"
+        },
+        {
+          "title": "Lead - Designer",
+          "reason": "stale",
+          "location": "Bangalore - DD",
+          "posted": "2026-07-08",
+          "url": "https://jobs.lever.co/zeta/542861ab-f44c-4b51-b6c4-496db7821f1b"
+        },
+        {
+          "title": "Manager Software Development - Mobile",
+          "reason": "stale",
+          "location": "Hyderabad",
+          "posted": "2026-06-30",
+          "url": "https://jobs.lever.co/zeta/3e370c0e-9c98-4cd4-9875-9e219b743b46"
+        }
+      ]
+    },
+    {
+      "company": "NielsenIQ",
+      "atsType": "smartrecruiters",
+      "atsSlug": "NielsenIQ",
+      "currentBucket": "noisy_repair",
+      "directJobs": 100,
+      "strictIndiaJobs": 6,
+      "previewActiveJobs": 6,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Data Quality Executive",
+          "reason": "role",
+          "location": "Gurgaon, HR, in",
+          "posted": "2026-07-19",
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000138502139-data-quality-executive"
+        },
+        {
+          "title": "Senior Manager, Engineering",
+          "reason": "role",
+          "location": "Chennai, TN, in",
+          "posted": "2026-07-17",
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000138287129-senior-manager-engineering"
+        },
+        {
+          "title": "Senior Software Engineer",
+          "reason": "level",
+          "location": "Chennai, TN, in",
+          "posted": "2026-07-17",
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000138266904-senior-software-engineer"
+        }
+      ]
+    },
+    {
+      "company": "Okta",
+      "atsType": "greenhouse",
+      "atsSlug": "okta",
+      "currentBucket": "noisy_repair",
+      "directJobs": 30,
+      "strictIndiaJobs": 29,
+      "previewActiveJobs": 5,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Audit Analytics & Transformation Analyst",
+          "reason": "stale",
+          "location": "Bengaluru, India",
+          "posted": "2026-07-10",
+          "url": "https://www.okta.com/company/careers/opportunity/8054876?gh_jid=8054876"
+        },
+        {
+          "title": "Customer First Senior Operations Manager, EMEA",
+          "reason": "role",
+          "location": "Bengaluru, India",
+          "posted": "2026-07-17",
+          "url": "https://www.okta.com/company/careers/opportunity/8064186?gh_jid=8064186"
+        },
+        {
+          "title": "Fullstack Staff Software Engineer - PAM",
+          "reason": "stale",
+          "location": "Bengaluru, India",
+          "posted": "2026-07-14",
+          "url": "https://www.okta.com/company/careers/opportunity/8064490?gh_jid=8064490"
+        }
+      ]
+    },
+    {
+      "company": "Loop Health",
+      "atsType": "keka",
+      "atsSlug": "loop.keka.com|3c648902-7075-4758-8ad3-c077e36641f4|default",
+      "currentBucket": "noisy_repair",
+      "directJobs": 35,
+      "strictIndiaJobs": 17,
+      "previewActiveJobs": 5,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Sales Manager",
+          "reason": "stale",
+          "location": "Mumbai, MH, India",
+          "posted": "2026-07-15",
+          "url": "https://loop.keka.com/careers/jobdetails/151322"
+        },
+        {
+          "title": "Sales Development Representative",
+          "reason": "stale",
+          "location": "Mumbai, MH, India / Bengaluru, KA, India",
+          "posted": "2026-07-15",
+          "url": "https://loop.keka.com/careers/jobdetails/151217"
+        },
+        {
+          "title": "Account Manager (Enterprise Servicing Manager)",
+          "reason": "stale",
+          "location": "Mumbai, MH, India",
+          "posted": "2026-07-09",
+          "url": "https://loop.keka.com/careers/jobdetails/150270"
+        }
+      ]
+    },
+    {
+      "company": "66degrees",
+      "atsType": "greenhouse",
+      "atsSlug": "66degrees",
+      "currentBucket": "noisy_repair",
+      "directJobs": 17,
+      "strictIndiaJobs": 17,
+      "previewActiveJobs": 4,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "App Dev Architect (.NET), Contract",
+          "reason": "stale",
+          "location": "Remote, India",
+          "posted": "2026-07-02",
+          "url": "https://job-boards.greenhouse.io/66degrees/jobs/6100335004"
+        },
+        {
+          "title": "QA Engineer(Databricks)",
+          "reason": "stale",
+          "location": "Bengaluru,KA,India",
+          "posted": "2026-07-15",
+          "url": "https://job-boards.greenhouse.io/66degrees/jobs/6116507004"
+        },
+        {
+          "title": "Senior AI/ML Engineer",
+          "reason": "stale",
+          "location": "Bengaluru,KA",
+          "posted": "2026-07-13",
+          "url": "https://job-boards.greenhouse.io/66degrees/jobs/6109376004"
+        }
+      ]
+    },
+    {
+      "company": "Hevo Data",
+      "atsType": "lever",
+      "atsSlug": "hevodata",
+      "currentBucket": "noisy_repair",
+      "directJobs": 40,
+      "strictIndiaJobs": 33,
+      "previewActiveJobs": 3,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Associate Account Executive (SMB - US)",
+          "reason": "stale",
+          "location": "Bengaluru, India",
+          "posted": "2026-07-07",
+          "url": "https://jobs.lever.co/hevodata/f74eb975-45dd-47a8-a27a-5880d1d776c7"
+        },
+        {
+          "title": "Director of Engineering",
+          "reason": "stale",
+          "location": "Bangalore, India",
+          "posted": "2026-06-30",
+          "url": "https://jobs.lever.co/hevodata/96b31db5-3825-4a1b-868b-43ed969848d1"
+        },
+        {
+          "title": "UX Design Intern",
+          "reason": "stale",
+          "location": "Bangalore, India",
+          "posted": "2026-07-08",
+          "url": "https://jobs.lever.co/hevodata/433ffdef-3125-48ed-a131-52c697c321ee"
+        }
+      ]
+    },
+    {
+      "company": "Rubrik",
+      "atsType": "greenhouse",
+      "atsSlug": "rubrik",
+      "currentBucket": "noisy_repair",
+      "directJobs": 27,
+      "strictIndiaJobs": 20,
+      "previewActiveJobs": 3,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Enterprise Account Executive",
+          "reason": "stale",
+          "location": "Mumbai",
+          "posted": "2026-07-13",
+          "url": "https://www.rubrik.com/company/careers/departments/job.8048082?gh_jid=8048082"
+        },
+        {
+          "title": "Senior Engineering Manager - Hypervisor",
+          "reason": "stale",
+          "location": "Bengaluru, India",
+          "posted": "2026-07-15",
+          "url": "https://www.rubrik.com/company/careers/departments/job.8050691?gh_jid=8050691"
+        },
+        {
+          "title": "Inside Sales Engineer (Remote)",
+          "reason": "stale",
+          "location": "Northeast",
+          "posted": "2026-07-07",
+          "url": "https://www.rubrik.com/company/careers/departments/job.7964089?gh_jid=7964089"
+        }
+      ]
+    }
+  ],
+  "topApprovedProducers": [
+    {
+      "company": "GitLab",
+      "atsType": "greenhouse",
+      "atsSlug": "gitlab",
+      "currentBucket": "producer",
+      "directJobs": 21,
+      "strictIndiaJobs": 21,
+      "previewActiveJobs": 11,
+      "previewQualifiedJobs": 2,
+      "producerScore": 71,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Director, Engineering, Platform Operations & Productivity",
+          "reason": "stale",
+          "location": "Bangalore, India",
+          "posted": "2026-07-13",
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8626772002"
+        },
+        {
+          "title": "Director, Support (Bengaluru)",
+          "reason": "role",
+          "location": "Bangalore, India",
+          "posted": "2026-07-16",
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8629019002"
+        },
+        {
+          "title": "Engineering Manager, Cell Infrastructure",
+          "reason": "stale",
+          "location": "Bangalore, India",
+          "posted": "2026-07-06",
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615946002"
+        }
+      ]
+    },
+    {
+      "company": "MariaDB",
+      "atsType": "greenhouse",
+      "atsSlug": "mariadbplc",
+      "currentBucket": "producer",
+      "directJobs": 4,
+      "strictIndiaJobs": 4,
+      "previewActiveJobs": 2,
+      "previewQualifiedJobs": 1,
+      "producerScore": 47,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Professional Services Consultant",
+          "reason": "role",
+          "location": "Remote - India",
+          "posted": "2026-07-17",
+          "url": "https://job-boards.eu.greenhouse.io/mariadbplc/jobs/4930391101"
+        },
+        {
+          "title": "QA & Release Engineer",
+          "reason": "stale",
+          "location": "Remote - India",
+          "posted": "2026-07-08",
+          "url": "https://job-boards.eu.greenhouse.io/mariadbplc/jobs/4914982101"
+        }
+      ]
+    },
+    {
+      "company": "Ontic",
+      "atsType": "ashby",
+      "atsSlug": "Ontic",
+      "currentBucket": "producer",
+      "directJobs": 14,
+      "strictIndiaJobs": 7,
+      "previewActiveJobs": 4,
+      "previewQualifiedJobs": 1,
+      "producerScore": 46,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Product Owner",
+          "reason": "stale",
+          "location": "Pune, India",
+          "posted": "2026-07-09",
+          "url": "https://jobs.ashbyhq.com/Ontic/a436ccdb-f590-4cee-aa41-e7d696f6e44e"
+        },
+        {
+          "title": "Software Engineer",
+          "reason": "stale",
+          "location": "Noida / Pune, OnSite",
+          "posted": "2026-07-13",
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        },
+        {
+          "title": "Product Owner",
+          "reason": "stale",
+          "location": "Noida, India",
+          "posted": "2026-07-13",
+          "url": "https://jobs.ashbyhq.com/Ontic/1c54cb1b-1011-49e7-8198-783bcd5b3292"
+        }
+      ]
+    },
+    {
+      "company": "Light & Wonder",
+      "atsType": "workday",
+      "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|LightWonderExternalCareers",
+      "currentBucket": "producer",
+      "directJobs": 55,
+      "strictIndiaJobs": 13,
+      "previewActiveJobs": 9,
+      "previewQualifiedJobs": 1,
+      "producerScore": 42,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Data Engineer |Snowflake| Python | SQL| Data Modelling | PowerBI / Tableau",
+          "reason": "role",
+          "location": "Bangalore, India",
+          "posted": "Posted 2 Days Ago",
+          "url": "https://lnw.wd5.myworkdayjobs.com/job/Bangalore-India/Data-Engineer_R321928"
+        },
+        {
+          "title": "ASSOCIATE SOFTWARE ENGINEER",
+          "reason": "unknown",
+          "location": "Bangalore, India",
+          "posted": "Posted 3 Days Ago",
+          "url": "https://lnw.wd5.myworkdayjobs.com/job/Bangalore-India/ASSOCIATE-SOFTWARE-ENGINEER_R322508"
+        },
+        {
+          "title": "ASSOCIATE SOFTWARE ENGINEER",
+          "reason": "unknown",
+          "location": "Bangalore, India",
+          "posted": "Posted 3 Days Ago",
+          "url": "https://lnw.wd5.myworkdayjobs.com/job/Bangalore-India/ASSOCIATE-SOFTWARE-ENGINEER_R322501"
+        }
+      ]
+    },
+    {
+      "company": "Twilio",
+      "atsType": "greenhouse",
+      "atsSlug": "twilio",
+      "currentBucket": "producer",
+      "directJobs": 19,
+      "strictIndiaJobs": 19,
+      "previewActiveJobs": 6,
+      "previewQualifiedJobs": 1,
+      "producerScore": 42,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Applications Engineer 2",
+          "reason": "stale",
+          "location": "Remote - India",
+          "posted": "2026-06-30",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/7781659"
+        },
+        {
+          "title": "Associate Application Engineer",
+          "reason": "stale",
+          "location": "Remote - India",
+          "posted": "2026-07-13",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/8048659"
+        },
+        {
+          "title": "Senior Application Engineer, Zuora Billing",
+          "reason": "level",
+          "location": "Remote - India",
+          "posted": "2026-07-17",
+          "url": "https://job-boards.greenhouse.io/twilio/jobs/8048661"
+        }
+      ]
+    },
+    {
+      "company": "Razorpay",
+      "atsType": "greenhouse",
+      "atsSlug": "razorpaysoftwareprivatelimited",
+      "currentBucket": "producer",
+      "directJobs": 22,
+      "strictIndiaJobs": 16,
+      "previewActiveJobs": 12,
+      "previewQualifiedJobs": 1,
+      "producerScore": 30,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Account Manager, Banking Alliance",
+          "reason": "stale",
+          "location": "Mumbai",
+          "posted": "2026-07-13",
+          "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4711522005"
+        },
+        {
+          "title": "Associate Manager, Startup Accounts",
+          "reason": "stale",
+          "location": "Bengaluru",
+          "posted": "2026-07-03",
+          "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4711971005"
+        },
+        {
+          "title": "Design Builder",
+          "reason": "stale",
+          "location": "Bengaluru",
+          "posted": "2026-07-15",
+          "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4712114005"
+        }
+      ]
+    },
+    {
+      "company": "Sarvam AI",
+      "atsType": "ashby",
+      "atsSlug": "sarvam",
+      "currentBucket": "producer",
+      "directJobs": 63,
+      "strictIndiaJobs": 63,
+      "previewActiveJobs": 8,
+      "previewQualifiedJobs": 1,
+      "producerScore": 30,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Product Operations & Analytics Intern",
+          "reason": "role",
+          "location": "Bengaluru, OnSite",
+          "posted": "2026-07-19",
+          "url": "https://jobs.ashbyhq.com/sarvam/6a5df2a7-5335-41b7-9b50-7f2f5de26d18"
+        },
+        {
+          "title": "Senior Manager, Growth Marketing (Performance)",
+          "reason": "stale",
+          "location": "Bengaluru, OnSite",
+          "posted": "2026-07-05",
+          "url": "https://jobs.ashbyhq.com/sarvam/ad1549b6-3022-46b6-a5b7-01d5b11198df"
+        },
+        {
+          "title": "Senior Manager, Growth Marketing (Organic)",
+          "reason": "stale",
+          "location": "Bengaluru, OnSite",
+          "posted": "2026-07-05",
+          "url": "https://jobs.ashbyhq.com/sarvam/781b1d5a-b585-4fbd-afe0-e6e4a997482e"
+        }
+      ]
+    },
+    {
+      "company": "CrowdStrike",
+      "atsType": "workday",
+      "atsSlug": "crowdstrike.wd5.myworkdayjobs.com|crowdstrike|crowdstrikecareers",
+      "currentBucket": "producer",
+      "directJobs": 83,
+      "strictIndiaJobs": 16,
+      "previewActiveJobs": 15,
+      "previewQualifiedJobs": 1,
+      "producerScore": 16,
+      "decision": "keep_but_recheck_with_strict_0_4_gate",
+      "sampleRejectedJobs": [
+        {
+          "title": "Corporate Account Executive, Kolkata (Remote, IND)",
+          "reason": "stale",
+          "location": "India - Remote",
+          "posted": "Posted 5 Days Ago",
+          "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/India---Remote/Corporate-Account-Executive--Remote--IND-_R27406"
+        },
+        {
+          "title": "Corporate Account Manager, Hyderabad (Remote)",
+          "reason": "stale",
+          "location": "India - Bangalore",
+          "posted": "Posted 5 Days Ago",
+          "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/India---Bangalore/Corporate-Account-Executive_R27404-1"
+        },
+        {
+          "title": "Sr. AI Engineer - 2.00 pm to 11.00 pm IST (Remote, IND)",
+          "reason": "role",
+          "location": "India - Remote",
+          "posted": "Posted 2 Days Ago",
+          "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/India---Remote/AI-Engineer-Remote--IND-_R29106"
+        }
+      ]
+    }
+  ],
+  "noisyApprovedCompanies": [
+    {
+      "company": "Precision Medicine Group",
+      "atsType": "greenhouse",
+      "atsSlug": "precisionmedicinegroup",
+      "currentBucket": "noisy_repair",
+      "directJobs": 12,
+      "strictIndiaJobs": 12,
+      "previewActiveJobs": 4,
+      "previewQualifiedJobs": 0,
+      "producerScore": 4,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Analyst, Business & Competitive Intelligence",
+          "reason": "role",
+          "location": "Remote, India",
+          "posted": "2026-07-16",
+          "url": "https://job-boards.greenhouse.io/precisionmedicinegroup/jobs/6117565004"
+        },
+        {
+          "title": "Analyst, Business & Competitive Intelligence",
+          "reason": "stale",
+          "location": "Remote, India",
+          "posted": "2026-07-02",
+          "url": "https://job-boards.greenhouse.io/precisionmedicinegroup/jobs/6107497004"
+        },
+        {
+          "title": "QA Engineer I",
+          "reason": "stale",
+          "location": "Remote, India",
+          "posted": "2026-07-02",
+          "url": "https://job-boards.greenhouse.io/precisionmedicinegroup/jobs/6105760004"
+        }
+      ]
+    },
+    {
+      "company": "Netomi",
+      "atsType": "lever",
+      "atsSlug": "netomi",
+      "currentBucket": "noisy_repair",
+      "directJobs": 27,
+      "strictIndiaJobs": 19,
+      "previewActiveJobs": 3,
+      "previewQualifiedJobs": 0,
+      "producerScore": 1,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Agentic Product Manager",
+          "reason": "stale",
+          "location": "Gurugram",
+          "posted": "2026-07-02",
+          "url": "https://jobs.lever.co/netomi/a8cc0d22-25b4-48f4-a6b1-0d1fd37bcc84"
+        },
+        {
+          "title": "People Consultant",
+          "reason": "stale",
+          "location": "Gurugram",
+          "posted": "2026-07-14",
+          "url": "https://jobs.lever.co/netomi/fc5e1101-ed93-4a94-ba18-b81a0438a086"
+        },
+        {
+          "title": "Software Architect",
+          "reason": "level",
+          "location": "Remote - India",
+          "posted": "2026-07-16",
+          "url": "https://jobs.lever.co/netomi/c48f606c-74ad-45fb-9973-e748e1cafb71"
+        }
+      ]
+    },
+    {
+      "company": "Paytm",
+      "atsType": "lever",
+      "atsSlug": "paytm",
+      "currentBucket": "noisy_repair",
+      "directJobs": 234,
+      "strictIndiaJobs": 178,
+      "previewActiveJobs": 48,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Account Executive - AI Agentic Enterprise Sales (Dubai)",
+          "reason": "stale",
+          "location": "Dubai",
+          "posted": "2026-07-03",
+          "url": "https://jobs.lever.co/paytm/9eed4fec-73f7-4114-a5d3-b2f689c92e8c"
+        },
+        {
+          "title": "Accounts Payable Specialist",
+          "reason": "stale",
+          "location": "Noida, Uttar Pradesh",
+          "posted": "2026-06-30",
+          "url": "https://jobs.lever.co/paytm/8182f4b5-4dcb-4d3d-87fc-93a0d8730d3d"
+        },
+        {
+          "title": "Ad Sales (KAM) - DM/ Sr. Manager - Paytm Ads - Ahmedabad & Pune",
+          "reason": "role",
+          "location": "Ahmedabad, Gujarat",
+          "posted": "2026-07-16",
+          "url": "https://jobs.lever.co/paytm/6a58ff15-c57c-40bc-948f-e958875bc2a7"
+        }
+      ]
+    },
+    {
+      "company": "BrowserStack",
+      "atsType": "workday",
+      "atsSlug": "https://browserstack.wd3.myworkdayjobs.com/External",
+      "currentBucket": "noisy_repair",
+      "directJobs": 31,
+      "strictIndiaJobs": 22,
+      "previewActiveJobs": 14,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Lead - Sales Strategy & Operations",
+          "reason": "role",
+          "location": "Mumbai Remote",
+          "posted": "Posted 2 Days Ago",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Lead---Sales-Strategy---Operations---Location---Mumbai--_JR102911"
+        },
+        {
+          "title": "Account Manager - Strategic Sales",
+          "reason": "role",
+          "location": "Mumbai Remote",
+          "posted": "Posted 4 Days Ago",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Manager---Strategic-Sales_JR103457"
+        },
+        {
+          "title": "Account Manager - Strategic Sales",
+          "reason": "stale",
+          "location": "Mumbai Remote",
+          "posted": "Posted 5 Days Ago",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai-Remote/Account-Manager---Strategic-Sales_JR103459"
+        }
+      ]
+    },
+    {
+      "company": "GoKwik",
+      "atsType": "keka",
+      "atsSlug": "gokwik.keka.com|19d678f6-8b79-4532-a5f0-d57b593a822e|default",
+      "currentBucket": "noisy_repair",
+      "directJobs": 21,
+      "strictIndiaJobs": 18,
+      "previewActiveJobs": 14,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Assistant Manager - Sales",
+          "reason": "role",
+          "location": "Gurugram, HR, India",
+          "posted": "2026-07-17",
+          "url": "https://gokwik.keka.com/careers/jobdetails/151672"
+        },
+        {
+          "title": "Intern - Offline Marketing",
+          "reason": "role",
+          "location": "Bangalore, KA, India / Gurugram, HR, India",
+          "posted": "2026-07-17",
+          "url": "https://gokwik.keka.com/careers/jobdetails/151549"
+        },
+        {
+          "title": "Manager - Retention Marketing",
+          "reason": "role",
+          "location": "Bangalore, KA, India / Gurugram, HR, India",
+          "posted": "2026-07-16",
+          "url": "https://gokwik.keka.com/careers/jobdetails/151458"
+        }
+      ]
+    },
+    {
+      "company": "Signzy",
+      "atsType": "keka",
+      "atsSlug": "signzy.keka.com|54e30b3d-e138-4862-8055-8b2ce8c31009|default",
+      "currentBucket": "noisy_repair",
+      "directJobs": 45,
+      "strictIndiaJobs": 36,
+      "previewActiveJobs": 11,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Business Development Specialist - US",
+          "reason": "stale",
+          "location": "Gurugram, Haryana, India",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134200"
+        },
+        {
+          "title": "Lead Generation Associate",
+          "reason": "stale",
+          "location": "Bangalore, KA, India",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134197"
+        },
+        {
+          "title": "Partnership Intern",
+          "reason": "stale",
+          "location": "Mumbai, MH, India",
+          "posted": "2026-07-08",
+          "url": "https://signzy.keka.com/careers/jobdetails/134195"
+        }
+      ]
+    },
+    {
+      "company": "Five9",
+      "atsType": "greenhouse",
+      "atsSlug": "five9",
+      "currentBucket": "noisy_repair",
+      "directJobs": 30,
+      "strictIndiaJobs": 30,
+      "previewActiveJobs": 10,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Apprentice- Technical Support",
+          "reason": "stale",
+          "location": "India, Bengaluru (Onsite)",
+          "posted": "2026-07-08",
+          "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6111442004"
+        },
+        {
+          "title": "Data Engineer II",
+          "reason": "stale",
+          "location": "India, Bengaluru (Hybrid)",
+          "posted": "2026-07-15",
+          "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6116766004"
+        },
+        {
+          "title": "Data Engineer II",
+          "reason": "stale",
+          "location": "India, Chennai",
+          "posted": "2026-07-15",
+          "url": "https://www.five9.com/about/careers/job-detail?gh_jid=6116746004"
+        }
+      ]
+    },
+    {
+      "company": "Skylo",
+      "atsType": "ashby",
+      "atsSlug": "skylo",
+      "currentBucket": "noisy_repair",
+      "directJobs": 37,
+      "strictIndiaJobs": 30,
+      "previewActiveJobs": 10,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Director, Cloud Infrastructure",
+          "reason": "stale",
+          "location": "Bangalore, India, Hybrid",
+          "posted": "2026-07-13",
+          "url": "https://jobs.ashbyhq.com/skylo/0f8bd1fe-0f6b-4215-9edc-48ebccaa69a0"
+        },
+        {
+          "title": "Senior QA Engineer",
+          "reason": "role",
+          "location": "Bangalore, India, Hybrid",
+          "posted": "2026-07-16",
+          "url": "https://jobs.ashbyhq.com/skylo/3729a168-f8f5-40a4-b312-06405c70f4b5"
+        },
+        {
+          "title": "Senior Data Engineer",
+          "reason": "stale",
+          "location": "Bangalore, India, Hybrid",
+          "posted": "2026-07-13",
+          "url": "https://jobs.ashbyhq.com/skylo/aa4fd9ed-4586-408c-9b9f-ec1d8c48ebcb"
+        }
+      ]
+    },
+    {
+      "company": "Zscaler",
+      "atsType": "greenhouse",
+      "atsSlug": "zscaler",
+      "currentBucket": "noisy_repair",
+      "directJobs": 30,
+      "strictIndiaJobs": 30,
+      "previewActiveJobs": 10,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Account Executive - Commercial",
+          "reason": "stale",
+          "location": "Mumbai, IND",
+          "posted": "2026-07-10",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5164593007"
+        },
+        {
+          "title": "Account Executive - Enterprise",
+          "reason": "stale",
+          "location": "Mumbai, IND",
+          "posted": "2026-07-09",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5062571007"
+        },
+        {
+          "title": "Account Executive - Enterprise",
+          "reason": "stale",
+          "location": "Mumbai, IND",
+          "posted": "2026-07-15",
+          "url": "https://job-boards.greenhouse.io/zscaler/jobs/5159492007"
+        }
+      ]
+    },
+    {
+      "company": "Glance",
+      "atsType": "greenhouse",
+      "atsSlug": "glance",
+      "currentBucket": "noisy_repair",
+      "directJobs": 30,
+      "strictIndiaJobs": 26,
+      "previewActiveJobs": 9,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Applied Scientist II - Recommendation Systems",
+          "reason": "stale",
+          "location": "Bangalore",
+          "posted": "2026-07-10",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7528886"
+        },
+        {
+          "title": "Manager - Analytics",
+          "reason": "role",
+          "location": "Bangalore",
+          "posted": "2026-07-16",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7984355"
+        },
+        {
+          "title": "SDE III - Backend Commerce",
+          "reason": "level",
+          "location": "Bangalore",
+          "posted": "2026-07-18",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7657117"
+        }
+      ]
+    },
+    {
+      "company": "MongoDB",
+      "atsType": "greenhouse",
+      "atsSlug": "mongodb",
+      "currentBucket": "noisy_repair",
+      "directJobs": 30,
+      "strictIndiaJobs": 28,
+      "previewActiveJobs": 8,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Advisory Partner Solutions Architect",
+          "reason": "stale",
+          "location": "India",
+          "posted": "2026-07-14",
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=8050418"
+        },
+        {
+          "title": "Director, Solutions Architecture",
+          "reason": "role",
+          "location": "Bengaluru",
+          "posted": "2026-07-16",
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=8066684"
+        },
+        {
+          "title": "Enterprise Account Executive, Acquisition",
+          "reason": "stale",
+          "location": "Gurugram",
+          "posted": "2026-07-09",
+          "url": "https://www.mongodb.com/careers/job/?gh_jid=7811528"
+        }
+      ]
+    },
+    {
+      "company": "Elastic",
+      "atsType": "greenhouse",
+      "atsSlug": "elastic",
+      "currentBucket": "noisy_repair",
+      "directJobs": 22,
+      "strictIndiaJobs": 18,
+      "previewActiveJobs": 7,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Billing Operations Analyst",
+          "reason": "stale",
+          "location": "Bangalore, India",
+          "posted": "2026-07-09",
+          "url": "https://jobs.elastic.co/jobs?gh_jid=8049188&gh_jid=8049188"
+        },
+        {
+          "title": "Procurement Operations Manager",
+          "reason": "role",
+          "location": "Bangalore, India",
+          "posted": "2026-07-16",
+          "url": "https://jobs.elastic.co/jobs?gh_jid=8028992&gh_jid=8028992"
+        },
+        {
+          "title": "Revenue Analyst",
+          "reason": "stale",
+          "location": "Bangalore, India",
+          "posted": "2026-07-14",
+          "url": "https://jobs.elastic.co/jobs?gh_jid=8054405&gh_jid=8054405"
+        }
+      ]
+    },
+    {
+      "company": "Stripe",
+      "atsType": "greenhouse",
+      "atsSlug": "stripe",
+      "currentBucket": "noisy_repair",
+      "directJobs": 30,
+      "strictIndiaJobs": 28,
+      "previewActiveJobs": 6,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Bridge Operations Associate",
+          "reason": "stale",
+          "location": "Bengaluru",
+          "posted": "2026-07-15",
+          "url": "https://stripe.com/jobs/search?gh_jid=7957302"
+        },
+        {
+          "title": "Financial Analyst, Business F&S",
+          "reason": "stale",
+          "location": "Bengaluru",
+          "posted": "2026-07-15",
+          "url": "https://stripe.com/jobs/search?gh_jid=8066264"
+        },
+        {
+          "title": "Fraud Operations Team Lead",
+          "reason": "stale",
+          "location": "Bengaluru",
+          "posted": "2026-07-14",
+          "url": "https://stripe.com/jobs/search?gh_jid=8063857"
+        }
+      ]
+    },
+    {
+      "company": "Zeta",
+      "atsType": "lever",
+      "atsSlug": "zeta",
+      "currentBucket": "noisy_repair",
+      "directJobs": 19,
+      "strictIndiaJobs": 19,
+      "previewActiveJobs": 6,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Intern",
+          "reason": "stale",
+          "location": "Bangalore - DD",
+          "posted": "2026-07-15",
+          "url": "https://jobs.lever.co/zeta/b77cd6e4-ffd6-44f6-9b7e-18bf34f75b48"
+        },
+        {
+          "title": "Lead - Designer",
+          "reason": "stale",
+          "location": "Bangalore - DD",
+          "posted": "2026-07-08",
+          "url": "https://jobs.lever.co/zeta/542861ab-f44c-4b51-b6c4-496db7821f1b"
+        },
+        {
+          "title": "Manager Software Development - Mobile",
+          "reason": "stale",
+          "location": "Hyderabad",
+          "posted": "2026-06-30",
+          "url": "https://jobs.lever.co/zeta/3e370c0e-9c98-4cd4-9875-9e219b743b46"
+        }
+      ]
+    },
+    {
+      "company": "NielsenIQ",
+      "atsType": "smartrecruiters",
+      "atsSlug": "NielsenIQ",
+      "currentBucket": "noisy_repair",
+      "directJobs": 100,
+      "strictIndiaJobs": 6,
+      "previewActiveJobs": 6,
+      "previewQualifiedJobs": 0,
+      "producerScore": 0,
+      "decision": "do_not_count_as_fresher_supply",
+      "sampleRejectedJobs": [
+        {
+          "title": "Data Quality Executive",
+          "reason": "role",
+          "location": "Gurgaon, HR, in",
+          "posted": "2026-07-19",
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000138502139-data-quality-executive"
+        },
+        {
+          "title": "Senior Manager, Engineering",
+          "reason": "role",
+          "location": "Chennai, TN, in",
+          "posted": "2026-07-17",
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000138287129-senior-manager-engineering"
+        },
+        {
+          "title": "Senior Software Engineer",
+          "reason": "level",
+          "location": "Chennai, TN, in",
+          "posted": "2026-07-17",
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000138266904-senior-software-engineer"
+        }
+      ]
+    }
+  ],
+  "staleApprovedCompanies": [
+    {
+      "company": "Point72",
+      "atsType": "greenhouse",
+      "atsSlug": "point72",
+      "currentBucket": "stale_watch",
+      "directJobs": 30,
+      "strictIndiaJobs": 30,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 15,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Comprinno",
+      "atsType": "keka",
+      "atsSlug": "comprinno.keka.com",
+      "currentBucket": "stale_watch",
+      "directJobs": 26,
+      "strictIndiaJobs": 23,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 15,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Canonical",
+      "atsType": "greenhouse",
+      "atsSlug": "canonical",
+      "currentBucket": "stale_watch",
+      "directJobs": 30,
+      "strictIndiaJobs": 16,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 15,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Kobie",
+      "atsType": "lever",
+      "atsSlug": "kobie",
+      "currentBucket": "stale_watch",
+      "directJobs": 24,
+      "strictIndiaJobs": 12,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 12,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Druva",
+      "atsType": "greenhouse",
+      "atsSlug": "druva",
+      "currentBucket": "stale_watch",
+      "directJobs": 10,
+      "strictIndiaJobs": 10,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 10,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Yugabyte",
+      "atsType": "greenhouse",
+      "atsSlug": "yugabyte",
+      "currentBucket": "stale_watch",
+      "directJobs": 10,
+      "strictIndiaJobs": 10,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 10,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Datadog",
+      "atsType": "greenhouse",
+      "atsSlug": "datadog",
+      "currentBucket": "stale_watch",
+      "directJobs": 30,
+      "strictIndiaJobs": 9,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 9,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Postman",
+      "atsType": "greenhouse",
+      "atsSlug": "postman",
+      "currentBucket": "stale_watch",
+      "directJobs": 30,
+      "strictIndiaJobs": 5,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 5,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Teachmint",
+      "atsType": "keka",
+      "atsSlug": "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default",
+      "currentBucket": "stale_watch",
+      "directJobs": 25,
+      "strictIndiaJobs": 4,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 4,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Notion",
+      "atsType": "ashby",
+      "atsSlug": "notion",
+      "currentBucket": "stale_watch",
+      "directJobs": 140,
+      "strictIndiaJobs": 3,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 3,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Almabase",
+      "atsType": "ashby",
+      "atsSlug": "Almabase",
+      "currentBucket": "stale_watch",
+      "directJobs": 4,
+      "strictIndiaJobs": 2,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 2,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "LiveKit",
+      "atsType": "ashby",
+      "atsSlug": "livekit",
+      "currentBucket": "stale_watch",
+      "directJobs": 29,
+      "strictIndiaJobs": 2,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 2,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    },
+    {
+      "company": "Karat",
+      "atsType": "greenhouse",
+      "atsSlug": "karat",
+      "currentBucket": "stale_watch",
+      "directJobs": 1,
+      "strictIndiaJobs": 1,
+      "previewActiveJobs": 0,
+      "previewQualifiedJobs": 0,
+      "producerScore": 1,
+      "decision": "watch_only_until_fresh_junior_role",
+      "sampleRejectedJobs": []
+    }
+  ],
+  "directAtsVerificationQueue": [
+    {
+      "company": "Phenom",
+      "producerScore": 161,
+      "juniorJobs": 3,
+      "freshJobs": 6,
+      "totalJobs": 6,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Product Development Engineer I – Backend",
+          "location": "Hyderabad, Telangana",
+          "posted": "2026-07-19",
+          "url": "https://www.adzuna.in/details/5806702831?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Product Development Engineer II / III",
+          "location": "Hyderabad, Telangana",
+          "posted": "2026-07-19",
+          "url": "https://www.adzuna.in/details/5806702836?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Product Development Engineer I",
+          "location": "Hyderabad, Telangana",
+          "posted": "2026-07-19",
+          "url": "https://www.adzuna.in/details/5806702829?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Product Development Engineer I",
+          "location": "Hyderabad, Telangana",
+          "posted": "2026-07-19",
+          "url": "https://www.adzuna.in/details/5806702775?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Light & Wonder",
+      "producerScore": 112,
+      "juniorJobs": 2,
+      "freshJobs": 2,
+      "totalJobs": 2,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Associate Software Engineer",
+          "location": "India",
+          "posted": "2026-07-19",
+          "url": "https://www.adzuna.in/details/5806557528?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Associate Software Engineer",
+          "location": "India",
+          "posted": "2026-07-19",
+          "url": "https://www.adzuna.in/details/5806452843?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Capgemini",
+      "producerScore": 112,
+      "juniorJobs": 2,
+      "freshJobs": 2,
+      "totalJobs": 2,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Associate Software Engineer",
+          "location": "India",
+          "posted": "2026-07-08",
+          "url": "https://www.adzuna.in/details/5792256499?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Associate Software Engineer",
+          "location": "Pune, Maharashtra",
+          "posted": "2026-07-07",
+          "url": "https://www.adzuna.in/details/5790876602?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Amazon",
+      "producerScore": 109,
+      "juniorJobs": 2,
+      "freshJobs": 3,
+      "totalJobs": 3,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Software Development Engineer II, Selling Partner Financial Technology",
+          "location": "India",
+          "posted": "2026-07-19",
+          "url": "https://www.adzuna.in/details/5806557419?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Software Development Engineer I, Amazon Payments",
+          "location": "Hyderabad, Telangana",
+          "posted": "2026-07-16",
+          "url": "https://www.adzuna.in/details/5802316596?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Software Development Engineer I, Amazon Payments",
+          "location": "India",
+          "posted": "2026-07-16",
+          "url": "https://www.adzuna.in/details/5801675460?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Vertiv Group",
+      "producerScore": 106,
+      "juniorJobs": 2,
+      "freshJobs": 2,
+      "totalJobs": 2,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Associate Engineer Software",
+          "location": "Pune, Maharashtra",
+          "posted": "2026-07-14",
+          "url": "https://www.adzuna.in/details/5799163009?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Engineer I Software Engineering IX",
+          "location": "Pune, Maharashtra",
+          "posted": "2026-07-11",
+          "url": "https://www.adzuna.in/details/5796122948?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Align Technology",
+      "producerScore": 100,
+      "juniorJobs": 2,
+      "freshJobs": 2,
+      "totalJobs": 2,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Associate Software Engineer, ServiceNow",
+          "location": "Hyderabad, Telangana",
+          "posted": "2026-07-11",
+          "url": "https://www.adzuna.in/details/5796414110?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Associate Software Engineer, ServiceNow",
+          "location": "Hyderabad, Telangana",
+          "posted": "2026-07-11",
+          "url": "https://www.adzuna.in/details/5796414126?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "veralto",
+      "producerScore": 71,
+      "juniorJobs": 1,
+      "freshJobs": 2,
+      "totalJobs": 2,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Software Engineer I",
+          "location": "Bangalore, Karnataka",
+          "posted": "2026-07-19",
+          "url": "https://www.adzuna.in/details/5806705268?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Software Engineer II",
+          "location": "Bangalore, Karnataka",
+          "posted": "2026-07-19",
+          "url": "https://www.adzuna.in/details/5806705302?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Upland Software",
+      "producerScore": 71,
+      "juniorJobs": 1,
+      "freshJobs": 2,
+      "totalJobs": 2,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Software Engineer I",
+          "location": "India",
+          "posted": "2026-07-19",
+          "url": "https://www.adzuna.in/details/5806478624?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Software Engineer II",
+          "location": "India",
+          "posted": "2026-07-13",
+          "url": "https://www.adzuna.in/details/5798250048?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "American Express",
+      "producerScore": 71,
+      "juniorJobs": 1,
+      "freshJobs": 2,
+      "totalJobs": 2,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Software Engineer II",
+          "location": "India",
+          "posted": "2026-07-18",
+          "url": "https://www.adzuna.in/details/5805362747?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Software Engineer I",
+          "location": "Chennai, Tamil Nadu",
+          "posted": "2026-07-07",
+          "url": "https://www.adzuna.in/details/5791037421?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "London Stock Exchange Group",
+      "producerScore": 68,
+      "juniorJobs": 1,
+      "freshJobs": 1,
+      "totalJobs": 1,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Associate Software Engineer",
+          "location": "India",
+          "posted": "2026-07-18",
+          "url": "https://www.adzuna.in/details/5805363138?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Maersk",
+      "producerScore": 68,
+      "juniorJobs": 1,
+      "freshJobs": 1,
+      "totalJobs": 1,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Associate Software Engineer",
+          "location": "India",
+          "posted": "2026-07-17",
+          "url": "https://www.adzuna.in/details/5803871940?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "KLA",
+      "producerScore": 68,
+      "juniorJobs": 1,
+      "freshJobs": 1,
+      "totalJobs": 1,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Associate Software Engineer",
+          "location": "India",
+          "posted": "2026-07-15",
+          "url": "https://www.adzuna.in/details/5800410293?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Pitney Bowes",
+      "producerScore": 68,
+      "juniorJobs": 1,
+      "freshJobs": 1,
+      "totalJobs": 1,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Associate Software Engineer",
+          "location": "India",
+          "posted": "2026-07-13",
+          "url": "https://www.adzuna.in/details/5798275135?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Finastra Technology",
+      "producerScore": 68,
+      "juniorJobs": 1,
+      "freshJobs": 1,
+      "totalJobs": 1,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Associate Software Engineer",
+          "location": "Pune, Maharashtra",
+          "posted": "2026-07-10",
+          "url": "https://www.adzuna.in/details/5794759810?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "The Walt Disney Company",
+      "producerScore": 62,
+      "juniorJobs": 1,
+      "freshJobs": 1,
+      "totalJobs": 1,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Product Software Engineer I",
+          "location": "India",
+          "posted": "2026-07-19",
+          "url": "https://www.adzuna.in/details/5806557829?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Verisk Analytics",
+      "producerScore": 62,
+      "juniorJobs": 1,
+      "freshJobs": 1,
+      "totalJobs": 1,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Software Engineer I",
+          "location": "Hyderabad, Telangana",
+          "posted": "2026-07-19",
+          "url": "https://www.adzuna.in/details/5806534990?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Quorum Software",
+      "producerScore": 62,
+      "juniorJobs": 1,
+      "freshJobs": 1,
+      "totalJobs": 1,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Software Engineer I - DaWinci (Hybrid Work Model)",
+          "location": "Pune, Maharashtra",
+          "posted": "2026-07-18",
+          "url": "https://www.adzuna.in/details/5805406064?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Nike",
+      "producerScore": 62,
+      "juniorJobs": 1,
+      "freshJobs": 1,
+      "totalJobs": 1,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Software Engineer I, ITC",
+          "location": "India",
+          "posted": "2026-07-18",
+          "url": "https://www.adzuna.in/details/5805402029?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Blueberry Digital Labs",
+      "producerScore": 56,
+      "juniorJobs": 1,
+      "freshJobs": 1,
+      "totalJobs": 1,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Software Engineer- Intern",
+          "location": "Hyderabad, Telangana",
+          "posted": "2026-07-19",
+          "url": "https://www.adzuna.in/details/5806704614?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "company": "Valtitude",
+      "producerScore": 56,
+      "juniorJobs": 1,
+      "freshJobs": 1,
+      "totalJobs": 1,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "action": "verify_official_direct_ats_before_promotion",
+      "sampleJobs": [
+        {
+          "title": "Associate Software Engineer Full Stack and Cloud Pune India Office",
+          "location": "Pune, Maharashtra",
+          "posted": "2026-07-18",
+          "url": "https://www.adzuna.in/details/5805535218?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    }
+  ],
+  "promotionRule": [
+    "Do not promote a company to the fresher lane from raw job count.",
+    "Promote only after direct ATS proof has a live India/Remote role with junior, graduate, associate, SDE I, Software Engineer I, or 0-4 YOE signal.",
+    "Keep open-level jobs out of Good Backup for Software Engineer 0-4 unless the title/JD proves early-career fit.",
+    "A company with many India jobs but mostly senior/sales/finance roles is not fresher supply."
+  ]
+}

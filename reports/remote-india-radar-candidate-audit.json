@@ -1,0 +1,445 @@
+{
+  "generatedAt": "2026-07-15T17:48:38.922Z",
+  "purpose": "Report-only promotion gate. A company enters the live Remote India radar only after an intentional registry edit following official-careers, strict Remote India, direct-ATS, and 48-hour freshness proof.",
+  "scope": {
+    "allowedRegistryStatuses": [
+      "candidate",
+      "watch"
+    ],
+    "strictRemoteIndiaStatuses": [
+      "india_remote_verified",
+      "global_india_eligible"
+    ],
+    "maxJobAgeHours": 48,
+    "candidateCount": 20
+  },
+  "summary": {
+    "needs_official_careers_proof": 15,
+    "reject_no_remote_india_supply": 4,
+    "inspection_error": 1
+  },
+  "promotionQueue": [],
+  "results": [
+    {
+      "company": "Atlassian",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "high",
+      "atsType": "greenhouse",
+      "atsSlug": "atlassian",
+      "careersUrl": "https://www.atlassian.com/company/careers/all-jobs",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Automattic",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "high",
+      "atsType": "greenhouse",
+      "atsSlug": "automattic",
+      "careersUrl": "https://automattic.com/work-with-us/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Akamai",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "akamai",
+      "careersUrl": "https://www.akamai.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_careers_http_403"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Zuddl",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "high",
+      "atsType": "greenhouse",
+      "atsSlug": "zuddl",
+      "careersUrl": "https://www.zuddl.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Confluent",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "confluent",
+      "careersUrl": "https://www.confluent.io/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_careers_http_429"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Couchbase",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "couchbase",
+      "careersUrl": "https://www.couchbase.com/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_careers_http_403"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "HashiCorp",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "hashicorp",
+      "careersUrl": "https://www.hashicorp.com/careers/open-positions",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_careers_http_429"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "HubSpot",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "hubspot",
+      "careersUrl": "https://www.hubspot.com/careers/jobs",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Indeed",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "indeed",
+      "careersUrl": "https://www.indeed.com/cmp/Indeed/jobs",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_careers_http_403"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Jupiter",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "keka",
+      "atsSlug": "jupiter.keka.com|b5279857-cf81-4dde-a215-fc48957ee2b5|default",
+      "careersUrl": "https://jupiter.money/careers/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 13,
+      "radarJobs": 4,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Avalara",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "avalara",
+      "careersUrl": "https://www.avalara.com/us/en/about/careers.html",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_careers_http_404"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Egnyte",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "egnyte",
+      "careersUrl": "https://www.egnyte.com/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Ninjacart",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "freshteam",
+      "atsSlug": "ninjacart",
+      "careersUrl": "https://ninjacart.freshteam.com/jobs",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Locus",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "freshteam",
+      "atsSlug": "locus",
+      "careersUrl": "https://locus.freshteam.com/jobs",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 11,
+      "radarJobs": 7,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Open Financial Technologies",
+      "registryStatus": "watch",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "keka",
+      "atsSlug": "openfinancial.keka.com|161570d3-d2be-4e8c-b233-d006f70cd371|default",
+      "careersUrl": "https://open.money/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 1,
+      "radarJobs": 1,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "reject_no_remote_india_supply"
+    },
+    {
+      "company": "Palo Alto Networks",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "paloaltonetworks",
+      "careersUrl": "https://jobs.paloaltonetworks.com/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Rapid7",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "rapid7",
+      "careersUrl": "https://www.rapid7.com/careers/jobs/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_careers_http_404"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Salesforce",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "salesforce",
+      "careersUrl": "https://careers.salesforce.com/",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Nutanix",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "medium",
+      "atsType": "greenhouse",
+      "atsSlug": "nutanix",
+      "careersUrl": "https://www.nutanix.com/company/careers",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": false,
+        "reason": "official_page_does_not_expose_expected_ats_board"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "needs_official_careers_proof"
+    },
+    {
+      "company": "Freshworks",
+      "registryStatus": "candidate",
+      "remoteIndiaConfidence": "high",
+      "atsType": "greenhouse",
+      "atsSlug": "freshworks",
+      "careersUrl": "https://www.freshworks.com/company/careers/",
+      "officialCareers": {
+        "checked": false,
+        "confirmed": false,
+        "reason": "inspection_timeout"
+      },
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictRemoteIndiaJobs": 0,
+      "freshRemoteIndiaJobs": 0,
+      "freshJuniorOrOpenJobs": 0,
+      "sampleFreshRemoteIndiaJobs": [],
+      "sampleFreshJuniorOrOpenJobs": [],
+      "decision": "inspection_error",
+      "error": "This operation was aborted"
+    }
+  ]
+}

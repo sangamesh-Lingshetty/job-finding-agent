@@ -1,0 +1,386 @@
+{
+  "generatedAt": "2026-07-15T18:17:43.423Z",
+  "purpose": "Report-only hunt across known public ATS boards. A positive row must still be confirmed from the official company careers page before registry promotion.",
+  "mode": "exact_evidence_backed_leads",
+  "exactInputPath": "scripts/junior-public-ats-exact-leads.json",
+  "candidatesChecked": 1,
+  "summary": {
+    "promotion_candidate": 1
+  },
+  "verificationQueue": [
+    {
+      "company": "NielsenIQ",
+      "atsType": "smartrecruiters",
+      "atsSlug": "NielsenIQ",
+      "careersUrl": "https://nielseniq.com/global/en/careers/careers-in-india/",
+      "discoveryEvidence": "NielsenIQ's official India careers page directs candidates to current India openings. Its public SmartRecruiters board currently exposes newly posted Pune Software Engineer roles with Angular, TypeScript, Node.js, REST APIs, Python, and Fas",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 100,
+      "radarJobs": 12,
+      "strictIndiaJobs": 11,
+      "juniorMatches": 4,
+      "freshJuniorMatches": 3,
+      "freshExplicitJuniorMatches": 1,
+      "freshIndiaJobs": 8,
+      "freshExperiencedIndiaJobs": 4,
+      "sampleFreshJuniorJobs": [
+        {
+          "title": "Software Engineer [Angular (21+version), Typescript , Node.JS and Rest Api Design]",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137868839-software-engineer-angular-21-version-typescript-node-js-and-rest-api-design-"
+        },
+        {
+          "title": "Software Engineer [Angular (21+version), Typescript , Node.JS and Rest Api Design]",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137868659-software-engineer-angular-21-version-typescript-node-js-and-rest-api-design-"
+        },
+        {
+          "title": "Software Engineer",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": true,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137826620-software-engineer"
+        }
+      ],
+      "sampleJuniorJobs": [
+        {
+          "title": "Software Engineer [Angular (21+version), Typescript , Node.JS and Rest Api Design]",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137868839-software-engineer-angular-21-version-typescript-node-js-and-rest-api-design-"
+        },
+        {
+          "title": "Software Engineer [Angular (21+version), Typescript , Node.JS and Rest Api Design]",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137868659-software-engineer-angular-21-version-typescript-node-js-and-rest-api-design-"
+        },
+        {
+          "title": "Software Engineer",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": true,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137826620-software-engineer"
+        },
+        {
+          "title": "Qualitative Sales Specialist",
+          "location": "Gurgaon, HR, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "(CS – project execution team) to ensure strategic and seamless execution & ensure delightful client experience – thereby also getting involved with deliverables with the CS team if needed (review / supervise documents, reports, attending meetings / fw, so on -&#xa0; as per requirement in c",
+          "juniorTitle": true,
+          "profiles": [
+            "sales_growth"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137364219-qualitative-sales-specialist"
+        }
+      ],
+      "sampleFreshIndiaJobs": [
+        {
+          "title": "Software Engineer [Angular (21+version), Typescript , Node.JS and Rest Api Design]",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137868839-software-engineer-angular-21-version-typescript-node-js-and-rest-api-design-"
+        },
+        {
+          "title": "Software Engineer [Angular (21+version), Typescript , Node.JS and Rest Api Design]",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137868659-software-engineer-angular-21-version-typescript-node-js-and-rest-api-design-"
+        },
+        {
+          "title": "Software Engineer",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": true,
+          "profiles": [],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137826620-software-engineer"
+        },
+        {
+          "title": "Senior Research Executive",
+          "location": "Mumbai, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "senior",
+          "experienceEvidence": "oficiency in data analysis and interpretation , with strong command of MS word, PPT and Excel SPSS, Experience in survey design, data processing coordination, and insight generation for adhoc studies. Strong presentation and storytelling skills , with the ability to synthesize complex find",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137803759-senior-research-executive"
+        },
+        {
+          "title": "Director, India Innovation",
+          "location": "Mumbai, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "manager",
+          "experienceEvidence": "ustomer Success team, your responsibilities and key expectations will include: Role Purpose Provide senior leadership for India Innovation Customer Success, with direct responsibility for managing people and strengthening client delivery across strategic Innovation / BASES engagements.",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137802549-director-india-innovation-"
+        }
+      ],
+      "decision": "promotion_candidate",
+      "error": ""
+    }
+  ],
+  "results": [
+    {
+      "company": "NielsenIQ",
+      "atsType": "smartrecruiters",
+      "atsSlug": "NielsenIQ",
+      "careersUrl": "https://nielseniq.com/global/en/careers/careers-in-india/",
+      "discoveryEvidence": "NielsenIQ's official India careers page directs candidates to current India openings. Its public SmartRecruiters board currently exposes newly posted Pune Software Engineer roles with Angular, TypeScript, Node.js, REST APIs, Python, and Fas",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 100,
+      "radarJobs": 12,
+      "strictIndiaJobs": 11,
+      "juniorMatches": 4,
+      "freshJuniorMatches": 3,
+      "freshExplicitJuniorMatches": 1,
+      "freshIndiaJobs": 8,
+      "freshExperiencedIndiaJobs": 4,
+      "sampleFreshJuniorJobs": [
+        {
+          "title": "Software Engineer [Angular (21+version), Typescript , Node.JS and Rest Api Design]",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137868839-software-engineer-angular-21-version-typescript-node-js-and-rest-api-design-"
+        },
+        {
+          "title": "Software Engineer [Angular (21+version), Typescript , Node.JS and Rest Api Design]",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137868659-software-engineer-angular-21-version-typescript-node-js-and-rest-api-design-"
+        },
+        {
+          "title": "Software Engineer",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": true,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137826620-software-engineer"
+        }
+      ],
+      "sampleJuniorJobs": [
+        {
+          "title": "Software Engineer [Angular (21+version), Typescript , Node.JS and Rest Api Design]",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137868839-software-engineer-angular-21-version-typescript-node-js-and-rest-api-design-"
+        },
+        {
+          "title": "Software Engineer [Angular (21+version), Typescript , Node.JS and Rest Api Design]",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137868659-software-engineer-angular-21-version-typescript-node-js-and-rest-api-design-"
+        },
+        {
+          "title": "Software Engineer",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": true,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137826620-software-engineer"
+        },
+        {
+          "title": "Qualitative Sales Specialist",
+          "location": "Gurgaon, HR, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "(CS – project execution team) to ensure strategic and seamless execution & ensure delightful client experience – thereby also getting involved with deliverables with the CS team if needed (review / supervise documents, reports, attending meetings / fw, so on -&#xa0; as per requirement in c",
+          "juniorTitle": true,
+          "profiles": [
+            "sales_growth"
+          ],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137364219-qualitative-sales-specialist"
+        }
+      ],
+      "sampleFreshIndiaJobs": [
+        {
+          "title": "Software Engineer [Angular (21+version), Typescript , Node.JS and Rest Api Design]",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137868839-software-engineer-angular-21-version-typescript-node-js-and-rest-api-design-"
+        },
+        {
+          "title": "Software Engineer [Angular (21+version), Typescript , Node.JS and Rest Api Design]",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137868659-software-engineer-angular-21-version-typescript-node-js-and-rest-api-design-"
+        },
+        {
+          "title": "Software Engineer",
+          "location": "Pune, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": true,
+          "profiles": [],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137826620-software-engineer"
+        },
+        {
+          "title": "Senior Research Executive",
+          "location": "Mumbai, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "senior",
+          "experienceEvidence": "oficiency in data analysis and interpretation , with strong command of MS word, PPT and Excel SPSS, Experience in survey design, data processing coordination, and insight generation for adhoc studies. Strong presentation and storytelling skills , with the ability to synthesize complex find",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137803759-senior-research-executive"
+        },
+        {
+          "title": "Director, India Innovation",
+          "location": "Mumbai, MH, in",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "manager",
+          "experienceEvidence": "ustomer Success team, your responsibilities and key expectations will include: Role Purpose Provide senior leadership for India Innovation Customer Success, with direct responsibility for managing people and strengthening client delivery across strategic Innovation / BASES engagements.",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000137802549-director-india-innovation-"
+        }
+      ],
+      "decision": "promotion_candidate",
+      "error": ""
+    }
+  ]
+}

@@ -6,8 +6,9 @@ env:
 on:
 
   schedule:
-    # GitHub Actions cron is UTC. 03:00 UTC = 08:30 Asia/Kolkata / IST.
-    # Scheduled workflows may still be delayed by GitHub queueing.
+    # Free delivery runs once a day at 08:30 IST (03:00 UTC).
+    # Faster two-hour polling is reserved for the future Pro alert mode.
+    # Scheduled workflows may still be delayed by GitHub.
     - cron: '0 3 * * *'
 
   workflow_dispatch:
@@ -40,3 +41,32 @@ jobs:
           FINDWORK_API_KEY: ${{ secrets.FINDWORK_API_KEY }}
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+
+      - name: Audit Product Radar supply
+        # The runner is Linux. Bound the network read even if its HTTP client
+        # cannot tear down a stalled socket promptly.
+        run: timeout 45s node scripts/audit-product-radar-performance.js
+        # Delivery must never fail just because a read-only analytics query has
+        # a temporary database or network problem.
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+
+      - name: Preserve Product Radar scorecard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: product-radar-scorecard
+          path: reports/product-radar-14-day-scorecard.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Preserve delivery quality report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: delivery-quality-report
+          path: reports/delivery-quality-latest.json
+          if-no-files-found: ignore
+          retention-days: 30

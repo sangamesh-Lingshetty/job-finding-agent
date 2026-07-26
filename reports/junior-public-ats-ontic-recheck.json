@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-07-15T18:13:11.573Z",
+  "purpose": "Report-only hunt across known public ATS boards. A positive row must still be confirmed from the official company careers page before registry promotion.",
+  "mode": "exact_evidence_backed_leads",
+  "exactInputPath": "scripts/junior-public-ats-exact-leads.json",
+  "candidatesChecked": 1,
+  "summary": {
+    "watch_junior_history": 1
+  },
+  "verificationQueue": [],
+  "results": [
+    {
+      "company": "Ontic",
+      "atsType": "ashby",
+      "atsSlug": "Ontic",
+      "careersUrl": "https://ontic.co/company/careers/",
+      "discoveryEvidence": "Official Ontic career site and public Ashby board use the same company brand. India fit still requires live confirmation.",
+      "officialCareers": {
+        "checked": true,
+        "confirmed": true,
+        "reason": "official_page_references_expected_ats_board"
+      },
+      "directJobs": 15,
+      "radarJobs": 8,
+      "strictIndiaJobs": 7,
+      "juniorMatches": 1,
+      "freshJuniorMatches": 0,
+      "freshExplicitJuniorMatches": 0,
+      "freshIndiaJobs": 1,
+      "freshExperiencedIndiaJobs": 1,
+      "sampleFreshJuniorJobs": [],
+      "sampleJuniorJobs": [
+        {
+          "title": "Software Engineer",
+          "location": "Noida / Pune",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "older",
+          "posted": "2026-07-13",
+          "experience": "unknown",
+          "experienceEvidence": "",
+          "juniorTitle": false,
+          "profiles": [
+            "engineering"
+          ],
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        }
+      ],
+      "sampleFreshIndiaJobs": [
+        {
+          "title": "Senior Software Engineer - UI",
+          "location": "Noida, India",
+          "locationStatus": "india_onsite_verified",
+          "freshness": "hot",
+          "posted": "2026-07-15",
+          "experience": "senior",
+          "experienceEvidence": "us on LinkedIn https://www.linkedin.com/company/ontic-technologies/. ROLE SUMMARY Ontic is hiring a Senior Software Engineer (Frontend) to lead the development of complex user interfaces and frontend systems that power our SaaS platform. This role is intended for experienced engineers ",
+          "juniorTitle": false,
+          "profiles": [],
+          "url": "https://jobs.ashbyhq.com/Ontic/800142fe-93e2-42fd-9af4-0084ea813a41"
+        }
+      ],
+      "decision": "watch_junior_history",
+      "error": ""
+    }
+  ]
+}

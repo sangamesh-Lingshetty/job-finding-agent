@@ -94,6 +94,9 @@ function isLikelySameCompany(company, candidate) {
   if (candidate.atsType === "keka" && /\.keka\.com/i.test(candidate.evidence || "")) {
     return true;
   }
+  if (candidate.atsType === "oracle_cloud" && /oraclecloud\.com/i.test(candidate.evidence || "")) {
+    return true;
+  }
 
   const companySlug = comparableSlug(company.name);
   const atsSlug = comparableSlug(candidate.atsSlug);
@@ -130,7 +133,7 @@ function detectAtsSignals(text = "") {
     { atsType: "workday", regex: /myworkdayjobs\.com|workdayjobs\.com/i },
     { atsType: "icims", regex: /icims\.com|\.icims\./i },
     { atsType: "successfactors", regex: /successfactors\.|sap\.com\/.*career/i },
-    { atsType: "oracle", regex: /oraclecloud\.com\/hcmUI|oraclecloud\.com.*jobs/i },
+    { atsType: "oracle_cloud", regex: /oraclecloud\.com\/hcmUI|oraclecloud\.com.*jobs/i },
     { atsType: "bamboohr", regex: /bamboohr\.com\/careers/i },
     { atsType: "jobvite", regex: /jobs\.jobvite\.com|jobvite\.com/i },
     { atsType: "greenhouse", regex: /greenhouse\.io|job-boards\.greenhouse\.io/i },
@@ -210,6 +213,14 @@ function detectAtsFromHtml(html = "") {
       regex: /https?:\/\/([^/\s"']*myworkdayjobs\.com)\/([^/\s"'?#]+)/gi,
     },
     {
+      atsType: "oracle_cloud",
+      regex: /https?:\/\/([^/\s"']+\.oraclecloud\.com)\/hcmUI\/CandidateExperience\/[^/\s"']+\/sites\/([^/\s"'?#]+)/gi,
+    },
+    {
+      atsType: "oracle_cloud",
+      regex: /https?:\/\/([^/\s"']+\.oraclecloud\.com)\/hcmRestApi\/resources\/[^"'\s<>]+?siteNumber(?:=|%3D)([^,&"'\s<>%]+)/gi,
+    },
+    {
       atsType: "freshteam",
       regex: /https?:\/\/([^/\s"']+\.freshteam\.com)\/jobs(?:[/?#][^"'\s<>]*)?/gi,
     },
@@ -234,6 +245,10 @@ function detectAtsFromHtml(html = "") {
         const tenant = host.split(".")[0];
         const site = decodeURIComponent(match[2]);
         addCandidate(candidates, pattern.atsType, `${host}|${tenant}|${site}`, match[0]);
+      } else if (pattern.atsType === "oracle_cloud") {
+        const host = decodeURIComponent(match[1]).replace(/^https?:\/\//, "");
+        const siteNumber = decodeURIComponent(match[2] || "CX");
+        addCandidate(candidates, pattern.atsType, `${host}|${siteNumber}`, match[0]);
       } else if (pattern.atsType === "keka_embed") {
         addCandidate(
           candidates,
@@ -508,6 +523,15 @@ async function validateCandidate(candidate, company = {}) {
       if (!res.ok) return { ...candidate, works: false, jobs: 0 };
       const data = await res.json();
       return { ...candidate, works: true, jobs: data.jobPostings?.length || 0 };
+    }
+
+    if (candidate.atsType === "oracle_cloud") {
+      const jobs = await fetchCompanyJobs({
+        ...company,
+        atsType: "oracle_cloud",
+        atsSlug: candidate.atsSlug,
+      });
+      return { ...candidate, works: jobs.length > 0, jobs: jobs.length };
     }
   } catch (err) {
     return { ...candidate, works: false, jobs: 0, error: err.message };

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Drivetrain",
+    "atsType": "lever",
+    "atsSlug": "drivetrain",
+    "careersUrl": "https://www.drivetrain.ai/careers",
+    "discoveryEvidence": "A direct public Lever role was discovered for Remote India. The official Drivetrain careers page and current ATS timestamps must prove ownership and freshness before any promotion.",
+    "priority": 1
+  },
+  {
+    "name": "Lucidworks",
+    "atsType": "lever",
+    "atsSlug": "lucidworks",
+    "careersUrl": "https://lucidworks.com/careers/",
+    "discoveryEvidence": "A public Lever role explicitly listed Remote India. The official careers page must expose the same board and the live ATS must show current India-valid engineering, AI, sales, or marketing work.",
+    "priority": 1
+  },
+  {
+    "name": "Inflection.io",
+    "atsType": "ashby",
+    "atsSlug": "inflectionio",
+    "careersUrl": "https://www.inflection.io/careers",
+    "discoveryEvidence": "A public Ashby role was found with India Remote and Bengaluru location data. The audit must independently prove the official careers-to-ATS link and live ATS freshness.",
+    "priority": 1
+  },
+  {
+    "name": "Kantiv",
+    "atsType": "ashby",
+    "atsSlug": "kantiv",
+    "careersUrl": "https://www.kantiv.com/careers",
+    "discoveryEvidence": "Public Ashby roles explicitly state Remote India, including an engineering role with 2-4 years evidence. Company ownership and current ATS timestamps remain mandatory.",
+    "priority": 1
+  },
+  {
+    "name": "Socure",
+    "atsType": "ashby",
+    "atsSlug": "socure",
+    "careersUrl": "https://www.socure.com/company/careers",
+    "discoveryEvidence": "A public Ashby role stated India Remote and Socure's official careers page documents India talent hubs. The audit must prove this exact board is still company-owned before any use.",
+    "priority": 2
+  }
+]

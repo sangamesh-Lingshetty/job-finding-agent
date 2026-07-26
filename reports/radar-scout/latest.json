@@ -1,0 +1,195 @@
+{
+  "generatedAt": "2026-07-26T06:17:19.898Z",
+  "purpose": "Scout -> Verify -> Promote -> Measure for the 0-4 India Software Engineer lane. Report-only; no registry edits, cache writes, or Telegram sends.",
+  "targetUser": {
+    "id": "radar-scout-software-0-4",
+    "job_role": "Software Engineer",
+    "keywords": "software engineer, associate software engineer, sde 1, backend, frontend, full stack, java, python, javascript, react, node",
+    "location": "India / Remote",
+    "experience_level": "0-4 years"
+  },
+  "config": {
+    "verifyLimit": 25,
+    "approvedLimit": 80,
+    "concurrency": 4,
+    "companyTimeoutMs": 30000,
+    "targets": [
+      "ecolab"
+    ]
+  },
+  "summary": {
+    "approvedCompaniesMeasured": 1,
+    "verificationCandidatesChecked": 0,
+    "passed": 0,
+    "failed": 0,
+    "failedByDecision": {}
+  },
+  "currentApprovedPreview": {
+    "totalQualified": 1,
+    "applyToday": [],
+    "goodBackup": [],
+    "exploreOlder": [
+      {
+        "title": "Associate Software Engineer",
+        "company": "Ecolab",
+        "location": "IND - Karnataka - Bangalore - EDC",
+        "posted": "Posted 16 Days Ago",
+        "score": 100,
+        "roleMatch": "exact",
+        "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+      }
+    ],
+    "verifiedWeb": [],
+    "rejects": {}
+  },
+  "potentialPreviewWithPassed": {
+    "totalQualified": 1,
+    "applyToday": [],
+    "goodBackup": [],
+    "exploreOlder": [
+      {
+        "title": "Associate Software Engineer",
+        "company": "Ecolab",
+        "location": "IND - Karnataka - Bangalore - EDC",
+        "posted": "Posted 16 Days Ago",
+        "score": 100,
+        "roleMatch": "exact",
+        "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+      }
+    ],
+    "verifiedWeb": [],
+    "rejects": {}
+  },
+  "promotionCandidates": [],
+  "passed": [],
+  "failed": [],
+  "approvedResults": [
+    {
+      "company": "Ecolab",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "keep_watch",
+      "atsType": "workday",
+      "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+      "careersUrl": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 84,
+        "radarJobs": 17,
+        "strictIndia": 17,
+        "previewActiveStrictIndia": 5,
+        "previewQualified": 1,
+        "previewVisible": 1
+      },
+      "decision": "approved_current_0_4_supply",
+      "queue": {
+        "totalQualified": 1,
+        "visibleQualified": 1,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [
+          {
+            "title": "Associate Software Engineer",
+            "company": "Ecolab",
+            "location": "IND - Karnataka - Bangalore - EDC",
+            "posted": "Posted 16 Days Ago",
+            "score": 100,
+            "roleMatch": "exact",
+            "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+          }
+        ],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [
+        {
+          "title": "Associate Software Engineer",
+          "company": "Ecolab",
+          "location": "IND - Karnataka - Bangalore - EDC",
+          "posted": "Posted 16 Days Ago",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 15d ago",
+          "locationStatus": "india_onsite_verified",
+          "experience": "early",
+          "previewScore": 82,
+          "previewTier": "Onsite India",
+          "rejectionReason": "stale",
+          "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+        }
+      ],
+      "samplePreviewActiveStrictIndiaJobs": [
+        {
+          "title": "Senior Software Engineer",
+          "company": "Ecolab",
+          "location": "IND - Karnataka - Bangalore - EDC",
+          "posted": "Posted 5 Days Ago",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 4d ago",
+          "locationStatus": "india_onsite_verified",
+          "experience": "senior",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "level",
+          "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Senior-Software-Engineer_R00299829"
+        },
+        {
+          "title": "Syndigo PIM Developer",
+          "company": "Ecolab",
+          "location": "IND - Karnataka - Bangalore - EDC",
+          "posted": "Posted 12 Days Ago",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 11d ago",
+          "locationStatus": "india_onsite_verified",
+          "experience": "senior",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "role",
+          "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Syndigo-PIM-Developer_R00286731"
+        },
+        {
+          "title": "Lead AI Engineer",
+          "company": "Ecolab",
+          "location": "IND - Karnataka - Bangalore - EDC",
+          "posted": "Posted 15 Days Ago",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 14d ago",
+          "locationStatus": "india_onsite_verified",
+          "experience": "senior",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "stale",
+          "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Lead-AI-Engineer_R00296339-1"
+        },
+        {
+          "title": "Associate Software Engineer",
+          "company": "Ecolab",
+          "location": "IND - Karnataka - Bangalore - EDC",
+          "posted": "Posted 16 Days Ago",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 15d ago",
+          "locationStatus": "india_onsite_verified",
+          "experience": "early",
+          "previewScore": 82,
+          "previewTier": "Onsite India",
+          "rejectionReason": "stale",
+          "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
+        },
+        {
+          "title": "Senior AI Engineer",
+          "company": "Ecolab",
+          "location": "IND - Karnataka - Bangalore - EDC",
+          "posted": "Posted 18 Days Ago",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 17d ago",
+          "locationStatus": "india_onsite_verified",
+          "experience": "senior",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "stale",
+          "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Senior-AI-Engineer_R00291250"
+        }
+      ]
+    }
+  ]
+}

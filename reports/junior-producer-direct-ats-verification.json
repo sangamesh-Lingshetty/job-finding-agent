@@ -1,0 +1,178 @@
+{
+  "generatedAt": "2026-07-20T16:40:46.512Z",
+  "partial": false,
+  "purpose": "Verify API-discovered junior company leads through direct careers/ATS proof. Do not promote automatically.",
+  "inputPath": "D:\\job hunting agent\\reports\\junior-producer-verification-input.json",
+  "offset": 0,
+  "limit": 1,
+  "sampleLinkLimit": 4,
+  "minScore": 70,
+  "allowAtsSlugGuesses": true,
+  "promotionRule": "Only keep_watch candidates with verified direct source + strict India jobs + fresh 0-4/open/core/senior lane proof should be manually promoted.",
+  "summary": {
+    "reject_no_verified_direct_source": 1
+  },
+  "results": [
+    {
+      "company": "Vertiv Group",
+      "leadScore": 106,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "leadSampleTitles": [
+        "Associate Engineer Software",
+        "Engineer I Software Engineering IX"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Associate Engineer Software",
+          "source": "AdzunaVerifiedIndia",
+          "inputUrl": "https://www.adzuna.in/details/5799163009?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5799163009?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Associate Engineer Software",
+          "source": "AdzunaVerifiedIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5799163009?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJleHAiOjE3ODUxNzA0MzAsImNpIjoiZk95RnVGbUU4UkdSM3BrU19kMFNqdyIsImlhdCI6MTc4NDU2NTYzMH0.D_4nutFAw57wgOWfudx5oQB2eUfswPiUI6yAkwio6Gw&from_adp=1&v=1A8443D70E1EE35B0314F5E50C32AF1B8C03FA61&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5799163009?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJleHAiOjE3ODUxNzA0MzAsImNpIjoiZk95RnVGbUU4UkdSM3BrU19kMFNqdyIsImlhdCI6MTc4NDU2NTYzMH0.D_4nutFAw57wgOWfudx5oQB2eUfswPiUI6yAkwio6Gw&from_adp=1&v=1A8443D70E1EE35B0314F5E50C32AF1B8C03FA61&se=",
+          "status": 403
+        },
+        {
+          "title": "Engineer I Software Engineering IX",
+          "source": "AdzunaVerifiedIndia",
+          "inputUrl": "https://www.adzuna.in/details/5796122948?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5796122948?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Engineer I Software Engineering IX",
+          "source": "AdzunaVerifiedIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5796122948?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImV4cCI6MTc4NTE3MDQzMiwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NDU2NTYzMiwiY2kiOiJ1SXB1dVZtRThSR0ZndjBKcHVwTUdnIn0.uH876naMblpztyoThF_18C3hyXvVwwNo-ZKt3tBeWz0&from_adp=1&v=0542ABEFF040C1D3AA8EF603E24673C1FDD53663&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5796122948?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImV4cCI6MTc4NTE3MDQzMiwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NDU2NTYzMiwiY2kiOiJ1SXB1dVZtRThSR0ZndjBKcHVwTUdnIn0.uH876naMblpztyoThF_18C3hyXvVwwNo-ZKt3tBeWz0&from_adp=1&v=0542ABEFF040C1D3AA8EF603E24673C1FDD53663&se=",
+          "status": 403
+        }
+      ],
+      "candidatesChecked": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "vertiv",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "ashby",
+          "atsSlug": "vertiv",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "lever",
+          "atsSlug": "vertiv",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "workable",
+          "atsSlug": "vertiv",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "recruitee",
+          "atsSlug": "vertiv",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "smartrecruiters",
+          "atsSlug": "vertiv",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "personio",
+          "atsSlug": "vertiv.jobs.personio.de",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "freshteam",
+          "atsSlug": "vertiv.freshteam.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "vertiv.keka.com",
+          "evidence": "validated slug guess",
+          "source": "slug-guess",
+          "works": false,
+          "jobs": 0,
+          "error": ""
+        }
+      ],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    }
+  ]
+}

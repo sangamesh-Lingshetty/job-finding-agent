@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Skylo",
+    "atsType": "ashby",
+    "atsSlug": "skylo",
+    "careersUrl": "https://www.skylo.tech/careers",
+    "discoveryEvidence": "Skylo's official careers page lists active Bengaluru engineering roles and its public Ashby board supplies the direct job pages. The audit must preserve the stated hybrid or onsite work mode and require a current ATS timestamp.",
+    "priority": 1
+  },
+  {
+    "name": "CertifyOS",
+    "atsType": "ashby",
+    "atsSlug": "certifyos",
+    "careersUrl": "https://www.certifyos.com/company/careers",
+    "discoveryEvidence": "CertifyOS's official careers page describes a distributed team and an exact public Ashby board has India engineering roles. India eligibility, title lane, and source freshness must all pass before promotion.",
+    "priority": 1
+  },
+  {
+    "name": "Harvey",
+    "atsType": "ashby",
+    "atsSlug": "harvey",
+    "careersUrl": "https://www.harvey.ai/careers",
+    "discoveryEvidence": "A public Ashby engineering role is located in Bengaluru. Official careers ownership and live source timestamps must be confirmed; no remote claim is inferred.",
+    "priority": 2
+  },
+  {
+    "name": "NETGEAR",
+    "atsType": "ashby",
+    "atsSlug": "netgear",
+    "careersUrl": "https://www.netgear.com/about/careers/",
+    "discoveryEvidence": "A public Ashby board has Bengaluru engineering roles. The official company career site must prove the same board, and any India work mode must be passed through without relabelling.",
+    "priority": 2
+  },
+  {
+    "name": "d-Matrix",
+    "atsType": "ashby",
+    "atsSlug": "d-Matrix",
+    "careersUrl": "https://www.d-matrix.ai/careers/",
+    "discoveryEvidence": "Public Ashby engineering roles state Bengaluru hybrid work. The company-owned careers page, direct board, and actual timestamp must all agree before this can become a source.",
+    "priority": 2
+  },
+  {
+    "name": "Reo.Dev",
+    "atsType": "ashby",
+    "atsSlug": "reo-dev",
+    "careersUrl": "https://www.reo.dev/careers",
+    "discoveryEvidence": "A public Ashby board has Bengaluru engineering roles from this Indian product startup. This remains report-only until an official careers-to-ATS connection and current role proof exist.",
+    "priority": 1
+  }
+]

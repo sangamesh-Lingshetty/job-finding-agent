@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-07-20T16:40:32.474Z",
+  "purpose": "Junior Producer verification input. Built from early-career producer radar; direct ATS proof is required before ProductCompanyRadar promotion.",
+  "sourceReport": "D:\\job hunting agent\\reports\\early-career-producer-radar-latest.json",
+  "offset": 4,
+  "limit": 1,
+  "topCompanyLeads": [
+    {
+      "company": "Vertiv Group",
+      "score": 106,
+      "freshJobs": 2,
+      "juniorJobs": 2,
+      "totalJobs": 2,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "existingRadar": false,
+      "existingRadarStatus": "",
+      "existingAtsType": "",
+      "existingAtsSlug": "",
+      "recommendedAction": "verify_direct_ats_now",
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5799163009",
+          "title": "Associate Engineer Software",
+          "company": "Vertiv Group",
+          "location": "Pune, Maharashtra",
+          "source": "AdzunaVerifiedIndia",
+          "score": 98,
+          "posted": "2026-07-14",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 5d ago",
+          "locationStatus": "india_onsite_verified",
+          "url": "https://www.adzuna.in/details/5799163009?utm_medium=api&utm_source=ecc2f1f3",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate engineer, early level signal found\ntitle: engineer\nstack: backend, frontend, full stack, python\nrole: software, software developer, developer, engineer\nopportunity: posted 5d ago, onsite india, early career match, 0 4 fit"
+        },
+        {
+          "id": "adzuna-verified-in-5796122948",
+          "title": "Engineer I Software Engineering IX",
+          "company": "Vertiv Group",
+          "location": "Pune, Maharashtra",
+          "source": "AdzunaVerifiedIndia",
+          "score": 82,
+          "posted": "2026-07-11",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 8d ago",
+          "locationStatus": "india_onsite_verified",
+          "url": "https://www.adzuna.in/details/5796122948?utm_medium=api&utm_source=ecc2f1f3",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level signal found\ntitle: engineer\nstack: backend\nrole: backend, engineer\nopportunity: posted 8d ago, onsite india, early career match, 0 4 fit"
+        }
+      ]
+    }
+  ]
+}

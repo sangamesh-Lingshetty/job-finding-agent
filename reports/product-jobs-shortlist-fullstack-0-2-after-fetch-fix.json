@@ -1,0 +1,1768 @@
+{
+  "generatedAt": "2026-07-25T17:28:56.228Z",
+  "purpose": "Live best-jobs product shortlist for the 0-4 India Software Engineer lane. Uses approved ProductCompanyRadar first and fills remaining slots with strict 14-day Verified Junior Backup.",
+  "targetUser": {
+    "id": "product-shortlist-software-0-4",
+    "job_role": "Full Stack Engineer",
+    "keywords": "full stack, fullstack, react, node, nodejs, javascript, typescript, python, api",
+    "location": "India / Remote",
+    "experience_level": "0-2 years"
+  },
+  "summary": {
+    "productCompaniesChecked": 61,
+    "directProductJobs": 1006,
+    "strictIndiaDirectJobs": 830,
+    "directPreviewQualified": 21,
+    "verifiedWebJobs": 48,
+    "verifiedWebError": "",
+    "visibleJobs": 10
+  },
+  "shortlist": {
+    "totalScanned": 1052,
+    "totalQualified": 67,
+    "totalRejected": 985,
+    "breakdown": {
+      "freshness": 769,
+      "stale": 769,
+      "location": 34,
+      "blocked": 5,
+      "role": 158,
+      "level": 19,
+      "stack": 0,
+      "lowScore": 0,
+      "alreadySent": 0,
+      "indiaVerified": 68,
+      "noRestrictionRemote": 5,
+      "globalIndiaEligible": 8,
+      "indiaHybrid": 27,
+      "indiaOnsite": 141
+    },
+    "hiddenByCompany": {
+      "vertiv group": 2
+    },
+    "applyToday": [],
+    "goodBackup": [
+      {
+        "lane": "Good Backup",
+        "title": "Engineer I - Field Service",
+        "company": "Vertiv Group",
+        "location": "Chennai, India",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-24",
+        "freshness": "fresh",
+        "freshnessLabel": "Posted 1d ago",
+        "locationStatus": "india_onsite_verified",
+        "score": 98,
+        "previewScore": 82,
+        "previewTier": "Onsite India",
+        "applyWindow": "Strong",
+        "applyWindowScore": 89,
+        "applyReasons": [
+          "posted 1d ago",
+          "direct company career page",
+          "0 4 fit",
+          "strong profile match 98 100"
+        ],
+        "risks": [
+          "onsite india role"
+        ],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "early level"
+        ],
+        "trustBadges": [
+          "Onsite India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level signal found\nrole: software\nopportunity: posted 1d ago, direct ats, onsite india, early career match, 0 4 fit",
+        "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276694"
+      },
+      {
+        "lane": "Good Backup",
+        "title": "Software Development Engineer - I",
+        "company": "GoKwik",
+        "location": "Bangalore, KA, India / Gurugram, HR, India",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-24",
+        "freshness": "fresh",
+        "freshnessLabel": "Posted 1d ago",
+        "locationStatus": "india_onsite_verified",
+        "score": 98,
+        "previewScore": 82,
+        "previewTier": "Onsite India",
+        "applyWindow": "Strong",
+        "applyWindowScore": 89,
+        "applyReasons": [
+          "posted 1d ago",
+          "direct company career page",
+          "0 4 fit",
+          "strong profile match 98 100"
+        ],
+        "risks": [
+          "onsite india role"
+        ],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "software development engineer i",
+          "early level"
+        ],
+        "trustBadges": [
+          "Onsite India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software development engineer i, early level signal found\nrole: software\nopportunity: posted 1d ago, direct ats, onsite india, early career match, 0 4 fit",
+        "url": "https://gokwik.keka.com/careers/jobdetails/152892"
+      },
+      {
+        "lane": "Good Backup",
+        "title": "SDE - Customer Engineering | Automation Testing - Selenium | Pre-sales & Post-sales |",
+        "company": "BrowserStack",
+        "location": "Mumbai Remote",
+        "source": "ProductCompanyRadar",
+        "posted": "Posted 5 Days Ago",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 4d ago",
+        "locationStatus": "india_remote_verified",
+        "score": 97,
+        "previewScore": 97,
+        "previewTier": "Strong",
+        "applyWindow": "Strong",
+        "applyWindowScore": 92,
+        "applyReasons": [
+          "posted 4d ago",
+          "direct company career page",
+          "remote india eligible",
+          "0 4 fit"
+        ],
+        "risks": [],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "3+ years"
+        ],
+        "trustBadges": [
+          "Remote India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\nearly_career: Early Career Match - 3+ years signal found\nstack: api\nrole: software, api\nlocation: remote\nopportunity: posted 4d ago, direct ats, remote india, early career match, 0 4 fit",
+        "url": "https://browserstack.wd3.myworkdayjobs.com/External/job/Mumbai-Remote/SDE---Customer-Engineering---Automation-Testing---Selenium----Pre-sales---Post-sales--_JR103533"
+      },
+      {
+        "lane": "Good Backup",
+        "title": "Software Engineer (Java and AWS)",
+        "company": "Sophos",
+        "location": "India",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-23",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 2d ago",
+        "locationStatus": "india_remote_verified",
+        "score": 84,
+        "previewScore": 84,
+        "previewTier": "Strong",
+        "applyWindow": "Strong",
+        "applyWindowScore": 87,
+        "applyReasons": [
+          "posted 2d ago",
+          "direct company career page",
+          "remote india eligible",
+          "open level role"
+        ],
+        "risks": [],
+        "roleMatch": "adjacent",
+        "experience": "open level",
+        "earlyCareerMatch": false,
+        "earlyCareerSignals": [],
+        "trustBadges": [
+          "Remote India",
+          "Open-Level Role"
+        ],
+        "why": "location: Remote India - Remote India signal confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer\nrole: software, software engineer\nopportunity: posted 2d ago, direct ats, remote india, open level",
+        "url": "https://jobs.lever.co/sophos/d99d071c-7388-4415-92c2-abc31dae6e02"
+      },
+      {
+        "lane": "Good Backup",
+        "title": "Software Engineer, Infrastructure",
+        "company": "Notion",
+        "location": "Hyderabad, India, Hybrid",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-20",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 5d ago",
+        "locationStatus": "india_hybrid_verified",
+        "score": 78,
+        "previewScore": 78,
+        "previewTier": "Hybrid India",
+        "applyWindow": "Okay",
+        "applyWindowScore": 79,
+        "applyReasons": [
+          "posted 5d ago",
+          "direct company career page",
+          "hybrid india location verified",
+          "open level role"
+        ],
+        "risks": [],
+        "roleMatch": "adjacent",
+        "experience": "open level",
+        "earlyCareerMatch": false,
+        "earlyCareerSignals": [],
+        "trustBadges": [
+          "Hybrid India",
+          "Open-Level Role"
+        ],
+        "why": "location: Hybrid India - Hybrid India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer\nrole: software, software engineer\nopportunity: posted 5d ago, direct ats, hybrid india, open level",
+        "url": "https://jobs.ashbyhq.com/notion/42f18ccd-c4c8-4a85-8c1f-de12c575fe87"
+      }
+    ],
+    "exploreOlder": [
+      {
+        "lane": "Explore Older",
+        "title": "Forward Deployed Engineer",
+        "company": "Sarvam AI",
+        "location": "Bengaluru, OnSite",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-07",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 18d ago",
+        "locationStatus": "india_onsite_verified",
+        "score": 84,
+        "previewScore": 82,
+        "previewTier": "Onsite India",
+        "applyWindow": "Okay",
+        "applyWindowScore": 74,
+        "applyReasons": [
+          "posted 18d ago",
+          "direct company career page",
+          "open level role",
+          "strong profile match 84 100"
+        ],
+        "risks": [
+          "onsite india role"
+        ],
+        "roleMatch": "exact",
+        "experience": "open level",
+        "earlyCareerMatch": false,
+        "earlyCareerSignals": [],
+        "trustBadges": [
+          "Onsite India",
+          "Open-Level Role"
+        ],
+        "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\nstack: full stack\nrole: fullstack, full stack\nopportunity: posted 18d ago, direct ats, onsite india, open level",
+        "url": "https://jobs.ashbyhq.com/sarvam/81ee59c9-c296-4ff0-9012-4e0f51b4a7f7"
+      },
+      {
+        "lane": "Explore Older",
+        "title": "Software Engineer, Apps",
+        "company": "Headout",
+        "location": "Bengaluru",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-13",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 12d ago",
+        "locationStatus": "india_remote_verified",
+        "score": 100,
+        "previewScore": 100,
+        "previewTier": "Strong",
+        "applyWindow": "Strong",
+        "applyWindowScore": 92,
+        "applyReasons": [
+          "posted 12d ago",
+          "direct company career page",
+          "remote india eligible",
+          "0 4 fit"
+        ],
+        "risks": [],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "early level"
+        ],
+        "trustBadges": [
+          "Remote India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level signal found\ntitle: software engineer\nstack: react, javascript, typescript\nrole: software, software engineer, react, javascript\nopportunity: posted 12d ago, direct ats, remote india, early career match, 0 4 fit",
+        "url": "https://job-boards.greenhouse.io/headoutlinkedin/jobs/4696465006"
+      },
+      {
+        "lane": "Explore Older",
+        "title": "Software Engineer, Intern",
+        "company": "Stripe",
+        "location": "Bengaluru",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-10",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 15d ago",
+        "locationStatus": "india_remote_verified",
+        "score": 100,
+        "previewScore": 100,
+        "previewTier": "Strong",
+        "applyWindow": "Strong",
+        "applyWindowScore": 92,
+        "applyReasons": [
+          "posted 15d ago",
+          "direct company career page",
+          "remote india eligible",
+          "0 4 fit"
+        ],
+        "risks": [],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "software engineer intern",
+          "early level",
+          "2+ years"
+        ],
+        "trustBadges": [
+          "Remote India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer intern, early level, 2+ years signal found\ntitle: software engineer\nstack: frontend, javascript\nrole: software, frontend, software engineer, javascript\nopportunity: posted 15d ago, direct ats, remote india, early career match, 0 4 fit",
+        "url": "https://stripe.com/jobs/search?gh_jid=8031833"
+      },
+      {
+        "lane": "Explore Older",
+        "title": "Associate Software Engineer",
+        "company": "Maersk",
+        "location": "India, Bengaluru, 560064",
+        "source": "ProductCompanyRadar",
+        "posted": "Posted 10 Days Ago",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 9d ago",
+        "locationStatus": "india_onsite_verified",
+        "score": 100,
+        "previewScore": 82,
+        "previewTier": "Onsite India",
+        "applyWindow": "Okay",
+        "applyWindowScore": 79,
+        "applyReasons": [
+          "posted 9d ago",
+          "direct company career page",
+          "0 4 fit",
+          "strong profile match 100 100"
+        ],
+        "risks": [
+          "onsite india role"
+        ],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "associate software engineer",
+          "early level"
+        ],
+        "trustBadges": [
+          "Onsite India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer\nstack: full stack, frontend, backend\nrole: software, full stack, frontend, backend, software engineer\nopportunity: posted 9d ago, direct ats, onsite india, early career match, 0 4 fit",
+        "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
+      },
+      {
+        "lane": "Explore Older",
+        "title": "Software Engineer - Hypervisor",
+        "company": "Rubrik",
+        "location": "Bangalore",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-14",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 11d ago",
+        "locationStatus": "india_onsite_verified",
+        "score": 98,
+        "previewScore": 82,
+        "previewTier": "Onsite India",
+        "applyWindow": "Okay",
+        "applyWindowScore": 79,
+        "applyReasons": [
+          "posted 11d ago",
+          "direct company career page",
+          "0 4 fit",
+          "strong profile match 98 100"
+        ],
+        "risks": [
+          "onsite india role"
+        ],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "2+ years",
+          "early level",
+          "2-5 years"
+        ],
+        "trustBadges": [
+          "Onsite India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - 2+ years, early level, 2-5 years signal found\ntitle: software engineer\nstack: full stack, python\nrole: software, full stack, software engineer\nopportunity: posted 11d ago, direct ats, onsite india, early career match, 0 4 fit",
+        "url": "https://www.rubrik.com/company/careers/departments/job.8050714?gh_jid=8050714"
+      }
+    ],
+    "verifiedWeb": [],
+    "report": {
+      "show": true,
+      "exactMatches": 0,
+      "freshCandidates": 67,
+      "staleRejected": 769,
+      "roleRejected": 158,
+      "levelRejected": 19,
+      "locationRejected": 34,
+      "lowSignalRejected": 0,
+      "indiaVerified": 68,
+      "noRestrictionRemote": 5,
+      "exploreOlderCandidates": 12,
+      "verifiedWebCandidates": 0
+    }
+  },
+  "directOnlyShortlist": {
+    "totalScanned": 1006,
+    "totalQualified": 21,
+    "totalRejected": 985,
+    "breakdown": {
+      "freshness": 769,
+      "stale": 769,
+      "location": 34,
+      "blocked": 5,
+      "role": 158,
+      "level": 19,
+      "stack": 0,
+      "lowScore": 0,
+      "alreadySent": 0,
+      "indiaVerified": 56,
+      "noRestrictionRemote": 4,
+      "globalIndiaEligible": 8,
+      "indiaHybrid": 23,
+      "indiaOnsite": 112
+    },
+    "hiddenByCompany": {
+      "vertiv group": 2
+    },
+    "applyToday": [],
+    "goodBackup": [
+      {
+        "lane": "Good Backup",
+        "title": "Engineer I - Field Service",
+        "company": "Vertiv Group",
+        "location": "Chennai, India",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-24",
+        "freshness": "fresh",
+        "freshnessLabel": "Posted 1d ago",
+        "locationStatus": "india_onsite_verified",
+        "score": 98,
+        "previewScore": 82,
+        "previewTier": "Onsite India",
+        "applyWindow": "Strong",
+        "applyWindowScore": 89,
+        "applyReasons": [
+          "posted 1d ago",
+          "direct company career page",
+          "0 4 fit",
+          "strong profile match 98 100"
+        ],
+        "risks": [
+          "onsite india role"
+        ],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "early level"
+        ],
+        "trustBadges": [
+          "Onsite India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level signal found\nrole: software\nopportunity: posted 1d ago, direct ats, onsite india, early career match, 0 4 fit",
+        "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276694"
+      },
+      {
+        "lane": "Good Backup",
+        "title": "Software Development Engineer - I",
+        "company": "GoKwik",
+        "location": "Bangalore, KA, India / Gurugram, HR, India",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-24",
+        "freshness": "fresh",
+        "freshnessLabel": "Posted 1d ago",
+        "locationStatus": "india_onsite_verified",
+        "score": 98,
+        "previewScore": 82,
+        "previewTier": "Onsite India",
+        "applyWindow": "Strong",
+        "applyWindowScore": 89,
+        "applyReasons": [
+          "posted 1d ago",
+          "direct company career page",
+          "0 4 fit",
+          "strong profile match 98 100"
+        ],
+        "risks": [
+          "onsite india role"
+        ],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "software development engineer i",
+          "early level"
+        ],
+        "trustBadges": [
+          "Onsite India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software development engineer i, early level signal found\nrole: software\nopportunity: posted 1d ago, direct ats, onsite india, early career match, 0 4 fit",
+        "url": "https://gokwik.keka.com/careers/jobdetails/152892"
+      },
+      {
+        "lane": "Good Backup",
+        "title": "SDE - Customer Engineering | Automation Testing - Selenium | Pre-sales & Post-sales |",
+        "company": "BrowserStack",
+        "location": "Mumbai Remote",
+        "source": "ProductCompanyRadar",
+        "posted": "Posted 5 Days Ago",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 4d ago",
+        "locationStatus": "india_remote_verified",
+        "score": 97,
+        "previewScore": 97,
+        "previewTier": "Strong",
+        "applyWindow": "Strong",
+        "applyWindowScore": 92,
+        "applyReasons": [
+          "posted 4d ago",
+          "direct company career page",
+          "remote india eligible",
+          "0 4 fit"
+        ],
+        "risks": [],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "3+ years"
+        ],
+        "trustBadges": [
+          "Remote India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\nearly_career: Early Career Match - 3+ years signal found\nstack: api\nrole: software, api\nlocation: remote\nopportunity: posted 4d ago, direct ats, remote india, early career match, 0 4 fit",
+        "url": "https://browserstack.wd3.myworkdayjobs.com/External/job/Mumbai-Remote/SDE---Customer-Engineering---Automation-Testing---Selenium----Pre-sales---Post-sales--_JR103533"
+      },
+      {
+        "lane": "Good Backup",
+        "title": "Software Engineer (Java and AWS)",
+        "company": "Sophos",
+        "location": "India",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-23",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 2d ago",
+        "locationStatus": "india_remote_verified",
+        "score": 84,
+        "previewScore": 84,
+        "previewTier": "Strong",
+        "applyWindow": "Strong",
+        "applyWindowScore": 87,
+        "applyReasons": [
+          "posted 2d ago",
+          "direct company career page",
+          "remote india eligible",
+          "open level role"
+        ],
+        "risks": [],
+        "roleMatch": "adjacent",
+        "experience": "open level",
+        "earlyCareerMatch": false,
+        "earlyCareerSignals": [],
+        "trustBadges": [
+          "Remote India",
+          "Open-Level Role"
+        ],
+        "why": "location: Remote India - Remote India signal confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer\nrole: software, software engineer\nopportunity: posted 2d ago, direct ats, remote india, open level",
+        "url": "https://jobs.lever.co/sophos/d99d071c-7388-4415-92c2-abc31dae6e02"
+      },
+      {
+        "lane": "Good Backup",
+        "title": "Software Engineer, Infrastructure",
+        "company": "Notion",
+        "location": "Hyderabad, India, Hybrid",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-20",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 5d ago",
+        "locationStatus": "india_hybrid_verified",
+        "score": 78,
+        "previewScore": 78,
+        "previewTier": "Hybrid India",
+        "applyWindow": "Okay",
+        "applyWindowScore": 79,
+        "applyReasons": [
+          "posted 5d ago",
+          "direct company career page",
+          "hybrid india location verified",
+          "open level role"
+        ],
+        "risks": [],
+        "roleMatch": "adjacent",
+        "experience": "open level",
+        "earlyCareerMatch": false,
+        "earlyCareerSignals": [],
+        "trustBadges": [
+          "Hybrid India",
+          "Open-Level Role"
+        ],
+        "why": "location: Hybrid India - Hybrid India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer\nrole: software, software engineer\nopportunity: posted 5d ago, direct ats, hybrid india, open level",
+        "url": "https://jobs.ashbyhq.com/notion/42f18ccd-c4c8-4a85-8c1f-de12c575fe87"
+      }
+    ],
+    "exploreOlder": [
+      {
+        "lane": "Explore Older",
+        "title": "Forward Deployed Engineer",
+        "company": "Sarvam AI",
+        "location": "Bengaluru, OnSite",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-07",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 18d ago",
+        "locationStatus": "india_onsite_verified",
+        "score": 84,
+        "previewScore": 82,
+        "previewTier": "Onsite India",
+        "applyWindow": "Okay",
+        "applyWindowScore": 74,
+        "applyReasons": [
+          "posted 18d ago",
+          "direct company career page",
+          "open level role",
+          "strong profile match 84 100"
+        ],
+        "risks": [
+          "onsite india role"
+        ],
+        "roleMatch": "exact",
+        "experience": "open level",
+        "earlyCareerMatch": false,
+        "earlyCareerSignals": [],
+        "trustBadges": [
+          "Onsite India",
+          "Open-Level Role"
+        ],
+        "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\nstack: full stack\nrole: fullstack, full stack\nopportunity: posted 18d ago, direct ats, onsite india, open level",
+        "url": "https://jobs.ashbyhq.com/sarvam/81ee59c9-c296-4ff0-9012-4e0f51b4a7f7"
+      },
+      {
+        "lane": "Explore Older",
+        "title": "Software Engineer, Apps",
+        "company": "Headout",
+        "location": "Bengaluru",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-13",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 12d ago",
+        "locationStatus": "india_remote_verified",
+        "score": 100,
+        "previewScore": 100,
+        "previewTier": "Strong",
+        "applyWindow": "Strong",
+        "applyWindowScore": 92,
+        "applyReasons": [
+          "posted 12d ago",
+          "direct company career page",
+          "remote india eligible",
+          "0 4 fit"
+        ],
+        "risks": [],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "early level"
+        ],
+        "trustBadges": [
+          "Remote India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level signal found\ntitle: software engineer\nstack: react, javascript, typescript\nrole: software, software engineer, react, javascript\nopportunity: posted 12d ago, direct ats, remote india, early career match, 0 4 fit",
+        "url": "https://job-boards.greenhouse.io/headoutlinkedin/jobs/4696465006"
+      },
+      {
+        "lane": "Explore Older",
+        "title": "Software Engineer, Intern",
+        "company": "Stripe",
+        "location": "Bengaluru",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-10",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 15d ago",
+        "locationStatus": "india_remote_verified",
+        "score": 100,
+        "previewScore": 100,
+        "previewTier": "Strong",
+        "applyWindow": "Strong",
+        "applyWindowScore": 92,
+        "applyReasons": [
+          "posted 15d ago",
+          "direct company career page",
+          "remote india eligible",
+          "0 4 fit"
+        ],
+        "risks": [],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "software engineer intern",
+          "early level",
+          "2+ years"
+        ],
+        "trustBadges": [
+          "Remote India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer intern, early level, 2+ years signal found\ntitle: software engineer\nstack: frontend, javascript\nrole: software, frontend, software engineer, javascript\nopportunity: posted 15d ago, direct ats, remote india, early career match, 0 4 fit",
+        "url": "https://stripe.com/jobs/search?gh_jid=8031833"
+      },
+      {
+        "lane": "Explore Older",
+        "title": "Associate Software Engineer",
+        "company": "Maersk",
+        "location": "India, Bengaluru, 560064",
+        "source": "ProductCompanyRadar",
+        "posted": "Posted 10 Days Ago",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 9d ago",
+        "locationStatus": "india_onsite_verified",
+        "score": 100,
+        "previewScore": 82,
+        "previewTier": "Onsite India",
+        "applyWindow": "Okay",
+        "applyWindowScore": 79,
+        "applyReasons": [
+          "posted 9d ago",
+          "direct company career page",
+          "0 4 fit",
+          "strong profile match 100 100"
+        ],
+        "risks": [
+          "onsite india role"
+        ],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "associate software engineer",
+          "early level"
+        ],
+        "trustBadges": [
+          "Onsite India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer\nstack: full stack, frontend, backend\nrole: software, full stack, frontend, backend, software engineer\nopportunity: posted 9d ago, direct ats, onsite india, early career match, 0 4 fit",
+        "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
+      },
+      {
+        "lane": "Explore Older",
+        "title": "Software Engineer - Hypervisor",
+        "company": "Rubrik",
+        "location": "Bangalore",
+        "source": "ProductCompanyRadar",
+        "posted": "2026-07-14",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 11d ago",
+        "locationStatus": "india_onsite_verified",
+        "score": 98,
+        "previewScore": 82,
+        "previewTier": "Onsite India",
+        "applyWindow": "Okay",
+        "applyWindowScore": 79,
+        "applyReasons": [
+          "posted 11d ago",
+          "direct company career page",
+          "0 4 fit",
+          "strong profile match 98 100"
+        ],
+        "risks": [
+          "onsite india role"
+        ],
+        "roleMatch": "adjacent",
+        "experience": "0-4 fit",
+        "earlyCareerMatch": true,
+        "earlyCareerSignals": [
+          "2+ years",
+          "early level",
+          "2-5 years"
+        ],
+        "trustBadges": [
+          "Onsite India",
+          "Experience Verified",
+          "Early Career Match"
+        ],
+        "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - 2+ years, early level, 2-5 years signal found\ntitle: software engineer\nstack: full stack, python\nrole: software, full stack, software engineer\nopportunity: posted 11d ago, direct ats, onsite india, early career match, 0 4 fit",
+        "url": "https://www.rubrik.com/company/careers/departments/job.8050714?gh_jid=8050714"
+      }
+    ],
+    "verifiedWeb": [],
+    "report": {
+      "show": true,
+      "exactMatches": 0,
+      "freshCandidates": 21,
+      "staleRejected": 769,
+      "roleRejected": 158,
+      "levelRejected": 19,
+      "locationRejected": 34,
+      "lowSignalRejected": 0,
+      "indiaVerified": 56,
+      "noRestrictionRemote": 4,
+      "exploreOlderCandidates": 12,
+      "verifiedWebCandidates": 0
+    }
+  },
+  "nearMisses": [
+    {
+      "title": "SDE I - Backend",
+      "company": "Netomi",
+      "location": "Remote - India",
+      "posted": "2026-04-27",
+      "reason": "stale",
+      "previewScore": 100,
+      "url": "https://jobs.lever.co/netomi/d61510b5-44ea-44c9-8441-097a48bf5e77"
+    },
+    {
+      "title": "SDE I - Frontend",
+      "company": "Netomi",
+      "location": "Gurugram",
+      "posted": "2026-05-14",
+      "reason": "stale",
+      "previewScore": 100,
+      "url": "https://jobs.lever.co/netomi/cdeaeaff-68e0-4889-8bb6-a3b5e4a0819b"
+    },
+    {
+      "title": "SDE I (FullStack)",
+      "company": "Netomi",
+      "location": "Remote - India",
+      "posted": "2026-04-29",
+      "reason": "stale",
+      "previewScore": 100,
+      "url": "https://jobs.lever.co/netomi/5dfe7149-e3e7-4063-be6f-440081b188b5"
+    },
+    {
+      "title": "Frontend Engineer, Expansion",
+      "company": "Stripe",
+      "location": "N/A",
+      "posted": "2026-05-04",
+      "reason": "stale",
+      "previewScore": 100,
+      "url": "https://stripe.com/jobs/search?gh_jid=7644950"
+    },
+    {
+      "title": "Full Stack Engineer, Web Presence and Platform",
+      "company": "Stripe",
+      "location": "N/A",
+      "posted": "2025-12-10",
+      "reason": "stale",
+      "previewScore": 100,
+      "url": "https://stripe.com/jobs/search?gh_jid=7436086"
+    },
+    {
+      "title": "Software Engineer in Test",
+      "company": "Headout",
+      "location": "Remote (India)",
+      "posted": "2024-08-22",
+      "reason": "stale",
+      "previewScore": 98,
+      "url": "https://job-boards.greenhouse.io/headoutlinkedin/jobs/4396393006"
+    },
+    {
+      "title": "SDE II - Frontend",
+      "company": "Netomi",
+      "location": "Gurugram",
+      "posted": "2026-01-22",
+      "reason": "stale",
+      "previewScore": 96,
+      "url": "https://jobs.lever.co/netomi/dc2eac5f-f79b-4447-a054-510959d760e5"
+    },
+    {
+      "title": "Systems Engineer - Global Resource Management (Data Residency)",
+      "company": "Cloudflare",
+      "location": "In-Office",
+      "posted": "2026-07-01",
+      "reason": "stale",
+      "previewScore": 95,
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8015230?gh_jid=8015230"
+    },
+    {
+      "title": "Backend Engineer, Payments Experiences",
+      "company": "Stripe",
+      "location": "N/A",
+      "posted": "2026-05-26",
+      "reason": "stale",
+      "previewScore": 95,
+      "url": "https://stripe.com/jobs/search?gh_jid=7895287"
+    },
+    {
+      "title": "Engineer I Software Engineering IX",
+      "company": "Vertiv Group",
+      "location": "Pune, India",
+      "posted": "2026-07-08",
+      "reason": "laneCapacity",
+      "previewScore": 82,
+      "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276045"
+    },
+    {
+      "title": "Associate Engineer Mechanical Engineering",
+      "company": "Vertiv Group",
+      "location": "Pune, India",
+      "posted": "2026-07-15",
+      "reason": "laneCapacity",
+      "previewScore": 82,
+      "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20271052"
+    },
+    {
+      "title": "Associate Engineer Software",
+      "company": "Vertiv Group",
+      "location": "Pune, India",
+      "posted": "2026-07-20",
+      "reason": "laneCapacity",
+      "previewScore": 82,
+      "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20277203"
+    },
+    {
+      "title": "Engineer I Test Engineering",
+      "company": "Vertiv Group",
+      "location": "Pune, India",
+      "posted": "2026-07-16",
+      "reason": "laneCapacity",
+      "previewScore": 82,
+      "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20264233"
+    },
+    {
+      "title": "Engineer I Mechanical Engineering",
+      "company": "Vertiv Group",
+      "location": "Pune, India",
+      "posted": "2026-07-15",
+      "reason": "laneCapacity",
+      "previewScore": 82,
+      "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20273400"
+    },
+    {
+      "title": "Engineer I Electrical & Electronics Engineering IX",
+      "company": "Vertiv Group",
+      "location": "Pune, India",
+      "posted": "2026-07-24",
+      "reason": "laneCapacity",
+      "previewScore": 82,
+      "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276672"
+    },
+    {
+      "title": "Engineer I Test Engineering IX",
+      "company": "Vertiv Group",
+      "location": "Pune, India",
+      "posted": "2026-07-13",
+      "reason": "laneCapacity",
+      "previewScore": 82,
+      "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20276356"
+    },
+    {
+      "title": "Engineer I Electrical & Electronics Engineering",
+      "company": "Vertiv Group",
+      "location": "Pune, India",
+      "posted": "2026-06-24",
+      "reason": "stale",
+      "previewScore": 82,
+      "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20273442"
+    },
+    {
+      "title": "Engineer I Engineering Management IX",
+      "company": "Vertiv Group",
+      "location": "Pune, India",
+      "posted": "2026-06-26",
+      "reason": "stale",
+      "previewScore": 82,
+      "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20274775"
+    },
+    {
+      "title": "Engineer I Reliability Engineering IX",
+      "company": "Vertiv Group",
+      "location": "Pune, India",
+      "posted": "2026-06-23",
+      "reason": "stale",
+      "previewScore": 82,
+      "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275149"
+    },
+    {
+      "title": "Assistant Engineer I - Field Service",
+      "company": "Vertiv Group",
+      "location": "India",
+      "posted": "2026-07-16",
+      "reason": "laneCapacity",
+      "previewScore": 82,
+      "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20269593"
+    }
+  ],
+  "companyStats": [
+    {
+      "company": "Vertiv Group",
+      "atsType": "oracle_cloud",
+      "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
+      "registryStatus": "keep_watch",
+      "directJobs": 104,
+      "radarJobs": 56,
+      "strictIndiaJobs": 37,
+      "previewActiveJobs": 17,
+      "qualifiedJobs": 15,
+      "decision": "qualified_supply"
+    },
+    {
+      "company": "GoKwik",
+      "atsType": "keka",
+      "atsSlug": "gokwik.keka.com|19d678f6-8b79-4532-a5f0-d57b593a822e|default",
+      "registryStatus": "keep_watch",
+      "directJobs": 23,
+      "radarJobs": 20,
+      "strictIndiaJobs": 20,
+      "previewActiveJobs": 18,
+      "qualifiedJobs": 3,
+      "decision": "qualified_supply"
+    },
+    {
+      "company": "BrowserStack",
+      "atsType": "workday",
+      "atsSlug": "https://browserstack.wd3.myworkdayjobs.com/External",
+      "registryStatus": "keep_watch",
+      "directJobs": 20,
+      "radarJobs": 17,
+      "strictIndiaJobs": 14,
+      "previewActiveJobs": 5,
+      "qualifiedJobs": 3,
+      "decision": "qualified_supply"
+    },
+    {
+      "company": "Maersk",
+      "atsType": "workday",
+      "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
+      "registryStatus": "keep_watch",
+      "directJobs": 48,
+      "radarJobs": 12,
+      "strictIndiaJobs": 12,
+      "previewActiveJobs": 10,
+      "qualifiedJobs": 1,
+      "decision": "qualified_supply"
+    },
+    {
+      "company": "Rubrik",
+      "atsType": "greenhouse",
+      "atsSlug": "rubrik",
+      "registryStatus": "keep_watch",
+      "directJobs": 16,
+      "radarJobs": 16,
+      "strictIndiaJobs": 14,
+      "previewActiveJobs": 6,
+      "qualifiedJobs": 1,
+      "decision": "qualified_supply"
+    },
+    {
+      "company": "Stripe",
+      "atsType": "greenhouse",
+      "atsSlug": "stripe",
+      "registryStatus": "keep_watch",
+      "directJobs": 30,
+      "radarJobs": 30,
+      "strictIndiaJobs": 21,
+      "previewActiveJobs": 5,
+      "qualifiedJobs": 1,
+      "decision": "qualified_supply"
+    },
+    {
+      "company": "Sophos",
+      "atsType": "lever",
+      "atsSlug": "sophos",
+      "registryStatus": "keep_watch",
+      "directJobs": 108,
+      "radarJobs": 89,
+      "strictIndiaJobs": 26,
+      "previewActiveJobs": 4,
+      "qualifiedJobs": 1,
+      "decision": "qualified_supply"
+    },
+    {
+      "company": "Scrut Automation",
+      "atsType": "keka",
+      "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
+      "registryStatus": "keep_watch",
+      "directJobs": 8,
+      "radarJobs": 6,
+      "strictIndiaJobs": 6,
+      "previewActiveJobs": 3,
+      "qualifiedJobs": 1,
+      "decision": "qualified_supply"
+    },
+    {
+      "company": "Headout",
+      "atsType": "greenhouse",
+      "atsSlug": "headoutlinkedin",
+      "registryStatus": "keep_watch",
+      "directJobs": 8,
+      "radarJobs": 8,
+      "strictIndiaJobs": 8,
+      "previewActiveJobs": 2,
+      "qualifiedJobs": 1,
+      "decision": "qualified_supply"
+    },
+    {
+      "company": "Notion",
+      "atsType": "ashby",
+      "atsSlug": "notion",
+      "registryStatus": "keep_watch",
+      "directJobs": 127,
+      "radarJobs": 19,
+      "strictIndiaJobs": 4,
+      "previewActiveJobs": 2,
+      "qualifiedJobs": 1,
+      "decision": "qualified_supply"
+    },
+    {
+      "company": "Sarvam AI",
+      "atsType": "ashby",
+      "atsSlug": "sarvam",
+      "registryStatus": "keep_watch",
+      "directJobs": 61,
+      "radarJobs": 61,
+      "strictIndiaJobs": 61,
+      "previewActiveJobs": 1,
+      "qualifiedJobs": 1,
+      "decision": "qualified_supply"
+    },
+    {
+      "company": "Paytm",
+      "atsType": "lever",
+      "atsSlug": "paytm",
+      "registryStatus": "keep_watch",
+      "directJobs": 230,
+      "radarJobs": 176,
+      "strictIndiaJobs": 176,
+      "previewActiveJobs": 44,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Signzy",
+      "atsType": "keka",
+      "atsSlug": "signzy.keka.com|54e30b3d-e138-4862-8055-8b2ce8c31009|default",
+      "registryStatus": "keep_watch",
+      "directJobs": 47,
+      "radarJobs": 38,
+      "strictIndiaJobs": 38,
+      "previewActiveJobs": 12,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Razorpay",
+      "atsType": "greenhouse",
+      "atsSlug": "razorpaysoftwareprivatelimited",
+      "registryStatus": "keep_watch",
+      "directJobs": 14,
+      "radarJobs": 14,
+      "strictIndiaJobs": 14,
+      "previewActiveJobs": 10,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Zscaler",
+      "atsType": "greenhouse",
+      "atsSlug": "zscaler",
+      "registryStatus": "keep_watch",
+      "directJobs": 30,
+      "radarJobs": 30,
+      "strictIndiaJobs": 30,
+      "previewActiveJobs": 9,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Zeta",
+      "atsType": "lever",
+      "atsSlug": "zeta",
+      "registryStatus": "keep_watch",
+      "directJobs": 25,
+      "radarJobs": 25,
+      "strictIndiaJobs": 25,
+      "previewActiveJobs": 9,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "MongoDB",
+      "atsType": "greenhouse",
+      "atsSlug": "mongodb",
+      "registryStatus": "keep_watch",
+      "directJobs": 30,
+      "radarJobs": 30,
+      "strictIndiaJobs": 30,
+      "previewActiveJobs": 8,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "CrowdStrike",
+      "atsType": "workday",
+      "atsSlug": "crowdstrike.wd5.myworkdayjobs.com|crowdstrike|crowdstrikecareers",
+      "registryStatus": "keep_watch",
+      "directJobs": 86,
+      "radarJobs": 34,
+      "strictIndiaJobs": 18,
+      "previewActiveJobs": 7,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "WebEngage",
+      "atsType": "keka",
+      "atsSlug": "webklipper.keka.com|db770a22-93d1-46f6-af73-c35e960ea796|default",
+      "registryStatus": "keep_watch",
+      "directJobs": 17,
+      "radarJobs": 16,
+      "strictIndiaJobs": 16,
+      "previewActiveJobs": 7,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "AlphaSense",
+      "atsType": "greenhouse",
+      "atsSlug": "alphasense",
+      "registryStatus": "keep_watch",
+      "directJobs": 26,
+      "radarJobs": 26,
+      "strictIndiaJobs": 26,
+      "previewActiveJobs": 6,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Twilio",
+      "atsType": "greenhouse",
+      "atsSlug": "twilio",
+      "registryStatus": "keep_watch",
+      "directJobs": 30,
+      "radarJobs": 30,
+      "strictIndiaJobs": 19,
+      "previewActiveJobs": 4,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Loop Health",
+      "atsType": "keka",
+      "atsSlug": "loop.keka.com|3c648902-7075-4758-8ad3-c077e36641f4|default",
+      "registryStatus": "keep_watch",
+      "directJobs": 34,
+      "radarJobs": 18,
+      "strictIndiaJobs": 18,
+      "previewActiveJobs": 4,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "66degrees",
+      "atsType": "greenhouse",
+      "atsSlug": "66degrees",
+      "registryStatus": "keep_watch",
+      "directJobs": 7,
+      "radarJobs": 7,
+      "strictIndiaJobs": 7,
+      "previewActiveJobs": 4,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Elastic",
+      "atsType": "greenhouse",
+      "atsSlug": "elastic",
+      "registryStatus": "keep_watch",
+      "directJobs": 7,
+      "radarJobs": 7,
+      "strictIndiaJobs": 7,
+      "previewActiveJobs": 4,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Glance",
+      "atsType": "greenhouse",
+      "atsSlug": "glance",
+      "registryStatus": "keep_watch",
+      "directJobs": 6,
+      "radarJobs": 6,
+      "strictIndiaJobs": 6,
+      "previewActiveJobs": 4,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Okta",
+      "atsType": "greenhouse",
+      "atsSlug": "okta",
+      "registryStatus": "keep_watch",
+      "directJobs": 30,
+      "radarJobs": 30,
+      "strictIndiaJobs": 30,
+      "previewActiveJobs": 3,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Netomi",
+      "atsType": "lever",
+      "atsSlug": "netomi",
+      "registryStatus": "keep_watch",
+      "directJobs": 26,
+      "radarJobs": 24,
+      "strictIndiaJobs": 21,
+      "previewActiveJobs": 3,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "SigNoz",
+      "atsType": "ashby",
+      "atsSlug": "SigNoz",
+      "registryStatus": "keep_watch",
+      "directJobs": 15,
+      "radarJobs": 15,
+      "strictIndiaJobs": 15,
+      "previewActiveJobs": 3,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Teachmint",
+      "atsType": "keka",
+      "atsSlug": "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default",
+      "registryStatus": "keep_watch",
+      "directJobs": 27,
+      "radarJobs": 10,
+      "strictIndiaJobs": 9,
+      "previewActiveJobs": 3,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Hevo Data",
+      "atsType": "lever",
+      "atsSlug": "hevodata",
+      "registryStatus": "keep_watch",
+      "directJobs": 41,
+      "radarJobs": 35,
+      "strictIndiaJobs": 33,
+      "previewActiveJobs": 2,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Cloudflare",
+      "atsType": "greenhouse",
+      "atsSlug": "cloudflare",
+      "registryStatus": "keep_watch",
+      "directJobs": 9,
+      "radarJobs": 8,
+      "strictIndiaJobs": 8,
+      "previewActiveJobs": 2,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Airbnb",
+      "atsType": "greenhouse",
+      "atsSlug": "airbnb",
+      "registryStatus": "keep_watch",
+      "directJobs": 11,
+      "radarJobs": 11,
+      "strictIndiaJobs": 5,
+      "previewActiveJobs": 2,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "CloudSEK",
+      "atsType": "greenhouse",
+      "atsSlug": "cloudsek",
+      "registryStatus": "keep_watch",
+      "directJobs": 11,
+      "radarJobs": 11,
+      "strictIndiaJobs": 11,
+      "previewActiveJobs": 1,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Nanonets",
+      "atsType": "greenhouse",
+      "atsSlug": "nanonets",
+      "registryStatus": "keep_watch",
+      "directJobs": 5,
+      "radarJobs": 5,
+      "strictIndiaJobs": 5,
+      "previewActiveJobs": 1,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Precision Medicine Group",
+      "atsType": "greenhouse",
+      "atsSlug": "precisionmedicinegroup",
+      "registryStatus": "keep_watch",
+      "directJobs": 5,
+      "radarJobs": 5,
+      "strictIndiaJobs": 5,
+      "previewActiveJobs": 1,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "MariaDB",
+      "atsType": "greenhouse",
+      "atsSlug": "mariadbplc",
+      "registryStatus": "keep_watch",
+      "directJobs": 3,
+      "radarJobs": 3,
+      "strictIndiaJobs": 3,
+      "previewActiveJobs": 1,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Skyflow",
+      "atsType": "ashby",
+      "atsSlug": "skyflow",
+      "registryStatus": "keep_watch",
+      "directJobs": 6,
+      "radarJobs": 5,
+      "strictIndiaJobs": 3,
+      "previewActiveJobs": 1,
+      "qualifiedJobs": 0,
+      "decision": "preview_active_but_profile_rejected"
+    },
+    {
+      "company": "Point72",
+      "atsType": "greenhouse",
+      "atsSlug": "point72",
+      "registryStatus": "keep_watch",
+      "directJobs": 27,
+      "radarJobs": 27,
+      "strictIndiaJobs": 27,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "strict_india_but_stale"
+    },
+    {
+      "company": "Comprinno",
+      "atsType": "keka",
+      "atsSlug": "comprinno.keka.com",
+      "registryStatus": "keep_watch",
+      "directJobs": 26,
+      "radarJobs": 23,
+      "strictIndiaJobs": 23,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "strict_india_but_stale"
+    },
+    {
+      "company": "Drivetrain",
+      "atsType": "lever",
+      "atsSlug": "drivetrain",
+      "registryStatus": "keep_watch",
+      "directJobs": 34,
+      "radarJobs": 33,
+      "strictIndiaJobs": 22,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "strict_india_but_stale"
+    },
+    {
+      "company": "Kobie",
+      "atsType": "lever",
+      "atsSlug": "kobie",
+      "registryStatus": "keep_watch",
+      "directJobs": 23,
+      "radarJobs": 22,
+      "strictIndiaJobs": 12,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "strict_india_but_stale"
+    },
+    {
+      "company": "Datadog",
+      "atsType": "greenhouse",
+      "atsSlug": "datadog",
+      "registryStatus": "keep_watch",
+      "directJobs": 13,
+      "radarJobs": 13,
+      "strictIndiaJobs": 9,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "strict_india_but_stale"
+    },
+    {
+      "company": "Light & Wonder",
+      "atsType": "workday",
+      "atsSlug": "lnw.wd5.myworkdayjobs.com|lnw|LightWonderExternalCareers",
+      "registryStatus": "keep_watch",
+      "directJobs": 43,
+      "radarJobs": 9,
+      "strictIndiaJobs": 9,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "strict_india_but_stale"
+    },
+    {
+      "company": "Yugabyte",
+      "atsType": "greenhouse",
+      "atsSlug": "yugabyte",
+      "registryStatus": "keep_watch",
+      "directJobs": 10,
+      "radarJobs": 10,
+      "strictIndiaJobs": 9,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "strict_india_but_stale"
+    },
+    {
+      "company": "ClickHouse",
+      "atsType": "greenhouse",
+      "atsSlug": "clickhouse",
+      "registryStatus": "keep_watch",
+      "directJobs": 30,
+      "radarJobs": 30,
+      "strictIndiaJobs": 8,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "strict_india_but_stale"
+    },
+    {
+      "company": "Druva",
+      "atsType": "greenhouse",
+      "atsSlug": "druva",
+      "registryStatus": "keep_watch",
+      "directJobs": 8,
+      "radarJobs": 8,
+      "strictIndiaJobs": 8,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "strict_india_but_stale"
+    },
+    {
+      "company": "Kantiv",
+      "atsType": "ashby",
+      "atsSlug": "kantiv",
+      "registryStatus": "keep_watch",
+      "directJobs": 4,
+      "radarJobs": 3,
+      "strictIndiaJobs": 3,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "strict_india_but_stale"
+    },
+    {
+      "company": "Almabase",
+      "atsType": "ashby",
+      "atsSlug": "Almabase",
+      "registryStatus": "keep_watch",
+      "directJobs": 4,
+      "radarJobs": 1,
+      "strictIndiaJobs": 1,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "strict_india_but_stale"
+    },
+    {
+      "company": "Inflection.io",
+      "atsType": "ashby",
+      "atsSlug": "inflectionio",
+      "registryStatus": "keep_watch",
+      "directJobs": 2,
+      "radarJobs": 2,
+      "strictIndiaJobs": 1,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "strict_india_but_stale"
+    },
+    {
+      "company": "LiveKit",
+      "atsType": "ashby",
+      "atsSlug": "livekit",
+      "registryStatus": "keep_watch",
+      "directJobs": 26,
+      "radarJobs": 19,
+      "strictIndiaJobs": 1,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "strict_india_but_stale"
+    },
+    {
+      "company": "Canonical",
+      "atsType": "greenhouse",
+      "atsSlug": "canonical",
+      "registryStatus": "keep_watch",
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "fetch_error",
+      "error": "fetch failed"
+    },
+    {
+      "company": "Five9",
+      "atsType": "greenhouse",
+      "atsSlug": "five9",
+      "registryStatus": "keep_watch",
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "fetch_timeout",
+      "error": ""
+    },
+    {
+      "company": "GitLab",
+      "atsType": "greenhouse",
+      "atsSlug": "gitlab",
+      "registryStatus": "keep_watch",
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "fetch_error",
+      "error": "fetch failed"
+    },
+    {
+      "company": "HackerRank",
+      "atsType": "greenhouse",
+      "atsSlug": "hackerrank",
+      "registryStatus": "keep_watch",
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "fetch_error",
+      "error": "fetch failed"
+    },
+    {
+      "company": "Karat",
+      "atsType": "greenhouse",
+      "atsSlug": "karat",
+      "registryStatus": "keep_watch",
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "empty_board"
+    },
+    {
+      "company": "Mindtickle",
+      "atsType": "lever",
+      "atsSlug": "mindtickle",
+      "registryStatus": "keep_watch",
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "fetch_error",
+      "error": "fetch failed"
+    },
+    {
+      "company": "NielsenIQ",
+      "atsType": "smartrecruiters",
+      "atsSlug": "NielsenIQ",
+      "registryStatus": "keep_watch",
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "fetch_error",
+      "error": "fetch failed"
+    },
+    {
+      "company": "Ontic",
+      "atsType": "ashby",
+      "atsSlug": "Ontic",
+      "registryStatus": "keep_watch",
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "fetch_error",
+      "error": "fetch failed"
+    },
+    {
+      "company": "Postman",
+      "atsType": "greenhouse",
+      "atsSlug": "postman",
+      "registryStatus": "keep_watch",
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "fetch_error",
+      "error": "fetch failed"
+    },
+    {
+      "company": "Redwood Software",
+      "atsType": "greenhouse",
+      "atsSlug": "redwoodsoftware",
+      "registryStatus": "keep_watch",
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "fetch_error",
+      "error": "fetch failed"
+    },
+    {
+      "company": "Skylo",
+      "atsType": "ashby",
+      "atsSlug": "skylo",
+      "registryStatus": "keep_watch",
+      "directJobs": 0,
+      "radarJobs": 0,
+      "strictIndiaJobs": 0,
+      "previewActiveJobs": 0,
+      "qualifiedJobs": 0,
+      "decision": "fetch_error",
+      "error": "fetch failed"
+    }
+  ]
+}

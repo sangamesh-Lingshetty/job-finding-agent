@@ -1,0 +1,224 @@
+{
+  "generatedAt": "2026-07-26T05:46:10.935Z",
+  "purpose": "Measure Himalayas and Remotive as verified remote backup sources without disturbing active direct ATS delivery.",
+  "activeDeliveryChanged": false,
+  "targetUser": {
+    "id": "verified-remote-backup-fullstack-0-4",
+    "job_role": "Full Stack Engineer",
+    "keywords": "full stack, fullstack, react, node, nodejs, javascript, typescript, python, api",
+    "location": "India / Remote",
+    "experience_level": "0-4 years"
+  },
+  "config": {
+    "minBackupScore": 80,
+    "queryLimit": 5,
+    "himalayasPageLimit": 1,
+    "selectedSources": [
+      "himalayas",
+      "remotive"
+    ]
+  },
+  "sources": [
+    {
+      "name": "himalayas",
+      "decision": "keep_audit_only",
+      "counts": {
+        "raw": 108,
+        "unique": 108,
+        "strictIndiaOrWorldwide": 108,
+        "previewFresh": 0,
+        "backupFresh": 0,
+        "profileMatched": 54,
+        "verifiedRemoteBackupCandidates": 0
+      },
+      "rejectionBreakdown": {
+        "freshness": 14,
+        "location": 0,
+        "role": 46,
+        "level": 6,
+        "stack": 0,
+        "blocked": 2,
+        "lowScore": 40,
+        "weakRemoteLabel": 0
+      },
+      "samples": [],
+      "nearMisses": [
+        {
+          "title": "SDE I - Backend",
+          "company": "Netomi",
+          "location": "India",
+          "source": "HimalayasIndia",
+          "posted": "1970-01-21",
+          "freshness": "Posted 20640d ago",
+          "locationStatus": "india_remote_verified",
+          "score": 90,
+          "tier": "Strong",
+          "url": "https://himalayas.app/companies/netomi/jobs/sde-i-backend-4138911028",
+          "reasons": [
+            "not_fresh_for_backup"
+          ]
+        },
+        {
+          "title": "SDE I - Frontend (Analytics team)",
+          "company": "Netomi",
+          "location": "India",
+          "source": "HimalayasIndia",
+          "posted": "1970-01-21",
+          "freshness": "Posted 20640d ago",
+          "locationStatus": "india_remote_verified",
+          "score": 90,
+          "tier": "Strong",
+          "url": "https://himalayas.app/companies/netomi/jobs/sde-i-frontend-analytics-team",
+          "reasons": [
+            "not_fresh_for_backup"
+          ]
+        },
+        {
+          "title": "SDE I (Frontend)",
+          "company": "Netomi",
+          "location": "India",
+          "source": "HimalayasIndia",
+          "posted": "1970-01-21",
+          "freshness": "Posted 20640d ago",
+          "locationStatus": "india_remote_verified",
+          "score": 90,
+          "tier": "Strong",
+          "url": "https://himalayas.app/companies/netomi/jobs/sde-i-frontend",
+          "reasons": [
+            "not_fresh_for_backup"
+          ]
+        },
+        {
+          "title": "Junior Full-Stack Developer",
+          "company": "Appetiser Apps",
+          "location": "Worldwide",
+          "source": "HimalayasIndia",
+          "posted": "1970-01-21",
+          "freshness": "Posted 20640d ago",
+          "locationStatus": "no_restriction_remote",
+          "score": 84,
+          "tier": "Open Remote",
+          "url": "https://himalayas.app/companies/appetiser-apps/jobs/junior-full-stack-developer-898223205",
+          "reasons": [
+            "not_fresh_for_backup"
+          ]
+        },
+        {
+          "title": "Full-Stack Developer",
+          "company": "KDCI",
+          "location": "Worldwide",
+          "source": "HimalayasIndia",
+          "posted": "1970-01-21",
+          "freshness": "Posted 20640d ago",
+          "locationStatus": "no_restriction_remote",
+          "score": 84,
+          "tier": "Open Remote",
+          "url": "https://himalayas.app/companies/kdci/jobs/full-stack-developer",
+          "reasons": [
+            "not_fresh_for_backup"
+          ]
+        },
+        {
+          "title": "Full-Stack Software Engineer - Node.js",
+          "company": "Guarana Technologies",
+          "location": "Worldwide",
+          "source": "HimalayasIndia",
+          "posted": "1970-01-21",
+          "freshness": "Posted 20640d ago",
+          "locationStatus": "no_restriction_remote",
+          "score": 84,
+          "tier": "Open Remote",
+          "url": "https://himalayas.app/companies/guarana-technologies/jobs/full-stack-software-engineer-node-js",
+          "reasons": [
+            "not_fresh_for_backup"
+          ]
+        },
+        {
+          "title": "Senior.Net Fullstack Engineer",
+          "company": "Nagarro",
+          "location": "India",
+          "source": "HimalayasIndia",
+          "posted": "1970-01-21",
+          "freshness": "Posted 20640d ago",
+          "locationStatus": "india_onsite_verified",
+          "score": 82,
+          "tier": "Onsite India",
+          "url": "https://himalayas.app/companies/nagarro/jobs/senior-net-fullstack-engineer",
+          "reasons": [
+            "not_fresh_for_backup"
+          ]
+        },
+        {
+          "title": "Junior Developer - Python & Go",
+          "company": "Buyers Edge Platform",
+          "location": "Australia, Canada, India, Ireland, New Zealand, South Africa, United Kingdom, United States",
+          "source": "HimalayasIndia",
+          "posted": "1970-01-21",
+          "freshness": "Posted 20640d ago",
+          "locationStatus": "india_onsite_verified",
+          "score": 82,
+          "tier": "Onsite India",
+          "url": "https://himalayas.app/companies/buyers-edge-platform/jobs/junior-developer-python-go",
+          "reasons": [
+            "not_fresh_for_backup"
+          ]
+        },
+        {
+          "title": "Junior Frontend Web Developer",
+          "company": "BuildBear Labs",
+          "location": "India",
+          "source": "HimalayasIndia",
+          "posted": "1970-01-21",
+          "freshness": "Posted 20640d ago",
+          "locationStatus": "india_onsite_verified",
+          "score": 82,
+          "tier": "Onsite India",
+          "url": "https://himalayas.app/companies/buildbear-labs/jobs/junior-frontend-web-developer",
+          "reasons": [
+            "not_fresh_for_backup"
+          ]
+        },
+        {
+          "title": "Junior Frontend Engineer - Remote",
+          "company": "Pixibo",
+          "location": "Canada, Germany, India, United Kingdom, United States",
+          "source": "HimalayasIndia",
+          "posted": "1970-01-21",
+          "freshness": "Posted 20640d ago",
+          "locationStatus": "india_onsite_verified",
+          "score": 82,
+          "tier": "Onsite India",
+          "url": "https://himalayas.app/companies/pixibo/jobs/junior-frontend-engineer-remote",
+          "reasons": [
+            "not_fresh_for_backup"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "remotive",
+      "decision": "keep_audit_only",
+      "counts": {
+        "raw": 38,
+        "unique": 38,
+        "strictIndiaOrWorldwide": 11,
+        "previewFresh": 8,
+        "backupFresh": 0,
+        "profileMatched": 0,
+        "verifiedRemoteBackupCandidates": 0
+      },
+      "rejectionBreakdown": {
+        "freshness": 0,
+        "location": 27,
+        "role": 8,
+        "level": 2,
+        "stack": 0,
+        "blocked": 1,
+        "lowScore": 0,
+        "weakRemoteLabel": 0
+      },
+      "samples": [],
+      "nearMisses": []
+    }
+  ]
+}

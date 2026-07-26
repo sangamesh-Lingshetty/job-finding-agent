@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-07-15T17:54:26.053Z",
+  "purpose": "Discovery-only inspection of official careers pages. Discovered ATS details must be verified by the Remote India promotion audit before a source is added to the live Product Company Radar.",
+  "candidatesChecked": 14,
+  "summary": {
+    "no_public_ats_exposed": 9,
+    "unsupported_ats_detected": 1,
+    "careers_page_unavailable": 3,
+    "careers_page_fetch_failed:AbortError": 1
+  },
+  "exactPublicAtsCandidates": [],
+  "results": [
+    {
+      "company": "Chargebee",
+      "careersUrl": "https://www.chargebee.com/careers/",
+      "httpStatus": 200,
+      "matches": [],
+      "decision": "no_public_ats_exposed"
+    },
+    {
+      "company": "Atlan",
+      "careersUrl": "https://atlan.com/careers/",
+      "httpStatus": 200,
+      "matches": [],
+      "decision": "no_public_ats_exposed"
+    },
+    {
+      "company": "CleverTap",
+      "careersUrl": "https://clevertap.com/careers/",
+      "httpStatus": 200,
+      "matches": [
+        {
+          "atsType": "darwinbox",
+          "atsSlug": "https://clevertap.darwinbox.in/ms/candidate/careers/",
+          "evidenceUrl": "https://clevertap.darwinbox.in/ms/candidate/careers/",
+          "supportedByRadar": false
+        }
+      ],
+      "decision": "unsupported_ats_detected"
+    },
+    {
+      "company": "Hasura",
+      "careersUrl": "https://hasura.io/careers/",
+      "httpStatus": 200,
+      "matches": [],
+      "decision": "no_public_ats_exposed"
+    },
+    {
+      "company": "Yellow.ai",
+      "careersUrl": "https://yellow.ai/careers/",
+      "httpStatus": 404,
+      "matches": [],
+      "decision": "careers_page_unavailable"
+    },
+    {
+      "company": "Whatfix",
+      "careersUrl": "https://whatfix.com/careers/",
+      "httpStatus": 200,
+      "matches": [],
+      "decision": "no_public_ats_exposed"
+    },
+    {
+      "company": "Groww",
+      "careersUrl": "https://groww.in/careers",
+      "httpStatus": 200,
+      "matches": [],
+      "decision": "no_public_ats_exposed"
+    },
+    {
+      "company": "Observe.AI",
+      "careersUrl": "https://www.observe.ai/careers",
+      "httpStatus": 200,
+      "matches": [],
+      "decision": "no_public_ats_exposed"
+    },
+    {
+      "company": "Meesho",
+      "careersUrl": "https://www.meesho.io/jobs",
+      "httpStatus": 403,
+      "matches": [],
+      "decision": "careers_page_unavailable"
+    },
+    {
+      "company": "PhonePe",
+      "careersUrl": "https://www.phonepe.com/careers/",
+      "httpStatus": 200,
+      "matches": [],
+      "decision": "no_public_ats_exposed"
+    },
+    {
+      "company": "Zerodha",
+      "careersUrl": "https://zerodha.com/careers/",
+      "httpStatus": 200,
+      "matches": [],
+      "decision": "no_public_ats_exposed"
+    },
+    {
+      "company": "Smallcase",
+      "careersUrl": "https://www.smallcase.com/careers/",
+      "httpStatus": 404,
+      "matches": [],
+      "decision": "careers_page_unavailable"
+    },
+    {
+      "company": "Zoho",
+      "careersUrl": "https://www.zoho.com/careers/",
+      "httpStatus": 200,
+      "matches": [],
+      "decision": "no_public_ats_exposed"
+    },
+    {
+      "company": "Zomato",
+      "careersUrl": "https://www.zomato.com/careers",
+      "httpStatus": 0,
+      "matches": [],
+      "decision": "careers_page_fetch_failed:AbortError"
+    }
+  ]
+}

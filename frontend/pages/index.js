@@ -30,10 +30,33 @@ const EMPTY_PREVIEW_LANES = {
 const PREVIEW_LOADING_STEPS = [
   "Fetching direct company jobs",
   "Checking India and remote eligibility",
-  "Removing stale, senior, and bad-fit roles",
-  "Ranking the top matched jobs",
+  "Removing stale and senior roles",
+  "Ranking the strongest matches",
+  "Still working through fresh roles",
+  "Checking backup sources if needed",
+  "Preparing your preview jobs",
 ];
 const MIN_PREVIEW_LOADING_MS = 1200;
+const PREVIEW_VISIBLE_TARGET = 10;
+const PREVIEW_FILL_MESSAGES = [
+  "Finding more verified matches",
+  "Checking backup sources",
+  "Preparing more preview jobs",
+];
+
+function getDynamicPreviewMessage(messages, step) {
+  const message = messages[step % messages.length];
+  const dots = ".".repeat((step % 3) + 1);
+  return `${message}${dots}`;
+}
+
+function getPreviewLoadingMessage(step) {
+  return getDynamicPreviewMessage(PREVIEW_LOADING_STEPS, step);
+}
+
+function getPreviewFillMessage(step) {
+  return getDynamicPreviewMessage(PREVIEW_FILL_MESSAGES, step);
+}
 
 function getPreviewTextValue(value, fallback = "") {
   if (value === null || value === undefined) return fallback;
@@ -120,6 +143,20 @@ const steps = [
   },
 ];
 
+const freePlanFeatures = [
+  "Fresh daily jobs with the top 3 matched first",
+  "Preview the top 10 verified jobs",
+  "Delivery through Telegram",
+  "A useful shortlist every 24 hours",
+];
+
+const proPlanFeatures = [
+  "Fresh arrivals every 2 hours delivered to Telegram",
+  "Unlimited strong-match preview with Telegram and email delivery",
+  "Top-ranked jobs first, without crowding your list",
+  "Top 3 auto-apply recommendations based on your stack match",
+];
+
 function keywordsForPreviewRole(role) {
   if (role === "Remote India Engineering") {
     return "software engineer, engineer, backend, frontend, full stack, platform, cloud, devops";
@@ -132,6 +169,7 @@ export default function Home() {
   const [previewForm, setPreviewForm] = useState(DEFAULT_PREVIEW_FORM);
   const [previewLoading, setPreviewLoading] = useState(false);
   const [previewLoadingStep, setPreviewLoadingStep] = useState(0);
+  const [previewFilling, setPreviewFilling] = useState(false);
   const [previewError, setPreviewError] = useState("");
   const [previewDone, setPreviewDone] = useState(false);
   const [previewNotice, setPreviewNotice] = useState("");
@@ -146,6 +184,9 @@ export default function Home() {
   const [copyStatus, setCopyStatus] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [pricingVote, setPricingVote] = useState("");
+  const [pricingVoteStatus, setPricingVoteStatus] = useState("");
+  const [pricingVoteLoading, setPricingVoteLoading] = useState(false);
 
   useEffect(() => {
     if (!signupToken || activationStatus === "active") return undefined;
@@ -175,19 +216,17 @@ export default function Home() {
   }, [activationStatus, signupToken]);
 
   useEffect(() => {
-    if (!previewLoading) {
+    if (!previewLoading && !previewFilling) {
       setPreviewLoadingStep(0);
       return undefined;
     }
 
     const intervalId = window.setInterval(() => {
-      setPreviewLoadingStep((current) =>
-        Math.min(current + 1, PREVIEW_LOADING_STEPS.length - 1),
-      );
+      setPreviewLoadingStep((current) => current + 1);
     }, 900);
 
     return () => window.clearInterval(intervalId);
-  }, [previewLoading]);
+  }, [previewFilling, previewLoading]);
 
   function updateField(event) {
     const { name, value } = event.target;
@@ -207,9 +246,67 @@ export default function Home() {
     }));
   }
 
+  async function fetchPreviewData(nextPreviewForm, options = {}) {
+    const response = await fetch("/api/preview-jobs", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...nextPreviewForm,
+        keywords: keywordsForPreviewRole(nextPreviewForm.job_role),
+        fast_only: Boolean(options.fastOnly),
+      }),
+    });
+    const data = await readJsonResponse(response);
+
+    if (!response.ok) {
+      throw new Error(data.error || data.message || "Could not load preview.");
+    }
+
+    return data;
+  }
+
+  function applyPreviewData(data) {
+    const lanes = {
+      applyToday: normalizePreviewLane(data.applyToday),
+      goodBackup: normalizePreviewLane(data.goodBackup),
+      exploreOlder: normalizePreviewLane(data.exploreOlder),
+      verifiedWeb: normalizePreviewLane(data.verifiedWeb),
+    };
+    const fallbackJobs = normalizePreviewLane(data.jobs);
+    if (
+      fallbackJobs.length &&
+      !lanes.applyToday.length &&
+      !lanes.goodBackup.length &&
+      !lanes.exploreOlder.length &&
+      !lanes.verifiedWeb.length
+    ) {
+      lanes.goodBackup = fallbackJobs;
+    }
+    const visibleCount =
+      lanes.applyToday.length +
+      lanes.goodBackup.length +
+      lanes.exploreOlder.length +
+      lanes.verifiedWeb.length;
+
+    setPreviewLanes(lanes);
+    setPreviewStats({
+      visibleCount,
+      scanned: Number(data.totalScanned) || 0,
+      matched: Number(data.totalMatched) || 0,
+      rejected: Number(data.totalRejected) || 0,
+      targetVisible: Number(data.targetVisible) || PREVIEW_VISIBLE_TARGET,
+    });
+    setPreviewNotice(getPreviewTextValue(data.message));
+    setPreviewDone(true);
+
+    return visibleCount;
+  }
+
   async function loadPreview(nextPreviewForm) {
     const startedAt = Date.now();
+    let shouldFillInBackground = false;
     setPreviewLoading(true);
+    setPreviewFilling(false);
     setPreviewLoadingStep(0);
     setPreviewError("");
     setPreviewNotice("");
@@ -218,51 +315,16 @@ export default function Home() {
     setPreviewLanes(EMPTY_PREVIEW_LANES);
 
     try {
-      const response = await fetch("/api/preview-jobs", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...nextPreviewForm,
-          keywords: keywordsForPreviewRole(nextPreviewForm.job_role),
-        }),
-      });
-      const data = await readJsonResponse(response);
+      const fastData = await fetchPreviewData(nextPreviewForm, { fastOnly: true });
+      let visibleCount = applyPreviewData(fastData);
+      const targetVisible = Number(fastData.targetVisible) || PREVIEW_VISIBLE_TARGET;
 
-      if (!response.ok) {
-        throw new Error(data.error || data.message || "Could not load preview.");
+      if (visibleCount === 0) {
+        const filledData = await fetchPreviewData(nextPreviewForm);
+        visibleCount = applyPreviewData(filledData);
       }
 
-      const lanes = {
-        applyToday: normalizePreviewLane(data.applyToday),
-        goodBackup: normalizePreviewLane(data.goodBackup),
-        exploreOlder: normalizePreviewLane(data.exploreOlder),
-        verifiedWeb: normalizePreviewLane(data.verifiedWeb),
-      };
-      const fallbackJobs = normalizePreviewLane(data.jobs);
-      if (
-        fallbackJobs.length &&
-        !lanes.applyToday.length &&
-        !lanes.goodBackup.length &&
-        !lanes.exploreOlder.length &&
-        !lanes.verifiedWeb.length
-      ) {
-        lanes.goodBackup = fallbackJobs;
-      }
-      const visibleCount =
-        lanes.applyToday.length +
-        lanes.goodBackup.length +
-        lanes.exploreOlder.length +
-        lanes.verifiedWeb.length;
-
-      setPreviewLanes(lanes);
-      setPreviewStats({
-        visibleCount,
-        scanned: Number(data.totalScanned) || 0,
-        matched: Number(data.totalMatched) || 0,
-        rejected: Number(data.totalRejected) || 0,
-      });
-      setPreviewNotice(getPreviewTextValue(data.message));
-      setPreviewDone(true);
+      shouldFillInBackground = visibleCount > 0 && visibleCount < targetVisible;
     } catch (err) {
       setPreviewError(err.message || "Could not load preview.");
       setPreviewStats(null);
@@ -274,6 +336,18 @@ export default function Home() {
         await wait(remainingMs);
       }
       setPreviewLoading(false);
+    }
+
+    if (shouldFillInBackground) {
+      setPreviewFilling(true);
+      try {
+        const filledData = await fetchPreviewData(nextPreviewForm);
+        applyPreviewData(filledData);
+      } catch (_) {
+        setPreviewNotice("Showing the first matches while more sources catch up.");
+      } finally {
+        setPreviewFilling(false);
+      }
     }
   }
 
@@ -341,6 +415,44 @@ export default function Home() {
       setCopyStatus("Copied");
     } catch (_) {
       setCopyStatus("Select and copy the command");
+    }
+  }
+
+  async function submitPricingVote(vote) {
+    if (pricingVoteLoading) return;
+
+    setPricingVote(vote);
+    setPricingVoteStatus("");
+    setPricingVoteLoading(true);
+
+    try {
+      const useful = vote === "yes";
+      const response = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          rating: useful ? 4 : 1,
+          message: useful ? "pricing_useful_yes" : "pricing_useful_no",
+          context: {
+            type: "pricing_usefulness_vote",
+            useful,
+            section: "pricing",
+            page: "landing",
+            plan: "free_and_pro",
+          },
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.error || "Could not save feedback.");
+      }
+
+      setPricingVoteStatus("Thanks. Saved.");
+    } catch (err) {
+      setPricingVoteStatus(err.message || "Could not save feedback.");
+    } finally {
+      setPricingVoteLoading(false);
     }
   }
 
@@ -495,8 +607,12 @@ export default function Home() {
                   <span>Location</span>
                   <strong>India / Remote</strong>
                 </div>
-                <button type="submit" disabled={previewLoading}>
-                  {previewLoading ? "Scanning..." : "Search jobs"}
+                <button type="submit" disabled={previewLoading || previewFilling}>
+                  {previewLoading
+                    ? "Scanning..."
+                    : previewFilling
+                      ? "Finding more..."
+                      : "Search jobs"}
                 </button>
               </form>
 
@@ -510,7 +626,7 @@ export default function Home() {
 
               {previewLoading ? (
                 <div className="preview-loading-state" aria-live="polite">
-                  <span>{PREVIEW_LOADING_STEPS[previewLoadingStep]}</span>
+                  <span>{getPreviewLoadingMessage(previewLoadingStep)}</span>
                 </div>
               ) : null}
 
@@ -518,17 +634,23 @@ export default function Home() {
                 <div className="preview-stats">
                   <div>
                     <strong>{previewStats.visibleCount}</strong>
-                    <span>visible jobs</span>
+                    <span>jobs shown</span>
                   </div>
                   <div>
                     <strong>{previewStats.matched}</strong>
-                    <span>matched</span>
+                    <span>qualified pool</span>
                   </div>
                   <div>
                     <strong>{previewStats.scanned}</strong>
                     <span>scanned</span>
                   </div>
                 </div>
+              ) : null}
+
+              {!previewLoading && previewFilling ? (
+                <p className="preview-fill-state" aria-live="polite">
+                  {getPreviewFillMessage(previewLoadingStep)}
+                </p>
               ) : null}
 
               {!previewLoading && previewDone && !previewStats?.visibleCount ? (
@@ -616,6 +738,71 @@ export default function Home() {
                   <p>{step.body}</p>
                 </article>
               ))}
+            </div>
+          </section>
+
+          <section className="pricing section" aria-labelledby="pricing-title">
+            <div className="section-heading">
+              <p className="eyebrow">Pricing</p>
+              <h2 id="pricing-title">Start free. Pro is coming soon.</h2>
+            </div>
+
+            <div className="pricing-grid">
+              <article className="pricing-card">
+                <div className="pricing-card-head">
+                  <p>Free</p>
+                  <strong>Rs 0</strong>
+                </div>
+                <ul>
+                  {freePlanFeatures.map((feature) => (
+                    <li key={feature}>
+                      <span aria-hidden="true">+</span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+
+              <article className="pricing-card pro">
+                <div className="pricing-card-head">
+                  <div>
+                    <p>Pro</p>
+                    <strong>Coming soon</strong>
+                  </div>
+                  <span className="coming-soon-badge">Coming soon</span>
+                </div>
+                <ul>
+                  {proPlanFeatures.map((feature) => (
+                    <li key={feature}>
+                      <span aria-hidden="true">+</span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+
+            <div className="pricing-feedback" aria-live="polite">
+              <p>Would this be useful for your job search?</p>
+              <div className="pricing-vote-actions">
+                <button
+                  className={pricingVote === "yes" ? "active" : ""}
+                  disabled={pricingVoteLoading}
+                  type="button"
+                  onClick={() => submitPricingVote("yes")}
+                >
+                  Yes
+                </button>
+                <button
+                  className={pricingVote === "no" ? "active" : ""}
+                  disabled={pricingVoteLoading}
+                  type="button"
+                  onClick={() => submitPricingVote("no")}
+                >
+                  No
+                </button>
+              </div>
+              {pricingVoteStatus ? <span>{pricingVoteStatus}</span> : null}
             </div>
           </section>
 
@@ -1056,6 +1243,14 @@ export default function Home() {
           overflow-wrap: anywhere;
         }
 
+        .preview-fill-state {
+          margin: 16px 20px 0;
+          color: #a7f3d0;
+          font-size: 0.92rem;
+          font-weight: 850;
+          overflow-wrap: anywhere;
+        }
+
         .preview-empty {
           color: #cbd5e1;
         }
@@ -1492,6 +1687,151 @@ export default function Home() {
           color: #94a3b8;
         }
 
+        .pricing {
+          display: grid;
+          gap: 28px;
+        }
+
+        .pricing-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          overflow: hidden;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 8px;
+          background: #0b181b;
+        }
+
+        .pricing-card {
+          display: grid;
+          align-content: start;
+          gap: 28px;
+          min-height: 380px;
+          padding: 34px;
+        }
+
+        .pricing-card + .pricing-card {
+          border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-card.pro {
+          background: rgba(34, 197, 94, 0.04);
+        }
+
+        .pricing-card-head {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 18px;
+        }
+
+        .pricing-card-head p {
+          margin-bottom: 8px;
+          color: #94a3b8;
+          font-size: 0.82rem;
+          font-weight: 850;
+          text-transform: uppercase;
+        }
+
+        .pricing-card-head strong {
+          display: block;
+          color: #ffffff;
+          font-size: 34px;
+          line-height: 1.05;
+        }
+
+        .coming-soon-badge {
+          min-width: max-content;
+          padding: 6px 10px;
+          border: 1px solid rgba(34, 197, 94, 0.55);
+          border-radius: 999px;
+          color: #86efac;
+          font-size: 0.74rem;
+          font-weight: 850;
+          text-transform: uppercase;
+        }
+
+        .pricing-card ul {
+          display: grid;
+          gap: 16px;
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+
+        .pricing-card li {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          color: #cbd5e1;
+          line-height: 1.45;
+        }
+
+        .pricing-card li span {
+          display: inline-grid;
+          width: 24px;
+          height: 24px;
+          flex: 0 0 24px;
+          place-items: center;
+          border: 1px solid rgba(34, 197, 94, 0.55);
+          border-radius: 999px;
+          color: #22c55e;
+          font-size: 0.82rem;
+          font-weight: 900;
+          line-height: 1;
+        }
+
+        .pricing-feedback {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          padding: 18px;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 8px;
+          background: #0b181b;
+        }
+
+        .pricing-feedback p {
+          margin: 0;
+          color: #ffffff;
+          font-weight: 850;
+        }
+
+        .pricing-feedback > span {
+          color: #86efac;
+          font-size: 0.9rem;
+          font-weight: 800;
+        }
+
+        .pricing-vote-actions {
+          display: flex;
+          gap: 10px;
+          margin-left: auto;
+        }
+
+        .pricing-vote-actions button {
+          min-width: 78px;
+          min-height: 42px;
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          border-radius: 8px;
+          background: #071113;
+          color: #e2e8f0;
+          cursor: pointer;
+          font-weight: 850;
+        }
+
+        .pricing-vote-actions button.active,
+        .pricing-vote-actions button:hover:not(:disabled) {
+          border-color: #22c55e;
+          background: #22c55e;
+          color: #04130a;
+        }
+
+        .pricing-vote-actions button:disabled {
+          cursor: not-allowed;
+          opacity: 0.7;
+        }
+
         .sample {
           display: grid;
           grid-template-columns: minmax(0, 0.8fr) minmax(320px, 1fr);
@@ -1795,6 +2135,7 @@ export default function Home() {
 
           .compare-grid,
           .steps-grid,
+          .pricing-grid,
           .sample,
           .builder,
           .signup {
@@ -1802,9 +2143,24 @@ export default function Home() {
           }
 
           .compare-column + .compare-column,
-          .step + .step {
+          .step + .step,
+          .pricing-card + .pricing-card {
             border-left: 0;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
+          }
+
+          .pricing-feedback {
+            align-items: flex-start;
+            flex-direction: column;
+          }
+
+          .pricing-vote-actions {
+            width: 100%;
+            margin-left: 0;
+          }
+
+          .pricing-vote-actions button {
+            flex: 1;
           }
 
           .builder-avatar {
@@ -1934,8 +2290,21 @@ export default function Home() {
 
           .compare-column,
           .step,
+          .pricing-card,
           .signup-form {
             padding: 22px;
+          }
+
+          .pricing-card {
+            min-height: 0;
+          }
+
+          .pricing-card-head {
+            flex-direction: column;
+          }
+
+          .pricing-card-head strong {
+            font-size: 30px;
           }
 
           .telegram-head,

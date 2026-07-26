@@ -28,7 +28,7 @@ const {
 } = require("../../lib/jobSources");
 
 const PREVIEW_JOB_LIMIT = 50;
-const PREVIEW_CACHE_SCAN_LIMIT = 8000;
+const PREVIEW_CACHE_SCAN_LIMIT = 3000;
 const PREVIEW_CACHE_WINDOW_DAYS = CONFIG.PREVIEW_MAX_JOB_AGE_DAYS;
 const PREVIEW_CACHE_PAGE_SIZE = 1000;
 const PREVIEW_FALLBACK_MIN_SCORE = 58;
@@ -37,6 +37,7 @@ const PREVIEW_GOOD_BACKUP_LIMIT = 10;
 const PREVIEW_TOTAL_JOB_LIMIT = 10;
 const PREVIEW_EXPLORE_OLDER_LIMIT = 5;
 const PREVIEW_VERIFIED_WEB_LIMIT = 10;
+const PREVIEW_RATE_LIMIT_PER_HOUR = 10;
 
 function supabaseHeaders(prefer) {
   return {
@@ -87,26 +88,6 @@ async function supabasePagedRequest(path, maxRows, pageSize = PREVIEW_CACHE_PAGE
   return rows;
 }
 
-async function supabaseCount(path) {
-  const response = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/${path}`, {
-    method: "GET",
-    headers: {
-      ...supabaseHeaders("count=exact"),
-      Range: "0-0",
-    },
-  });
-  const data = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    throw new Error(data?.message || `Supabase count failed: ${path}`);
-  }
-
-  const contentRange = response.headers.get("content-range") || "";
-  const total = Number(contentRange.split("/")[1]);
-
-  return Number.isFinite(total) ? total : 0;
-}
-
 async function checkRateLimit(ip) {
   const cleanIp = String(ip || "unknown").split(",")[0].trim() || "unknown";
   const hash = crypto
@@ -132,7 +113,7 @@ async function checkRateLimit(ip) {
     }
 
     const count = Number(rows[0].count || 0);
-    if (count >= 5) return false;
+    if (count >= PREVIEW_RATE_LIMIT_PER_HOUR) return false;
 
     await supabaseRequest(
       `preview_rate_limit?key=eq.${encodeURIComponent(key)}`,
@@ -692,6 +673,7 @@ export default async function handler(req, res) {
     keywords,
     location,
     experience_level: experienceLevel,
+    fast_only: fastOnly,
   } = req.body || {};
 
   if (!jobRole) {
@@ -712,13 +694,8 @@ export default async function handler(req, res) {
   let liveTopUp = false;
 
   try {
-    cacheTotal = await supabaseCount("job_cache?select=id");
-  } catch (err) {
-    console.error("Cache count failed:", err.message);
-  }
-
-  try {
     jobs = await loadRecentCacheJobs();
+    cacheTotal = Array.isArray(jobs) ? jobs.length : 0;
   } catch (err) {
     console.error("Fresh cache load failed:", err.message);
     jobs = [];
@@ -745,9 +722,8 @@ export default async function handler(req, res) {
   }
 
   let result = scorePreviewJobs(jobs, user);
-  const directAndGrowthTarget = PREVIEW_TOTAL_JOB_LIMIT;
 
-  if ((result.displayedMatched || 0) < directAndGrowthTarget) {
+  if (!fastOnly && (result.displayedMatched || 0) < PREVIEW_TOTAL_JOB_LIMIT) {
     try {
       const growthJobs = await runVerifiedGrowthTopUp(user);
       if (growthJobs.length > 0) {
@@ -763,6 +739,9 @@ export default async function handler(req, res) {
   return res.status(200).json({
     cacheTotal,
     liveTopUp,
+    targetVisible: PREVIEW_TOTAL_JOB_LIMIT,
+    needsMore: (result.displayedMatched || 0) < PREVIEW_TOTAL_JOB_LIMIT,
+    resultMode: fastOnly ? "fast" : "filled",
     ...result,
   });
 }

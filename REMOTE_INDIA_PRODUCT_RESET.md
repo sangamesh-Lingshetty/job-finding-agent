@@ -3948,6 +3948,230 @@ Verification:
 - `npm.cmd --prefix frontend run build` passed.
 - Next build compiled and generated all pages successfully.
 
+## 2026-07-27 Brutal Honest 0-4 Supply Diagnosis
+
+User signal:
+
+- Public preview can now fill 10 jobs for `Remote India Engineering`, `0-4
+  years`, `India / Remote`.
+- But the 10-card list still contains weak/noisy jobs for the promise:
+  - `Engineer I - Field Service`
+  - `AI Applications Engineer`
+  - `SIEM & SecOps Engineer II`
+  - senior/open-level product-company roles without hard 0-4 proof
+- This is not good enough for a product that claims strong 0-4 engineering jobs.
+
+Brutal diagnosis:
+
+- The problem is no longer just loading UI or preview speed.
+- The product has a junior-quality supply problem.
+- `Remote India Engineering` is too broad for a 0-4 public promise.
+- The system can produce 10 visible cards by allowing adjacent/broad engineering
+  roles, but that is not the same as 10 strong 0-4 software opportunities.
+- Showing 10 weak cards is worse than honestly showing 4 strong cards because it
+  breaks trust.
+
+Code reason:
+
+- `PUBLIC_LAUNCH_ROLE_OPTIONS` still exposes:
+  - `Remote India Engineering`
+  - `Software Engineer`
+- The stricter early-career decision proof currently targets exact
+  `Software Engineer` searches.
+- Broad `Remote India Engineering` can bypass some of the exact early-career
+  software-quality pressure and let generic engineering/security/field-service
+  roles rank too high.
+
+Next brutal move:
+
+- Stop treating `Remote India Engineering 0-4` as a launch-safe promise.
+- Either hide it from public preview or change it into a strict
+  `Remote India Software Engineering` lane.
+- For all public 0-4 engineering preview and Telegram paths, require hard
+  junior/software proof before a job can be shown as a strong match.
+- Reject broad/noisy domains unless the user explicitly picked that domain:
+  - field service
+  - service projects
+  - SecOps/SIEM/security operations
+  - generic AI applications/support roles
+  - customer/solutions/sales engineering
+  - QA/testing unless QA/SDET is selected
+- Keep strong examples:
+  - Software Engineer Intern
+  - Associate Software Engineer
+  - Software Engineer I
+  - SDE 1
+  - Junior Software Engineer
+  - Android/iOS Developer 0-4 when mobile is allowed
+  - Backend/Frontend/Full Stack only when exact-role supply is proven
+
+Supply move:
+
+- Build more real 0-4 software supply instead of relaxing filters.
+- Run a role-first junior producer sprint:
+  - Find fresh India roles with `intern`, `new grad`, `graduate`, `associate`,
+    `junior`, `SDE 1`, `Software Engineer I`, `0-2`, `1-3`, `2-4`.
+  - Resolve each role to direct ATS/company feed.
+  - Promote only companies with repeat junior software proof.
+  - Add those companies to the approved radar set.
+- The target is not `more scanned rows`; the target is more approved companies
+  that repeatedly produce fresh 0-4 software jobs.
+
+Marketing/product boundary:
+
+- Do not claim `10 strong matches delivered` for 0-4 software until the strict
+  lane can produce 10 without noisy roles.
+- Safer public copy is `up to 10 strong matches` or `the strongest fresh matches
+  we can verify today`.
+- If the strict lane has only 4 strong jobs today, show 4 strong jobs and say the
+  rest are still being watched. Do not pad with weak jobs.
+
+Recommended next implementation:
+
+- Make `Software Engineer` the only public 0-4 launch role.
+- Hide or rename `Remote India Engineering` until it has strict junior gates.
+- Add tests that reject the exact noisy day-2 examples from the broad 0-4 lane:
+  - `Engineer I - Field Service`
+  - `AI Applications Engineer`
+  - `SIEM & SecOps Engineer II`
+- Then run the junior producer discovery/supply sprint before widening the
+  public dropdown again.
+
+## 2026-07-27 Exact Domain Dropdown Supply Decision
+
+Question:
+
+- Should `Backend Engineer`, `Full Stack Engineer`, or `Frontend Engineer` be
+  exposed in the public dropdown for 0-4 users if each can show at least 5-10
+  strong jobs?
+
+Evidence checked:
+
+- Latest strict supply inventory:
+  - `Software Engineer`: 10 preview / 10 Telegram, but mixed examples include
+    mobile and older software roles.
+  - `Backend Engineer`: 1 preview / 1 Telegram for 0-4.
+  - `Full Stack Engineer`: 0 preview / 0 Telegram for 0-4.
+  - `Frontend Engineer`: 0 preview / 0 Telegram for 0-4.
+  - `Remote India Engineering`: 10 preview / 10 Telegram, but samples include
+    noisy broad-engineering roles such as field service and AI/support-like
+    roles.
+- Latest release-readiness audit reports 10 for Backend, Full Stack, and
+  Frontend, but samples show the count is heavily padded by adjacent generic
+  `Software Engineer` roles rather than exact domain-specific 0-4 supply.
+- Read-only live Supabase cache check was attempted, but timed out before a
+  clean current result returned. No cache/report/source writes were made.
+
+Decision:
+
+- Do not expose Backend, Full Stack, or Frontend in the public 0-4 dropdown yet.
+- Do not use the optimistic `10 visible` number when the visible list is filled
+  mostly by adjacent Software Engineer roles.
+- A public exact-domain role should require:
+  - at least 5 exact-domain 0-4 visible jobs,
+  - at least 3 distinct companies,
+  - hard junior/open-level proof,
+  - no obvious domain noise,
+  - repeat proof across more than one audit day.
+
+Current public dropdown implication:
+
+- `Software Engineer` remains the safest public role.
+- `Remote India Engineering` is too broad for a junior promise unless stricter
+  quality gates are added.
+- Backend/Full Stack/Frontend should stay internal until supply improves.
+
+Supply-chain next move:
+
+- Do not add broad job boards to fake volume.
+- Run a role-first junior producer sprint for exact domains:
+  - Backend: `backend engineer`, `backend developer`, `api engineer`,
+    `server-side`, `java backend`, `node backend`, `python backend`.
+  - Full Stack: `full stack engineer`, `fullstack developer`, `mern`,
+    `react node`, `typescript full stack`.
+  - Frontend: `frontend engineer`, `frontend developer`, `react developer`,
+    `ui engineer`, `web engineer`.
+- For each lead:
+  - start from exact fresh 0-4 role URLs,
+  - resolve to direct ATS/company feed,
+  - verify India/remote eligibility,
+  - require junior proof,
+  - promote only repeat producer companies into the radar.
+
+Correct next implementation when ready:
+
+- Add a report-only exact-domain audit that counts exact role matches separately
+  from adjacent software matches.
+- Use that audit as the dropdown gate.
+- Only after the exact-domain audit shows 5+ strong jobs should the public
+  dropdown add Backend, Full Stack, or Frontend.
+
+## 2026-07-27 Day-2 Preview Low Visible Count Correction
+
+Incident:
+
+- Day-2 public preview showed only 4 visible jobs for `Software Engineer`,
+  `0-4 years`, `India / Remote`.
+- Public stats shown by the user:
+  - 4 jobs shown
+  - 23 qualified pool jobs
+  - 1640 scanned rows
+- The prior speed change returned the fast cache result as soon as there was at
+  least one visible job. That made the preview feel faster, but it could stop
+  before the verified backup fill had a chance to push the visible list closer
+  to 10.
+
+Clarification:
+
+- `scanned` means recent strict cache rows inspected by preview search.
+- `qualified pool` means jobs that passed the broader role/location/experience
+  gates before final preview display caps and lane rules.
+- `jobs shown` is the final visible result count after freshness lanes,
+  score/ranking, company caps, and source lane rules.
+- Preview can show repeated jobs across days because it is public and not tied
+  to a signed-in user history.
+- Telegram delivery should still avoid already-sent jobs per user through
+  `sent_jobs` and the decision queue exclusion path.
+- Fresh jobs should rank first; repeated 2-7 day jobs are acceptable backup
+  supply below fresher lanes.
+
+Implementation:
+
+- `frontend/pages/api/preview-jobs.js`
+  - Added a `fast_only` preview mode for quick cache-first results.
+  - Normal fill mode again runs verified growth top-up whenever visible results
+    are below the 10-job target.
+  - Increased preview rate limit from 5 to 10 requests/hour because one user
+    search can now use a fast request plus a fill request.
+  - API now returns `targetVisible`, `needsMore`, and `resultMode` metadata.
+- `frontend/pages/index.js`
+  - Preview search now runs in two stages:
+    1. Fast cache-first request to show initial jobs quickly.
+    2. Background fill request when visible jobs are below target.
+  - If the fast pass returns zero visible jobs, the main loader stays active
+    until the fill attempt finishes.
+  - If the fast pass returns some visible jobs, those jobs are shown immediately
+    while a single-line `Finding more...` status continues in the background.
+  - Changed public stat labels from `visible jobs` and `matched` to
+    `jobs shown` and `qualified pool`.
+
+Product boundary:
+
+- This restores the effort to fill the public preview toward 10 without making
+  users stare at a frozen full-page loader.
+- First visible results should appear from cache faster.
+- More results can arrive after the first render if backup sources add safe
+  matches.
+- Matching, scoring, source eligibility, cache writes, signup, and Telegram
+  delivery logic were not intentionally changed.
+
+Verification:
+
+- `npm.cmd test` passed.
+- Result: 112 tests passing, 0 failing.
+- `npm.cmd --prefix frontend run build` passed.
+- Next build compiled and generated all pages successfully.
+
 Behavior boundary:
 
 - No matching/scoring/source logic was intentionally changed.
@@ -3986,3 +4210,92 @@ Behavior boundary:
 
 - No API, source, matching, scoring, cache, signup, or Telegram behavior was
   intentionally changed.
+
+## 2026-07-27 Preview Loading And Speed Follow-Up
+
+User correction:
+
+- The loading text must not stop on `Ranking the top matched jobs`.
+- While the preview API is still pending, the UI must keep changing one single
+  loading message so users can tell the search is still alive.
+- Preview results are taking too long to appear.
+
+Implementation:
+
+- `frontend/pages/index.js`
+  - Replaced the capped loading step index with a continuously incrementing
+    index.
+  - Loading now cycles through one single dynamic text line for as long as the
+    request is pending.
+  - Added changing dots to the loading text so even repeated stages visibly
+    update.
+- `frontend/pages/api/preview-jobs.js`
+  - Removed the extra Supabase `count=exact` request from preview search.
+  - Reduced preview cache scan cap from 8000 rows to 3000 recent strict cache
+    rows.
+  - Changed verified growth top-up behavior: if cached/direct scoring already
+    produces at least one visible preview job, return it immediately instead of
+    waiting for the slower backup fill to reach 10.
+  - Verified growth top-up still runs when the cache/direct path produces zero
+    visible preview jobs.
+
+Speed boundary:
+
+- This improves time-to-first-visible-preview-result.
+- It may show fewer than 10 jobs faster instead of waiting to fill all backup
+  slots.
+- Matching, scoring, source eligibility, cache writes, signup, and Telegram
+  delivery logic were not intentionally changed.
+
+Verification:
+
+- `npm.cmd test` passed.
+- Result: 112 tests passing, 0 failing.
+- `npm.cmd --prefix frontend run build` passed.
+- Next build compiled and generated all pages successfully.
+
+## 2026-07-27 Landing Pricing Section And Vote Capture
+
+Implementation:
+
+- `frontend/pages/index.js`
+  - Added a simple two-column pricing section between `How it works` and the
+    sample Telegram card.
+  - Left card: Free plan.
+  - Right card: Pro plan with a `Coming soon` badge.
+  - Free copy covers:
+    - fresh daily jobs with top 3 matched first,
+    - top 10 preview,
+    - Telegram delivery,
+    - one useful shortlist every 24 hours.
+  - Pro copy covers:
+    - fresh arrivals every 2 hours,
+    - Telegram and email delivery,
+    - unlimited strong-match preview,
+    - top-ranked jobs first,
+    - top 3 stack-matched auto-apply recommendations.
+  - Added a Yes/No usefulness question below pricing.
+  - Yes/No buttons post to the existing `/api/feedback` endpoint.
+
+Feedback storage:
+
+- No database migration added.
+- Pricing votes reuse the existing `landing_feedback` table through
+  `/api/feedback`.
+- Vote payload:
+  - `rating`: 4 for Yes, 1 for No
+  - `message`: `pricing_useful_yes` or `pricing_useful_no`
+  - `context.type`: `pricing_usefulness_vote`
+  - `context.section`: `pricing`
+
+Verification:
+
+- `npm.cmd test` passed.
+- Result: 112 tests passing, 0 failing.
+- `npm.cmd --prefix frontend run build` passed.
+- Next build compiled and generated all pages successfully.
+
+Behavior boundary:
+
+- No preview, matching, scoring, source, cache, signup, or Telegram delivery
+  behavior was intentionally changed.

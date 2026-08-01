@@ -103,6 +103,31 @@ function normalizePreviewLane(lane) {
   return Array.isArray(lane) ? lane.filter(Boolean).map(normalizePreviewJob) : [];
 }
 
+function getPreviewJobLabel(job) {
+  const tier = getPreviewTextValue(job.tier);
+  const source = getPreviewTextValue(job.source);
+
+  if (/apply today/i.test(tier)) return "Apply Today";
+  if (/strong match/i.test(tier)) return "Strong Match";
+  if (/verified/i.test(tier) || /verified/i.test(source)) return "Verified Source";
+  if (/direct ats/i.test(source)) return "Direct ATS";
+
+  return tier || source || "Matched";
+}
+
+function getPreviewJobTags(job) {
+  const seen = new Set();
+  return [job.workMode, job.source, job.tier, job.freshnessLabel, ...job.badges]
+    .map((tag) => getPreviewTextValue(tag))
+    .filter((tag) => {
+      if (!tag) return false;
+      const key = tag.toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}
+
 async function readJsonResponse(response) {
   const text = await response.text();
   if (!text) return {};
@@ -301,6 +326,7 @@ export default function Home() {
       matched: Number(data.totalMatched) || 0,
       eligiblePool: Number(data.eligiblePool || data.totalMatched) || 0,
       hiddenAfterCap: Number(data.hiddenAfterCap) || 0,
+      freshnessWindowDays: Number(data.freshnessWindowDays) || 7,
       rejected: Number(data.totalRejected) || 0,
       targetVisible: Number(data.targetVisible) || PREVIEW_VISIBLE_TARGET,
       sourceMix: data.sourceMix || {},
@@ -473,18 +499,13 @@ export default function Home() {
 
   function renderPreviewJob(job, index) {
     const safeJob = normalizePreviewJob(job);
-    const tags = [
-      safeJob.source,
-      safeJob.tier,
-      safeJob.freshnessLabel,
-      ...safeJob.badges,
-    ].filter(Boolean);
+    const tags = getPreviewJobTags(safeJob);
 
     return (
       <article className="preview-job" key={`${safeJob.url || safeJob.title}-${index}`}>
         <div className="preview-job-top">
           <span>{safeJob.freshnessLabel || "Fresh role"}</span>
-          <strong>{safeJob.score ? `${safeJob.score}/100` : "Direct"}</strong>
+          <strong>{getPreviewJobLabel(safeJob)}</strong>
         </div>
         <p>{safeJob.company}</p>
         <h3>{safeJob.title}</h3>
@@ -492,7 +513,7 @@ export default function Home() {
           <span>{safeJob.location}</span>
         </div>
         <div className="preview-tags">
-          {[safeJob.workMode, ...tags].filter(Boolean).slice(0, 3).map((tag, tagIndex) => (
+          {tags.slice(0, 3).map((tag, tagIndex) => (
             <span key={`${tag}-${tagIndex}`}>{tag}</span>
           ))}
         </div>
@@ -656,12 +677,12 @@ export default function Home() {
                     <span>jobs shown</span>
                   </div>
                   <div>
-                    <strong>{previewStats.eligiblePool}</strong>
-                    <span>eligible pool</span>
+                    <strong>{previewStats.freshnessWindowDays}d</strong>
+                    <span>fresh window</span>
                   </div>
                   <div>
-                    <strong>{previewStats.hiddenAfterCap}</strong>
-                    <span>kept ranked</span>
+                    <strong>0</strong>
+                    <span>filler jobs</span>
                   </div>
                 </div>
               ) : null}

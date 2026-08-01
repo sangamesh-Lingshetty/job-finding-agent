@@ -9484,3 +9484,56 @@ Launch decision after this fix:
 - Free launch can continue.
 - Do not launch until this patch is deployed, because the old production build
   can still leak senior titles to `2-4 years` users.
+
+## 2026-08-02 - Live Preview Public Metric And 7-Day Promise Fix
+
+Live issue found after deployment:
+
+- The preview showed `eligible pool` and `kept ranked`, which are internal
+  funnel/reporting words. A normal user will not understand them.
+- The preview card showed raw `100/100` ranking scores. That score is useful
+  internally for sorting, but publicly it looks like a perfect-job guarantee.
+- The public copy promised fresh `7-day` matches, but preview selection could
+  still include the internal `8-14 day` Explore Older lane.
+- One verified-source row surfaced with a URL-like company name
+  (`httpswwwicloudemscomvlog`), which damages trust immediately.
+
+Fix shipped:
+
+- `frontend/pages/index.js`
+  - Removed public `100/100` score display from preview cards.
+  - Replaced it with human labels: `Apply Today`, `Strong Match`,
+    `Verified Source`, or `Direct ATS`.
+  - Removed public `eligible pool` / `kept ranked` stats.
+  - Preview stats now show:
+    - jobs shown,
+    - `7d` fresh window,
+    - `0` filler jobs.
+  - Deduped repeated card tags such as `Verified Startup Source` appearing
+    twice.
+- `frontend/pages/api/preview-jobs.js`
+  - Disabled the public preview `Explore Older` lane by setting its limit to
+    `0`.
+  - Removed preview-mode freshness widening for verified startup/web rows.
+    Public verified-source preview now uses the strict `7-day` freshness gate.
+  - Added public company-name hygiene so URL-like, unknown, or malformed company
+    names are filtered before preview display.
+  - Changed `eligiblePool` in the preview API to count only public-preview
+    candidates after the 7-day/source/name gates, instead of the broader
+    internal scorer pool.
+
+Brutal interpretation:
+
+- `eligible pool` meant: jobs that passed the internal queue gates before final
+  display caps and lane cleanup. It should not be exposed to users.
+- `100/100` meant: internal relative ranking score, not a guarantee that the
+  job is perfect. Public UI should show trust/category labels instead.
+- If the stricter public preview shows fewer jobs, that is correct. The product
+  promise is `Up to 10 strong matches, never filler`.
+
+Validation:
+
+- `node --check frontend/pages/api/preview-jobs.js`: passed
+- `node --test test/jobEngine.test.js`: passed (`93/93`)
+- `npm.cmd test`: passed (`193/193`)
+- `git -c safe.directory='D:/job hunting agent' diff --check`: passed

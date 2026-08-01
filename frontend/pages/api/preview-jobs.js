@@ -36,7 +36,7 @@ const PREVIEW_FALLBACK_MIN_SCORE = 58;
 const PREVIEW_APPLY_TODAY_LIMIT = 5;
 const PREVIEW_GOOD_BACKUP_LIMIT = 10;
 const PREVIEW_TOTAL_JOB_LIMIT = 10;
-const PREVIEW_EXPLORE_OLDER_LIMIT = 5;
+const PREVIEW_EXPLORE_OLDER_LIMIT = 0;
 const PREVIEW_VERIFIED_WEB_LIMIT = 10;
 const PREVIEW_RATE_LIMIT_PER_HOUR = 10;
 
@@ -182,6 +182,35 @@ function getPreviewText(value, fallback = "") {
   }
 
   return fallback;
+}
+
+function hasPublicPreviewCompanyName(job = {}) {
+  const company = getPreviewText(job.company);
+  const normalized = normalizeTerm(company);
+  const compact = company.replace(/[^a-z0-9]/gi, "").toLowerCase();
+
+  if (!company || company.length < 2) return false;
+  if (["company not listed", "unknown", "na", "n a"].includes(normalized)) return false;
+  if (/^https?:/i.test(company) || /^www\./i.test(company)) return false;
+  if (normalized.includes("http") || normalized.includes("www")) return false;
+  if (/[?#=]/.test(company)) return false;
+  if (
+    compact.length >= 18 &&
+    !/\s/.test(company) &&
+    /(com|http|www|jobs|careers|cloud|app|io)/.test(compact)
+  ) {
+    return false;
+  }
+
+  return true;
+}
+
+function isPublicPreviewJob(job = {}) {
+  return (
+    hasPublicPreviewCompanyName(job) &&
+    Boolean(getPreviewText(job.title)) &&
+    Boolean(getPreviewText(job.url))
+  );
 }
 
 function getPreviewBadgeLabels(job, user) {
@@ -652,32 +681,29 @@ function scorePreviewJobs(jobs, user) {
     goodBackupLimit: PREVIEW_GOOD_BACKUP_LIMIT,
     exploreOlderLimit: PREVIEW_EXPLORE_OLDER_LIMIT,
     verifiedWebLimit: PREVIEW_VERIFIED_WEB_LIMIT,
-    verifiedWebFreshnessWindow: "preview",
     maxPerCompany: 1,
     freshnessWindow: "preview",
   });
-  const shownJobs = [
+  const publicCandidates = [
     ...queue.applyToday.map((item) => buildPreviewQueueJob(item, user, "apply_today")),
     ...queue.goodBackup.map((item) => buildPreviewQueueJob(item, user, "good_backup")),
-    ...(queue.exploreOlder || []).map((item) =>
-      buildPreviewQueueJob(item, user, "explore_older"),
-    ),
     ...(queue.verifiedWeb || []).map((item) =>
       buildPreviewQueueJob(item, user, "verified_web"),
     ),
   ]
-    .sort(compareRemoteFirstPreviewJobs)
-    .slice(0, PREVIEW_TOTAL_JOB_LIMIT);
+    .filter(isPublicPreviewJob)
+    .sort(compareRemoteFirstPreviewJobs);
+  const shownJobs = publicCandidates.slice(0, PREVIEW_TOTAL_JOB_LIMIT);
   const applyToday = shownJobs.filter((job) => job.lane === "apply_today");
   const goodBackup = shownJobs.filter((job) => job.lane === "good_backup");
-  const exploreOlder = shownJobs.filter((job) => job.lane === "explore_older");
+  const exploreOlder = [];
   const verifiedWeb = shownJobs.filter((job) => job.lane === "verified_web");
   const sourceMix = shownJobs.reduce((counts, job) => {
     const source = job.source || "Unknown";
     counts[source] = (counts[source] || 0) + 1;
     return counts;
   }, {});
-  const eligiblePool = queue.totalQualified || 0;
+  const eligiblePool = publicCandidates.length;
   const displayedMatched = shownJobs.length;
 
   return {

@@ -2831,6 +2831,24 @@ async function sendTelegramSafe(chatId, message, context = "telegram", extraPayl
   }
 }
 
+async function sendTelegramFeedbackPrompt(chatId, scope = "daily") {
+  return sendTelegramSafe(
+    chatId,
+    "Quick check: did today's jobs look correct for your profile?",
+    `Feedback prompt failed for ${chatId}`,
+    {
+      reply_markup: JSON.stringify({
+        inline_keyboard: [
+          [
+            { text: "Yes", callback_data: `fq:y:${scope}` },
+            { text: "No", callback_data: `fq:n:${scope}` },
+          ],
+        ],
+      }),
+    },
+  );
+}
+
 async function sendJob(user, job, score, details) {
   const sentJob = await createSentJob(user.id, job.id);
   const salary = job.salary && job.salary !== "-" ? job.salary : "Not listed";
@@ -2963,6 +2981,7 @@ async function runForUser(user, jobs) {
       summary,
       `Summary send failed for ${user.email || user.id}`,
     );
+    await sendTelegramFeedbackPrompt(user.telegram_chat_id, "daily");
   }
 
   return {

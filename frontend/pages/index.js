@@ -44,6 +44,11 @@ const PREVIEW_FILL_MESSAGES = [
   "Checking verified startup sources",
   "Preparing more preview jobs",
 ];
+const CHROME_EXTENSION_URL =
+  "https://chromewebstore.google.com/detail/job-autofill-%E2%80%93-auto-fill/akhdfjffjddifcfhaipljokokfkdjibh?hl=en-GB";
+const PREVIEW_FEEDBACK_DELAY_MS = 120000;
+const PREVIEW_FEEDBACK_COOLDOWN_MS = 3 * 24 * 60 * 60 * 1000;
+const PREVIEW_FEEDBACK_NEXT_AT_KEY = "nextoffer_preview_feedback_next_at";
 
 function getDynamicPreviewMessage(messages, step) {
   const message = messages[step % messages.length];
@@ -215,6 +220,13 @@ export default function Home() {
   const [proWaitlistEmail, setProWaitlistEmail] = useState("");
   const [proWaitlistStatus, setProWaitlistStatus] = useState("");
   const [proWaitlistLoading, setProWaitlistLoading] = useState(false);
+  const [previewFeedbackRunId, setPreviewFeedbackRunId] = useState(0);
+  const [previewFeedbackDismissedRunId, setPreviewFeedbackDismissedRunId] =
+    useState(0);
+  const [previewFeedbackVisible, setPreviewFeedbackVisible] = useState(false);
+  const [previewFeedbackSubmitting, setPreviewFeedbackSubmitting] =
+    useState(false);
+  const [previewFeedbackStatus, setPreviewFeedbackStatus] = useState("");
 
   useEffect(() => {
     if (!signupToken || activationStatus === "active") return undefined;
@@ -255,6 +267,37 @@ export default function Home() {
 
     return () => window.clearInterval(intervalId);
   }, [previewFilling, previewLoading]);
+
+  useEffect(() => {
+    if (
+      previewLoading ||
+      previewFilling ||
+      !previewDone ||
+      !previewStats?.visibleCount ||
+      previewFeedbackDismissedRunId === previewFeedbackRunId
+    ) {
+      return undefined;
+    }
+
+    const nextAskAt = Number(
+      window.localStorage.getItem(PREVIEW_FEEDBACK_NEXT_AT_KEY) || 0,
+    );
+    if (nextAskAt && Date.now() < nextAskAt) return undefined;
+
+    const timerId = window.setTimeout(() => {
+      setPreviewFeedbackStatus("");
+      setPreviewFeedbackVisible(true);
+    }, PREVIEW_FEEDBACK_DELAY_MS);
+
+    return () => window.clearTimeout(timerId);
+  }, [
+    previewDone,
+    previewFeedbackDismissedRunId,
+    previewFeedbackRunId,
+    previewFilling,
+    previewLoading,
+    previewStats?.visibleCount,
+  ]);
 
   function updateField(event) {
     const { name, value } = event.target;
@@ -348,6 +391,9 @@ export default function Home() {
     setPreviewDone(false);
     setPreviewStats(null);
     setPreviewLanes(EMPTY_PREVIEW_LANES);
+    setPreviewFeedbackVisible(false);
+    setPreviewFeedbackStatus("");
+    setPreviewFeedbackRunId((current) => current + 1);
 
     try {
       const fastData = await fetchPreviewData(nextPreviewForm, { fastOnly: true });
@@ -494,6 +540,86 @@ export default function Home() {
       setProWaitlistStatus(err.message || "Could not save waitlist.");
     } finally {
       setProWaitlistLoading(false);
+    }
+  }
+
+  function dismissPreviewFeedback() {
+    setPreviewFeedbackVisible(false);
+    setPreviewFeedbackStatus("");
+    setPreviewFeedbackDismissedRunId(previewFeedbackRunId);
+  }
+
+  function getPreviewFeedbackContext(response) {
+    const previewJobs = (
+      previewLanes.topMatches.length
+        ? previewLanes.topMatches
+        : [
+            ...previewLanes.applyToday,
+            ...previewLanes.goodBackup,
+            ...previewLanes.verifiedWeb,
+          ]
+    )
+      .slice(0, 5)
+      .map((job) => ({
+        title: job.title || "",
+        company: job.company || "",
+        source: job.source || "",
+        workMode: job.workMode || "",
+      }));
+
+    return {
+      type: "preview_job_quality_feedback",
+      response,
+      question: "Do these preview jobs look worth applying to?",
+      page: "landing",
+      role: previewForm.job_role,
+      keywords: keywordsForPreviewRole(previewForm.job_role),
+      location: previewForm.location,
+      experienceLevel: previewForm.experience_level,
+      previewStats,
+      previewDone,
+      previewJobs,
+    };
+  }
+
+  async function submitPreviewFeedback(response) {
+    if (previewFeedbackSubmitting) return;
+
+    const isPositive = response === "yes";
+    setPreviewFeedbackSubmitting(true);
+    setPreviewFeedbackStatus("");
+
+    try {
+      const feedbackResponse = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          rating: isPositive ? 4 : 1,
+          message: isPositive
+            ? "preview_jobs_worth_applying_yes"
+            : "preview_jobs_worth_applying_no",
+          context: getPreviewFeedbackContext(response),
+        }),
+      });
+      const data = await feedbackResponse.json().catch(() => ({}));
+
+      if (!feedbackResponse.ok) {
+        throw new Error(data.error || "Could not save feedback.");
+      }
+
+      window.localStorage.setItem(
+        PREVIEW_FEEDBACK_NEXT_AT_KEY,
+        String(Date.now() + PREVIEW_FEEDBACK_COOLDOWN_MS),
+      );
+      setPreviewFeedbackStatus("Thanks. This helps tune the shortlist.");
+      window.setTimeout(() => {
+        setPreviewFeedbackVisible(false);
+        setPreviewFeedbackStatus("");
+      }, 1300);
+    } catch (err) {
+      setPreviewFeedbackStatus(err.message || "Could not save feedback.");
+    } finally {
+      setPreviewFeedbackSubmitting(false);
     }
   }
 
@@ -868,6 +994,25 @@ export default function Home() {
             </article>
           </section>
 
+          <section className="extension section" aria-labelledby="extension-title">
+            <div className="extension-copy">
+              <p className="eyebrow">Chrome autofill</p>
+              <h2 id="extension-title">Found a strong job? Apply faster.</h2>
+              <p>
+                Save your profile once, then autofill job applications in one
+                click across company ATS forms and hiring platforms.
+              </p>
+            </div>
+            <a
+              className="extension-cta"
+              href={CHROME_EXTENSION_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Install Chrome extension <span aria-hidden="true">&rarr;</span>
+            </a>
+          </section>
+
           <section className="builder section" aria-labelledby="builder-title">
             <div className="builder-avatar" aria-hidden="true">SS</div>
             <div className="builder-copy">
@@ -996,6 +1141,41 @@ export default function Home() {
         </main>
       </div>
 
+      {previewFeedbackVisible ? (
+        <div className="feedback-popover" role="dialog" aria-live="polite">
+          <button
+            className="feedback-close"
+            type="button"
+            aria-label="Close feedback"
+            onClick={dismissPreviewFeedback}
+            disabled={previewFeedbackSubmitting}
+          >
+            Not now
+          </button>
+          <p>Quick check</p>
+          <h2>Do these jobs look worth applying to?</h2>
+          <div className="feedback-actions">
+            <button
+              type="button"
+              onClick={() => submitPreviewFeedback("yes")}
+              disabled={previewFeedbackSubmitting}
+            >
+              Yes
+            </button>
+            <button
+              type="button"
+              onClick={() => submitPreviewFeedback("no")}
+              disabled={previewFeedbackSubmitting}
+            >
+              No
+            </button>
+          </div>
+          {previewFeedbackStatus ? (
+            <span className="feedback-status">{previewFeedbackStatus}</span>
+          ) : null}
+        </div>
+      ) : null}
+
       <style jsx>{`
         :global(*) {
           box-sizing: border-box;
@@ -1073,6 +1253,7 @@ export default function Home() {
 
         .topbar-cta,
         .primary-cta,
+        .extension-cta,
         .preview-form button,
         .pro-waitlist-form button,
         .signup-form button,
@@ -1966,6 +2147,43 @@ export default function Home() {
           text-decoration: none;
         }
 
+        .extension {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: center;
+          gap: 28px;
+          padding-top: 50px;
+          padding-bottom: 50px;
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .extension-copy {
+          max-width: 700px;
+        }
+
+        .extension-copy h2 {
+          margin-bottom: 14px;
+          color: #ffffff;
+          font-size: 32px;
+          font-weight: 820;
+          letter-spacing: 0;
+          line-height: 1.06;
+          overflow-wrap: break-word;
+        }
+
+        .extension-copy p:last-child {
+          margin: 0;
+          color: #94a3b8;
+          line-height: 1.6;
+        }
+
+        .extension-cta {
+          min-width: max-content;
+          min-height: 52px;
+          padding: 0 20px;
+        }
+
         .builder {
           display: grid;
           grid-template-columns: 168px minmax(0, 1fr);
@@ -2143,6 +2361,80 @@ export default function Home() {
           font-size: 0.9rem;
         }
 
+        .feedback-popover {
+          position: fixed;
+          right: 20px;
+          bottom: 20px;
+          z-index: 50;
+          display: grid;
+          width: min(360px, calc(100vw - 32px));
+          gap: 12px;
+          padding: 18px;
+          border: 1px solid rgba(34, 197, 94, 0.34);
+          border-radius: 8px;
+          background: #0b181b;
+          box-shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+        }
+
+        .feedback-popover p {
+          margin: 0;
+          color: #22c55e;
+          font-size: 0.78rem;
+          font-weight: 850;
+          text-transform: uppercase;
+        }
+
+        .feedback-popover h2 {
+          margin: 0;
+          color: #ffffff;
+          font-size: 20px;
+          line-height: 1.2;
+        }
+
+        .feedback-close {
+          justify-self: end;
+          border: 0;
+          background: transparent;
+          color: #94a3b8;
+          cursor: pointer;
+          font-size: 0.82rem;
+          font-weight: 850;
+        }
+
+        .feedback-actions {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+
+        .feedback-actions button {
+          min-height: 42px;
+          border: 1px solid rgba(34, 197, 94, 0.55);
+          border-radius: 8px;
+          background: #22c55e;
+          color: #04130a;
+          cursor: pointer;
+          font-weight: 850;
+        }
+
+        .feedback-actions button:last-child {
+          border-color: rgba(255, 255, 255, 0.16);
+          background: #071113;
+          color: #e2e8f0;
+        }
+
+        .feedback-actions button:disabled,
+        .feedback-close:disabled {
+          cursor: not-allowed;
+          opacity: 0.65;
+        }
+
+        .feedback-status {
+          color: #86efac;
+          font-size: 0.88rem;
+          font-weight: 800;
+        }
+
         @keyframes fade-in {
           from {
             opacity: 0;
@@ -2190,6 +2482,7 @@ export default function Home() {
           .steps-grid,
           .pricing-grid,
           .sample,
+          .extension,
           .builder,
           .signup {
             grid-template-columns: 1fr;
@@ -2311,6 +2604,7 @@ export default function Home() {
           }
 
           .section-heading h2,
+          .extension-copy h2,
           .signup-copy h2,
           .builder-copy h2 {
             max-width: 330px;
@@ -2350,6 +2644,11 @@ export default function Home() {
             font-size: 30px;
           }
 
+          .extension-cta {
+            width: 100%;
+            min-width: 0;
+          }
+
           .telegram-head,
           .telegram-actions {
             display: grid;
@@ -2362,6 +2661,12 @@ export default function Home() {
 
           .signup {
             padding-bottom: 78px;
+          }
+
+          .feedback-popover {
+            right: 12px;
+            bottom: 12px;
+            width: calc(100vw - 24px);
           }
         }
       `}</style>

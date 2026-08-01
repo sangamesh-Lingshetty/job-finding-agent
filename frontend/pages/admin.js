@@ -18,6 +18,18 @@ const EXPERIENCE_OPTIONS = [
   "Senior / Manager",
 ];
 
+const emptyFeedbackStats = {
+  ready: false,
+  total: 0,
+  sampled: 0,
+  last7: 0,
+  latestAt: "",
+  responseCounts: { yes: 0, no: 0, other: 0 },
+  byPage: [],
+  byType: [],
+  recent: [],
+};
+
 function userToEdit(user) {
   return {
     name: user.name || "",
@@ -54,6 +66,7 @@ export default function AdminUsers() {
     topStartupCompanies: [],
     radarQuality: {},
   });
+  const [feedbackStats, setFeedbackStats] = useState(emptyFeedbackStats);
   const [refreshedAt, setRefreshedAt] = useState("");
   const [editingId, setEditingId] = useState("");
   const [editForm, setEditForm] = useState(emptyEdit);
@@ -135,6 +148,7 @@ export default function AdminUsers() {
             radarQuality: {},
           },
       );
+      setFeedbackStats(data.feedback || emptyFeedbackStats);
       setRefreshedAt(data.refreshedAt || new Date().toISOString());
     } catch (err) {
       setError(err.message);
@@ -201,6 +215,37 @@ export default function AdminUsers() {
   function formatDate(value) {
     if (!value) return "-";
     return new Date(value).toLocaleString();
+  }
+
+  function getFeedbackLabel(feedback) {
+    if (feedback.response === "yes") return "Yes";
+    if (feedback.response === "no") return "No";
+    return "Other";
+  }
+
+  function getFeedbackClass(feedback) {
+    if (feedback.response === "yes") return "pill on";
+    if (feedback.response === "no") return "pill bad";
+    return "pill";
+  }
+
+  function getFeedbackPerson(feedback) {
+    return (
+      feedback.email ||
+      feedback.user_id ||
+      feedback.telegram_chat_id ||
+      "Anonymous visitor"
+    );
+  }
+
+  function getFeedbackMeta(feedback) {
+    return [
+      feedback.page,
+      feedback.source,
+      feedback.role,
+      feedback.experience_level,
+      feedback.location,
+    ].filter(Boolean).join(" | ");
   }
 
   async function deleteUser(user) {
@@ -280,6 +325,14 @@ export default function AdminUsers() {
         <div>
           <strong>{sentStats.byStatus?.skipped || 0}</strong>
           <span>Skipped taps</span>
+        </div>
+        <div>
+          <strong>{feedbackStats.responseCounts?.yes || 0}</strong>
+          <span>Feedback yes</span>
+        </div>
+        <div>
+          <strong>{feedbackStats.responseCounts?.no || 0}</strong>
+          <span>Feedback no</span>
         </div>
       </section>
 
@@ -397,6 +450,94 @@ export default function AdminUsers() {
               <p className="muted">No startup radar jobs in cache yet.</p>
             ) : null}
           </div>
+        </div>
+      </section>
+
+      <section className="feedback-panel">
+        <div className="panel-head">
+          <div>
+            <h2>Job Feedback</h2>
+            <p className="muted">
+              Preview and Telegram yes/no responses from `landing_feedback`.
+            </p>
+          </div>
+          <span className={feedbackStats.ready ? "pill on" : "pill"}>
+            {feedbackStats.ready ? "Ready" : "Needs schema"}
+          </span>
+        </div>
+
+        <div className="feedback-summary">
+          <div>
+            <strong>{feedbackStats.total || 0}</strong>
+            <span>Total feedback</span>
+          </div>
+          <div>
+            <strong>{feedbackStats.last7 || 0}</strong>
+            <span>Last 7 days</span>
+          </div>
+          <div>
+            <strong>{feedbackStats.responseCounts?.yes || 0}</strong>
+            <span>Looks correct</span>
+          </div>
+          <div>
+            <strong>{feedbackStats.responseCounts?.no || 0}</strong>
+            <span>Needs work</span>
+          </div>
+        </div>
+
+        <div className="feedback-grid">
+          <div className="rank-list">
+            <h3>By Page</h3>
+            {(feedbackStats.byPage || []).map((item) => (
+              <div key={item.name}>
+                <span>{item.name}</span>
+                <strong>{item.count}</strong>
+              </div>
+            ))}
+            {!feedbackStats.byPage?.length ? <p className="muted">No page data yet.</p> : null}
+          </div>
+
+          <div className="rank-list">
+            <h3>By Type</h3>
+            {(feedbackStats.byType || []).map((item) => (
+              <div key={item.name}>
+                <span>{item.name}</span>
+                <strong>{item.count}</strong>
+              </div>
+            ))}
+            {!feedbackStats.byType?.length ? <p className="muted">No type data yet.</p> : null}
+          </div>
+        </div>
+
+        <div className="feedback-list">
+          {(feedbackStats.recent || []).map((feedback) => (
+            <article className="feedback-item" key={feedback.id}>
+              <div className="feedback-item-head">
+                <span className={getFeedbackClass(feedback)}>
+                  {getFeedbackLabel(feedback)}
+                </span>
+                <span className="muted">{formatDate(feedback.created_at)}</span>
+              </div>
+              <strong>{getFeedbackPerson(feedback)}</strong>
+              <p>{feedback.message || feedback.type || "feedback"}</p>
+              <div className="muted">{getFeedbackMeta(feedback) || "-"}</div>
+              {feedback.preview_count ? (
+                <div className="muted">{feedback.preview_count} preview jobs shown</div>
+              ) : null}
+              {feedback.preview_jobs?.length ? (
+                <div className="chips feedback-jobs">
+                  {feedback.preview_jobs.slice(0, 4).map((job, index) => (
+                    <span key={`${job.company}-${job.title}-${index}`}>
+                      {[job.title, job.company].filter(Boolean).join(" @ ")}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+            </article>
+          ))}
+          {!feedbackStats.recent?.length ? (
+            <p className="muted">No feedback responses yet.</p>
+          ) : null}
         </div>
       </section>
 
@@ -617,6 +758,7 @@ export default function AdminUsers() {
 
         .token-panel,
         .ops-panel,
+        .feedback-panel,
         .table-wrap,
         .edit-panel,
         .stats > div {
@@ -725,6 +867,78 @@ export default function AdminUsers() {
           color: #f4f7fa;
         }
 
+        .rank-list h3 {
+          margin: 0 0 6px;
+          color: #f4f7fa;
+          font-size: 13px;
+        }
+
+        .feedback-panel {
+          display: grid;
+          gap: 16px;
+          margin: 18px 0;
+          padding: 16px;
+        }
+
+        .feedback-summary {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 8px;
+        }
+
+        .feedback-summary div {
+          display: grid;
+          gap: 2px;
+          padding: 12px;
+          border-radius: 8px;
+          background: #0b1118;
+        }
+
+        .feedback-summary strong {
+          color: #00c47d;
+          font-size: 22px;
+        }
+
+        .feedback-summary span {
+          color: #8a96a3;
+          font-size: 12px;
+        }
+
+        .feedback-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+        }
+
+        .feedback-list {
+          display: grid;
+          gap: 10px;
+        }
+
+        .feedback-item {
+          display: grid;
+          gap: 8px;
+          padding: 12px;
+          border: 1px solid #202a35;
+          border-radius: 8px;
+          background: #0b1118;
+        }
+
+        .feedback-item-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+        }
+
+        .feedback-item p {
+          color: #cbd5df;
+        }
+
+        .feedback-jobs {
+          margin-top: 2px;
+        }
+
         .table-wrap {
           overflow-x: auto;
         }
@@ -807,6 +1021,11 @@ export default function AdminUsers() {
           color: #75e2b8;
         }
 
+        .pill.bad {
+          background: rgba(255, 83, 83, 0.16);
+          color: #ff8585;
+        }
+
         .error {
           margin: 14px 0;
           padding: 12px;
@@ -865,13 +1084,17 @@ export default function AdminUsers() {
         @media (max-width: 720px) {
           .topbar,
           .ops-grid,
+          .feedback-grid,
+          .feedback-summary,
           .stats,
           .token-row {
             align-items: stretch;
             flex-direction: column;
           }
 
-          .ops-grid {
+          .ops-grid,
+          .feedback-grid,
+          .feedback-summary {
             display: flex;
           }
         }

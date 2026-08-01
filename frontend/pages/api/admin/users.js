@@ -282,6 +282,87 @@ function summarizeJobCache(rows, exactTotal = null) {
   };
 }
 
+function getFeedbackResponse(row = {}) {
+  const context = row.context && typeof row.context === "object" ? row.context : {};
+  const response = String(context.response || "").toLowerCase();
+
+  if (response === "yes" || response === "no") return response;
+  if (row.rating >= 4) return "yes";
+  if (row.rating <= 1 && row.rating !== null && row.rating !== undefined) return "no";
+  return "other";
+}
+
+function getFeedbackType(row = {}) {
+  const context = row.context && typeof row.context === "object" ? row.context : {};
+  return context.type || row.message || "feedback";
+}
+
+function safeFeedback(row = {}) {
+  const context = row.context && typeof row.context === "object" ? row.context : {};
+  const previewJobs = Array.isArray(context.previewJobs)
+    ? context.previewJobs.slice(0, 5).map((job) => ({
+        title: job?.title || "",
+        company: job?.company || "",
+        source: job?.source || "",
+        workMode: job?.workMode || "",
+      }))
+    : [];
+
+  return {
+    id: row.id,
+    rating: row.rating,
+    response: getFeedbackResponse(row),
+    message: row.message || "",
+    page: row.page || "landing",
+    type: getFeedbackType(row),
+    created_at: row.created_at || "",
+    role: context.role || "",
+    experience_level: context.experienceLevel || context.experience_level || "",
+    location: context.location || "",
+    email: context.email || "",
+    user_id: context.userId || "",
+    telegram_chat_id: context.telegramChatId || "",
+    preview_count: context.previewStats?.visibleCount || 0,
+    source: context.source || context.section || context.scope || "",
+    preview_jobs: previewJobs,
+  };
+}
+
+function summarizeFeedback(rows, exactTotal = null) {
+  const sevenDayCutoff = new Date(getCutoff(7)).getTime();
+  const recent = (rows || []).map(safeFeedback);
+  const responseCounts = { yes: 0, no: 0, other: 0 };
+  let last7 = 0;
+  let latestAt = "";
+
+  for (const row of recent) {
+    responseCounts[row.response] = (responseCounts[row.response] || 0) + 1;
+
+    if (row.created_at && new Date(row.created_at).getTime() >= sevenDayCutoff) {
+      last7 += 1;
+    }
+
+    if (
+      row.created_at &&
+      (!latestAt || new Date(row.created_at).getTime() > new Date(latestAt).getTime())
+    ) {
+      latestAt = row.created_at;
+    }
+  }
+
+  return {
+    ready: true,
+    total: exactTotal ?? recent.length,
+    sampled: recent.length,
+    last7,
+    latestAt,
+    responseCounts,
+    byPage: countTop(recent, "page"),
+    byType: countTop(recent, "type"),
+    recent: recent.slice(0, 30),
+  };
+}
+
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
 
@@ -303,6 +384,9 @@ export default async function handler(req, res) {
       let jobCacheRows = [];
       let jobCacheReady = true;
       let jobCacheTotal = null;
+      let feedbackRows = [];
+      let feedbackReady = true;
+      let feedbackTotal = null;
 
       try {
         jobCacheTotal = await supabaseCount("job_cache?select=id");
@@ -313,6 +397,15 @@ export default async function handler(req, res) {
         jobCacheReady = false;
       }
 
+      try {
+        feedbackTotal = await supabaseCount("landing_feedback?select=id");
+        feedbackRows = await supabaseFetch(
+          "landing_feedback?select=id,rating,message,page,context,created_at&order=created_at.desc&limit=300",
+        );
+      } catch (_) {
+        feedbackReady = false;
+      }
+
       return res.status(200).json({
         users: attachSentJobStats(users, sentJobs),
         sentJobs: summarizeSentJobs(sentJobs),
@@ -320,6 +413,19 @@ export default async function handler(req, res) {
           ready: jobCacheReady,
           ...summarizeJobCache(jobCacheRows, jobCacheTotal),
         },
+        feedback: feedbackReady
+          ? summarizeFeedback(feedbackRows, feedbackTotal)
+          : {
+              ready: false,
+              total: 0,
+              sampled: 0,
+              last7: 0,
+              latestAt: "",
+              responseCounts: { yes: 0, no: 0, other: 0 },
+              byPage: [],
+              byType: [],
+              recent: [],
+            },
         refreshedAt: new Date().toISOString(),
       });
     }

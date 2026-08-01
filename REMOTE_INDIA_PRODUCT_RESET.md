@@ -9537,3 +9537,177 @@ Validation:
 - `node --test test/jobEngine.test.js`: passed (`93/93`)
 - `npm.cmd test`: passed (`193/193`)
 - `git -c safe.directory='D:/job hunting agent' diff --check`: passed
+
+## 2026-08-02 - Chrome Autofill Companion Link Added
+
+Landing-page update:
+
+- Added the Chrome Web Store link for `NextOffer Job Autofill` as a companion
+  CTA on the landing page.
+- Placement is after the sample Telegram job card, because that is the natural
+  moment in the user journey:
+  - NextOffer finds a strong job.
+  - User opens the job.
+  - Chrome Autofill helps them apply faster.
+- The section stays secondary to the job-agent signup and does not change the
+  preview, pricing, Telegram onboarding, delivery, or scoring logic.
+
+Code touched:
+
+- `frontend/pages/index.js`
+  - Added `CHROME_EXTENSION_URL`.
+  - Added compact `Chrome autofill` section.
+  - Added responsive styling so the CTA stacks safely on mobile.
+
+Link:
+
+- `https://chromewebstore.google.com/detail/job-autofill-%E2%80%93-auto-fill/akhdfjffjddifcfhaipljokokfkdjibh?hl=en-GB`
+
+Validation:
+
+- `npm.cmd test`: passed (`193/193`)
+- `git -c safe.directory='D:/job hunting agent' diff --check`: passed
+
+## 2026-08-02 - Preview And Telegram Job Quality Feedback Loop
+
+Goal:
+
+- Learn whether users think the shown jobs are actually worth applying to.
+- Keep the ask lightweight and non-blocking.
+- Store all responses in the existing `landing_feedback` table.
+
+Landing preview behavior:
+
+- After a user loads preview jobs and at least one job is visible, wait `2`
+  minutes before asking.
+- Prompt:
+  `Do these jobs look worth applying to?`
+- Options:
+  - `Yes`
+  - `No`
+- `Not now` closes the prompt only for the current preview run.
+  The user can be asked again after their next preview search.
+- If the user answers `Yes` or `No`, store the response in
+  `landing_feedback`, then wait `3` days before asking again on that browser.
+- Stored context includes:
+  - role,
+  - experience,
+  - location,
+  - preview stats,
+  - top visible job titles/companies/sources/work modes.
+
+Telegram behavior:
+
+- After first-run job delivery, send a yes/no feedback prompt:
+  `Quick check: did today's jobs look correct for your profile?`
+- After scheduled daily delivery summary, send the same yes/no prompt.
+- Telegram callback data:
+  - `fq:y:first`
+  - `fq:n:first`
+  - `fq:y:daily`
+  - `fq:n:daily`
+- Responses are stored in `landing_feedback` with page `telegram` and context:
+  - response,
+  - first/daily scope,
+  - user id,
+  - email,
+  - role,
+  - experience,
+  - location,
+  - Telegram chat id.
+
+Code touched:
+
+- `frontend/pages/index.js`
+  - Added delayed preview feedback prompt.
+  - Added 3-day browser cooldown after a submitted response.
+  - Added non-blocking popup styling.
+- `frontend/pages/api/webhook.js`
+  - Added Telegram feedback callback handler.
+  - Added first-run Telegram feedback prompt.
+- `agent.js`
+  - Added scheduled daily Telegram feedback prompt after the delivery summary.
+
+Validation:
+
+- `node --check frontend/pages/api/webhook.js`: passed
+- `node --check agent.js`: passed
+- `npm.cmd test`: passed (`193/193`)
+- `git -c safe.directory='D:/job hunting agent' diff --check`: passed
+
+## 2026-08-02 - Admin Feedback Dashboard Added
+
+Goal:
+
+- Make preview and Telegram feedback visible inside the admin control room.
+- Use the existing protected admin token flow.
+- Read from the existing `landing_feedback` table.
+
+Admin API update:
+
+- `frontend/pages/api/admin/users.js`
+  - Extended the existing protected admin `GET` response with a `feedback`
+    object.
+  - Reads up to the latest `300` rows from `landing_feedback`.
+  - Counts total feedback with Supabase exact count.
+  - Handles missing feedback schema safely by returning `ready: false` instead
+    of breaking the admin page.
+  - Normalizes each row into:
+    - response: `yes`, `no`, or `other`,
+    - message,
+    - page,
+    - feedback type,
+    - created time,
+    - role,
+    - experience,
+    - location,
+    - email/user/chat context,
+    - preview job count,
+    - top preview job titles/companies/sources/work modes.
+
+Admin UI update:
+
+- `frontend/pages/admin.js`
+  - Added top-level feedback counts:
+    - `Feedback yes`
+    - `Feedback no`
+  - Added `Job Feedback` section before the user table.
+  - Shows:
+    - total feedback,
+    - last 7 days,
+    - looks correct count,
+    - needs work count,
+    - by page breakdown,
+    - by type breakdown,
+    - recent feedback rows.
+  - Recent rows show:
+    - yes/no badge,
+    - created time,
+    - email/user/chat identity when available,
+    - message/type,
+    - role/experience/location context,
+    - preview job count,
+    - top visible preview jobs when available.
+
+Other useful admin data already visible:
+
+- Total users
+- Active Telegram users
+- Fresh active jobs
+- Sent jobs in 7 days
+- Applied taps
+- Skipped taps
+- Job cache health
+- Product/startup radar quality
+- Top sources
+- Top roles
+- Startup radar companies
+- Per-user delivery counts, pending/applied/skipped, Telegram connection, role,
+  experience, keywords, and location.
+
+Validation:
+
+- `node --check frontend/pages/api/admin/users.js`: passed
+- `node --check frontend/pages/admin.js`: passed
+- `npm.cmd test`: passed (`193/193`)
+- `git -c safe.directory='D:/job hunting agent' diff --check`: passed

@@ -92,6 +92,59 @@ async function readJson(response) {
   return response.json().catch(() => null);
 }
 
+async function readTelegramUser(chatId) {
+  const { url, key } = getSupabaseConfig();
+  const response = await fetch(
+    `${url}/rest/v1/users?telegram_chat_id=eq.${encodeURIComponent(
+      chatId,
+    )}&select=id,email,job_role,experience_level,location&limit=1`,
+    { headers: supabaseHeaders(key) },
+  );
+  const users = await readJson(response);
+
+  if (!response.ok) {
+    throw new Error(users?.message || "Could not read Telegram user.");
+  }
+
+  return users?.[0] || null;
+}
+
+async function saveLandingFeedback({ rating, message, page = "telegram", context = {} }) {
+  const { url, key } = getSupabaseConfig();
+  const response = await fetch(`${url}/rest/v1/landing_feedback`, {
+    method: "POST",
+    headers: supabaseHeaders(key, "return=minimal"),
+    body: JSON.stringify({
+      rating,
+      message,
+      page,
+      context,
+    }),
+  });
+  const data = await readJson(response);
+
+  if (!response.ok) {
+    throw new Error(data?.message || "Could not save feedback.");
+  }
+}
+
+async function sendTelegramFeedbackPrompt(chatId, scope = "daily") {
+  await sendTelegram(
+    chatId,
+    "Quick check: did today's jobs look correct for your profile?",
+    {
+      reply_markup: JSON.stringify({
+        inline_keyboard: [
+          [
+            { text: "Yes", callback_data: `fq:y:${scope}` },
+            { text: "No", callback_data: `fq:n:${scope}` },
+          ],
+        ],
+      }),
+    },
+  );
+}
+
 const CONFIG = {
   TELEGRAM_TOKEN: process.env.TELEGRAM_TOKEN,
   SUPABASE_URL: process.env.SUPABASE_URL?.replace(/\/$/, ""),
@@ -2041,6 +2094,7 @@ async function runFirstJobsForUser(user, chatId) {
       "Future alerts arrive only when a new job clears the strict queue.\n" +
       "Tap ✅ Applied or ⏭ Skip on each job to track your progress.",
   );
+  await sendTelegramFeedbackPrompt(chatId, "first");
 }
 
 export default async function handler(req, res) {
@@ -2067,7 +2121,54 @@ export default async function handler(req, res) {
     if (callbackQuery) {
       const callbackId = callbackQuery.id;
       const data = callbackQuery.data || "";
-      const chatId = String(callbackQuery.from?.id || "");
+      const chatId = String(callbackQuery.message?.chat?.id || callbackQuery.from?.id || "");
+      const feedbackMatch = String(data).match(/^fq:([yn]):(daily|first)$/);
+
+      if (feedbackMatch) {
+        const response = feedbackMatch[1] === "y" ? "yes" : "no";
+        const scope = feedbackMatch[2];
+        let user = null;
+
+        try {
+          user = await readTelegramUser(chatId);
+          await saveLandingFeedback({
+            rating: response === "yes" ? 4 : 1,
+            message:
+              response === "yes"
+                ? "telegram_jobs_correct_yes"
+                : "telegram_jobs_correct_no",
+            page: "telegram",
+            context: {
+              type: "telegram_job_quality_feedback",
+              response,
+              scope,
+              question: "Did today's jobs look correct for your profile?",
+              userId: user?.id || "",
+              email: user?.email || "",
+              role: user?.job_role || "",
+              experienceLevel: user?.experience_level || "",
+              location: user?.location || "",
+              telegramChatId: chatId,
+            },
+          });
+          if (callbackId) {
+            await answerCallbackQuery(
+              callbackId,
+              response === "yes"
+                ? "Thanks. We will keep tuning your jobs."
+                : "Thanks. We will improve the matching.",
+            );
+          }
+        } catch (err) {
+          console.error("Telegram feedback save failed:", err.message);
+          if (callbackId) {
+            await answerCallbackQuery(callbackId, "Could not save feedback.");
+          }
+        }
+
+        return res.status(200).json({ ok: true });
+      }
+
       const match = String(data).match(/^([as]):(.+)$/);
       const action = match?.[1] || "";
       const sentJobId = match?.[2] || "";

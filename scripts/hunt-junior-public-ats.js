@@ -26,7 +26,7 @@ const LIMIT = Number(process.env.JUNIOR_ATS_HUNT_LIMIT || 60);
 const CONCURRENCY = Number(process.env.JUNIOR_ATS_HUNT_CONCURRENCY || 5);
 const INSPECTION_TIMEOUT_MS = Number(process.env.JUNIOR_ATS_HUNT_TIMEOUT || 20000);
 const TYPES = new Set(
-  String(process.env.JUNIOR_ATS_HUNT_TYPES || "greenhouse,ashby,lever,workable,keka,freshteam,workday,smartrecruiters")
+  String(process.env.JUNIOR_ATS_HUNT_TYPES || "greenhouse,ashby,lever,workable,keka,kula,freshteam,workday,smartrecruiters,rippling")
     .split(",")
     .map((value) => value.trim())
     .filter(Boolean),
@@ -51,7 +51,9 @@ const ATS_HOSTS = {
   freshteam: "freshteam.com",
   greenhouse: "greenhouse.io",
   keka: "keka.com",
+  kula: "careers.kula.ai",
   lever: "lever.co",
+  rippling: "ats.rippling.com",
   smartrecruiters: "smartrecruiters.com",
   workable: "workable.com",
   workday: "myworkdayjobs.com",
@@ -122,6 +124,7 @@ function registryRows() {
     ["ashby", COMPANY_REGISTRY.ASHBY_BOARDS],
     ["lever", COMPANY_REGISTRY.LEVER_BOARDS],
     ["workable", COMPANY_REGISTRY.WORKABLE_BOARDS],
+    ["rippling", COMPANY_REGISTRY.RIPPLING_BOARDS],
   ].flatMap(([atsType, slugs]) =>
     (slugs || []).map((atsSlug) => ({ atsType, atsSlug: String(atsSlug) })),
   );

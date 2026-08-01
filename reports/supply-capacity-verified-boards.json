@@ -1,0 +1,474 @@
+{
+  "generatedAt": "2026-07-28T20:24:28.519Z",
+  "reportOnly": true,
+  "minScore": 65,
+  "windows": [
+    "7d",
+    "14d"
+  ],
+  "sources": [
+    {
+      "label": "WellfoundVerifiedResearch",
+      "raw": 12,
+      "timedOut": false,
+      "error": ""
+    },
+    {
+      "label": "AdzunaVerifiedIndia",
+      "raw": 20,
+      "timedOut": false,
+      "error": ""
+    },
+    {
+      "label": "CutshortVerifiedIndia",
+      "raw": 0,
+      "timedOut": false,
+      "error": ""
+    },
+    {
+      "label": "HimalayasVerifiedIndia",
+      "raw": 0,
+      "timedOut": false,
+      "error": ""
+    },
+    {
+      "label": "JobicyVerifiedIndia",
+      "raw": 0,
+      "timedOut": false,
+      "error": ""
+    },
+    {
+      "label": "RemotiveVerifiedIndia",
+      "raw": 0,
+      "timedOut": false,
+      "error": ""
+    }
+  ],
+  "totalUniqueFetched": 29,
+  "profiles": {
+    "software-0-4": {
+      "label": "Software Engineer 0-4",
+      "window7d": {
+        "totalFetched": 29,
+        "eligible": 29,
+        "companies": 29,
+        "countsByBucket": {
+          "WellfoundVerifiedResearch": 12,
+          "VerifiedJobBoards": 17
+        },
+        "countsByLocation": {
+          "india_remote_verified": 11,
+          "india_onsite_verified": 17,
+          "no_restriction_remote": 1
+        },
+        "rejected": {
+          "stale": 0,
+          "location": 0,
+          "role": 0,
+          "level": 0,
+          "stack": 0,
+          "blocked": 0,
+          "lowScore": 0,
+          "unknownFreshness": 0
+        },
+        "samples": [
+          {
+            "title": "Software Engineer",
+            "company": "TrickCV",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-29",
+            "ageDays": -0.2,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4144645-software-engineer"
+          },
+          {
+            "title": "Software Developer",
+            "company": "SWARA AI",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-28",
+            "ageDays": 0.8,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4475642-software-developer"
+          },
+          {
+            "title": "Full Stack Engineer Intern",
+            "company": "PNEUMA",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Bangalore Urban",
+            "posted": "2026-07-28",
+            "ageDays": 0.8,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern"
+          },
+          {
+            "title": "Software Engineer",
+            "company": "Aadyatech",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-27",
+            "ageDays": 1.8,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4490092-software-engineer-clone"
+          },
+          {
+            "title": "Finastra Hiring Associate Software Engineer | Freshers | Pune | Apply Now",
+            "company": "StudyECart Technologies Pvt Ltd",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "Chennai, Tamil Nadu",
+            "posted": "2026-07-27",
+            "ageDays": 1.8,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5817333143?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer",
+            "company": "Finastra Technology",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "Pune, Maharashtra",
+            "posted": "2026-07-27",
+            "ageDays": 1.8,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5816840721?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Software Engineer I, ITC",
+            "company": "Nike",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "India",
+            "posted": "2026-07-27",
+            "ageDays": 1.8,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5816828197?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer",
+            "company": "Pitney Bowes",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "India",
+            "posted": "2026-07-26",
+            "ageDays": 2.8,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5815847115?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer",
+            "company": "dentsu",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "India",
+            "posted": "2026-07-26",
+            "ageDays": 2.8,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5815728131?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer",
+            "company": "Availity",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "India",
+            "posted": "2026-07-25",
+            "ageDays": 3.8,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5814518580?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer-Salesforce",
+            "company": "Pilot Thomas Logistics",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "India",
+            "posted": "2026-07-25",
+            "ageDays": 3.8,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5814421482?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Software Engineer Intern",
+            "company": "Venwiz",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide / Bengaluru",
+            "posted": "2026-07-24",
+            "ageDays": 4.8,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4039710-software-engineer-intern"
+          },
+          {
+            "title": "Associate Software Engineer - Full Stack",
+            "company": "Staples India Business Innovation Hub Private Limited",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "Ekkaduthangal, Chennai",
+            "posted": "2026-07-24",
+            "ageDays": 4.8,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5814178672?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer, Frontend",
+            "company": "Toddle",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India",
+            "posted": "2026-07-23",
+            "ageDays": 5.8,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/2212997-associate-software-engineer-frontend"
+          },
+          {
+            "title": "Full Stack Developer Intern",
+            "company": "StructAI",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-23",
+            "ageDays": 5.8,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4497123-full-stack-developer-intern"
+          }
+        ]
+      },
+      "window14d": {
+        "totalFetched": 29,
+        "eligible": 29,
+        "companies": 29,
+        "countsByBucket": {
+          "WellfoundVerifiedResearch": 12,
+          "VerifiedJobBoards": 17
+        },
+        "countsByLocation": {
+          "india_remote_verified": 11,
+          "india_onsite_verified": 17,
+          "no_restriction_remote": 1
+        },
+        "rejected": {
+          "stale": 0,
+          "location": 0,
+          "role": 0,
+          "level": 0,
+          "stack": 0,
+          "blocked": 0,
+          "lowScore": 0,
+          "unknownFreshness": 0
+        },
+        "samples": [
+          {
+            "title": "Software Engineer",
+            "company": "TrickCV",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-29",
+            "ageDays": -0.2,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4144645-software-engineer"
+          },
+          {
+            "title": "Software Developer",
+            "company": "SWARA AI",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-28",
+            "ageDays": 0.8,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4475642-software-developer"
+          },
+          {
+            "title": "Full Stack Engineer Intern",
+            "company": "PNEUMA",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Bangalore Urban",
+            "posted": "2026-07-28",
+            "ageDays": 0.8,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern"
+          },
+          {
+            "title": "Software Engineer",
+            "company": "Aadyatech",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-27",
+            "ageDays": 1.8,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4490092-software-engineer-clone"
+          },
+          {
+            "title": "Finastra Hiring Associate Software Engineer | Freshers | Pune | Apply Now",
+            "company": "StudyECart Technologies Pvt Ltd",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "Chennai, Tamil Nadu",
+            "posted": "2026-07-27",
+            "ageDays": 1.8,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5817333143?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer",
+            "company": "Finastra Technology",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "Pune, Maharashtra",
+            "posted": "2026-07-27",
+            "ageDays": 1.8,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5816840721?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Software Engineer I, ITC",
+            "company": "Nike",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "India",
+            "posted": "2026-07-27",
+            "ageDays": 1.9,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5816828197?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer",
+            "company": "Pitney Bowes",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "India",
+            "posted": "2026-07-26",
+            "ageDays": 2.8,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5815847115?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer",
+            "company": "dentsu",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "India",
+            "posted": "2026-07-26",
+            "ageDays": 2.9,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5815728131?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer",
+            "company": "Availity",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "India",
+            "posted": "2026-07-25",
+            "ageDays": 3.9,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5814518580?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer-Salesforce",
+            "company": "Pilot Thomas Logistics",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "India",
+            "posted": "2026-07-25",
+            "ageDays": 3.9,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5814421482?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Software Engineer Intern",
+            "company": "Venwiz",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide / Bengaluru",
+            "posted": "2026-07-24",
+            "ageDays": 4.8,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4039710-software-engineer-intern"
+          },
+          {
+            "title": "Associate Software Engineer - Full Stack",
+            "company": "Staples India Business Innovation Hub Private Limited",
+            "source": "AdzunaVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "Ekkaduthangal, Chennai",
+            "posted": "2026-07-24",
+            "ageDays": 4.9,
+            "score": 100,
+            "url": "https://www.adzuna.in/details/5814178672?utm_medium=api&utm_source=ecc2f1f3"
+          },
+          {
+            "title": "Associate Software Engineer, Frontend",
+            "company": "Toddle",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India",
+            "posted": "2026-07-23",
+            "ageDays": 5.8,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/2212997-associate-software-engineer-frontend"
+          },
+          {
+            "title": "Full Stack Developer Intern",
+            "company": "StructAI",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-23",
+            "ageDays": 5.8,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4497123-full-stack-developer-intern"
+          }
+        ]
+      }
+    },
+    "software-senior": {
+      "label": "Software Engineer Senior",
+      "window7d": {
+        "totalFetched": 29,
+        "eligible": 0,
+        "companies": 0,
+        "countsByBucket": {},
+        "countsByLocation": {},
+        "rejected": {
+          "stale": 0,
+          "location": 0,
+          "role": 0,
+          "level": 29,
+          "stack": 0,
+          "blocked": 0,
+          "lowScore": 0,
+          "unknownFreshness": 0
+        },
+        "samples": []
+      },
+      "window14d": {
+        "totalFetched": 29,
+        "eligible": 0,
+        "companies": 0,
+        "countsByBucket": {},
+        "countsByLocation": {},
+        "rejected": {
+          "stale": 0,
+          "location": 0,
+          "role": 0,
+          "level": 29,
+          "stack": 0,
+          "blocked": 0,
+          "lowScore": 0,
+          "unknownFreshness": 0
+        },
+        "samples": []
+      }
+    }
+  }
+}

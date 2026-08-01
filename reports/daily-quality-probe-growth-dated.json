@@ -1,0 +1,252 @@
+{
+  "date": "2026-07-30",
+  "generatedAt": "2026-07-30T18:57:42.897Z",
+  "targetUser": {
+    "id": "daily-quality-software-0-4",
+    "job_role": "Software Engineer",
+    "keywords": "software engineer, associate software engineer, sde 1, backend, frontend, full stack, java, python, javascript, react, node",
+    "location": "India / Remote",
+    "experience_level": "0-4 years"
+  },
+  "config": {
+    "companyLimit": 0,
+    "companyOffset": 0,
+    "concurrency": 6,
+    "companyTimeoutMs": 20000,
+    "slowAtsCompanyTimeoutMs": 30000,
+    "includeVerifiedGrowth": true,
+    "verifiedGrowthTimeoutMs": 30000
+  },
+  "registry": {
+    "totalCompanies": 161,
+    "approvedFetchableCompanies": 67,
+    "companiesScanned": 0,
+    "fetchErrorsOrTimeouts": 0,
+    "gapTo500": 433,
+    "atsMix": {
+      "greenhouse": 30,
+      "workday": 6,
+      "smartrecruiters": 1,
+      "ashby": 11,
+      "lever": 8,
+      "oracle_cloud": 2,
+      "keka": 8,
+      "official_jsonld": 1
+    }
+  },
+  "gates": {
+    "scanned": 30,
+    "radarCandidateJobs": 29,
+    "indiaPassed": 30,
+    "freshnessPassed": 30,
+    "indiaFreshnessPassed": 30,
+    "zeroToFourPassed": 30,
+    "rejectedSeniorNoisy": 0,
+    "lowScoreRejected": 0,
+    "rejectionBreakdown": {},
+    "byLocationStatus": {
+      "india_remote_verified": 10,
+      "india_onsite_verified": 20
+    },
+    "byRole": {
+      "software": 25,
+      "fullstack": 5
+    },
+    "byLevel": {
+      "unknown": 24,
+      "entry": 6
+    }
+  },
+  "finalPreview": {
+    "count": 9,
+    "primaryFreshCount": 0,
+    "olderBackupCount": 9,
+    "laneCounts": {
+      "applyToday": 0,
+      "strongMatch": 0,
+      "exploreOlder": 0,
+      "verifiedBackup": 9
+    },
+    "applyToday": [],
+    "strongMatch": [],
+    "exploreOlder": [],
+    "verifiedBackup": [
+      {
+        "lane": "Verified Backup",
+        "score": 100,
+        "title": "Software Engineer Intern",
+        "company": "Venwiz",
+        "location": "Remote India / Worldwide / Bengaluru",
+        "source": "WellfoundVerifiedResearch",
+        "posted": "2026-07-24",
+        "freshness": "Posted 6d ago",
+        "locationStatus": "india_remote_verified",
+        "experience": "0-4 fit",
+        "roleMatch": "exact",
+        "applyWindowScore": 67,
+        "url": "https://wellfound.com/jobs/4039710-software-engineer-intern"
+      },
+      {
+        "lane": "Verified Backup",
+        "score": 100,
+        "title": "Full Stack Software Engineer Intern",
+        "company": "Fluexy",
+        "location": "Remote India / Bangalore Urban",
+        "source": "WellfoundVerifiedResearch",
+        "posted": "2026-07-24",
+        "freshness": "Posted 6d ago",
+        "locationStatus": "india_remote_verified",
+        "experience": "0-4 fit",
+        "roleMatch": "exact",
+        "applyWindowScore": 67,
+        "url": "https://wellfound.com/jobs/3834066-full-stack-software-engineer-intern"
+      },
+      {
+        "lane": "Verified Backup",
+        "score": 100,
+        "title": "Software Engineer",
+        "company": "TrickCV",
+        "location": "Remote India / Worldwide",
+        "source": "WellfoundVerifiedResearch",
+        "posted": "2026-07-29",
+        "freshness": "Posted 1d ago",
+        "locationStatus": "india_remote_verified",
+        "experience": "open level",
+        "roleMatch": "exact",
+        "applyWindowScore": 72,
+        "url": "https://wellfound.com/jobs/4144645-software-engineer"
+      },
+      {
+        "lane": "Verified Backup",
+        "score": 100,
+        "title": "Software Developer",
+        "company": "SWARA AI",
+        "location": "Remote India / Worldwide",
+        "source": "WellfoundVerifiedResearch",
+        "posted": "2026-07-28",
+        "freshness": "Posted 2d ago",
+        "locationStatus": "india_remote_verified",
+        "experience": "open level",
+        "roleMatch": "exact",
+        "applyWindowScore": 62,
+        "url": "https://wellfound.com/jobs/4475642-software-developer"
+      },
+      {
+        "lane": "Verified Backup",
+        "score": 100,
+        "title": "Software Engineer",
+        "company": "Aadyatech",
+        "location": "Remote India / Worldwide",
+        "source": "WellfoundVerifiedResearch",
+        "posted": "2026-07-27",
+        "freshness": "Posted 3d ago",
+        "locationStatus": "india_remote_verified",
+        "experience": "open level",
+        "roleMatch": "exact",
+        "applyWindowScore": 62,
+        "url": "https://wellfound.com/jobs/4490092-software-engineer-clone"
+      },
+      {
+        "lane": "Verified Backup",
+        "score": 100,
+        "title": "Full Stack Engineer - Spring Boot + React",
+        "company": "Matrix Requirements",
+        "location": "Remote India",
+        "source": "WellfoundVerifiedResearch",
+        "posted": "2026-07-30",
+        "freshness": "Posted 18h ago",
+        "locationStatus": "india_remote_verified",
+        "experience": "0-4 fit",
+        "roleMatch": "adjacent",
+        "applyWindowScore": 85,
+        "url": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react"
+      },
+      {
+        "lane": "Verified Backup",
+        "score": 100,
+        "title": "Full Stack Engineer",
+        "company": "Gravity AI",
+        "location": "Remote India / Bengaluru",
+        "source": "WellfoundVerifiedResearch",
+        "posted": "2026-07-30",
+        "freshness": "Posted 18h ago",
+        "locationStatus": "india_remote_verified",
+        "experience": "0-4 fit",
+        "roleMatch": "adjacent",
+        "applyWindowScore": 85,
+        "url": "https://wellfound.com/jobs/3991521-full-stack-engineer"
+      },
+      {
+        "lane": "Verified Backup",
+        "score": 100,
+        "title": "Full Stack Engineer Intern",
+        "company": "PNEUMA",
+        "location": "Remote India / Bangalore Urban",
+        "source": "WellfoundVerifiedResearch",
+        "posted": "2026-07-28",
+        "freshness": "Posted 2d ago",
+        "locationStatus": "india_remote_verified",
+        "experience": "0-4 fit",
+        "roleMatch": "adjacent",
+        "applyWindowScore": 67,
+        "url": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern"
+      },
+      {
+        "lane": "Verified Backup",
+        "score": 100,
+        "title": "Full Stack SDE",
+        "company": "CT Nova",
+        "location": "Remote India",
+        "source": "CutshortVerifiedIndia",
+        "posted": "2026-07-24",
+        "freshness": "Posted 6d ago",
+        "locationStatus": "india_remote_verified",
+        "experience": "0-4 fit",
+        "roleMatch": "adjacent",
+        "applyWindowScore": 67,
+        "url": "https://cutshort.io/job/Full-Stack-SDE-CT-Nova-jo9fow8g"
+      }
+    ],
+    "breakdown": {
+      "freshness": 0,
+      "stale": 0,
+      "location": 0,
+      "blocked": 0,
+      "role": 0,
+      "level": 0,
+      "stack": 0,
+      "lowScore": 0,
+      "alreadySent": 0,
+      "indiaVerified": 10,
+      "noRestrictionRemote": 0,
+      "globalIndiaEligible": 0,
+      "indiaHybrid": 0,
+      "indiaOnsite": 20
+    },
+    "totalQualified": 30,
+    "totalRejected": 0
+  },
+  "verifiedGrowth": {
+    "enabled": true,
+    "timedOut": false,
+    "error": "",
+    "returnedJobs": 30,
+    "bySource": {
+      "WellfoundVerifiedResearch": 8,
+      "AdzunaVerifiedIndia": 21,
+      "CutshortVerifiedIndia": 1
+    },
+    "note": "Verified board jobs are already filtered before this count: fresh, India/no-restriction remote, junior proof, and strong profile fit."
+  },
+  "repairQueue": {
+    "fetchFailuresCount": 0,
+    "fetchFailuresByAts": {},
+    "topFetchFailures": [],
+    "goodSourceNoProfile": []
+  },
+  "companyStats": [],
+  "snapshotIntegrity": {
+    "status": "valid_snapshot",
+    "reason": ""
+  }
+}

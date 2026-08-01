@@ -102,11 +102,12 @@ const CONFIG = {
 
   MAX_JOBS_PER_USER: 5,
   FIRST_RUN_JOBS_PER_USER: 5,
+  FIRST_RUN_MIN_JOBS_PER_USER: 3,
   FIRST_RUN_CACHE_SCAN_LIMIT: 8000,
   FIRST_RUN_CACHE_WINDOW_DAYS: 4,
   FIRST_RUN_CACHE_PAGE_SIZE: 1000,
   FETCH_TIMEOUT: 12000,
-  CRON_SCHEDULE: process.env.CRON_SCHEDULE || "30 8 * * *",
+  CRON_SCHEDULE: process.env.CRON_SCHEDULE || "0 8 * * *",
   CRON_TIMEZONE: process.env.CRON_TIMEZONE || "Asia/Kolkata",
   MAX_JOB_AGE_DAYS: 2,
   MAX_FIRST_SEEN_AGE_DAYS: 2,
@@ -1004,6 +1005,14 @@ function escapeHtml(value = "") {
     .replace(/"/g, "&quot;");
 }
 
+function getTelegramSourceLabel(job = {}) {
+  if (typeof recruiterEngine.getSourceTrustLabel === "function") {
+    return recruiterEngine.getSourceTrustLabel(job);
+  }
+
+  return recruiterEngine.isDirectAtsJob?.(job) ? "Direct ATS" : "Verified Source";
+}
+
 async function sendTelegram(chatId, message, extraPayload = {}) {
   const url = `https://api.telegram.org/bot${CONFIG.TELEGRAM_TOKEN}/sendMessage`;
   const response = await fetchWithTimeout(url, {
@@ -1038,6 +1047,7 @@ async function sendJob(user, job, score, details) {
     .join("\n");
   const matched = `Apply Window: ${applyWindow.label} (${applyWindow.score}/100)\n${applyWindowWhy || baseMatched}\n\nMatch details: ${baseMatched}`;
   const freshTime = job.first_seen || job.cached_at || job.posted;
+  const sourceLabel = getTelegramSourceLabel(job);
   const hoursAgo = freshTime
     ? Math.round((Date.now() - new Date(freshTime)) / (1000 * 60 * 60))
     : null;
@@ -1054,7 +1064,7 @@ async function sendJob(user, job, score, details) {
 📍 ${escapeHtml(job.location || "Remote")}
 💰 ${escapeHtml(salary)}
 🧠 ${escapeHtml(experience)}
-⭐ Opportunity: ${score} · via ${escapeHtml(job.source)}
+⭐ Opportunity: ${score} · ${escapeHtml(sourceLabel)}
 
 🎯 Why matched: ${escapeHtml(matched)}
 
@@ -1961,11 +1971,43 @@ function scoreFirstRunJobs(jobs, user, sentIds) {
   const queue = recruiterEngine.buildUserDecisionQueue(jobs, user, {
     applyTodayLimit: CONFIG.FIRST_RUN_JOBS_PER_USER,
     goodBackupLimit: CONFIG.FIRST_RUN_JOBS_PER_USER,
+    verifiedWebLimit: CONFIG.FIRST_RUN_JOBS_PER_USER,
     maxPerCompany: 1,
     excludeJobIds: sentIds,
+    freshnessWindow: "preview",
   });
 
-  return [...queue.applyToday, ...queue.goodBackup].slice(0, CONFIG.FIRST_RUN_JOBS_PER_USER);
+  return [
+    ...queue.applyToday,
+    ...queue.goodBackup,
+    ...(queue.verifiedWeb || []),
+  ]
+    .sort(compareFirstRunRemoteFirstItems)
+    .slice(0, CONFIG.FIRST_RUN_JOBS_PER_USER);
+}
+
+function compareFirstRunRemoteFirstItems(a, b) {
+  const locationDiff = (b.locationPriority || 0) - (a.locationPriority || 0);
+  if (locationDiff !== 0) return locationDiff;
+
+  const freshnessDiff = (b.freshness?.rank || 0) - (a.freshness?.rank || 0);
+  if (freshnessDiff !== 0) return freshnessDiff;
+
+  const aAge =
+    a.freshness?.posted_age_days === null || a.freshness?.posted_age_days === undefined
+      ? Number.POSITIVE_INFINITY
+      : a.freshness.posted_age_days;
+  const bAge =
+    b.freshness?.posted_age_days === null || b.freshness?.posted_age_days === undefined
+      ? Number.POSITIVE_INFINITY
+      : b.freshness.posted_age_days;
+  const ageDiff = aAge - bAge;
+  if (ageDiff !== 0) return ageDiff;
+
+  const directDiff = Number(b.directAts) - Number(a.directAts);
+  if (directDiff !== 0) return directDiff;
+
+  return (b.score || 0) - (a.score || 0);
 }
 
 async function runFirstJobsForUser(user, chatId) {
@@ -1995,7 +2037,7 @@ async function runFirstJobsForUser(user, chatId) {
 
   await sendTelegram(
     chatId,
-    `✅ Done! Sent ${sent} fresh direct-company match${sent === 1 ? "" : "es"}.\n\n` +
+    `✅ Done! Sent ${sent} fresh strong match${sent === 1 ? "" : "es"}.\n\n` +
       "Future alerts arrive only when a new job clears the strict queue.\n" +
       "Tap ✅ Applied or ⏭ Skip on each job to track your progress.",
   );

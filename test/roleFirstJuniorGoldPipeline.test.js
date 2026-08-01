@@ -3,9 +3,13 @@ const assert = require("node:assert/strict");
 
 const {
   buildJuniorProducerScorecard,
+  buildOfficialBacktraceQueue,
+  buildOfficialSearchQueries,
   buildSeedCandidatesFromResults,
   candidateMatchesKnownCompany,
   detectAtsCandidatesFromText,
+  extractOfficialDiscoveryUrls,
+  extractWellfoundCompanyPages,
   findKnownRadarCompanyForCandidate,
   hasHardJuniorProof,
   isRoleFirstJuniorLead,
@@ -21,6 +25,20 @@ test("role-first pipeline resolves exact Greenhouse role URLs to company boards"
     atsType: "greenhouse",
     atsSlug: "headoutlinkedin",
     evidence: "job-boards.greenhouse.io/headoutlinkedin",
+    source: "unit-test",
+  });
+});
+
+test("role-first pipeline resolves exact Rippling role URLs to company boards", () => {
+  const candidates = detectAtsCandidatesFromText(
+    "https://ats.rippling.com/oneorigin/jobs/417c0be7-f2d4-4655-8d82-6415bac6cadc",
+    "unit-test",
+  );
+
+  assert.deepEqual(candidates[0], {
+    atsType: "rippling",
+    atsSlug: "oneorigin",
+    evidence: "https://ats.rippling.com/oneorigin/jobs/417c0be7-f2d4-4655-8d82-6415bac6cadc",
     source: "unit-test",
   });
 });
@@ -71,6 +89,26 @@ test("role-first junior filter keeps exact junior software leads and rejects noi
       company: "Headout",
       location: "Bengaluru",
       url: "https://job-boards.greenhouse.io/headoutlinkedin/jobs/4696465006",
+    }),
+    true,
+  );
+
+  assert.equal(
+    isRoleFirstJuniorLead({
+      title: "Software Engineer Intern",
+      company: "Venwiz",
+      location: "Remote India",
+      url: "https://wellfound.com/jobs/4039710-software-engineer-intern",
+    }),
+    true,
+  );
+
+  assert.equal(
+    isRoleFirstJuniorLead({
+      title: "Full Stack Engineer Intern",
+      company: "PNEUMA",
+      location: "Remote India",
+      url: "https://wellfound.com/jobs/3324911-full-stack-engineer-intern",
     }),
     true,
   );
@@ -268,4 +306,66 @@ test("junior producer scorecard separates active producers and repair queues", (
   assert.equal(scorecard.activeJuniorProducers[0].company, "Visible Co");
   assert.equal(scorecard.classifierRepairQueue.length, 1);
   assert.equal(scorecard.classifierRepairQueue[0].company, "Repair Co");
+});
+
+test("official backtrace helpers extract company and official page clues", () => {
+  const html = `
+    <a href="/company/venwiz">Venwiz</a>
+    <a href="https://venwiz.com/careers">Careers</a>
+    <a href="https://wellfound.com/jobs/4039710-software-engineer-intern">Board job</a>
+    <a href="https://cdn.venwiz.com/site.css">Asset</a>
+  `;
+
+  assert.deepEqual(extractWellfoundCompanyPages(html, "https://wellfound.com/jobs/4039710"), [
+    "https://wellfound.com/company/venwiz/jobs",
+  ]);
+
+  assert.deepEqual(
+    extractOfficialDiscoveryUrls(html, "https://wellfound.com/jobs/4039710", {
+      company: "Venwiz",
+    }),
+    ["https://venwiz.com/careers"],
+  );
+});
+
+test("official backtrace queue keeps verified board winners out of promotion until ATS proof", () => {
+  const queue = buildOfficialBacktraceQueue([
+    {
+      decision: "reject_no_direct_ats_from_role_url",
+      lead: {
+        title: "Software Engineer Intern",
+        company: "Venwiz",
+        location: "Remote India / Worldwide / Bengaluru",
+        posted: "2026-07-24",
+        source: "WellfoundVerifiedResearch",
+        url: "https://wellfound.com/jobs/4039710-software-engineer-intern",
+        description: "No experience required internship building backend services and APIs.",
+      },
+      candidates: [],
+      companyPages: ["https://wellfound.com/company/venwiz/jobs"],
+      officialDiscoveryUrls: ["https://venwiz.com/careers"],
+    },
+    {
+      decision: "gold_role_producer",
+      lead: {
+        title: "SDE I",
+        company: "Direct Producer",
+        source: "productCompanyRadar-live",
+        url: "https://jobs.lever.co/direct/123",
+      },
+      best: {
+        decision: "gold_role_producer",
+      },
+    },
+  ]);
+
+  assert.equal(queue.length, 1);
+  assert.equal(queue[0].company, "Venwiz");
+  assert.equal(queue[0].nextAction, "inspect_discovered_official_url_for_supported_ats");
+  assert.equal(queue[0].reason, "board_or_backup_role_did_not_expose_supported_direct_ats");
+  assert.ok(queue[0].searchQueries.some((query) => query.includes('"Venwiz" careers')));
+  assert.deepEqual(buildOfficialSearchQueries({ company: "Venwiz", title: "Software Engineer Intern" }).slice(0, 2), [
+    '"Venwiz" careers "Software Engineer Intern"',
+    '"Venwiz" jobs "Software Engineer Intern"',
+  ]);
 });

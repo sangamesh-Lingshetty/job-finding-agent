@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-14T17:20:57.842Z",
+  "generatedAt": "2026-08-01T05:56:38.560Z",
   "source": "startup_priority",
   "offset": 0,
   "limit": 40,
@@ -61,6 +61,42 @@
     },
     {
       "company": {
+        "name": "TrickCV",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://wellfound.com/jobs/4144645-software-engineer",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-priority-radar",
+        "candidateSlug": "trickcv"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Cognitree",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://wellfound.com/jobs/3271820-software-engineer",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-priority-radar",
+        "candidateSlug": "cognitree"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
         "name": "Noora Health",
         "priority": 2,
         "atsType": "unknown",
@@ -103,6 +139,24 @@
         "remotePolicy": "india_only_until_verified",
         "seedSource": "startup-priority-radar",
         "candidateSlug": "multiplier"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Venwiz",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://wellfound.com/jobs/4039710-software-engineer-intern",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-priority-radar",
+        "candidateSlug": "venwiz"
       },
       "currentJobs": 0,
       "signals": [],
@@ -187,6 +241,42 @@
     },
     {
       "company": {
+        "name": "Bhumio",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://wellfound.com/company/bhumio/jobs",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-priority-radar",
+        "candidateSlug": "bhumio"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Aadyatech",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://wellfound.com/jobs/4490092-software-engineer-clone",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-priority-radar",
+        "candidateSlug": "aadyatech"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
         "name": "Clueso",
         "priority": 2,
         "atsType": "unknown",
@@ -241,37 +331,6 @@
     },
     {
       "company": {
-        "name": "Attentive.ai",
-        "priority": 2,
-        "atsType": "keka",
-        "atsSlug": "attentiveos.keka.com",
-        "careersUrl": "https://www.attentive.ai/careers",
-        "remoteIndiaConfidence": "unverified",
-        "registryStatus": "candidate",
-        "indiaHiring": "unverified",
-        "remotePolicy": "india_only_until_verified",
-        "seedSource": "startup-priority-radar",
-        "candidateSlug": "attentive-ai"
-      },
-      "currentJobs": 19,
-      "signals": [
-        {
-          "atsType": "keka",
-          "evidence": ".keka.com/careers"
-        }
-      ],
-      "candidates": [
-        {
-          "atsType": "keka",
-          "atsSlug": "attentiveos.keka.com|693c4b09-f58f-405d-a2c6-dee3227d1ea4|default",
-          "evidence": "https://attentiveos.keka.com/careers/api/embedjobs/js/693c4b09-f58f-405d-a2c6-dee3227d1ea4",
-          "works": true,
-          "jobs": 19
-        }
-      ]
-    },
-    {
-      "company": {
         "name": "Vercel",
         "priority": 2,
         "atsType": "greenhouse",
@@ -284,7 +343,7 @@
         "seedSource": "startup-priority-radar",
         "candidateSlug": "vercel"
       },
-      "currentJobs": 68,
+      "currentJobs": 0,
       "signals": [
         {
           "atsType": "greenhouse",
@@ -297,7 +356,7 @@
           "atsSlug": "vercel",
           "evidence": "current registry entry",
           "works": true,
-          "jobs": 68
+          "jobs": 81
         }
       ]
     },
@@ -346,7 +405,7 @@
         "seedSource": "startup-priority-radar",
         "candidateSlug": "jupiter"
       },
-      "currentJobs": 12,
+      "currentJobs": 13,
       "signals": [
         {
           "atsType": "keka",
@@ -359,14 +418,14 @@
           "atsSlug": "jupiter.keka.com|b5279857-cf81-4dde-a215-fc48957ee2b5|default",
           "evidence": "current registry entry",
           "works": true,
-          "jobs": 12
+          "jobs": 13
         },
         {
           "atsType": "keka",
           "atsSlug": "jupiter.keka.com|b5279857-cf81-4dde-a215-fc48957ee2b5|default",
           "evidence": "https://jupiter.keka.com/careers/api/embedjobs/js/b5279857-cf81-4dde-a215-fc48957ee2b5",
           "works": true,
-          "jobs": 12
+          "jobs": 13
         }
       ]
     },
@@ -384,29 +443,10 @@
         "seedSource": "startup-priority-radar",
         "candidateSlug": "locus"
       },
-      "currentJobs": 12,
-      "signals": [
-        {
-          "atsType": "freshteam",
-          "evidence": "freshteam.com/jobs"
-        }
-      ],
-      "candidates": [
-        {
-          "atsType": "freshteam",
-          "atsSlug": "locus",
-          "evidence": "current registry entry",
-          "works": true,
-          "jobs": 12
-        },
-        {
-          "atsType": "freshteam",
-          "atsSlug": "locus.freshteam.com",
-          "evidence": "https://locus.freshteam.com/jobs",
-          "works": true,
-          "jobs": 12
-        }
-      ]
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": [],
+      "error": "fetch failed"
     },
     {
       "company": {
@@ -452,6 +492,32 @@
     },
     {
       "company": {
+        "name": "Juniper Square",
+        "priority": 2,
+        "atsType": "ashby",
+        "atsSlug": "junipersquare",
+        "careersUrl": "https://www.junipersquare.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-priority-radar",
+        "candidateSlug": "juniper-square"
+      },
+      "currentJobs": 45,
+      "signals": [],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "junipersquare",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 45
+        }
+      ]
+    },
+    {
+      "company": {
         "name": "Open Financial Technologies",
         "priority": 2,
         "atsType": "keka",
@@ -490,44 +556,6 @@
     },
     {
       "company": {
-        "name": "Scrut Automation",
-        "priority": 2,
-        "atsType": "keka",
-        "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
-        "careersUrl": "https://www.scrut.io/careers",
-        "remoteIndiaConfidence": "unverified",
-        "registryStatus": "candidate",
-        "indiaHiring": "unverified",
-        "remotePolicy": "india_only_until_verified",
-        "seedSource": "startup-priority-radar",
-        "candidateSlug": "scrut-automation"
-      },
-      "currentJobs": 6,
-      "signals": [
-        {
-          "atsType": "keka",
-          "evidence": ".keka.com/careers"
-        }
-      ],
-      "candidates": [
-        {
-          "atsType": "keka",
-          "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
-          "evidence": "current registry entry",
-          "works": true,
-          "jobs": 6
-        },
-        {
-          "atsType": "keka",
-          "atsSlug": "scrut.keka.com",
-          "evidence": "https://scrut.keka.com/careers/",
-          "works": false,
-          "jobs": 0
-        }
-      ]
-    },
-    {
-      "company": {
         "name": "Sourcegraph",
         "priority": 2,
         "atsType": "greenhouse",
@@ -540,7 +568,7 @@
         "seedSource": "startup-priority-radar",
         "candidateSlug": "sourcegraph"
       },
-      "currentJobs": 10,
+      "currentJobs": 0,
       "signals": [
         {
           "atsType": "greenhouse",
@@ -553,131 +581,7 @@
           "atsSlug": "sourcegraph91",
           "evidence": "current registry entry",
           "works": true,
-          "jobs": 10
-        }
-      ]
-    },
-    {
-      "company": {
-        "name": "Apna",
-        "priority": 2,
-        "atsType": "workable",
-        "atsSlug": "apna",
-        "careersUrl": "https://apna.co/careers",
-        "remoteIndiaConfidence": "unverified",
-        "registryStatus": "candidate",
-        "indiaHiring": "unverified",
-        "remotePolicy": "india_only_until_verified",
-        "seedSource": "startup-priority-radar",
-        "candidateSlug": "apna"
-      },
-      "currentJobs": 3,
-      "signals": [
-        {
-          "atsType": "workable",
-          "evidence": "workable.com"
-        }
-      ],
-      "candidates": [
-        {
-          "atsType": "workable",
-          "atsSlug": "apna",
-          "evidence": "current registry entry",
-          "works": true,
-          "jobs": 10
-        }
-      ]
-    },
-    {
-      "company": {
-        "name": "Oyster",
-        "priority": 2,
-        "atsType": "ashby",
-        "atsSlug": "oyster",
-        "careersUrl": "https://www.oysterhr.com/careers",
-        "remoteIndiaConfidence": "unverified",
-        "registryStatus": "candidate",
-        "indiaHiring": "unverified",
-        "remotePolicy": "india_only_until_verified",
-        "seedSource": "startup-priority-radar",
-        "candidateSlug": "oyster"
-      },
-      "currentJobs": 10,
-      "signals": [
-        {
-          "atsType": "ashby",
-          "evidence": "ashbyhq.com"
-        }
-      ],
-      "candidates": [
-        {
-          "atsType": "ashby",
-          "atsSlug": "oyster",
-          "evidence": "current registry entry",
-          "works": true,
-          "jobs": 10
-        }
-      ]
-    },
-    {
-      "company": {
-        "name": "Supabase",
-        "priority": 2,
-        "atsType": "ashby",
-        "atsSlug": "supabase",
-        "careersUrl": "https://supabase.com/careers",
-        "remoteIndiaConfidence": "unverified",
-        "registryStatus": "candidate",
-        "indiaHiring": "unverified",
-        "remotePolicy": "india_only_until_verified",
-        "seedSource": "startup-priority-radar",
-        "candidateSlug": "supabase"
-      },
-      "currentJobs": 50,
-      "signals": [
-        {
-          "atsType": "ashby",
-          "evidence": "ashbyhq.com"
-        }
-      ],
-      "candidates": [
-        {
-          "atsType": "ashby",
-          "atsSlug": "supabase",
-          "evidence": "current registry entry",
-          "works": true,
-          "jobs": 50
-        }
-      ]
-    },
-    {
-      "company": {
-        "name": "Pinecone",
-        "priority": 2,
-        "atsType": "ashby",
-        "atsSlug": "pinecone",
-        "careersUrl": "https://www.pinecone.io/careers/",
-        "remoteIndiaConfidence": "unverified",
-        "registryStatus": "candidate",
-        "indiaHiring": "unverified",
-        "remotePolicy": "india_only_until_verified",
-        "seedSource": "startup-priority-radar",
-        "candidateSlug": "pinecone"
-      },
-      "currentJobs": 3,
-      "signals": [
-        {
-          "atsType": "ashby",
-          "evidence": "ashbyhq.com"
-        }
-      ],
-      "candidates": [
-        {
-          "atsType": "ashby",
-          "atsSlug": "pinecone",
-          "evidence": "current registry entry",
-          "works": true,
-          "jobs": 3
+          "jobs": 7
         }
       ]
     }

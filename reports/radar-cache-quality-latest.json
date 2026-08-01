@@ -1,0 +1,675 @@
+{
+  "generatedAt": "2026-07-28T15:01:52.172Z",
+  "mode": "cache_quality_read",
+  "productRadar": {
+    "name": "ProductCompanyRadar",
+    "total": 1725,
+    "active": 283,
+    "fresh": 282,
+    "strictIndiaFresh": 281,
+    "roleMix": [
+      {
+        "name": "sales",
+        "count": 411
+      },
+      {
+        "name": "unknown",
+        "count": 226
+      },
+      {
+        "name": "software",
+        "count": 209
+      },
+      {
+        "name": "marketing",
+        "count": 131
+      },
+      {
+        "name": "management",
+        "count": 105
+      },
+      {
+        "name": "devops",
+        "count": 101
+      },
+      {
+        "name": "mobile",
+        "count": 88
+      },
+      {
+        "name": "product",
+        "count": 83
+      }
+    ],
+    "companyMix": [
+      {
+        "name": "Paytm",
+        "count": 200
+      },
+      {
+        "name": "Okta",
+        "count": 132
+      },
+      {
+        "name": "Zscaler",
+        "count": 101
+      },
+      {
+        "name": "Stripe",
+        "count": 90
+      },
+      {
+        "name": "Canonical",
+        "count": 78
+      },
+      {
+        "name": "Sarvam AI",
+        "count": 70
+      },
+      {
+        "name": "MongoDB",
+        "count": 53
+      },
+      {
+        "name": "Five9",
+        "count": 48
+      }
+    ],
+    "software04": {
+      "qualified": 19,
+      "visible": 9,
+      "applyToday": 0,
+      "goodBackup": 4,
+      "exploreOlder": 5,
+      "rejectionReasons": {
+        "role": 225,
+        "level": 34,
+        "blocked": 3,
+        "location": 1,
+        "stale": 1,
+        "inactive": 1442
+      },
+      "topCompanies": [
+        {
+          "name": "Light & Wonder",
+          "count": 3
+        },
+        {
+          "name": "Ecolab",
+          "count": 2
+        },
+        {
+          "name": "Stripe",
+          "count": 2
+        },
+        {
+          "name": "Vertiv Group",
+          "count": 2
+        },
+        {
+          "name": "CrowdStrike",
+          "count": 1
+        },
+        {
+          "name": "Headout",
+          "count": 1
+        }
+      ],
+      "samples": [
+        {
+          "title": "Software Engineer, Intern",
+          "company": "Stripe",
+          "location": "Bengaluru",
+          "role": "software",
+          "posted": "2026-07-10",
+          "url": "https://stripe.com/jobs/search?gh_jid=8031833"
+        },
+        {
+          "title": "Associate Engineer Software",
+          "company": "Vertiv Group",
+          "location": "Pune, India",
+          "role": "software",
+          "posted": "2026-07-11",
+          "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
+        },
+        {
+          "title": "Software Engineer, Data Privacy Technologies",
+          "company": "Stripe",
+          "location": "N/A",
+          "role": "software",
+          "posted": "2026-07-20",
+          "url": "https://stripe.com/jobs/search?gh_jid=8070260"
+        },
+        {
+          "title": "SDE I",
+          "company": "Hevo Data",
+          "location": "Bangalore, India",
+          "role": "software",
+          "posted": "2026-07-27",
+          "url": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a"
+        },
+        {
+          "title": "Software Engineer, Apps",
+          "company": "Headout",
+          "location": "Bengaluru",
+          "role": "software",
+          "posted": "2026-07-13",
+          "url": "https://job-boards.greenhouse.io/headoutlinkedin/jobs/4696465006"
+        },
+        {
+          "title": "Software Engineer - Hypervisor",
+          "company": "Rubrik",
+          "location": "Bangalore",
+          "role": "software",
+          "posted": "2026-07-14",
+          "url": "https://www.rubrik.com/company/careers/departments/job.8050714?gh_jid=8050714"
+        },
+        {
+          "title": "Software Engineer",
+          "company": "Postman",
+          "location": "Bengaluru, Karnataka, India",
+          "role": "software",
+          "posted": "2026-07-28",
+          "url": "https://job-boards.greenhouse.io/postman/jobs/7818501003"
+        },
+        {
+          "title": "SDE II - Backend",
+          "company": "Netomi",
+          "location": "Remote - India",
+          "role": "backend",
+          "posted": "2026-07-27",
+          "url": "https://jobs.lever.co/netomi/08a9d080-2aa7-47e1-9973-88801525a3f7"
+        }
+      ]
+    },
+    "senior": {
+      "qualified": 30,
+      "visible": 14,
+      "applyToday": 0,
+      "goodBackup": 9,
+      "exploreOlder": 5,
+      "rejectionReasons": {
+        "role": 209,
+        "blocked": 3,
+        "level": 39,
+        "location": 1,
+        "stale": 1,
+        "inactive": 1442
+      },
+      "topCompanies": [
+        {
+          "name": "GitLab",
+          "count": 4
+        },
+        {
+          "name": "Glance",
+          "count": 3
+        },
+        {
+          "name": "Maersk",
+          "count": 3
+        },
+        {
+          "name": "NielsenIQ",
+          "count": 3
+        },
+        {
+          "name": "Okta",
+          "count": 3
+        },
+        {
+          "name": "AlphaSense",
+          "count": 2
+        }
+      ],
+      "samples": [
+        {
+          "title": "Fullstack Staff Software Engineer - PAM",
+          "company": "Okta",
+          "location": "Bengaluru, India",
+          "role": "fullstack",
+          "posted": "2026-07-14",
+          "url": "https://www.okta.com/company/careers/opportunity/8064490?gh_jid=8064490"
+        },
+        {
+          "title": "Staff Software Engineer, QE",
+          "company": "AlphaSense",
+          "location": "Remote - India",
+          "role": "software",
+          "posted": "2026-07-22",
+          "url": "https://job-boards.greenhouse.io/alphasense/jobs/8644283002"
+        },
+        {
+          "title": "Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization)",
+          "company": "GitLab",
+          "location": "Remote, Bangalore",
+          "role": "backend",
+          "posted": "2026-07-23",
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615319002"
+        },
+        {
+          "title": "Senior Software Engineer - Frontend",
+          "company": "SigNoz",
+          "location": "India, Remote",
+          "role": "frontend",
+          "posted": "2026-07-21",
+          "url": "https://jobs.ashbyhq.com/SigNoz/bb540719-7344-4e98-88b9-92446d58f437"
+        },
+        {
+          "title": "Principal Software Engineer",
+          "company": "NielsenIQ",
+          "location": "Chennai, TN, in",
+          "role": "software",
+          "posted": "2026-07-27",
+          "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000140074166-principal-software-engineer"
+        },
+        {
+          "title": "Senior Associate Front-End Engineer",
+          "company": "Light & Wonder",
+          "location": "Pune, India",
+          "role": "frontend",
+          "posted": "Posted Today",
+          "url": "https://lnw.wd5.myworkdayjobs.com/LightWonderExternalCareers/job/Pune-India/Associate-Front-End-Software-Engineer_R322351"
+        },
+        {
+          "title": "Senior Associate Front-End Engineer",
+          "company": "Light & Wonder",
+          "location": "Pune, India",
+          "role": "frontend",
+          "posted": "Posted Today",
+          "url": "https://lnw.wd5.myworkdayjobs.com/LightWonderExternalCareers/job/Pune-India/Associate-Front-end-Software-Engineer_R322354"
+        },
+        {
+          "title": "Fullstack Staff Software Engineer - PAM",
+          "company": "Okta",
+          "location": "Bengaluru, India",
+          "role": "fullstack",
+          "posted": "2026-07-22",
+          "url": "https://www.okta.com/company/careers/opportunity/8077108?gh_jid=8077108"
+        }
+      ]
+    },
+    "noUsefulProfileFresh": 233,
+    "noisyFreshCompanies": [
+      {
+        "name": "Paytm",
+        "count": 39
+      },
+      {
+        "name": "NielsenIQ",
+        "count": 17
+      },
+      {
+        "name": "Vertiv Group",
+        "count": 15
+      },
+      {
+        "name": "GoKwik",
+        "count": 14
+      },
+      {
+        "name": "BrowserStack",
+        "count": 13
+      },
+      {
+        "name": "Skylo",
+        "count": 13
+      },
+      {
+        "name": "CrowdStrike",
+        "count": 8
+      },
+      {
+        "name": "GitLab",
+        "count": 8
+      }
+    ],
+    "noisyFreshRoles": [
+      {
+        "name": "sales",
+        "count": 82
+      },
+      {
+        "name": "devops",
+        "count": 20
+      },
+      {
+        "name": "mobile",
+        "count": 20
+      },
+      {
+        "name": "software",
+        "count": 17
+      },
+      {
+        "name": "marketing",
+        "count": 16
+      },
+      {
+        "name": "management",
+        "count": 15
+      },
+      {
+        "name": "unknown",
+        "count": 14
+      },
+      {
+        "name": "finance",
+        "count": 8
+      }
+    ]
+  },
+  "startupRadar": {
+    "name": "Startup Radar",
+    "total": 429,
+    "active": 87,
+    "fresh": 87,
+    "strictIndiaFresh": 87,
+    "roleMix": [
+      {
+        "name": "sales",
+        "count": 119
+      },
+      {
+        "name": "marketing",
+        "count": 57
+      },
+      {
+        "name": "software",
+        "count": 39
+      },
+      {
+        "name": "mobile",
+        "count": 35
+      },
+      {
+        "name": "backend",
+        "count": 22
+      },
+      {
+        "name": "management",
+        "count": 22
+      },
+      {
+        "name": "unknown",
+        "count": 22
+      },
+      {
+        "name": "fullstack",
+        "count": 21
+      }
+    ],
+    "companyMix": [
+      {
+        "name": "Sarvam AI",
+        "count": 70
+      },
+      {
+        "name": "Hevo Data",
+        "count": 35
+      },
+      {
+        "name": "Signzy",
+        "count": 35
+      },
+      {
+        "name": "Skylo",
+        "count": 33
+      },
+      {
+        "name": "GoKwik",
+        "count": 31
+      },
+      {
+        "name": "BrowserStack",
+        "count": 29
+      },
+      {
+        "name": "Glance",
+        "count": 29
+      },
+      {
+        "name": "Netomi",
+        "count": 22
+      }
+    ],
+    "software04": {
+      "qualified": 6,
+      "visible": 4,
+      "applyToday": 0,
+      "goodBackup": 2,
+      "exploreOlder": 2,
+      "rejectionReasons": {
+        "role": 75,
+        "level": 6,
+        "inactive": 342
+      },
+      "topCompanies": [
+        {
+          "name": "Headout",
+          "count": 1
+        },
+        {
+          "name": "Hevo Data",
+          "count": 1
+        },
+        {
+          "name": "Netomi",
+          "count": 1
+        },
+        {
+          "name": "Notion",
+          "count": 1
+        },
+        {
+          "name": "Ontic",
+          "count": 1
+        },
+        {
+          "name": "Scrut Automation",
+          "count": 1
+        }
+      ],
+      "samples": [
+        {
+          "title": "SDE I",
+          "company": "Hevo Data",
+          "location": "Bangalore, India",
+          "role": "software",
+          "posted": "2026-07-27",
+          "url": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a"
+        },
+        {
+          "title": "Software Engineer, Apps",
+          "company": "Headout",
+          "location": "Bengaluru",
+          "role": "software",
+          "posted": "2026-07-13",
+          "url": "https://job-boards.greenhouse.io/headoutlinkedin/jobs/4696465006"
+        },
+        {
+          "title": "SDE II - Backend",
+          "company": "Netomi",
+          "location": "Remote - India",
+          "role": "backend",
+          "posted": "2026-07-27",
+          "url": "https://jobs.lever.co/netomi/08a9d080-2aa7-47e1-9973-88801525a3f7"
+        },
+        {
+          "title": "Software Engineering Intern",
+          "company": "Scrut Automation",
+          "location": "India, DL, India",
+          "role": "software",
+          "posted": "2026-07-17",
+          "url": "https://scrut.keka.com/careers/jobdetails/151702"
+        },
+        {
+          "title": "Software Engineer",
+          "company": "Ontic",
+          "location": "Noida / Pune, OnSite",
+          "role": "software",
+          "posted": "2026-07-13",
+          "url": "https://jobs.ashbyhq.com/Ontic/0426253f-e03c-4d57-be4c-ea02fdab7097"
+        },
+        {
+          "title": "Software Engineer, Infrastructure",
+          "company": "Notion",
+          "location": "Hyderabad, India, Hybrid",
+          "role": "software",
+          "posted": "2026-07-20",
+          "url": "https://jobs.ashbyhq.com/notion/42f18ccd-c4c8-4a85-8c1f-de12c575fe87"
+        }
+      ]
+    },
+    "senior": {
+      "qualified": 6,
+      "visible": 4,
+      "applyToday": 0,
+      "goodBackup": 1,
+      "exploreOlder": 3,
+      "rejectionReasons": {
+        "role": 72,
+        "level": 9,
+        "inactive": 342
+      },
+      "topCompanies": [
+        {
+          "name": "Glance",
+          "count": 3
+        },
+        {
+          "name": "Netomi",
+          "count": 1
+        },
+        {
+          "name": "Ontic",
+          "count": 1
+        },
+        {
+          "name": "SigNoz",
+          "count": 1
+        }
+      ],
+      "samples": [
+        {
+          "title": "Senior Software Engineer - Frontend",
+          "company": "SigNoz",
+          "location": "India, Remote",
+          "role": "frontend",
+          "posted": "2026-07-21",
+          "url": "https://jobs.ashbyhq.com/SigNoz/bb540719-7344-4e98-88b9-92446d58f437"
+        },
+        {
+          "title": "Senior Software Engineer - UI",
+          "company": "Ontic",
+          "location": "Noida, India",
+          "role": "software",
+          "posted": "2026-07-15",
+          "url": "https://jobs.ashbyhq.com/Ontic/800142fe-93e2-42fd-9af4-0084ea813a41"
+        },
+        {
+          "title": "SDE III - Backend Commerce",
+          "company": "Glance",
+          "location": "Bangalore",
+          "role": "backend",
+          "posted": "2026-07-18",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/7657117"
+        },
+        {
+          "title": "Software Architect",
+          "company": "Netomi",
+          "location": "Remote - India",
+          "role": "backend",
+          "posted": "2026-07-16",
+          "url": "https://jobs.lever.co/netomi/c48f606c-74ad-45fb-9973-e748e1cafb71"
+        },
+        {
+          "title": "SDE III - Data Engineering",
+          "company": "Glance",
+          "location": "Bangalore",
+          "role": "software",
+          "posted": "2026-07-27",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/8054888"
+        },
+        {
+          "title": "SDE III - Data Engineering",
+          "company": "Glance",
+          "location": "Bangalore",
+          "role": "software",
+          "posted": "2026-07-18",
+          "url": "https://job-boards.greenhouse.io/glance/jobs/8054886"
+        }
+      ]
+    },
+    "noUsefulProfileFresh": 75,
+    "noisyFreshCompanies": [
+      {
+        "name": "GoKwik",
+        "count": 14
+      },
+      {
+        "name": "BrowserStack",
+        "count": 13
+      },
+      {
+        "name": "Skylo",
+        "count": 13
+      },
+      {
+        "name": "WebEngage",
+        "count": 8
+      },
+      {
+        "name": "Signzy",
+        "count": 5
+      },
+      {
+        "name": "Loop Health",
+        "count": 4
+      },
+      {
+        "name": "Netomi",
+        "count": 3
+      },
+      {
+        "name": "Teachmint",
+        "count": 3
+      }
+    ],
+    "noisyFreshRoles": [
+      {
+        "name": "sales",
+        "count": 33
+      },
+      {
+        "name": "marketing",
+        "count": 8
+      },
+      {
+        "name": "mobile",
+        "count": 8
+      },
+      {
+        "name": "unknown",
+        "count": 6
+      },
+      {
+        "name": "devops",
+        "count": 3
+      },
+      {
+        "name": "management",
+        "count": 3
+      },
+      {
+        "name": "qa",
+        "count": 3
+      },
+      {
+        "name": "software",
+        "count": 3
+      }
+    ]
+  },
+  "nextMove": "Promote and repair companies by visible Software 0-4/Senior qualified jobs, not by raw cached rows."
+}

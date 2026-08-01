@@ -1,0 +1,141 @@
+{
+  "date": "2026-07-30",
+  "generatedAt": "2026-07-30T18:56:56.628Z",
+  "targetUser": {
+    "id": "daily-quality-software-0-4",
+    "job_role": "Software Engineer",
+    "keywords": "software engineer, associate software engineer, sde 1, backend, frontend, full stack, java, python, javascript, react, node",
+    "location": "India / Remote",
+    "experience_level": "0-4 years"
+  },
+  "config": {
+    "companyLimit": 1,
+    "companyOffset": 0,
+    "concurrency": 6,
+    "companyTimeoutMs": 20000,
+    "slowAtsCompanyTimeoutMs": 30000,
+    "includeVerifiedGrowth": false,
+    "verifiedGrowthTimeoutMs": 60000
+  },
+  "registry": {
+    "totalCompanies": 161,
+    "approvedFetchableCompanies": 67,
+    "companiesScanned": 1,
+    "fetchErrorsOrTimeouts": 0,
+    "gapTo500": 433,
+    "atsMix": {
+      "greenhouse": 30,
+      "workday": 6,
+      "smartrecruiters": 1,
+      "ashby": 11,
+      "lever": 8,
+      "oracle_cloud": 2,
+      "keka": 8,
+      "official_jsonld": 1
+    }
+  },
+  "gates": {
+    "scanned": 13,
+    "radarCandidateJobs": 8,
+    "indiaPassed": 11,
+    "freshnessPassed": 7,
+    "indiaFreshnessPassed": 7,
+    "zeroToFourPassed": 0,
+    "rejectedSeniorNoisy": 7,
+    "lowScoreRejected": 0,
+    "rejectionBreakdown": {
+      "role": 7
+    },
+    "byLocationStatus": {
+      "india_remote_verified": 11,
+      "india_rejected": 2
+    },
+    "byRole": {
+      "sales": 6,
+      "unknown": 5,
+      "software": 1,
+      "marketing": 1
+    },
+    "byLevel": {
+      "unknown": 9,
+      "lead": 4
+    }
+  },
+  "finalPreview": {
+    "count": 0,
+    "primaryFreshCount": 0,
+    "olderBackupCount": 0,
+    "laneCounts": {
+      "applyToday": 0,
+      "strongMatch": 0,
+      "exploreOlder": 0,
+      "verifiedBackup": 0
+    },
+    "applyToday": [],
+    "strongMatch": [],
+    "exploreOlder": [],
+    "verifiedBackup": [],
+    "breakdown": {
+      "freshness": 6,
+      "stale": 6,
+      "location": 0,
+      "blocked": 0,
+      "role": 7,
+      "level": 0,
+      "stack": 0,
+      "lowScore": 0,
+      "alreadySent": 0,
+      "indiaVerified": 7,
+      "noRestrictionRemote": 0,
+      "globalIndiaEligible": 0,
+      "indiaHybrid": 0,
+      "indiaOnsite": 0
+    },
+    "totalQualified": 0,
+    "totalRejected": 13
+  },
+  "verifiedGrowth": {
+    "enabled": false,
+    "timedOut": false,
+    "error": "",
+    "returnedJobs": 0,
+    "bySource": {},
+    "note": "Verified board jobs are already filtered before this count: fresh, India/no-restriction remote, junior proof, and strong profile fit."
+  },
+  "repairQueue": {
+    "fetchFailuresCount": 0,
+    "fetchFailuresByAts": {},
+    "topFetchFailures": [],
+    "goodSourceNoProfile": [
+      {
+        "company": "BrowserStack",
+        "atsType": "workday",
+        "decision": "india_fresh_but_rejected",
+        "directJobs": 13,
+        "indiaFreshnessPassed": 7,
+        "seniorNoisyRejected": 7
+      }
+    ]
+  },
+  "companyStats": [
+    {
+      "company": "BrowserStack",
+      "atsType": "workday",
+      "registryStatus": "keep_watch",
+      "directJobs": 13,
+      "radarCandidateJobs": 8,
+      "indiaPassed": 11,
+      "freshnessPassed": 7,
+      "indiaFreshnessPassed": 7,
+      "profilePassed": 0,
+      "seniorNoisyRejected": 7,
+      "lowScoreRejected": 0,
+      "decision": "india_fresh_but_rejected",
+      "error": ""
+    }
+  ],
+  "snapshotIntegrity": {
+    "status": "valid_snapshot",
+    "reason": ""
+  }
+}

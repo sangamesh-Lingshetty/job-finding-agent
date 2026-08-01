@@ -218,7 +218,7 @@ function summarizeQueue(queue) {
         PRODUCT_SHORTLIST_TOTAL_JOB_LIMIT - applyToday.length - goodBackup.length - exploreOlder.length,
       ),
     )
-    .map((item) => formatQueueItem(item, "Verified Junior Backup"));
+    .map((item) => formatQueueItem(item, "Verified Source"));
 
   return {
     totalScanned: queue.totalScanned,
@@ -304,7 +304,7 @@ function buildMarkdown(report) {
     `- Direct product jobs fetched: ${report.summary.directProductJobs}`,
     `- Strict India direct jobs: ${report.summary.strictIndiaDirectJobs}`,
     `- Direct preview-qualified jobs: ${report.summary.directPreviewQualified}`,
-    `- Verified junior backup jobs fetched: ${report.summary.verifiedWebJobs}`,
+    `- Verified source jobs fetched: ${report.summary.verifiedWebJobs}`,
     `- Total visible shortlist jobs: ${report.summary.visibleJobs}`,
     "",
   ];
@@ -313,7 +313,7 @@ function buildMarkdown(report) {
     ["Apply Today", report.shortlist.applyToday],
     ["Good Backup", report.shortlist.goodBackup],
     ["Explore Older", report.shortlist.exploreOlder],
-    ["Verified Junior Backup", report.shortlist.verifiedWeb],
+    ["Verified Source", report.shortlist.verifiedWeb],
   ];
 
   for (const [title, jobs] of sections) {
@@ -376,7 +376,7 @@ function buildMarkdown(report) {
   lines.push(
     "## Rule",
     "",
-    "Direct ProductCompanyRadar jobs remain the premium list. Verified Junior Backup jobs are strict 14-day researched junior leads; they stay in a separate lane until direct ATS proof promotes the company.",
+    "Direct ProductCompanyRadar jobs remain the premium list. Verified Source jobs are strict 14-day researched junior leads; they stay in a separate lane until direct ATS proof promotes the company.",
     "",
   );
 
@@ -421,7 +421,7 @@ async function main() {
   const report = {
     generatedAt: new Date().toISOString(),
     purpose:
-      "Live best-jobs product shortlist for the 0-4 India Software Engineer lane. Uses approved ProductCompanyRadar first and fills remaining slots with strict 14-day Verified Junior Backup.",
+      "Live best-jobs product shortlist for the 0-4 India Software Engineer lane. Uses approved ProductCompanyRadar first and fills remaining slots with strict 14-day Verified Source jobs.",
     targetUser: TARGET_USER,
     summary: {
       productCompaniesChecked: product.companies.length,

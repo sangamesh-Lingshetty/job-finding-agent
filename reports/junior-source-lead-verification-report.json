@@ -1,172 +1,89 @@
 {
-  "generatedAt": "2026-07-21T18:43:47.064Z",
+  "generatedAt": "2026-07-28T16:19:37.105Z",
   "partial": false,
   "purpose": "Verify API-discovered junior company leads through direct careers/ATS proof. Do not promote automatically.",
-  "inputPath": "reports\\junior-source-discovery-leads.json",
+  "inputPath": "D:\\job hunting agent\\reports\\junior-source-discovery-leads.json",
   "offset": 0,
-  "limit": 30,
+  "limit": 15,
   "sampleLinkLimit": 4,
   "minScore": 70,
   "allowAtsSlugGuesses": false,
   "promotionRule": "Only keep_watch candidates with verified direct source + strict India jobs + fresh 0-4/open/core/senior lane proof should be manually promoted.",
   "summary": {
-    "reject_no_verified_direct_source": 30
+    "reject_no_verified_direct_source": 15
   },
   "results": [
     {
-      "company": "GE HealthCare",
-      "leadScore": 851,
-      "leadFreshJobs": 9,
-      "leadJuniorJobs": 11,
+      "company": "Hill international",
+      "leadScore": 907,
+      "leadFreshJobs": 10,
+      "leadJuniorJobs": 10,
       "leadSources": [
         "AdzunaIndia"
       ],
       "leadSampleTitles": [
-        "Graduate Engineer Trainee",
-        "Graduate Engineer Trainee",
-        "Graduate Engineer Trainee",
-        "Graduate Trainee Engineer",
-        "Graduate Engineer Trainee",
-        "Graduate Trainee Engineer"
+        "Graduate Engineering Trainee - Civil",
+        "Graduate Engineering Trainee - MEP",
+        "Graduate Engineering Trainee - MEP",
+        "Graduate Engineering Trainee - Civil",
+        "Graduate Engineering Trainee - MEP",
+        "Graduate Engineering Trainee - Civil"
       ],
       "evidenceLinks": [
         {
-          "title": "Graduate Engineer Trainee",
+          "title": "Graduate Engineering Trainee - Civil",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5806533490?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5806533490?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5814522445?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5814522445?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
-          "title": "Graduate Engineer Trainee",
+          "title": "Graduate Engineering Trainee - Civil",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5806533490?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM2OSwiY2kiOiJ2ckVTLVRPRjhSR3AzLWNHNWp2M0l3IiwiZXhwIjoxNzg1MjY0MTY5LCJ0cyI6ImVjYzJmMWYzIn0.lQGBKievkIvTWF7DWIQlCaUZ8hDzS-5gE8kRqcLV-B4&from_adp=1&v=13E31DE5F4B39E3C638FFB9A7F93D42B9B7911B2&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5806533490?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM2OSwiY2kiOiJ2ckVTLVRPRjhSR3AzLWNHNWp2M0l3IiwiZXhwIjoxNzg1MjY0MTY5LCJ0cyI6ImVjYzJmMWYzIn0.lQGBKievkIvTWF7DWIQlCaUZ8hDzS-5gE8kRqcLV-B4&from_adp=1&v=13E31DE5F4B39E3C638FFB9A7F93D42B9B7911B2&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5814522445?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6IkF2VHZCYUNLOFJHVWY4cEhhS3U4SUEiLCJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJleHAiOjE3ODU4NjAzMzIsImlhdCI6MTc4NTI1NTUzMn0.YQ2u62Czh5jtAECNw5e4TGh-TsS-wTUbWbupimNexFI&from_adp=1&v=9872DB3AAFF950497D077BBF65BA6673CEDE5F72&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5814522445?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6IkF2VHZCYUNLOFJHVWY4cEhhS3U4SUEiLCJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJleHAiOjE3ODU4NjAzMzIsImlhdCI6MTc4NTI1NTUzMn0.YQ2u62Czh5jtAECNw5e4TGh-TsS-wTUbWbupimNexFI&from_adp=1&v=9872DB3AAFF950497D077BBF65BA6673CEDE5F72&se=",
           "status": 403
         },
         {
-          "title": "Graduate Engineer Trainee",
+          "title": "Graduate Engineering Trainee - MEP",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5802317530?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5802317530?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5814498183?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5814498183?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
-          "title": "Graduate Engineer Trainee",
+          "title": "Graduate Engineering Trainee - MEP",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5802317530?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQ2NTkzNzAsInR0IjoiYXBpIiwiZXhwIjoxNzg1MjY0MTcwLCJjaSI6IjZEYWEtVE9GOFJHOU1aZlNXZmpyS3ciLCJ0cyI6ImVjYzJmMWYzIn0.dqCdXI-Age-kdZmrnH64R51Koa2K3yjy7s01RzfwznI&from_adp=1&v=E1E07F67D96959035065C668DEB2E4700DF52BC5&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5802317530?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQ2NTkzNzAsInR0IjoiYXBpIiwiZXhwIjoxNzg1MjY0MTcwLCJjaSI6IjZEYWEtVE9GOFJHOU1aZlNXZmpyS3ciLCJ0cyI6ImVjYzJmMWYzIn0.dqCdXI-Age-kdZmrnH64R51Koa2K3yjy7s01RzfwznI&from_adp=1&v=E1E07F67D96959035065C668DEB2E4700DF52BC5&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5814498183?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1MzMsImV4cCI6MTc4NTg2MDMzMywidHMiOiJlY2MyZjFmMyIsImNpIjoiN0ZsM0JxQ0s4UkdiNTU2d2E3R1FJdyIsInR0IjoiYXBpIn0.xGsbNoDD5op-dAw-GmI2qfFiYPMW3GXNG31yBPm2a4M&from_adp=1&v=4C8D50410E93B0C73AA980FC4A414AED9A558201&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5814498183?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1MzMsImV4cCI6MTc4NTg2MDMzMywidHMiOiJlY2MyZjFmMyIsImNpIjoiN0ZsM0JxQ0s4UkdiNTU2d2E3R1FJdyIsInR0IjoiYXBpIn0.xGsbNoDD5op-dAw-GmI2qfFiYPMW3GXNG31yBPm2a4M&from_adp=1&v=4C8D50410E93B0C73AA980FC4A414AED9A558201&se=",
           "status": 403
         },
         {
-          "title": "Graduate Engineer Trainee",
+          "title": "Graduate Engineering Trainee - MEP",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5802317546?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5802317546?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5814457633?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5814457633?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
-          "title": "Graduate Engineer Trainee",
+          "title": "Graduate Engineering Trainee - MEP",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5802317546?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQ2NTkzNzEsInR0IjoiYXBpIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDE3MSwiY2kiOiJZazBPLWpPRjhSR0VNTS0xdXV6TlZBIn0.UMy7uNzw_CzcfKt7R9Wdx02AyuBuIcfcXfqLnt623V0&from_adp=1&v=505F702019483AFA7AC9E2AC3BC2423EC3C2F748&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5802317546?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQ2NTkzNzEsInR0IjoiYXBpIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDE3MSwiY2kiOiJZazBPLWpPRjhSR0VNTS0xdXV6TlZBIn0.UMy7uNzw_CzcfKt7R9Wdx02AyuBuIcfcXfqLnt623V0&from_adp=1&v=505F702019483AFA7AC9E2AC3BC2423EC3C2F748&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5814457633?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6Im5sUGFCcUNLOFJHaDRNb2o0eHRjOXciLCJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODU4NjAzMzQsImlhdCI6MTc4NTI1NTUzNH0.RuWNnZzmOLM5b3efOFKNTKteR3AFOMla0ZJ9tHSCtPY&from_adp=1&v=E6E15B56DCDA2A2DF8791AE7130A9182E4AE016F&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5814457633?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6Im5sUGFCcUNLOFJHaDRNb2o0eHRjOXciLCJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODU4NjAzMzQsImlhdCI6MTc4NTI1NTUzNH0.RuWNnZzmOLM5b3efOFKNTKteR3AFOMla0ZJ9tHSCtPY&from_adp=1&v=E6E15B56DCDA2A2DF8791AE7130A9182E4AE016F&se=",
           "status": 403
         },
         {
-          "title": "Graduate Trainee Engineer",
+          "title": "Graduate Engineering Trainee - Civil",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5801771743?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5801771743?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5814444292?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5814444292?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
-          "title": "Graduate Trainee Engineer",
+          "title": "Graduate Engineering Trainee - Civil",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5801771743?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6ImZuRnotak9GOFJHcDMtY0c1anYzSXciLCJpYXQiOjE3ODQ2NTkzNzEsInR0IjoiYXBpIiwiZXhwIjoxNzg1MjY0MTcxLCJ0cyI6ImVjYzJmMWYzIn0.Tvv-o2YvhSoMr23U-uCVGNMOD38E2lNl_1m0xKgXPbY&from_adp=1&v=A75BD712FF6ACA5C3DDBA0225D53DF817A4333C3&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5801771743?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6ImZuRnotak9GOFJHcDMtY0c1anYzSXciLCJpYXQiOjE3ODQ2NTkzNzEsInR0IjoiYXBpIiwiZXhwIjoxNzg1MjY0MTcxLCJ0cyI6ImVjYzJmMWYzIn0.Tvv-o2YvhSoMr23U-uCVGNMOD38E2lNl_1m0xKgXPbY&from_adp=1&v=A75BD712FF6ACA5C3DDBA0225D53DF817A4333C3&se=",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "Bright Vision Technologies",
-      "leadScore": 508,
-      "leadFreshJobs": 9,
-      "leadJuniorJobs": 3,
-      "leadSources": [
-        "Jooble"
-      ],
-      "leadSampleTitles": [
-        "Kafka Engineer",
-        "Microservices Architect",
-        "IoT Engineer (Industrial IoT)",
-        "Sitecore Developer",
-        "LLM Engineer",
-        "Prompt Engineer"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Kafka Engineer",
-          "source": "Jooble",
-          "inputUrl": "https://jooble.org/jdp/870785329320208403",
-          "finalUrl": "https://jooble.org/jdp/870785329320208403",
-          "status": 403
-        },
-        {
-          "title": "Microservices Architect",
-          "source": "Jooble",
-          "inputUrl": "https://jooble.org/jdp/-1054410889338989596",
-          "finalUrl": "https://jooble.org/jdp/-1054410889338989596",
-          "status": 403
-        },
-        {
-          "title": "IoT Engineer (Industrial IoT)",
-          "source": "Jooble",
-          "inputUrl": "https://jooble.org/jdp/817097555892475313",
-          "finalUrl": "https://jooble.org/jdp/817097555892475313",
-          "status": 403
-        },
-        {
-          "title": "Sitecore Developer",
-          "source": "Jooble",
-          "inputUrl": "https://jooble.org/jdp/-6822215446990559275",
-          "finalUrl": "https://jooble.org/jdp/-6822215446990559275",
+          "inputUrl": "https://www.adzuna.in/land/ad/5814444292?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6IklxaEhCNkNLOFJHT09jakY5NU01LWciLCJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJpYXQiOjE3ODUyNTU1MzQsImV4cCI6MTc4NTg2MDMzNH0.iqna9fWSjhYiUedOuPlq7gLCbN0MjIgzKO2ErbZP25Q&from_adp=1&v=94BFA3118C15598CC2AB7F7D8D87B879344E2DA9&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5814444292?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6IklxaEhCNkNLOFJHT09jakY5NU01LWciLCJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJpYXQiOjE3ODUyNTU1MzQsImV4cCI6MTc4NTg2MDMzNH0.iqna9fWSjhYiUedOuPlq7gLCbN0MjIgzKO2ErbZP25Q&from_adp=1&v=94BFA3118C15598CC2AB7F7D8D87B879344E2DA9&se=",
           "status": 403
         }
       ],
@@ -209,21 +126,35 @@
     },
     {
       "company": "Amazon",
-      "leadScore": 569,
-      "leadFreshJobs": 5,
-      "leadJuniorJobs": 7,
+      "leadScore": 628,
+      "leadFreshJobs": 7,
+      "leadJuniorJobs": 6,
       "leadSources": [
         "AdzunaIndia"
       ],
       "leadSampleTitles": [
+        "Software Dev Engineer I FTC",
         "Software Development Engineer II, Selling Partner Financial Technology",
         "Software Dev Engineer I FTC",
         "Software Dev Engineer I FTC",
-        "Software Development Engineer I, Amazon Payments",
-        "Software Dev Engineer I, L4",
-        "Software Development Engineer II, Prime Benefits"
+        "Software Development Engineer II, Prime Benefits",
+        "Software Dev Engineer I, L4 (FTC), Amazon Pay - Merchant Tech"
       ],
       "evidenceLinks": [
+        {
+          "title": "Software Dev Engineer I FTC",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5814394405?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5814394405?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Dev Engineer I FTC",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5814394405?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzMzYsImlhdCI6MTc4NTI1NTUzNiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIiwiY2kiOiJGdllKQ0tDSzhSR1pCZTc4RHFTZ1dRIn0.SjSyYjWt3vjyN9s-I8FHsmHexXpxK8mkypLHK1kzYDA&from_adp=1&v=9DAC581B6CD0F7FA8D413AF86F3EF6C73A2AD1A3&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5814394405?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzMzYsImlhdCI6MTc4NTI1NTUzNiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIiwiY2kiOiJGdllKQ0tDSzhSR1pCZTc4RHFTZ1dRIn0.SjSyYjWt3vjyN9s-I8FHsmHexXpxK8mkypLHK1kzYDA&from_adp=1&v=9DAC581B6CD0F7FA8D413AF86F3EF6C73A2AD1A3&se=",
+          "status": 403
+        },
         {
           "title": "Software Development Engineer II, Selling Partner Financial Technology",
           "source": "AdzunaIndia",
@@ -234,8 +165,8 @@
         {
           "title": "Software Development Engineer II, Selling Partner Financial Technology",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5806557419?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxNzQsInRzIjoiZWNjMmYxZjMiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM3NCwiY2kiOiIxTmpTLXpPRjhSR3AzLWNHNWp2M0l3In0.Xz9jY39V0OE43kfK8yYe1mwNrJnHTGLh3Y7qvWAEInI&from_adp=1&v=54E32233DF956BF8C217C783D04E4456B27108E1&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5806557419?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxNzQsInRzIjoiZWNjMmYxZjMiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM3NCwiY2kiOiIxTmpTLXpPRjhSR3AzLWNHNWp2M0l3In0.Xz9jY39V0OE43kfK8yYe1mwNrJnHTGLh3Y7qvWAEInI&from_adp=1&v=54E32233DF956BF8C217C783D04E4456B27108E1&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5806557419?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6ImFPcDNDS0NLOFJHYjU1NndhN0dRSXciLCJ0dCI6ImFwaSIsImlhdCI6MTc4NTI1NTUzNiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTg2MDMzNn0.NaBAyzYDlV4Rz6NNnQa7cUQB5wEI8ytSRsEuRNDM6TA&from_adp=1&v=54E32233DF956BF8C217C783D04E4456B27108E1&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5806557419?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6ImFPcDNDS0NLOFJHYjU1NndhN0dRSXciLCJ0dCI6ImFwaSIsImlhdCI6MTc4NTI1NTUzNiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTg2MDMzNn0.NaBAyzYDlV4Rz6NNnQa7cUQB5wEI8ytSRsEuRNDM6TA&from_adp=1&v=54E32233DF956BF8C217C783D04E4456B27108E1&se=",
           "status": 403
         },
         {
@@ -248,8 +179,8 @@
         {
           "title": "Software Dev Engineer I FTC",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5805398363?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoiT3B0S19ET0Y4UkdVVWRTYnJvN1J6ZyIsImV4cCI6MTc4NTI2NDE3NCwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NDY1OTM3NH0.C4UKuNoZtcRA6kFLsFmagx8RKM3vxCgsB10U_S2_970&from_adp=1&v=3D0B7FDFB407E7402B759839430898885D091DC9&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5805398363?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoiT3B0S19ET0Y4UkdVVWRTYnJvN1J6ZyIsImV4cCI6MTc4NTI2NDE3NCwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NDY1OTM3NH0.C4UKuNoZtcRA6kFLsFmagx8RKM3vxCgsB10U_S2_970&from_adp=1&v=3D0B7FDFB407E7402B759839430898885D091DC9&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5805398363?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzMzcsImlhdCI6MTc4NTI1NTUzNywidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIiwiY2kiOiJ5S3pyQ0tDSzhSR1pCZTc4RHFTZ1dRIn0.d0GH0ipif3RGsMT62gRwHvmz7Rq7L2x617TqLdTpka8&from_adp=1&v=3D0B7FDFB407E7402B759839430898885D091DC9&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5805398363?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzMzcsImlhdCI6MTc4NTI1NTUzNywidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIiwiY2kiOiJ5S3pyQ0tDSzhSR1pCZTc4RHFTZ1dRIn0.d0GH0ipif3RGsMT62gRwHvmz7Rq7L2x617TqLdTpka8&from_adp=1&v=3D0B7FDFB407E7402B759839430898885D091DC9&se=",
           "status": 403
         },
         {
@@ -262,22 +193,8 @@
         {
           "title": "Software Dev Engineer I FTC",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5804445029?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQ2NTkzNzUsInR0IjoiYXBpIiwiY2kiOiI1QUN6X0RPRjhSRzlNWmZTV2Zqckt3IiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDE3NX0.TcwCCGxwBhTIA9l33xYeBxUObO9LKJdDkhcsHPiOIKQ&from_adp=1&v=F40280BFB54197B1596FD338C983AF655219148E&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5804445029?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQ2NTkzNzUsInR0IjoiYXBpIiwiY2kiOiI1QUN6X0RPRjhSRzlNWmZTV2Zqckt3IiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDE3NX0.TcwCCGxwBhTIA9l33xYeBxUObO9LKJdDkhcsHPiOIKQ&from_adp=1&v=F40280BFB54197B1596FD338C983AF655219148E&se=",
-          "status": 403
-        },
-        {
-          "title": "Software Development Engineer I, Amazon Payments",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5802316596?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5802316596?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Software Development Engineer I, Amazon Payments",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5802316596?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJpYXQiOjE3ODQ2NTkzNzYsImNpIjoiZGdrZF9UT0Y4UkdRSmZONkdCSDk3dyIsImV4cCI6MTc4NTI2NDE3Nn0.ix3DnJRu5xJ-mK2dWLoIXA2BdgAisGGxWDmqeAKFV7c&from_adp=1&v=C13FF9A4F81CF17BB64585A85B52966CC807CF02&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5802316596?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJpYXQiOjE3ODQ2NTkzNzYsImNpIjoiZGdrZF9UT0Y4UkdRSmZONkdCSDk3dyIsImV4cCI6MTc4NTI2NDE3Nn0.ix3DnJRu5xJ-mK2dWLoIXA2BdgAisGGxWDmqeAKFV7c&from_adp=1&v=C13FF9A4F81CF17BB64585A85B52966CC807CF02&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5804445029?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1MzgsImNpIjoiZ3ZwV0NhQ0s4UkdfNjZyYjBRanJ1ZyIsInR0IjoiYXBpIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTg2MDMzOH0.0vd6ugui0XNPnaqNELqKeAeuaKmHayV2vpnyud_1lSY&from_adp=1&v=F40280BFB54197B1596FD338C983AF655219148E&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5804445029?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1MzgsImNpIjoiZ3ZwV0NhQ0s4UkdfNjZyYjBRanJ1ZyIsInR0IjoiYXBpIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTg2MDMzOH0.0vd6ugui0XNPnaqNELqKeAeuaKmHayV2vpnyud_1lSY&from_adp=1&v=F40280BFB54197B1596FD338C983AF655219148E&se=",
           "status": 403
         }
       ],
@@ -319,76 +236,187 @@
       "decision": "reject_no_verified_direct_source"
     },
     {
-      "company": "Cornerstone OnDemand",
-      "leadScore": 432,
-      "leadFreshJobs": 5,
-      "leadJuniorJobs": 4,
+      "company": "GE HealthCare",
+      "leadScore": 555,
+      "leadFreshJobs": 6,
+      "leadJuniorJobs": 7,
       "leadSources": [
         "AdzunaIndia"
       ],
       "leadSampleTitles": [
-        "Product Support Specialist - EMEA & US Shift",
-        "Product Support Specialist",
-        "Product Support Specialist",
-        "Junior Engineer",
-        "Product Support Specialist - EMEA & US Shift"
+        "Graduate Engineer Trainee",
+        "Graduate Trainee Engineer",
+        "Graduate Engineer Trainee",
+        "Graduate Trainee Engineer",
+        "Graduate Trainee Engineer",
+        "Graduate Engineering Trainee"
       ],
       "evidenceLinks": [
         {
-          "title": "Product Support Specialist - EMEA & US Shift",
+          "title": "Graduate Engineer Trainee",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5807873819?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5807873819?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5802317530?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5802317530?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
-          "title": "Product Support Specialist - EMEA & US Shift",
+          "title": "Graduate Engineer Trainee",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5807873819?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQ2NTkzNzcsInR0IjoiYXBpIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDE3NywiY2kiOiI5akc2X1RPRjhSR1FKZk42R0JIOTd3In0.ppKrgoNo1VlEqSXagDlE__QE5AIb0jZ8v-7vvsKbsfI&from_adp=1&v=309B0A70F1B139CA795C825C4F3BB590A5C1777C&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5807873819?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQ2NTkzNzcsInR0IjoiYXBpIiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDE3NywiY2kiOiI5akc2X1RPRjhSR1FKZk42R0JIOTd3In0.ppKrgoNo1VlEqSXagDlE__QE5AIb0jZ8v-7vvsKbsfI&from_adp=1&v=309B0A70F1B139CA795C825C4F3BB590A5C1777C&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5802317530?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTM5LCJ0dCI6ImFwaSIsImV4cCI6MTc4NTg2MDMzOSwiY2kiOiJTcWdJQ3FDSzhSR1lkdk03NGxKTFlRIn0.evTHE8Aq9LsDnxVOstStKGm-koPE_XsE_EVyeM1FBOE&from_adp=1&v=E1E07F67D96959035065C668DEB2E4700DF52BC5&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5802317530?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTM5LCJ0dCI6ImFwaSIsImV4cCI6MTc4NTg2MDMzOSwiY2kiOiJTcWdJQ3FDSzhSR1lkdk03NGxKTFlRIn0.evTHE8Aq9LsDnxVOstStKGm-koPE_XsE_EVyeM1FBOE&from_adp=1&v=E1E07F67D96959035065C668DEB2E4700DF52BC5&se=",
           "status": 403
         },
         {
-          "title": "Product Support Specialist",
+          "title": "Graduate Trainee Engineer",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5806901023?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5806901023?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5801771743?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5801771743?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
-          "title": "Product Support Specialist",
+          "title": "Graduate Trainee Engineer",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5806901023?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTkzNzcsImNpIjoiOXVRa19qT0Y4UkdRSmZONkdCSDk3dyIsImV4cCI6MTc4NTI2NDE3N30.tyMjPf3PGPIjAX2mJprKa1YnUUwc7QlQA2To1BKi4QI&from_adp=1&v=791739CD8C8DBB87BF6B270604E9C73ED0120211&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5806901023?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTkzNzcsImNpIjoiOXVRa19qT0Y4UkdRSmZONkdCSDk3dyIsImV4cCI6MTc4NTI2NDE3N30.tyMjPf3PGPIjAX2mJprKa1YnUUwc7QlQA2To1BKi4QI&from_adp=1&v=791739CD8C8DBB87BF6B270604E9C73ED0120211&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5801771743?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNDAsImlhdCI6MTc4NTI1NTU0MCwidHMiOiJlY2MyZjFmMyIsImNpIjoiN0U5ekNxQ0s4UkdPT2NqRjk1TTUtZyIsInR0IjoiYXBpIn0.AjgEzOhMFeHa517AStHNHxRKcxFuigkqGQjONLStDIM&from_adp=1&v=A75BD712FF6ACA5C3DDBA0225D53DF817A4333C3&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5801771743?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNDAsImlhdCI6MTc4NTI1NTU0MCwidHMiOiJlY2MyZjFmMyIsImNpIjoiN0U5ekNxQ0s4UkdPT2NqRjk1TTUtZyIsInR0IjoiYXBpIn0.AjgEzOhMFeHa517AStHNHxRKcxFuigkqGQjONLStDIM&from_adp=1&v=A75BD712FF6ACA5C3DDBA0225D53DF817A4333C3&se=",
           "status": 403
         },
         {
-          "title": "Product Support Specialist",
+          "title": "Graduate Engineer Trainee",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5806276954?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5806276954?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5801757338?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5801757338?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
-          "title": "Product Support Specialist",
+          "title": "Graduate Engineer Trainee",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5806276954?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6InFLYUlfak9GOFJHVVVkU2JybzdSemciLCJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJpYXQiOjE3ODQ2NTkzNzgsImV4cCI6MTc4NTI2NDE3OH0.3f4ZXaDoAbbXBozWdTqlBgxxteJiC151mnjx3z8U0EA&from_adp=1&v=BF7CE1C7F48EF0881DA39E4906D33D40887CA3DB&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5806276954?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6InFLYUlfak9GOFJHVVVkU2JybzdSemciLCJ0dCI6ImFwaSIsInRzIjoiZWNjMmYxZjMiLCJpYXQiOjE3ODQ2NTkzNzgsImV4cCI6MTc4NTI2NDE3OH0.3f4ZXaDoAbbXBozWdTqlBgxxteJiC151mnjx3z8U0EA&from_adp=1&v=BF7CE1C7F48EF0881DA39E4906D33D40887CA3DB&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5801757338?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNDAsImlhdCI6MTc4NTI1NTU0MCwiY2kiOiJRTGY5Q3FDSzhSR1VmOHBIYUt1OElBIiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.mzLpMQMnglshwx58MvSLRy9UMX4cRF63exzv9krG79g&from_adp=1&v=1F087951E7A6189734F76CFBC5E0343D2A44DA03&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5801757338?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNDAsImlhdCI6MTc4NTI1NTU0MCwiY2kiOiJRTGY5Q3FDSzhSR1VmOHBIYUt1OElBIiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.mzLpMQMnglshwx58MvSLRy9UMX4cRF63exzv9krG79g&from_adp=1&v=1F087951E7A6189734F76CFBC5E0343D2A44DA03&se=",
           "status": 429
         },
         {
-          "title": "Junior Engineer",
+          "title": "Graduate Trainee Engineer",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5793572427?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5793572427?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5801728411?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5801728411?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
-          "title": "Junior Engineer",
+          "title": "Graduate Trainee Engineer",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5793572427?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MTc5LCJjaSI6ImxNenBfak9GOFJHcDMtY0c1anYzSXciLCJpYXQiOjE3ODQ2NTkzNzksInR0IjoiYXBpIn0.3gxOh6jSGvjgl8_jE1Ul_iwloFNyOrpJvMBIPidwdwI&from_adp=1&v=3ED3237D0445732539659FE8E30C5D8D6D6AE095&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5793572427?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MTc5LCJjaSI6ImxNenBfak9GOFJHcDMtY0c1anYzSXciLCJpYXQiOjE3ODQ2NTkzNzksInR0IjoiYXBpIn0.3gxOh6jSGvjgl8_jE1Ul_iwloFNyOrpJvMBIPidwdwI&from_adp=1&v=3ED3237D0445732539659FE8E30C5D8D6D6AE095&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5801728411?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNDEsImlhdCI6MTc4NTI1NTU0MSwidHQiOiJhcGkiLCJjaSI6InZoR09DNkNLOFJHaDRNb2o0eHRjOXciLCJ0cyI6ImVjYzJmMWYzIn0.sKbv2WybjiabNwpvhy5dH9yokC_Og78ihJrpskyN6Vc&from_adp=1&v=D83F1071A29338944463B7D034891B6CE35A01CE&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5801728411?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNDEsImlhdCI6MTc4NTI1NTU0MSwidHQiOiJhcGkiLCJjaSI6InZoR09DNkNLOFJHaDRNb2o0eHRjOXciLCJ0cyI6ImVjYzJmMWYzIn0.sKbv2WybjiabNwpvhy5dH9yokC_Og78ihJrpskyN6Vc&from_adp=1&v=D83F1071A29338944463B7D034891B6CE35A01CE&se=",
           "status": 429
+        }
+      ],
+      "candidatesChecked": [],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Red Hat",
+      "leadScore": 480,
+      "leadFreshJobs": 5,
+      "leadJuniorJobs": 5,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Software Quality Engineering Intern",
+        "Software Engineering Intern",
+        "Software Engineering Intern",
+        "Software Engineering Intern",
+        "Software Quality Engineering Intern"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Software Quality Engineering Intern",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5817162636?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5817162636?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Quality Engineering Intern",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5817162636?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NDMsInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODU4NjAzNDMsInR0IjoiYXBpIiwiY2kiOiJ1bk4xREtDSzhSR0ZaS2VEcjhsb1ZnIn0.RS6J0bLSG5toDDbEdlYunis0SU3ApUbyk7A9xx0wPdQ&from_adp=1&v=58ABF92001D86F911F938580C0501749600130B9&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5817162636?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NDMsInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODU4NjAzNDMsInR0IjoiYXBpIiwiY2kiOiJ1bk4xREtDSzhSR0ZaS2VEcjhsb1ZnIn0.RS6J0bLSG5toDDbEdlYunis0SU3ApUbyk7A9xx0wPdQ&from_adp=1&v=58ABF92001D86F911F938580C0501749600130B9&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Engineering Intern",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5817162696?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5817162696?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engineering Intern",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5817162696?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTQ0LCJjaSI6InlNYl9ES0NLOFJHRlpLZURyOGxvVmciLCJleHAiOjE3ODU4NjAzNDQsInR0IjoiYXBpIn0.W5ykP-UWPIUF-yi_3zyA5bbWf2dI_c_tVFoHuHRX-8s&from_adp=1&v=D7E3D01B76724AE2FB01076543EEA32F4F70F597&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5817162696?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTQ0LCJjaSI6InlNYl9ES0NLOFJHRlpLZURyOGxvVmciLCJleHAiOjE3ODU4NjAzNDQsInR0IjoiYXBpIn0.W5ykP-UWPIUF-yi_3zyA5bbWf2dI_c_tVFoHuHRX-8s&from_adp=1&v=D7E3D01B76724AE2FB01076543EEA32F4F70F597&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Engineering Intern",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5817162635?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5817162635?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engineering Intern",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5817162635?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNDUsInR0IjoiYXBpIiwiY2kiOiJTZ3h2RGFDSzhSR0ZaS2VEcjhsb1ZnIiwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NTI1NTU0NX0.dpBTfWMMJfdWqUquuf2rC6PIl9q6EmMt58BRUlrcJ7k&from_adp=1&v=A601C3E770781504AFEEE8A3BE0C407ADCA97605&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5817162635?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNDUsInR0IjoiYXBpIiwiY2kiOiJTZ3h2RGFDSzhSR0ZaS2VEcjhsb1ZnIiwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NTI1NTU0NX0.dpBTfWMMJfdWqUquuf2rC6PIl9q6EmMt58BRUlrcJ7k&from_adp=1&v=A601C3E770781504AFEEE8A3BE0C407ADCA97605&se=",
+          "status": 403
+        },
+        {
+          "title": "Software Engineering Intern",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5816813291?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5816813291?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engineering Intern",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5816813291?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NDYsInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODU4NjAzNDYsInR0IjoiYXBpIiwiY2kiOiJKQzc2RGFDSzhSR2I1NTZ3YTdHUUl3In0.pCu9ZYVwoEFnK5oN-uvS6CFd4emBXMlzgVZoYHF2xfk&from_adp=1&v=94F32D46AD12DFD36AFFBE53DE22D8215F17F700&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5816813291?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NDYsInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODU4NjAzNDYsInR0IjoiYXBpIiwiY2kiOiJKQzc2RGFDSzhSR2I1NTZ3YTdHUUl3In0.pCu9ZYVwoEFnK5oN-uvS6CFd4emBXMlzgVZoYHF2xfk&from_adp=1&v=94F32D46AD12DFD36AFFBE53DE22D8215F17F700&se=",
+          "status": 403
         }
       ],
       "candidatesChecked": [],
@@ -430,26 +458,33 @@
     },
     {
       "company": "Mastercard",
-      "leadScore": 1068,
-      "leadFreshJobs": 3,
-      "leadJuniorJobs": 16,
+      "leadScore": 775,
+      "leadFreshJobs": 4,
+      "leadJuniorJobs": 11,
       "leadSources": [
         "Jooble"
       ],
       "leadSampleTitles": [
-        "Software Engineer II",
-        "Software Engineer II",
         "Software Engineer I",
+        "Software Engineer II - CS",
         "Software Engineer II",
         "Software Engineer II",
-        "Software Engineer I"
+        "Software Engineer II",
+        "Software Engineer II (Mainframe Developer)"
       ],
       "evidenceLinks": [
         {
-          "title": "Software Engineer II",
+          "title": "Software Engineer I",
           "source": "Jooble",
-          "inputUrl": "https://jooble.org/jdp/2714570088318463529",
-          "finalUrl": "https://jooble.org/jdp/2714570088318463529",
+          "inputUrl": "https://jooble.org/jdp/3067700705545004025",
+          "finalUrl": "https://jooble.org/jdp/3067700705545004025",
+          "status": 403
+        },
+        {
+          "title": "Software Engineer II - CS",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/8348351194542046292",
+          "finalUrl": "https://jooble.org/jdp/8348351194542046292",
           "status": 403
         },
         {
@@ -460,205 +495,10 @@
           "status": 403
         },
         {
-          "title": "Software Engineer I",
-          "source": "Jooble",
-          "inputUrl": "https://jooble.org/jdp/3067700705545004025",
-          "finalUrl": "https://jooble.org/jdp/3067700705545004025",
-          "status": 403
-        },
-        {
           "title": "Software Engineer II",
           "source": "Jooble",
-          "inputUrl": "https://jooble.org/jdp/2253157631958678868",
-          "finalUrl": "https://jooble.org/jdp/2253157631958678868",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "The Walt Disney Company",
-      "leadScore": 278,
-      "leadFreshJobs": 3,
-      "leadJuniorJobs": 3,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Product Software Engineer I",
-        "Sr Software Engineer I",
-        "Sr Software Engineer I"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Product Software Engineer I",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5806557829?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5806557829?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Product Software Engineer I",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5806557829?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0NjU5MzgxLCJleHAiOjE3ODUyNjQxODEsInR0IjoiYXBpIiwiY2kiOiJucTFTQURTRjhSR3JsYWF0MEk1RkZBIn0.xCCKNzTbVklOCCmDJYSSmKVAl2IOs3WQzeKhEIbUY6A&from_adp=1&v=36A7A2D163064469974A0EBA30E4BA55454E09DE&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5806557829?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0NjU5MzgxLCJleHAiOjE3ODUyNjQxODEsInR0IjoiYXBpIiwiY2kiOiJucTFTQURTRjhSR3JsYWF0MEk1RkZBIn0.xCCKNzTbVklOCCmDJYSSmKVAl2IOs3WQzeKhEIbUY6A&from_adp=1&v=36A7A2D163064469974A0EBA30E4BA55454E09DE&se=",
-          "status": 403
-        },
-        {
-          "title": "Sr Software Engineer I",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5805401627?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5805401627?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Sr Software Engineer I",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5805401627?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM4MiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDE4MiwiY2kiOiJXaXpnQURTRjhSR0VNTS0xdXV6TlZBIn0.WGzEG0-NRAu3_KdHFGaZ0Z2Y11VIDLxwU1eNEAaqH-g&from_adp=1&v=48123D8007AA7E3023107324755ABC260C0D8317&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5805401627?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM4MiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDE4MiwiY2kiOiJXaXpnQURTRjhSR0VNTS0xdXV6TlZBIn0.WGzEG0-NRAu3_KdHFGaZ0Z2Y11VIDLxwU1eNEAaqH-g&from_adp=1&v=48123D8007AA7E3023107324755ABC260C0D8317&se=",
-          "status": 403
-        },
-        {
-          "title": "Sr Software Engineer I",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5803834211?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5803834211?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Sr Software Engineer I",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5803834211?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxODMsInRzIjoiZWNjMmYxZjMiLCJjaSI6InhqZFpBVFNGOFJHcDMtY0c1anYzSXciLCJpYXQiOjE3ODQ2NTkzODMsInR0IjoiYXBpIn0.SI2J_ZNHSMK4s0JtxhZcyEItUjALSQX-DYvxH7dUf30&from_adp=1&v=8AADF68109772CCB7B14FBBDE93E2AEA63EE4DC0&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5803834211?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxODMsInRzIjoiZWNjMmYxZjMiLCJjaSI6InhqZFpBVFNGOFJHcDMtY0c1anYzSXciLCJpYXQiOjE3ODQ2NTkzODMsInR0IjoiYXBpIn0.SI2J_ZNHSMK4s0JtxhZcyEItUjALSQX-DYvxH7dUf30&from_adp=1&v=8AADF68109772CCB7B14FBBDE93E2AEA63EE4DC0&se=",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "Maersk",
-      "leadScore": 243,
-      "leadFreshJobs": 3,
-      "leadJuniorJobs": 2,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Associate Software Engineer",
-        "Associate Software Engineer",
-        "Software Engineer"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Associate Software Engineer",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5807448098?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5807448098?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Associate Software Engineer",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5807448098?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxODQsImNpIjoickRmX0FUU0Y4UkdRSmZONkdCSDk3dyIsImlhdCI6MTc4NDY1OTM4NCwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.Ni8awEkMN8keEovwtAIfAtWevdBfMU5KtNnLyPcSAe0&from_adp=1&v=94E7FE57B81FBC3E19F53FB3CE21B67B77560CEA&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5807448098?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxODQsImNpIjoickRmX0FUU0Y4UkdRSmZONkdCSDk3dyIsImlhdCI6MTc4NDY1OTM4NCwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.Ni8awEkMN8keEovwtAIfAtWevdBfMU5KtNnLyPcSAe0&from_adp=1&v=94E7FE57B81FBC3E19F53FB3CE21B67B77560CEA&se=",
-          "status": 403
-        },
-        {
-          "title": "Associate Software Engineer",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5803871940?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5803871940?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Associate Software Engineer",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5803871940?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM4NSwidHMiOiJlY2MyZjFmMyIsImNpIjoicEk1ekFqU0Y4UkdFTU0tMXV1ek5WQSIsImV4cCI6MTc4NTI2NDE4NX0.C_ZmxbXv9HUxiGDETqo0mFd4PfWPxW1oxuiLVRQkNRc&from_adp=1&v=0D84FE2F5AC0CDDCB3F6808AF55B8ED409C99ECD&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5803871940?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM4NSwidHMiOiJlY2MyZjFmMyIsImNpIjoicEk1ekFqU0Y4UkdFTU0tMXV1ek5WQSIsImV4cCI6MTc4NTI2NDE4NX0.C_ZmxbXv9HUxiGDETqo0mFd4PfWPxW1oxuiLVRQkNRc&from_adp=1&v=0D84FE2F5AC0CDDCB3F6808AF55B8ED409C99ECD&se=",
-          "status": 403
-        },
-        {
-          "title": "Software Engineer",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5807486682?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5807486682?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Software Engineer",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5807486682?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTkzODUsImV4cCI6MTc4NTI2NDE4NSwiY2kiOiJEa3JrQWpTRjhSR2RKS191RjBLb0N3In0.pniSUxW2I38OnaR_2MbZcxaOH_wdSeJy67_4Iu6MuNs&from_adp=1&v=60A7369C3193B46759DEF125EA1C8088D24E1AC2&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5807486682?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTkzODUsImV4cCI6MTc4NTI2NDE4NSwiY2kiOiJEa3JrQWpTRjhSR2RKS191RjBLb0N3In0.pniSUxW2I38OnaR_2MbZcxaOH_wdSeJy67_4Iu6MuNs&from_adp=1&v=60A7369C3193B46759DEF125EA1C8088D24E1AC2&se=",
+          "inputUrl": "https://jooble.org/jdp/2714570088318463529",
+          "finalUrl": "https://jooble.org/jdp/2714570088318463529",
           "status": 403
         }
       ],
@@ -724,8 +564,8 @@
         {
           "title": "SDE Internship (Next Js)",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5804689141?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6IkhEaC1BelNGOFJHOU1aZlNXZmpyS3ciLCJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MTg2LCJpYXQiOjE3ODQ2NTkzODYsInR0IjoiYXBpIn0.xUCZgWjQCzDcJBQKYcnLSNTIA43i2CNVn-JCT2I5qJU&from_adp=1&v=4908BDEF070C4FD91AA2964047EDA6426DEA2C27&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5804689141?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6IkhEaC1BelNGOFJHOU1aZlNXZmpyS3ciLCJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MTg2LCJpYXQiOjE3ODQ2NTkzODYsInR0IjoiYXBpIn0.xUCZgWjQCzDcJBQKYcnLSNTIA43i2CNVn-JCT2I5qJU&from_adp=1&v=4908BDEF070C4FD91AA2964047EDA6426DEA2C27&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5804689141?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoib0JQc0Q2Q0s4UkdPT2NqRjk1TTUtZyIsImV4cCI6MTc4NTg2MDM0OSwiaWF0IjoxNzg1MjU1NTQ5LCJ0cyI6ImVjYzJmMWYzIn0.lC1XQvcFffUmxLHlxE3CYVAVvmLCmkthd4zLt_7bA9Q&from_adp=1&v=4908BDEF070C4FD91AA2964047EDA6426DEA2C27&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5804689141?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoib0JQc0Q2Q0s4UkdPT2NqRjk1TTUtZyIsImV4cCI6MTc4NTg2MDM0OSwiaWF0IjoxNzg1MjU1NTQ5LCJ0cyI6ImVjYzJmMWYzIn0.lC1XQvcFffUmxLHlxE3CYVAVvmLCmkthd4zLt_7bA9Q&from_adp=1&v=4908BDEF070C4FD91AA2964047EDA6426DEA2C27&se=",
           "status": 403
         },
         {
@@ -738,8 +578,8 @@
         {
           "title": "SDE Intern - React Native",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5804688462?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTkzODcsImV4cCI6MTc4NTI2NDE4NywiY2kiOiJEUDdnQXpTRjhSR0VNTS0xdXV6TlZBIn0.1t2zV1RqkM3CqDghp_VDWLPpul2FSYGZ-u0up7TSmrM&from_adp=1&v=169988186A6C4A39B24F903606F39374DD301C48&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5804688462?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTkzODcsImV4cCI6MTc4NTI2NDE4NywiY2kiOiJEUDdnQXpTRjhSR0VNTS0xdXV6TlZBIn0.1t2zV1RqkM3CqDghp_VDWLPpul2FSYGZ-u0up7TSmrM&from_adp=1&v=169988186A6C4A39B24F903606F39374DD301C48&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5804688462?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NDksInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODU4NjAzNDksImNpIjoiRU50VUVLQ0s4UkdiNTU2d2E3R1FJdyIsInR0IjoiYXBpIn0.wR09JhI0nHHwBxE8vDQzYSpxgdRiMU1Exc5bUhvtxQE&from_adp=1&v=169988186A6C4A39B24F903606F39374DD301C48&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5804688462?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NDksInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODU4NjAzNDksImNpIjoiRU50VUVLQ0s4UkdiNTU2d2E3R1FJdyIsInR0IjoiYXBpIn0.wR09JhI0nHHwBxE8vDQzYSpxgdRiMU1Exc5bUhvtxQE&from_adp=1&v=169988186A6C4A39B24F903606F39374DD301C48&se=",
           "status": 403
         },
         {
@@ -752,8 +592,8 @@
         {
           "title": "React Native Intern",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5722653710?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MTg4LCJpYXQiOjE3ODQ2NTkzODgsImNpIjoic0F4Q0JEU0Y4UkdwMy1jRzVqdjNJdyIsInR0IjoiYXBpIn0.-RfitxZ2H7_8ZiZhLGhONovA4Hik0aOxJn3omaYg9pM&from_adp=1&v=B65A05ACD10F5961743A75EC3CF30A097F626938&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5722653710?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MTg4LCJpYXQiOjE3ODQ2NTkzODgsImNpIjoic0F4Q0JEU0Y4UkdwMy1jRzVqdjNJdyIsInR0IjoiYXBpIn0.-RfitxZ2H7_8ZiZhLGhONovA4Hik0aOxJn3omaYg9pM&from_adp=1&v=B65A05ACD10F5961743A75EC3CF30A097F626938&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5722653710?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTUyLCJjaSI6ImRxdnZFYUNLOFJHXzY2cmIwUWpydWciLCJ0dCI6ImFwaSIsImV4cCI6MTc4NTg2MDM1Mn0.z3CL91G7N04iNRhGMGtc5l6J5pAeHrTb6c7XHKtdCRo&from_adp=1&v=B65A05ACD10F5961743A75EC3CF30A097F626938&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5722653710?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTUyLCJjaSI6ImRxdnZFYUNLOFJHXzY2cmIwUWpydWciLCJ0dCI6ImFwaSIsImV4cCI6MTc4NTg2MDM1Mn0.z3CL91G7N04iNRhGMGtc5l6J5pAeHrTb6c7XHKtdCRo&from_adp=1&v=B65A05ACD10F5961743A75EC3CF30A097F626938&se=",
           "status": 403
         },
         {
@@ -766,8 +606,8 @@
         {
           "title": "AI Backend engineering Intern",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5747224186?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6Il9sZWpCRFNGOFJHOU1aZlNXZmpyS3ciLCJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MTg4LCJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM4OH0.Fh2b_wmILVWK1ya_IJ8Tgnx5qj5HmZJhFkaY72Chlu4&from_adp=1&v=0E3D02547E92883AAD4CE1743A85A8C519CFCE0A&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5747224186?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6Il9sZWpCRFNGOFJHOU1aZlNXZmpyS3ciLCJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MTg4LCJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM4OH0.Fh2b_wmILVWK1ya_IJ8Tgnx5qj5HmZJhFkaY72Chlu4&from_adp=1&v=0E3D02547E92883AAD4CE1743A85A8C519CFCE0A&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5747224186?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NTMsInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODU4NjAzNTMsInR0IjoiYXBpIiwiY2kiOiJidktNRXFDSzhSR2I1NTZ3YTdHUUl3In0.FdPnSx0WEj7zgb5wmCK9p04Z7yzFa2WViRoq95Pygi0&from_adp=1&v=0E3D02547E92883AAD4CE1743A85A8C519CFCE0A&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5747224186?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NTMsInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODU4NjAzNTMsInR0IjoiYXBpIiwiY2kiOiJidktNRXFDSzhSR2I1NTZ3YTdHUUl3In0.FdPnSx0WEj7zgb5wmCK9p04Z7yzFa2WViRoq95Pygi0&from_adp=1&v=0E3D02547E92883AAD4CE1743A85A8C519CFCE0A&se=",
           "status": 403
         }
       ],
@@ -818,10 +658,24 @@
       ],
       "leadSampleTitles": [
         "Associate Engineer Software",
-        "Engineer I Software Engineering IX",
+        "Associate Engineer Software",
         "Associate Engineer Structural"
       ],
       "evidenceLinks": [
+        {
+          "title": "Associate Engineer Software",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5809892572?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5809892572?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Associate Engineer Software",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5809892572?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTU0LCJleHAiOjE3ODU4NjAzNTQsInR0IjoiYXBpIiwiY2kiOiJ3aUEzRTZDSzhSR09PY2pGOTVNNS1nIn0.cAZFdW6tZp_AqItp0GpQmSDTZD9ECHFOwJYGnlSVE_I&from_adp=1&v=3400DC1358F809BA51C72A5DC2122B9FEE0DBABC&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5809892572?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTU0LCJleHAiOjE3ODU4NjAzNTQsInR0IjoiYXBpIiwiY2kiOiJ3aUEzRTZDSzhSR09PY2pGOTVNNS1nIn0.cAZFdW6tZp_AqItp0GpQmSDTZD9ECHFOwJYGnlSVE_I&from_adp=1&v=3400DC1358F809BA51C72A5DC2122B9FEE0DBABC&se=",
+          "status": 403
+        },
         {
           "title": "Associate Engineer Software",
           "source": "AdzunaIndia",
@@ -832,23 +686,9 @@
         {
           "title": "Associate Engineer Software",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5799163009?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTkzODksImNpIjoiaUZwREJUU0Y4UkdRSmZONkdCSDk3dyIsImV4cCI6MTc4NTI2NDE4OX0.xunMn8Jkm4IF3EdkRNcJ8nfo2KB4oa3RuaQJCOg28eg&from_adp=1&v=1A8443D70E1EE35B0314F5E50C32AF1B8C03FA61&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5799163009?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTkzODksImNpIjoiaUZwREJUU0Y4UkdRSmZONkdCSDk3dyIsImV4cCI6MTc4NTI2NDE4OX0.xunMn8Jkm4IF3EdkRNcJ8nfo2KB4oa3RuaQJCOg28eg&from_adp=1&v=1A8443D70E1EE35B0314F5E50C32AF1B8C03FA61&se=",
-          "status": 429
-        },
-        {
-          "title": "Engineer I Software Engineering IX",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5796122948?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5796122948?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Engineer I Software Engineering IX",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5796122948?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxOTAsImlhdCI6MTc4NDY1OTM5MCwidHQiOiJhcGkiLCJjaSI6IkNPZWtCVFNGOFJHcmxhYXQwSTVGRkEiLCJ0cyI6ImVjYzJmMWYzIn0.8EQfCaX5NCL-uza4q1UcT8FyOnTsj_DRoA462ID1m3Q&from_adp=1&v=0542ABEFF040C1D3AA8EF603E24673C1FDD53663&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5796122948?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxOTAsImlhdCI6MTc4NDY1OTM5MCwidHQiOiJhcGkiLCJjaSI6IkNPZWtCVFNGOFJHcmxhYXQwSTVGRkEiLCJ0cyI6ImVjYzJmMWYzIn0.8EQfCaX5NCL-uza4q1UcT8FyOnTsj_DRoA462ID1m3Q&from_adp=1&v=0542ABEFF040C1D3AA8EF603E24673C1FDD53663&se=",
-          "status": 429
+          "inputUrl": "https://www.adzuna.in/land/ad/5799163009?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6IlBNS25FNkNLOFJHYjU1NndhN0dRSXciLCJ0dCI6ImFwaSIsImV4cCI6MTc4NTg2MDM1NSwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NTI1NTU1NX0.g4HsQ4mhkXc5OAZkqH0GkrWr-9DlNwMjCTiLdUtWtbk&from_adp=1&v=1A8443D70E1EE35B0314F5E50C32AF1B8C03FA61&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5799163009?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6IlBNS25FNkNLOFJHYjU1NndhN0dRSXciLCJ0dCI6ImFwaSIsImV4cCI6MTc4NTg2MDM1NSwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NTI1NTU1NX0.g4HsQ4mhkXc5OAZkqH0GkrWr-9DlNwMjCTiLdUtWtbk&from_adp=1&v=1A8443D70E1EE35B0314F5E50C32AF1B8C03FA61&se=",
+          "status": 403
         },
         {
           "title": "Associate Engineer Structural",
@@ -860,9 +700,9 @@
         {
           "title": "Associate Engineer Structural",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5778226134?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoiOUkwQ0JqU0Y4UkdybGFhdDBJNUZGQSIsImlhdCI6MTc4NDY1OTM5MSwiZXhwIjoxNzg1MjY0MTkxLCJ0cyI6ImVjYzJmMWYzIn0.JbQxxmVlX_P9Po1U9PVx6a2YBVImxO3idUzpePWCp0I&from_adp=1&v=F0724EA39F9D835A17B29835863C0684707C1121&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5778226134?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoiOUkwQ0JqU0Y4UkdybGFhdDBJNUZGQSIsImlhdCI6MTc4NDY1OTM5MSwiZXhwIjoxNzg1MjY0MTkxLCJ0cyI6ImVjYzJmMWYzIn0.JbQxxmVlX_P9Po1U9PVx6a2YBVImxO3idUzpePWCp0I&from_adp=1&v=F0724EA39F9D835A17B29835863C0684707C1121&se=",
-          "status": 429
+          "inputUrl": "https://www.adzuna.in/land/ad/5778226134?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoiX3U0aEZLQ0s4UkdPT2NqRjk1TTUtZyIsImV4cCI6MTc4NTg2MDM1NiwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NTI1NTU1Nn0.ZTv9y2GecrHjcXhpSna0_L7cu5IL9wfbjykbHwGuEWY&from_adp=1&v=F0724EA39F9D835A17B29835863C0684707C1121&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5778226134?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoiX3U0aEZLQ0s4UkdPT2NqRjk1TTUtZyIsImV4cCI6MTc4NTg2MDM1NiwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NTI1NTU1Nn0.ZTv9y2GecrHjcXhpSna0_L7cu5IL9wfbjykbHwGuEWY&from_adp=1&v=F0724EA39F9D835A17B29835863C0684707C1121&se=",
+          "status": 403
         }
       ],
       "candidatesChecked": [],
@@ -903,45 +743,124 @@
       "decision": "reject_no_verified_direct_source"
     },
     {
-      "company": "Light & Wonder",
-      "leadScore": 194,
+      "company": "Nike",
+      "leadScore": 181,
       "leadFreshJobs": 2,
       "leadJuniorJobs": 2,
       "leadSources": [
         "AdzunaIndia"
       ],
       "leadSampleTitles": [
-        "Associate Software Engineer",
-        "Associate Software Engineer"
+        "Software Engineer I, ITC",
+        "Software Engineer I, ITC"
       ],
       "evidenceLinks": [
         {
-          "title": "Associate Software Engineer",
+          "title": "Software Engineer I, ITC",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5808487307?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5808487307?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5816233139?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5816233139?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
-          "title": "Associate Software Engineer",
+          "title": "Software Engineer I, ITC",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5808487307?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM5MiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDE5MiwiY2kiOiJEQktkQmpTRjhSR0VNTS0xdXV6TlZBIn0.142NqdrVxMHHavuJLwiMdmja_pctsPRE50wuW1f5e4o&from_adp=1&v=04A2409C993FBCEFC495E4C8142DFF1F309C9298&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5808487307?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM5MiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDE5MiwiY2kiOiJEQktkQmpTRjhSR0VNTS0xdXV6TlZBIn0.142NqdrVxMHHavuJLwiMdmja_pctsPRE50wuW1f5e4o&from_adp=1&v=04A2409C993FBCEFC495E4C8142DFF1F309C9298&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5816233139?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NTcsImV4cCI6MTc4NTg2MDM1NywidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIiwiY2kiOiJIS0hKRktDSzhSR1VmOHBIYUt1OElBIn0._Fy1Aurq13hOOqno9Hzk7-SjSSvsOy3NMnh0U47nmGk&from_adp=1&v=9770CD4506FDC7F51AE1F729BC8A44730E657B18&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5816233139?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NTcsImV4cCI6MTc4NTg2MDM1NywidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIiwiY2kiOiJIS0hKRktDSzhSR1VmOHBIYUt1OElBIn0._Fy1Aurq13hOOqno9Hzk7-SjSSvsOy3NMnh0U47nmGk&from_adp=1&v=9770CD4506FDC7F51AE1F729BC8A44730E657B18&se=",
           "status": 403
         },
         {
-          "title": "Associate Software Engineer",
+          "title": "Software Engineer I, ITC",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5806557528?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5806557528?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5813312943?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5813312943?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
-          "title": "Associate Software Engineer",
+          "title": "Software Engineer I, ITC",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5806557528?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6Ii1MZ0VCelNGOFJHZEpLX3VGMEtvQ3ciLCJleHAiOjE3ODUyNjQxOTIsImlhdCI6MTc4NDY1OTM5MiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.cBUlhNHFg6rRkuHJ-lqNyRy9o5SqFcYlZd121trQAw0&from_adp=1&v=205FED4A8B8545440D8DFB29EDB0BBFCBCB1D98E&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5806557528?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6Ii1MZ0VCelNGOFJHZEpLX3VGMEtvQ3ciLCJleHAiOjE3ODUyNjQxOTIsImlhdCI6MTc4NDY1OTM5MiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.cBUlhNHFg6rRkuHJ-lqNyRy9o5SqFcYlZd121trQAw0&from_adp=1&v=205FED4A8B8545440D8DFB29EDB0BBFCBCB1D98E&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5813312943?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTU4LCJ0dCI6ImFwaSIsImV4cCI6MTc4NTg2MDM1OCwiY2kiOiJNR1JNRmFDSzhSR0ZaS2VEcjhsb1ZnIn0.lfQKG7uBdf5uvqaXOb6yIlmiGsi4y8uTneT-Of9cwEA&from_adp=1&v=399A80504172950501F77AD1FA8F50DFCDE956C4&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5813312943?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTU4LCJ0dCI6ImFwaSIsImV4cCI6MTc4NTg2MDM1OCwiY2kiOiJNR1JNRmFDSzhSR0ZaS2VEcjhsb1ZnIn0.lfQKG7uBdf5uvqaXOb6yIlmiGsi4y8uTneT-Of9cwEA&from_adp=1&v=399A80504172950501F77AD1FA8F50DFCDE956C4&se=",
           "status": 403
+        }
+      ],
+      "candidatesChecked": [],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Staples India Business Innovation Hub Private Limited",
+      "leadScore": 168,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 2,
+      "leadSources": [
+        "AdzunaIndia"
+      ],
+      "leadSampleTitles": [
+        "Associate Software Engineer - Full Stack",
+        "Software Engineer – OpenStack"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Associate Software Engineer - Full Stack",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5814178672?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5814178672?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Associate Software Engineer - Full Stack",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/details/5814178672/apply?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNTksImNpIjoiM0FYcUZhQ0s4UkdfNjZyYjBRanJ1ZyIsImlhdCI6MTc4NTI1NTU1OSwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.iiCogz_QKZFBFsoBN26I_oerw1baZYv6vpKSHkNB0Js&v=D261DCA18981651DEDC6C2DA179BF3940FFF0CC5&se=",
+          "finalUrl": "https://www.adzuna.in/details/5814178672?after_login=5814178672&apply=1&aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNTksImNpIjoiM0FYcUZhQ0s4UkdfNjZyYjBRanJ1ZyIsImlhdCI6MTc4NTI1NTU1OSwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.iiCogz_QKZFBFsoBN26I_oerw1baZYv6vpKSHkNB0Js&error=logged_out",
+          "status": 200
+        },
+        {
+          "title": "Software Engineer – OpenStack",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5803530504?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5803530504?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Software Engineer – OpenStack",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/details/5803530504/apply?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNjEsImlhdCI6MTc4NTI1NTU2MSwidHMiOiJlY2MyZjFmMyIsImNpIjoidXNnQkY2Q0s4UkdPT2NqRjk1TTUtZyIsInR0IjoiYXBpIn0.BD10mA-vPcd5qfP3wsCzlnJL-r1XH3_y5vChAvUK414&v=DCBCC0D38A7F8B1FB11B6EAC5535ABBAD3B4579E&se=",
+          "finalUrl": "https://www.adzuna.in/details/5803530504?after_login=5803530504&apply=1&aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNjEsImlhdCI6MTc4NTI1NTU2MSwidHMiOiJlY2MyZjFmMyIsImNpIjoidXNnQkY2Q0s4UkdPT2NqRjk1TTUtZyIsInR0IjoiYXBpIn0.BD10mA-vPcd5qfP3wsCzlnJL-r1XH3_y5vChAvUK414&error=logged_out",
+          "status": 200
         }
       ],
       "candidatesChecked": [],
@@ -983,31 +902,17 @@
     },
     {
       "company": "Goldman Sachs",
-      "leadScore": 181,
+      "leadScore": 168,
       "leadFreshJobs": 2,
       "leadJuniorJobs": 2,
       "leadSources": [
         "AdzunaIndia"
       ],
       "leadSampleTitles": [
-        "Asset & Wealth Management - PWM Data Engineering - Associate - Hyderabad",
-        "GBM - Associate - Software Engineering - Bengaluru"
+        "GBM - Associate - Software Engineering - Bengaluru",
+        "Asset & Wealth Management - PWM Data Engineering - Associate - Hyderabad"
       ],
       "evidenceLinks": [
-        {
-          "title": "Asset & Wealth Management - PWM Data Engineering - Associate - Hyderabad",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5805371126?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5805371126?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Asset & Wealth Management - PWM Data Engineering - Associate - Hyderabad",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5805371126?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MTkzLCJ0dCI6ImFwaSIsImNpIjoid0NlZ0J6U0Y4UkdwMy1jRzVqdjNJdyIsImlhdCI6MTc4NDY1OTM5M30.fcSC5ywcJZFrDjLs1EnO8OYFS8nf9Iw0YQLHOY2IlRo&from_adp=1&v=1209D87012BB8A9EA45E3424B435A3F6D4ED7F1C&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5805371126?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MTkzLCJ0dCI6ImFwaSIsImNpIjoid0NlZ0J6U0Y4UkdwMy1jRzVqdjNJdyIsImlhdCI6MTc4NDY1OTM5M30.fcSC5ywcJZFrDjLs1EnO8OYFS8nf9Iw0YQLHOY2IlRo&from_adp=1&v=1209D87012BB8A9EA45E3424B435A3F6D4ED7F1C&se=",
-          "status": 403
-        },
         {
           "title": "GBM - Associate - Software Engineering - Bengaluru",
           "source": "AdzunaIndia",
@@ -1018,8 +923,22 @@
         {
           "title": "GBM - Associate - Software Engineering - Bengaluru",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5801758526?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTkzOTQsImNpIjoiYmxJTkNEU0Y4UkdRSmZONkdCSDk3dyIsImV4cCI6MTc4NTI2NDE5NH0.5b-jnLFAWPkvZwdkGYaXOyy5kJF4FujlEbXtvqs7ecs&from_adp=1&v=67531D2AF8402A93491D6F1E8C8E986E180A4F16&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5801758526?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTkzOTQsImNpIjoiYmxJTkNEU0Y4UkdRSmZONkdCSDk3dyIsImV4cCI6MTc4NTI2NDE5NH0.5b-jnLFAWPkvZwdkGYaXOyy5kJF4FujlEbXtvqs7ecs&from_adp=1&v=67531D2AF8402A93491D6F1E8C8E986E180A4F16&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5801758526?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NjMsImV4cCI6MTc4NTg2MDM2MywidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIiwiY2kiOiJTQTEwR0tDSzhSR2I1NTZ3YTdHUUl3In0.v9SWrW4_CmNKG9BtqACXFgvyzCoCeP_CcgRE5Zfq9Ms&from_adp=1&v=67531D2AF8402A93491D6F1E8C8E986E180A4F16&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5801758526?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NjMsImV4cCI6MTc4NTg2MDM2MywidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIiwiY2kiOiJTQTEwR0tDSzhSR2I1NTZ3YTdHUUl3In0.v9SWrW4_CmNKG9BtqACXFgvyzCoCeP_CcgRE5Zfq9Ms&from_adp=1&v=67531D2AF8402A93491D6F1E8C8E986E180A4F16&se=",
+          "status": 403
+        },
+        {
+          "title": "Asset & Wealth Management - PWM Data Engineering - Associate - Hyderabad",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5805371126?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5805371126?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Asset & Wealth Management - PWM Data Engineering - Associate - Hyderabad",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/land/ad/5805371126?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoiVHZfekdLQ0s4UkdZZHZNNzRsSkxZUSIsImV4cCI6MTc4NTg2MDM2NCwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NTI1NTU2NH0.wo2jmzS7prML74eWKM-K0woTya_5zwZL-hhGdBByzSg&from_adp=1&v=1209D87012BB8A9EA45E3424B435A3F6D4ED7F1C&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5805371126?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoiVHZfekdLQ0s4UkdZZHZNNzRsSkxZUSIsImV4cCI6MTc4NTg2MDM2NCwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NTI1NTU2NH0.wo2jmzS7prML74eWKM-K0woTya_5zwZL-hhGdBByzSg&from_adp=1&v=1209D87012BB8A9EA45E3424B435A3F6D4ED7F1C&se=",
           "status": 403
         }
       ],
@@ -1061,546 +980,7 @@
       "decision": "reject_no_verified_direct_source"
     },
     {
-      "company": "Upland Software",
-      "leadScore": 181,
-      "leadFreshJobs": 2,
-      "leadJuniorJobs": 2,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Software Engineer I",
-        "Software Engineer II"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Software Engineer I",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5806478624?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5806478624?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Software Engineer I",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5806478624?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoid3NPbUNEU0Y4UkdwMy1jRzVqdjNJdyIsImlhdCI6MTc4NDY1OTM5NSwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDE5NX0.z2SaPrMyhVU4ZTrClutfGteVM2oNeL0mqleVz71zm2s&from_adp=1&v=2910B82776CEC9D3FA3C2F661E479E59B09DE500&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5806478624?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoid3NPbUNEU0Y4UkdwMy1jRzVqdjNJdyIsImlhdCI6MTc4NDY1OTM5NSwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDE5NX0.z2SaPrMyhVU4ZTrClutfGteVM2oNeL0mqleVz71zm2s&from_adp=1&v=2910B82776CEC9D3FA3C2F661E479E59B09DE500&se=",
-          "status": 403
-        },
-        {
-          "title": "Software Engineer II",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5798250048?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5798250048?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Software Engineer II",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5798250048?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxOTYsInRzIjoiZWNjMmYxZjMiLCJjaSI6Ik1tc01DVFNGOFJHOU1aZlNXZmpyS3ciLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM5Nn0.rtAT1W_X-u70_w-fhWX69VjOLMWAuAgvHDIcnZ0Lkak&from_adp=1&v=CE7EBFBFC789F90D59767AC0D09D6F4597B481A1&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5798250048?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxOTYsInRzIjoiZWNjMmYxZjMiLCJjaSI6Ik1tc01DVFNGOFJHOU1aZlNXZmpyS3ciLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM5Nn0.rtAT1W_X-u70_w-fhWX69VjOLMWAuAgvHDIcnZ0Lkak&from_adp=1&v=CE7EBFBFC789F90D59767AC0D09D6F4597B481A1&se=",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "Align Technology",
-      "leadScore": 168,
-      "leadFreshJobs": 2,
-      "leadJuniorJobs": 2,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Associate Software Engineer, ServiceNow",
-        "Associate Software Engineer, ServiceNow"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Associate Software Engineer, ServiceNow",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5796414110?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5796414110?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Associate Software Engineer, ServiceNow",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5796414110?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6ImhJYW9DVFNGOFJHcmxhYXQwSTVGRkEiLCJ0dCI6ImFwaSIsImV4cCI6MTc4NTI2NDE5NywiaWF0IjoxNzg0NjU5Mzk3LCJ0cyI6ImVjYzJmMWYzIn0.aW_htgNCBXjDlXdwSQkpgE6yOSyS-PAuyWbQqNacSmY&from_adp=1&v=BE32CFE80F474C4596F775D0B2C74B48E964D141&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5796414110?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6ImhJYW9DVFNGOFJHcmxhYXQwSTVGRkEiLCJ0dCI6ImFwaSIsImV4cCI6MTc4NTI2NDE5NywiaWF0IjoxNzg0NjU5Mzk3LCJ0cyI6ImVjYzJmMWYzIn0.aW_htgNCBXjDlXdwSQkpgE6yOSyS-PAuyWbQqNacSmY&from_adp=1&v=BE32CFE80F474C4596F775D0B2C74B48E964D141&se=",
-          "status": 403
-        },
-        {
-          "title": "Associate Software Engineer, ServiceNow",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5796414126?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5796414126?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Associate Software Engineer, ServiceNow",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5796414126?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MTk3LCJjaSI6Im1uME9DalNGOFJHcDMtY0c1anYzSXciLCJpYXQiOjE3ODQ2NTkzOTcsInR0IjoiYXBpIn0.t9Eng6wtKkjp-gY53hLfzeZSQF3Y_kl2roMzkeJCNK0&from_adp=1&v=669D440298EA78D5AF3F37A054D78ACE5ED938CE&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5796414126?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MTk3LCJjaSI6Im1uME9DalNGOFJHcDMtY0c1anYzSXciLCJpYXQiOjE3ODQ2NTkzOTcsInR0IjoiYXBpIn0.t9Eng6wtKkjp-gY53hLfzeZSQF3Y_kl2roMzkeJCNK0&from_adp=1&v=669D440298EA78D5AF3F37A054D78ACE5ED938CE&se=",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "NCR Vyoix",
-      "leadScore": 168,
-      "leadFreshJobs": 2,
-      "leadJuniorJobs": 2,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Software Engineer I - Angular",
-        "Software Quality Engineer I"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Software Engineer I - Angular",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5796405013?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5796405013?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Software Engineer I - Angular",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5796405013?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxOTgsImNpIjoiZUQyc0NqU0Y4UkdRSmZONkdCSDk3dyIsImlhdCI6MTc4NDY1OTM5OCwidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIn0.GlRcpkj5b0_2BrthQCbMkEIJVcsdQ1k3cixXsJoVidI&from_adp=1&v=ED9325BB5383591C1FAF6BCE4D487A64422245E4&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5796405013?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxOTgsImNpIjoiZUQyc0NqU0Y4UkdRSmZONkdCSDk3dyIsImlhdCI6MTc4NDY1OTM5OCwidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIn0.GlRcpkj5b0_2BrthQCbMkEIJVcsdQ1k3cixXsJoVidI&from_adp=1&v=ED9325BB5383591C1FAF6BCE4D487A64422245E4&se=",
-          "status": 403
-        },
-        {
-          "title": "Software Quality Engineer I",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5796404997?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5796404997?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Software Quality Engineer I",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5796404997?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxOTksImNpIjoieWpJUEN6U0Y4Ukc5TVpmU1dmanJLdyIsInRzIjoiZWNjMmYxZjMiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM5OX0.ru3hq071oXQAD8FUy8UQuwYZqhAp5dpv3kTyWj1eGIY&from_adp=1&v=483B1CF906C1C61780DC361EC10FD6CD8196EA89&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5796404997?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQxOTksImNpIjoieWpJUEN6U0Y4Ukc5TVpmU1dmanJLdyIsInRzIjoiZWNjMmYxZjMiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTM5OX0.ru3hq071oXQAD8FUy8UQuwYZqhAp5dpv3kTyWj1eGIY&from_adp=1&v=483B1CF906C1C61780DC361EC10FD6CD8196EA89&se=",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "Graviton Research Capital",
-      "leadScore": 168,
-      "leadFreshJobs": 2,
-      "leadJuniorJobs": 2,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Intern - Software Engineer (2028 Graduates)",
-        "Intern - Software Engineer - Ultra Low Latency (2028 Graduates)"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Intern - Software Engineer (2028 Graduates)",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5801786979?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5801786979?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Intern - Software Engineer (2028 Graduates)",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5801786979?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6Imh1eXhDelNGOFJHZEpLX3VGMEtvQ3ciLCJleHAiOjE3ODUyNjQyMDAsImlhdCI6MTc4NDY1OTQwMCwidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIn0.7E-QJcotD4s2X5ec9O2V8RF2k9PMoDntpbdd_FcqU5w&from_adp=1&v=545640E30DFD1A57FE0ADF1912DF55CBC1A5F90F&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5801786979?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6Imh1eXhDelNGOFJHZEpLX3VGMEtvQ3ciLCJleHAiOjE3ODUyNjQyMDAsImlhdCI6MTc4NDY1OTQwMCwidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIn0.7E-QJcotD4s2X5ec9O2V8RF2k9PMoDntpbdd_FcqU5w&from_adp=1&v=545640E30DFD1A57FE0ADF1912DF55CBC1A5F90F&se=",
-          "status": 429
-        },
-        {
-          "title": "Intern - Software Engineer - Ultra Low Latency (2028 Graduates)",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5801770187?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5801770187?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Intern - Software Engineer - Ultra Low Latency (2028 Graduates)",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5801770187?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTk0MDEsImNpIjoiR3IwVkREU0Y4UkdFTU0tMXV1ek5WQSIsImV4cCI6MTc4NTI2NDIwMX0.2iNx43mRell52wJQh9-nkHLI5zjNNgCnJJqi1gbqtpg&from_adp=1&v=3C390BC72BC999C6F86BFDDCE5D6B833B8CF8669&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5801770187?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTk0MDEsImNpIjoiR3IwVkREU0Y4UkdFTU0tMXV1ek5WQSIsImV4cCI6MTc4NTI2NDIwMX0.2iNx43mRell52wJQh9-nkHLI5zjNNgCnJJqi1gbqtpg&from_adp=1&v=3C390BC72BC999C6F86BFDDCE5D6B833B8CF8669&se=",
-          "status": 429
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "Stripe",
-      "leadScore": 168,
-      "leadFreshJobs": 2,
-      "leadJuniorJobs": 2,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Software Engineer, Intern",
-        "Software Engineer, Intern"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Software Engineer, Intern",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5797283415?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5797283415?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Software Engineer, Intern",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5797283415?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQyMDIsInRzIjoiZWNjMmYxZjMiLCJ0dCI6ImFwaSIsImNpIjoiOUVDb0REU0Y4UkdwMy1jRzVqdjNJdyIsImlhdCI6MTc4NDY1OTQwMn0.Gy0Cfl-tW0oliRjwLlKu2MYIcz7VjWUT1EvPtK_Srp0&from_adp=1&v=9FF9DC13BD6B6653606368BB7D3C6B0AF802F362&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5797283415?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQyMDIsInRzIjoiZWNjMmYxZjMiLCJ0dCI6ImFwaSIsImNpIjoiOUVDb0REU0Y4UkdwMy1jRzVqdjNJdyIsImlhdCI6MTc4NDY1OTQwMn0.Gy0Cfl-tW0oliRjwLlKu2MYIcz7VjWUT1EvPtK_Srp0&from_adp=1&v=9FF9DC13BD6B6653606368BB7D3C6B0AF802F362&se=",
-          "status": 403
-        },
-        {
-          "title": "Software Engineer, Intern",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5796793518?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5796793518?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Software Engineer, Intern",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5796793518?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTQwMiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDIwMiwiY2kiOiJvc2tNRFRTRjhSR0VNTS0xdXV6TlZBIn0.zKNY4o0gPD43GQKkDvmrMDu5dBCp3XbFG77uJK5KMtk&from_adp=1&v=F772378B8F4AAD9D2EC805E21D7E7E87F6CFFD58&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5796793518?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTQwMiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDIwMiwiY2kiOiJvc2tNRFRTRjhSR0VNTS0xdXV6TlZBIn0.zKNY4o0gPD43GQKkDvmrMDu5dBCp3XbFG77uJK5KMtk&from_adp=1&v=F772378B8F4AAD9D2EC805E21D7E7E87F6CFFD58&se=",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "Reliance Industries Limited",
-      "leadScore": 168,
-      "leadFreshJobs": 2,
-      "leadJuniorJobs": 2,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Graduate Engineer Trainee ( 82773471 )",
-        "Graduate Engineer Trainee ( 82773428 )"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Graduate Engineer Trainee ( 82773471 )",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5792799031?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5792799031?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Graduate Engineer Trainee ( 82773471 )",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5792799031?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoicmdteERUU0Y4UkdVVWRTYnJvN1J6ZyIsImV4cCI6MTc4NTI2NDIwNCwiaWF0IjoxNzg0NjU5NDA0LCJ0cyI6ImVjYzJmMWYzIn0.b3AyRIyoKT6XrDPaE3sFDe1Nhsv6_LZQl6Z7hHOAuaM&from_adp=1&v=FE0FE3E70EC7C4CB56EF15DCF4A84686797FF89E&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5792799031?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoicmdteERUU0Y4UkdVVWRTYnJvN1J6ZyIsImV4cCI6MTc4NTI2NDIwNCwiaWF0IjoxNzg0NjU5NDA0LCJ0cyI6ImVjYzJmMWYzIn0.b3AyRIyoKT6XrDPaE3sFDe1Nhsv6_LZQl6Z7hHOAuaM&from_adp=1&v=FE0FE3E70EC7C4CB56EF15DCF4A84686797FF89E&se=",
-          "status": 403
-        },
-        {
-          "title": "Graduate Engineer Trainee ( 82773428 )",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5792257239?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5792257239?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Graduate Engineer Trainee ( 82773428 )",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5792257239?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6IjBQVWFEalNGOFJHUUpmTjZHQkg5N3ciLCJleHAiOjE3ODUyNjQyMDQsInR0IjoiYXBpIiwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NDY1OTQwNH0.45G0VoaxuqAoKxaAv9A8DrubuV7Mvs-ZWGI0UbPyJR4&from_adp=1&v=622F87C322D41133A5C15C1F012F204221677917&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5792257239?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6IjBQVWFEalNGOFJHUUpmTjZHQkg5N3ciLCJleHAiOjE3ODUyNjQyMDQsInR0IjoiYXBpIiwidHMiOiJlY2MyZjFmMyIsImlhdCI6MTc4NDY1OTQwNH0.45G0VoaxuqAoKxaAv9A8DrubuV7Mvs-ZWGI0UbPyJR4&from_adp=1&v=622F87C322D41133A5C15C1F012F204221677917&se=",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "Funding Societies",
-      "leadScore": 168,
-      "leadFreshJobs": 2,
-      "leadJuniorJobs": 2,
-      "leadSources": [
-        "Jooble"
-      ],
-      "leadSampleTitles": [
-        "Product Security Intern",
-        "Product Security Intern"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Product Security Intern",
-          "source": "Jooble",
-          "inputUrl": "https://jooble.org/jdp/8336560962188985366",
-          "finalUrl": "https://jooble.org/jdp/8336560962188985366",
-          "status": 403
-        },
-        {
-          "title": "Product Security Intern",
-          "source": "Jooble",
-          "inputUrl": "https://jooble.org/jdp/8655260588851198432",
-          "finalUrl": "https://jooble.org/jdp/8655260588851198432",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "BMW TechWorks",
+      "company": "Weekday AI",
       "leadScore": 146,
       "leadFreshJobs": 2,
       "leadJuniorJobs": 1,
@@ -1608,36 +988,101 @@
         "AdzunaIndia"
       ],
       "leadSampleTitles": [
-        "[SSP] Junior Embedded Developer",
-        "CATIA Infrastructure & Operations Engineer"
+        "Software Engineering - Semiconductor Equipment",
+        "Product Engineer"
       ],
       "evidenceLinks": [
         {
-          "title": "[SSP] Junior Embedded Developer",
+          "title": "Software Engineering - Semiconductor Equipment",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5790295823?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5790295823?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5818080071?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5818080071?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
-          "title": "[SSP] Junior Embedded Developer",
+          "title": "Software Engineering - Semiconductor Equipment",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5790295823?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTk0MDYsImV4cCI6MTc4NTI2NDIwNiwiY2kiOiJBdkkyRHpTRjhSR2RKS191RjBLb0N3In0.WiWfaV1Lz6FaHJAThsAG-MouGtFg6wtMFcpY2S6P17g&from_adp=1&v=54359E2C41118D7B8BE81D66E66FC816E04F2D1F&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5790295823?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwidHQiOiJhcGkiLCJpYXQiOjE3ODQ2NTk0MDYsImV4cCI6MTc4NTI2NDIwNiwiY2kiOiJBdkkyRHpTRjhSR2RKS191RjBLb0N3In0.WiWfaV1Lz6FaHJAThsAG-MouGtFg6wtMFcpY2S6P17g&from_adp=1&v=54359E2C41118D7B8BE81D66E66FC816E04F2D1F&se=",
+          "inputUrl": "https://www.adzuna.in/details/5818080071/apply?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTY1LCJleHAiOjE3ODU4NjAzNjUsImNpIjoiM0dXVkdhQ0s4UkdPT2NqRjk1TTUtZyIsInR0IjoiYXBpIn0.RCLpToHVBtvPZDct29n1WkGC9tM7sQWvSdxx2on78n0&v=D497AB0EB0EC355E56957FCB047456F121136BF0&se=",
+          "finalUrl": "https://www.adzuna.in/details/5818080071?after_login=5818080071&apply=1&aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTY1LCJleHAiOjE3ODU4NjAzNjUsImNpIjoiM0dXVkdhQ0s4UkdPT2NqRjk1TTUtZyIsInR0IjoiYXBpIn0.RCLpToHVBtvPZDct29n1WkGC9tM7sQWvSdxx2on78n0&error=logged_out",
+          "status": 200
+        },
+        {
+          "title": "Product Engineer",
+          "source": "AdzunaIndia",
+          "inputUrl": "https://www.adzuna.in/details/5800097481?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5800097481?utm_medium=api&utm_source=ecc2f1f3",
+          "status": 200
+        },
+        {
+          "title": "Product Engineer",
+          "source": "AdzunaIndia:outbound-apply",
+          "inputUrl": "https://www.adzuna.in/details/5800097481/apply?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NjcsInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODU4NjAzNjcsInR0IjoiYXBpIiwiY2kiOiJ6cy1jR3FDSzhSR0ZaS2VEcjhsb1ZnIn0.TIwc21YiTXESuOQ9zb6rlsIAMuorB7Wx1x44PbvHdog&v=C89AE7F47DF123B3D49932D6015F27FE8EB018FC&se=",
+          "finalUrl": "https://www.adzuna.in/details/5800097481?after_login=5800097481&apply=1&aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODUyNTU1NjcsInRzIjoiZWNjMmYxZjMiLCJleHAiOjE3ODU4NjAzNjcsInR0IjoiYXBpIiwiY2kiOiJ6cy1jR3FDSzhSR0ZaS2VEcjhsb1ZnIn0.TIwc21YiTXESuOQ9zb6rlsIAMuorB7Wx1x44PbvHdog&error=logged_out",
+          "status": 200
+        }
+      ],
+      "candidatesChecked": [],
+      "verifiedCandidates": [],
+      "directJobs": 0,
+      "radarCandidates": 0,
+      "strictIndiaEligible": 0,
+      "freshStrictIndia": 0,
+      "strictByLocation": {},
+      "zeroToFourMatches": 0,
+      "lanes": {
+        "zero_to_four": {
+          "label": "0-4/open-level",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "two_to_six": {
+          "label": "2-6/core",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "sales_growth_0_4": {
+          "label": "Sales/Growth 0-4",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        },
+        "senior": {
+          "label": "Senior",
+          "matches": 0,
+          "freshMatches": 0,
+          "samples": []
+        }
+      },
+      "sampleStrictJobs": [],
+      "decision": "reject_no_verified_direct_source"
+    },
+    {
+      "company": "Weekday",
+      "leadScore": 146,
+      "leadFreshJobs": 2,
+      "leadJuniorJobs": 1,
+      "leadSources": [
+        "Jooble"
+      ],
+      "leadSampleTitles": [
+        "Graphic Designer & Video Editor",
+        "Help Desk Engineer"
+      ],
+      "evidenceLinks": [
+        {
+          "title": "Graphic Designer & Video Editor",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/-5396422118008090344",
+          "finalUrl": "https://jooble.org/jdp/-5396422118008090344",
           "status": 403
         },
         {
-          "title": "CATIA Infrastructure & Operations Engineer",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5805360944?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5805360944?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "CATIA Infrastructure & Operations Engineer",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5805360944?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQyMDcsImNpIjoic3NtYUR6U0Y4UkdRSmZONkdCSDk3dyIsImlhdCI6MTc4NDY1OTQwNywidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIn0.j5KLiTyFtC-i3JRV7ieU1Ykuwa8_7DIRf7Nn7gbXTE0&from_adp=1&v=01D8D8C8E93315AE391FAE783451D0E4F861752E&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5805360944?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQyMDcsImNpIjoic3NtYUR6U0Y4UkdRSmZONkdCSDk3dyIsImlhdCI6MTc4NDY1OTQwNywidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIn0.j5KLiTyFtC-i3JRV7ieU1Ykuwa8_7DIRf7Nn7gbXTE0&from_adp=1&v=01D8D8C8E93315AE391FAE783451D0E4F861752E&se=",
+          "title": "Help Desk Engineer",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/8611465330828552749",
+          "finalUrl": "https://jooble.org/jdp/8611465330828552749",
           "status": 403
         }
       ],
@@ -1679,109 +1124,30 @@
       "decision": "reject_no_verified_direct_source"
     },
     {
-      "company": "Portless",
+      "company": "CXG",
       "leadScore": 133,
       "leadFreshJobs": 2,
       "leadJuniorJobs": 1,
       "leadSources": [
-        "HNWhoIsHiring"
+        "Jooble"
       ],
       "leadSampleTitles": [
-        "Startup hiring roles",
-        "Startup hiring roles"
+        "Graphic Designer - AI & Creative",
+        "Freelance Graphic Designer"
       ],
       "evidenceLinks": [
         {
-          "title": "Startup hiring roles",
-          "source": "HNWhoIsHiring",
-          "inputUrl": "https://news.ycombinator.com/item?id=48915735",
-          "finalUrl": "https://news.ycombinator.com/item?id=48915735",
-          "status": 429
-        },
-        {
-          "title": "Startup hiring roles",
-          "source": "HNWhoIsHiring",
-          "inputUrl": "https://news.ycombinator.com/item?id=48889875",
-          "finalUrl": "https://news.ycombinator.com/item?id=48889875",
-          "status": 429
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "Microsoft Corporation",
-      "leadScore": 126,
-      "leadFreshJobs": 1,
-      "leadJuniorJobs": 1,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Software Engineering INTERN",
-        "Site Reliability Engineering 2"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Software Engineering INTERN",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5775777688?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5775777688?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Software Engineering INTERN",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5775777688?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MjA5LCJpYXQiOjE3ODQ2NTk0MDksImNpIjoiY3R3dkVUU0Y4UkdwMy1jRzVqdjNJdyIsInR0IjoiYXBpIn0.MopDmLO3toYnzCDwoQeVpNud3ZlP7t-PFTTYSYQtIxU&from_adp=1&v=8B7D27DC4A7BE6CAD854F8EC6052D023DE8AA493&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5775777688?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MjA5LCJpYXQiOjE3ODQ2NTk0MDksImNpIjoiY3R3dkVUU0Y4UkdwMy1jRzVqdjNJdyIsInR0IjoiYXBpIn0.MopDmLO3toYnzCDwoQeVpNud3ZlP7t-PFTTYSYQtIxU&from_adp=1&v=8B7D27DC4A7BE6CAD854F8EC6052D023DE8AA493&se=",
+          "title": "Graphic Designer - AI & Creative",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/2708700770181794750",
+          "finalUrl": "https://jooble.org/jdp/2708700770181794750",
           "status": 403
         },
         {
-          "title": "Site Reliability Engineering 2",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5807874082?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5807874082?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Site Reliability Engineering 2",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5807874082?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQyMTAsImNpIjoiMnVTYkVUU0Y4UkdFTU0tMXV1ek5WQSIsInR0IjoiYXBpIiwiaWF0IjoxNzg0NjU5NDEwLCJ0cyI6ImVjYzJmMWYzIn0.O5dduKH6F6vhwVhlSqz0RImWttcGZ3DRcK9YuLpKS4w&from_adp=1&v=680694C3C155EE73C270F2EBFCDA4FC2EBCDDF1E&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5807874082?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQyMTAsImNpIjoiMnVTYkVUU0Y4UkdFTU0tMXV1ek5WQSIsInR0IjoiYXBpIiwiaWF0IjoxNzg0NjU5NDEwLCJ0cyI6ImVjYzJmMWYzIn0.O5dduKH6F6vhwVhlSqz0RImWttcGZ3DRcK9YuLpKS4w&from_adp=1&v=680694C3C155EE73C270F2EBFCDA4FC2EBCDDF1E&se=",
+          "title": "Freelance Graphic Designer",
+          "source": "Jooble",
+          "inputUrl": "https://jooble.org/jdp/-325632132102438148",
+          "finalUrl": "https://jooble.org/jdp/-325632132102438148",
           "status": 403
         }
       ],
@@ -1823,349 +1189,44 @@
       "decision": "reject_no_verified_direct_source"
     },
     {
-      "company": "Ecolab",
-      "leadScore": 97,
+      "company": "Pitney Bowes",
+      "leadScore": 161,
       "leadFreshJobs": 1,
-      "leadJuniorJobs": 1,
+      "leadJuniorJobs": 2,
       "leadSources": [
         "AdzunaIndia"
       ],
       "leadSampleTitles": [
+        "Associate Software Engineer",
         "Associate Software Engineer"
       ],
       "evidenceLinks": [
         {
           "title": "Associate Software Engineer",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5808495076?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5808495076?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5815847115?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5815847115?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
           "title": "Associate Software Engineer",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5808495076?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQyMTEsImlhdCI6MTc4NDY1OTQxMSwiY2kiOiJBQ1EyRWpTRjhSR3JsYWF0MEk1RkZBIiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.Zb0q67L29Fs8ddc1O6mfDDQi9UTQf6vSymdkPKu4_iM&from_adp=1&v=DE3DB60DE8061BBC5CACF478CF725C0CF0F5FAB1&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5808495076?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQyMTEsImlhdCI6MTc4NDY1OTQxMSwiY2kiOiJBQ1EyRWpTRjhSR3JsYWF0MEk1RkZBIiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.Zb0q67L29Fs8ddc1O6mfDDQi9UTQf6vSymdkPKu4_iM&from_adp=1&v=DE3DB60DE8061BBC5CACF478CF725C0CF0F5FAB1&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5815847115?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNzEsImNpIjoiVnRFa0hhQ0s4UkdaQmU3OERxU2dXUSIsInRzIjoiZWNjMmYxZjMiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NTI1NTU3MX0.zhbZgHGOxoWxbK0lUpa44ijpCfoGKbFHZ93iTpAN2Lo&from_adp=1&v=2AD5145CA107FA6552C4815ABB5D46B27511FC46&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5815847115?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNzEsImNpIjoiVnRFa0hhQ0s4UkdaQmU3OERxU2dXUSIsInRzIjoiZWNjMmYxZjMiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NTI1NTU3MX0.zhbZgHGOxoWxbK0lUpa44ijpCfoGKbFHZ93iTpAN2Lo&from_adp=1&v=2AD5145CA107FA6552C4815ABB5D46B27511FC46&se=",
           "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
         },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "Wolters Kluwer",
-      "leadScore": 97,
-      "leadFreshJobs": 1,
-      "leadJuniorJobs": 1,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Associate Product Software Engineer"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Associate Product Software Engineer",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5807495882?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5807495882?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Associate Product Software Engineer",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5807495882?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQyMTMsImNpIjoibmljcUV6U0Y4UkdRSmZONkdCSDk3dyIsImlhdCI6MTc4NDY1OTQxMywidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIn0.8tHUErBsHRf82kcIyweCAceF_CLT3vu9SOdR_1afKjA&from_adp=1&v=3C0EBB71A0991871D16C2987E58ED0D77D4EF673&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5807495882?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQyMTMsImNpIjoibmljcUV6U0Y4UkdRSmZONkdCSDk3dyIsImlhdCI6MTc4NDY1OTQxMywidHMiOiJlY2MyZjFmMyIsInR0IjoiYXBpIn0.8tHUErBsHRf82kcIyweCAceF_CLT3vu9SOdR_1afKjA&from_adp=1&v=3C0EBB71A0991871D16C2987E58ED0D77D4EF673&se=",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "Xperi",
-      "leadScore": 97,
-      "leadFreshJobs": 1,
-      "leadJuniorJobs": 1,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Associate Engineer- Software Development"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Associate Engineer- Software Development",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5806546812?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5806546812?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Associate Engineer- Software Development",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5806546812?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MjE0LCJpYXQiOjE3ODQ2NTk0MTQsImNpIjoiSmczUUV6U0Y4UkdybGFhdDBJNUZGQSIsInR0IjoiYXBpIn0.EDRW3jriKRASKPM97mGaq5Ok1sHQxOnZoQF9PHQcY5Y&from_adp=1&v=951BCBF2631515DCD33E46BDF9663E435F76D74C&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5806546812?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiZXhwIjoxNzg1MjY0MjE0LCJpYXQiOjE3ODQ2NTk0MTQsImNpIjoiSmczUUV6U0Y4UkdybGFhdDBJNUZGQSIsInR0IjoiYXBpIn0.EDRW3jriKRASKPM97mGaq5Ok1sHQxOnZoQF9PHQcY5Y&from_adp=1&v=951BCBF2631515DCD33E46BDF9663E435F76D74C&se=",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "S&P Global",
-      "leadScore": 97,
-      "leadFreshJobs": 1,
-      "leadJuniorJobs": 1,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Associate Software Development Engineer - Information Security"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Associate Software Development Engineer - Information Security",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5806276463?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5806276463?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Associate Software Development Engineer - Information Security",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5806276463?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0NjU5NDE1LCJleHAiOjE3ODUyNjQyMTUsImNpIjoiVHJ4MUZEU0Y4UkdVVWRTYnJvN1J6ZyIsInR0IjoiYXBpIn0.istsU1i38cdKRPzHmhX7FN2q0Q3AWDE5kRA7j1ElHyQ&from_adp=1&v=22CE0E4D3CDD4505E117CE4AAFC27AE9E6571DC9&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5806276463?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg0NjU5NDE1LCJleHAiOjE3ODUyNjQyMTUsImNpIjoiVHJ4MUZEU0Y4UkdVVWRTYnJvN1J6ZyIsInR0IjoiYXBpIn0.istsU1i38cdKRPzHmhX7FN2q0Q3AWDE5kRA7j1ElHyQ&from_adp=1&v=22CE0E4D3CDD4505E117CE4AAFC27AE9E6571DC9&se=",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "Valtitude",
-      "leadScore": 97,
-      "leadFreshJobs": 1,
-      "leadJuniorJobs": 1,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Associate Software Engineer Full Stack and Cloud Pune India Office"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Associate Software Engineer Full Stack and Cloud Pune India Office",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5805535218?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5805535218?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Associate Software Engineer Full Stack and Cloud Pune India Office",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5805535218?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTQxNiwiY2kiOiJvaDhZRlRTRjhSRzlNWmZTV2Zqckt3IiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDIxNn0.Tyk8uxaG6iZGn1t1mz10cccBL_1U1YEifLI31-Fjo6I&from_adp=1&v=730CF954E2C6E54046ECBD9DA363F1C4513BAFB8&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5805535218?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTQxNiwiY2kiOiJvaDhZRlRTRjhSRzlNWmZTV2Zqckt3IiwidHMiOiJlY2MyZjFmMyIsImV4cCI6MTc4NTI2NDIxNn0.Tyk8uxaG6iZGn1t1mz10cccBL_1U1YEifLI31-Fjo6I&from_adp=1&v=730CF954E2C6E54046ECBD9DA363F1C4513BAFB8&se=",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "London Stock Exchange Group",
-      "leadScore": 97,
-      "leadFreshJobs": 1,
-      "leadJuniorJobs": 1,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Associate Software Engineer"
-      ],
-      "evidenceLinks": [
         {
           "title": "Associate Software Engineer",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5805363138?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5805363138?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5798275135?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5798275135?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
           "title": "Associate Software Engineer",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5805363138?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoiMWhDN0ZUU0Y4UkdybGFhdDBJNUZGQSIsImlhdCI6MTc4NDY1OTQxNywiZXhwIjoxNzg1MjY0MjE3LCJ0cyI6ImVjYzJmMWYzIn0.Kc45JKWQSF5FguGEPGKVir4pOZ0G0O3CSIwQseoeBE4&from_adp=1&v=31DEEAC237DE0DCF8040D2133751937FE0221C81&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5805363138?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0dCI6ImFwaSIsImNpIjoiMWhDN0ZUU0Y4UkdybGFhdDBJNUZGQSIsImlhdCI6MTc4NDY1OTQxNywiZXhwIjoxNzg1MjY0MjE3LCJ0cyI6ImVjYzJmMWYzIn0.Kc45JKWQSF5FguGEPGKVir4pOZ0G0O3CSIwQseoeBE4&from_adp=1&v=31DEEAC237DE0DCF8040D2133751937FE0221C81&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5798275135?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNzIsInRzIjoiZWNjMmYxZjMiLCJpYXQiOjE3ODUyNTU1NzIsImNpIjoiWVBHUUhhQ0s4UkdiNTU2d2E3R1FJdyIsInR0IjoiYXBpIn0.bfmB95Yx8hkIQgE8TCLTzBn4mgivaFp5S73IA_BMqxE&from_adp=1&v=4216B49D47D5D28A03C6C83189786DD4D6754285&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5798275135?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODU4NjAzNzIsInRzIjoiZWNjMmYxZjMiLCJpYXQiOjE3ODUyNTU1NzIsImNpIjoiWVBHUUhhQ0s4UkdiNTU2d2E3R1FJdyIsInR0IjoiYXBpIn0.bfmB95Yx8hkIQgE8TCLTzBn4mgivaFp5S73IA_BMqxE&from_adp=1&v=4216B49D47D5D28A03C6C83189786DD4D6754285&se=",
           "status": 403
         }
       ],
@@ -2207,157 +1268,44 @@
       "decision": "reject_no_verified_direct_source"
     },
     {
-      "company": "ReliaQuest",
-      "leadScore": 97,
+      "company": "TraceLink",
+      "leadScore": 113,
       "leadFreshJobs": 1,
       "leadJuniorJobs": 1,
       "leadSources": [
         "AdzunaIndia"
       ],
       "leadSampleTitles": [
-        "Associate Software Engineer"
+        "Software Engineer in Test III",
+        "Agentic AI Engineer"
       ],
       "evidenceLinks": [
         {
-          "title": "Associate Software Engineer",
+          "title": "Software Engineer in Test III",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5805357290?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5805357290?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5811356508?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5811356508?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
-          "title": "Associate Software Engineer",
+          "title": "Software Engineer in Test III",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5805357290?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6ImRxVllGalNGOFJHcmxhYXQwSTVGRkEiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTQxOCwiZXhwIjoxNzg1MjY0MjE4LCJ0cyI6ImVjYzJmMWYzIn0.9lIgDYmc3AJT8EVw5-UyE4QsLw3v9RkohRVKZ30p6_A&from_adp=1&v=BF0B0DCF571838E94C33EC3F9D8DD72A93D01D27&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5805357290?aztt=eyJhbGciOiJIUzI1NiJ9.eyJjaSI6ImRxVllGalNGOFJHcmxhYXQwSTVGRkEiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTQxOCwiZXhwIjoxNzg1MjY0MjE4LCJ0cyI6ImVjYzJmMWYzIn0.9lIgDYmc3AJT8EVw5-UyE4QsLw3v9RkohRVKZ30p6_A&from_adp=1&v=BF0B0DCF571838E94C33EC3F9D8DD72A93D01D27&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5811356508?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiY2kiOiIwSlkwSHFDSzhSR2g0TW9qNHh0Yzl3IiwidHQiOiJhcGkiLCJleHAiOjE3ODU4NjAzNzMsImlhdCI6MTc4NTI1NTU3M30.zfdygpO04SpprGQmIvWQCWRn9a-AZVsLtXlQcOOStwU&from_adp=1&v=1C697A9E2D00626DB207D4EFDBC7948AAE0A0038&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5811356508?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiY2kiOiIwSlkwSHFDSzhSR2g0TW9qNHh0Yzl3IiwidHQiOiJhcGkiLCJleHAiOjE3ODU4NjAzNzMsImlhdCI6MTc4NTI1NTU3M30.zfdygpO04SpprGQmIvWQCWRn9a-AZVsLtXlQcOOStwU&from_adp=1&v=1C697A9E2D00626DB207D4EFDBC7948AAE0A0038&se=",
           "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
         },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "Schneider Electric",
-      "leadScore": 97,
-      "leadFreshJobs": 1,
-      "leadJuniorJobs": 1,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Engineer I, Embededd Software Test"
-      ],
-      "evidenceLinks": [
         {
-          "title": "Engineer I, Embededd Software Test",
+          "title": "Agentic AI Engineer",
           "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5808723485?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5808723485?utm_medium=api&utm_source=ecc2f1f3",
+          "inputUrl": "https://www.adzuna.in/details/5678401260?utm_medium=api&utm_source=ecc2f1f3",
+          "finalUrl": "https://www.adzuna.in/details/5678401260?utm_medium=api&utm_source=ecc2f1f3",
           "status": 200
         },
         {
-          "title": "Engineer I, Embededd Software Test",
+          "title": "Agentic AI Engineer",
           "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5808723485?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQyMTksImNpIjoiRmtYMUZqU0Y4UkdFTU0tMXV1ek5WQSIsInRzIjoiZWNjMmYxZjMiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTQxOX0.XXdmiOov6Rn5YQ3qKCSi-giEN_EG2h8_g-KWLeobluw&from_adp=1&v=6CC7F2D65A355FEA0453655AF071E5911613BE96&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5808723485?aztt=eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODUyNjQyMTksImNpIjoiRmtYMUZqU0Y4UkdFTU0tMXV1ek5WQSIsInRzIjoiZWNjMmYxZjMiLCJ0dCI6ImFwaSIsImlhdCI6MTc4NDY1OTQxOX0.XXdmiOov6Rn5YQ3qKCSi-giEN_EG2h8_g-KWLeobluw&from_adp=1&v=6CC7F2D65A355FEA0453655AF071E5911613BE96&se=",
-          "status": 403
-        }
-      ],
-      "candidatesChecked": [],
-      "verifiedCandidates": [],
-      "directJobs": 0,
-      "radarCandidates": 0,
-      "strictIndiaEligible": 0,
-      "freshStrictIndia": 0,
-      "strictByLocation": {},
-      "zeroToFourMatches": 0,
-      "lanes": {
-        "zero_to_four": {
-          "label": "0-4/open-level",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "two_to_six": {
-          "label": "2-6/core",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "sales_growth_0_4": {
-          "label": "Sales/Growth 0-4",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        },
-        "senior": {
-          "label": "Senior",
-          "matches": 0,
-          "freshMatches": 0,
-          "samples": []
-        }
-      },
-      "sampleStrictJobs": [],
-      "decision": "reject_no_verified_direct_source"
-    },
-    {
-      "company": "Liberty Wireless Technologies",
-      "leadScore": 97,
-      "leadFreshJobs": 1,
-      "leadJuniorJobs": 1,
-      "leadSources": [
-        "AdzunaIndia"
-      ],
-      "leadSampleTitles": [
-        "Software Engineer I/II (AI Platform)"
-      ],
-      "evidenceLinks": [
-        {
-          "title": "Software Engineer I/II (AI Platform)",
-          "source": "AdzunaIndia",
-          "inputUrl": "https://www.adzuna.in/details/5807443532?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5807443532?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200
-        },
-        {
-          "title": "Software Engineer I/II (AI Platform)",
-          "source": "AdzunaIndia:outbound-apply",
-          "inputUrl": "https://www.adzuna.in/land/ad/5807443532?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQ2NTk0MjAsImV4cCI6MTc4NTI2NDIyMCwiY2kiOiJBZ2FURnpTRjhSR3JsYWF0MEk1RkZBIiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.MOrnxM6b7hVx2ngSXTFPanZpNVeaCuMfVWMX_8B_fxk&from_adp=1&v=A64FF7EF27E2BC371422E54978A56BF1162E33B4&se=",
-          "finalUrl": "https://www.adzuna.in/land/ad/5807443532?aztt=eyJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODQ2NTk0MjAsImV4cCI6MTc4NTI2NDIyMCwiY2kiOiJBZ2FURnpTRjhSR3JsYWF0MEk1RkZBIiwidHQiOiJhcGkiLCJ0cyI6ImVjYzJmMWYzIn0.MOrnxM6b7hVx2ngSXTFPanZpNVeaCuMfVWMX_8B_fxk&from_adp=1&v=A64FF7EF27E2BC371422E54978A56BF1162E33B4&se=",
+          "inputUrl": "https://www.adzuna.in/land/ad/5678401260?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTczLCJleHAiOjE3ODU4NjAzNzMsImNpIjoieUtTaEhxQ0s4UkdPT2NqRjk1TTUtZyIsInR0IjoiYXBpIn0.ghS2ayQhbE08Ti300dLvj3nmCY7iXCaaksLvqc7MtIQ&from_adp=1&v=CC8969ECAFB39B90CE07EADF08924FE249B6A665&se=",
+          "finalUrl": "https://www.adzuna.in/land/ad/5678401260?aztt=eyJhbGciOiJIUzI1NiJ9.eyJ0cyI6ImVjYzJmMWYzIiwiaWF0IjoxNzg1MjU1NTczLCJleHAiOjE3ODU4NjAzNzMsImNpIjoieUtTaEhxQ0s4UkdPT2NqRjk1TTUtZyIsInR0IjoiYXBpIn0.ghS2ayQhbE08Ti300dLvj3nmCY7iXCaaksLvqc7MtIQ&from_adp=1&v=CC8969ECAFB39B90CE07EADF08924FE249B6A665&se=",
           "status": 403
         }
       ],

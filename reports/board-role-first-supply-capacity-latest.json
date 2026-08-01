@@ -1,0 +1,314 @@
+{
+  "generatedAt": "2026-07-30T17:54:29.513Z",
+  "reportOnly": true,
+  "minScore": 65,
+  "windows": [
+    "7d",
+    "14d"
+  ],
+  "sources": [
+    {
+      "label": "WellfoundVerifiedResearch",
+      "raw": 8,
+      "timedOut": false,
+      "error": ""
+    },
+    {
+      "label": "CutshortVerifiedIndia",
+      "raw": 1,
+      "timedOut": false,
+      "error": ""
+    }
+  ],
+  "totalUniqueFetched": 9,
+  "profiles": {
+    "software-0-4": {
+      "label": "Software Engineer 0-4",
+      "window7d": {
+        "totalFetched": 9,
+        "eligible": 9,
+        "companies": 9,
+        "countsByBucket": {
+          "WellfoundVerifiedResearch": 8,
+          "VerifiedJobBoards": 1
+        },
+        "countsByLocation": {
+          "india_remote_verified": 9
+        },
+        "rejected": {
+          "stale": 0,
+          "location": 0,
+          "role": 0,
+          "level": 0,
+          "stack": 0,
+          "blocked": 0,
+          "lowScore": 0,
+          "unknownFreshness": 0
+        },
+        "samples": [
+          {
+            "title": "Full Stack Engineer - Spring Boot + React",
+            "company": "Matrix Requirements",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India",
+            "posted": "2026-07-30",
+            "ageDays": 0.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react"
+          },
+          {
+            "title": "Full Stack Engineer",
+            "company": "Gravity AI",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Bengaluru",
+            "posted": "2026-07-30",
+            "ageDays": 0.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/3991521-full-stack-engineer"
+          },
+          {
+            "title": "Software Engineer",
+            "company": "TrickCV",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-29",
+            "ageDays": 1.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4144645-software-engineer"
+          },
+          {
+            "title": "Software Developer",
+            "company": "SWARA AI",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-28",
+            "ageDays": 2.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4475642-software-developer"
+          },
+          {
+            "title": "Full Stack Engineer Intern",
+            "company": "PNEUMA",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Bangalore Urban",
+            "posted": "2026-07-28",
+            "ageDays": 2.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern"
+          },
+          {
+            "title": "Software Engineer",
+            "company": "Aadyatech",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-27",
+            "ageDays": 3.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4490092-software-engineer-clone"
+          },
+          {
+            "title": "Software Engineer Intern",
+            "company": "Venwiz",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide / Bengaluru",
+            "posted": "2026-07-24",
+            "ageDays": 6.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4039710-software-engineer-intern"
+          },
+          {
+            "title": "Full Stack Software Engineer Intern",
+            "company": "Fluexy",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Bangalore Urban",
+            "posted": "2026-07-24",
+            "ageDays": 6.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/3834066-full-stack-software-engineer-intern"
+          },
+          {
+            "title": "Full Stack SDE",
+            "company": "CT Nova",
+            "source": "CutshortVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "Remote India",
+            "posted": "2026-07-24",
+            "ageDays": 6.7,
+            "score": 100,
+            "url": "https://cutshort.io/job/Full-Stack-SDE-CT-Nova-jo9fow8g"
+          }
+        ]
+      },
+      "window14d": {
+        "totalFetched": 9,
+        "eligible": 9,
+        "companies": 9,
+        "countsByBucket": {
+          "WellfoundVerifiedResearch": 8,
+          "VerifiedJobBoards": 1
+        },
+        "countsByLocation": {
+          "india_remote_verified": 9
+        },
+        "rejected": {
+          "stale": 0,
+          "location": 0,
+          "role": 0,
+          "level": 0,
+          "stack": 0,
+          "blocked": 0,
+          "lowScore": 0,
+          "unknownFreshness": 0
+        },
+        "samples": [
+          {
+            "title": "Full Stack Engineer - Spring Boot + React",
+            "company": "Matrix Requirements",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India",
+            "posted": "2026-07-30",
+            "ageDays": 0.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react"
+          },
+          {
+            "title": "Full Stack Engineer",
+            "company": "Gravity AI",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Bengaluru",
+            "posted": "2026-07-30",
+            "ageDays": 0.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/3991521-full-stack-engineer"
+          },
+          {
+            "title": "Software Engineer",
+            "company": "TrickCV",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-29",
+            "ageDays": 1.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4144645-software-engineer"
+          },
+          {
+            "title": "Software Developer",
+            "company": "SWARA AI",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-28",
+            "ageDays": 2.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4475642-software-developer"
+          },
+          {
+            "title": "Full Stack Engineer Intern",
+            "company": "PNEUMA",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Bangalore Urban",
+            "posted": "2026-07-28",
+            "ageDays": 2.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern"
+          },
+          {
+            "title": "Software Engineer",
+            "company": "Aadyatech",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide",
+            "posted": "2026-07-27",
+            "ageDays": 3.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4490092-software-engineer-clone"
+          },
+          {
+            "title": "Software Engineer Intern",
+            "company": "Venwiz",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Worldwide / Bengaluru",
+            "posted": "2026-07-24",
+            "ageDays": 6.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/4039710-software-engineer-intern"
+          },
+          {
+            "title": "Full Stack Software Engineer Intern",
+            "company": "Fluexy",
+            "source": "WellfoundVerifiedResearch",
+            "bucket": "WellfoundVerifiedResearch",
+            "location": "Remote India / Bangalore Urban",
+            "posted": "2026-07-24",
+            "ageDays": 6.7,
+            "score": 100,
+            "url": "https://wellfound.com/jobs/3834066-full-stack-software-engineer-intern"
+          },
+          {
+            "title": "Full Stack SDE",
+            "company": "CT Nova",
+            "source": "CutshortVerifiedIndia",
+            "bucket": "VerifiedJobBoards",
+            "location": "Remote India",
+            "posted": "2026-07-24",
+            "ageDays": 6.7,
+            "score": 100,
+            "url": "https://cutshort.io/job/Full-Stack-SDE-CT-Nova-jo9fow8g"
+          }
+        ]
+      }
+    },
+    "software-senior": {
+      "label": "Software Engineer Senior",
+      "window7d": {
+        "totalFetched": 9,
+        "eligible": 0,
+        "companies": 0,
+        "countsByBucket": {},
+        "countsByLocation": {},
+        "rejected": {
+          "stale": 0,
+          "location": 0,
+          "role": 0,
+          "level": 9,
+          "stack": 0,
+          "blocked": 0,
+          "lowScore": 0,
+          "unknownFreshness": 0
+        },
+        "samples": []
+      },
+      "window14d": {
+        "totalFetched": 9,
+        "eligible": 0,
+        "companies": 0,
+        "countsByBucket": {},
+        "countsByLocation": {},
+        "rejected": {
+          "stale": 0,
+          "location": 0,
+          "role": 0,
+          "level": 9,
+          "stack": 0,
+          "blocked": 0,
+          "lowScore": 0,
+          "unknownFreshness": 0
+        },
+        "samples": []
+      }
+    }
+  }
+}

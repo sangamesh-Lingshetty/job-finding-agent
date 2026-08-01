@@ -1,0 +1,652 @@
+{
+  "generatedAt": "2026-08-01T09:15:36.327Z",
+  "purpose": "Direct-source-first discovery: inspect official ATS/company sources before board backtrace, then pass exact jobs into the existing role-first gates.",
+  "activeProductPathChanged": false,
+  "complete": true,
+  "timedOut": false,
+  "rule": "Report-only. Do not promote or deliver anything from this lane until the existing role-first, radar, and daily quality gates pass.",
+  "config": {
+    "scope": "approved_plus_queue",
+    "companyLimit": 8,
+    "companyOffset": 0,
+    "concurrency": 2,
+    "companyTimeoutMs": 25000,
+    "runTimeoutMs": 150000,
+    "maxLeadsPerCompany": 4,
+    "atsTypes": [
+      "greenhouse",
+      "lever",
+      "keka"
+    ],
+    "remoteFocus": "remote_first",
+    "remoteLocationStatuses": [
+      "india_remote_verified",
+      "global_india_eligible",
+      "no_restriction_remote"
+    ],
+    "roleLeadsOutput": "data\\company-seeds\\direct-source-first-role-leads.json"
+  },
+  "summary": {
+    "companiesSelected": 8,
+    "directJobs": 101,
+    "radarJobs": 98,
+    "usefulLeads": 4,
+    "roleFirstReadyLeads": 1,
+    "byAts": {
+      "greenhouse": 5,
+      "keka": 1,
+      "lever": 2
+    },
+    "bySourceBucket": {
+      "network_verification_queue": 2,
+      "approved_live_registry": 6
+    },
+    "decisions": {
+      "fresh_junior_gold_lead": 1,
+      "fresh_open_level_watch": 1,
+      "stale_junior_watch": 2
+    },
+    "fetchErrors": 2
+  },
+  "selectedCompanies": [
+    {
+      "name": "Automattic",
+      "atsType": "greenhouse",
+      "atsSlug": "automattic",
+      "careersUrl": "https://automattic.com/work-with-us/",
+      "priority": 1,
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "remoteIndiaConfidence": "high",
+      "source": "productCompanyRadar",
+      "sourceKind": "product_watchlist",
+      "sourceAction": "",
+      "discoveryEvidence": "needs radar:scout proof for India freshness and 0-4 fit",
+      "sourceBucket": "network_verification_queue",
+      "producerScore": 0,
+      "juniorJobs": 0,
+      "freshJobs": 0,
+      "sampleJobs": []
+    },
+    {
+      "name": "Zuddl",
+      "atsType": "keka",
+      "atsSlug": "zuddl.keka.com|deb3aadf-d15f-4d65-a118-28e05ab0fb5e|default",
+      "careersUrl": "https://www.zuddl.com/careers",
+      "priority": 1,
+      "registryStatus": "watch",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "remoteIndiaConfidence": "high",
+      "source": "productCompanyRadar",
+      "sourceKind": "product_watchlist",
+      "sourceAction": "",
+      "discoveryEvidence": "needs radar:scout proof for India freshness and 0-4 fit",
+      "sourceBucket": "network_verification_queue",
+      "producerScore": 0,
+      "juniorJobs": 0,
+      "freshJobs": 0,
+      "sampleJobs": []
+    },
+    {
+      "name": "Canonical",
+      "atsType": "greenhouse",
+      "atsSlug": "canonical",
+      "careersUrl": "",
+      "priority": 1,
+      "registryStatus": "keep_watch",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_or_global_ok",
+      "remoteIndiaConfidence": "high",
+      "source": "approved_live_registry",
+      "sourceKind": "approved_live_registry",
+      "sourceAction": "",
+      "discoveryEvidence": "",
+      "sourceBucket": "approved_live_registry",
+      "producerScore": 0,
+      "juniorJobs": 0,
+      "freshJobs": 0,
+      "sampleJobs": []
+    },
+    {
+      "name": "GitLab",
+      "atsType": "greenhouse",
+      "atsSlug": "gitlab",
+      "careersUrl": "",
+      "priority": 1,
+      "registryStatus": "keep_watch",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_or_global_ok",
+      "remoteIndiaConfidence": "high",
+      "source": "approved_live_registry",
+      "sourceKind": "approved_live_registry",
+      "sourceAction": "",
+      "discoveryEvidence": "",
+      "sourceBucket": "approved_live_registry",
+      "producerScore": 0,
+      "juniorJobs": 0,
+      "freshJobs": 0,
+      "sampleJobs": []
+    },
+    {
+      "name": "HackerRank",
+      "atsType": "greenhouse",
+      "atsSlug": "hackerrank",
+      "careersUrl": "",
+      "priority": 1,
+      "registryStatus": "keep_watch",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_or_global_ok",
+      "remoteIndiaConfidence": "high",
+      "source": "approved_live_registry",
+      "sourceKind": "approved_live_registry",
+      "sourceAction": "",
+      "discoveryEvidence": "",
+      "sourceBucket": "approved_live_registry",
+      "producerScore": 0,
+      "juniorJobs": 0,
+      "freshJobs": 0,
+      "sampleJobs": []
+    },
+    {
+      "name": "Postman",
+      "atsType": "greenhouse",
+      "atsSlug": "postman",
+      "careersUrl": "",
+      "priority": 1,
+      "registryStatus": "keep_watch",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_or_global_ok",
+      "remoteIndiaConfidence": "high",
+      "source": "approved_live_registry",
+      "sourceKind": "approved_live_registry",
+      "sourceAction": "",
+      "discoveryEvidence": "",
+      "sourceBucket": "approved_live_registry",
+      "producerScore": 0,
+      "juniorJobs": 0,
+      "freshJobs": 0,
+      "sampleJobs": []
+    },
+    {
+      "name": "Drivetrain",
+      "atsType": "lever",
+      "atsSlug": "drivetrain",
+      "careersUrl": "",
+      "priority": 1,
+      "registryStatus": "keep_watch",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_only_until_verified",
+      "remoteIndiaConfidence": "high",
+      "source": "approved_live_registry",
+      "sourceKind": "approved_live_registry",
+      "sourceAction": "",
+      "discoveryEvidence": "",
+      "sourceBucket": "approved_live_registry",
+      "producerScore": 0,
+      "juniorJobs": 0,
+      "freshJobs": 0,
+      "sampleJobs": []
+    },
+    {
+      "name": "Netomi",
+      "atsType": "lever",
+      "atsSlug": "netomi",
+      "careersUrl": "",
+      "priority": 2,
+      "registryStatus": "keep_watch",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_only_until_verified",
+      "remoteIndiaConfidence": "high",
+      "source": "approved_live_registry",
+      "sourceKind": "approved_live_registry",
+      "sourceAction": "",
+      "discoveryEvidence": "",
+      "sourceBucket": "approved_live_registry",
+      "producerScore": 0,
+      "juniorJobs": 0,
+      "freshJobs": 0,
+      "sampleJobs": []
+    }
+  ],
+  "roleFirstReadyLeads": [
+    {
+      "title": "SDE I (FullStack)",
+      "company": "Netomi",
+      "location": "Remote - India",
+      "posted": "2026-07-30",
+      "description": "About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, MGM, United, and others to enable agentic automation at scale across the entire customer journey. Our no-code platform delivers the fastest time to market, lowest total cost of ownership, and simple, scalable management of AI agents for any CX use case. Backed by WndrCo, Y Combinator, and Index Ventures, we help enterprises drive efficiency, lower costs, and deliver higher quality customer experiences. Want to be part of the AI revolution and transform how the world’s largest global brands do business? Join us! We are looking for a Software Engineer with experience in Full-stack development. We are looking for someone who brings in experience of coding, fixing, executing and versioning existing code for applications. We are looking for someone who is ready to think beyond and is ready to take bigger responsibilities. If you're passionate to solve real time fundamental problems, explore, learn and work on technologies out of scope, Netomi is the perfect place for you.",
+      "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7",
+      "source": "productCompanyRadar-live",
+      "score": 618,
+      "discoveryDecision": "fresh_junior_gold_lead",
+      "sourceCompany": {
+        "name": "Netomi",
+        "atsType": "lever",
+        "atsSlug": "netomi",
+        "registryStatus": "keep_watch",
+        "priority": 2,
+        "scoutSource": "approved_live_registry",
+        "sourceBucket": "approved_live_registry"
+      },
+      "reasons": [
+        "india_remote_verified",
+        "recent",
+        "hard-junior-proof",
+        "software-0-4-profile-match"
+      ]
+    }
+  ],
+  "usefulLeads": [
+    {
+      "title": "SDE I (FullStack)",
+      "company": "Netomi",
+      "location": "Remote - India",
+      "posted": "2026-07-30",
+      "description": "About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, MGM, United, and others to enable agentic automation at scale across the entire customer journey. Our no-code platform delivers the fastest time to market, lowest total cost of ownership, and simple, scalable management of AI agents for any CX use case. Backed by WndrCo, Y Combinator, and Index Ventures, we help enterprises drive efficiency, lower costs, and deliver higher quality customer experiences. Want to be part of the AI revolution and transform how the world’s largest global brands do business? Join us! We are looking for a Software Engineer with experience in Full-stack development. We are looking for someone who brings in experience of coding, fixing, executing and versioning existing code for applications. We are looking for someone who is ready to think beyond and is ready to take bigger responsibilities. If you're passionate to solve real time fundamental problems, explore, learn and work on technologies out of scope, Netomi is the perfect place for you.",
+      "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7",
+      "source": "direct-source-first",
+      "sourceCompany": {
+        "name": "Netomi",
+        "atsType": "lever",
+        "atsSlug": "netomi",
+        "registryStatus": "keep_watch",
+        "priority": 2,
+        "scoutSource": "approved_live_registry",
+        "sourceBucket": "approved_live_registry"
+      },
+      "discoveryDecision": "fresh_junior_gold_lead",
+      "score": 618,
+      "freshness": "recent",
+      "freshnessLabel": "Posted 2d ago",
+      "locationStatus": "india_remote_verified",
+      "experience": "early",
+      "requiredYears": {
+        "min": null,
+        "max": null
+      },
+      "previewScore": 100,
+      "previewTier": "Strong",
+      "profileRejection": "",
+      "hardJuniorProof": true,
+      "reasons": [
+        "india_remote_verified",
+        "recent",
+        "hard-junior-proof",
+        "software-0-4-profile-match"
+      ]
+    },
+    {
+      "title": "SDE II - Backend",
+      "company": "Netomi",
+      "location": "Remote - India",
+      "posted": "2026-07-27",
+      "description": "About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, MGM, United, and others to enable agentic automation at scale across the entire customer journey. Our no-code platform delivers the fastest time to market, lowest total cost of ownership, and simple, scalable management of AI agents for any CX use case. Backed by WndrCo, Y Combinator, and Index Ventures, we help enterprises drive efficiency, lower costs, and deliver higher quality customer experiences. Want to be part of the AI revolution and transform how the world’s largest global brands do business? Join us! We are hiring an SDE 2 Backend Engineer to support the design, development, and maintenance of scalable backend services and APIs. The role will involve owning backend workstreams, building reliable system integrations, improving performance and observability, and contributing to production stability. The engineer will work closely with product, frontend, QA, DevOps, and other engineering stakeholders to deliver roadmap items and support ongoing platform needs. This role requires strong backend development experience, problem-solving ability, ownership mindset, and the ability to independently deliver medium-to-large technical initiatives. The position is required to improve backend execution capacity and support faster, more predictable delivery of business-critical features.",
+      "url": "https://jobs.lever.co/netomi/08a9d080-2aa7-47e1-9973-88801525a3f7",
+      "source": "direct-source-first",
+      "sourceCompany": {
+        "name": "Netomi",
+        "atsType": "lever",
+        "atsSlug": "netomi",
+        "registryStatus": "keep_watch",
+        "priority": 2,
+        "scoutSource": "approved_live_registry",
+        "sourceBucket": "approved_live_registry"
+      },
+      "discoveryDecision": "fresh_open_level_watch",
+      "score": 415,
+      "freshness": "recent",
+      "freshnessLabel": "Posted 5d ago",
+      "locationStatus": "india_remote_verified",
+      "experience": "mid",
+      "requiredYears": {
+        "min": null,
+        "max": null
+      },
+      "previewScore": 100,
+      "previewTier": "Strong",
+      "profileRejection": "",
+      "hardJuniorProof": false,
+      "reasons": [
+        "india_remote_verified",
+        "recent",
+        "software-0-4-profile-match"
+      ]
+    },
+    {
+      "title": "SDE I - Backend",
+      "company": "Netomi",
+      "location": "Remote - India",
+      "posted": "2026-04-27",
+      "description": "About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, MGM, United, and others to enable agentic automation at scale across the entire customer journey. Our no-code platform delivers the fastest time to market, lowest total cost of ownership, and simple, scalable management of AI agents for any CX use case. Backed by WndrCo, Y Combinator, and Index Ventures, we help enterprises drive efficiency, lower costs, and deliver higher quality customer experiences. Want to be part of the AI revolution and transform how the world’s largest global brands do business? Join us! We are looking for a Software Engineer with experience in Java development. We are looking for someone who brings in experience of coding, fixing, executing and versioning existing code for applications. We are looking for someone who is ready to think beyond and is ready to take bigger responsibilities. If you're passionate to solve real time fundamental problems, explore, learn and work on technologies out of scope, Netomi is the perfect place for you.",
+      "url": "https://jobs.lever.co/netomi/d61510b5-44ea-44c9-8441-097a48bf5e77",
+      "source": "direct-source-first",
+      "sourceCompany": {
+        "name": "Netomi",
+        "atsType": "lever",
+        "atsSlug": "netomi",
+        "registryStatus": "keep_watch",
+        "priority": 2,
+        "scoutSource": "approved_live_registry",
+        "sourceBucket": "approved_live_registry"
+      },
+      "discoveryDecision": "stale_junior_watch",
+      "score": 300,
+      "freshness": "archive",
+      "freshnessLabel": "Posted 96d ago",
+      "locationStatus": "india_remote_verified",
+      "experience": "early",
+      "requiredYears": {
+        "min": null,
+        "max": null
+      },
+      "previewScore": 100,
+      "previewTier": "Strong",
+      "profileRejection": "",
+      "hardJuniorProof": true,
+      "reasons": [
+        "india_remote_verified",
+        "hard-junior-proof",
+        "software-0-4-profile-match"
+      ]
+    },
+    {
+      "title": "Associate Linux Support Engineer",
+      "company": "Canonical",
+      "location": "Home based - Worldwide",
+      "posted": "2025-02-10",
+      "description": "&lt;p&gt;Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation and IoT. Our customers include the world&#39;s leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1100+ colleagues in 75+ countries and very few office based roles. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and execution.&lt;/p&gt; &lt;p&gt;The company is founder led, profitable and growing.&lt;/p&gt; &lt;p&gt;We are hiring an &lt;strong&gt;Associate Support Engineer&lt;/strong&gt; to build a career with Canonical and support the technical needs of customers leveraging Ubuntu and open source products. This role is an opportunity for a hands-on engineer with eagerness to learn, a passion for Linux and open source technologies to work with some of the best people in the industry at Canonical.&lt;/p&gt; &lt;p&gt;We regularly solve interesting, technical problems. From triaging complex cloud environments, desktop and server issues, Linux kernel crashes we’ve never seen before to OS configuration issues and root cause analysis, we provide an expert level of support and satisfaction to our peer groups and customers. You will be accountable for delivering an outstanding technical support experience on the full technical stack at Canonical, across cloud, desktop and IoT. From problem qualification to full resolution, you will own and manage your cases. When needed, you will transfer your cases to your colleagues or involve senior engineers. This is a globally remote role.&lt;/p&gt; &lt;p&gt;&lt;strong&gt;Location: &lt;/strong&gt;This is a globally remote role.&lt;/p&gt; &lt;h3&gt;&lt;strong&gt;The role entails&lt;/strong&gt;&lt;/h3&gt; &lt;ul&gt; &lt;li&gt;Working from your remote home office to provide technical support for employees.&lt;/li&gt; &lt;li&gt;Being available to take ownership of new cases via telephone, email and web&lt;/li&gt; &lt;li&gt;Acting as an internal customer advocate keeping them updated in a timely manner&lt;/li&gt; &lt;li&gt;Ensuring that each support case owned by you is handled according to our Service Level Agreement (SLA) with the highest possible customer satisfaction by setting the right expectations and fulfilling your commitments.&lt;/li&gt; &lt;li&gt;Contributing new knowledge base articles and maintaining existing articles, ensuring shared knowledge and lessons learned are available to customers.&lt;/li&gt; &lt;li&gt;Drafting and distributing technical notices for internal and external communication.&lt;/li&gt; &lt;li&gt;Prioritising your work in order to accomplish the most important and urgent tasks first&lt;/li&gt; &lt;li&gt;Keeping on learning as our products and services grow",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6448444",
+      "source": "direct-source-first",
+      "sourceCompany": {
+        "name": "Canonical",
+        "atsType": "greenhouse",
+        "atsSlug": "canonical",
+        "registryStatus": "keep_watch",
+        "priority": 1,
+        "scoutSource": "approved_live_registry",
+        "sourceBucket": "approved_live_registry"
+      },
+      "discoveryDecision": "stale_junior_watch",
+      "score": 200,
+      "freshness": "archive",
+      "freshnessLabel": "Posted 537d ago",
+      "locationStatus": "global_india_eligible",
+      "experience": "early",
+      "requiredYears": {
+        "min": null,
+        "max": null
+      },
+      "previewScore": 0,
+      "previewTier": "",
+      "profileRejection": "role",
+      "hardJuniorProof": true,
+      "reasons": [
+        "global_india_eligible",
+        "hard-junior-proof",
+        "profile-role"
+      ]
+    }
+  ],
+  "companyResults": [
+    {
+      "company": "Automattic",
+      "atsType": "greenhouse",
+      "atsSlug": "automattic",
+      "sourceBucket": "network_verification_queue",
+      "priority": 1,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Zuddl",
+      "atsType": "keka",
+      "atsSlug": "zuddl.keka.com|deb3aadf-d15f-4d65-a118-28e05ab0fb5e|default",
+      "sourceBucket": "network_verification_queue",
+      "priority": 1,
+      "directJobs": 9,
+      "radarJobs": 8,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Canonical",
+      "atsType": "greenhouse",
+      "atsSlug": "canonical",
+      "sourceBucket": "approved_live_registry",
+      "priority": 1,
+      "directJobs": 30,
+      "radarJobs": 30,
+      "decisions": {
+        "stale_junior_watch": 1
+      },
+      "leads": [
+        {
+          "title": "Associate Linux Support Engineer",
+          "company": "Canonical",
+          "location": "Home based - Worldwide",
+          "posted": "2025-02-10",
+          "description": "&lt;p&gt;Canonical is a leading provider of open source software and operating systems to the global enterprise and technology markets. Our platform, Ubuntu, is very widely used in breakthrough enterprise initiatives such as public cloud, data science, AI, engineering innovation and IoT. Our customers include the world&#39;s leading public cloud and silicon providers, and industry leaders in many sectors. The company is a pioneer of global distributed collaboration, with 1100+ colleagues in 75+ countries and very few office based roles. Teams meet two to four times yearly in person, in interesting locations around the world, to align on strategy and execution.&lt;/p&gt; &lt;p&gt;The company is founder led, profitable and growing.&lt;/p&gt; &lt;p&gt;We are hiring an &lt;strong&gt;Associate Support Engineer&lt;/strong&gt; to build a career with Canonical and support the technical needs of customers leveraging Ubuntu and open source products. This role is an opportunity for a hands-on engineer with eagerness to learn, a passion for Linux and open source technologies to work with some of the best people in the industry at Canonical.&lt;/p&gt; &lt;p&gt;We regularly solve interesting, technical problems. From triaging complex cloud environments, desktop and server issues, Linux kernel crashes we’ve never seen before to OS configuration issues and root cause analysis, we provide an expert level of support and satisfaction to our peer groups and customers. You will be accountable for delivering an outstanding technical support experience on the full technical stack at Canonical, across cloud, desktop and IoT. From problem qualification to full resolution, you will own and manage your cases. When needed, you will transfer your cases to your colleagues or involve senior engineers. This is a globally remote role.&lt;/p&gt; &lt;p&gt;&lt;strong&gt;Location: &lt;/strong&gt;This is a globally remote role.&lt;/p&gt; &lt;h3&gt;&lt;strong&gt;The role entails&lt;/strong&gt;&lt;/h3&gt; &lt;ul&gt; &lt;li&gt;Working from your remote home office to provide technical support for employees.&lt;/li&gt; &lt;li&gt;Being available to take ownership of new cases via telephone, email and web&lt;/li&gt; &lt;li&gt;Acting as an internal customer advocate keeping them updated in a timely manner&lt;/li&gt; &lt;li&gt;Ensuring that each support case owned by you is handled according to our Service Level Agreement (SLA) with the highest possible customer satisfaction by setting the right expectations and fulfilling your commitments.&lt;/li&gt; &lt;li&gt;Contributing new knowledge base articles and maintaining existing articles, ensuring shared knowledge and lessons learned are available to customers.&lt;/li&gt; &lt;li&gt;Drafting and distributing technical notices for internal and external communication.&lt;/li&gt; &lt;li&gt;Prioritising your work in order to accomplish the most important and urgent tasks first&lt;/li&gt; &lt;li&gt;Keeping on learning as our products and services grow",
+          "url": "https://job-boards.greenhouse.io/canonical/jobs/6448444",
+          "source": "direct-source-first",
+          "sourceCompany": {
+            "name": "Canonical",
+            "atsType": "greenhouse",
+            "atsSlug": "canonical",
+            "registryStatus": "keep_watch",
+            "priority": 1,
+            "scoutSource": "approved_live_registry",
+            "sourceBucket": "approved_live_registry"
+          },
+          "discoveryDecision": "stale_junior_watch",
+          "score": 200,
+          "freshness": "archive",
+          "freshnessLabel": "Posted 537d ago",
+          "locationStatus": "global_india_eligible",
+          "experience": "early",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "previewScore": 0,
+          "previewTier": "",
+          "profileRejection": "role",
+          "hardJuniorProof": true,
+          "reasons": [
+            "global_india_eligible",
+            "hard-junior-proof",
+            "profile-role"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "GitLab",
+      "atsType": "greenhouse",
+      "atsSlug": "gitlab",
+      "sourceBucket": "approved_live_registry",
+      "priority": 1,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {
+        "reject_fetch_error": 1
+      },
+      "leads": [],
+      "error": "company_fetch_timeout_25000ms"
+    },
+    {
+      "company": "HackerRank",
+      "atsType": "greenhouse",
+      "atsSlug": "hackerrank",
+      "sourceBucket": "approved_live_registry",
+      "priority": 1,
+      "directJobs": 18,
+      "radarJobs": 18,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Postman",
+      "atsType": "greenhouse",
+      "atsSlug": "postman",
+      "sourceBucket": "approved_live_registry",
+      "priority": 1,
+      "directJobs": 14,
+      "radarJobs": 14,
+      "decisions": {},
+      "leads": []
+    },
+    {
+      "company": "Drivetrain",
+      "atsType": "lever",
+      "atsSlug": "drivetrain",
+      "sourceBucket": "approved_live_registry",
+      "priority": 1,
+      "directJobs": 0,
+      "radarJobs": 0,
+      "decisions": {
+        "reject_fetch_error": 1
+      },
+      "leads": [],
+      "error": "company_fetch_timeout_25000ms"
+    },
+    {
+      "company": "Netomi",
+      "atsType": "lever",
+      "atsSlug": "netomi",
+      "sourceBucket": "approved_live_registry",
+      "priority": 2,
+      "directJobs": 30,
+      "radarJobs": 28,
+      "decisions": {
+        "fresh_junior_gold_lead": 1,
+        "fresh_open_level_watch": 1,
+        "stale_junior_watch": 1
+      },
+      "leads": [
+        {
+          "title": "SDE I (FullStack)",
+          "company": "Netomi",
+          "location": "Remote - India",
+          "posted": "2026-07-30",
+          "description": "About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, MGM, United, and others to enable agentic automation at scale across the entire customer journey. Our no-code platform delivers the fastest time to market, lowest total cost of ownership, and simple, scalable management of AI agents for any CX use case. Backed by WndrCo, Y Combinator, and Index Ventures, we help enterprises drive efficiency, lower costs, and deliver higher quality customer experiences. Want to be part of the AI revolution and transform how the world’s largest global brands do business? Join us! We are looking for a Software Engineer with experience in Full-stack development. We are looking for someone who brings in experience of coding, fixing, executing and versioning existing code for applications. We are looking for someone who is ready to think beyond and is ready to take bigger responsibilities. If you're passionate to solve real time fundamental problems, explore, learn and work on technologies out of scope, Netomi is the perfect place for you.",
+          "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7",
+          "source": "direct-source-first",
+          "sourceCompany": {
+            "name": "Netomi",
+            "atsType": "lever",
+            "atsSlug": "netomi",
+            "registryStatus": "keep_watch",
+            "priority": 2,
+            "scoutSource": "approved_live_registry",
+            "sourceBucket": "approved_live_registry"
+          },
+          "discoveryDecision": "fresh_junior_gold_lead",
+          "score": 618,
+          "freshness": "recent",
+          "freshnessLabel": "Posted 2d ago",
+          "locationStatus": "india_remote_verified",
+          "experience": "early",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "previewScore": 100,
+          "previewTier": "Strong",
+          "profileRejection": "",
+          "hardJuniorProof": true,
+          "reasons": [
+            "india_remote_verified",
+            "recent",
+            "hard-junior-proof",
+            "software-0-4-profile-match"
+          ]
+        },
+        {
+          "title": "SDE II - Backend",
+          "company": "Netomi",
+          "location": "Remote - India",
+          "posted": "2026-07-27",
+          "description": "About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, MGM, United, and others to enable agentic automation at scale across the entire customer journey. Our no-code platform delivers the fastest time to market, lowest total cost of ownership, and simple, scalable management of AI agents for any CX use case. Backed by WndrCo, Y Combinator, and Index Ventures, we help enterprises drive efficiency, lower costs, and deliver higher quality customer experiences. Want to be part of the AI revolution and transform how the world’s largest global brands do business? Join us! We are hiring an SDE 2 Backend Engineer to support the design, development, and maintenance of scalable backend services and APIs. The role will involve owning backend workstreams, building reliable system integrations, improving performance and observability, and contributing to production stability. The engineer will work closely with product, frontend, QA, DevOps, and other engineering stakeholders to deliver roadmap items and support ongoing platform needs. This role requires strong backend development experience, problem-solving ability, ownership mindset, and the ability to independently deliver medium-to-large technical initiatives. The position is required to improve backend execution capacity and support faster, more predictable delivery of business-critical features.",
+          "url": "https://jobs.lever.co/netomi/08a9d080-2aa7-47e1-9973-88801525a3f7",
+          "source": "direct-source-first",
+          "sourceCompany": {
+            "name": "Netomi",
+            "atsType": "lever",
+            "atsSlug": "netomi",
+            "registryStatus": "keep_watch",
+            "priority": 2,
+            "scoutSource": "approved_live_registry",
+            "sourceBucket": "approved_live_registry"
+          },
+          "discoveryDecision": "fresh_open_level_watch",
+          "score": 415,
+          "freshness": "recent",
+          "freshnessLabel": "Posted 5d ago",
+          "locationStatus": "india_remote_verified",
+          "experience": "mid",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "previewScore": 100,
+          "previewTier": "Strong",
+          "profileRejection": "",
+          "hardJuniorProof": false,
+          "reasons": [
+            "india_remote_verified",
+            "recent",
+            "software-0-4-profile-match"
+          ]
+        },
+        {
+          "title": "SDE I - Backend",
+          "company": "Netomi",
+          "location": "Remote - India",
+          "posted": "2026-04-27",
+          "description": "About the Company: Netomi is the leading agentic AI platform for enterprise customer experience. We work with the largest global brands like Delta Airlines, MetLife, MGM, United, and others to enable agentic automation at scale across the entire customer journey. Our no-code platform delivers the fastest time to market, lowest total cost of ownership, and simple, scalable management of AI agents for any CX use case. Backed by WndrCo, Y Combinator, and Index Ventures, we help enterprises drive efficiency, lower costs, and deliver higher quality customer experiences. Want to be part of the AI revolution and transform how the world’s largest global brands do business? Join us! We are looking for a Software Engineer with experience in Java development. We are looking for someone who brings in experience of coding, fixing, executing and versioning existing code for applications. We are looking for someone who is ready to think beyond and is ready to take bigger responsibilities. If you're passionate to solve real time fundamental problems, explore, learn and work on technologies out of scope, Netomi is the perfect place for you.",
+          "url": "https://jobs.lever.co/netomi/d61510b5-44ea-44c9-8441-097a48bf5e77",
+          "source": "direct-source-first",
+          "sourceCompany": {
+            "name": "Netomi",
+            "atsType": "lever",
+            "atsSlug": "netomi",
+            "registryStatus": "keep_watch",
+            "priority": 2,
+            "scoutSource": "approved_live_registry",
+            "sourceBucket": "approved_live_registry"
+          },
+          "discoveryDecision": "stale_junior_watch",
+          "score": 300,
+          "freshness": "archive",
+          "freshnessLabel": "Posted 96d ago",
+          "locationStatus": "india_remote_verified",
+          "experience": "early",
+          "requiredYears": {
+            "min": null,
+            "max": null
+          },
+          "previewScore": 100,
+          "previewTier": "Strong",
+          "profileRejection": "",
+          "hardJuniorProof": true,
+          "reasons": [
+            "india_remote_verified",
+            "hard-junior-proof",
+            "software-0-4-profile-match"
+          ]
+        }
+      ]
+    }
+  ],
+  "nextCommands": [
+    "npm run junior:direct-source-first",
+    "ROLE_FIRST_JUNIOR_ROLE_LEADS=data\\company-seeds\\direct-source-first-role-leads.json ROLE_FIRST_JUNIOR_INCLUDE_REPORT_INPUTS=0 npm run junior:role-first",
+    "npm run radar:scout",
+    "DAILY_QUALITY_CONCURRENCY=4 DAILY_QUALITY_COMPANY_TIMEOUT_MS=30000 DAILY_QUALITY_SLOW_ATS_COMPANY_TIMEOUT_MS=45000 DAILY_QUALITY_CHILD_FETCH_TIMEOUT_MS=16000 npm run quality:daily",
+    "npm run production:scoreboard"
+  ]
+}

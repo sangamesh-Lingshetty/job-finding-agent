@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-07-28T20:40:00.588Z",
+  "reportOnly": true,
+  "companies": [
+    {
+      "company": "GitLab",
+      "jobs": 30,
+      "error": ""
+    },
+    {
+      "company": "Five9",
+      "jobs": 30,
+      "error": ""
+    },
+    {
+      "company": "Airbnb",
+      "jobs": 10,
+      "error": ""
+    },
+    {
+      "company": "Glance",
+      "jobs": 7,
+      "error": ""
+    }
+  ],
+  "uniqueJobs": 66,
+  "profiles": {
+    "software-0-4": {
+      "label": "Software Engineer 0-4",
+      "window7d": {
+        "eligible": 0,
+        "companies": 0,
+        "bucketCounts": {
+          "ProductCompanyRadar": 0,
+          "StartupRadar": 0
+        },
+        "samples": []
+      },
+      "window14d": {
+        "eligible": 0,
+        "companies": 0,
+        "bucketCounts": {
+          "ProductCompanyRadar": 0,
+          "StartupRadar": 0
+        },
+        "samples": []
+      }
+    },
+    "software-senior": {
+      "label": "Software Engineer Senior",
+      "window7d": {
+        "eligible": 2,
+        "companies": 2,
+        "bucketCounts": {
+          "ProductCompanyRadar": 1,
+          "StartupRadar": 1
+        },
+        "samples": [
+          {
+            "company": "GitLab",
+            "title": "Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization)",
+            "location": "Remote, Bangalore",
+            "posted": "2026-07-23",
+            "source": "ProductCompanyRadar",
+            "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615319002"
+          },
+          {
+            "company": "Glance",
+            "title": "SDE III - Data Engineering",
+            "location": "Bangalore",
+            "posted": "2026-07-27",
+            "source": "ProductCompanyRadar",
+            "url": "https://job-boards.greenhouse.io/glance/jobs/8054888"
+          }
+        ]
+      },
+      "window14d": {
+        "eligible": 3,
+        "companies": 2,
+        "bucketCounts": {
+          "ProductCompanyRadar": 1,
+          "StartupRadar": 2
+        },
+        "samples": [
+          {
+            "company": "GitLab",
+            "title": "Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization)",
+            "location": "Remote, Bangalore",
+            "posted": "2026-07-23",
+            "source": "ProductCompanyRadar",
+            "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615319002"
+          },
+          {
+            "company": "Glance",
+            "title": "SDE III - Backend Commerce",
+            "location": "Bangalore",
+            "posted": "2026-07-18",
+            "source": "ProductCompanyRadar",
+            "url": "https://job-boards.greenhouse.io/glance/jobs/7657117"
+          },
+          {
+            "company": "Glance",
+            "title": "SDE III - Data Engineering",
+            "location": "Bangalore",
+            "posted": "2026-07-27",
+            "source": "ProductCompanyRadar",
+            "url": "https://job-boards.greenhouse.io/glance/jobs/8054888"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -51,8 +51,30 @@
     "salary": "USD 70k - 90k",
     "url": "https://wellfound.com/jobs/4475642-software-developer",
     "source": "WellfoundVerifiedResearch",
-    "posted": "2026-07-19",
-    "description": "Wellfound verified research. Remote only, hires remotely everywhere, no experience required. Early-stage startup software role building backend services, frontend features, LLM integrations, vector databases, job aggregation, resume parsing, APIs, Python, TypeScript, React, and Next.js."
+    "posted": "2026-07-28",
+    "description": "Wellfound verified research. Reposted 1 day ago on 2026-07-29. Remote only, hires remotely everywhere, no experience required. Early-stage startup software engineer role building backend services, frontend features, LLM integrations, vector databases, job aggregation, resume parsing, APIs, Python, TypeScript, React, and Next.js."
+  },
+  {
+    "id": "wellfound-enflix-4479272",
+    "title": "Backend Developer",
+    "company": "ENFLIX Entertainment",
+    "location": "Remote India / Bengaluru",
+    "salary": "INR 14L - 18L",
+    "url": "https://wellfound.com/jobs/4479272-backend-developer",
+    "source": "WellfoundVerifiedResearch",
+    "posted": "2026-07-21",
+    "description": "Wellfound verified research. Posted 1 week ago on 2026-07-28. Onsite or remote, hires remotely in India, hybrid from Bengaluru or remote within India. Backend role with 2 to 4 years experience building PostgreSQL, Supabase Edge Functions, TypeScript, JavaScript, Deno, GCP, payments, APIs, analytics pipelines, and production systems."
+  },
+  {
+    "id": "wellfound-pneuma-3324911",
+    "title": "Full Stack Engineer Intern",
+    "company": "PNEUMA",
+    "location": "Remote India / Bangalore Urban",
+    "salary": "INR 1.44L - 1.8L",
+    "url": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern",
+    "source": "WellfoundVerifiedResearch",
+    "posted": "2026-07-28",
+    "description": "Wellfound verified research. Posted today on 2026-07-28. Onsite or remote, hires remotely everywhere, location Remote India timezone. No experience required internship building Node.js, React.js, Next.js, APIs, frontend interfaces, backend services, web crawling, automation, and product engineering workflows."
   },
   {
     "id": "wellfound-ledgerscfo-4486291",
@@ -108,5 +130,82 @@
     "source": "WellfoundVerifiedResearch",
     "posted": "2026-07-23",
     "description": "Wellfound verified research. Remote only, hires remotely everywhere. Full-stack software engineer role with 3+ years experience at a 1-10 person AI startup. Stack includes TypeScript, NestJS, Node.js, PostgreSQL, React, Redis, BullMQ, Socket.IO, OpenAI, Anthropic, and LLM workflows."
+  },
+  {
+    "id": "wellfound-trickcv-4144645",
+    "title": "Software Engineer",
+    "company": "TrickCV",
+    "location": "Remote India / Worldwide",
+    "salary": "USD 80k - 130k",
+    "url": "https://wellfound.com/jobs/4144645-software-engineer",
+    "source": "WellfoundVerifiedResearch",
+    "posted": "2026-07-29",
+    "description": "Wellfound verified research. Posted today on 2026-07-29. Remote only, hires remotely everywhere, no experience required. AI job-search product role building Chrome extension features, backend APIs, AI integrations, Python, PHP, Java, JavaScript, HTML, CSS, Laravel, and React.js."
+  },
+  {
+    "id": "wellfound-aadyatech-4490092",
+    "title": "Software Engineer",
+    "company": "Aadyatech",
+    "location": "Remote India / Worldwide",
+    "salary": "USD 120k - 150k",
+    "url": "https://wellfound.com/jobs/4490092-software-engineer-clone",
+    "source": "WellfoundVerifiedResearch",
+    "posted": "2026-07-27",
+    "description": "Wellfound verified research. Posted 2 days ago on 2026-07-29. Remote only, hires remotely everywhere, no experience required. Stealth space-tech startup role developing, testing, and deploying AI-powered product features, model integrations, APIs, Python, and machine learning workflows."
+  },
+  {
+    "id": "wellfound-venwiz-4039710",
+    "title": "Software Engineer Intern",
+    "company": "Venwiz",
+    "location": "Remote India / Worldwide / Bengaluru",
+    "salary": "",
+    "url": "https://wellfound.com/jobs/4039710-software-engineer-intern",
+    "source": "WellfoundVerifiedResearch",
+    "posted": "2026-07-24",
+    "description": "Wellfound verified research. Reposted 5 days ago on 2026-07-29. Remote only, hires remotely everywhere, Bengaluru company location, no experience required. B2B manufacturer/vendor platform internship building backend services, APIs, data processing pipelines, search infrastructure, Python, JavaScript, MongoDB, Git, TypeScript, React.js, and Nest.js."
+  },
+  {
+    "id": "wellfound-cognitree-3271820",
+    "title": "Software Engineer",
+    "company": "Cognitree",
+    "location": "Remote India / Bengaluru",
+    "salary": "INR 8L - 13L",
+    "url": "https://wellfound.com/jobs/3271820-software-engineer",
+    "source": "WellfoundVerifiedResearch",
+    "posted": "2026-07-22",
+    "description": "Wellfound verified research. Reposted 1 week ago on 2026-07-29. Remote only, hires remotely in India. Junior Software Engineer role with 1-3 years experience or internships/projects, building software solutions with Java or Python, REST APIs, basic cloud concepts, SQL/NoSQL databases, Git, debugging, testing, and code reviews."
+  },
+  {
+    "id": "wellfound-matrix-requirements-3976865",
+    "title": "Full Stack Engineer - Spring Boot + React",
+    "company": "Matrix Requirements",
+    "location": "Remote India",
+    "salary": "INR 22L - 25L",
+    "url": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
+    "source": "WellfoundVerifiedResearch",
+    "posted": "2026-07-30",
+    "description": "Wellfound verified research. Posted today on 2026-07-30. Remote only, hires remotely in India. Matrix Requirements is a 51-200 person software product company building design-control and eQMS software for medical device companies. Full stack role with 1-3 years experience, Spring Boot, Java, React, JavaScript, TypeScript, REST APIs, testing, and product engineering ownership."
+  },
+  {
+    "id": "wellfound-gravity-ai-3991521",
+    "title": "Full Stack Engineer",
+    "company": "Gravity AI",
+    "location": "Remote India / Bengaluru",
+    "salary": "INR 3L - 5L",
+    "url": "https://wellfound.com/jobs/3991521-full-stack-engineer",
+    "source": "WellfoundVerifiedResearch",
+    "posted": "2026-07-30",
+    "description": "Wellfound verified research. Posted today on 2026-07-30. Onsite or remote, hires remotely in India. AI agent product startup role building React.js, Node.js, Python, TypeScript, PostgreSQL, REST APIs, Docker, AWS, and agentic AI workflows. Experience 1-3 years."
+  },
+  {
+    "id": "wellfound-fluexy-3834066",
+    "title": "Full Stack Software Engineer Intern",
+    "company": "Fluexy",
+    "location": "Remote India / Bangalore Urban",
+    "salary": "INR 15k - 20k",
+    "url": "https://wellfound.com/jobs/3834066-full-stack-software-engineer-intern",
+    "source": "WellfoundVerifiedResearch",
+    "posted": "2026-07-24",
+    "description": "Wellfound verified research. Posted 6 days ago on 2026-07-30. Onsite or remote, hires remotely in India. AI platform startup internship building Next.js, Node.js, SQL, AWS, LangChain, AI agents, APIs, dashboards, customer-facing features, and core infrastructure. Requires about 1 year experience."
   }
 ]

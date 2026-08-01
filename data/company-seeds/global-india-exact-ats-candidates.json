@@ -78,5 +78,37 @@
     "careersUrl": "https://www.supplyhouse.com/careers",
     "discoveryEvidence": "Official SupplyHouse careers page and an exact public Greenhouse role explicitly requiring full-time India-based remote work. Location and published time remain mandatory promotion checks.",
     "priority": 1
+  },
+  {
+    "name": "Walmart Global Tech",
+    "atsType": "workday",
+    "atsSlug": "walmart.wd5.myworkdayjobs.com|walmart|WalmartExternal",
+    "careersUrl": "https://walmart.wd5.myworkdayjobs.com/WalmartExternal",
+    "discoveryEvidence": "Phase 9 GCC backbone: public Workday board has India Walmart Global Tech software roles. Radar Scout must verify current India, freshness, and 0-4 fit before ProductCompanyRadar promotion.",
+    "priority": 1
+  },
+  {
+    "name": "NXP Semiconductors",
+    "atsType": "workday",
+    "atsSlug": "nxp.wd3.myworkdayjobs.com|nxp|careers",
+    "careersUrl": "https://nxp.wd3.myworkdayjobs.com/careers",
+    "discoveryEvidence": "Phase 9 GCC backbone: public NXP Workday board resolved from official/current careers evidence. Radar Scout must verify current India, freshness, and 0-4 software fit before ProductCompanyRadar promotion.",
+    "priority": 1
+  },
+  {
+    "name": "Qualcomm",
+    "atsType": "workday",
+    "atsSlug": "qualcomm.wd5.myworkdayjobs.com|qualcomm|External",
+    "careersUrl": "https://qualcomm.wd5.myworkdayjobs.com/External",
+    "discoveryEvidence": "Phase 9 GCC backbone: public Qualcomm Workday board has India campus and engineering evidence. Radar Scout must verify current India, freshness, and 0-4 software fit before ProductCompanyRadar promotion.",
+    "priority": 1
+  },
+  {
+    "name": "Micron",
+    "atsType": "workday",
+    "atsSlug": "micron.wd1.myworkdayjobs.com|micron|External",
+    "careersUrl": "https://micron.wd1.myworkdayjobs.com/External",
+    "discoveryEvidence": "Phase 9 GCC backbone: public Micron Workday board resolved from current careers evidence. Radar Scout must verify current India, freshness, and 0-4 software fit before ProductCompanyRadar promotion.",
+    "priority": 2
   }
 ]

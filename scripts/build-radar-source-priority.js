@@ -267,7 +267,7 @@ function buildMarkdown(report) {
     `- Strict India direct jobs: ${funnel.strictIndiaDirectJobs} (${funnel.conversion.strictIndiaFromDirectPct}%)`,
     `- Direct preview-qualified jobs: ${funnel.directPreviewQualified} (${funnel.conversion.previewQualifiedFromDirectPct}% of direct, ${funnel.conversion.previewQualifiedFromStrictIndiaPct}% of strict India)`,
     `- Direct visible jobs: ${funnel.directVisibleJobs}`,
-    `- Verified web backup jobs fetched: ${funnel.verifiedWebBackupJobs}`,
+    `- Verified source jobs fetched: ${funnel.verifiedWebBackupJobs}`,
     `- Total visible shortlist jobs: ${funnel.totalVisibleJobs}`,
     "",
     "## Main Drop Reasons",

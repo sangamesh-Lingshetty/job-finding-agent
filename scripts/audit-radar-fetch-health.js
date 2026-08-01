@@ -138,6 +138,25 @@ function getProbe(company) {
     };
   }
 
+  if (company.atsType === "rippling") {
+    const raw = String(company.atsSlug || "").trim();
+    let slug = raw.replace(/^\/+|\/+$/g, "");
+    if (raw.startsWith("http")) {
+      try {
+        slug = new URL(raw).pathname.split("/").filter(Boolean)[0] || "";
+      } catch (_) {
+        slug = "";
+      }
+    }
+    if (!slug) return null;
+    return {
+      method: "GET_HTML",
+      url: `https://ats.rippling.com/${slug}/jobs`,
+      body: null,
+      count: (text) => (String(text || "").match(/\/jobs\/[0-9a-f-]{12,}/gi) || []).length,
+    };
+  }
+
   return {
     method: "FETCHER_ONLY",
     url: company.atsSlug || company.careersUrl || "",
@@ -175,12 +194,12 @@ async function fetchJsonProbe(probe) {
 
   try {
     const res = await fetch(probe.url, {
-      method: probe.method,
+      method: probe.method === "GET_HTML" ? "GET" : probe.method,
       body: probe.body,
       signal: controller.signal,
       headers: {
         "User-Agent": "NextOfferBot/4.0 RadarFetchHealth",
-        Accept: "application/json",
+        Accept: probe.method === "GET_HTML" ? "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8" : "application/json",
         ...(probe.body ? { "Content-Type": "application/json" } : {}),
       },
     });
@@ -194,6 +213,17 @@ async function fetchJsonProbe(probe) {
         errorType: res.status === 429 ? "rate_limit" : `http_${res.status}`,
         error: text.slice(0, 220),
         rawJobs: 0,
+        elapsedMs,
+      };
+    }
+
+    if (probe.method === "GET_HTML") {
+      return {
+        ok: true,
+        status: res.status,
+        errorType: "",
+        error: "",
+        rawJobs: probe.count(text),
         elapsedMs,
       };
     }

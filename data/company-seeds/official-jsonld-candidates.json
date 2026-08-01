@@ -58,5 +58,24 @@
     "careersUrl": "https://www.cashfree.com/careers/",
     "officialHosts": ["www.cashfree.com"],
     "reason": "Existing Bengaluru payments/product lead."
+  },
+  {
+    "name": "Gravity AI",
+    "careersUrl": "https://careers.gravity.fast/",
+    "officialHosts": ["careers.gravity.fast"],
+    "reason": "Role-first backtrace from Wellfound to the official Gravity AI careers site. The page exposes no JobPosting JSON-LD, so the static role is whitelisted only while the official job URL and evidence text still exist.",
+    "officialStaticJobs": [
+      {
+        "title": "Full Stack Developer",
+        "url": "https://careers.gravity.fast/jobs/cmqdma84i0bc8pezfzqra4bpl",
+        "location": "Bengaluru, India / Work From Home",
+        "posted": "2026-07-23",
+        "employmentType": "Full-time",
+        "requiredEvidence": ["Full Stack Developer", "building scalable full-stack web apps", "Work From Home"],
+        "description": "Full-stack product engineering role for 1-3 years experience. Stack proof includes React, Python, Kubernetes, and browser automation. Location proof from official careers page: Bengaluru or Work From Home.",
+        "freshnessEvidence": "Wellfound role-first discovery showed the matching Gravity AI full-stack role as posted about 1 week ago on 2026-07-30.",
+        "sourceEvidence": "Official company job URL at careers.gravity.fast."
+      }
+    ]
   }
 ]

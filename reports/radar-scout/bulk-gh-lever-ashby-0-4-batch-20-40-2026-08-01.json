@@ -1,0 +1,956 @@
+{
+  "generatedAt": "2026-08-01T07:27:24.906Z",
+  "purpose": "Scout -> Verify -> Promote -> Measure for the 0-4 India Software Engineer lane. Report-only; no registry edits, cache writes, or Telegram sends.",
+  "targetUser": {
+    "id": "radar-scout-software-0-4",
+    "job_role": "Software Engineer",
+    "keywords": "software engineer, associate software engineer, sde 1, backend, frontend, full stack, java, python, javascript, react, node",
+    "location": "India / Remote",
+    "experience_level": "0-4 years"
+  },
+  "config": {
+    "verifyLimit": 20,
+    "verifyOffset": 0,
+    "includeRepoAtsCandidates": true,
+    "approvedLimit": 0,
+    "concurrency": 5,
+    "companyTimeoutMs": 30000,
+    "targets": [
+      "veza",
+      "bugcrowd",
+      "smartsheet",
+      "surveymonkey",
+      "1password",
+      "baseten",
+      "docker",
+      "juniper square",
+      "langchain",
+      "modern treasury",
+      "oyster",
+      "pinecone",
+      "ramp",
+      "recharge",
+      "render",
+      "sentry",
+      "supabase",
+      "veeva systems",
+      "futo",
+      "regrello"
+    ]
+  },
+  "summary": {
+    "approvedCompaniesMeasured": 0,
+    "verificationCandidatesChecked": 20,
+    "passed": 0,
+    "failed": 20,
+    "failedByDecision": {
+      "fail_open_level_without_early_career_proof": 1,
+      "fail_no_0_4_profile_match": 6,
+      "fail_stale_or_outside_preview_window": 4,
+      "fail_no_strict_india_jobs": 4,
+      "fail_inspection_error": 2,
+      "fail_empty_or_dead_ats": 2,
+      "fail_inspection_timeout": 1
+    }
+  },
+  "currentApprovedPreview": {
+    "totalQualified": 0,
+    "applyToday": [],
+    "goodBackup": [],
+    "exploreOlder": [],
+    "verifiedWeb": [],
+    "rejects": {}
+  },
+  "potentialPreviewWithPassed": {
+    "totalQualified": 0,
+    "applyToday": [],
+    "goodBackup": [],
+    "exploreOlder": [],
+    "verifiedWeb": [],
+    "rejects": {}
+  },
+  "promotionCandidates": [],
+  "passed": [],
+  "failed": [
+    {
+      "company": "Supabase",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "watch",
+      "atsType": "ashby",
+      "atsSlug": "supabase",
+      "careersUrl": "https://supabase.com/careers",
+      "indiaHiring": "possible",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 56,
+        "radarJobs": 54,
+        "strictIndia": 34,
+        "previewActiveStrictIndia": 8,
+        "previewQualified": 3,
+        "previewVisible": 0
+      },
+      "decision": "fail_open_level_without_early_career_proof",
+      "queue": {
+        "totalQualified": 3,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [
+        {
+          "title": "Release Engineer",
+          "company": "Supabase",
+          "location": "Remote",
+          "posted": "2026-07-27",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 5d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "unknown",
+          "previewScore": 84,
+          "previewTier": "Open Remote",
+          "rejectionReason": "",
+          "url": "https://jobs.ashbyhq.com/supabase/f6035bf8-4f44-4425-9944-d5509a3c8652"
+        },
+        {
+          "title": "Performance Engineer - Performance Analysis & Tuning",
+          "company": "Supabase",
+          "location": "Remote",
+          "posted": "2026-07-28",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 4d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "unknown",
+          "previewScore": 84,
+          "previewTier": "Open Remote",
+          "rejectionReason": "",
+          "url": "https://jobs.ashbyhq.com/supabase/98ef6a11-9898-4960-9931-1264285849f3"
+        },
+        {
+          "title": "Performance Engineer - Benchmarking",
+          "company": "Supabase",
+          "location": "Remote",
+          "posted": "2026-07-28",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 4d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "unknown",
+          "previewScore": 84,
+          "previewTier": "Open Remote",
+          "rejectionReason": "",
+          "url": "https://jobs.ashbyhq.com/supabase/11beb619-0c25-4b11-9818-3f18e278c65b"
+        }
+      ],
+      "samplePreviewActiveStrictIndiaJobs": [
+        {
+          "title": "Product Manager - Marketplace",
+          "company": "Supabase",
+          "location": "Remote",
+          "posted": "2026-07-24",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 8d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "manager",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "role",
+          "url": "https://jobs.ashbyhq.com/supabase/23c9ce7e-6b7b-4316-8f00-8f318e902441"
+        },
+        {
+          "title": "Support Engineer (AMER - Weekends)",
+          "company": "Supabase",
+          "location": "Remote",
+          "posted": "2026-07-31",
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "mid",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "blocked",
+          "url": "https://jobs.ashbyhq.com/supabase/dcf09dfe-55bc-44ba-b5db-1a2de7f33216"
+        },
+        {
+          "title": "APAC Partnerships Lead",
+          "company": "Supabase",
+          "location": "APAC, Remote",
+          "posted": "2026-07-29",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 3d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "senior",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "role",
+          "url": "https://jobs.ashbyhq.com/supabase/180257c0-ad46-4fae-b34f-36d8ddc2fe2e"
+        },
+        {
+          "title": "Product Designer",
+          "company": "Supabase",
+          "location": "Remote",
+          "posted": "2026-07-22",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 10d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "unknown",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "role",
+          "url": "https://jobs.ashbyhq.com/supabase/97fe8e68-28c5-42db-a763-60113f0b31fd"
+        },
+        {
+          "title": "Release Engineer",
+          "company": "Supabase",
+          "location": "Remote",
+          "posted": "2026-07-27",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 5d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "unknown",
+          "previewScore": 84,
+          "previewTier": "Open Remote",
+          "rejectionReason": "",
+          "url": "https://jobs.ashbyhq.com/supabase/f6035bf8-4f44-4425-9944-d5509a3c8652"
+        },
+        {
+          "title": "Performance Engineer - Performance Analysis & Tuning",
+          "company": "Supabase",
+          "location": "Remote",
+          "posted": "2026-07-28",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 4d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "unknown",
+          "previewScore": 84,
+          "previewTier": "Open Remote",
+          "rejectionReason": "",
+          "url": "https://jobs.ashbyhq.com/supabase/98ef6a11-9898-4960-9931-1264285849f3"
+        },
+        {
+          "title": "Performance Engineer - Benchmarking",
+          "company": "Supabase",
+          "location": "Remote",
+          "posted": "2026-07-28",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 4d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "unknown",
+          "previewScore": 84,
+          "previewTier": "Open Remote",
+          "rejectionReason": "",
+          "url": "https://jobs.ashbyhq.com/supabase/11beb619-0c25-4b11-9818-3f18e278c65b"
+        },
+        {
+          "title": "AI Platform Engineer",
+          "company": "Supabase",
+          "location": "Remote",
+          "posted": "2026-07-31",
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "unknown",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "role",
+          "url": "https://jobs.ashbyhq.com/supabase/3b5d54ca-741b-45ac-bd3f-31605a0d3541"
+        }
+      ]
+    },
+    {
+      "company": "Juniper Square",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "watch",
+      "atsType": "ashby",
+      "atsSlug": "junipersquare",
+      "careersUrl": "https://www.junipersquare.com/careers/",
+      "indiaHiring": "possible",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 45,
+        "radarJobs": 44,
+        "strictIndia": 7,
+        "previewActiveStrictIndia": 2,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_no_0_4_profile_match",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": [
+        {
+          "title": "Technical Lead - India",
+          "company": "Juniper Square",
+          "location": "India, Remote",
+          "posted": "2026-07-28",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 4d ago",
+          "locationStatus": "india_hybrid_verified",
+          "experience": "senior",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "role",
+          "url": "https://jobs.ashbyhq.com/junipersquare/0cc3a88c-2dc2-471f-82de-72234d330aef"
+        },
+        {
+          "title": "Technical Lead- Fullstack",
+          "company": "Juniper Square",
+          "location": "India, Remote",
+          "posted": "2026-07-31",
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "locationStatus": "india_hybrid_verified",
+          "experience": "senior",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "level",
+          "url": "https://jobs.ashbyhq.com/junipersquare/dad14b12-09a1-476b-82ba-647167a47a88"
+        }
+      ]
+    },
+    {
+      "company": "LangChain",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "ashby",
+      "atsSlug": "langchain",
+      "careersUrl": "https://www.langchain.com/careers",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 94,
+        "radarJobs": 25,
+        "strictIndia": 6,
+        "previewActiveStrictIndia": 1,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_no_0_4_profile_match",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": [
+        {
+          "title": "Enterprise Account Executive (Houston)",
+          "company": "LangChain",
+          "location": "Houston, TX, Remote",
+          "posted": "2026-07-30",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 2d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "unknown",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "role",
+          "url": "https://jobs.ashbyhq.com/langchain/2e05a8c8-a9d8-4627-a651-6700923b2a70"
+        }
+      ]
+    },
+    {
+      "company": "Bugcrowd",
+      "scoutSource": "global-india-exact-ats-candidates.json",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "bugcrowd",
+      "careersUrl": "https://www.bugcrowd.com/careers/",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "Exact public Greenhouse roles have been labelled Remote - India. The report-only audit must confirm company ownership and current India-valid evidence.",
+      "stats": {
+        "directJobs": 1,
+        "radarJobs": 1,
+        "strictIndia": 1,
+        "previewActiveStrictIndia": 1,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_no_0_4_profile_match",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": [
+        {
+          "title": "Software Engineer III",
+          "company": "Bugcrowd",
+          "location": "Remote - India",
+          "posted": "2026-07-23",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 9d ago",
+          "locationStatus": "india_remote_verified",
+          "experience": "senior",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "level",
+          "url": "https://boards.greenhouse.io/bugcrowd/jobs/8067644?gh_jid=8067644"
+        }
+      ]
+    },
+    {
+      "company": "Docker",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "watch",
+      "atsType": "ashby",
+      "atsSlug": "docker",
+      "careersUrl": "https://www.docker.com/career-openings/",
+      "indiaHiring": "possible",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 58,
+        "radarJobs": 57,
+        "strictIndia": 1,
+        "previewActiveStrictIndia": 1,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_no_0_4_profile_match",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": [
+        {
+          "title": "Senior Solutions Engineer (India)",
+          "company": "Docker",
+          "location": "India, Remote",
+          "posted": "2026-07-31",
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "locationStatus": "india_remote_verified",
+          "experience": "senior",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "role",
+          "url": "https://jobs.ashbyhq.com/docker/1a813a76-20c8-485d-91b8-ffb8270dcf22"
+        }
+      ]
+    },
+    {
+      "company": "Pinecone",
+      "scoutSource": "startup-priority-ats-candidates.json",
+      "registryStatus": "candidate",
+      "atsType": "ashby",
+      "atsSlug": "pinecone",
+      "careersUrl": "https://www.pinecone.io/careers/",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "Startup/product priority verifier found working Ashby board with 5 jobs. Radar Scout must verify fresh India-valid 0-4 jobs before promotion.",
+      "stats": {
+        "directJobs": 6,
+        "radarJobs": 3,
+        "strictIndia": 1,
+        "previewActiveStrictIndia": 1,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_no_0_4_profile_match",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": [
+        {
+          "title": "Enterprise Account Executive",
+          "company": "Pinecone",
+          "location": "remote",
+          "posted": "2026-07-24",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 8d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "unknown",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "role",
+          "url": "https://jobs.ashbyhq.com/pinecone/306679d4-9af9-446a-a442-c896f7badbb2"
+        }
+      ]
+    },
+    {
+      "company": "Recharge",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "watch",
+      "atsType": "ashby",
+      "atsSlug": "recharge",
+      "careersUrl": "https://getrecharge.com/careers",
+      "indiaHiring": "possible",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 3,
+        "radarJobs": 2,
+        "strictIndia": 1,
+        "previewActiveStrictIndia": 1,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_no_0_4_profile_match",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": [
+        {
+          "title": "Support Engineer (Skio)",
+          "company": "Recharge",
+          "location": "Remote",
+          "posted": "2026-07-23",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 9d ago",
+          "locationStatus": "no_restriction_remote",
+          "experience": "unknown",
+          "previewScore": 0,
+          "previewTier": "",
+          "rejectionReason": "blocked",
+          "url": "https://jobs.ashbyhq.com/recharge/8f077058-967d-4cfa-b3e6-2553b520c05b"
+        }
+      ]
+    },
+    {
+      "company": "Smartsheet",
+      "scoutSource": "remote-india-product-ats-candidates.json",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "smartsheet",
+      "careersUrl": "https://job-boards.greenhouse.io/smartsheet",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "Official Greenhouse board evidence found for India engineering roles including Software Engineer / Software Engineer I / II in Bangalore history. Radar Scout must verify current jobs before live promotion.",
+      "stats": {
+        "directJobs": 9,
+        "radarJobs": 9,
+        "strictIndia": 9,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_stale_or_outside_preview_window",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Oyster",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "watch",
+      "atsType": "ashby",
+      "atsSlug": "oyster",
+      "careersUrl": "https://www.oysterhr.com/careers",
+      "indiaHiring": "possible",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 21,
+        "radarJobs": 12,
+        "strictIndia": 4,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_stale_or_outside_preview_window",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Modern Treasury",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "watch",
+      "atsType": "ashby",
+      "atsSlug": "moderntreasury",
+      "careersUrl": "https://www.moderntreasury.com/careers",
+      "indiaHiring": "possible",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 8,
+        "radarJobs": 7,
+        "strictIndia": 1,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_stale_or_outside_preview_window",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Ramp",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "watch",
+      "atsType": "ashby",
+      "atsSlug": "ramp",
+      "careersUrl": "https://ramp.com/careers",
+      "indiaHiring": "possible",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 126,
+        "radarJobs": 7,
+        "strictIndia": 1,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_stale_or_outside_preview_window",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "1Password",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "watch",
+      "atsType": "ashby",
+      "atsSlug": "1password",
+      "careersUrl": "https://1password.com/careers",
+      "indiaHiring": "possible",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 68,
+        "radarJobs": 21,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_no_strict_india_jobs",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Baseten",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "ashby",
+      "atsSlug": "baseten",
+      "careersUrl": "https://www.baseten.co/careers",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 61,
+        "radarJobs": 3,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_no_strict_india_jobs",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "FUTO",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "watch",
+      "atsType": "lever",
+      "atsSlug": "futo-org",
+      "careersUrl": "https://careers.futo.tech/",
+      "indiaHiring": "possible",
+      "remotePolicy": "india_only_until_verified",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_inspection_error",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": [],
+      "error": "This operation was aborted"
+    },
+    {
+      "company": "Regrello",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "watch",
+      "atsType": "lever",
+      "atsSlug": "regrello",
+      "careersUrl": "https://www.regrello.com/careers",
+      "indiaHiring": "possible",
+      "remotePolicy": "india_only_until_verified",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_inspection_error",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": [],
+      "error": "This operation was aborted"
+    },
+    {
+      "company": "Render",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "watch",
+      "atsType": "ashby",
+      "atsSlug": "render",
+      "careersUrl": "https://render.com/careers",
+      "indiaHiring": "possible",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 34,
+        "radarJobs": 3,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_no_strict_india_jobs",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Sentry",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "watch",
+      "atsType": "ashby",
+      "atsSlug": "sentry",
+      "careersUrl": "https://sentry.io/careers/",
+      "indiaHiring": "possible",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 48,
+        "radarJobs": 6,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_no_strict_india_jobs",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "SurveyMonkey",
+      "scoutSource": "remote-india-product-ats-candidates.json",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "surveymonkey",
+      "careersUrl": "https://job-boards.greenhouse.io/surveymonkey",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "Official Greenhouse board evidence found for Bengaluru engineering roles. Radar Scout must verify current freshness and profile fit before live promotion.",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Veeva Systems",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "watch",
+      "atsType": "lever",
+      "atsSlug": "veeva",
+      "careersUrl": "https://careers.veeva.com/",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_only_until_verified",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_inspection_timeout",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Veza",
+      "scoutSource": "global-india-exact-ats-candidates.json",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "veza",
+      "careersUrl": "https://veza.com/company/careers/",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "Official Veza careers page and an exact public Greenhouse Backend Engineer role labelled Remote, India. Real published time and role fit still decide promotion.",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    }
+  ],
+  "approvedResults": []
+}

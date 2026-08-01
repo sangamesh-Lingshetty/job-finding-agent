@@ -52,6 +52,7 @@ export default function AdminUsers() {
     topSources: [],
     topRoles: [],
     topStartupCompanies: [],
+    radarQuality: {},
   });
   const [refreshedAt, setRefreshedAt] = useState("");
   const [editingId, setEditingId] = useState("");
@@ -63,6 +64,8 @@ export default function AdminUsers() {
     () => users.filter((user) => user.active && user.telegram_connected).length,
     [users],
   );
+  const productRadarQuality = jobCacheStats.radarQuality?.productRadar || {};
+  const startupRadarQuality = jobCacheStats.radarQuality?.startupRadar || {};
 
   useEffect(() => {
     const stored = window.localStorage.getItem("nextoffer_admin_token") || "";
@@ -126,10 +129,11 @@ export default function AdminUsers() {
           freshnessBuckets: {},
           latestLastSeen: "",
           startupRadar: 0,
-          topSources: [],
-          topRoles: [],
-          topStartupCompanies: [],
-        },
+            topSources: [],
+            topRoles: [],
+            topStartupCompanies: [],
+            radarQuality: {},
+          },
       );
       setRefreshedAt(data.refreshedAt || new Date().toISOString());
     } catch (err) {
@@ -318,6 +322,34 @@ export default function AdminUsers() {
             </div>
           </div>
           <p className="muted">Latest source check: {formatDate(jobCacheStats.latestLastSeen)}</p>
+        </div>
+
+        <div className="ops-panel">
+          <div className="panel-head">
+            <h2>Radar Quality</h2>
+          </div>
+          <div className="rank-list quality-list">
+            <div>
+              <span>Product 0-4 visible</span>
+              <strong>{productRadarQuality.software04?.visible || 0}</strong>
+            </div>
+            <div>
+              <span>Startup 0-4 visible</span>
+              <strong>{startupRadarQuality.software04?.visible || 0}</strong>
+            </div>
+            <div>
+              <span>Product senior visible</span>
+              <strong>{productRadarQuality.senior?.visible || 0}</strong>
+            </div>
+            <div>
+              <span>Noisy fresh radar rows</span>
+              <strong>{productRadarQuality.noUsefulProfileFresh || 0}</strong>
+            </div>
+          </div>
+          <p className="muted">
+            Product fresh strict India: {productRadarQuality.strictIndiaFresh || 0}
+            {" "} | Startup fresh strict India: {startupRadarQuality.strictIndiaFresh || 0}
+          </p>
         </div>
 
         <div className="ops-panel">

@@ -1,0 +1,577 @@
+{
+  "generatedAt": "2026-07-30T17:03:18.116Z",
+  "source": "startup_leads",
+  "offset": 157,
+  "limit": 25,
+  "results": [
+    {
+      "company": {
+        "name": "Atlan",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://atlan.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "atlan"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "ashby",
+          "evidence": "ashbyhq.com"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Atomicwork",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.atomicwork.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "atomicwork"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Composio",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://composio.dev/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "composio"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "ashby",
+          "evidence": "ashbyhq.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "composio",
+          "evidence": "jobs.ashbyhq.com/composio",
+          "works": true,
+          "jobs": 31
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Drivetrain",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.drivetrain.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "drivetrain"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Everstage",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.everstage.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "everstage"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "freshteam",
+          "evidence": "freshteam"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Maxim AI",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.getmaxim.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "maxim-ai"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Plotline",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.plotline.so/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "plotline"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "ashby",
+          "evidence": "ashbyhq.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "plotlineso",
+          "evidence": "jobs.ashbyhq.com/plotlineso",
+          "works": true,
+          "jobs": 13
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "SuperOps",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://superops.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "superops"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "UnifyApps",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.unifyapps.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "unifyapps"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Zeni",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.zeni.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "zeni"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "bamboohr",
+          "evidence": "bamboohr.com/careers"
+        }
+      ],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Zomentum",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.zomentum.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "zomentum"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "freshteam",
+          "evidence": "freshteam.com/jobs"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "freshteam",
+          "atsSlug": "zomentum.freshteam.com",
+          "evidence": "https://zomentum.freshteam.com/jobs",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Skydo",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.skydo.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "skydo"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Scapia",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.scapia.cards/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "scapia"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Atlys",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.atlys.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "atlys"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Qure.ai",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://qure.ai/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "qure-ai"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Razorpay",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://razorpay.com/jobs/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "razorpay"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "greenhouse",
+          "evidence": "job-boards.greenhouse.io"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "razorpaysoftwareprivatelimited",
+          "evidence": "boards.greenhouse.io/razorpaysoftwareprivatelimited",
+          "works": true,
+          "jobs": 27
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Tazapay",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.tazapay.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "tazapay"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "freshteam",
+          "evidence": "freshteam.com/jobs"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "freshteam",
+          "atsSlug": "tazapay.freshteam.com",
+          "evidence": "https://tazapay.freshteam.com/jobs",
+          "works": true,
+          "jobs": 21
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Hasura",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://hasura.io/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "hasura"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Smallcase",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://smallcase.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "smallcase"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Jar",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.myjar.app/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "jar"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Decentro",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://decentro.tech/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "decentro"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Aampe",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.aampe.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "aampe"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": []
+    },
+    {
+      "company": {
+        "name": "Vapi",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.vapi.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "vapi"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "ashby",
+          "evidence": "ashbyhq.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "vapi",
+          "evidence": "jobs.ashbyhq.com/vapi",
+          "works": true,
+          "jobs": 32
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Mem0",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://mem0.ai/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "mem0"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "ashby",
+          "evidence": "ashbyhq.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "mem0",
+          "evidence": "jobs.ashbyhq.com/mem0",
+          "works": true,
+          "jobs": 4
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Luminai",
+        "priority": 2,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "careersUrl": "https://www.luminai.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "startup-lead-radar",
+        "candidateSlug": "luminai"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "ashby",
+          "evidence": "ashbyhq.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "luminai",
+          "evidence": "jobs.ashbyhq.com/luminai",
+          "works": true,
+          "jobs": 12
+        }
+      ]
+    }
+  ]
+}

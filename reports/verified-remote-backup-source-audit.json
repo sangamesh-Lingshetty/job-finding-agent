@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-07-26T05:46:10.935Z",
-  "purpose": "Measure Himalayas and Remotive as verified remote backup sources without disturbing active direct ATS delivery.",
+  "generatedAt": "2026-07-30T17:53:51.793Z",
+  "purpose": "Measure verified remote backup sources without disturbing active direct ATS delivery.",
   "activeDeliveryChanged": false,
   "targetUser": {
-    "id": "verified-remote-backup-fullstack-0-4",
-    "job_role": "Full Stack Engineer",
-    "keywords": "full stack, fullstack, react, node, nodejs, javascript, typescript, python, api",
+    "id": "verified-remote-backup-software-0-4",
+    "job_role": "Software Engineer",
+    "keywords": "software engineer, associate software engineer, sde 1, backend, frontend, full stack, fullstack, react, node, nodejs, javascript, typescript, python, api",
     "location": "India / Remote",
     "experience_level": "0-4 years"
   },
@@ -14,210 +14,169 @@
     "queryLimit": 5,
     "himalayasPageLimit": 1,
     "selectedSources": [
-      "himalayas",
-      "remotive"
+      "wellfound_research",
+      "cutshort"
     ]
   },
   "sources": [
     {
-      "name": "himalayas",
-      "decision": "keep_audit_only",
+      "name": "wellfound_research",
+      "decision": "candidate_for_verified_remote_backup",
       "counts": {
-        "raw": 108,
-        "unique": 108,
-        "strictIndiaOrWorldwide": 108,
-        "previewFresh": 0,
-        "backupFresh": 0,
-        "profileMatched": 54,
-        "verifiedRemoteBackupCandidates": 0
-      },
-      "rejectionBreakdown": {
-        "freshness": 14,
-        "location": 0,
-        "role": 46,
-        "level": 6,
-        "stack": 0,
-        "blocked": 2,
-        "lowScore": 40,
-        "weakRemoteLabel": 0
-      },
-      "samples": [],
-      "nearMisses": [
-        {
-          "title": "SDE I - Backend",
-          "company": "Netomi",
-          "location": "India",
-          "source": "HimalayasIndia",
-          "posted": "1970-01-21",
-          "freshness": "Posted 20640d ago",
-          "locationStatus": "india_remote_verified",
-          "score": 90,
-          "tier": "Strong",
-          "url": "https://himalayas.app/companies/netomi/jobs/sde-i-backend-4138911028",
-          "reasons": [
-            "not_fresh_for_backup"
-          ]
-        },
-        {
-          "title": "SDE I - Frontend (Analytics team)",
-          "company": "Netomi",
-          "location": "India",
-          "source": "HimalayasIndia",
-          "posted": "1970-01-21",
-          "freshness": "Posted 20640d ago",
-          "locationStatus": "india_remote_verified",
-          "score": 90,
-          "tier": "Strong",
-          "url": "https://himalayas.app/companies/netomi/jobs/sde-i-frontend-analytics-team",
-          "reasons": [
-            "not_fresh_for_backup"
-          ]
-        },
-        {
-          "title": "SDE I (Frontend)",
-          "company": "Netomi",
-          "location": "India",
-          "source": "HimalayasIndia",
-          "posted": "1970-01-21",
-          "freshness": "Posted 20640d ago",
-          "locationStatus": "india_remote_verified",
-          "score": 90,
-          "tier": "Strong",
-          "url": "https://himalayas.app/companies/netomi/jobs/sde-i-frontend",
-          "reasons": [
-            "not_fresh_for_backup"
-          ]
-        },
-        {
-          "title": "Junior Full-Stack Developer",
-          "company": "Appetiser Apps",
-          "location": "Worldwide",
-          "source": "HimalayasIndia",
-          "posted": "1970-01-21",
-          "freshness": "Posted 20640d ago",
-          "locationStatus": "no_restriction_remote",
-          "score": 84,
-          "tier": "Open Remote",
-          "url": "https://himalayas.app/companies/appetiser-apps/jobs/junior-full-stack-developer-898223205",
-          "reasons": [
-            "not_fresh_for_backup"
-          ]
-        },
-        {
-          "title": "Full-Stack Developer",
-          "company": "KDCI",
-          "location": "Worldwide",
-          "source": "HimalayasIndia",
-          "posted": "1970-01-21",
-          "freshness": "Posted 20640d ago",
-          "locationStatus": "no_restriction_remote",
-          "score": 84,
-          "tier": "Open Remote",
-          "url": "https://himalayas.app/companies/kdci/jobs/full-stack-developer",
-          "reasons": [
-            "not_fresh_for_backup"
-          ]
-        },
-        {
-          "title": "Full-Stack Software Engineer - Node.js",
-          "company": "Guarana Technologies",
-          "location": "Worldwide",
-          "source": "HimalayasIndia",
-          "posted": "1970-01-21",
-          "freshness": "Posted 20640d ago",
-          "locationStatus": "no_restriction_remote",
-          "score": 84,
-          "tier": "Open Remote",
-          "url": "https://himalayas.app/companies/guarana-technologies/jobs/full-stack-software-engineer-node-js",
-          "reasons": [
-            "not_fresh_for_backup"
-          ]
-        },
-        {
-          "title": "Senior.Net Fullstack Engineer",
-          "company": "Nagarro",
-          "location": "India",
-          "source": "HimalayasIndia",
-          "posted": "1970-01-21",
-          "freshness": "Posted 20640d ago",
-          "locationStatus": "india_onsite_verified",
-          "score": 82,
-          "tier": "Onsite India",
-          "url": "https://himalayas.app/companies/nagarro/jobs/senior-net-fullstack-engineer",
-          "reasons": [
-            "not_fresh_for_backup"
-          ]
-        },
-        {
-          "title": "Junior Developer - Python & Go",
-          "company": "Buyers Edge Platform",
-          "location": "Australia, Canada, India, Ireland, New Zealand, South Africa, United Kingdom, United States",
-          "source": "HimalayasIndia",
-          "posted": "1970-01-21",
-          "freshness": "Posted 20640d ago",
-          "locationStatus": "india_onsite_verified",
-          "score": 82,
-          "tier": "Onsite India",
-          "url": "https://himalayas.app/companies/buyers-edge-platform/jobs/junior-developer-python-go",
-          "reasons": [
-            "not_fresh_for_backup"
-          ]
-        },
-        {
-          "title": "Junior Frontend Web Developer",
-          "company": "BuildBear Labs",
-          "location": "India",
-          "source": "HimalayasIndia",
-          "posted": "1970-01-21",
-          "freshness": "Posted 20640d ago",
-          "locationStatus": "india_onsite_verified",
-          "score": 82,
-          "tier": "Onsite India",
-          "url": "https://himalayas.app/companies/buildbear-labs/jobs/junior-frontend-web-developer",
-          "reasons": [
-            "not_fresh_for_backup"
-          ]
-        },
-        {
-          "title": "Junior Frontend Engineer - Remote",
-          "company": "Pixibo",
-          "location": "Canada, Germany, India, United Kingdom, United States",
-          "source": "HimalayasIndia",
-          "posted": "1970-01-21",
-          "freshness": "Posted 20640d ago",
-          "locationStatus": "india_onsite_verified",
-          "score": 82,
-          "tier": "Onsite India",
-          "url": "https://himalayas.app/companies/pixibo/jobs/junior-frontend-engineer-remote",
-          "reasons": [
-            "not_fresh_for_backup"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "remotive",
-      "decision": "keep_audit_only",
-      "counts": {
-        "raw": 38,
-        "unique": 38,
-        "strictIndiaOrWorldwide": 11,
+        "raw": 8,
+        "unique": 8,
+        "strictIndiaOrWorldwide": 8,
         "previewFresh": 8,
-        "backupFresh": 0,
-        "profileMatched": 0,
-        "verifiedRemoteBackupCandidates": 0
+        "backupFresh": 8,
+        "profileMatched": 8,
+        "verifiedRemoteBackupCandidates": 8
       },
       "rejectionBreakdown": {
         "freshness": 0,
-        "location": 27,
-        "role": 8,
-        "level": 2,
+        "location": 0,
+        "role": 0,
+        "level": 0,
         "stack": 0,
-        "blocked": 1,
+        "blocked": 0,
         "lowScore": 0,
         "weakRemoteLabel": 0
       },
-      "samples": [],
+      "samples": [
+        {
+          "title": "Software Developer",
+          "company": "SWARA AI",
+          "location": "Remote India / Worldwide",
+          "source": "WellfoundVerifiedResearch",
+          "posted": "2026-07-28",
+          "freshness": "Posted 2d ago",
+          "locationStatus": "india_remote_verified",
+          "score": 100,
+          "tier": "Strong",
+          "url": "https://wellfound.com/jobs/4475642-software-developer"
+        },
+        {
+          "title": "Full Stack Engineer Intern",
+          "company": "PNEUMA",
+          "location": "Remote India / Bangalore Urban",
+          "source": "WellfoundVerifiedResearch",
+          "posted": "2026-07-28",
+          "freshness": "Posted 2d ago",
+          "locationStatus": "india_remote_verified",
+          "score": 100,
+          "tier": "Strong",
+          "url": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern"
+        },
+        {
+          "title": "Software Engineer",
+          "company": "TrickCV",
+          "location": "Remote India / Worldwide",
+          "source": "WellfoundVerifiedResearch",
+          "posted": "2026-07-29",
+          "freshness": "Posted 1d ago",
+          "locationStatus": "india_remote_verified",
+          "score": 100,
+          "tier": "Strong",
+          "url": "https://wellfound.com/jobs/4144645-software-engineer"
+        },
+        {
+          "title": "Software Engineer",
+          "company": "Aadyatech",
+          "location": "Remote India / Worldwide",
+          "source": "WellfoundVerifiedResearch",
+          "posted": "2026-07-27",
+          "freshness": "Posted 3d ago",
+          "locationStatus": "india_remote_verified",
+          "score": 100,
+          "tier": "Strong",
+          "url": "https://wellfound.com/jobs/4490092-software-engineer-clone"
+        },
+        {
+          "title": "Software Engineer Intern",
+          "company": "Venwiz",
+          "location": "Remote India / Worldwide / Bengaluru",
+          "source": "WellfoundVerifiedResearch",
+          "posted": "2026-07-24",
+          "freshness": "Posted 6d ago",
+          "locationStatus": "india_remote_verified",
+          "score": 100,
+          "tier": "Strong",
+          "url": "https://wellfound.com/jobs/4039710-software-engineer-intern"
+        },
+        {
+          "title": "Full Stack Engineer - Spring Boot + React",
+          "company": "Matrix Requirements",
+          "location": "Remote India",
+          "source": "WellfoundVerifiedResearch",
+          "posted": "2026-07-30",
+          "freshness": "Posted 17h ago",
+          "locationStatus": "india_remote_verified",
+          "score": 100,
+          "tier": "Strong",
+          "url": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react"
+        },
+        {
+          "title": "Full Stack Engineer",
+          "company": "Gravity AI",
+          "location": "Remote India / Bengaluru",
+          "source": "WellfoundVerifiedResearch",
+          "posted": "2026-07-30",
+          "freshness": "Posted 17h ago",
+          "locationStatus": "india_remote_verified",
+          "score": 100,
+          "tier": "Strong",
+          "url": "https://wellfound.com/jobs/3991521-full-stack-engineer"
+        },
+        {
+          "title": "Full Stack Software Engineer Intern",
+          "company": "Fluexy",
+          "location": "Remote India / Bangalore Urban",
+          "source": "WellfoundVerifiedResearch",
+          "posted": "2026-07-24",
+          "freshness": "Posted 6d ago",
+          "locationStatus": "india_remote_verified",
+          "score": 100,
+          "tier": "Strong",
+          "url": "https://wellfound.com/jobs/3834066-full-stack-software-engineer-intern"
+        }
+      ],
+      "nearMisses": []
+    },
+    {
+      "name": "cutshort",
+      "decision": "keep_audit_only",
+      "counts": {
+        "raw": 1,
+        "unique": 1,
+        "strictIndiaOrWorldwide": 1,
+        "previewFresh": 1,
+        "backupFresh": 1,
+        "profileMatched": 1,
+        "verifiedRemoteBackupCandidates": 1
+      },
+      "rejectionBreakdown": {
+        "freshness": 0,
+        "location": 0,
+        "role": 0,
+        "level": 0,
+        "stack": 0,
+        "blocked": 0,
+        "lowScore": 0,
+        "weakRemoteLabel": 0
+      },
+      "samples": [
+        {
+          "title": "Full Stack SDE",
+          "company": "CT Nova",
+          "location": "Remote India",
+          "source": "CutshortVerifiedIndia",
+          "posted": "2026-07-24",
+          "freshness": "Posted 6d ago",
+          "locationStatus": "india_remote_verified",
+          "score": 100,
+          "tier": "Strong",
+          "url": "https://cutshort.io/job/Full-Stack-SDE-CT-Nova-jo9fow8g"
+        }
+      ],
       "nearMisses": []
     }
   ]

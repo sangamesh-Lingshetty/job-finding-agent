@@ -1,0 +1,343 @@
+{
+  "generatedAt": "2026-07-28T16:50:22.130Z",
+  "source": "fix_ats",
+  "offset": 36,
+  "limit": 12,
+  "results": [
+    {
+      "company": {
+        "name": "OneOrigin",
+        "priority": 3,
+        "atsType": "rippling",
+        "atsSlug": "oneorigin",
+        "careersUrl": "https://ats.rippling.com/oneorigin/jobs",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 1,
+      "signals": [],
+      "candidates": [
+        {
+          "atsType": "rippling",
+          "atsSlug": "oneorigin",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Esper",
+        "priority": 3,
+        "atsType": "rippling",
+        "atsSlug": "esper",
+        "careersUrl": "https://ats.rippling.com/esper/jobs",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 12,
+      "signals": [],
+      "candidates": [
+        {
+          "atsType": "rippling",
+          "atsSlug": "esper",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Swimlane",
+        "priority": 3,
+        "atsType": "rippling",
+        "atsSlug": "swimlane",
+        "careersUrl": "https://ats.rippling.com/swimlane/jobs",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 7,
+      "signals": [],
+      "candidates": [
+        {
+          "atsType": "rippling",
+          "atsSlug": "swimlane",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Open Financial Technologies",
+        "priority": 3,
+        "atsType": "keka",
+        "atsSlug": "openfinancial.keka.com|161570d3-d2be-4e8c-b233-d006f70cd371|default",
+        "careersUrl": "https://open.money/careers",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 1,
+      "signals": [
+        {
+          "atsType": "keka",
+          "evidence": ".keka.com/careers"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "keka",
+          "atsSlug": "openfinancial.keka.com|161570d3-d2be-4e8c-b233-d006f70cd371|default",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 1
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "openfinancial.keka.com|161570d3-d2be-4e8c-b233-d006f70cd371|default",
+          "evidence": "https://openfinancial.keka.com/careers/api/embedjobs/js/161570d3-d2be-4e8c-b233-d006f70cd371",
+          "works": true,
+          "jobs": 1
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Jupiter",
+        "priority": 3,
+        "atsType": "keka",
+        "atsSlug": "jupiter.keka.com|b5279857-cf81-4dde-a215-fc48957ee2b5|default",
+        "careersUrl": "https://jupiter.money/careers/",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 13,
+      "signals": [
+        {
+          "atsType": "keka",
+          "evidence": ".keka.com/careers"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "keka",
+          "atsSlug": "jupiter.keka.com|b5279857-cf81-4dde-a215-fc48957ee2b5|default",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 13
+        },
+        {
+          "atsType": "keka",
+          "atsSlug": "jupiter.keka.com|b5279857-cf81-4dde-a215-fc48957ee2b5|default",
+          "evidence": "https://jupiter.keka.com/careers/api/embedjobs/js/b5279857-cf81-4dde-a215-fc48957ee2b5",
+          "works": true,
+          "jobs": 13
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Supabase",
+        "priority": 3,
+        "atsType": "ashby",
+        "atsSlug": "supabase",
+        "careersUrl": "https://supabase.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 57,
+      "signals": [
+        {
+          "atsType": "ashby",
+          "evidence": "ashbyhq.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "supabase",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 57
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Vercel",
+        "priority": 3,
+        "atsType": "greenhouse",
+        "atsSlug": "vercel",
+        "careersUrl": "https://vercel.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "greenhouse",
+          "evidence": "job-boards.greenhouse.io"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "vercel",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 78
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Netlify",
+        "priority": 3,
+        "atsType": "greenhouse",
+        "atsSlug": "netlify",
+        "careersUrl": "https://www.netlify.com/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "greenhouse",
+          "evidence": "job-boards.greenhouse.io"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "netlify",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 5
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Render",
+        "priority": 3,
+        "atsType": "ashby",
+        "atsSlug": "render",
+        "careersUrl": "https://render.com/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 34,
+      "signals": [
+        {
+          "atsType": "ashby",
+          "evidence": "ashbyhq.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "render",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 34
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Temporal",
+        "priority": 3,
+        "atsType": "greenhouse",
+        "atsSlug": "temporaltechnologies",
+        "careersUrl": "https://temporal.io/careers",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 1,
+      "signals": [
+        {
+          "atsType": "greenhouse",
+          "evidence": "job-boards.greenhouse.io"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "temporaltechnologies",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 57
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Grafana Labs",
+        "priority": 3,
+        "atsType": "greenhouse",
+        "atsSlug": "grafanalabs",
+        "careersUrl": "https://grafana.com/about/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": [],
+      "error": "fetch failed"
+    },
+    {
+      "company": {
+        "name": "Sentry",
+        "priority": 3,
+        "atsType": "ashby",
+        "atsSlug": "sentry",
+        "careersUrl": "https://sentry.io/careers/",
+        "remoteIndiaConfidence": "unverified",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 48,
+      "signals": [
+        {
+          "atsType": "ashby",
+          "evidence": "ashbyhq.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "sentry",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 48
+        }
+      ]
+    }
+  ]
+}

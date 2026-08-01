@@ -37,6 +37,12 @@ const OUTPUT_JSON =
 const OUTPUT_MD =
   process.env.ROLE_FIRST_JUNIOR_REPORT_MD ||
   path.join(REPORT_DIR, "role-first-junior-gold-pipeline-latest.md");
+const OFFICIAL_BACKTRACE_QUEUE_JSON =
+  process.env.ROLE_FIRST_OFFICIAL_BACKTRACE_JSON ||
+  path.join(REPORT_DIR, "role-first-official-backtrace-queue-latest.json");
+const OFFICIAL_BACKTRACE_QUEUE_MD =
+  process.env.ROLE_FIRST_OFFICIAL_BACKTRACE_MD ||
+  path.join(REPORT_DIR, "role-first-official-backtrace-queue-latest.md");
 const SEED_OUTPUT =
   process.env.ROLE_FIRST_JUNIOR_SEED_OUTPUT ||
   path.join(SEED_DIR, "role-first-junior-direct-ats-candidates.json");
@@ -50,6 +56,8 @@ const FETCH_TIMEOUT_MS = Number(process.env.ROLE_FIRST_JUNIOR_FETCH_TIMEOUT_MS |
 const COMPANY_TIMEOUT_MS = Number(process.env.ROLE_FIRST_JUNIOR_COMPANY_TIMEOUT_MS || 30000);
 const RATE_LIMIT_MS = Number(process.env.ROLE_FIRST_JUNIOR_DELAY_MS || 600);
 const MAX_REPORT_JOBS = Number(process.env.ROLE_FIRST_JUNIOR_MAX_REPORT_JOBS || 250);
+const INCLUDE_REPORT_INPUTS = process.env.ROLE_FIRST_JUNIOR_INCLUDE_REPORT_INPUTS !== "0";
+const DISCOVERY_PAGE_LIMIT = Number(process.env.ROLE_FIRST_JUNIOR_DISCOVERY_PAGE_LIMIT || 2);
 
 const TARGET_USER = {
   id: "role-first-junior-gold-software-0-4",
@@ -84,10 +92,12 @@ const SUPPORTED_ATS_TYPES = new Set([
   "freshteam",
   "greenhouse",
   "keka",
+  "kula",
   "lever",
   "oracle_cloud",
   "personio",
   "recruitee",
+  "rippling",
   "smartrecruiters",
   "workable",
   "workday",
@@ -102,10 +112,13 @@ const JUNIOR_PROOF_REGEXES = [
   /\bengineer\s*(?:i|1)\b/i,
   /\bsde\s*-?\s*(?:i|1)\b/i,
   /\bsoftware\s+developer\s+intern(?:ship)?\b/i,
+  /\bsoftware\s+engineer\s+intern(?:ship)?\b/i,
+  /\b(?:backend|frontend|front\s*end|full\s*stack|fullstack|mobile|product)\s+engineer\s+intern(?:ship)?\b/i,
   /\b(?:software|engineering|developer)\s+intern(?:ship)?\b/i,
   /\btrainee\s+(?:software\s+)?engineer\b/i,
   /\bapprentice\s+(?:software\s+)?engineer\b/i,
   /\bfresher(?:s)?\b/i,
+  /\bno\s+experience\s+required\b/i,
   /\b0\s*[-+]\s*1\s+years?\b/i,
   /\b0\s*[-+]\s*2\s+years?\b/i,
   /\b1\s*[-+]\s*3\s+years?\b/i,
@@ -287,11 +300,16 @@ function findKnownRadarCompanyForCandidate(lead = {}, candidate = {}) {
   );
 }
 
+function findKnownRadarCompanyForLead(lead = {}) {
+  return PRODUCT_COMPANY_WATCHLIST.find((company) => leadMatchesKnownCompany(lead, company)) || null;
+}
+
 function addCandidate(map, atsType, atsSlug, evidence, source) {
   const type = safeText(atsType);
   const slug = safeText(atsSlug).replace(/\/$/, "");
   if (!SUPPORTED_ATS_TYPES.has(type) || !slug) return;
   if (["embed", "job_board", "jobs", "careers", "application"].includes(slug.toLowerCase())) return;
+  if (isInfrastructureHost(atsSlugHost(slug))) return;
 
   const candidate = {
     atsType: type,
@@ -322,6 +340,8 @@ function detectAtsCandidatesFromText(text = "", source = "text") {
     { atsType: "personio", regex: /https?:\/\/([^/\s"']+\.jobs\.personio\.de)(?:\/xml|\/job\/[^"'\s<>]*)?/gi },
     { atsType: "freshteam", regex: /https?:\/\/([^/\s"']+\.freshteam\.com)\/jobs(?:[/?#][^"'\s<>]*)?/gi },
     { atsType: "keka", regex: /https?:\/\/([^/\s"']+\.keka\.com)\/careers(?:[/?#][^"'\s<>]*)?/gi },
+    { atsType: "kula", regex: /https?:\/\/careers\.kula\.ai\/([a-z0-9-]+)(?:\/\d+)?(?:[/?#][^\s"']*)?/gi },
+    { atsType: "rippling", regex: /https?:\/\/ats\.rippling\.com\/([^/\s"'?#]+)\/jobs(?:\/[0-9a-f-]+)?(?:[?#][^\s"']*)?/gi },
     { atsType: "workday", regex: /https?:\/\/([^/\s"']*myworkdayjobs\.com)\/(?:[a-z]{2}-[A-Z]{2}\/)?([^/\s"'?#]+)/gi },
     { atsType: "oracle_cloud", regex: /https?:\/\/([^/\s"']+\.oraclecloud\.com)\/hcmUI\/CandidateExperience\/[^/\s"']+\/sites\/([^/\s"'?#]+)/gi },
     { atsType: "oracle_cloud", regex: /https?:\/\/([^/\s"']+\.oraclecloud\.com)\/hcmRestApi\/resources\/[^"'\s<>]+?siteNumber(?:=|%3D)([^,&"'\s<>%]+)/gi },
@@ -349,6 +369,159 @@ function detectAtsCandidatesFromText(text = "", source = "text") {
 
 function isDirectAtsUrl(url = "") {
   return detectAtsCandidatesFromText(url, "url").length > 0;
+}
+
+function decodeHtmlEntities(value = "") {
+  return String(value || "")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
+function canonicalHttpUrl(value = "", baseUrl = "") {
+  const decoded = decodeHtmlEntities(value).trim();
+  if (!decoded || /^(?:mailto|tel|javascript):/i.test(decoded)) return "";
+
+  try {
+    const url = new URL(decoded, baseUrl || undefined);
+    if (!/^https?:$/i.test(url.protocol)) return "";
+    url.hash = "";
+
+    for (const key of [...url.searchParams.keys()]) {
+      if (/^utm_/i.test(key) || ["ref", "source", "trk", "via"].includes(key.toLowerCase())) {
+        url.searchParams.delete(key);
+      }
+    }
+
+    return url.toString();
+  } catch (_) {
+    return "";
+  }
+}
+
+function urlHost(value = "") {
+  try {
+    return new URL(value).host.replace(/^www\./i, "").toLowerCase();
+  } catch (_) {
+    return "";
+  }
+}
+
+function isBoardOrSocialHost(host = "") {
+  return [
+    /(?:^|\.)wellfound\.com$/i,
+    /(?:^|\.)angel\.co$/i,
+    /(?:^|\.)cutshort\.io$/i,
+    /(?:^|\.)adzuna\./i,
+    /(?:^|\.)remoteok\.com$/i,
+    /(?:^|\.)remotive\.com$/i,
+    /(?:^|\.)himalayas\.app$/i,
+    /(?:^|\.)linkedin\.com$/i,
+    /(?:^|\.)twitter\.com$/i,
+    /(?:^|\.)x\.com$/i,
+    /(?:^|\.)facebook\.com$/i,
+    /(?:^|\.)instagram\.com$/i,
+    /(?:^|\.)youtube\.com$/i,
+    /(?:^|\.)github\.com$/i,
+    /(?:^|\.)google\./i,
+    /(?:^|\.)crunchbase\.com$/i,
+  ].some((regex) => regex.test(host));
+}
+
+function isInfrastructureHost(host = "") {
+  return /^(?:cdn|static|assets|images|img|media|files|storage)\./i.test(host);
+}
+
+function looksLikeAssetUrl(url = "") {
+  return /\.(?:css|js|mjs|png|jpe?g|gif|webp|svg|ico|pdf|zip|mp4|webm|woff2?|ttf)(?:[?#]|$)/i.test(
+    url,
+  );
+}
+
+function extractHrefUrls(html = "", baseUrl = "") {
+  const urls = new Set();
+  const text = String(html || "");
+  const patterns = [
+    /\bhref\s*=\s*["']([^"']+)["']/gi,
+    /\b(?:url|href|applyUrl|applicationUrl|absolute_url)["']?\s*[:=]\s*["'](https?:\/\/[^"']+)["']/gi,
+  ];
+
+  for (const pattern of patterns) {
+    for (const match of text.matchAll(pattern)) {
+      const url = canonicalHttpUrl(match[1], baseUrl);
+      if (!url || looksLikeAssetUrl(url)) continue;
+      urls.add(url);
+    }
+  }
+
+  return [...urls];
+}
+
+function extractWellfoundCompanyPages(html = "", baseUrl = "") {
+  const urls = new Set();
+
+  for (const href of extractHrefUrls(html, baseUrl)) {
+    let url;
+    try {
+      url = new URL(href);
+    } catch (_) {
+      continue;
+    }
+
+    if (!/(?:^|\.)wellfound\.com$/i.test(url.host)) continue;
+    const parts = url.pathname.split("/").filter(Boolean);
+    if (parts[0] !== "company" || !parts[1]) continue;
+
+    urls.add(`https://wellfound.com/company/${parts[1]}/jobs`);
+  }
+
+  return [...urls].slice(0, 4);
+}
+
+function extractOfficialDiscoveryUrls(html = "", baseUrl = "", lead = {}) {
+  const urls = new Set();
+  const sourceHost = urlHost(baseUrl);
+  const companyKeyPart = companyNameKey({ name: lead.company || "" }).replace(/-/g, "");
+
+  for (const href of extractHrefUrls(html, baseUrl)) {
+    const host = urlHost(href);
+    if (!host || host === sourceHost || isBoardOrSocialHost(host) || isInfrastructureHost(host)) {
+      continue;
+    }
+
+    const pathname = new URL(href).pathname.toLowerCase();
+    const hostKey = host.replace(/[^a-z0-9]/g, "");
+    const isCareerLike = /careers?|jobs?|join-us|work-with-us|open-roles|openings|positions/.test(
+      pathname,
+    );
+    const isLikelyCompanyHost = companyKeyPart && hostKey.includes(companyKeyPart.slice(0, 8));
+    if (!isCareerLike && !isLikelyCompanyHost && !isDirectAtsUrl(href)) continue;
+
+    urls.add(href);
+  }
+
+  return [...urls].slice(0, 8);
+}
+
+function buildOfficialSearchQueries(lead = {}) {
+  const company = safeText(lead.company, 120);
+  const title = safeText(lead.title, 160);
+  if (!company) return [];
+
+  const queries = [
+    `"${company}" careers "${title}"`,
+    `"${company}" jobs "${title}"`,
+    `"${company}" "${title}" "India"`,
+    `"${company}" software engineer careers India remote`,
+    `"${company}" Greenhouse jobs`,
+    `"${company}" Lever jobs`,
+    `"${company}" Ashby jobs`,
+    `"${company}" Workable jobs`,
+  ];
+
+  return [...new Set(queries.filter((query) => !query.includes('""')))].slice(0, 8);
 }
 
 function includesAny(text, regexes) {
@@ -510,10 +683,12 @@ function loadManualRoleLeads() {
 function loadRoleLeads() {
   const leads = [...loadManualRoleLeads()];
 
-  for (const filePath of REPORT_INPUTS) {
-    const data = readJson(filePath);
-    if (!data || data.error) continue;
-    collectJobLikeObjects(data, filePath, leads);
+  if (INCLUDE_REPORT_INPUTS) {
+    for (const filePath of REPORT_INPUTS) {
+      const data = readJson(filePath);
+      if (!data || data.error) continue;
+      collectJobLikeObjects(data, filePath, leads);
+    }
   }
 
   const byKey = new Map();
@@ -593,52 +768,117 @@ function extractApplyLinks(html = "", baseUrl = "") {
   return [...urls].slice(0, 4);
 }
 
-async function collectCandidatesFromRoleUrl(lead) {
-  const candidates = new Map();
-  const evidence = [];
-
-  for (const candidate of detectAtsCandidatesFromText(lead.url, "role-input-url")) {
+function addDetectedCandidates(candidates, detected = []) {
+  for (const candidate of detected) {
     candidates.set(candidateIdentity(candidate), candidate);
   }
+}
 
+async function inspectDiscoveryPage({
+  candidates,
+  evidence,
+  companyPages,
+  officialDiscoveryUrls,
+  inputUrl,
+  lead,
+  source,
+}) {
   try {
-    const response = await fetchWithTimeout(lead.url);
-    const finalUrl = response.url || lead.url;
+    const response = await fetchWithTimeout(inputUrl);
+    const finalUrl = response.url || inputUrl;
     const contentType = response.headers.get("content-type") || "";
     const html = /text|html|json/i.test(contentType) ? await response.text() : "";
 
     evidence.push({
-      inputUrl: lead.url,
+      inputUrl,
       finalUrl,
       status: response.status,
-      source: "role-url",
+      source,
     });
 
-    for (const candidate of [
-      ...detectAtsCandidatesFromText(finalUrl, "role-final-url"),
-      ...detectAtsCandidatesFromText(html, "role-html"),
-    ]) {
-      candidates.set(candidateIdentity(candidate), candidate);
-    }
+    addDetectedCandidates(candidates, [
+      ...detectAtsCandidatesFromText(finalUrl, `${source}-final-url`),
+      ...detectAtsCandidatesFromText(html, `${source}-html`),
+    ]);
 
     for (const applyUrl of extractApplyLinks(html, finalUrl)) {
-      for (const candidate of detectAtsCandidatesFromText(applyUrl, "role-apply-link")) {
-        candidates.set(candidateIdentity(candidate), candidate);
-      }
+      addDetectedCandidates(
+        candidates,
+        detectAtsCandidatesFromText(applyUrl, `${source}-apply-link`),
+      );
+    }
+
+    for (const companyPage of extractWellfoundCompanyPages(html, finalUrl)) {
+      companyPages.add(companyPage);
+    }
+
+    for (const url of extractOfficialDiscoveryUrls(html, finalUrl, lead)) {
+      officialDiscoveryUrls.add(url);
     }
   } catch (error) {
     evidence.push({
-      inputUrl: lead.url,
+      inputUrl,
       finalUrl: "",
       status: 0,
-      source: "role-url",
+      source,
       error: error.message,
+    });
+  }
+}
+
+async function collectCandidatesFromRoleUrl(lead) {
+  const candidates = new Map();
+  const evidence = [];
+  const companyPages = new Set();
+  const officialDiscoveryUrls = new Set();
+
+  addDetectedCandidates(candidates, detectAtsCandidatesFromText(lead.url, "role-input-url"));
+
+  await inspectDiscoveryPage({
+    candidates,
+    evidence,
+    companyPages,
+    officialDiscoveryUrls,
+    inputUrl: lead.url,
+    lead,
+    source: "role-url",
+  });
+
+  for (const companyPage of [...companyPages].slice(0, DISCOVERY_PAGE_LIMIT)) {
+    await inspectDiscoveryPage({
+      candidates,
+      evidence,
+      companyPages,
+      officialDiscoveryUrls,
+      inputUrl: companyPage,
+      lead,
+      source: "company-board-page",
+    });
+  }
+
+  let discoveryIndex = 0;
+  while (
+    discoveryIndex < DISCOVERY_PAGE_LIMIT &&
+    discoveryIndex < officialDiscoveryUrls.size
+  ) {
+    const inputUrl = [...officialDiscoveryUrls][discoveryIndex];
+    discoveryIndex += 1;
+    await inspectDiscoveryPage({
+      candidates,
+      evidence,
+      companyPages,
+      officialDiscoveryUrls,
+      inputUrl,
+      lead,
+      source: "official-discovery-page",
     });
   }
 
   return {
     candidates: [...candidates.values()],
     evidence,
+    companyPages: [...companyPages],
+    officialDiscoveryUrls: [...officialDiscoveryUrls],
   };
 }
 
@@ -831,11 +1071,14 @@ function pickBestInspection(inspections = []) {
 }
 
 async function inspectRoleLead(lead) {
-  const { candidates, evidence } = await collectCandidatesFromRoleUrl(lead);
+  const { candidates, evidence, companyPages, officialDiscoveryUrls } =
+    await collectCandidatesFromRoleUrl(lead);
   if (!candidates.length) {
     return {
       lead,
       evidence,
+      companyPages,
+      officialDiscoveryUrls,
       candidates: [],
       inspections: [],
       best: null,
@@ -853,6 +1096,8 @@ async function inspectRoleLead(lead) {
   return {
     lead,
     evidence,
+    companyPages,
+    officialDiscoveryUrls,
     candidates,
     inspections,
     best,
@@ -962,6 +1207,124 @@ function buildSummary(roleLeads, inspectedResults, seedRows, newSeedRows) {
     seedCandidatesAdded: newSeedRows.length,
     decisions,
   };
+}
+
+function isVerifiedBackupLead(lead = {}) {
+  const text = `${lead.source || ""} ${lead.sourceFile || ""} ${lead.url || ""}`;
+  return /wellfound|cutshort|verified|adzuna|remoteok|remotive|himalayas|jobicy/i.test(text);
+}
+
+function hasMeaningfulCompanyName(value = "") {
+  const text = safeText(value, 120).trim();
+  return Boolean(text && !/^unknown company$/i.test(text) && !/^adzunaindia$/i.test(text));
+}
+
+function isAggregatorCompanyName(value = "") {
+  return /^(?:weekday(?:\s+ai)?|adzuna|wellfound|cutshort|remotive|remoteok|himalayas|jobicy)$/i.test(
+    safeText(value, 120).trim(),
+  );
+}
+
+function officialBacktraceReason(result = {}) {
+  if (result.decision === "reject_no_direct_ats_from_role_url") {
+    return "board_or_backup_role_did_not_expose_supported_direct_ats";
+  }
+  if (result.decision === "reject_fetch_error") {
+    return "official_candidate_fetch_failed_before_promotion";
+  }
+  if (result.decision === "reject_no_0_4_profile_match") {
+    return "official_source_has_india_jobs_but_no_hard_0_4_match_today";
+  }
+  if (result.decision === "watch_open_level_profile_match") {
+    return "official_source_has_open_level_match_but_needs_hard_0_4_jd_proof";
+  }
+  if (result.decision === "watch_stale_junior_producer") {
+    return "official_source_has_junior_proof_but_not_inside_fresh_preview_window";
+  }
+  return "not_ready_for_product_radar_promotion";
+}
+
+function scoreOfficialBacktraceRow(result = {}) {
+  const lead = result.lead || {};
+  const ageDays = getLeadAgeDays(lead);
+  let score = Number(lead.inspectionScore || scoreLeadForInspection(lead) || 0);
+  if (hasInputJuniorProof(lead)) score += 40;
+  if (isVerifiedBackupLead(lead)) score += 20;
+  if (result.officialDiscoveryUrls?.length) score += 20;
+  if (result.companyPages?.length) score += 10;
+  if (result.candidates?.length) score += 15;
+  if (ageDays !== null && ageDays <= 2) score += 25;
+  else if (ageDays !== null && ageDays <= 7) score += 15;
+  else if (ageDays !== null && ageDays > 14) score -= 30;
+  return score;
+}
+
+function buildOfficialBacktraceQueue(results = []) {
+  const byKey = new Map();
+
+  for (const result of results) {
+    if (!result?.lead || result.decision === "gold_role_producer") continue;
+    const company = result.lead.company || result.best?.company || "";
+    if (!hasMeaningfulCompanyName(company)) continue;
+    if (isAggregatorCompanyName(company) && isVerifiedBackupLead(result.lead)) continue;
+    if (!isVerifiedBackupLead(result.lead) && result.decision !== "reject_no_direct_ats_from_role_url") {
+      continue;
+    }
+
+    const knownCompany = findKnownRadarCompanyForLead(result.lead);
+    const best = result.best || {};
+    const key =
+      companyNameKey({ name: result.lead.company || best.company || "" }) ||
+      normalize(result.lead.url);
+    if (!key || byKey.has(key)) continue;
+
+    const row = {
+      company,
+      title: result.lead.title || "",
+      location: result.lead.location || "",
+      posted: result.lead.posted || "",
+      source: result.lead.source || "",
+      sourceFile: result.lead.sourceFile || "",
+      roleUrl: result.lead.url || "",
+      decision: result.decision,
+      reason: officialBacktraceReason(result),
+      priorityScore: scoreOfficialBacktraceRow(result),
+      directAtsCandidates: (result.candidates || []).map((candidate) => ({
+        atsType: candidate.atsType,
+        atsSlug: candidate.atsSlug,
+        evidence: candidate.evidence,
+        source: candidate.source,
+      })),
+      knownRadarCompany: knownCompany
+        ? {
+            name: knownCompany.name,
+            atsType: knownCompany.atsType,
+            atsSlug: knownCompany.atsSlug,
+            careersUrl: knownCompany.careersUrl || "",
+            registryStatus: knownCompany.registryStatus || "",
+            indiaHiring: knownCompany.indiaHiring || "",
+            remotePolicy: knownCompany.remotePolicy || "",
+          }
+        : null,
+      companyPages: (result.companyPages || []).slice(0, 5),
+      officialDiscoveryUrls: (result.officialDiscoveryUrls || []).slice(0, 8),
+      searchQueries: buildOfficialSearchQueries(result.lead),
+      nextAction: knownCompany
+        ? "repair_or_recheck_existing_radar_company"
+        : result.candidates?.length
+          ? "inspect_resolved_ats_and_promote_only_if_gate_passes"
+          : result.officialDiscoveryUrls?.length
+            ? "inspect_discovered_official_url_for_supported_ats"
+            : "find_official_careers_url_or_supported_ats",
+    };
+
+    byKey.set(key, row);
+  }
+
+  return [...byKey.values()].sort((left, right) => {
+    if (right.priorityScore !== left.priorityScore) return right.priorityScore - left.priorityScore;
+    return String(right.posted || "").localeCompare(String(left.posted || ""));
+  });
 }
 
 function createProducerScorecardRow(result = {}, best = {}) {
@@ -1130,6 +1493,81 @@ function buildJuniorProducerScorecard(results = []) {
   };
 }
 
+function writeOfficialBacktraceQueue(report, queue = []) {
+  const payload = {
+    generatedAt: report.generatedAt,
+    purpose:
+      "Convert verified board winners into official company/ATS sources before ProductCompanyRadar promotion.",
+    rule:
+      "No board-only promotion. Promote only after a supported official ATS/company source passes India, freshness, role, and 0-4 gates.",
+    targetUser: report.targetUser,
+    summary: {
+      roleLeadsInspected: report.summary.roleLeadsInspected,
+      queueCompanies: queue.length,
+      directAtsResolved: report.summary.directAtsResolved,
+      goldRoleProducers: report.summary.goldRoleProducers,
+    },
+    queue,
+  };
+
+  writeJson(OFFICIAL_BACKTRACE_QUEUE_JSON, payload);
+
+  const lines = [
+    "# Role-First Official Backtrace Queue",
+    "",
+    `Generated: ${payload.generatedAt}`,
+    "",
+    "## Rule",
+    "",
+    payload.rule,
+    "",
+    "## Summary",
+    "",
+    `- Role leads inspected: ${payload.summary.roleLeadsInspected}`,
+    `- Companies needing official backtrace: ${payload.summary.queueCompanies}`,
+    `- Direct ATS resolved in this run: ${payload.summary.directAtsResolved}`,
+    `- Gold role producers promoted: ${payload.summary.goldRoleProducers}`,
+    "",
+    "## Queue",
+    "",
+  ];
+
+  if (!queue.length) {
+    lines.push("_No verified board winners need official backtrace in this run._", "");
+  } else {
+    for (const row of queue.slice(0, 20)) {
+      lines.push(
+        `- ${row.company}: ${row.title} | ${row.location} | ${row.posted || "date_unknown"} | score=${row.priorityScore} | ${row.nextAction}`,
+      );
+      lines.push(`  - Source: ${row.source || "unknown"} | ${row.roleUrl}`);
+      if (row.knownRadarCompany) {
+        lines.push(
+          `  - Known radar: ${row.knownRadarCompany.name} (${row.knownRadarCompany.atsType}:${row.knownRadarCompany.atsSlug})`,
+        );
+      }
+      for (const url of row.companyPages.slice(0, 2)) {
+        lines.push(`  - Company board clue: ${url}`);
+      }
+      for (const url of row.officialDiscoveryUrls.slice(0, 2)) {
+        lines.push(`  - Official clue: ${url}`);
+      }
+      for (const query of row.searchQueries.slice(0, 2)) {
+        lines.push(`  - Search: ${query}`);
+      }
+    }
+    lines.push("");
+  }
+
+  lines.push(
+    "## Next Command",
+    "",
+    "For the top queue rows, verify the official careers/ATS URL, add only supported direct sources as seed candidates, then run `npm run junior:role-first` and `npm run radar:scout`.",
+    "",
+  );
+
+  fs.writeFileSync(OFFICIAL_BACKTRACE_QUEUE_MD, `${lines.join("\n")}\n`);
+}
+
 function writeMarkdown(report) {
   const lines = [
     "# Role-First Junior Gold Pipeline",
@@ -1152,6 +1590,7 @@ function writeMarkdown(report) {
     `- Stale junior producer companies: ${report.juniorProducerScorecard.staleJuniorProducers.length}`,
     `- Classifier repair companies: ${report.juniorProducerScorecard.classifierRepairQueue.length}`,
     `- Fetch/ATS repair companies: ${report.juniorProducerScorecard.fetchRepairQueue.length}`,
+    `- Official backtrace queue: ${report.officialBacktraceQueue.length}`,
     `- Decisions: ${JSON.stringify(report.summary.decisions)}`,
     "",
     "## Gold Producers",
@@ -1186,6 +1625,23 @@ function writeMarkdown(report) {
       );
     }
     lines.push("");
+  }
+
+  lines.push("## Official Backtrace Queue", "");
+  const officialQueue = report.officialBacktraceQueue.slice(0, 10);
+  if (!officialQueue.length) {
+    lines.push("_No verified board winners need official backtrace in this run._", "");
+  } else {
+    for (const row of officialQueue) {
+      lines.push(
+        `- ${row.company}: ${row.title} | ${row.posted || "date_unknown"} | action=${row.nextAction}`,
+      );
+    }
+    lines.push(
+      "",
+      `Full queue: ${path.relative(process.cwd(), OFFICIAL_BACKTRACE_QUEUE_MD)}`,
+      "",
+    );
   }
 
   lines.push("## Repair Queue", "");
@@ -1244,6 +1700,7 @@ async function runPipeline() {
   const knownKeys = loadKnownProducerKeys(SEED_OUTPUT);
   const newSeedRows = buildSeedCandidatesFromResults(results, knownKeys);
   const seedRows = mergeSeedRows(existingRows, newSeedRows);
+  const officialBacktraceQueue = buildOfficialBacktraceQueue(results);
 
   writeJson(SEED_OUTPUT, seedRows);
 
@@ -1258,11 +1715,15 @@ async function runPipeline() {
       fetchTimeoutMs: FETCH_TIMEOUT_MS,
       companyTimeoutMs: COMPANY_TIMEOUT_MS,
       rateLimitMs: RATE_LIMIT_MS,
+      discoveryPageLimit: DISCOVERY_PAGE_LIMIT,
       manualRoleLeads: path.relative(process.cwd(), MANUAL_ROLE_LEADS),
       seedOutput: path.relative(process.cwd(), SEED_OUTPUT),
+      officialBacktraceQueueJson: path.relative(process.cwd(), OFFICIAL_BACKTRACE_QUEUE_JSON),
+      officialBacktraceQueueMd: path.relative(process.cwd(), OFFICIAL_BACKTRACE_QUEUE_MD),
     },
     summary: buildSummary(roleLeads, results, seedRows, newSeedRows),
     juniorProducerScorecard: buildJuniorProducerScorecard(results),
+    officialBacktraceQueue,
     seedCandidatesAdded: newSeedRows,
     seedCandidates: seedRows,
     results,
@@ -1270,14 +1731,17 @@ async function runPipeline() {
 
   writeJson(OUTPUT_JSON, report);
   writeMarkdown(report);
+  writeOfficialBacktraceQueue(report, officialBacktraceQueue);
 
   console.log("Role-first junior gold pipeline complete");
   console.log(`Role leads found: ${report.summary.roleLeadsFound}`);
   console.log(`Role leads inspected: ${report.summary.roleLeadsInspected}`);
   console.log(`Gold role producers: ${report.summary.goldRoleProducers}`);
   console.log(`New seed candidates added: ${report.summary.seedCandidatesAdded}`);
+  console.log(`Official backtrace queue: ${officialBacktraceQueue.length}`);
   console.log(`Seed output: ${SEED_OUTPUT}`);
   console.log(`Report: ${OUTPUT_JSON}`);
+  console.log(`Official queue: ${OFFICIAL_BACKTRACE_QUEUE_JSON}`);
 
   return report;
 }
@@ -1291,9 +1755,14 @@ if (require.main === module) {
 
 module.exports = {
   buildJuniorProducerScorecard,
+  buildOfficialBacktraceQueue,
+  buildOfficialSearchQueries,
   buildSeedCandidatesFromResults,
   candidateMatchesKnownCompany,
   detectAtsCandidatesFromText,
+  extractOfficialDiscoveryUrls,
+  extractWellfoundCompanyPages,
+  findKnownRadarCompanyForLead,
   findKnownRadarCompanyForCandidate,
   hasHardJuniorProof,
   isRoleFirstJuniorLead,

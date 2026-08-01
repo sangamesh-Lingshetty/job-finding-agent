@@ -19,7 +19,6 @@ const GREENHOUSE_BOARDS = unique([
   "hashicorp",
   "mongodb",
   "elastic",
-  "confluent",
   "databricks",
   "snowflake",
   "airbyte",
@@ -371,6 +370,7 @@ const ASHBY_BOARDS = unique([
   "pinecone",
   "weaviate",
   "qdrant",
+  "confluent",
 ]);
 
 const LEVER_BOARDS = unique([
@@ -566,6 +566,12 @@ const WORKDAY_BOARDS = unique([
   "https://browserstack.wd3.myworkdayjobs.com/External",
 ]);
 
+const RIPPLING_BOARDS = unique([
+  "oneorigin",
+  "esper",
+  "swimlane",
+]);
+
 module.exports = {
   GREENHOUSE_BOARDS,
   ASHBY_BOARDS,
@@ -574,4 +580,5 @@ module.exports = {
   RECRUITEE_BOARDS,
   SMARTRECRUITERS_BOARDS,
   WORKDAY_BOARDS,
+  RIPPLING_BOARDS,
 };

@@ -6,10 +6,10 @@ env:
 on:
 
   schedule:
-    # Free delivery runs once a day at 08:30 IST (03:00 UTC).
+    # Free delivery runs once a day at 08:00 IST (02:30 UTC).
     # Faster two-hour polling is reserved for the future Pro alert mode.
     # Scheduled workflows may still be delayed by GitHub.
-    - cron: '0 3 * * *'
+    - cron: '30 2 * * *'
 
   workflow_dispatch:
 

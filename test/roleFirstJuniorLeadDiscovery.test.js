@@ -7,8 +7,27 @@ const {
   getDiscoveryDecision,
   isCompanyInDiscoveryScope,
   mergeRoleLeadOutput,
+  readNumberEnv,
   roleFirstReadyLead,
 } = require("../scripts/discover-role-first-junior-leads");
+
+test("discovery batch env supports short limit and offset aliases", () => {
+  const primaryName = "ROLE_FIRST_DISCOVERY_TEST_PRIMARY";
+  const aliasName = "ROLE_FIRST_DISCOVERY_TEST_ALIAS";
+
+  delete process.env[primaryName];
+  process.env[aliasName] = "37";
+  assert.equal(readNumberEnv(primaryName, aliasName, 20), 37);
+
+  process.env[primaryName] = "12";
+  assert.equal(readNumberEnv(primaryName, aliasName, 20), 12);
+
+  process.env[primaryName] = "not-a-number";
+  assert.equal(readNumberEnv(primaryName, aliasName, 20), 20);
+
+  delete process.env[primaryName];
+  delete process.env[aliasName];
+});
 
 test("discovery promotes only fresh strict India profile matches with hard junior proof", () => {
   assert.equal(

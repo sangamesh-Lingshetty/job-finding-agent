@@ -24,6 +24,8 @@ const LIMIT = Number(process.env.LEAD_LIMIT || 200);
 const SOURCE_WEIGHTS = {
   "yc-jobs": 30,
   "wellfound-trending": 22,
+  "wellfound-current": 28,
+  "wellfound-refresh": 18,
   "x-hiring-thread": 22,
   "nextdoor-notes": 16,
   "known-india-product": 18,
@@ -38,6 +40,8 @@ const SIGNAL_WEIGHTS = {
   remote: 18,
   "remote-friendly": 14,
   "remote-possible": 10,
+  software: 10,
+  intern: 10,
   ai: 13,
   devtools: 12,
   fintech: 9,

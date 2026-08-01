@@ -8,14 +8,19 @@ const {
   getFreshnessInfo,
   getLocationFit,
   getProfileRejectionReason,
+  hasVerifiedWebRemoteLocationLabel,
   isPreviewFreshnessEligible,
   isStrictIndiaCacheJob,
   isVerifiedJuniorBackupFreshnessEligible,
   scorePreviewOpportunity,
 } = require("../frontend/lib/jobEngine");
 const {
+  fetchAdzunaVerifiedIndia,
+  fetchCutshortVerifiedIndia,
   fetchHimalayasIndia,
+  fetchJobicyVerifiedIndia,
   fetchRemotiveIndia,
+  fetchVerifiedJuniorResearchJobs,
 } = require("../frontend/lib/jobSources");
 
 const OUTPUT_JSON =
@@ -29,11 +34,11 @@ const QUERY_LIMIT = Number(process.env.VERIFIED_REMOTE_AUDIT_QUERY_LIMIT || 5);
 const HIMALAYAS_PAGE_LIMIT = Number(process.env.HIMALAYAS_PAGE_LIMIT || 1);
 
 const TARGET_USER = {
-  id: "verified-remote-backup-fullstack-0-4",
-  job_role: process.env.VERIFIED_REMOTE_AUDIT_ROLE || "Full Stack Engineer",
+  id: "verified-remote-backup-software-0-4",
+  job_role: process.env.VERIFIED_REMOTE_AUDIT_ROLE || "Software Engineer",
   keywords:
     process.env.VERIFIED_REMOTE_AUDIT_KEYWORDS ||
-    "full stack, fullstack, react, node, nodejs, javascript, typescript, python, api",
+    "software engineer, associate software engineer, sde 1, backend, frontend, full stack, fullstack, react, node, nodejs, javascript, typescript, python, api",
   location: process.env.VERIFIED_REMOTE_AUDIT_LOCATION || "India / Remote",
   experience_level: process.env.VERIFIED_REMOTE_AUDIT_EXPERIENCE || "0-4 years",
 };
@@ -62,15 +67,12 @@ function getRequestedSources() {
     .filter(Boolean);
 
   if (!selected.length || selected.includes("all")) {
-    return ["himalayas", "remotive"];
+    return ["wellfound_research", "jobicy", "adzuna", "cutshort", "himalayas", "remotive"];
   }
 
-  return selected.filter((source) => ["himalayas", "remotive"].includes(source));
-}
-
-function hasExternalRemoteLabel(job) {
-  const location = `${job.location || ""}`.toLowerCase();
-  return /\b(remote|worldwide|global|anywhere|india)\b/.test(location);
+  return selected.filter((source) =>
+    ["wellfound_research", "jobicy", "adzuna", "cutshort", "himalayas", "remotive"].includes(source),
+  );
 }
 
 function summarizeJob(job) {
@@ -143,7 +145,7 @@ function analyzeSource(name, rawJobs) {
     }
     backupFreshJobs.push(job);
 
-    if (!hasExternalRemoteLabel(job)) {
+    if (!hasVerifiedWebRemoteLocationLabel(job)) {
       rejectionBreakdown.weakRemoteLabel += 1;
       continue;
     }
@@ -165,7 +167,7 @@ function analyzeSource(name, rawJobs) {
       const reasons = [];
       if (preview.score < MIN_BACKUP_SCORE) reasons.push("low_score");
       if (!isVerifiedJuniorBackupFreshnessEligible(job)) reasons.push("not_fresh_for_backup");
-      if (!hasExternalRemoteLabel(job)) reasons.push("weak_remote_label");
+      if (!hasVerifiedWebRemoteLocationLabel(job)) reasons.push("weak_remote_label");
 
       return {
         ...summarizeJob(job),
@@ -200,6 +202,22 @@ function analyzeSource(name, rawJobs) {
 }
 
 async function fetchSource(source) {
+  if (source === "wellfound_research") {
+    return fetchVerifiedJuniorResearchJobs([TARGET_USER]);
+  }
+
+  if (source === "jobicy") {
+    return fetchJobicyVerifiedIndia(AUDIT_QUERIES, [TARGET_USER]);
+  }
+
+  if (source === "adzuna") {
+    return fetchAdzunaVerifiedIndia(AUDIT_QUERIES, [TARGET_USER]);
+  }
+
+  if (source === "cutshort") {
+    return fetchCutshortVerifiedIndia([TARGET_USER]);
+  }
+
   if (source === "himalayas") {
     return fetchHimalayasIndia(AUDIT_QUERIES, {
       queryLimit: QUERY_LIMIT,
@@ -219,7 +237,7 @@ function writeReports(report) {
   fs.writeFileSync(OUTPUT_JSON, `${JSON.stringify(report, null, 2)}\n`);
 
   const lines = [
-    "# Verified Remote Backup Source Audit",
+    "# Verified Remote Source Audit",
     "",
     `Generated: ${report.generatedAt}`,
     "",
@@ -230,11 +248,11 @@ function writeReports(report) {
     `- Role: ${report.targetUser.job_role}`,
     `- Experience: ${report.targetUser.experience_level}`,
     `- Location: ${report.targetUser.location}`,
-    `- Min backup score: ${report.config.minBackupScore}`,
+    `- Min verified source score: ${report.config.minBackupScore}`,
     "",
     "## Source Summary",
     "",
-    "| Source | Decision | Raw | Unique | India/Worldwide | Preview Fresh | Backup Fresh | Profile Matched | Backup Candidates |",
+    "| Source | Decision | Raw | Unique | India/Worldwide | Preview Fresh | Source Fresh | Profile Matched | Verified Source Candidates |",
     "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ...report.sources.map(
       (source) =>
@@ -246,7 +264,7 @@ function writeReports(report) {
   for (const source of report.sources) {
     lines.push(`## ${source.name} Samples`, "");
     if (!source.samples.length) {
-      lines.push("No verified remote backup candidate samples.", "");
+      lines.push("No verified remote source candidate samples.", "");
       continue;
     }
 
@@ -284,14 +302,14 @@ async function main() {
     const report = analyzeSource(source, jobs);
     sourceReports.push(report);
     console.log(
-      `${source}: raw=${report.counts.raw} unique=${report.counts.unique} backup=${report.counts.verifiedRemoteBackupCandidates} decision=${report.decision}`,
+      `${source}: raw=${report.counts.raw} unique=${report.counts.unique} verifiedSource=${report.counts.verifiedRemoteBackupCandidates} decision=${report.decision}`,
     );
   }
 
   const report = {
     generatedAt: new Date().toISOString(),
     purpose:
-      "Measure Himalayas and Remotive as verified remote backup sources without disturbing active direct ATS delivery.",
+      "Measure verified remote sources without disturbing active direct ATS delivery.",
     activeDeliveryChanged: false,
     targetUser: TARGET_USER,
     config: {

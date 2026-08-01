@@ -10,6 +10,9 @@ const {
   getUserExperienceLevel,
   isIndiaBasedUser,
   getProfileRejectionReason,
+  getExperienceFit,
+  getEarlyCareerFit,
+  hasVerifiedWebRemoteLocationLabel,
   isPreviewFreshnessEligible,
   isVerifiedJuniorBackupFreshnessEligible,
   isStrictIndiaCacheJob,
@@ -23,6 +26,15 @@ const VERIFIED_JUNIOR_RESEARCH_PATH = path.join(
   "data",
   "verified-junior-backup-research.json",
 );
+
+const VERIFIED_WEB_SOURCE_NAMES = new Set([
+  "wellfoundverifiedresearch",
+  "adzunaverifiedindia",
+  "cutshortverifiedindia",
+  "himalayasverifiedindia",
+  "jobicyverifiedindia",
+  "remotiveverifiedindia",
+]);
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -101,6 +113,28 @@ function parseRemoteOkDate(value) {
   } catch (_) {
     return "";
   }
+}
+
+function parseBoardPostedDate(value) {
+  if (!value) return "";
+
+  const date = new Date(value);
+  if (!Number.isNaN(date.getTime())) return date.toISOString().slice(0, 10);
+
+  return safeText(value, 40).slice(0, 10);
+}
+
+function normalizeRemoteBoardLocation(value = "") {
+  const location = safeText(value || "Remote", 160);
+  const normalized = normalizeTerm(location);
+
+  if (/\bindia\b/.test(normalized)) return "Remote India";
+  if (/\b(worldwide|anywhere|global|work from anywhere)\b/.test(normalized)) {
+    return "Worldwide Remote";
+  }
+  if (/\bremote\b/.test(normalized)) return location;
+
+  return `Remote ${location}`;
 }
 
 function formatCompanySlug(slug = "") {
@@ -204,6 +238,8 @@ const VERIFIED_JUNIOR_TITLE_PATTERNS = [
   /\bnew\s*grad(?:uate)?\s+software\s+engineer\b/i,
   /\bentry\s*level\s+software\s+engineer\b/i,
   /\bsoftware\s+engineering\s+intern(?:ship)?\b/i,
+  /\bsoftware\s+engineer\s+intern(?:ship)?\b/i,
+  /\b(?:backend|frontend|front\s*end|full\s*stack|fullstack|mobile|product)\s+engineer\s+intern(?:ship)?\b/i,
   /\bsoftware\s+developer\s+intern(?:ship)?\b/i,
   /\bproduct\s+software\s+engineer\s*(?:i|1)\b/i,
   /\bengineer\s*(?:i|1)\b.*\bsoftware\b/i,
@@ -262,10 +298,60 @@ const CUTSHORT_REJECT_COMPANY_PATTERNS = [
 const CUTSHORT_SOFTWARE_TITLE_PATTERN =
   /\b(?:software|sde|backend|front\s*end|frontend|full\s*stack|fullstack|developer|engineer)\b/i;
 
+function hasCleanVerifiedBackupCompanyName(company = "") {
+  const value = safeText(company, 180);
+  if (!value) return false;
+  if (/(?:https?:?|www|\.com|\.in|\.io|\.ai|\.co)/i.test(value)) return false;
+  if (/^[a-z0-9]{18,}$/i.test(value) && !/\s/.test(value)) return false;
+  return true;
+}
+
+function normalizeRemotiveJob(j = {}, source = "Remotive") {
+  return {
+    id: `${source.toLowerCase()}-${safeText(j.id || j.url || j.title, 180)}`,
+    title: safeText(j.title),
+    company: safeText(j.company_name),
+    location: normalizeRemoteBoardLocation(j.candidate_required_location || "Worldwide"),
+    salary: safeText(j.salary),
+    url: j.url,
+    source,
+    description: safeText(
+      [
+        stripHtmlToText(j.description || ""),
+        j.category ? `Category: ${j.category}` : "",
+        j.job_type ? `Job type: ${j.job_type}` : "",
+        j.candidate_required_location
+          ? `Remote location: ${j.candidate_required_location}`
+          : "",
+      ]
+        .filter(Boolean)
+        .join("\n"),
+      900,
+    ),
+    posted: parseBoardPostedDate(j.publication_date),
+    source_category: safeText(j.category),
+    source_job_type: safeText(j.job_type),
+  };
+}
+
+function parseRemotiveJobsFromApi(data, source = "Remotive") {
+  return (data?.jobs || [])
+    .map((job) => normalizeRemotiveJob(job, source))
+    .filter((job) => job.id && job.title && job.url);
+}
+
 function hasEarlyCareerSoftwareUser(users = []) {
+  const softwareFamilyRoles = new Set([
+    "software engineer",
+    "backend engineer",
+    "frontend engineer",
+    "full stack engineer",
+    "fresher / associate engineer",
+  ]);
+
   return users.some(
     (user) =>
-      normalizeTerm(user.job_role || "") === "software engineer" &&
+      softwareFamilyRoles.has(normalizeTerm(user.job_role || "")) &&
       ["0_4", "2_4"].includes(getUserExperienceLevel(user)),
   );
 }
@@ -321,9 +407,7 @@ function normalizeVerifiedJuniorResearchJob(raw = {}) {
 }
 
 function isVerifiedWebSourceJobName(source = "") {
-  return ["wellfoundverifiedresearch", "adzunaverifiedindia", "cutshortverifiedindia"].includes(
-    normalizeTerm(source),
-  );
+  return VERIFIED_WEB_SOURCE_NAMES.has(normalizeTerm(source));
 }
 
 function stripHtmlToText(value = "") {
@@ -528,19 +612,7 @@ async function fetchRemotive() {
       );
       const data = await readJsonResponse(res, `Remotive ${category}`);
 
-      for (const j of data.jobs || []) {
-        jobs.push({
-          id: `remotive-${j.id}`,
-          title: safeText(j.title),
-          company: safeText(j.company_name),
-          location: safeText(j.candidate_required_location || "Remote"),
-          salary: safeText(j.salary),
-          url: j.url,
-          source: "Remotive",
-          description: safeText(j.description, 500),
-          posted: j.publication_date?.slice(0, 10),
-        });
-      }
+      jobs.push(...parseRemotiveJobsFromApi(data, "Remotive"));
     } catch (err) {
       console.error(`Remotive ${category} failed:`, err.message);
     }
@@ -564,26 +636,51 @@ async function fetchRemotiveIndia(queries) {
       );
       const data = await readJsonResponse(res, `Remotive India ${query}`);
 
-      for (const j of data.jobs || []) {
-        if (!j.id || seenIds.has(j.id)) continue;
-
-        seenIds.add(j.id);
-        jobs.push({
-          id: `remotive-india-${j.id}`,
-          title: safeText(j.title),
-          company: safeText(j.company_name),
-          location: safeText(j.candidate_required_location || "Remote India"),
-          salary: safeText(j.salary),
-          url: j.url,
-          source: "RemotiveIndia",
-          description: safeText(j.description, 500),
-          posted: j.publication_date?.slice(0, 10),
-        });
+      for (const job of parseRemotiveJobsFromApi(data, "RemotiveIndia")) {
+        if (!job.id || seenIds.has(job.id)) continue;
+        seenIds.add(job.id);
+        jobs.push(job);
       }
 
       await sleep(400);
     } catch (err) {
       console.error(`Remotive India ${query} failed:`, err.message);
+    }
+  }
+
+  return jobs;
+}
+
+async function fetchRemotiveVerifiedIndia(queries, users = []) {
+  const jobs = [];
+  const seenIds = new Set();
+  const selectedQueries = buildVerifiedJuniorBackupQueries(queries, users);
+  const queryLimit = Number(process.env.REMOTIVE_VERIFIED_QUERY_LIMIT || 8);
+
+  if (!hasIndiaUsers(users) || !hasEarlyCareerSoftwareUser(users)) {
+    return jobs;
+  }
+
+  for (const query of selectedQueries.slice(0, queryLimit)) {
+    try {
+      const res = await fetchWithTimeout(
+        `https://remotive.com/api/remote-jobs?limit=50&search=${encodeURIComponent(
+          `${query} india`,
+        )}`,
+      );
+      const data = await readJsonResponse(res, `Remotive Verified India ${query}`);
+
+      for (const job of parseRemotiveJobsFromApi(data, "RemotiveVerifiedIndia")) {
+        if (!job.id || seenIds.has(job.id)) continue;
+        if (!isStrictVerifiedBoardBackupJob(job, users)) continue;
+
+        seenIds.add(job.id);
+        jobs.push(job);
+      }
+
+      await sleep(600);
+    } catch (err) {
+      console.error(`Remotive Verified India ${query} failed:`, err.message);
     }
   }
 
@@ -736,16 +833,24 @@ function isHimalayasFullTimeJob(job = {}) {
   return normalizeTerm(job.employmentType || job.type || "") === "full time";
 }
 
-function isHimalayasEntryOrMidLevel(job = {}) {
+function isHimalayasAllowedSeniority(
+  job = {},
+  allowedSeniorities = HIMALAYAS_REMOTE_BACKUP_SENIORITIES,
+) {
   const seniority = Array.isArray(job.seniority) ? job.seniority : [];
   if (!seniority.length) return false;
 
   const normalized = seniority.map((level) => normalizeTerm(level));
-  const hasAllowedLevel = normalized.some((level) =>
-    ["entry level", "mid level"].includes(level),
+  const allowed = allowedSeniorities.map((level) => normalizeTerm(level));
+  const hasAllowedLevel = normalized.some((level) => allowed.includes(level));
+  const seniorAllowed = allowed.some((level) =>
+    ["senior", "lead", "staff", "principal"].includes(level),
   );
+  const blockedLevels = seniorAllowed
+    ? ["manager", "director", "executive"]
+    : ["senior", "lead", "staff", "principal", "manager", "director", "executive"];
   const hasBlockedLevel = normalized.some((level) =>
-    ["senior", "manager", "director", "executive"].includes(level),
+    blockedLevels.includes(level),
   );
 
   return hasAllowedLevel && !hasBlockedLevel;
@@ -768,12 +873,13 @@ function normalizeHimalayasJob(job, source = "HimalayasIndia") {
     job.minSalary && job.maxSalary
       ? `${job.currency || "$"} ${job.minSalary} - ${job.maxSalary}`
       : "";
+  const location = normalizeRemoteBoardLocation(locations.join(", ") || "Worldwide");
 
   return {
     id: `${source.toLowerCase()}-${id}`,
     title: safeText(job.title),
     company: safeText(job.companyName),
-    location: safeText(locations.join(", ") || "Worldwide"),
+    location,
     salary,
     url: getHimalayasApplyUrl(job),
     source,
@@ -784,15 +890,19 @@ function normalizeHimalayasJob(job, source = "HimalayasIndia") {
   };
 }
 
-function parseHimalayasJobsFromApi(data, source = "HimalayasIndia") {
+function parseHimalayasJobsFromApi(data, source = "HimalayasIndia", options = {}) {
   const jobs = [];
+  const allowedSeniorities =
+    Array.isArray(options.allowedSeniorities) && options.allowedSeniorities.length
+      ? options.allowedSeniorities
+      : HIMALAYAS_REMOTE_BACKUP_SENIORITIES;
 
   for (const job of data?.jobs || []) {
     const id = getHimalayasJobId(job);
     if (!id) continue;
     if (!isHimalayasIndiaEligible(job)) continue;
     if (!isHimalayasFullTimeJob(job)) continue;
-    if (!isHimalayasEntryOrMidLevel(job)) continue;
+    if (!isHimalayasAllowedSeniority(job, allowedSeniorities)) continue;
     if (!hasHimalayasEngineeringSignal(job)) continue;
 
     jobs.push(normalizeHimalayasJob(job, source));
@@ -844,10 +954,16 @@ async function fetchHimalayasIndia(queries, options = {}) {
   const seenIds = new Set();
   const queryLimit = Number(options.queryLimit || process.env.HIMALAYAS_QUERY_LIMIT || 5);
   const pageLimit = Number(options.pageLimit || process.env.HIMALAYAS_PAGE_LIMIT || 1);
+  const source = options.source || "HimalayasIndia";
+  const seniorities =
+    Array.isArray(options.seniorities) && options.seniorities.length
+      ? options.seniorities
+      : HIMALAYAS_REMOTE_BACKUP_SENIORITIES;
+  const requestDelayMs = Number(options.requestDelayMs || process.env.HIMALAYAS_REQUEST_DELAY_MS || 450);
 
   for (const query of queries.slice(0, queryLimit)) {
     for (const mode of HIMALAYAS_REMOTE_BACKUP_MODES) {
-      for (const seniority of HIMALAYAS_REMOTE_BACKUP_SENIORITIES) {
+      for (const seniority of seniorities) {
         for (let page = 1; page <= pageLimit; page += 1) {
           try {
             const res = await fetchWithTimeout(
@@ -861,7 +977,9 @@ async function fetchHimalayasIndia(queries, options = {}) {
               res,
               `Himalayas India ${query} ${mode.label} ${seniority}`,
             );
-            const parsed = parseHimalayasJobsFromApi(data, "HimalayasIndia");
+            const parsed = parseHimalayasJobsFromApi(data, source, {
+              allowedSeniorities: seniorities,
+            });
 
             for (const job of parsed) {
               if (!job.id || seenIds.has(job.id)) continue;
@@ -869,7 +987,7 @@ async function fetchHimalayasIndia(queries, options = {}) {
               jobs.push(job);
             }
 
-            await sleep(450);
+            await sleep(requestDelayMs);
           } catch (err) {
             console.error(
               `Himalayas India ${query} ${mode.label} ${seniority} failed:`,
@@ -884,6 +1002,16 @@ async function fetchHimalayasIndia(queries, options = {}) {
   return jobs;
 }
 
+async function fetchHimalayasVerifiedIndia(queries, users = []) {
+  const jobs = await fetchHimalayasIndia(queries, {
+    source: "HimalayasVerifiedIndia",
+    queryLimit: Number(process.env.HIMALAYAS_VERIFIED_QUERY_LIMIT || 5),
+    pageLimit: Number(process.env.HIMALAYAS_VERIFIED_PAGE_LIMIT || 1),
+  });
+
+  return jobs.filter((job) => isStrictVerifiedBoardBackupJob(job, users));
+}
+
 async function fetchJobicy(queries) {
   const jobs = [];
 
@@ -893,28 +1021,106 @@ async function fetchJobicy(queries) {
       const res = await fetchWithRetry(url);
       const data = await readJsonResponse(res, `Jobicy ${query}`);
 
-      for (const j of data.jobs || []) {
-        const salary =
-          j.annualSalaryMin && j.annualSalaryMax
-            ? `${j.salaryCurrency || "$"}${j.annualSalaryMin} - ${j.annualSalaryMax}`
-            : "";
-
-        jobs.push({
-          id: `jobicy-${j.id}`,
-          title: safeText(j.jobTitle),
-          company: safeText(j.companyName),
-          location: safeText(j.jobGeo || "Remote"),
-          salary,
-          url: j.url,
-          source: "Jobicy",
-          description: safeText(j.jobDescription, 500),
-          posted: j.pubDate ? j.pubDate.slice(0, 10) : "",
-        });
-      }
+      jobs.push(...parseJobicyJobsFromApi(data, "Jobicy"));
 
       await sleep(500);
     } catch (err) {
       console.error(`Jobicy ${query} failed:`, err.message);
+    }
+  }
+
+  return jobs;
+}
+
+function formatJobicySalary(j = {}) {
+  const min = j.salaryMin || j.annualSalaryMin;
+  const max = j.salaryMax || j.annualSalaryMax;
+  if (!min && !max) return "";
+
+  const currency = j.salaryCurrency || "$";
+  return [min ? `${currency}${min}` : "", max ? `${currency}${max}` : ""]
+    .filter(Boolean)
+    .join(" - ");
+}
+
+function normalizeJobicyJob(j = {}, source = "Jobicy") {
+  return {
+    id: `${source.toLowerCase()}-${safeText(j.id || j.url || j.jobTitle, 180)}`,
+    title: safeText(j.jobTitle),
+    company: safeText(j.companyName),
+    location: normalizeRemoteBoardLocation(j.jobGeo || "Worldwide"),
+    salary: formatJobicySalary(j),
+    url: j.url,
+    source,
+    description: safeText(
+      [
+        stripHtmlToText(j.jobDescription || j.jobExcerpt || ""),
+        j.jobIndustry ? `Industry: ${j.jobIndustry}` : "",
+        j.jobType ? `Job type: ${j.jobType}` : "",
+        j.jobLevel ? `Level: ${j.jobLevel}` : "",
+        j.jobGeo ? `Remote location: ${j.jobGeo}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n"),
+      900,
+    ),
+    posted: parseBoardPostedDate(j.pubDate),
+    source_industry: safeText(j.jobIndustry),
+    source_job_type: safeText(j.jobType),
+    source_level: safeText(j.jobLevel),
+  };
+}
+
+function parseJobicyJobsFromApi(data, source = "Jobicy") {
+  return (data?.jobs || [])
+    .map((job) => normalizeJobicyJob(job, source))
+    .filter((job) => job.id && job.title && job.url);
+}
+
+async function fetchJobicyVerifiedIndia(queries, users = []) {
+  const jobs = [];
+  const seenIds = new Set();
+  const selectedQueries = buildVerifiedJuniorBackupQueries(queries, users);
+  const queryLimit = Number(process.env.JOBICY_VERIFIED_QUERY_LIMIT || 6);
+  const geoModes = ["", "apac"];
+
+  if (!hasIndiaUsers(users) || !hasEarlyCareerSoftwareUser(users)) {
+    return jobs;
+  }
+
+  for (const query of selectedQueries.slice(0, queryLimit)) {
+    for (const geo of geoModes) {
+      try {
+        const params = new URLSearchParams({
+          count: "50",
+          industry: "dev",
+          tag: query,
+        });
+        if (geo) params.set("geo", geo);
+
+        const res = await fetchWithRetry(
+          `https://jobicy.com/api/v2/remote-jobs?${params.toString()}`,
+        );
+        const data = await readJsonResponse(
+          res,
+          `Jobicy Verified India ${query}${geo ? ` ${geo}` : ""}`,
+        );
+
+        for (const job of parseJobicyJobsFromApi(data, "JobicyVerifiedIndia")) {
+          if (!job.id || seenIds.has(job.id)) continue;
+          if (!isStrictVerifiedBoardBackupJob(job, users)) continue;
+
+          seenIds.add(job.id);
+          jobs.push(job);
+        }
+
+        await sleep(700);
+      } catch (err) {
+        console.error(
+          `Jobicy Verified India ${query}${geo ? ` ${geo}` : ""} failed:`,
+          err.message,
+        );
+      }
     }
   }
 
@@ -1389,6 +1595,43 @@ function getBestVerifiedIndiaProfileFit(job, users = []) {
   return bestScore;
 }
 
+function hasStrictJuniorSoftwareProof(job, users = []) {
+  if (hasVerifiedJuniorBackupTitle(job)) return true;
+
+  return users.some((user) => {
+    if (!hasEarlyCareerSoftwareUser([user])) return false;
+    if (getProfileRejectionReason(job, user, { skipFresh: true })) return false;
+
+    const experienceFit = getExperienceFit(job, user);
+    const earlyCareerFit = getEarlyCareerFit(job, user);
+
+    return experienceFit.status === "experience_verified" && earlyCareerFit.matched;
+  });
+}
+
+function getVerifiedBoardBackupRejectionReason(job, users = [], options = {}) {
+  const minScore = Number(options.minScore || 80);
+  const strictJuniorSoftware = hasEarlyCareerSoftwareUser(users);
+
+  if (!hasIndiaUsers(users)) return "user_location";
+  if (!job.id || !job.url || !job.title || !job.company) return "missing_required_fields";
+  if (!hasCleanVerifiedBackupCompanyName(job.company)) return "company_name";
+  if (!isVerifiedWebSourceJobName(job.source)) return "unverified_source";
+  if (!isVerifiedJuniorBackupFreshnessEligible(job)) return "freshness";
+  if (!hasVerifiedWebRemoteLocationLabel(job)) return "remote_label";
+  if (!isStrictIndiaCacheJob(job)) return "location";
+  if (strictJuniorSoftware && !hasStrictJuniorSoftwareProof(job, users)) {
+    return "junior_proof";
+  }
+  if (getBestVerifiedIndiaProfileFit(job, users) < minScore) return "low_score";
+
+  return "";
+}
+
+function isStrictVerifiedBoardBackupJob(job, users = [], options = {}) {
+  return !getVerifiedBoardBackupRejectionReason(job, users, options);
+}
+
 async function fetchAdzunaVerifiedIndia(queries, users = []) {
   const jobs = [];
   const seenIds = new Set();
@@ -1439,6 +1682,7 @@ async function fetchAdzunaVerifiedIndia(queries, users = []) {
         if (strictJuniorSoftware && !hasVerifiedJuniorBackupTitle(job)) continue;
         if (strictJuniorSoftware && !isVerifiedJuniorBackupFreshnessEligible(job)) continue;
         if (!strictJuniorSoftware && !isPreviewFreshnessEligible(job)) continue;
+        if (!hasCleanVerifiedBackupCompanyName(job.company)) continue;
         if (!isStrictIndiaCacheJob(job)) continue;
         if (getBestVerifiedIndiaProfileFit(job, users) < minScore) continue;
 
@@ -1476,6 +1720,7 @@ async function fetchCutshortVerifiedIndia(users = []) {
       for (const job of parsedJobs) {
         if (!job.id || seenIds.has(job.id)) continue;
         if (!isVerifiedJuniorBackupFreshnessEligible(job)) continue;
+        if (!hasCleanVerifiedBackupCompanyName(job.company)) continue;
         if (!isStrictIndiaCacheJob(job)) continue;
         if (getBestVerifiedIndiaProfileFit(job, users) < 80) continue;
 
@@ -1492,9 +1737,13 @@ async function fetchCutshortVerifiedIndia(users = []) {
   return jobs;
 }
 
-async function fetchVerifiedJuniorResearchJobs(users = []) {
+async function fetchVerifiedJuniorResearchJobs(users = [], options = {}) {
   const jobs = [];
   const seenIds = new Set();
+  const freshnessEligible =
+    options.freshnessWindow === "preview"
+      ? isPreviewFreshnessEligible
+      : isVerifiedJuniorBackupFreshnessEligible;
 
   if (!hasIndiaUsers(users) || !hasEarlyCareerSoftwareUser(users)) {
     return jobs;
@@ -1504,7 +1753,8 @@ async function fetchVerifiedJuniorResearchJobs(users = []) {
     const job = normalizeVerifiedJuniorResearchJob(raw);
     if (!job.id || seenIds.has(job.id)) continue;
     if (!isVerifiedWebSourceJobName(job.source)) continue;
-    if (!isVerifiedJuniorBackupFreshnessEligible(job)) continue;
+    if (!freshnessEligible(job)) continue;
+    if (!hasCleanVerifiedBackupCompanyName(job.company)) continue;
     if (!isStrictIndiaCacheJob(job)) continue;
     if (getBestVerifiedIndiaProfileFit(job, users) < 80) continue;
 
@@ -1515,10 +1765,41 @@ async function fetchVerifiedJuniorResearchJobs(users = []) {
   return jobs;
 }
 
-async function fetchVerifiedIndiaGrowthJobs(users = []) {
+async function fetchVerifiedIndiaGrowthJobs(users = [], options = {}) {
   const indiaSearchQueries = getIndiaSearchQueries(users);
+  const fastOnly =
+    Boolean(options.fastOnly) || process.env.VERIFIED_GROWTH_FAST_ONLY === "1";
+
+  if (fastOnly) {
+    const strictJobs = await runSource("WellfoundVerifiedResearch", () =>
+      fetchVerifiedJuniorResearchJobs(users),
+    );
+
+    if (strictJobs.length >= Number(options.minFastJobs || 10)) return strictJobs;
+
+    const previewWindowJobs = await runSource("WellfoundVerifiedResearchPreviewWindow", () =>
+      fetchVerifiedJuniorResearchJobs(users, { freshnessWindow: "preview" }),
+    );
+
+    const byId = new Map();
+    for (const job of [...strictJobs, ...previewWindowJobs]) {
+      if (job?.id && !byId.has(job.id)) byId.set(job.id, job);
+    }
+
+    return [...byId.values()];
+  }
+
   const results = await Promise.all([
     runSource("WellfoundVerifiedResearch", () => fetchVerifiedJuniorResearchJobs(users)),
+    runSource("HimalayasVerifiedIndia", () =>
+      fetchHimalayasVerifiedIndia(indiaSearchQueries, users),
+    ),
+    runSource("JobicyVerifiedIndia", () =>
+      fetchJobicyVerifiedIndia(indiaSearchQueries, users),
+    ),
+    runSource("RemotiveVerifiedIndia", () =>
+      fetchRemotiveVerifiedIndia(indiaSearchQueries, users),
+    ),
     runSource("AdzunaVerifiedIndia", () =>
       fetchAdzunaVerifiedIndia(indiaSearchQueries, users),
     ),
@@ -1551,14 +1832,37 @@ async function fetchIndiaFirstJobs(users = []) {
 
 module.exports = {
   fetchAllJobs,
+  fetchAdzunaIndia,
+  fetchAdzunaVerifiedIndia,
+  fetchArbeitnow,
+  fetchAshby,
+  fetchFindWork,
+  fetchGreenhouse,
   fetchHimalayasIndia,
+  fetchHimalayasVerifiedIndia,
+  fetchHimalayas,
   fetchIndiaFirstJobs,
+  fetchJobicy,
+  fetchJobicyVerifiedIndia,
+  fetchJobsCollider,
+  fetchLever,
+  fetchRemoteOK,
+  fetchRemotive,
+  fetchRemotiveVerifiedIndia,
   fetchRemotiveIndia,
   fetchCutshortVerifiedIndia,
   fetchProductCompanyJobs,
+  fetchTheMuse,
+  fetchTheMuseIndia,
   fetchVerifiedIndiaGrowthJobs,
   fetchVerifiedJuniorResearchJobs,
+  fetchWeWorkRemotely,
+  fetchWorkable,
   buildHimalayasSearchUrl,
+  buildVerifiedJuniorBackupQueries,
+  getVerifiedBoardBackupRejectionReason,
+  parseJobicyJobsFromApi,
   parseHimalayasJobsFromApi,
+  parseRemotiveJobsFromApi,
   parseCutshortVerifiedIndiaJobsFromHtml,
 };

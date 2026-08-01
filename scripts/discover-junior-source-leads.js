@@ -439,7 +439,7 @@ function scoreJob(job) {
     reasons.push("fresh-14d+12");
   }
 
-  if (/direct|greenhouse|ashby|lever|workable|freshteam|keka/i.test(job.url || "")) {
+  if (/direct|greenhouse|ashby|lever|workable|freshteam|keka|rippling/i.test(job.url || "")) {
     score += 12;
     reasons.push("direct-url-hint+12");
   }
@@ -976,7 +976,7 @@ function pickHnEvidenceUrl(comment = {}) {
   const links = extractLinksFromHtml(comment.text || "");
   return (
     links.find((url) =>
-      /\b(careers?|jobs?|greenhouse|ashby|lever|workable|freshteam|keka|workday|smartrecruiters|recruitee)\b/i.test(
+      /\b(careers?|jobs?|greenhouse|ashby|lever|workable|freshteam|keka|workday|smartrecruiters|recruitee|rippling)\b/i.test(
         url,
       ),
     ) ||
@@ -1151,7 +1151,7 @@ function buildVerificationQueue(companyLeads) {
         `${lead.company} jobs India`,
         `${lead.company} software engineer I India careers`,
         `${lead.company} associate software engineer careers`,
-        `${lead.company} greenhouse ashby lever workday jobs`,
+        `${lead.company} greenhouse ashby lever workday rippling jobs`,
       ],
       nextStep:
         "Find official careers page and ATS slug. Promote nowhere until direct ATS fetch proves fresh India-valid 0-4/open-level roles.",

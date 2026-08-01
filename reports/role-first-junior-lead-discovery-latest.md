@@ -1,6 +1,6 @@
 # Role-First Junior Lead Discovery
 
-Generated: 2026-07-21T18:41:20.646Z
+Generated: 2026-07-30T17:12:00.192Z
 
 ## Rule
 
@@ -8,15 +8,15 @@ Mine live ProductCompanyRadar direct ATS companies for exact junior-proof Softwa
 
 ## Summary
 
-- Complete run: yes
-- Companies inspected: 66
-- Direct jobs read: 1067
-- Radar jobs read: 326
-- Useful role leads: 9
+- Complete run: partial
+- Companies inspected: 19
+- Direct jobs read: 156
+- Radar jobs read: 143
+- Useful role leads: 10
 - Fresh junior gold leads written: 0
 - Role lead output: data\company-seeds\role-first-junior-role-leads.json
-- Discovery scope: watch
-- Decisions: {"fresh_open_level_watch":2,"stale_junior_watch":7}
+- Discovery scope: seeds
+- Decisions: {"fresh_open_level_watch":1,"stale_junior_watch":9}
 
 ## Fresh Junior Gold Leads
 
@@ -24,15 +24,16 @@ _No fresh junior gold leads found in this run._
 
 ## Watch Leads
 
-- fresh_open_level_watch: Backend Engineer Q2-02 | Reo.Dev | Bengaluru, OnSite | Posted 5d ago
-- fresh_open_level_watch: Supalite Engineer | Supabase | Remote | Posted 4d ago
-- stale_junior_watch: Software Engineer - Auth | Supabase | Remote | Posted 104d ago
-- stale_junior_watch: Law School Student Ambassador | Harvey | Remote | Posted 26d ago
-- stale_junior_watch: Visual Design Intern | Attentive.ai | Noida, UP, India | Posted 40d ago
-- stale_junior_watch: Associate Brand Marketing | Reo.Dev | Bengaluru, OnSite | Posted 68d ago
-- stale_junior_watch: Embedded Firmware Engineer, I | NETGEAR | Chennai, India, OnSite | Posted 111d ago
-- stale_junior_watch: Associate Commercial Counsel | Harvey | Remote | Posted 181d ago
-- stale_junior_watch: Inside Sales Associate | Apna | India | Freshness unknown
+- fresh_open_level_watch: Applications Engineer - Satellite & IoT | Skylo | Mountain View, CA, Hybrid | Posted 17h ago
+- stale_junior_watch: Software Engineer, Apps | Headout | Bengaluru | Posted 17d ago
+- stale_junior_watch: Software Developer Internship | Comprinno | Pune, MH, India | Posted 47d ago
+- stale_junior_watch: Applied AI Engineer | HackerRank | Hybrid in Bangalore, India | Posted 64d ago
+- stale_junior_watch: Cloud Support Engineer | AlphaSense | Bengaluru | Posted 71d ago
+- stale_junior_watch: Cloud Support Engineer | AlphaSense | Delhi | Posted 71d ago
+- stale_junior_watch: Cloud Support Engineer | AlphaSense | Pune | Posted 71d ago
+- stale_junior_watch: Data Science Intern | Comprinno | Pune, MH, India | Posted 83d ago
+- stale_junior_watch: Growth Analyst | Headout | Bengaluru | Posted 241d ago
+- stale_junior_watch: Commercial Account Executive | Datadog | Bangalore, India | Posted 569d ago
 
 ## Next Command
 

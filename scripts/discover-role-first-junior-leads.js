@@ -41,8 +41,25 @@ const ROLE_LEADS_OUTPUT =
   process.env.ROLE_FIRST_JUNIOR_ROLE_LEADS ||
   path.join(SEED_DIR, "role-first-junior-role-leads.json");
 
-const COMPANY_LIMIT = Number(process.env.ROLE_FIRST_DISCOVERY_COMPANY_LIMIT || 20);
-const COMPANY_OFFSET = Number(process.env.ROLE_FIRST_DISCOVERY_COMPANY_OFFSET || 0);
+function readNumberEnv(primaryName, aliasName, defaultValue) {
+  const primaryValue = process.env[primaryName];
+  const aliasValue = aliasName ? process.env[aliasName] : undefined;
+  const rawValue = primaryValue ?? aliasValue ?? defaultValue;
+  const parsed = Number(rawValue);
+
+  return Number.isFinite(parsed) ? parsed : defaultValue;
+}
+
+const COMPANY_LIMIT = readNumberEnv(
+  "ROLE_FIRST_DISCOVERY_COMPANY_LIMIT",
+  "ROLE_FIRST_DISCOVERY_LIMIT",
+  20,
+);
+const COMPANY_OFFSET = readNumberEnv(
+  "ROLE_FIRST_DISCOVERY_COMPANY_OFFSET",
+  "ROLE_FIRST_DISCOVERY_OFFSET",
+  0,
+);
 const CONCURRENCY = Number(process.env.ROLE_FIRST_DISCOVERY_CONCURRENCY || 3);
 const COMPANY_TIMEOUT_MS = Number(process.env.ROLE_FIRST_DISCOVERY_COMPANY_TIMEOUT_MS || 30000);
 const MAX_LEADS_PER_COMPANY = Number(process.env.ROLE_FIRST_DISCOVERY_MAX_PER_COMPANY || 3);
@@ -71,15 +88,29 @@ const SUPPORTED_ATS_TYPES = new Set([
   "freshteam",
   "greenhouse",
   "keka",
+  "kula",
   "lever",
   "official_jsonld",
   "oracle_cloud",
   "personio",
   "recruitee",
+  "rippling",
   "smartrecruiters",
   "workable",
   "workday",
 ]);
+const EXACT_SEED_FILES = [
+  "global-india-exact-ats-candidates.json",
+  "india-exact-ats-candidates-batch-2.json",
+  "india-exact-ats-candidates-batch-3.json",
+  "junior-producer-direct-ats-candidates.json",
+  "oracle-cloud-exact-ats-candidates.json",
+  "remote-india-product-ats-candidates.json",
+  "role-first-junior-direct-ats-candidates.json",
+  "startup-priority-ats-candidates.json",
+  "verified-web-direct-ats-candidates.json",
+  "yc-startup-radar-candidates.json",
+];
 
 function readJson(filePath, fallback = null) {
   if (!fs.existsSync(filePath)) return fallback;
@@ -97,6 +128,50 @@ function writeJson(filePath, data) {
 
 function hasSupportedAts(company = {}) {
   return SUPPORTED_ATS_TYPES.has(company.atsType) && (company.atsSlug || company.atsType === "official_jsonld");
+}
+
+function asSeedCompany(company = {}, source = "seed") {
+  return {
+    priority: company.priority || 3,
+    remoteIndiaConfidence: company.remoteIndiaConfidence || "unverified",
+    registryStatus: company.registryStatus || "candidate",
+    indiaHiring: company.indiaHiring || "unverified",
+    remotePolicy: company.remotePolicy || "india_only_until_verified",
+    ...company,
+    scoutSource: source,
+  };
+}
+
+function loadExactSeedCompanies() {
+  const rows = [];
+
+  for (const fileName of EXACT_SEED_FILES) {
+    const filePath = path.join(SEED_DIR, fileName);
+    const parsed = readJson(filePath, []);
+    if (!Array.isArray(parsed)) continue;
+
+    for (const row of parsed) {
+      if (!row?.name || !row.atsType || !row.atsSlug) continue;
+      rows.push(
+        asSeedCompany(
+          {
+            name: row.name,
+            atsType: row.atsType,
+            atsSlug: row.atsSlug,
+            careersUrl: row.careersUrl || "",
+            priority: row.priority || 3,
+            registryStatus: row.registryStatus || "candidate",
+            indiaHiring: row.indiaHiring || "unverified",
+            remotePolicy: row.remotePolicy || "india_only_until_verified",
+            discoveryEvidence: row.discoveryEvidence || row.proofTitle || "",
+          },
+          fileName,
+        ),
+      );
+    }
+  }
+
+  return rows;
 }
 
 function isRejectedRegistryCompany(company = {}) {
@@ -133,9 +208,24 @@ function companyMatchesTargets(company = {}) {
 }
 
 function selectCompanies() {
-  return PRODUCT_COMPANY_WATCHLIST
+  const normalizedScope = String(DISCOVERY_SCOPE || "approved").trim().toLowerCase();
+  const radarCompanies = PRODUCT_COMPANY_WATCHLIST
     .filter((company) => isCompanyInDiscoveryScope(company) && hasSupportedAts(company))
-    .filter(companyMatchesTargets)
+    .map((company) => ({ ...company, scoutSource: "productCompanyRadar" }));
+  const seedCompanies = normalizedScope.includes("seed") ? loadExactSeedCompanies() : [];
+  const selected = [...radarCompanies, ...seedCompanies]
+    .filter(hasSupportedAts)
+    .filter((company) => !isRejectedRegistryCompany(company))
+    .filter(companyMatchesTargets);
+  const byKey = new Map();
+
+  for (const company of selected) {
+    const key = companyKey(company) || companyNameKey(company);
+    if (!key || byKey.has(key)) continue;
+    byKey.set(key, company);
+  }
+
+  return [...byKey.values()]
     .sort((left, right) => {
       const leftApproved = isApprovedRegistryCompany(left) ? 0 : 1;
       const rightApproved = isApprovedRegistryCompany(right) ? 0 : 1;
@@ -143,6 +233,8 @@ function selectCompanies() {
       if ((left.priority || 9) !== (right.priority || 9)) {
         return (left.priority || 9) - (right.priority || 9);
       }
+      const sourceDiff = String(left.scoutSource || "").localeCompare(String(right.scoutSource || ""));
+      if (sourceDiff !== 0) return sourceDiff;
       return String(left.name || "").localeCompare(String(right.name || ""));
     })
     .slice(COMPANY_OFFSET, COMPANY_OFFSET + COMPANY_LIMIT);
@@ -219,6 +311,7 @@ function summarizeJobAsLead(company, job) {
       atsSlug: company.atsSlug,
       registryStatus: company.registryStatus || "",
       priority: company.priority || 3,
+      scoutSource: company.scoutSource || "",
     },
     discoveryDecision: decision,
     score:
@@ -316,8 +409,9 @@ async function inspectCompany(company) {
     return {
       company: company.name,
       atsType: company.atsType,
-      atsSlug: company.atsSlug,
-      priority: company.priority || 3,
+    atsSlug: company.atsSlug,
+    scoutSource: company.scoutSource || "productCompanyRadar",
+    priority: company.priority || 3,
       directJobs: directJobs.length,
       radarJobs: radarJobs.length,
       decisions,
@@ -511,6 +605,7 @@ module.exports = {
   getDiscoveryDecision,
   isCompanyInDiscoveryScope,
   mergeRoleLeadOutput,
+  readNumberEnv,
   roleFirstReadyLead,
   runDiscovery,
   summarizeJobAsLead,

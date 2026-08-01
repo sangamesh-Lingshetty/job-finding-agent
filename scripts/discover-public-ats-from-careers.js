@@ -33,6 +33,7 @@ const ATS_PATTERNS = [
   { type: "recruitee", pattern: /https?:\/\/([a-z0-9-]+)\.recruitee\.com(?:\/[^\s"'<>]*)?/gi },
   { type: "smartrecruiters", pattern: /https?:\/\/jobs\.smartrecruiters\.com\/([^/?#"'<>]+)/gi },
   { type: "personio", pattern: /https?:\/\/([a-z0-9-]+)\.jobs\.personio\.de(?:\/[^\s"'<>]*)?/gi },
+  { type: "rippling", pattern: /https?:\/\/ats\.rippling\.com\/([^/\s"'?#<>]+)\/jobs(?:\/[0-9a-f-]+)?(?:[?#][^\s"'<>]*)?/gi },
   { type: "darwinbox", pattern: /https?:\/\/[^\s"'<>]*(?:darwinbox\.com|darwinbox\.in)[^\s"'<>]*/gi },
   { type: "zoho", pattern: /https?:\/\/recruit\.zohopublic\.com\/[^\s"'<>]*/gi },
 ];
@@ -75,7 +76,7 @@ function extractMatches(html) {
         atsType: type,
         atsSlug: slug,
         evidenceUrl: url,
-        supportedByRadar: ["greenhouse", "ashby", "lever", "workable", "freshteam", "keka", "workday"].includes(type),
+        supportedByRadar: ["greenhouse", "ashby", "lever", "workable", "freshteam", "keka", "workday", "rippling"].includes(type),
       });
     }
   }

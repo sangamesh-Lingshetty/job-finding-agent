@@ -1,0 +1,280 @@
+{
+  "generatedAt": "2026-07-28T20:38:25.339Z",
+  "reportOnly": true,
+  "companies": [
+    {
+      "company": "Postman",
+      "jobs": 17,
+      "error": ""
+    },
+    {
+      "company": "CrowdStrike",
+      "jobs": 75,
+      "error": ""
+    },
+    {
+      "company": "Light & Wonder",
+      "jobs": 46,
+      "error": ""
+    },
+    {
+      "company": "Maersk",
+      "jobs": 46,
+      "error": ""
+    },
+    {
+      "company": "UiPath",
+      "jobs": 117,
+      "error": ""
+    }
+  ],
+  "uniqueJobs": 264,
+  "profiles": {
+    "software-0-4": {
+      "label": "Software Engineer 0-4",
+      "window7d": {
+        "eligible": 5,
+        "companies": 4,
+        "bucketCounts": {
+          "ProductCompanyRadar": 5,
+          "StartupRadar": 0
+        },
+        "samples": [
+          {
+            "company": "Postman",
+            "title": "Software Engineer",
+            "location": "Bengaluru, Karnataka, India",
+            "posted": "2026-07-28",
+            "source": "ProductCompanyRadar",
+            "url": "https://job-boards.greenhouse.io/postman/jobs/7818501003"
+          },
+          {
+            "company": "CrowdStrike",
+            "title": "Professional Services Technical Operations Engineer - Agentic AI (Remote)",
+            "location": "2 Locations",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/USA---Remote-TX/Professional-Services-Technical-Operations-Engineer---Agentic-AI--Remote-_R29102"
+          },
+          {
+            "company": "CrowdStrike",
+            "title": "Software Developer - Network Automation",
+            "location": "India - Bangalore",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/India---Bangalore/Software-Developer---Network-Automation_R29133"
+          },
+          {
+            "company": "Light & Wonder",
+            "title": "Front-End Software Engineer",
+            "location": "Pune, India",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://lnw.wd5.myworkdayjobs.com/LightWonderExternalCareers/job/Pune-India/Front-End-Software-Engineer_R322530"
+          },
+          {
+            "company": "UiPath",
+            "title": "Software Engineer 2 (India)",
+            "location": "Bangalore - Engineering, OnSite",
+            "posted": "2026-07-24",
+            "source": "ProductCompanyRadar",
+            "url": "https://jobs.ashbyhq.com/uipath/3d4e4212-f0dd-4fdc-a501-adb4aaa7ac74"
+          }
+        ]
+      },
+      "window14d": {
+        "eligible": 6,
+        "companies": 5,
+        "bucketCounts": {
+          "ProductCompanyRadar": 6,
+          "StartupRadar": 0
+        },
+        "samples": [
+          {
+            "company": "Postman",
+            "title": "Software Engineer",
+            "location": "Bengaluru, Karnataka, India",
+            "posted": "2026-07-28",
+            "source": "ProductCompanyRadar",
+            "url": "https://job-boards.greenhouse.io/postman/jobs/7818501003"
+          },
+          {
+            "company": "CrowdStrike",
+            "title": "Professional Services Technical Operations Engineer - Agentic AI (Remote)",
+            "location": "2 Locations",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/USA---Remote-TX/Professional-Services-Technical-Operations-Engineer---Agentic-AI--Remote-_R29102"
+          },
+          {
+            "company": "CrowdStrike",
+            "title": "Software Developer - Network Automation",
+            "location": "India - Bangalore",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/India---Bangalore/Software-Developer---Network-Automation_R29133"
+          },
+          {
+            "company": "Light & Wonder",
+            "title": "Front-End Software Engineer",
+            "location": "Pune, India",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://lnw.wd5.myworkdayjobs.com/LightWonderExternalCareers/job/Pune-India/Front-End-Software-Engineer_R322530"
+          },
+          {
+            "company": "Maersk",
+            "title": "Associate Software Engineer",
+            "location": "India, Bengaluru, 560064",
+            "posted": "Posted 13 Days Ago",
+            "source": "ProductCompanyRadar",
+            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
+          },
+          {
+            "company": "UiPath",
+            "title": "Software Engineer 2 (India)",
+            "location": "Bangalore - Engineering, OnSite",
+            "posted": "2026-07-24",
+            "source": "ProductCompanyRadar",
+            "url": "https://jobs.ashbyhq.com/uipath/3d4e4212-f0dd-4fdc-a501-adb4aaa7ac74"
+          }
+        ]
+      }
+    },
+    "software-senior": {
+      "label": "Software Engineer Senior",
+      "window7d": {
+        "eligible": 6,
+        "companies": 2,
+        "bucketCounts": {
+          "ProductCompanyRadar": 6,
+          "StartupRadar": 0
+        },
+        "samples": [
+          {
+            "company": "CrowdStrike",
+            "title": "Backend Engineer III (Hybrid, IND)",
+            "location": "India - Bangalore",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Bangalore/Backend-Engineer-III--Hybrid--IND-_R29207"
+          },
+          {
+            "company": "CrowdStrike",
+            "title": "Sr. Engineer - Data & ML Platform (Hybrid, IND)",
+            "location": "India - Bangalore",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Bangalore/Sr-Engineer---Data---ML-Platform--Hybrid--IND-_R26883"
+          },
+          {
+            "company": "CrowdStrike",
+            "title": "Platform Professional Services Sr. Consultant- Cloud (Remote)",
+            "location": "2 Locations",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/USA---Remote-TX/Platform-Professional-Services-Sr-Consultant--Remote-_R28390"
+          },
+          {
+            "company": "CrowdStrike",
+            "title": "Backend Engineer III (Hybrid)",
+            "location": "India - Pune",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Pune/Backend-Engineer-III--Hybrid-_R28420"
+          },
+          {
+            "company": "CrowdStrike",
+            "title": "Sr. Backend Engineer",
+            "location": "India - Bangalore",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Bangalore/Sr-Backend-Engineer_R29136"
+          },
+          {
+            "company": "Light & Wonder",
+            "title": "Senior Associate Software Engineer",
+            "location": "Chennai, India",
+            "posted": "Posted 2 Days Ago",
+            "source": "ProductCompanyRadar",
+            "url": "https://lnw.wd5.myworkdayjobs.com/LightWonderExternalCareers/job/Chennai-India/Senior-Associate-Software-Engineer_R322265"
+          }
+        ]
+      },
+      "window14d": {
+        "eligible": 8,
+        "companies": 3,
+        "bucketCounts": {
+          "ProductCompanyRadar": 8,
+          "StartupRadar": 0
+        },
+        "samples": [
+          {
+            "company": "CrowdStrike",
+            "title": "Backend Engineer III (Hybrid, IND)",
+            "location": "India - Bangalore",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Bangalore/Backend-Engineer-III--Hybrid--IND-_R29207"
+          },
+          {
+            "company": "CrowdStrike",
+            "title": "Sr. Engineer - Data & ML Platform (Hybrid, IND)",
+            "location": "India - Bangalore",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Bangalore/Sr-Engineer---Data---ML-Platform--Hybrid--IND-_R26883"
+          },
+          {
+            "company": "CrowdStrike",
+            "title": "Platform Professional Services Sr. Consultant- Cloud (Remote)",
+            "location": "2 Locations",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/job/USA---Remote-TX/Platform-Professional-Services-Sr-Consultant--Remote-_R28390"
+          },
+          {
+            "company": "CrowdStrike",
+            "title": "Backend Engineer III (Hybrid)",
+            "location": "India - Pune",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Pune/Backend-Engineer-III--Hybrid-_R28420"
+          },
+          {
+            "company": "CrowdStrike",
+            "title": "Sr. Backend Engineer",
+            "location": "India - Bangalore",
+            "posted": "Posted Today",
+            "source": "ProductCompanyRadar",
+            "url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Bangalore/Sr-Backend-Engineer_R29136"
+          },
+          {
+            "company": "Light & Wonder",
+            "title": "Senior Associate Software Engineer",
+            "location": "Chennai, India",
+            "posted": "Posted 2 Days Ago",
+            "source": "ProductCompanyRadar",
+            "url": "https://lnw.wd5.myworkdayjobs.com/LightWonderExternalCareers/job/Chennai-India/Senior-Associate-Software-Engineer_R322265"
+          },
+          {
+            "company": "Maersk",
+            "title": "Senior Software Engineer (.NET Full stack)",
+            "location": "India, Bengaluru, 560064",
+            "posted": "Posted 8 Days Ago",
+            "source": "ProductCompanyRadar",
+            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Senior-Software-Engineer_R187350"
+          },
+          {
+            "company": "Maersk",
+            "title": "Software Engineer - .Net Fullsatck",
+            "location": "India, Bengaluru, 560064",
+            "posted": "Posted 8 Days Ago",
+            "source": "ProductCompanyRadar",
+            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Software-Engineer_R188094"
+          }
+        ]
+      }
+    }
+  }
+}

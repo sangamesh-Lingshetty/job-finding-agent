@@ -34,7 +34,7 @@ const CONFIG = {
     process.env.TELEGRAM_MIN_APPLY_WINDOW_SCORE || 65,
   ),
   FETCH_TIMEOUT: 12000,
-  CRON_SCHEDULE: process.env.CRON_SCHEDULE || "30 8 * * *",
+  CRON_SCHEDULE: process.env.CRON_SCHEDULE || "0 8 * * *",
   CRON_TIMEZONE: process.env.CRON_TIMEZONE || "Asia/Kolkata",
   MAX_JOB_AGE_DAYS: 2,
   MAX_FIRST_SEEN_AGE_DAYS: 2,

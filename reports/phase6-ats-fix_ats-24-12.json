@@ -1,0 +1,318 @@
+{
+  "generatedAt": "2026-07-28T16:48:08.904Z",
+  "source": "fix_ats",
+  "offset": 24,
+  "limit": 12,
+  "results": [
+    {
+      "company": {
+        "name": "Slack",
+        "priority": 3,
+        "atsType": "greenhouse",
+        "atsSlug": "slack",
+        "careersUrl": "https://slack.com/careers",
+        "remoteIndiaConfidence": "low",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "workday",
+          "evidence": "myworkdayjobs.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "workday",
+          "atsSlug": "salesforce.wd12.myworkdayjobs.com|salesforce|Slack",
+          "evidence": "https://salesforce.wd12.myworkdayjobs.com/Slack",
+          "works": true,
+          "jobs": 10
+        },
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "slack",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Swiggy",
+        "priority": 3,
+        "atsType": "greenhouse",
+        "atsSlug": "swiggy",
+        "careersUrl": "https://careers.swiggy.com/",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "swiggy",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Sense",
+        "priority": 3,
+        "atsType": "greenhouse",
+        "atsSlug": "sense",
+        "careersUrl": "https://www.sensehq.com/careers",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "smartrecruiters",
+          "evidence": "smartrecruiters.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "sense",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Velocity",
+        "priority": 3,
+        "atsType": "greenhouse",
+        "atsSlug": "velocity",
+        "careersUrl": "https://velocity.in/careers",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "velocity",
+          "evidence": "current registry entry",
+          "works": false,
+          "jobs": 0
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Weave",
+        "priority": 3,
+        "atsType": "greenhouse",
+        "atsSlug": "weave",
+        "careersUrl": "https://www.getweave.com/careers/",
+        "remoteIndiaConfidence": "low",
+        "registryStatus": "remove_mvp",
+        "indiaHiring": "unverified",
+        "remotePolicy": "reject_for_mvp"
+      },
+      "currentJobs": 0,
+      "signals": [
+        {
+          "atsType": "ashby",
+          "evidence": "ashbyhq.com"
+        }
+      ],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "weave",
+          "evidence": "jobs.ashbyhq.com/weave",
+          "works": true,
+          "jobs": 29
+        },
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "weave",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 10
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Cimpress",
+        "priority": 3,
+        "atsType": "greenhouse",
+        "atsSlug": "cimpress",
+        "careersUrl": "https://careers.cimpress.com/",
+        "remoteIndiaConfidence": "low",
+        "registryStatus": "candidate",
+        "indiaHiring": "unverified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 0,
+      "signals": [],
+      "candidates": [],
+      "error": "fetch failed"
+    },
+    {
+      "company": {
+        "name": "Coinbase",
+        "priority": 3,
+        "atsType": "greenhouse",
+        "atsSlug": "coinbase",
+        "careersUrl": "https://www.coinbase.com/careers/positions",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 5,
+      "signals": [],
+      "candidates": [
+        {
+          "atsType": "greenhouse",
+          "atsSlug": "coinbase",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 153
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Sardine",
+        "priority": 3,
+        "atsType": "ashby",
+        "atsSlug": "sardine",
+        "careersUrl": "https://www.sardine.ai/careers",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 39,
+      "signals": [],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "sardine",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 39
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "BJAK",
+        "priority": 3,
+        "atsType": "ashby",
+        "atsSlug": "bjakcareer",
+        "careersUrl": "https://bjak.com/careers/",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 1469,
+      "signals": [],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "bjakcareer",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 1469
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Reacher",
+        "priority": 3,
+        "atsType": "ashby",
+        "atsSlug": "reacher",
+        "careersUrl": "https://www.reacher.co/careers",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 8,
+      "signals": [],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "reacher",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 8
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "FurtherAI",
+        "priority": 3,
+        "atsType": "ashby",
+        "atsSlug": "furtherai",
+        "careersUrl": "https://www.furtherai.com/careers",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 11,
+      "signals": [],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "furtherai",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 11
+        }
+      ]
+    },
+    {
+      "company": {
+        "name": "Outmarket AI",
+        "priority": 3,
+        "atsType": "ashby",
+        "atsSlug": "outmarket",
+        "careersUrl": "https://outmarket.ai/careers",
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "watch",
+        "indiaHiring": "possible",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "currentJobs": 21,
+      "signals": [],
+      "candidates": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "outmarket",
+          "evidence": "current registry entry",
+          "works": true,
+          "jobs": 21
+        }
+      ]
+    }
+  ]
+}

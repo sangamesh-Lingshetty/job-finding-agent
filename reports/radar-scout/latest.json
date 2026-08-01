@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-26T06:17:19.898Z",
+  "generatedAt": "2026-08-01T07:28:27.915Z",
   "purpose": "Scout -> Verify -> Promote -> Measure for the 0-4 India Software Engineer lane. Report-only; no registry edits, cache writes, or Telegram sends.",
   "targetUser": {
     "id": "radar-scout-software-0-4",
@@ -9,187 +9,684 @@
     "experience_level": "0-4 years"
   },
   "config": {
-    "verifyLimit": 25,
-    "approvedLimit": 80,
-    "concurrency": 4,
+    "verifyLimit": 20,
+    "verifyOffset": 0,
+    "includeRepoAtsCandidates": true,
+    "approvedLimit": 0,
+    "concurrency": 5,
     "companyTimeoutMs": 30000,
     "targets": [
-      "ecolab"
+      "twingate",
+      "atlassian",
+      "automattic",
+      "couchbase",
+      "freshworks",
+      "hashicorp",
+      "servicenow",
+      "zapier",
+      "akamai",
+      "avalara",
+      "egnyte",
+      "hubspot",
+      "indeed",
+      "nutanix",
+      "palo alto networks",
+      "rapid7",
+      "salesforce",
+      "sentinelone",
+      "shopify",
+      "snowflake"
     ]
   },
   "summary": {
-    "approvedCompaniesMeasured": 1,
-    "verificationCandidatesChecked": 0,
+    "approvedCompaniesMeasured": 0,
+    "verificationCandidatesChecked": 20,
     "passed": 0,
-    "failed": 0,
-    "failedByDecision": {}
+    "failed": 20,
+    "failedByDecision": {
+      "fail_stale_or_outside_preview_window": 1,
+      "fail_empty_or_dead_ats": 19
+    }
   },
   "currentApprovedPreview": {
-    "totalQualified": 1,
+    "totalQualified": 0,
     "applyToday": [],
     "goodBackup": [],
-    "exploreOlder": [
-      {
-        "title": "Associate Software Engineer",
-        "company": "Ecolab",
-        "location": "IND - Karnataka - Bangalore - EDC",
-        "posted": "Posted 16 Days Ago",
-        "score": 100,
-        "roleMatch": "exact",
-        "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
-      }
-    ],
+    "exploreOlder": [],
     "verifiedWeb": [],
     "rejects": {}
   },
   "potentialPreviewWithPassed": {
-    "totalQualified": 1,
+    "totalQualified": 0,
     "applyToday": [],
     "goodBackup": [],
-    "exploreOlder": [
-      {
-        "title": "Associate Software Engineer",
-        "company": "Ecolab",
-        "location": "IND - Karnataka - Bangalore - EDC",
-        "posted": "Posted 16 Days Ago",
-        "score": 100,
-        "roleMatch": "exact",
-        "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
-      }
-    ],
+    "exploreOlder": [],
     "verifiedWeb": [],
     "rejects": {}
   },
   "promotionCandidates": [],
   "passed": [],
-  "failed": [],
-  "approvedResults": [
+  "failed": [
     {
-      "company": "Ecolab",
+      "company": "Twingate",
       "scoutSource": "productCompanyRadar",
-      "registryStatus": "keep_watch",
-      "atsType": "workday",
-      "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
-      "careersUrl": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External",
-      "indiaHiring": "verified",
+      "registryStatus": "candidate",
+      "atsType": "lever",
+      "atsSlug": "twingate",
+      "careersUrl": "https://www.twingate.com/careers",
+      "indiaHiring": "unverified",
       "remotePolicy": "india_only_until_verified",
       "discoveryEvidence": "",
       "stats": {
-        "directJobs": 84,
-        "radarJobs": 17,
-        "strictIndia": 17,
-        "previewActiveStrictIndia": 5,
-        "previewQualified": 1,
-        "previewVisible": 1
+        "directJobs": 3,
+        "radarJobs": 2,
+        "strictIndia": 2,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
       },
-      "decision": "approved_current_0_4_supply",
+      "decision": "fail_stale_or_outside_preview_window",
       "queue": {
-        "totalQualified": 1,
-        "visibleQualified": 1,
+        "totalQualified": 0,
+        "visibleQualified": 0,
         "applyToday": [],
         "goodBackup": [],
-        "exploreOlder": [
-          {
-            "title": "Associate Software Engineer",
-            "company": "Ecolab",
-            "location": "IND - Karnataka - Bangalore - EDC",
-            "posted": "Posted 16 Days Ago",
-            "score": 100,
-            "roleMatch": "exact",
-            "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
-          }
-        ],
+        "exploreOlder": [],
         "verifiedWeb": [],
         "rejects": {}
       },
-      "sampleQualifiedJobs": [
-        {
-          "title": "Associate Software Engineer",
-          "company": "Ecolab",
-          "location": "IND - Karnataka - Bangalore - EDC",
-          "posted": "Posted 16 Days Ago",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 15d ago",
-          "locationStatus": "india_onsite_verified",
-          "experience": "early",
-          "previewScore": 82,
-          "previewTier": "Onsite India",
-          "rejectionReason": "stale",
-          "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
-        }
-      ],
-      "samplePreviewActiveStrictIndiaJobs": [
-        {
-          "title": "Senior Software Engineer",
-          "company": "Ecolab",
-          "location": "IND - Karnataka - Bangalore - EDC",
-          "posted": "Posted 5 Days Ago",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 4d ago",
-          "locationStatus": "india_onsite_verified",
-          "experience": "senior",
-          "previewScore": 0,
-          "previewTier": "",
-          "rejectionReason": "level",
-          "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Senior-Software-Engineer_R00299829"
-        },
-        {
-          "title": "Syndigo PIM Developer",
-          "company": "Ecolab",
-          "location": "IND - Karnataka - Bangalore - EDC",
-          "posted": "Posted 12 Days Ago",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 11d ago",
-          "locationStatus": "india_onsite_verified",
-          "experience": "senior",
-          "previewScore": 0,
-          "previewTier": "",
-          "rejectionReason": "role",
-          "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Syndigo-PIM-Developer_R00286731"
-        },
-        {
-          "title": "Lead AI Engineer",
-          "company": "Ecolab",
-          "location": "IND - Karnataka - Bangalore - EDC",
-          "posted": "Posted 15 Days Ago",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 14d ago",
-          "locationStatus": "india_onsite_verified",
-          "experience": "senior",
-          "previewScore": 0,
-          "previewTier": "",
-          "rejectionReason": "stale",
-          "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Lead-AI-Engineer_R00296339-1"
-        },
-        {
-          "title": "Associate Software Engineer",
-          "company": "Ecolab",
-          "location": "IND - Karnataka - Bangalore - EDC",
-          "posted": "Posted 16 Days Ago",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 15d ago",
-          "locationStatus": "india_onsite_verified",
-          "experience": "early",
-          "previewScore": 82,
-          "previewTier": "Onsite India",
-          "rejectionReason": "stale",
-          "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Associate-Software-Engineer_R00298527"
-        },
-        {
-          "title": "Senior AI Engineer",
-          "company": "Ecolab",
-          "location": "IND - Karnataka - Bangalore - EDC",
-          "posted": "Posted 18 Days Ago",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 17d ago",
-          "locationStatus": "india_onsite_verified",
-          "experience": "senior",
-          "previewScore": 0,
-          "previewTier": "",
-          "rejectionReason": "stale",
-          "url": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/IND---Karnataka---Bangalore---EDC/Senior-AI-Engineer_R00291250"
-        }
-      ]
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Akamai",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "akamai",
+      "careersUrl": "https://www.akamai.com/careers",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Atlassian",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "atlassian",
+      "careersUrl": "https://www.atlassian.com/company/careers/all-jobs",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Automattic",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "automattic",
+      "careersUrl": "https://automattic.com/work-with-us/",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Avalara",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "avalara",
+      "careersUrl": "https://www.avalara.com/us/en/about/careers.html",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Couchbase",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "couchbase",
+      "careersUrl": "https://www.couchbase.com/careers/",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Egnyte",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "egnyte",
+      "careersUrl": "https://www.egnyte.com/careers",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Freshworks",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "freshworks",
+      "careersUrl": "https://www.freshworks.com/company/careers/",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "HashiCorp",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "hashicorp",
+      "careersUrl": "https://www.hashicorp.com/careers/open-positions",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "HubSpot",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "hubspot",
+      "careersUrl": "https://www.hubspot.com/careers/jobs",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Indeed",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "indeed",
+      "careersUrl": "https://www.indeed.com/cmp/Indeed/jobs",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Nutanix",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "nutanix",
+      "careersUrl": "https://www.nutanix.com/company/careers",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Palo Alto Networks",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "paloaltonetworks",
+      "careersUrl": "https://jobs.paloaltonetworks.com/",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Rapid7",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "rapid7",
+      "careersUrl": "https://www.rapid7.com/careers/jobs/",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Salesforce",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "salesforce",
+      "careersUrl": "https://careers.salesforce.com/",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "SentinelOne",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "sentinelone",
+      "careersUrl": "https://www.sentinelone.com/careers/",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "ServiceNow",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "servicenow",
+      "careersUrl": "https://careers.servicenow.com/",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Shopify",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "shopify",
+      "careersUrl": "https://www.shopify.com/careers",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Snowflake",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "snowflake",
+      "careersUrl": "https://careers.snowflake.com/",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Zapier",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "candidate",
+      "atsType": "greenhouse",
+      "atsSlug": "zapier",
+      "careersUrl": "https://zapier.com/jobs",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_empty_or_dead_ats",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
     }
-  ]
+  ],
+  "approvedResults": []
 }

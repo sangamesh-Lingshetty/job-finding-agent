@@ -172,3 +172,43 @@ Licious | https://www.licious.in/careers/ | india-product-expansion,consumer | i
 Ninjacart | https://www.ninjacart.com/careers/ | india-product-expansion,agritech | india,bengaluru,agritech | verify fresh India roles
 DeHaat | https://agrevolution.in/careers | india-product-expansion,agritech | india,agritech | verify fresh India roles
 Keka | https://www.keka.com/careers | india-product-expansion,saas | india,hyderabad,hrtech,saas | verify fresh India roles
+
+# 2026-07-29 Wellfound-backed startup/product refresh leads.
+# These are discovery leads only. Live visibility still requires the normal
+# freshness, India, 0-4, and noise gates.
+TrickCV | https://wellfound.com/jobs/4144645-software-engineer | wellfound-current,ai-startup | remote,software,ai,actively-hiring,startup | Wellfound posted today; remote everywhere; no experience required
+Aadyatech | https://wellfound.com/jobs/4490092-software-engineer-clone | wellfound-current,space-ai | remote,software,ai,startup | Wellfound posted 2 days ago; remote everywhere; no experience required
+Venwiz | https://wellfound.com/jobs/4039710-software-engineer-intern | wellfound-current,b2b-marketplace | remote,software,intern,startup,bengaluru | Wellfound reposted 5 days ago; remote everywhere; no experience required
+Cognitree | https://wellfound.com/jobs/3271820-software-engineer | wellfound-current,software-startup | india,remote,software,startup,bengaluru | Wellfound reposted 1 week ago; remote India; 1-3 years
+Bhumio | https://wellfound.com/company/bhumio/jobs | wellfound-refresh,fintech-realestate | india,remote,frontend,backend,startup | Has remote India frontend/backend 1-2 year roles but currently outside strict 7-day live freshness
+Atom11 | https://wellfound.com/jobs/4063449-full-stack-developer-intern-django-react | wellfound-refresh,ai-saas | remote,software,intern,startup | Has remote worldwide full-stack intern role but currently outside strict 7-day live freshness
+ChiefPulse | https://wellfound.com/jobs/4521046-co-founder-gtm-sales-clone | wellfound-refresh,ai-agent | remote,software,ai,startup | Posted today but equity-only/part-time; keep as research lead, not live shortlist default
+
+# 2026-07-30 portfolio startup supply sprint.
+# Discovery leads only. These companies must pass ATS verification and
+# `radar:scout` before entering ProductCompanyRadar.
+Atlan | https://atlan.com/careers/ | peakxv,elevation,india-saas,data | india,saas,data,series-b | portfolio-led startup supply candidate
+Atomicwork | https://www.atomicwork.com/careers | peakxv,india-saas,ai | india,saas,ai,series-a | portfolio-led startup supply candidate
+Composio | https://composio.dev/careers | elevation,devtools,ai | india,devtools,ai,series-a | portfolio-led startup supply candidate
+Drivetrain | https://www.drivetrain.ai/careers | elevation,india-saas | india,saas,finance,series-b | portfolio-led startup supply candidate
+Everstage | https://www.everstage.com/careers | elevation,india-saas | india,saas,sales-compensation,series-b | portfolio-led startup supply candidate
+Maxim AI | https://www.getmaxim.ai/careers | elevation,ai,devtools | india,ai,devtools,series-a | portfolio-led startup supply candidate
+Plotline | https://www.plotline.so/careers | elevation,india-saas | india,saas,growth,series-a | portfolio-led startup supply candidate
+SuperOps | https://superops.com/careers | elevation,india-saas | india,saas,devops,series-b | portfolio-led startup supply candidate
+UnifyApps | https://www.unifyapps.com/careers | elevation,india-saas,ai | india,saas,ai,series-a | portfolio-led startup supply candidate
+Zeni | https://www.zeni.ai/careers | elevation,fintech,saas | india,fintech,saas,series-b | portfolio-led startup supply candidate
+Zomentum | https://www.zomentum.com/careers | elevation,india-saas | india,saas,sales,series-b | portfolio-led startup supply candidate
+Skydo | https://www.skydo.com/careers | elevation,fintech | india,fintech,series-a | portfolio-led startup supply candidate
+Scapia | https://www.scapia.cards/careers | peakxv,fintech,consumer | india,fintech,consumer,series-a | portfolio-led startup supply candidate
+Atlys | https://www.atlys.com/careers | peakxv,consumer,travel | india,consumer,travel,series-b | portfolio-led startup supply candidate
+Qure.ai | https://qure.ai/careers/ | peakxv,healthtech,ai | india,healthtech,ai,series-c | portfolio-led startup supply candidate
+Razorpay | https://razorpay.com/jobs/ | peakxv,fintech,product | india,fintech,product,scaleup | portfolio-led startup supply candidate
+Tazapay | https://www.tazapay.com/careers | peakxv,fintech | india,fintech,remote-possible,series-b | portfolio-led startup supply candidate
+Hasura | https://hasura.io/careers/ | peakxv,devtools | india,devtools,remote-friendly,series-c | portfolio-led startup supply candidate
+Smallcase | https://smallcase.com/careers/ | peakxv,fintech | india,fintech,product | portfolio-led startup supply candidate
+Jar | https://www.myjar.app/careers | peakxv,fintech,consumer | india,fintech,consumer,series-b | portfolio-led startup supply candidate
+Decentro | https://decentro.tech/careers | peakxv,fintech,api | india,fintech,api,series-a | portfolio-led startup supply candidate
+Aampe | https://www.aampe.com/careers | peakxv,ai,saas | india,ai,saas,remote-possible | portfolio-led startup supply candidate
+Vapi | https://www.vapi.ai/careers | yc,ai,developer-platform | remote-friendly,ai,devtools,series-a | portfolio-led startup supply candidate
+Mem0 | https://mem0.ai/careers | yc,ai,developer-platform | remote-friendly,ai,devtools,series-a | portfolio-led startup supply candidate
+Luminai | https://www.luminai.com/careers | yc,ai,automation | remote-friendly,ai,automation,series-a | portfolio-led startup supply candidate

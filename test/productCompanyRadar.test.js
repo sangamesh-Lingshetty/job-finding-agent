@@ -10,7 +10,11 @@ const {
   isStartupRadarCompany,
   normalizeAshbyJob,
   normalizeGreenhouseJob,
+  normalizeKulaJob,
   normalizeOracleCloudJob,
+  normalizeRipplingJob,
+  parseKulaJobLinks,
+  parseRipplingJobLinks,
 } = require("../frontend/lib/sources/productCompanyRadar");
 
 const company = {
@@ -148,6 +152,51 @@ test("Greenhouse fetch uses light list before selected job details", async () =>
   }
 });
 
+test("Greenhouse fetch falls back to first_published list rows when details fail", async () => {
+  const originalFetch = global.fetch;
+  const urls = [];
+
+  global.fetch = async (url) => {
+    urls.push(String(url));
+
+    if (String(url).endsWith("/jobs")) {
+      return {
+        ok: true,
+        text: async () =>
+          JSON.stringify({
+            jobs: [
+              {
+                id: 789,
+                title: "Software Engineer, Intern",
+                location: { name: "Bengaluru" },
+                absolute_url: "https://example.com/jobs/789",
+                first_published: "2026-07-28T00:00:00-04:00",
+                updated_at: "2026-07-29T00:00:00-04:00",
+              },
+            ],
+          }),
+      };
+    }
+
+    throw new Error("detail timeout");
+  };
+
+  try {
+    const jobs = await fetchCompanyJobs({
+      ...company,
+      atsType: "greenhouse",
+      atsSlug: "example-company",
+    });
+
+    assert.equal(urls.length, 2);
+    assert.equal(jobs.length, 1);
+    assert.equal(jobs[0].title, "Software Engineer, Intern");
+    assert.equal(jobs[0].posted, "2026-07-28");
+  } finally {
+    global.fetch = originalFetch;
+  }
+});
+
 test("Ashby preserves the source workplace type for India location labeling", () => {
   const job = normalizeAshbyJob(company, {
     id: "skylo-hybrid",
@@ -160,6 +209,30 @@ test("Ashby preserves the source workplace type for India location labeling", ()
 
   assert.equal(job.location, "Bangalore, India, Hybrid");
   assert.equal(job.posted, "2026-07-16");
+});
+
+test("Ashby preserves secondary location objects instead of stringifying them", () => {
+  const job = normalizeAshbyJob(company, {
+    id: "outmarket-india",
+    title: "Software Engineer",
+    location: "Remote US",
+    secondaryLocations: [
+      {
+        location: "Remote India",
+        address: {
+          postalAddress: {
+            addressCountry: "India",
+          },
+        },
+      },
+    ],
+    workplaceType: "Remote",
+    descriptionPlain: "1 to 3 years of software engineering experience.",
+    publishedAt: "2026-07-20T06:36:02.742+00:00",
+  });
+
+  assert.equal(job.location, "Remote US, Remote India, India, Remote");
+  assert.doesNotMatch(job.location, /\[object Object\]/);
 });
 
 test("Workday source expands software searches and dedupes repeated postings", async () => {
@@ -336,6 +409,330 @@ test("Oracle Cloud CE source expands software searches and dedupes repeated requ
   }
 });
 
+test("Rippling board parsing extracts exact company job detail links", () => {
+  const links = parseRipplingJobLinks(
+    {
+      name: "OneOrigin",
+      atsType: "rippling",
+      atsSlug: "oneorigin",
+    },
+    `
+      <a href="/oneorigin/jobs/417c0be7-f2d4-4655-8d82-6415bac6cadc">Full-Stack Engineer</a>
+      <a href="https://ats.rippling.com/oneorigin/jobs/ea975b38-e07b-42ca-89c1-862b04d41ecd">Sales</a>
+      <a href="https://ats.rippling.com/otherco/jobs/11111111-1111-1111-1111-111111111111">Wrong company</a>
+    `,
+    "https://ats.rippling.com/oneorigin/jobs",
+  );
+
+  assert.deepEqual(links, [
+    "https://ats.rippling.com/oneorigin/jobs/417c0be7-f2d4-4655-8d82-6415bac6cadc",
+    "https://ats.rippling.com/oneorigin/jobs/ea975b38-e07b-42ca-89c1-862b04d41ecd",
+  ]);
+});
+
+test("Rippling detail normalization keeps real city location and does not invent remote", () => {
+  const job = normalizeRipplingJob(
+    {
+      ...company,
+      name: "OneOrigin",
+      atsType: "rippling",
+      atsSlug: "oneorigin",
+      careersUrl: "https://ats.rippling.com/oneorigin/jobs",
+      registryStatus: "watch",
+      indiaHiring: "possible",
+      remotePolicy: "india_only_until_verified",
+    },
+    `
+      <html>
+        <head><title>Full-Stack Engineer: AI-Augmented Development & Code Intelligence</title></head>
+        <body>
+          <h1>Full-Stack Engineer: AI-Augmented Development & Code Intelligence</h1>
+          <p>Role Overview:</p>
+          <p>Build and ship full-stack features across React/Next.js, Node.js/Python, APIs, Postgres, and cloud services.</p>
+          <button>Apply now</button>
+          <div>OneValue</div>
+          <div>Bengaluru, India</div>
+          <footer>Terms of service Privacy Cookies Powered by Rippling</footer>
+        </body>
+      </html>
+    `,
+    "https://ats.rippling.com/oneorigin/jobs/417c0be7-f2d4-4655-8d82-6415bac6cadc",
+  );
+
+  assert.equal(job.title, "Full-Stack Engineer: AI-Augmented Development & Code Intelligence");
+  assert.equal(job.location, "Bengaluru, India");
+  assert.match(job.description, /React\/Next\.js/);
+  assert.equal(job.source, "ProductCompanyRadar");
+  assert.equal(job.company_registry_status, "watch");
+  assert.equal(isRadarCandidate(job), true);
+});
+
+test("Rippling detail normalization does not treat generic onsite benefit text as location", () => {
+  const job = normalizeRipplingJob(
+    {
+      name: "myKaarma",
+      atsType: "rippling",
+      atsSlug: "mykaarma",
+      careersUrl: "https://ats.rippling.com/mykaarma/jobs",
+      registryStatus: "watch",
+      indiaHiring: "possible",
+      remotePolicy: "india_only_until_verified",
+    },
+    `
+      <h1>Implementation Consultant</h1>
+      <p>Enjoy dog-friendly offices and unlimited snacks or refreshments onsite.</p>
+      <p>Work closely with customer teams on deployment workflows.</p>
+    `,
+    "https://ats.rippling.com/mykaarma/jobs/a4c9ab93-8b05-4eaa-821b-5ef67b6f1534",
+  );
+
+  assert.equal(job.location, "");
+});
+
+test("Rippling fetch uses board HTML then detail pages", async () => {
+  const originalFetch = global.fetch;
+  const urls = [];
+
+  global.fetch = async (url) => {
+    urls.push(String(url));
+
+    if (String(url) === "https://ats.rippling.com/oneorigin/jobs") {
+      return {
+        ok: true,
+        url: String(url),
+        text: async () => `
+          <a href="/oneorigin/jobs/417c0be7-f2d4-4655-8d82-6415bac6cadc">Full-Stack Engineer</a>
+          <a href="/oneorigin/jobs/ea975b38-e07b-42ca-89c1-862b04d41ecd">Sales Executive</a>
+        `,
+      };
+    }
+
+    if (String(url).includes("417c0be7")) {
+      return {
+        ok: true,
+        url: String(url),
+        text: async () => `
+          <h1>Full-Stack Engineer</h1>
+          <p>Build product features with React, Node.js, and Python.</p>
+          <p>OneValue</p>
+          <p>Bengaluru, India</p>
+        `,
+      };
+    }
+
+    return {
+      ok: true,
+      url: String(url),
+      text: async () => `
+        <h1>Sales Executive - Solutions Services</h1>
+        <p>Own enterprise sales outreach.</p>
+        <p>OneRev</p>
+        <p>Scottsdale, AZ</p>
+      `,
+    };
+  };
+
+  try {
+    const jobs = await fetchCompanyJobs({
+      name: "OneOrigin",
+      atsType: "rippling",
+      atsSlug: "oneorigin",
+      careersUrl: "https://ats.rippling.com/oneorigin/jobs",
+      registryStatus: "watch",
+      indiaHiring: "possible",
+      remotePolicy: "india_only_until_verified",
+    });
+
+    assert.equal(urls[0], "https://ats.rippling.com/oneorigin/jobs");
+    assert.equal(jobs.length, 2);
+    assert.equal(jobs[0].title, "Full-Stack Engineer");
+    assert.equal(jobs[0].location, "Bengaluru, India");
+    assert.equal(isRadarCandidate(jobs[0]), true);
+    assert.equal(isRadarCandidate(jobs[1]), false);
+  } finally {
+    global.fetch = originalFetch;
+  }
+});
+
+test("official company static jobs require exact official URL and page evidence", async () => {
+  const originalFetch = global.fetch;
+  const urls = [];
+  const today = new Date().toISOString().slice(0, 10);
+
+  global.fetch = async (url) => {
+    urls.push(String(url));
+
+    if (String(url) === "https://careers.gravity.example/") {
+      return {
+        ok: true,
+        url: String(url),
+        text: async () => "<a href=\"/jobs/full-stack-developer\">Full Stack Developer</a>",
+      };
+    }
+
+    if (String(url) === "https://careers.gravity.example/jobs/full-stack-developer") {
+      return {
+        ok: true,
+        url: String(url),
+        text: async () => `
+          <h1>Full Stack Developer</h1>
+          <p>1-3 years experience building React, Python, and agent workflows.</p>
+          <p>Bengaluru or Work From Home</p>
+        `,
+      };
+    }
+
+    throw new Error(`Unexpected URL ${url}`);
+  };
+
+  try {
+    const jobs = await fetchCompanyJobs({
+      name: "Gravity AI",
+      atsType: "official_jsonld",
+      atsSlug: "https://careers.gravity.example/",
+      careersUrl: "https://careers.gravity.example/",
+      officialHosts: ["careers.gravity.example"],
+      registryStatus: "watch",
+      indiaHiring: "possible",
+      remotePolicy: "india_only_until_verified",
+      officialStaticJobs: [
+        {
+          title: "Full Stack Developer",
+          url: "https://careers.gravity.example/jobs/full-stack-developer",
+          location: "Bengaluru, India / Work From Home",
+          posted: today,
+          employmentType: "Full-time",
+          requiredEvidence: ["1-3 years", "Work From Home"],
+          description:
+            "Build product features with React and Python. 1-3 years experience. Bengaluru or Work From Home.",
+          freshnessEvidence: "Verified board discovery from the same role.",
+        },
+        {
+          title: "External Role",
+          url: "https://untrusted.example/jobs/external-role",
+          location: "Remote India",
+          posted: today,
+        },
+      ],
+    });
+
+    assert.equal(urls.includes("https://untrusted.example/jobs/external-role"), false);
+    assert.equal(jobs.length, 1);
+    assert.equal(jobs[0].title, "Full Stack Developer");
+    assert.equal(jobs[0].location, "Bengaluru, India / Work From Home");
+    assert.equal(jobs[0].posted, today);
+    assert.match(jobs[0].description, /Freshness evidence/);
+    assert.equal(isRadarCandidate(jobs[0]), true);
+  } finally {
+    global.fetch = originalFetch;
+  }
+});
+
+test("Kula parser keeps listed roles and explicit backtraced role ids", () => {
+  const links = parseKulaJobLinks(
+    {
+      name: "SaaS Labs",
+      atsType: "kula",
+      atsSlug: "saas-labs",
+      kulaJobIds: ["51723"],
+    },
+    `
+      <a href="/saas-labs/25493/">Apply Now</a>
+      <a href="https://careers.kula.ai/saas-labs/25538/">Apply Now</a>
+      <a href="/other-company/11111/">Wrong company</a>
+    `,
+    "https://careers.kula.ai/saas-labs",
+  );
+
+  assert.deepEqual(links.sort(), [
+    "https://careers.kula.ai/saas-labs/25493",
+    "https://careers.kula.ai/saas-labs/25538",
+    "https://careers.kula.ai/saas-labs/51723",
+  ]);
+});
+
+test("Kula direct board jobs normalize through ProductCompanyRadar gates", async () => {
+  const originalFetch = global.fetch;
+  const today = new Date().toISOString().slice(0, 10);
+
+  global.fetch = async (url) => {
+    const value = String(url);
+
+    if (value === "https://careers.kula.ai/saas-labs") {
+      return {
+        ok: true,
+        url: value,
+        text: async () => '<a href="/saas-labs/25493/">Apply Now</a>',
+      };
+    }
+
+    if (value === "https://careers.kula.ai/saas-labs/25493") {
+      return {
+        ok: true,
+        url: value,
+        text: async () => `
+          <html>
+            <head>
+              <meta name="job:title" content="Software Development Engineer I - AI"/>
+              <meta name="job:employment_type" content="full_time"/>
+              <meta name="job:workplace" content="office"/>
+              <meta name="job:location" content="Bengaluru, Karnataka, India; Noida, Uttar Pradesh, India"/>
+            </head>
+            <body>
+              <script>
+                self.__next_f.push([1,"Why this role exists
+                We are hiring a Backend Developer for the AI team.
+                What we're looking for: 1+ year of hands-on Node.js experience,
+                MongoDB, REST APIs, webhooks, Express.js, and MERN stack.
+                Build integrations and backend services for JustCall."])
+              </script>
+            </body>
+          </html>
+        `,
+      };
+    }
+
+    throw new Error(`Unexpected URL ${value}`);
+  };
+
+  try {
+    const jobs = await fetchCompanyJobs({
+      name: "SaaS Labs",
+      atsType: "kula",
+      atsSlug: "saas-labs",
+      careersUrl: "https://careers.kula.ai/saas-labs",
+      registryStatus: "keep_watch",
+      indiaHiring: "verified",
+      remotePolicy: "india_only_until_verified",
+      kulaPostedDates: {
+        25493: today,
+      },
+    });
+
+    assert.equal(jobs.length, 1);
+    assert.equal(jobs[0].title, "Software Development Engineer I - AI");
+    assert.equal(jobs[0].location, "Bengaluru, Karnataka, India; Noida, Uttar Pradesh, India");
+    assert.equal(jobs[0].posted, today);
+    assert.match(jobs[0].description, /1\+ year of hands-on Node\.js experience/);
+    assert.equal(isRadarCandidate(jobs[0]), true);
+    assert.deepEqual(
+      normalizeKulaJob(
+        { name: "SaaS Labs", atsSlug: "saas-labs", registryStatus: "keep_watch" },
+        {
+          id: "25493",
+          title: "SDE I",
+          location: "India",
+          url: "https://careers.kula.ai/saas-labs/25493",
+          posted: today,
+        },
+      ).source,
+      "ProductCompanyRadar",
+    );
+  } finally {
+    global.fetch = originalFetch;
+  }
+});
+
 test("allows verified India hybrid ATS roles into the radar for downstream labeling", () => {
   assert.equal(
     isRadarCandidate({
@@ -344,6 +741,28 @@ test("allows verified India hybrid ATS roles into the radar for downstream label
       description: "Build cloud test automation for a product engineering team.",
     }),
     true,
+  );
+});
+
+test("allows multi-location Remote India roles even when another location is Remote US", () => {
+  assert.equal(
+    isRadarCandidate({
+      title: "Software Engineer",
+      location: "Remote US, Remote India, India, Remote",
+      description: "1 to 3 years of software engineering experience.",
+    }),
+    true,
+  );
+});
+
+test("still rejects Remote US roles without India scope", () => {
+  assert.equal(
+    isRadarCandidate({
+      title: "Software Engineer",
+      location: "Remote US",
+      description: "Build product APIs for a remote team.",
+    }),
+    false,
   );
 });
 
@@ -366,7 +785,13 @@ test("junior-source monitors use exact public ATS boards and approved India-only
   const maersk = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Maersk");
   const vertiv = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Vertiv Group");
   const ecolab = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Ecolab");
+  const lseg = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "LSEG");
+  const confluent = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Confluent");
+  const attentive = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Attentive.ai");
+  const outmarket = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Outmarket AI");
+  const zuddl = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Zuddl");
   const headout = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Headout");
+  const gravity = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Gravity AI");
   const veeva = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Veeva Systems");
   const drivetrain = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Drivetrain");
   const lucidworks = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Lucidworks");
@@ -375,6 +800,10 @@ test("junior-source monitors use exact public ATS boards and approved India-only
   const socure = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Socure");
   const supplyHouse = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "SupplyHouse.com");
   const blueberry = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Blueberry Digital Labs");
+  const oneOrigin = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "OneOrigin");
+  const esper = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Esper");
+  const swimlane = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Swimlane");
+  const saasLabs = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "SaaS Labs");
 
   assert.deepEqual(
     { atsType: netomi.atsType, atsSlug: netomi.atsSlug, registryStatus: netomi.registryStatus },
@@ -434,6 +863,66 @@ test("junior-source monitors use exact public ATS boards and approved India-only
       atsType: "workday",
       atsSlug: "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
       registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: lseg.atsType,
+      atsSlug: lseg.atsSlug,
+      registryStatus: lseg.registryStatus,
+    },
+    {
+      atsType: "workday",
+      atsSlug: "lseg.wd3.myworkdayjobs.com|lseg|careers",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: confluent.atsType,
+      atsSlug: confluent.atsSlug,
+      registryStatus: confluent.registryStatus,
+    },
+    {
+      atsType: "ashby",
+      atsSlug: "confluent",
+      registryStatus: "watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: zuddl.atsType,
+      atsSlug: zuddl.atsSlug,
+      registryStatus: zuddl.registryStatus,
+    },
+    {
+      atsType: "keka",
+      atsSlug: "zuddl.keka.com|deb3aadf-d15f-4d65-a118-28e05ab0fb5e|default",
+      registryStatus: "watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: attentive.atsType,
+      atsSlug: attentive.atsSlug,
+      registryStatus: attentive.registryStatus,
+    },
+    {
+      atsType: "keka",
+      atsSlug: "attentiveos.keka.com",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: outmarket.atsType,
+      atsSlug: outmarket.atsSlug,
+      registryStatus: outmarket.registryStatus,
+    },
+    {
+      atsType: "ashby",
+      atsSlug: "outmarket",
+      registryStatus: "watch",
     },
   );
   assert.deepEqual(
@@ -547,6 +1036,66 @@ test("junior-source monitors use exact public ATS boards and approved India-only
       registryStatus: "watch",
     },
   );
+  assert.deepEqual(
+    {
+      atsType: oneOrigin.atsType,
+      atsSlug: oneOrigin.atsSlug,
+      registryStatus: oneOrigin.registryStatus,
+    },
+    {
+      atsType: "rippling",
+      atsSlug: "oneorigin",
+      registryStatus: "watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: esper.atsType,
+      atsSlug: esper.atsSlug,
+      registryStatus: esper.registryStatus,
+    },
+    {
+      atsType: "rippling",
+      atsSlug: "esper",
+      registryStatus: "watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: swimlane.atsType,
+      atsSlug: swimlane.atsSlug,
+      registryStatus: swimlane.registryStatus,
+    },
+    {
+      atsType: "rippling",
+      atsSlug: "swimlane",
+      registryStatus: "watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: gravity.atsType,
+      atsSlug: gravity.atsSlug,
+      registryStatus: gravity.registryStatus,
+    },
+    {
+      atsType: "official_jsonld",
+      atsSlug: "https://careers.gravity.fast/",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: saasLabs.atsType,
+      atsSlug: saasLabs.atsSlug,
+      registryStatus: saasLabs.registryStatus,
+    },
+    {
+      atsType: "kula",
+      atsSlug: "saas-labs",
+      registryStatus: "keep_watch",
+    },
+  );
   assert.equal(COMPANY_REGISTRY_DECISIONS.Netomi.remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS.Ontic.remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS["Redwood Software"].remotePolicy, "india_only_until_verified");
@@ -554,14 +1103,25 @@ test("junior-source monitors use exact public ATS boards and approved India-only
   assert.equal(COMPANY_REGISTRY_DECISIONS.Maersk.remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS["Vertiv Group"].remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS.Ecolab.remotePolicy, "india_only_until_verified");
+  assert.equal(COMPANY_REGISTRY_DECISIONS.LSEG.remotePolicy, "india_only_until_verified");
+  assert.equal(COMPANY_REGISTRY_DECISIONS["Attentive.ai"].remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS.Headout.remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS["Veeva Systems"].remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS.Drivetrain.remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS.Lucidworks.remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS["Inflection.io"].remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS.Kantiv.remotePolicy, "india_only_until_verified");
+  assert.equal(COMPANY_REGISTRY_DECISIONS["Gravity AI"].remotePolicy, "india_only_until_verified");
+  assert.equal(COMPANY_REGISTRY_DECISIONS["SaaS Labs"].remotePolicy, "india_only_until_verified");
+  assert.equal(COMPANY_REGISTRY_DECISIONS.OneOrigin.remotePolicy, "india_only_until_verified");
+  assert.equal(COMPANY_REGISTRY_DECISIONS.Esper.remotePolicy, "india_only_until_verified");
+  assert.equal(COMPANY_REGISTRY_DECISIONS.Swimlane.remotePolicy, "india_only_until_verified");
   assert.equal(isStartupRadarCompany("Drivetrain"), true);
   assert.equal(isStartupRadarCompany("Inflection.io"), true);
   assert.equal(isStartupRadarCompany("Kantiv"), true);
   assert.equal(isStartupRadarCompany("Blueberry Digital Labs"), true);
+  assert.equal(isStartupRadarCompany("SaaS Labs"), true);
+  assert.equal(isStartupRadarCompany("OneOrigin"), true);
+  assert.equal(isStartupRadarCompany("Esper"), true);
+  assert.equal(isStartupRadarCompany("Swimlane"), true);
 });

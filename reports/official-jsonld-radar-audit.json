@@ -1,9 +1,10 @@
 {
-  "generatedAt": "2026-07-15T19:16:45.311Z",
+  "generatedAt": "2026-07-30T18:40:04.978Z",
   "purpose": "Report-only proof for direct official JobPosting JSON-LD. A positive candidate still needs an intentional registry promotion before live cache or Telegram delivery.",
-  "candidatesChecked": 10,
+  "candidatesChecked": 11,
   "summary": {
-    "no_fresh_official_jsonld_jobs": 10
+    "no_fresh_official_jsonld_jobs": 10,
+    "promotion_candidate_requires_manual_registry_review": 1
   },
   "results": [
     {
@@ -164,6 +165,32 @@
       "juniorMatches": [],
       "seniorMatches": [],
       "decision": "no_fresh_official_jsonld_jobs",
+      "error": ""
+    },
+    {
+      "company": "Gravity AI",
+      "careersUrl": "https://careers.gravity.fast/",
+      "officialHosts": [
+        "careers.gravity.fast"
+      ],
+      "reason": "Role-first backtrace from Wellfound to the official Gravity AI careers site. The page exposes no JobPosting JSON-LD, so the static role is whitelisted only while the official job URL and evidence text still exist.",
+      "rawFreshJobPostings": 1,
+      "radarJobs": 1,
+      "strictIndiaJobs": 1,
+      "freshJobs": 1,
+      "juniorMatches": [
+        {
+          "profile": "engineering_0_4",
+          "title": "Full Stack Developer",
+          "location": "Bengaluru, India / Work From Home",
+          "locationStatus": "india_remote_verified",
+          "posted": "2026-07-23",
+          "score": 100,
+          "url": "https://careers.gravity.fast/jobs/cmqdma84i0bc8pezfzqra4bpl"
+        }
+      ],
+      "seniorMatches": [],
+      "decision": "promotion_candidate_requires_manual_registry_review",
       "error": ""
     }
   ]

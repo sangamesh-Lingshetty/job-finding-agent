@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-07-28T20:30:53.737Z",
+  "reportOnly": true,
+  "minScore": 65,
+  "windows": [
+    "7d",
+    "14d"
+  ],
+  "sources": [
+    {
+      "label": "ProductCompanyRadar",
+      "raw": 125,
+      "timedOut": false,
+      "error": ""
+    }
+  ],
+  "totalUniqueFetched": 106,
+  "profiles": {
+    "software-0-4": {
+      "label": "Software Engineer 0-4",
+      "window7d": {
+        "totalFetched": 106,
+        "eligible": 1,
+        "companies": 1,
+        "countsByBucket": {
+          "ProductCompanyRadar": 1
+        },
+        "countsByLocation": {
+          "india_onsite_verified": 1
+        },
+        "rejected": {
+          "stale": 94,
+          "location": 2,
+          "role": 5,
+          "level": 2,
+          "stack": 0,
+          "blocked": 0,
+          "lowScore": 0,
+          "unknownFreshness": 2
+        },
+        "samples": [
+          {
+            "title": "Software Engineer",
+            "company": "Postman",
+            "source": "ProductCompanyRadar",
+            "bucket": "ProductCompanyRadar",
+            "location": "Bengaluru, Karnataka, India",
+            "posted": "2026-07-28",
+            "ageDays": 0.9,
+            "score": 100,
+            "url": "https://job-boards.greenhouse.io/postman/jobs/7818501003"
+          }
+        ]
+      },
+      "window14d": {
+        "totalFetched": 106,
+        "eligible": 1,
+        "companies": 1,
+        "countsByBucket": {
+          "ProductCompanyRadar": 1
+        },
+        "countsByLocation": {
+          "india_onsite_verified": 1
+        },
+        "rejected": {
+          "stale": 87,
+          "location": 2,
+          "role": 12,
+          "level": 2,
+          "stack": 0,
+          "blocked": 0,
+          "lowScore": 0,
+          "unknownFreshness": 2
+        },
+        "samples": [
+          {
+            "title": "Software Engineer",
+            "company": "Postman",
+            "source": "ProductCompanyRadar",
+            "bucket": "ProductCompanyRadar",
+            "location": "Bengaluru, Karnataka, India",
+            "posted": "2026-07-28",
+            "ageDays": 0.9,
+            "score": 100,
+            "url": "https://job-boards.greenhouse.io/postman/jobs/7818501003"
+          }
+        ]
+      }
+    },
+    "software-senior": {
+      "label": "Software Engineer Senior",
+      "window7d": {
+        "totalFetched": 106,
+        "eligible": 1,
+        "companies": 1,
+        "countsByBucket": {
+          "ProductCompanyRadar": 1
+        },
+        "countsByLocation": {
+          "india_remote_verified": 1
+        },
+        "rejected": {
+          "stale": 94,
+          "location": 2,
+          "role": 4,
+          "level": 3,
+          "stack": 0,
+          "blocked": 0,
+          "lowScore": 0,
+          "unknownFreshness": 2
+        },
+        "samples": [
+          {
+            "title": "Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization)",
+            "company": "GitLab",
+            "source": "ProductCompanyRadar",
+            "bucket": "ProductCompanyRadar",
+            "location": "Remote, Bangalore",
+            "posted": "2026-07-23",
+            "ageDays": 5.9,
+            "score": 100,
+            "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615319002"
+          }
+        ]
+      },
+      "window14d": {
+        "totalFetched": 106,
+        "eligible": 1,
+        "companies": 1,
+        "countsByBucket": {
+          "ProductCompanyRadar": 1
+        },
+        "countsByLocation": {
+          "india_remote_verified": 1
+        },
+        "rejected": {
+          "stale": 87,
+          "location": 2,
+          "role": 11,
+          "level": 3,
+          "stack": 0,
+          "blocked": 0,
+          "lowScore": 0,
+          "unknownFreshness": 2
+        },
+        "samples": [
+          {
+            "title": "Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization)",
+            "company": "GitLab",
+            "source": "ProductCompanyRadar",
+            "bucket": "ProductCompanyRadar",
+            "location": "Remote, Bangalore",
+            "posted": "2026-07-23",
+            "ageDays": 5.9,
+            "score": 100,
+            "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615319002"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
 const { getFreshnessInfo } = require("../../../lib/jobEngine");
+const { buildRadarCacheQualitySummary } = require("../../../lib/radarCacheHealth");
 const { isStartupRadarCompany } = require("../../../lib/sources/productCompanyRadar");
 
 function getSupabaseConfig() {
@@ -277,6 +278,7 @@ function summarizeJobCache(rows, exactTotal = null) {
       rows.filter((row) => isStartupRadarCompany(row.company)),
       "company",
     ),
+    radarQuality: buildRadarCacheQualitySummary(rows),
   };
 }
 
@@ -305,7 +307,7 @@ export default async function handler(req, res) {
       try {
         jobCacheTotal = await supabaseCount("job_cache?select=id");
         jobCacheRows = await supabaseFetch(
-          "job_cache?select=id,company,source,status,role,posted,first_seen,last_seen&order=last_seen.desc&limit=5000",
+          "job_cache?select=id,title,company,location,url,source,status,role,posted,first_seen,last_seen&order=last_seen.desc&limit=5000",
         );
       } catch (_) {
         jobCacheReady = false;

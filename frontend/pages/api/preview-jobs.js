@@ -13,6 +13,7 @@ const {
   getLocationFit,
   getApplyWindow,
   getFreshnessInfo,
+  getSourceTrustLabel,
   isCacheFreshnessEligible,
   isPreviewFreshnessEligible,
   classifyJob,
@@ -142,13 +143,9 @@ function getAgeDays(value) {
 }
 
 function getPreviewSourceLabel(source) {
-  if (
-    ["adzunaverifiedindia", "cutshortverifiedindia", "wellfoundverifiedresearch"].includes(
-      normalizeTerm(source),
-    )
-  ) {
-    return "Verified Junior Backup";
-  }
+  const label = getSourceTrustLabel(source);
+  if (label) return label;
+
   if (typeof source === "string" && source.trim()) return source.trim();
 
   if (source && typeof source === "object") {
@@ -156,7 +153,7 @@ function getPreviewSourceLabel(source) {
     if (typeof label === "string" && label.trim()) return label.trim();
   }
 
-  return "Direct company source";
+  return "Verified Source";
 }
 
 function getPreviewText(value, fallback = "") {
@@ -319,6 +316,12 @@ function getPreviewExperiencePriority(job, user) {
     if (fit.label === "4+ fit") return 60;
     if (fit.status === "open_level") return 42;
     return fit.status === "experience_verified" ? 50 : 0;
+  }
+
+  if (stage === "senior_manager") {
+    if (fit.label === "senior fit") return 72;
+    if (fit.label === "senior/manager fit") return 68;
+    return 0;
   }
 
   if (titleHas(title, ["manager", "head of", "director", "vp"])) return 12;
@@ -524,7 +527,12 @@ function emptyPreviewResult(message = "No jobs are available right now. Try agai
       globalIndiaEligible: 0,
     },
     totalMatched: 0,
+    eligiblePool: 0,
     displayedMatched: 0,
+    hiddenAfterCap: 0,
+    sourceMix: {},
+    freshnessWindowDays: CONFIG.PREVIEW_GOOD_BACKUP_MAX_JOB_AGE_DAYS,
+    maxBackupWindowDays: CONFIG.PREVIEW_MAX_JOB_AGE_DAYS,
     applyToday: [],
     goodBackup: [],
     exploreOlder: [],
@@ -548,11 +556,15 @@ function emptyPreviewResult(message = "No jobs are available right now. Try agai
 
 function buildPreviewQueueJob(item, user, lane) {
   const { job, freshness, locationFit } = item;
+  const sourceLabel = getPreviewSourceLabel(job.source);
   const tierByLane = {
     apply_today: "Apply Today",
-    good_backup: "Good Backup",
+    good_backup: "Strong Match",
     explore_older: "Explore Older",
-    verified_web: "Verified Junior Backup",
+    verified_web:
+      sourceLabel === "Verified Startup Source"
+        ? "Verified Startup Source"
+        : "Verified Source",
   };
 
   return {
@@ -563,18 +575,73 @@ function buildPreviewQueueJob(item, user, lane) {
     badges: getPreviewBadgeLabels(job, user),
     applyWindow: item.applyWindow,
     locationStatus: locationFit.status,
+    workMode: getPreviewWorkMode(locationFit.status),
     freshnessBucket: freshness.bucket,
     freshnessLabel: freshness.label,
     freshnessRank: freshness.rank,
+    postedAgeDays: freshness.posted_age_days,
     roleMatch: item.roleMatch,
     title: getPreviewText(job.title, "Untitled role"),
     company: getPreviewText(job.company, "Company not listed"),
     location: getPreviewText(job.location, "Remote"),
     salary: getPreviewText(job.salary),
     url: job.url,
-    source: getPreviewSourceLabel(job.source),
+    source: sourceLabel,
     posted: job.posted || "",
   };
+}
+
+function getPreviewWorkModePriority(workMode = "") {
+  return { remote: 3, hybrid: 2, onsite: 1, other: 0 }[workMode] || 0;
+}
+
+function getPreviewLanePriority(lane = "") {
+  return {
+    apply_today: 4,
+    good_backup: 3,
+    verified_web: 2,
+    explore_older: 1,
+  }[lane] || 0;
+}
+
+function compareRemoteFirstPreviewJobs(a, b) {
+  const workModeDiff = getPreviewWorkModePriority(b.workMode) - getPreviewWorkModePriority(a.workMode);
+  if (workModeDiff !== 0) return workModeDiff;
+
+  const freshnessDiff = (b.freshnessRank || 0) - (a.freshnessRank || 0);
+  if (freshnessDiff !== 0) return freshnessDiff;
+
+  const aAge =
+    a.postedAgeDays === null || a.postedAgeDays === undefined
+      ? Number.POSITIVE_INFINITY
+      : a.postedAgeDays;
+  const bAge =
+    b.postedAgeDays === null || b.postedAgeDays === undefined
+      ? Number.POSITIVE_INFINITY
+      : b.postedAgeDays;
+  const ageDiff = aAge - bAge;
+  if (ageDiff !== 0) return ageDiff;
+
+  const laneDiff = getPreviewLanePriority(b.lane) - getPreviewLanePriority(a.lane);
+  if (laneDiff !== 0) return laneDiff;
+
+  return (b.score || 0) - (a.score || 0);
+}
+
+function getPreviewWorkMode(locationStatus = "") {
+  if (
+    [
+      "india_remote_verified",
+      "india_verified",
+      "global_india_eligible",
+      "no_restriction_remote",
+    ].includes(locationStatus)
+  ) {
+    return "remote";
+  }
+  if (locationStatus === "india_hybrid_verified") return "hybrid";
+  if (locationStatus === "india_onsite_verified") return "onsite";
+  return "other";
 }
 
 function scorePreviewJobs(jobs, user) {
@@ -585,32 +652,33 @@ function scorePreviewJobs(jobs, user) {
     goodBackupLimit: PREVIEW_GOOD_BACKUP_LIMIT,
     exploreOlderLimit: PREVIEW_EXPLORE_OLDER_LIMIT,
     verifiedWebLimit: PREVIEW_VERIFIED_WEB_LIMIT,
+    verifiedWebFreshnessWindow: "preview",
     maxPerCompany: 1,
     freshnessWindow: "preview",
   });
-  const applyToday = queue.applyToday.map((item) =>
-    buildPreviewQueueJob(item, user, "apply_today"),
-  );
-  const goodBackupLimit = Math.max(0, PREVIEW_TOTAL_JOB_LIMIT - applyToday.length);
-  const goodBackup = queue.goodBackup
-    .slice(0, goodBackupLimit)
-    .map((item) => buildPreviewQueueJob(item, user, "good_backup"));
-  const exploreOlderLimit = Math.min(
-    PREVIEW_EXPLORE_OLDER_LIMIT,
-    Math.max(0, PREVIEW_TOTAL_JOB_LIMIT - applyToday.length - goodBackup.length),
-  );
-  const exploreOlder = (queue.exploreOlder || [])
-    .slice(0, exploreOlderLimit)
-    .map((item) => buildPreviewQueueJob(item, user, "explore_older"));
-  const verifiedWeb = (queue.verifiedWeb || [])
-    .slice(
-      0,
-      Math.min(
-        PREVIEW_VERIFIED_WEB_LIMIT,
-        Math.max(0, PREVIEW_TOTAL_JOB_LIMIT - applyToday.length - goodBackup.length - exploreOlder.length),
-      ),
-    )
-    .map((item) => buildPreviewQueueJob(item, user, "verified_web"));
+  const shownJobs = [
+    ...queue.applyToday.map((item) => buildPreviewQueueJob(item, user, "apply_today")),
+    ...queue.goodBackup.map((item) => buildPreviewQueueJob(item, user, "good_backup")),
+    ...(queue.exploreOlder || []).map((item) =>
+      buildPreviewQueueJob(item, user, "explore_older"),
+    ),
+    ...(queue.verifiedWeb || []).map((item) =>
+      buildPreviewQueueJob(item, user, "verified_web"),
+    ),
+  ]
+    .sort(compareRemoteFirstPreviewJobs)
+    .slice(0, PREVIEW_TOTAL_JOB_LIMIT);
+  const applyToday = shownJobs.filter((job) => job.lane === "apply_today");
+  const goodBackup = shownJobs.filter((job) => job.lane === "good_backup");
+  const exploreOlder = shownJobs.filter((job) => job.lane === "explore_older");
+  const verifiedWeb = shownJobs.filter((job) => job.lane === "verified_web");
+  const sourceMix = shownJobs.reduce((counts, job) => {
+    const source = job.source || "Unknown";
+    counts[source] = (counts[source] || 0) + 1;
+    return counts;
+  }, {});
+  const eligiblePool = queue.totalQualified || 0;
+  const displayedMatched = shownJobs.length;
 
   return {
     totalScanned: queue.totalScanned,
@@ -618,15 +686,19 @@ function scorePreviewJobs(jobs, user) {
     totalExperienceHidden: queue.breakdown.level,
     breakdown: queue.breakdown,
     hiddenByCompany: queue.hiddenByCompany || {},
-    totalMatched: queue.totalQualified,
-    displayedMatched:
-      applyToday.length + goodBackup.length + exploreOlder.length + verifiedWeb.length,
+    totalMatched: eligiblePool,
+    eligiblePool,
+    displayedMatched,
+    hiddenAfterCap: Math.max(0, eligiblePool - displayedMatched),
+    sourceMix,
+    freshnessWindowDays: CONFIG.PREVIEW_GOOD_BACKUP_MAX_JOB_AGE_DAYS,
+    maxBackupWindowDays: CONFIG.PREVIEW_MAX_JOB_AGE_DAYS,
     applyToday,
     goodBackup,
     exploreOlder,
     verifiedWeb,
     agentReport: queue.report,
-    jobs: [...applyToday, ...goodBackup, ...exploreOlder, ...verifiedWeb],
+    jobs: shownJobs,
   };
 }
 
@@ -649,7 +721,7 @@ async function runLivePreviewScan(user) {
 }
 
 async function runVerifiedGrowthTopUp(user) {
-  const scannedJobs = await fetchVerifiedIndiaGrowthJobs([user]);
+  const scannedJobs = await fetchVerifiedIndiaGrowthJobs([user], { fastOnly: true });
   return saveToJobCache(scannedJobs);
 }
 
@@ -742,6 +814,11 @@ export default async function handler(req, res) {
     targetVisible: PREVIEW_TOTAL_JOB_LIMIT,
     needsMore: (result.displayedMatched || 0) < PREVIEW_TOTAL_JOB_LIMIT,
     resultMode: fastOnly ? "fast" : "filled",
+    message:
+      (result.displayedMatched || 0) > 0 &&
+      (result.displayedMatched || 0) < PREVIEW_TOTAL_JOB_LIMIT
+        ? `Showing ${result.displayedMatched} jobs from the last ${result.freshnessWindowDays || 7} days that cleared every gate. We never pad with filler.`
+        : result.message,
     ...result,
   });
 }

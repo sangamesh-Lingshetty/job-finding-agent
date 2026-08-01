@@ -114,6 +114,7 @@ function loadRepoAtsCandidates() {
     ...atsCandidatesFromBoards("recruitee", COMPANY_REGISTRY.RECRUITEE_BOARDS),
     ...atsCandidatesFromBoards("smartrecruiters", COMPANY_REGISTRY.SMARTRECRUITERS_BOARDS),
     ...atsCandidatesFromBoards("workday", COMPANY_REGISTRY.WORKDAY_BOARDS),
+    ...atsCandidatesFromBoards("rippling", COMPANY_REGISTRY.RIPPLING_BOARDS),
   ];
 }
 

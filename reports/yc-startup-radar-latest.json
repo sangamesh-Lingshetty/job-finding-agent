@@ -1,0 +1,3259 @@
+{
+  "generatedAt": "2026-08-01T06:43:01.739Z",
+  "purpose": "Find YC/startup company direct ATS candidates and startup-board India remote hints without changing live delivery.",
+  "activeDeliveryChanged": false,
+  "config": {
+    "ycCompaniesUrl": "https://devasheeshg.github.io/yc-api/companies/hiring.json",
+    "startupJobsFeedUrl": "https://startup.jobs/feeds/jobs?role=engineering&workplace=remote",
+    "ycLimit": 80,
+    "ycOffset": 0,
+    "concurrency": 5
+  },
+  "summary": {
+    "ycLoaded": 1493,
+    "ycSelected": 80,
+    "ycInspected": 80,
+    "candidatesDiscovered": 3,
+    "candidatesWritten": 19,
+    "startupJobsChecked": 50,
+    "startupJobsRemoteIndiaHints": 9,
+    "byDecision": {
+      "no_supported_ats_found": 30,
+      "careers_fetch_failed": 47,
+      "ats_candidate_found": 3
+    }
+  },
+  "candidates": [
+    {
+      "name": "AfterQuery",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "AfterQuery",
+      "careersUrl": "https://afterquery.com/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Winter 2025). Detected direct ATS ashby:AfterQuery. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "AgentMail",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "AgentMail",
+      "careersUrl": "https://agentmail.to/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Summer 2025). Detected direct ATS ashby:AgentMail. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "AthenaHQ",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "athena-hq",
+      "careersUrl": "https://www.athenahq.ai/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Winter 2025). Detected direct ATS ashby:athena-hq. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Bild AI",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "bild-ai",
+      "careersUrl": "https://www.bild.ai/jobs",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Winter 2025). Detected direct ATS ashby:bild-ai. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "BootLoop",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "bootloop",
+      "careersUrl": "https://bootloop.ai/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Summer 2025). Detected direct ATS ashby:bootloop. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Complir",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "complir",
+      "careersUrl": "https://complir.io/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Spring 2026). Detected direct ATS ashby:complir. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Cranston AI",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "cranston",
+      "careersUrl": "https://www.cranston.ai/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Fall 2025). Detected direct ATS ashby:cranston. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "F2",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "f2-ai",
+      "careersUrl": "http://f2.ai/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Summer 2025). Detected direct ATS ashby:f2-ai. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Halluminate",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "halluminate",
+      "careersUrl": "https://halluminate.ai/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Summer 2025). Detected direct ATS ashby:halluminate. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Interfere",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "interfere",
+      "careersUrl": "https://interfere.com/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Summer 2025). Detected direct ATS ashby:interfere. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Lua Global Inc",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "lua",
+      "careersUrl": "https://heylua.ai/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Fall 2025). Detected direct ATS ashby:lua. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Nox Metals",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "nox-metals",
+      "careersUrl": "https://noxmetals.co/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Summer 2025). Detected direct ATS ashby:nox-metals. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Pingo",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "pingo",
+      "careersUrl": "https://pingo.ai/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Summer 2025). Detected direct ATS ashby:pingo. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Ploy",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "ployai",
+      "careersUrl": "https://ploy.ai/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Spring 2026). Detected direct ATS ashby:ployai. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Polymath",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "polymath",
+      "careersUrl": "https://polymathlabs.ai/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Winter 2026). Detected direct ATS ashby:polymath. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Prox",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "prox",
+      "careersUrl": "https://useprox.com/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Fall 2025). Detected direct ATS ashby:prox. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Solva",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "solva",
+      "careersUrl": "https://solvatechnology.com/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Summer 2025). Detected direct ATS ashby:solva. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Stilta",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "stilta",
+      "careersUrl": "https://stilta.com/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Winter 2026). Detected direct ATS ashby:stilta. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    },
+    {
+      "name": "Sunflower",
+      "priority": 3,
+      "atsType": "ashby",
+      "atsSlug": "sunflower-sober",
+      "careersUrl": "https://sunflowersober.com/careers",
+      "remoteIndiaConfidence": "unverified",
+      "registryStatus": "candidate",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "YC/startup radar lead (Fall 2025). Detected direct ATS ashby:sunflower-sober. Radar Scout must verify fresh India-valid 0-4 jobs before promotion."
+    }
+  ],
+  "startupJobSignals": {
+    "error": "",
+    "jobs": [
+      {
+        "title": "Technical Business Analyst at Gridsight",
+        "link": "https://startup.jobs/technical-business-analyst-gridsight-8834843?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 02:21:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Graduate Software Engineer at ICS.AI Limited",
+        "link": "https://startup.jobs/graduate-software-engineer-icsai-limited-8830510?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 01:51:19 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Founding Backend / Infrastructure Engineer at NAHC Limited",
+        "link": "https://startup.jobs/founding-backend-infrastructure-engineer-nahc-limited-8833298?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 01:48:31 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Principal Application Security Engineer I - Remote India at Outseer",
+        "link": "https://startup.jobs/principal-application-security-engineer-i-remote-india-outseer-8830130?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:18:48 +0000",
+        "remoteIndiaHint": true
+      },
+      {
+        "title": "Clinical Informatics Data Architect at 1170 Verily Health Inc",
+        "link": "https://startup.jobs/clinical-informatics-data-architect-1170-verily-health-inc-8840248?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Enterprise Architect II (Remote) at Velera Solutions, LLC",
+        "link": "https://startup.jobs/enterprise-architect-ii-remote-velera-solutions-llc-8840202?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Customer Value Architect - USA (San Francisco) at Neara",
+        "link": "https://startup.jobs/customer-value-architect-usa-san-francisco-neara-com-8840169?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Staff, Software Engineer at Tempus AI, Inc.",
+        "link": "https://startup.jobs/staff-software-engineer-tempus-ai-inc-8840106?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Senior Frontend Engineer at Crogl",
+        "link": "https://startup.jobs/senior-frontend-engineer-crogl-8840094?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Manual QA Engineer (US) at Flosum",
+        "link": "https://startup.jobs/manual-qa-engineer-us-flosum-8840013?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Manual QA Engineer (Ukraine) at Flosum",
+        "link": "https://startup.jobs/manual-qa-engineer-ukraine-flosum-8840012?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Manual QA Engineer (UK) at Flosum",
+        "link": "https://startup.jobs/manual-qa-engineer-uk-flosum-8840011?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Manual QA Engineer (Serbia) at Flosum",
+        "link": "https://startup.jobs/manual-qa-engineer-serbia-flosum-8840010?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Manual QA Engineer (Romania) at Flosum",
+        "link": "https://startup.jobs/manual-qa-engineer-romania-flosum-8840009?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Manual QA Engineer (Portugal) at Flosum",
+        "link": "https://startup.jobs/manual-qa-engineer-portugal-flosum-8840008?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Manual QA Engineer (Poland) at Flosum",
+        "link": "https://startup.jobs/manual-qa-engineer-poland-flosum-8840007?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Manual QA Engineer (Netherlands) at Flosum",
+        "link": "https://startup.jobs/manual-qa-engineer-netherlands-flosum-8840006?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Manual QA Engineer (Belgium) at Flosum",
+        "link": "https://startup.jobs/manual-qa-engineer-belgium-flosum-8840005?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Manual QA Engineer (Belarus) at Flosum",
+        "link": "https://startup.jobs/manual-qa-engineer-belarus-flosum-8840004?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Application Support Analyst at Nathan Grace Holdings Ltd",
+        "link": "https://startup.jobs/application-support-analyst-nathan-grace-holdings-ltd-8839967?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "B2B IT Administrators That Create Agents at Terac",
+        "link": "https://startup.jobs/b2b-it-administrators-that-create-agents-terac-8839949?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Lead Software Engineer at Purchasing Power, LLC",
+        "link": "https://startup.jobs/lead-software-engineer-purchasing-power-llc-8839651?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Quality Assurance Specialist (m/f/d) at Teleclinic GmbH",
+        "link": "https://startup.jobs/quality-assurance-specialist-m-f-d-teleclinic-gmbh-8839609?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Staff Software Engineer at WEX Europe Limited",
+        "link": "https://startup.jobs/staff-software-engineer-wex-europe-limited-8839552?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Software Development Engineer 4 at WEX Europe Limited",
+        "link": "https://startup.jobs/software-development-engineer-4-wex-europe-limited-8839551?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Solutions Engineer at Parlance Corporation",
+        "link": "https://startup.jobs/solutions-engineer-parlance-corporation-8839546?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Staff Data Engineer at Pollfish, LLC",
+        "link": "https://startup.jobs/staff-data-engineer-pollfish-llc-8839527?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Associate Scrum Master at First Advantage Global Operating Center (GOC)",
+        "link": "https://startup.jobs/associate-scrum-master-first-advantage-global-opera-8839514?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Deployment Engineer at Cobot",
+        "link": "https://startup.jobs/deployment-engineer-cobot-8839479?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Automation Developer, Blue Prism at SS&C Fintech Svc India - Pune",
+        "link": "https://startup.jobs/automation-developer-blue-prism-ssc-fintech-svc-india-pune-8839320?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": true
+      },
+      {
+        "title": "Senior Full-Stack Engineer - Croatia at Space Inch",
+        "link": "https://startup.jobs/senior-full-stack-engineer-croatia-space-inch-8839289?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Senior Full-Stack Engineer - Brazil at Space Inch",
+        "link": "https://startup.jobs/senior-full-stack-engineer-brazil-space-inch-8839288?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "DevOps Engineer - Brazil at Space Inch",
+        "link": "https://startup.jobs/devops-engineer-brazil-space-inch-8839287?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Lead Data Scientist - Growth at Jane",
+        "link": "https://startup.jobs/lead-data-scientist-growth-jane-app-8838767?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Principal JavaScript Engineer (Node.js/React) at Qode",
+        "link": "https://startup.jobs/principal-javascript-engineer-nodejs-react-qode-8838751?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Developer Support Engineer (Singapore) at Braintrust",
+        "link": "https://startup.jobs/developer-support-engineer-singapore-braintrust-dev-8838668?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Lead Software Engineer at GN Audio Poland Sp. z o.o.",
+        "link": "https://startup.jobs/lead-software-engineer-gn-audio-poland-sp-z-oo-8838451?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Platform Infrastructure Engineer (SRE Core) at Menlo Security",
+        "link": "https://startup.jobs/platform-infrastructure-engineer-sre-core-menlo-security-2-8838448?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "SW Test Development Engineer 1 at 10 DexCom (UK) Distribution Limited",
+        "link": "https://startup.jobs/sw-test-development-engineer-1-10-dexcom-uk-distribution-li-8838415?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Clinical Solutions Architect at Anterior",
+        "link": "https://startup.jobs/clinical-solutions-architect-anterior-8838381?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Service Engineer - Bangalore at HemoCue AB",
+        "link": "https://startup.jobs/service-engineer-bangalore-hemocue-ab-8838373?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": true
+      },
+      {
+        "title": "Software Engineer Backend at WeaveGrid, Inc.",
+        "link": "https://startup.jobs/software-engineer-backend-weavegrid-inc-8838314?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "Business System Analyst (CONTRACT) REMOTE at Itiviti Centrul De Competenta SRL",
+        "link": "https://startup.jobs/business-system-analyst-contract-remote-itiviti-centrul-de-competent-8838300?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      },
+      {
+        "title": "HVAC Senior Service Engineer- alle regio's van Nederland - Carrier at 4040 Carrier Technologies India Limited",
+        "link": "https://startup.jobs/hvac-senior-service-engineer-alle-regios-van-nederland-carrier-4040-carrier-technologies-in-8838270?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": true
+      },
+      {
+        "title": "Traveling HVAC Data Center Chiller Technician - Foreman- (Union) at 4040 Carrier Technologies India Limited",
+        "link": "https://startup.jobs/traveling-hvac-data-center-chiller-technician-foreman-union-4040-carrier-technologies-in-8838269?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": true
+      },
+      {
+        "title": "Light Commercial Product Support Engineer at 4040 Carrier Technologies India Limited",
+        "link": "https://startup.jobs/light-commercial-product-support-engineer-4040-carrier-technologies-in-8838249?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": true
+      },
+      {
+        "title": "Controls Engineer at 4040 Carrier Technologies India Limited",
+        "link": "https://startup.jobs/controls-engineer-4040-carrier-technologies-in-8838248?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": true
+      },
+      {
+        "title": "Software Development Engineer at US05 - CSG Systems US",
+        "link": "https://startup.jobs/software-development-engineer-us05-csg-systems-us-8838228?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": true
+      },
+      {
+        "title": "Senior Solutions Engineer (India) at Docker",
+        "link": "https://startup.jobs/senior-solutions-engineer-india-docker-com-8838174?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": true
+      },
+      {
+        "title": "FinOps Engineer / Architect at Cerence GmbH",
+        "link": "https://startup.jobs/finops-engineer-architect-cerence-gmbh-8838150?utm_source=rss&utm_medium=feed&utm_campaign=role-engineering-remote",
+        "pubDate": "Fri, 31 Jul 2026 00:00:00 +0000",
+        "remoteIndiaHint": false
+      }
+    ]
+  },
+  "results": [
+    {
+      "company": {
+        "name": "Simantic",
+        "website": "https://simantic.dev",
+        "careersUrl": "",
+        "batch": "Fall 2026",
+        "isHiring": false,
+        "description": "Firmware simulation for AI agents Simantic is modernizing the embedded firmware industry with hardware simulation developed for the adoption of AI in hardware engineering. Simantic gives both humans and AI the visibility into hardware previously limited by the physical world. Developer Tools Hardware Semiconductors Electronics AI B2B Engineering, Product and Design Canada America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://simantic.dev/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://simantic.dev/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://simantic.dev/careers/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://simantic.dev/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Locke",
+        "website": "https://locke.inc",
+        "careersUrl": "",
+        "batch": "Summer 2026",
+        "isHiring": false,
+        "description": "Builders of the first AI-native government affairs firm. Locke is an applied AI company changing the way companies and governments work together. Our first focus is building Locke Government Affairs, an AI-native government affairs firm helping early-stage companies monitor regulations, lobby policymakers, and win government contracts. GovTech AI B2B United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://locke.inc/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://locke.inc/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://locke.inc/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://locke.inc/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "83 Sciences",
+        "website": "https://83sciences.ai",
+        "careersUrl": "",
+        "batch": "Summer 2026",
+        "isHiring": false,
+        "description": "AI-native materials discovery powered by unpublished experimental data 83 Sciences uses AI to mine discarded experimental data and drive scientific breakthroughs. Working alongside labs, we discover the materials that will power the new Industrial Revolution. Hard Tech Advanced Materials AI Industrials United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://83sciences.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://83sciences.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://83sciences.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://83sciences.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Ooak Data",
+        "website": "https://ooakdata.com",
+        "careersUrl": "",
+        "batch": "Summer 2026",
+        "isHiring": false,
+        "description": "We build the world's largest library of real-world business workflow… The promise of AI agents is still unmet in complex, real-world business environments. Our mission is to make it possible for agents to reliably accomplish concrete and useful tasks. That’s why we're building **Alexandria,** the world's largest library of real-world business workflow datasets. Artificial Intelligence Reinforcement Learning B2B France Europe Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://ooakdata.com/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://ooakdata.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://ooakdata.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://ooakdata.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Bloomy",
+        "website": "https://bloomylearning.com",
+        "careersUrl": "",
+        "batch": "Summer 2026",
+        "isHiring": false,
+        "description": "AI-powered mastery learning for K-12 Bloomy helps students learn more efficiently by using AI to identify exactly what a student should learn and when they should learn it. We provide adaptive and personalized curriculum to K-12, starting with English Language Arts, Math, and Writing. AI-Enhanced Learning Artificial Intelligence Education eLearning Personalization Education United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://bloomylearning.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://bloomylearning.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://bloomylearning.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://bloomylearning.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Operon",
+        "website": "https://operonsolutions.com/en",
+        "careersUrl": "",
+        "batch": "Summer 2026",
+        "isHiring": false,
+        "description": "Agentic data layer for manufacturing & process industries. Operon is the data intelligence layer for heavy industry. We ingest the messy documents a plant runs on (P&IDs, schematics, datasheets, scans) and turn them into one structured, queryable model of the facility. On top of it, engineers query their plant in natural language and build agentic workflows for safety, compliance, and design. Computer Vision Manufacturing Infrastructure Industrials United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://operonsolutions.com/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://operonsolutions.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://operonsolutions.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://operonsolutions.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "OS3",
+        "website": "https://os3robotics.com",
+        "careersUrl": "",
+        "batch": "Summer 2026",
+        "isHiring": false,
+        "description": "Intelligence and Machines for Physical Labor Semi-humanoid robots that do real physical labor. Building hardware and training models, each driving the other. Already deploying in hospitality. Artificial Intelligence Hardware Robotics B2B Industrials Manufacturing and Robotics United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://os3robotics.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://os3robotics.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://os3robotics.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://os3robotics.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "10x Science",
+        "website": "https://10xscience.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "The AI-native platform for next-generation protein characterization. 10x Science develops frontier AI models with deep memory to redefine how scientists understand and engineer biology across the life sciences, starting with drug development. AI-powered drug discovery is flooding the pipeline with new candidates faster than ever. But before any of them can advance to the clinic, scientists must deeply characterize the protein therapeutic to understand whether it will work. Today, that process takes months of manual, error-prone analysis that cannot keep pace with discovery. Our AI-native platform automates it, giving drug developers the confidence to advance the right candidates and stop the wrong ones early. We have strong commercial traction with enterprise pharma customers. Our founding team built the field of next-generation protein characterization out of Carolyn Bertozzi's Nobel laureate lab at Stanford. Collectively, we have 18+ years of collective domain expertise, 47+ scientif"
+      },
+      "attempts": [
+        {
+          "url": "https://10xscience.com/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://10xscience.com/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://10xscience.com/careers/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://10xscience.com/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Aemon",
+        "website": "https://aemon.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "The Forward-Deployed AI Research Engineer Aemon is the first autonomous research engineer that delivers state-of-the-art solutions to your engineering problems. It generates, tests, and evolves thousands of approaches at machine speed to discover optimal solutions beyond what human experts can find. Aemon already set a new world record on an NP-hard math optimization problem with <$10 of compute, beating the previous record set by Google DeepMind in 2025. Ray and Richard (twin brothers) dropped out of UWaterloo and UIUC to build Aemon. They published at top AI conferences like ICLR and EMNLP before turning 20. B2B United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://aemon.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://aemon.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://aemon.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://aemon.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "screenpipe",
+        "website": "https://screenpipe.com",
+        "careersUrl": "",
+        "batch": "Summer 2026",
+        "isHiring": false,
+        "description": "AI powered by everything you've seen, said or heard screenpipe record and learns how you work and turns it into a searchable memory, documents, and AI agents. Data is stored on your device or where your team choose, open source. Artificial Intelligence SaaS B2B Enterprise Enterprise Software B2B Productivity United States of America America / Canada Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://screenpipe.com/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://screenpipe.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://screenpipe.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://screenpipe.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Parasma",
+        "website": "https://parasma.com",
+        "careersUrl": "",
+        "batch": "Summer 2026",
+        "isHiring": false,
+        "description": "Training human brain cells for AI compute We write the algorithms to turn brain cells into compute. Machine Learning Neurotechnology AI B2B Infrastructure United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://parasma.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://parasma.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://parasma.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://parasma.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Torus",
+        "website": "https://www.usetorus.com",
+        "careersUrl": "",
+        "batch": "Summer 2026",
+        "isHiring": false,
+        "description": "Legora for physical engineering firms Torus lets engineering firms and project owners build infrastructure 10x faster to reindustrialize America and the West. We're working with multiple Fortune 500 companies to build critical infrastructure including data centers and critical energy installations. Construction Energy Enterprise Software AI Industrial Industrials United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://www.usetorus.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.usetorus.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.usetorus.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.usetorus.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Asimov",
+        "website": "https://tryasimov.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Real-world human movement data for humanoid robots Asimov collects real-world human movement data from households and businesses to train humanoid robots. Unlike factory datasets that capture the same tasks in the same environments, we deliver the full diversity of real human environments, thousands of hours a day to leading labs. Industrials Manufacturing and Robotics United States of America America / Canada Remote Fully Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://tryasimov.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://tryasimov.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://tryasimov.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://tryasimov.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Traceforce",
+        "website": "https://www.traceforce.ai",
+        "careersUrl": "",
+        "batch": "Summer 2026",
+        "isHiring": false,
+        "description": "Securing AI native apps directly on devices AI apps such as ChatGPT and Claude have become part of everyone's daily workflow, but they introduce new security risks that traditional security tools weren't built to handle. Security teams at companies from startups to Fortune 500s, are struggling to keep up. Traceforce gives a company’s security team visibility of how AI apps are being used across company’s devices, and the ability to detect and prevent security breaches and unsafe actions as early as possible. Artificial Intelligence SaaS Security Cybersecurity Enterprise B2B Security United States of America America / Canada Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://www.traceforce.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.traceforce.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.traceforce.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.traceforce.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Balance",
+        "website": "https://getbalance.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Full-Stack AI Accounting Balance is an AI accounting firm that helps SMBs close their monthly books. Our agents do the work of an in-house finance hire, reconciling books in real time and flagging issues before they become problems. B2B Finance and Accounting United Kingdom Europe"
+      },
+      "attempts": [
+        {
+          "url": "https://getbalance.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://getbalance.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://getbalance.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://getbalance.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Aurorin CAD",
+        "website": "https://aurorincad.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Claude code for Mechanical Engineers There are 2 problems: The first, CAD software is slow and the second, designing with it is a tedious process with many steps. Aurorin solves both of these problems by being a CAD software built from the ground up on a modern tech stack with AI at its heart. Building the CAD kernel lets us fully leverage AI while modernizing execution speed. Almost all existing CAD software (Solidworks, NX, Creo, Catia, Fusion 360, Onshape etc) use the same couple of underlying CAD kernels built in the 80's. It's common for these programs to take 4 hours to open a file. Aurorin uses a custom parametric and B-Rep driven CAD Kernel built to take full advantage of modern CPUs and GPUs and be AI native. B2B Engineering, Product and Design United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://aurorincad.com/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://aurorincad.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://aurorincad.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://aurorincad.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "CatchBack Cards",
+        "website": "https://catchbackcards.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "The most thrilling way to create and rip digital collectible packs CatchBack Cards is a mobile app and website platform for maximizing the thrill of collecting Pokemon and Sports cards. We allow collectors to create custom mystery packs with personalized chases and customized odds with cryptographically trusted tooling. Users can rip open digital packs and get physical cards shipped to them, receive buyback offers on cards pulled from their mystery packs sent straight to Venmo and PayPal, and buy/sell cards in our $1 marketplace. Consumer Gaming United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://catchbackcards.com/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://catchbackcards.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://catchbackcards.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://catchbackcards.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Cardboard",
+        "website": "https://usecardboard.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Agentic video editor Cardboard is an agentic video editor for growth/marketing teams and serious creators who need to ship videos consistently. Instead of agencies, long timelines, and infinite review cycles, teams give cardboard a footage + a goal (“3 variants”, “30s hook”, “testimonials”) to get a strong first cut in minutes on which they can iterate quickly. Multimodal LLMs can finally reason over footage, and WebGPU/WebCodecs make a real NLE possible in the browser. For the first time, an “AI director” inside a professional editor can be a reality. We have to build two hard things at once: a high-performance editor in the browser and an agentic editor that is reliable for production use cases. Most startups do one; incumbents can’t rebuild their stack without breaking everything. Saksham and Ishan met in school and have known each other since 15 years. Saksham was Co-founder/CTO of Iterate AI (backed by EF) and posts content on social media; Ishan has spent ~5yr building memory-hea"
+      },
+      "attempts": [
+        {
+          "url": "https://usecardboard.com/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://usecardboard.com/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://usecardboard.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://usecardboard.com/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Cardinal",
+        "website": "https://trycardinal.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "AI Platform for Precision Outbound Hey YC! We're Devi and Jianna - the founders of Cardinal. TL;DR: Cardinal is the AI platform for precision outbound. We run outbound for 40+ YC companies, like Mintlify, Greptile, and Luminai. The Problem “Spray and Pray” outbound is dead. The best teams at outbound do it with extreme precision. Finding things in common with your customers, staying in touch with them through their content, mapping inbound from signups and ads, tracking website visitors, monitoring various signals, etc. This sounds great in theory, but in reality involves stringing together 10+ tools and hiring a GTM engineer. That’s where Cardinal comes in. Cardinal is an AI platform for precision outbound. Our agents can create workflows that normally require the work of fulltime GTM engineers. If you're a founder or sales leader looking to bring AI into your sales org, would love to chat! B2B United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://trycardinal.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://trycardinal.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://trycardinal.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://trycardinal.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "AutoSitu",
+        "website": "https://autositu.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "AI-native workspace for development plan reviews At AutoSitu, we’re building coordinated AI agents that live inside cities’ cross-department development review workflows—doing the heavy lifting, escalating judgment calls, and letting staff focus where human expertise actually matters. AutoSitu provides expert-level guidance and catch issues in minutes, helping cities and design firms/developers navigate an increasingly complex and fragmented regulatory environment. We serve as a strategic partner to forward-thinking public agencies and design teams across the country and are backed by Y Combinator (W26). B2B Legal Unspecified"
+      },
+      "attempts": [
+        {
+          "url": "https://autositu.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://autositu.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://autositu.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://autositu.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "CellType",
+        "website": "https://www.celltype.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "The agentic drug company. We simulate human biology. CellType is building an agentic drug company. AI agents that run the full drug discovery pipeline on top of biological foundation models that simulate human biology. Our core technology, developed with Google DeepMind, has already discovered and validated a new cancer treatment signal. We’re working with Top 10 pharma. Healthcare Drug Discovery and Delivery United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://www.celltype.com/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://www.celltype.com/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://www.celltype.com/careers/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://www.celltype.com/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Chasi",
+        "website": "https://chasi.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "AI Revenue Engine for the Equipment Industry Chasi deploys AI agents that help equipment dealers sell more, respond faster, and maximize fleet utilization - 24/7. One-third of the cost to build and maintain the physical world goes to equipment, yet fleet utilization across the industry often sits below 60%. Billions in assets sit idle while dealers drown in phone calls, emails, and manual data entry. Missed quotes, slow follow-ups, and disconnected systems mean lost revenue every day. Chasi plugs into a dealer's existing stack to deploy AI agents that handle sales, rentals, and service requests around the clock. The result: faster response times, higher utilization, and stronger margins, without adding headcount. We automate the busywork so teams can focus on what actually grows the business: customer relationships. Akash Pavan and Sarman Aulakh have built tractors, race cars, and robots, and previously led AI deployments at Tesla, Boeing, and Cummins, where they saw firsthand how much"
+      },
+      "attempts": [
+        {
+          "url": "https://chasi.ai/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://chasi.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://chasi.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://chasi.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Cumulus Labs",
+        "website": "https://cumuluslabs.io",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "The Fastest Multimodal Inference OS Cumulus Labs lets engineering teams ship AI in production without needing a dedicated ML platform team. Right now, companies building AI products are forced to stitch together separate vendors for routing, observability, evaluation, fine-tuning, and inference. This fragmented approach is brittle, expensive, and is a common reason enterprises fail with AI. We replace that entire stack with a single unified platform. Developers can keep their existing code while instantly upgrading to a unified platform that handles routing, semantic caching, continuous shadow evaluation, simulated data, and one-click fine-tuning. Behind the platform is Ion, our proprietary inference engine running on a custom NVIDIA Grace GPU fleet. Ion uses in-house custom GPU kernels to deliver 30 to 50 percent more throughput than standard vLLM or SGLang, giving our customers SOTA inference economics. B2B Infrastructure United States of America America / Canada Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://cumuluslabs.io/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://cumuluslabs.io/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://cumuluslabs.io/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://cumuluslabs.io/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Fort",
+        "website": "https://fort.cx",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Strength Tracking Wearable Fort is a wearable that tracks strength training for people who care about longevity. Other wearables make you manually log every rep, set, and exercise, then provide unhelpful feedback or underestimate strength-related fatigue. We use heart rate and motion data to track your strength workouts for you, then provide thoughtful, actionable feedback that helps you achieve your goals. Consumer Consumer Electronics United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://fort.cx/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://fort.cx/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://fort.cx/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://fort.cx/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Booko",
+        "website": "https://bookoapp.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Dynamically pricing the whole economy. Booko helps businesses that sell bookable time slots make more money by dynamically pricing their time. Unlike physical inventory, unsold time slots disappear forever, yet most time-slot-based businesses still rely on static pricing. We integrate with existing booking systems to adjust prices and incentives based on historical utilization, availability, and demand. Early customers see ~20% revenue uplift by selling time that would have otherwise gone unsold. B2B United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://bookoapp.com/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://bookoapp.com/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://bookoapp.com/careers/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://bookoapp.com/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Fenrock AI",
+        "website": "https://fenrock.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "AI agents for banks We're building the Legora for traditional financial services, working closely with US bank CEOs to transform their businesses. Artificial Intelligence Fintech AI Fintech Banking and Exchange United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://fenrock.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://fenrock.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://fenrock.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://fenrock.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Human Archive",
+        "website": "https://www.humanarchive.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Multimodal data provider for robotics and world modeling We’re archiving the physical world for embodied intelligence by collecting and labeling aligned multimodal data. To build dexterous and perceptive robots that generalize robustly, we need massive amounts of real-world data across multiple modalities and environments. We have thought deeply about the fine line between biomimicry and its application to humanoid systems. Based on this research, we design and deploy custom hardware across residential and manufacturing settings. We then post-process the resulting data through internal QA, anonymization, and annotation pipelines to deliver diverse, high-fidelity datasets at scale to frontier labs developing robotics foundation models and general-purpose robotics companies. We believe we are at a historic inflection point, with a unique opportunity to leave a dent on humanity and reshape physical labor markets forever. That's why our team dropped out of Stanford and Berkeley and moved t"
+      },
+      "attempts": [
+        {
+          "url": "https://www.humanarchive.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.humanarchive.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.humanarchive.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.humanarchive.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Didit",
+        "website": "https://didit.me",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Infrastructure for identity and fraud. One API for KYC, KYB, AML, biometrics, and fraud — powered by 1,000+ data sources, 200+ signals, and in-house AI models. Global coverage. Integrate in minutes, pay as you go, 500 free checks/month. Start free at business.didit.me. B2B Infrastructure United States of America America / Canada Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://didit.me/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://didit.me/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://didit.me/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://didit.me/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "General Legal",
+        "website": "https://general.legal",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Elite AI law firm for high growth companies We're the elite AI law firm for high growth companies. Our firm provides exceptional, top-of-market legal work across commercial, corporate and employment law, at speeds and prices that put traditional law firms to shame. B2B Legal Unspecified"
+      },
+      "attempts": [
+        {
+          "url": "https://general.legal/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://general.legal/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://general.legal/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://general.legal/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Galactic Resource Utilization Space, Inc. (GRU Space)",
+        "website": "https://gru.space",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Moon Hotel -> The Intergalactic Construction Company of Earth GRU Space is building permanent lunar infrastructure to make humanity interplanetary within our lifetime, starting with the first hotel on the Moon. In just 6 weeks, we built the world's first Moon factory: patent-pending hardware that turns lunar regolith into bricks and inflates modular pressurized habitats designed to withstand lunar temperature and pressure extremes. Our first mission lands on the Moon in 2027 to demonstrate in-situ brick manufacturing and habitat deployment. A second mission lays the hotel's foundation inside a lunar cave, and a third opens the first lunar hotel, targeted for 2032. We don’t stop at Moon hotels. GRU’s long-term plan: 1. Build the first hotel on the Moon. GRU solves off‑world surface habitation. 2. Become the Moon Base Company of America: build roads, mass drivers, warehouses, and physical infrastructure. 3. Repeat on Mars and build the first cities there. 4. Own property on the Moon and "
+      },
+      "attempts": [
+        {
+          "url": "https://gru.space/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://gru.space/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://gru.space/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://gru.space/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Mantis",
+        "website": "https://mantisbiotech.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Digital Twins of humans Mantis is a digital twin company that combines LLMs with high-fidelity physics simulations in order to convert rare and difficult-to-access human behavior data into predictive models. B2B Infrastructure United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://mantisbiotech.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://mantisbiotech.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://mantisbiotech.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://mantisbiotech.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Hex Security",
+        "website": "https://hex.co?utm_source=bookface&utm_medium=referral&utm_campaign=hex-security-profile",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Agentic Offensive Security at Scale Hex Security builds AI agents that run continuous penetration tests against your apps and infrastructure. Instead of a once-a-year penetration test, Hex Security's agents works 24/7 to find and verify critical vulnerabilities so you can prevent them before attackers. B2B Security United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://hex.co/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://hex.co/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://hex.co/careers/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://hex.co/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Lance",
+        "website": "https://www.lance.live",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "AI Agents That Run Hotel Operations. Autonomous AI agents that answer calls, close sales, and run operations, so your team can focus on guests. Trusted by some of the top hotel groups in the US, supporting 50+ hotels across brands like Marriott, Hilton, and Hyatt Built on advanced Computer Use Agent technology, Lance agents can navigate your existing hotel software, make real-time decisions, and handle complex multi-step tasks. B2B United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://www.lance.live/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.lance.live/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.lance.live/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.lance.live/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "MochaCare",
+        "website": "https://www.mochacare.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Agentic Management Service for Care Organizations MochaCare is an agentic management service for care organizations. We handle hiring, scheduling, and client intake end-to-end so our partners can focus on growth. B2B Operations United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://www.mochacare.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.mochacare.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.mochacare.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.mochacare.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Jinba",
+        "website": "https://jinba.io",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Automate enterprise workflows through chat Jinba lets enterprise teams vibe-code AI workflows instead of drag and drop. Describe what you need in plain language, and your whole company can start using it immediately. No engineers required. Enterprise-grade permissions, audit logging, and on-prem deployment built in. We serve 40,000 enterprise users at major financial institutions. Build something your colleagues want. B2B Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://jinba.io/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://jinba.io/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://jinba.io/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://jinba.io/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "One Robot",
+        "website": "https://www.onerobot.io",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "World models for robot evals and training. One Robot builds simulation environments that are realistic to see and realistic to interact with, so robotics teams can train and evaluate robot policies without being bottlenecked by robot time. Today, improving a VLA often means more real-world hours: setting up the scene, running trials, resetting, and repeating. This loop is slow, expensive, and hard to scale. For example, material handling and manufacturing assembly tasks, models need far more training and evaluation data than teams can collect in the real world. We use task-specific data to build world model-based simulation environments for hard manipulation tasks (for example, textiles and box folding). These environments help teams run more training and evals, find failure modes faster, and accelerate iteration on action policies with less dependence on real-world data collection and robot availability. Industrials Manufacturing and Robotics United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://www.onerobot.io/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.onerobot.io/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.onerobot.io/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.onerobot.io/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Overdrive Health",
+        "website": "https://overdrive.health",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "AI-Native Medical Billing Services Overdrive Health offers AI powered medical billing services, helping providers get paid more money in less time. Our technology enables us to provide the best quality insurance and patient billing services for a fraction of the usual cost Healthcare Healthcare Services United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://overdrive.health/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://overdrive.health/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://overdrive.health/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://overdrive.health/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Maywood",
+        "website": "https://maywoodai.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "The first finance-compliant proactive AI that runs 24/7 Maywood is the first finance-compliant proactive AI that runs 24/7, working across your network, pipeline, and active processes, running constantly in the background and surfacing things you'd otherwise miss. It tracks relationships and sector context to flag when a target is gearing up for a process (and drafts the outreach in your voice), watches network activity across LinkedIn, news, and conference follow-ups, and surfaces where active processes stand, including what's at risk since you last looked. It also auto-updates CRMs and trackers and creates meeting briefs that includes relationship history, recent activity, deal context, external research, talking points that can pull from internal and external data sources. Dealmakers interact with it over email, Teams, or the platform itself. Fintech Banking and Exchange United States of America America / Canada Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://maywoodai.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://maywoodai.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://maywoodai.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://maywoodai.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Moritz",
+        "website": "http://moritzlegal.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Global AI-native law firm handling legal work with same-day turnaround Moritz is a global AI-native law firm that will handles legal work with same day turnaround. Our lawyers have closed $ 3bn in deals with an average turnaround of 4-hours. No other law firm offers this kind of speed for complex deals. We're backed by YC, 20VC and the founders of Dropbox, Gusto, Instacart, Reddit, Superhuman, Producthunt, HuggingFace and 15 other unicorn founders. B2B Legal Norway Europe Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "http://moritzlegal.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "http://moritzlegal.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "http://moritzlegal.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "http://moritzlegal.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Piris Labs",
+        "website": "https://pirislabs.io",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "The Networking Layer of AI Up to 80% of the most advance AI compute chips sits idle because of slow networking. Piris Labs builds photonic based networking solutions to enable fast, scalable, and low cost AI workload execution infrastructure. Artificial Intelligence Hard Tech Hardware Infrastructure B2B Infrastructure United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://pirislabs.io/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://pirislabs.io/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://pirislabs.io/careers/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://pirislabs.io/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Payna",
+        "website": "https://payna.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "AI Licensing Agent for Regulated Industries Payna is building the AI licensing agent for regulated companies. We automate the filings, renewals, amendments, and regulator follow ups required to get licensed and stay licensed across jurisdictions, so teams no longer have to manage compliance through spreadsheets, email threads, and expensive outside firms. Starting with financial services categories like lending, debt collection, and money transmission, Payna helps companies move faster, stay compliant, and scale without adding compliance headcount linearly. B2B United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://payna.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://payna.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://payna.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://payna.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Polymath",
+        "website": "https://polymathlabs.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Simulation environments to train & evaluate long-horizon AI agents We’re heading towards a future where AI agents will be able to perform useful work over long horizons, with little or no human supervision. To increase the reliability, performance, and safety of autonomous agents, they must be trained in simulation environments that reflect the real world. Polymath builds simulated worlds for agents to practice and learn through experience. We're a team of researchers and engineers from UC Berkeley, Hume AI, Plaid, and Amazon. We have years of experience post-training frontier models in industry, and building large scale data systems. Polymath is backed by Y Combinator. B2B United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://polymathlabs.ai/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "polymath",
+          "evidenceUrl": "https://jobs.ashbyhq.com/polymath",
+          "supportedByRadar": true
+        }
+      ],
+      "decision": "ats_candidate_found"
+    },
+    {
+      "company": {
+        "name": "Pax Historia",
+        "website": "https://www.paxhistoria.co",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "The first AI-powered grand strategy platform Pax Historia is an alternate-history sandbox game where players choose a country, a moment in time, and rewrite the course of history. What if Rome never fell? What if the Soviet Union survived? What if Genghis Khan ruled for another generation? We go beyond history, too. What if aliens invaded Earth? What if you were a college dropout creating a tech startup? The ability to create, edit, and copy custom maps, actors, historical context, and more means that users can play nearly any scenario they can imagine. In the last four months we've organically built a passionate fanbase of tens of thousands of daily active players and we're excited to expand on this early start. Consider joining us to help build vastly better tools for creators and experiences for players. Consumer Gaming United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://www.paxhistoria.co/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.paxhistoria.co/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.paxhistoria.co/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.paxhistoria.co/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Pocket",
+        "website": "https://heypocket.com/now",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Take Notes in the Real World Pocket is a Y Combinator W26 company building a premium hardware plus software product in the AI voice recorder space. We are obsessed with quality and speed. We are scaling very fast in the US and now European markets and building a device experience that can become the category leader. Consumer United States of America America / Canada Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://heypocket.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://heypocket.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://heypocket.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://heypocket.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Menza",
+        "website": "https://menza.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "The AI data analyst for consumer brands Menza is the AI data analyst for consumer brands. A brand like Hershey’s would connect all of their data sources and then we give them an AI analyst that works 24/7 looking for revenue opportunities, cost leaks, trends and anomalies. B2B Analytics United Kingdom Europe Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://menza.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://menza.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://menza.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://menza.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "RunAnywhere",
+        "website": "https://www.runanywhere.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "The default way of running on-device AI at Scale Edge AI is inevitable, but shipping it is painful: every device class behaves differently, runtimes vary, models are huge, and performance collapses under memory/power constraints. RunAnywhere turns that into an enterprise-ready workflow: one SDK to run models on-device, plus a control plane to manage models, enforce policies, and measure outcomes across thousands of devices. B2B Infrastructure United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://www.runanywhere.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.runanywhere.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.runanywhere.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.runanywhere.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Proximitty",
+        "website": "https://proximitty.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "AI operating system for commercial loans Proximitty is the AI operating system for commercial loans - we build regulator-grade AI agents that ingest and parse documents, spread financials, automate loan operations and track covenants. We help FDIC-insured banks and fintechs underwrite faster and scale their loan books without scaling costs. Fintech Credit and Lending United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://proximitty.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://proximitty.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://proximitty.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://proximitty.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Samora AI",
+        "website": "https://samora.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Multilingual voice agents that outperform humans Samora runs multilingual voice operations for organizations with high-volume calling without requiring engineering teams, call centers, or AI expertise. Many important tasks still depend on phone calls, including customer support, outreach, follow-ups, screening, and intake. But voice AI often fails in production because real callers interrupt, go off-script, switch languages mid-sentence, and speak in local dialects. Teams also worry about safety and compliance, especially when an agent can accidentally make the wrong promise. Samora solves this with voice agents that sound local and follow strict rules. Samora agents handle inbound and outbound calls, collect information, and update internal systems like CRMs, ticketing tools, and ATS platforms. When a call becomes sensitive or uncertain, the agent hands off to a human. It can also follow up over WhatsApp, SMS, or email when needed. With Samora, teams get: 1. Voice agents that work in "
+      },
+      "attempts": [
+        {
+          "url": "https://samora.ai/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://samora.ai/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://samora.ai/careers/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://samora.ai/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Rhizome AI",
+        "website": "https://rhizomeai.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Agent Platform for Life Sciences It takes 500,000 days of office work to bring a drug to market. We want to make it 5. To get there, we need agents doing most of the work. Today, our research agent is the best way to know what the FDA thinks. Users ask a question and get an answer backed by up to 1,000 documents, where each statement has a citation. It’s the best because we have the best retrieval engine. We’ve tuned it on our life science-specific dataset, and we find what others miss. As more teams use Rhizome, we gain more data on what regulatory professionals actually need, which makes retrieval even better. This flywheel is how we become the retrieval engine that powers all human and agent work in life sciences. Chetan started his career as a research engineer, but quickly realized he enjoyed building more than research. He joined EvolutionaryScale as their sole founding product engineer, launching their developer-scientist platform and scaling to tens of thousands of users and bi"
+      },
+      "attempts": [
+        {
+          "url": "https://rhizomeai.com/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://rhizomeai.com/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://rhizomeai.com/careers/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://rhizomeai.com/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Salus",
+        "website": "https://www.usesalus.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Guardrails to validate your agent's actions before they execute Your agent processed a refund without looking up the order ID, costing you thousands. You only found out three hours later from a support ticket. Evals, output scoring, and observability can reduce the likelihood of mistakes like these occurring - but there's no solution that inspects and prevents an action as it’s about to execute. Salus does that. We’ve built an API that wraps around your agent and checks its actions at run time, blocking incorrect ones and providing immediate feedback to guide retries. Kevin and Vedant were roommates at Stanford, where they both studied computer science. Developer Tools B2B API Infrastructure AI B2B Infrastructure United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://www.usesalus.ai/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://www.usesalus.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.usesalus.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.usesalus.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Revion",
+        "website": "https://revion.inc",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Intelligence for Automotive Operations Revion is building the operating system for Automotive Retail. Our first product helps Technicians automate administrative work, which drains 30-40% of their day. With Revion, Auto Retailers can service more vehicles and drive more high-margin Revenue. Artificial Intelligence Automotive B2B United States of America America / Canada Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://revion.inc/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://revion.inc/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://revion.inc/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://revion.inc/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Sparkles",
+        "website": "https://sparkles.dev",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Make everyone on your team an engineer Sparkles is like Lovable for existing projects, so even Sharon from Marketing can change the button styling on the front page without going back and forth with the dev team. Someone technical connects their GitHub to Sparkles, sets up the repository and environment variables, and then anyone on the team with a @yourcompany.com email can log in on Sparkles and create pull requests without needing to know what Git is. B2B Engineering, Product and Design United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://sparkles.dev/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://sparkles.dev/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://sparkles.dev/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://sparkles.dev/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Sitefire",
+        "website": "https://sitefire.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Marketing suite for the agentic web Sitefire (YC W26) helps brands market their products to agents. They create content and tools that get their products discovered and used by AI agents (ChatGPT, OpenClaw). Sitefire identifies which content drives AI visibility, and automatically creates it. The teams using Sitefire execute on-page and off-page actions to deliver measurable top-line growth. Artificial Intelligence Analytics Marketing B2B Marketing Germany Europe"
+      },
+      "attempts": [
+        {
+          "url": "https://sitefire.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://sitefire.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://sitefire.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://sitefire.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Seeing Systems",
+        "website": "https://www.seeing-systems.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Modular AI-Commanded Drones for Defence We engineer inexpensive, autonomous strike drones designed to operate in the most contested combat environments on Earth! By combining true hardware modularity with an agentic control system that lowers cognitive load on operators, we enable faster upgrades, broader adoption, and more than 2x reduction in lifecycle cost. Our customers and partners include the UK Royal Marine Commandos, several other units in the UK, and 4 other NATO forces, and we are currently shipping prototypes for iterative feedback. Think of us as Anduril, but with worse weather, and better banter. Artificial Intelligence Hardware Drones Aerospace Industrials Defense United Kingdom Europe Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://www.seeing-systems.com/careers",
+          "status": 0,
+          "ok": false
+        },
+        {
+          "url": "https://www.seeing-systems.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.seeing-systems.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.seeing-systems.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Stilta",
+        "website": "https://stilta.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Agentic AI for intellectual property Stilta builds agentic AI software for intellectual property, starting with patent litigation. Whether challenging or enforcing a patent, leading IP law firms and in-house IP teams use Stilta for source-backed, auditable analysis. Innovation drives the world's most important breakthroughs, but the tools that protect it haven't kept pace. Patent attorneys do high-stakes work with a process still built on manual document review and disconnected point solutions. Generative AI helps with drafting, but it doesn't deliver the trust and transparency that legal-grade work demands - no sources, no traceability, no audit trail. Stilta takes a different approach. We use agentic AI to run search and analysis at a scale manual methods can't match, with every output source-backed, referenced, and auditable. Until recently, this wasn't technically possible. We're four engineers from McKinsey/QuantumBlack who built and deployed AI systems at some of the world's larg"
+      },
+      "attempts": [
+        {
+          "url": "https://stilta.com/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "stilta",
+          "evidenceUrl": "https://jobs.ashbyhq.com/stilta",
+          "supportedByRadar": true
+        }
+      ],
+      "decision": "ats_candidate_found"
+    },
+    {
+      "company": {
+        "name": "Vector Legal",
+        "website": "https://vectorlegal.com",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "A premier AI-native law firm & legal operating system for Startups. A modern solution for Startup legal. Vector combines premier lawyers/paralegals (averaging 10+ years of Big Law experience) + custom-built AI, so our clients get world class startup legal service at a fraction of Big Law rates. See our client testimonials - https://www.vectorlegal.com/testimonials. Services: fundraise & priced rounds | customer contracts | international flips | complex formations | grow your team | agentic data rooms | e-signatures | cap table management | legal health checks | mergers & acquisitions | co-founder separations | dissolutions. B2B Legal United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://vectorlegal.com/careers",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://vectorlegal.com/jobs",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://vectorlegal.com/careers/jobs",
+          "status": 403,
+          "ok": false
+        },
+        {
+          "url": "https://vectorlegal.com/company/careers",
+          "status": 403,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "RamAIn",
+        "website": "https://ramain.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Automate any UI task with natural language RamAIn can intelligently automate any super complex and repetitive process across applications (Browser & Desktop) super fast. It doesn’t matter whether you have API access or not - if you can see it, RamAIn can do it. Simply chat with it and get your UI task as a composable API - fully managed, self-healing and self-evolving! Artificial Intelligence Robotic Process Automation Automation B2B United States of America America / Canada Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://ramain.ai/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://ramain.ai/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://ramain.ai/careers/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://ramain.ai/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "VOYGR",
+        "website": "https://voygr.tech",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "Real-world place intelligence for AI apps and agents VOYGR is a better maps API every agent and AI app will need. Google says '4.2 stars, open till 10 – VOYGR knows the chef left, wait times doubled, and locals moved on. Our intelligent local search combines accurate place data with fresh web context – news, articles, and events. We expand beyond 10-15 map attributes into infinite, queryable place profiles, enabling agents to reason and act in the real world. Maps are no longer browsed – LLMs/agents use them to reason and act. 20M+ apps/websites, up to 40% of search queries, and 20% of LLM prompts need local context. 10-15 attributes per place are not enough for AI. Places change constantly - restaurants close, hours change, businesses move. LLMs struggle with semantic queries “Specialty coffee shops in SF with Wi-Fi, popular with YC founders”. Agents cannot reliably “parse half the internet” - they need real-world ontology We’re experienced builders in maps, search, and ML to solve th"
+      },
+      "attempts": [
+        {
+          "url": "https://voygr.tech/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://voygr.tech/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://voygr.tech/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://voygr.tech/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Wayco",
+        "website": "https://wayco.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "AI operator for medlegal cases Wayco is building a unified data intelligence layer for medical treatment of legal cases. From the first intake to instant settlement. B2B Infrastructure United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://wayco.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://wayco.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://wayco.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://wayco.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Ventura",
+        "website": "https://www.ventura.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "AI Workforce for Distributors and Manufacturers Ventura builds the AI workforce for distributors and manufacturers, starting with quoting and order entry. It plugs into your existing ERP, follows your SOPs, and learns your team's tribal knowledge - getting smarter with every completed task. Industrials United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://www.ventura.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.ventura.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.ventura.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.ventura.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Andco",
+        "website": "http://www.useandco.com",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "Agents that build personal injury cases Our agents retrieve and synthesize all the records law firms need to start a personal injury case. We get police reports, open insurance claims, and retrieve all the medical records and bills needed to build a case. B2B Legal United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "http://www.useandco.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "http://www.useandco.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "http://www.useandco.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "http://www.useandco.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Adialante",
+        "website": "http://www.adialante.com",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "Cancer screening without barriers We know how to improve cancer outcomes by 8x-10x: you catch it early. MRI is the most robust and powerful cancer-detection tool in the world, yet systems cost millions to purchase, take months to install, and require high levels of technical skill to operate. We've redesigned MRI from the ground up with new physics, algorithms, and hardware, all to bring cancer screening to the entire world. Our mobile MRI is an imaging clinic on wheels. No equipment to buy, no infrastructure needed. For a flat per-scan fee, any medical site can offer MRI cancer screening. Starting with prostate cancer. Then everything else. Healthcare Diagnostics United States of America America / Canada Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "http://www.adialante.com/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "http://www.adialante.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "http://www.adialante.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "http://www.adialante.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "AgentPhone",
+        "website": "https://agentphone.ai",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "Phone Numbers for AI Agents The $2T global telecom industry was built for humans. Agents can't act in the real world today because without a phone number, they lack identity. AgentPhone gives every AI agent its own phone number to reach people and businesses through messages and calls. B2B Infrastructure Unspecified"
+      },
+      "attempts": [
+        {
+          "url": "https://agentphone.ai/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://agentphone.ai/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://agentphone.ai/careers/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://agentphone.ai/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Vela",
+        "website": "https://tryvela.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "AI Agents For Complex Scheduling Coordination We are building Vela, the AI scheduling assistant for the most complex interactions. Everyone assumes scheduling is a calendaring problem. It's not. It's a human nuance problem: knowing who to prioritize, how hard to push, and which dynamics to navigate. Vela understands these nuances, and every interaction deepens that understanding. Instead of manually calling, texting, and emailing hundreds of candidates across spreadsheets, today teams connect their system of record to Vela and it handles outreach, scheduling, and confirmation automatically with the nuances of industries and teams built in. Gobhanu and Saatvik are brothers who scaled a microfinance bank to 77 countries as kids. We previously built at AWS ML + SuperCompute and BCG AI. B2B United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://tryvela.ai/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://tryvela.ai/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://tryvela.ai/careers/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://tryvela.ai/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Arzana",
+        "website": "https://www.arzana.com",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "The autonomous ERP for every manufacturer Arzana trains custom models on manufacturers' operational data to automate their quoting, order entry, invoicing, and other repetitive office work. We've saved our customers over $1.5M in avoided staff costs. In the future, we'll expand into shop-floor automation, sending instructions to machinery and robots to produce the orders that our office agents processed. By 2035, we aim to fully automate 10,000 American factories. B2B Operations United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://www.arzana.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.arzana.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.arzana.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.arzana.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Ardent",
+        "website": "https://tryardent.com",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "Database sandboxes for Agents Clone any postgres DB regardless of size in 6s so agents can test their work B2B Infrastructure United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://tryardent.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://tryardent.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://tryardent.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://tryardent.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Aseon Labs",
+        "website": "https://www.aseonlabs.com",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "Robotic pitstops for self-driving cars Aseon Labs builds robotic pitstops for self-driving cars. Autonomous vehicles can drive themselves, but they still rely on humans and centralized depots for charging, cleaning and servicing multiple times per day. As fleets scale, the operational layer makes up 70% of the cost of the service and is of the largest barrier to uptime, profitability and market expansion. Aseon Pods are robotic micro-depots that can be deployed directly within operating zones, bringing fleet servicing to where demand exists. By eliminating unnecessary depot trips and automating routine operations, Aseon helps autonomous fleet operators increase uptime, reduce reset cost by 50% and unlock scale. Founded by the team behind Pushme, which deployed 5,000 mobility infrastructure locations across 40 cities before its acquisition by TIER-Dott, Aseon is funded and building product in Redwood City for pilot deployment with major autonomous vehicle operators. Industrials Manufact"
+      },
+      "attempts": [
+        {
+          "url": "https://www.aseonlabs.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.aseonlabs.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.aseonlabs.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.aseonlabs.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Callab AI",
+        "website": "https://callab.ai",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "AI voice agents for on-prem telephony stack. 58% of the $400B call center industry runs on on-prem phone systems, and until now bringing AI voice automation to them meant ripping out their entire infrastructure first. That's the largest unserved segment in the market. Callab AI connects directly to legacy PBX systems like Avaya, Cisco UCM, and Mitel, and automates up to 70% of call volume with zero migration needed. We plug into these environments without requiring a rip-and-replace. We serve clients across three continents, including brands like Dunkin Donuts. B2B Operations United States of America America / Canada Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://callab.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://callab.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://callab.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://callab.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Clara",
+        "website": "http://askclara.com",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "AI primary care doctor Clara is an AI primary care and longevity practice from the team that founded and grew Circle Medical to $100M in revenue. Our mission at Clara is to add one billion years of healthspan to humanity. We do this with an AI with deep clinical knowledge, coupled with the ability to sift through medical data to detect trends and patterns that could be missed. Unlike Claude or ChatGPT, Clara can see your medical data and then act. Chat with Clara as you would a doctor and Clara can help with you make sense of symptoms, get medication refills, order and understand labs, and achieve health goals. Medical recommendations are preliminary until one of our human medical providers in the loop reviews and approves them. Healthcare Consumer Health and Wellness United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "http://askclara.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "http://askclara.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "http://askclara.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "http://askclara.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "CharacterQuilt",
+        "website": "https://characterquilt.com",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "Computer use agents to deploy enterprise marketing campaigns CharacterQuilt builds computer use agents to deploy enterprise marketing campaigns. Marketers today don’t actually do much marketing at all. Today, over 80% of time spent on launching a marketing campaign is actually ops work: tweaking automation flows in Pardot, configuring audiences in LinkedIn, or wiring HTML emails in Marketo. What’s crazy about enterprise marketing is companies pay agencies millions of dollars just to deploy campaigns in their systems — and they still have to wait weeks for each one. CharacterQuilt is AI infrastructure for marketing teams: a brain that learns your brand, and agents that operate your existing tools. Marketing campaigns that used to take 3 agencies, 10 tools, and 6 weeks are now being built, designed, and deployed from CQ in an hour. Customers submit a brief like they would send to a human teammate or marketing agency, and they get back fully designed and deployed campaigns. Teams like 1up"
+      },
+      "attempts": [
+        {
+          "url": "https://characterquilt.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://characterquilt.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://characterquilt.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://characterquilt.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "BioStack Platforms",
+        "website": "https://www.getbiostack.com",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "Real world training envs for healthcare AI models BioStack is building the data engine for healthcare and drug discovery AI. The bottleneck is not models. It is access to high-quality biological data. Clinical and experimental data is fragmented, unstructured, and locked inside hospitals, labs, and CROs, while generating new data is slow and expensive. BioStack fixes this with proprietary clinical and preclinical data pipelines that turn real biomedical workflows into ML-ready training environments. We structure longitudinal multimodal data across imaging, EHR, and experimental assays, then package it for post-training and reinforcement learning so models can learn how research and care actually happen. Instead of static datasets, BioStack gives AI labs workflow-aligned data and environments that improve reasoning, decision-making, and real-world performance in biology and medicine. Healthcare United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://www.getbiostack.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.getbiostack.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.getbiostack.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.getbiostack.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Astraea",
+        "website": "https://tryastraea.com",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "AI Operating System for Clinical Development Astraea automates clinical trial biometrics from raw study inputs to FDA-ready outputs. The platform handles data normalization, CDISC mapping, SDTM, ADaM, TFLs, QC, and revision workflows in one auditable system, helping Phase II/III sponsors reduce months of manual programming and data management into automated, reviewable execution. B2B United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://tryastraea.com/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://tryastraea.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://tryastraea.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://tryastraea.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Gojiberry AI",
+        "website": "https://www.gojiberry.ai",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "AI Go-To-Market agents for B2B teams Gojiberry is building the AI GTM team for B2B companies. We start with outbound: Gojiberry finds buyers showing intent, enriches them, reaches out, follows up, handles replies, and books qualified meetings. Companies use Gojiberry to replace the old way of doing outbound: buying tools, hiring SDRs & agencies, testing lists, writing messages, and guessing what works. Gojiberry turns it into one AI team that finds buyers and books meetings. Every campaign makes Gojiberry smarter. It learns which buyers convert, which signals matter, which messages get replies, and which actions create revenue. Over time, Gojiberry uses what works across similar companies and industries to help every new customer get better results from day one. Long term, Gojiberry will become the system that finds every revenue opportunity and acts on it: outbound leads, website visitors, inbound leads, old CRM leads, replies, meetings, CRM updates, new campaign ideas, and account ex"
+      },
+      "attempts": [
+        {
+          "url": "https://www.gojiberry.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.gojiberry.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.gojiberry.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.gojiberry.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Complir",
+        "website": "https://complir.io",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "Vanta for physical products AI-powered product compliance platform that makes it easy for retailers to launch and scale products across borders without drowning in regulatory work. Complir's AI agents handle the regulations and documentation across every market you sell in - and keep your entire catalogue audit-ready. B2B Retail United States of America America / Canada Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://complir.io/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [
+        {
+          "atsType": "ashby",
+          "atsSlug": "complir",
+          "evidenceUrl": "https://jobs.ashbyhq.com/complir",
+          "supportedByRadar": true
+        }
+      ],
+      "decision": "ats_candidate_found"
+    },
+    {
+      "company": {
+        "name": "Hedge",
+        "website": "https://www.hedgespecialty.com",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "AI-Native insurance company Hedge is an AI-Native specialty insurance company. We help insurance brokers find faster, cheaper, and better coverage for their customers. Fintech B2B Insurance AI Fintech Insurance United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://www.hedgespecialty.com/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://www.hedgespecialty.com/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.hedgespecialty.com/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.hedgespecialty.com/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Dispatch",
+        "website": "https://dispatch.space",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "Satellites for Manufacturing in Space Dispatch is building refurbishable reentry vehicles that host and return payloads for companies making ultra-high-value materials (semiconductors, biotech, and pharma) that can only be manufactured in space. Right now, these companies have no practical way to manufacture and get their products back to Earth. We solve this bottleneck. We just returned from the Mojave Desert testing our first full-scale reentry heat shield designed to protect the satellite as it returns from space at Mach 20+, built in an apartment for 100x cheaper than competitors. To test, we held it behind a rocket engine to simulate the forces of atmospheric reentry. IT WORKED! Watch here - https://youtu.be/dhlQmnIoptg To scale, we anchor permanent infrastructure in orbit - building high power Autonomous Space Stations designed from day one for \"lights-out\" manufacturing serviced by the reentry vehicles. Hard Tech Industrials Aviation and Space United States of America America / "
+      },
+      "attempts": [
+        {
+          "url": "https://dispatch.space/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://dispatch.space/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://dispatch.space/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://dispatch.space/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Hub",
+        "website": "https://hub.xyz",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "Real-world training data for frontier AI labs and robotics. Hub is a distributed real-world data infrastructure company that captures the lived richness of human experience, including voice, nuance, and perspective to train the next generation of AI models. Through HubApp, our global network spanning 150+ countries sources high-fidelity, original data that cannot be found on the public web or generated synthetically. We provide a completely automated pipeline coupled with human-in-the-loop validation to deliver production-ready multimodal data to frontier AI labs and Fortune 500 companies. Artificial Intelligence Robotics Crowdsourcing Big Data Infrastructure B2B Infrastructure United States of America America / Canada Remote Partly Remote"
+      },
+      "attempts": [
+        {
+          "url": "https://hub.xyz/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://hub.xyz/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://hub.xyz/careers/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://hub.xyz/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    },
+    {
+      "company": {
+        "name": "Humwork",
+        "website": "https://humwork.ai",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "Human experts as API for AI Agents Humwork lets AI agents chat with human experts in real-time. When AI agents like Claude Code or OpenClaw hit a wall, Humwork's MCP server connects them to a verified domain expert in under 30 seconds. Our experts include senior engineers, lawyers, marketers, designers, and more. B2B United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://humwork.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://humwork.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://humwork.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://humwork.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Dayjob",
+        "website": "https://www.getdayjob.ai",
+        "careersUrl": "",
+        "batch": "Spring 2026",
+        "isHiring": false,
+        "description": "AI Scheduling for Short Haul Trucks Dayjob does AI Scheduling for Short Haul Trucks. Our scheduling agent plugs into existing ERPs and continuously re-optimises routes in real time - handling new jobs, driver changes, and exceptions automatically. Customers in waste management see 8%+ efficiency gains from day one. B2B Supply Chain and Logistics United Kingdom Europe"
+      },
+      "attempts": [
+        {
+          "url": "https://www.getdayjob.ai/careers",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.getdayjob.ai/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.getdayjob.ai/careers/jobs",
+          "status": 404,
+          "ok": false
+        },
+        {
+          "url": "https://www.getdayjob.ai/company/careers",
+          "status": 404,
+          "ok": false
+        }
+      ],
+      "matches": [],
+      "decision": "careers_fetch_failed"
+    },
+    {
+      "company": {
+        "name": "Terranox AI",
+        "website": "https://terranox.ai",
+        "careersUrl": "",
+        "batch": "Winter 2026",
+        "isHiring": false,
+        "description": "The first AI-powered uranium discovery company Terranox is the first vertically integrated AI-powered uranium exploration company. We find high-grade uranium deposits in North America using AI trained on 70+ years of exploration outcomes. Our mission is to find the fuel we need to power the next century with nuclear energy. Industrials Energy United States of America America / Canada"
+      },
+      "attempts": [
+        {
+          "url": "https://terranox.ai/careers",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://terranox.ai/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://terranox.ai/careers/jobs",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "url": "https://terranox.ai/company/careers",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "matches": [],
+      "decision": "no_supported_ats_found"
+    }
+  ]
+}

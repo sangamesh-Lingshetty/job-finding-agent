@@ -1,0 +1,106 @@
+[
+  {
+    "name": "Coinbase",
+    "priority": 1,
+    "atsType": "greenhouse",
+    "atsSlug": "coinbase",
+    "careersUrl": "https://www.coinbase.com/careers/positions",
+    "discoveryEvidence": "Official Greenhouse job evidence found for Software Engineer, Emerging Talent, Remote - India."
+  },
+  {
+    "name": "Sardine",
+    "priority": 1,
+    "atsType": "ashby",
+    "atsSlug": "sardine",
+    "careersUrl": "https://www.sardine.ai/careers",
+    "discoveryEvidence": "Official Ashby job evidence found for Software Backend Engineer, India, remote."
+  },
+  {
+    "name": "BJAK",
+    "priority": 1,
+    "atsType": "ashby",
+    "atsSlug": "bjakcareer",
+    "careersUrl": "https://bjak.com/careers/",
+    "discoveryEvidence": "Official Ashby job evidence found for Backend Software Engineer - AI Finance Agent, India, remote."
+  },
+  {
+    "name": "Reacher",
+    "priority": 1,
+    "atsType": "ashby",
+    "atsSlug": "reacher",
+    "careersUrl": "https://www.reacher.co/careers",
+    "discoveryEvidence": "Official Ashby job evidence found for Backend Software Engineer - India, remote."
+  },
+  {
+    "name": "FurtherAI",
+    "priority": 1,
+    "atsType": "ashby",
+    "atsSlug": "furtherai",
+    "careersUrl": "https://www.furtherai.com/careers",
+    "discoveryEvidence": "Official Ashby job evidence found for Software Engineer - Backend/Fullstack [India], remote."
+  },
+  {
+    "name": "Outmarket AI",
+    "priority": 1,
+    "atsType": "ashby",
+    "atsSlug": "outmarket",
+    "careersUrl": "https://outmarket.ai/careers",
+    "discoveryEvidence": "Official Ashby job evidence found for Software Engineer, Remote US / Remote India, with 1-3 years of software engineering experience."
+  },
+  {
+    "name": "Emergence Software",
+    "priority": 1,
+    "atsType": "ashby",
+    "atsSlug": "emergence",
+    "careersUrl": "https://jobs.ashbyhq.com/emergence",
+    "discoveryEvidence": "Official Ashby job evidence found for SDE I, India, remote. Radar Scout must verify current freshness and 0-4 proof before live promotion."
+  },
+  {
+    "name": "Hopper",
+    "priority": 1,
+    "atsType": "ashby",
+    "atsSlug": "hopper",
+    "careersUrl": "https://jobs.ashbyhq.com/hopper",
+    "discoveryEvidence": "Official Ashby job evidence found for Fullstack Software Engineer, India - Remote. Radar Scout must verify current freshness and level fit before live promotion."
+  },
+  {
+    "name": "ElevenLabs",
+    "priority": 1,
+    "atsType": "ashby",
+    "atsSlug": "elevenlabs",
+    "careersUrl": "https://jobs.ashbyhq.com/elevenlabs",
+    "discoveryEvidence": "Official Ashby job evidence found for Forward Deployed Engineer - Software Engineer - India, remote. Radar Scout must verify current freshness and profile fit before live promotion."
+  },
+  {
+    "name": "RevenueBase",
+    "priority": 1,
+    "atsType": "ashby",
+    "atsSlug": "revenuebase-inc",
+    "careersUrl": "https://jobs.ashbyhq.com/revenuebase-inc",
+    "discoveryEvidence": "Official Ashby job evidence found for Full Stack Developer (Backend), New Delhi, remote. Radar Scout must verify current freshness and level fit before live promotion."
+  },
+  {
+    "name": "UiPath",
+    "priority": 2,
+    "atsType": "ashby",
+    "atsSlug": "uipath",
+    "careersUrl": "https://jobs.ashbyhq.com/uipath",
+    "discoveryEvidence": "Official Ashby job evidence found for Software Engineer 2 (India), Bangalore Engineering. Radar Scout must verify current freshness, India fit, and 0-4/senior lane fit before live promotion."
+  },
+  {
+    "name": "Smartsheet",
+    "priority": 2,
+    "atsType": "greenhouse",
+    "atsSlug": "smartsheet",
+    "careersUrl": "https://job-boards.greenhouse.io/smartsheet",
+    "discoveryEvidence": "Official Greenhouse board evidence found for India engineering roles including Software Engineer / Software Engineer I / II in Bangalore history. Radar Scout must verify current jobs before live promotion."
+  },
+  {
+    "name": "SurveyMonkey",
+    "priority": 2,
+    "atsType": "greenhouse",
+    "atsSlug": "surveymonkey",
+    "careersUrl": "https://job-boards.greenhouse.io/surveymonkey",
+    "discoveryEvidence": "Official Greenhouse board evidence found for Bengaluru engineering roles. Radar Scout must verify current freshness and profile fit before live promotion."
+  }
+]

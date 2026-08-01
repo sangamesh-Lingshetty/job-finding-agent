@@ -190,3 +190,17 @@ Scaler | https://www.scaler.com/careers | phase8-india-edtech-product
 PhysicsWallah | https://www.pw.live/careers | phase8-india-edtech-product
 Vedantu | https://www.vedantu.com/careers | phase8-india-edtech-product
 Unacademy | https://unacademy.com/careers | phase8-india-edtech-product
+
+# Phase 9 GCC backbone candidates: untrusted until ATS + India + junior proof passes.
+Walmart Global Tech | https://www.walmartglobaltech.com/content/walmart-global-tech/en_us/careers.html | phase9-gcc-backbone
+Goldman Sachs | https://www.goldmansachs.com/careers | phase9-gcc-backbone
+JPMorgan Chase | https://careers.jpmorgan.com/global/en/home | phase9-gcc-backbone
+Cisco | https://jobs.cisco.com/ | phase9-gcc-backbone
+SAP | https://jobs.sap.com/ | phase9-gcc-backbone
+Adobe | https://careers.adobe.com/us/en | phase9-gcc-backbone
+Micron | https://www.micron.com/about/careers | phase9-gcc-backbone
+NXP Semiconductors | https://www.nxp.com/company/about-nxp/careers:CAREERS | phase9-gcc-backbone
+Qualcomm | https://www.qualcomm.com/company/careers | phase9-gcc-backbone
+Microsoft India | https://jobs.careers.microsoft.com/global/en/search?lc=India | phase9-gcc-backbone
+Amazon India | https://www.amazon.jobs/en/locations/india | phase9-gcc-backbone
+Google India | https://www.google.com/about/careers/applications/jobs/results/?location=India | phase9-gcc-backbone

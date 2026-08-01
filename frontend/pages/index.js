@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Head from "next/head";
 import { PUBLIC_LAUNCH_ROLE_OPTIONS } from "../lib/roleOptions";
 
-const EXPERIENCE_OPTIONS = ["0-4 years", "4+ years", "Any experience"];
+const EXPERIENCE_OPTIONS = ["0-4 years", "4+ years", "Senior / Manager", "Any experience"];
 
 const initialForm = {
   name: "",
@@ -21,6 +21,7 @@ const DEFAULT_PREVIEW_FORM = {
 };
 
 const EMPTY_PREVIEW_LANES = {
+  topMatches: [],
   applyToday: [],
   goodBackup: [],
   exploreOlder: [],
@@ -30,17 +31,17 @@ const EMPTY_PREVIEW_LANES = {
 const PREVIEW_LOADING_STEPS = [
   "Fetching direct company jobs",
   "Checking India and remote eligibility",
-  "Removing stale and senior roles",
+  "Filtering by selected experience",
   "Ranking the strongest matches",
   "Still working through fresh roles",
-  "Checking backup sources if needed",
+  "Checking verified startup sources",
   "Preparing your preview jobs",
 ];
 const MIN_PREVIEW_LOADING_MS = 1200;
 const PREVIEW_VISIBLE_TARGET = 10;
 const PREVIEW_FILL_MESSAGES = [
   "Finding more verified matches",
-  "Checking backup sources",
+  "Checking verified startup sources",
   "Preparing more preview jobs",
 ];
 
@@ -88,6 +89,8 @@ function normalizePreviewJob(job = {}) {
     score: Number.isFinite(score) ? score : 0,
     tier: getPreviewTextValue(job.tier),
     freshnessLabel: getPreviewTextValue(job.freshnessLabel),
+    source: getPreviewTextValue(job.source),
+    workMode: getPreviewTextValue(job.workMode),
     badges,
     company: getPreviewTextValue(job.company, "Company not listed"),
     title: getPreviewTextValue(job.title, "Untitled role"),
@@ -122,7 +125,7 @@ const problemRows = [
   ["200+ applicants in first hour", "Direct from company ATS"],
   ["Stale reposts from weeks ago", "Freshness verified daily"],
   ["US-only jobs hiding as remote", "India eligibility confirmed"],
-  ["No India eligibility check", "Only 10 strongest delivered"],
+  ["No India eligibility check", "Up to 10 fresh 7-day matches, never filler"],
 ];
 
 const steps = [
@@ -138,14 +141,14 @@ const steps = [
   },
   {
     number: "03",
-    title: "Get 10 strong jobs on Telegram",
-    body: "Fresh, India-valid, direct ATS links only.",
+    title: "Get up to 10 strong jobs on Telegram",
+    body: "Fresh, India-valid jobs from direct ATS and verified startup sources. Never filler.",
   },
 ];
 
 const freePlanFeatures = [
   "Fresh daily jobs with the top 3 matched first",
-  "Preview the top 10 verified jobs",
+  "Preview up to 10 strong 7-day jobs, never filler",
   "Delivery through Telegram",
   "A useful shortlist every 24 hours",
 ];
@@ -184,9 +187,9 @@ export default function Home() {
   const [copyStatus, setCopyStatus] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [pricingVote, setPricingVote] = useState("");
-  const [pricingVoteStatus, setPricingVoteStatus] = useState("");
-  const [pricingVoteLoading, setPricingVoteLoading] = useState(false);
+  const [proWaitlistEmail, setProWaitlistEmail] = useState("");
+  const [proWaitlistStatus, setProWaitlistStatus] = useState("");
+  const [proWaitlistLoading, setProWaitlistLoading] = useState(false);
 
   useEffect(() => {
     if (!signupToken || activationStatus === "active") return undefined;
@@ -266,13 +269,15 @@ export default function Home() {
   }
 
   function applyPreviewData(data) {
+    const topMatches = normalizePreviewLane(data.jobs);
     const lanes = {
+      topMatches,
       applyToday: normalizePreviewLane(data.applyToday),
       goodBackup: normalizePreviewLane(data.goodBackup),
       exploreOlder: normalizePreviewLane(data.exploreOlder),
       verifiedWeb: normalizePreviewLane(data.verifiedWeb),
     };
-    const fallbackJobs = normalizePreviewLane(data.jobs);
+    const fallbackJobs = topMatches;
     if (
       fallbackJobs.length &&
       !lanes.applyToday.length &&
@@ -283,18 +288,22 @@ export default function Home() {
       lanes.goodBackup = fallbackJobs;
     }
     const visibleCount =
-      lanes.applyToday.length +
-      lanes.goodBackup.length +
-      lanes.exploreOlder.length +
-      lanes.verifiedWeb.length;
+      lanes.topMatches.length ||
+      (lanes.applyToday.length +
+        lanes.goodBackup.length +
+        lanes.exploreOlder.length +
+        lanes.verifiedWeb.length);
 
     setPreviewLanes(lanes);
     setPreviewStats({
       visibleCount,
       scanned: Number(data.totalScanned) || 0,
       matched: Number(data.totalMatched) || 0,
+      eligiblePool: Number(data.eligiblePool || data.totalMatched) || 0,
+      hiddenAfterCap: Number(data.hiddenAfterCap) || 0,
       rejected: Number(data.totalRejected) || 0,
       targetVisible: Number(data.targetVisible) || PREVIEW_VISIBLE_TARGET,
+      sourceMix: data.sourceMix || {},
     });
     setPreviewNotice(getPreviewTextValue(data.message));
     setPreviewDone(true);
@@ -418,27 +427,32 @@ export default function Home() {
     }
   }
 
-  async function submitPricingVote(vote) {
-    if (pricingVoteLoading) return;
+  async function submitProWaitlist(event) {
+    event.preventDefault();
+    if (proWaitlistLoading) return;
 
-    setPricingVote(vote);
-    setPricingVoteStatus("");
-    setPricingVoteLoading(true);
+    const email = proWaitlistEmail.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setProWaitlistStatus("Enter a valid email.");
+      return;
+    }
+
+    setProWaitlistStatus("");
+    setProWaitlistLoading(true);
 
     try {
-      const useful = vote === "yes";
       const response = await fetch("/api/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          rating: useful ? 4 : 1,
-          message: useful ? "pricing_useful_yes" : "pricing_useful_no",
+          rating: 4,
+          message: "pro_waitlist_signup",
           context: {
-            type: "pricing_usefulness_vote",
-            useful,
+            type: "pro_waitlist_signup",
             section: "pricing",
             page: "landing",
-            plan: "free_and_pro",
+            plan: "pro",
+            email,
           },
         }),
       });
@@ -448,17 +462,19 @@ export default function Home() {
         throw new Error(data.error || "Could not save feedback.");
       }
 
-      setPricingVoteStatus("Thanks. Saved.");
+      setProWaitlistEmail("");
+      setProWaitlistStatus("You are on the waitlist.");
     } catch (err) {
-      setPricingVoteStatus(err.message || "Could not save feedback.");
+      setProWaitlistStatus(err.message || "Could not save waitlist.");
     } finally {
-      setPricingVoteLoading(false);
+      setProWaitlistLoading(false);
     }
   }
 
   function renderPreviewJob(job, index) {
     const safeJob = normalizePreviewJob(job);
     const tags = [
+      safeJob.source,
       safeJob.tier,
       safeJob.freshnessLabel,
       ...safeJob.badges,
@@ -476,7 +492,7 @@ export default function Home() {
           <span>{safeJob.location}</span>
         </div>
         <div className="preview-tags">
-          {tags.slice(0, 3).map((tag, tagIndex) => (
+          {[safeJob.workMode, ...tags].filter(Boolean).slice(0, 3).map((tag, tagIndex) => (
             <span key={`${tag}-${tagIndex}`}>{tag}</span>
           ))}
         </div>
@@ -507,13 +523,16 @@ export default function Home() {
     );
   }
 
+  const proWaitlistHasError =
+    proWaitlistStatus.startsWith("Enter") || proWaitlistStatus.startsWith("Could");
+
   return (
     <>
       <Head>
-        <title>NextOffer - Fresh India tech jobs worth applying to today</title>
+        <title>NextOffer - Fresh India engineering jobs, remote first</title>
         <meta
           name="description"
-          content="NextOffer finds fresh India-eligible tech jobs directly from company career pages, removes fake-remote, stale, and bad-fit roles, then sends the few jobs worth applying to today."
+          content="Fresh India engineering jobs - remote first. Direct company sources plus verified startup platforms. Up to 10 strong matches daily. Free forever, Pro coming soon."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -538,15 +557,15 @@ export default function Home() {
                 <span>There's a better way.</span>
               </h1>
               <p className="hero-copy">
-                NextOffer finds fresh India-eligible tech jobs directly from company
-                career pages, removes fake-remote, stale, and bad-fit roles, then
-                sends you only the few jobs worth applying to today.
+                Fresh India engineering jobs - remote first. Direct company
+                sources plus verified startup platforms. Up to 10 strong
+                matches daily. Free forever, Pro coming soon.
               </p>
               <button className="primary-cta" type="button" onClick={scrollToPreview}>
                 Preview jobs <span aria-hidden="true">&rarr;</span>
               </button>
               <p className="hero-note">
-                No credit card. 287 companies monitored. 9,500+ jobs scanned daily.
+                No credit card. Fresh 7-day matches. Never filler.
               </p>
             </div>
           </section>
@@ -561,8 +580,8 @@ export default function Home() {
               <span>companies monitored</span>
             </div>
             <div>
-              <strong>10</strong>
-              <span>strong matches delivered</span>
+              <strong>Up to 10</strong>
+              <span>fresh 7-day matches, never filler</span>
             </div>
           </section>
 
@@ -637,12 +656,12 @@ export default function Home() {
                     <span>jobs shown</span>
                   </div>
                   <div>
-                    <strong>{previewStats.matched}</strong>
-                    <span>qualified pool</span>
+                    <strong>{previewStats.eligiblePool}</strong>
+                    <span>eligible pool</span>
                   </div>
                   <div>
-                    <strong>{previewStats.scanned}</strong>
-                    <span>scanned</span>
+                    <strong>{previewStats.hiddenAfterCap}</strong>
+                    <span>kept ranked</span>
                   </div>
                 </div>
               ) : null}
@@ -663,31 +682,23 @@ export default function Home() {
               {!previewLoading && !previewDone ? (
                 <p className="preview-empty">
                   Select a role and experience level, then search to see the current
-                  top matched jobs.
+                  jobs that cleared every gate.
                 </p>
               ) : null}
 
               {!previewLoading && previewDone && previewStats?.visibleCount ? (
                 <div className="preview-results">
                   {renderPreviewLane(
-                    "Apply Today",
-                    "Fresh exact matches.",
-                    previewLanes.applyToday,
-                  )}
-                  {renderPreviewLane(
-                    "Good Backup",
-                    "Direct India-valid matches.",
-                    previewLanes.goodBackup,
-                  )}
-                  {renderPreviewLane(
-                    "Explore Older",
-                    "Useful direct matches from the wider freshness window.",
-                    previewLanes.exploreOlder,
-                  )}
-                  {renderPreviewLane(
-                    "Verified Backup",
-                    "Strict researched jobs from trusted backup sources.",
-                    previewLanes.verifiedWeb,
+                    "Remote-First Matches",
+                    "Direct company jobs and verified sources, ranked remote first.",
+                    previewLanes.topMatches.length
+                      ? previewLanes.topMatches
+                      : [
+                          ...previewLanes.applyToday,
+                          ...previewLanes.goodBackup,
+                          ...previewLanes.exploreOlder,
+                          ...previewLanes.verifiedWeb,
+                        ],
                   )}
                 </div>
               ) : null}
@@ -779,30 +790,37 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-              </article>
-            </div>
 
-            <div className="pricing-feedback" aria-live="polite">
-              <p>Would this be useful for your job search?</p>
-              <div className="pricing-vote-actions">
-                <button
-                  className={pricingVote === "yes" ? "active" : ""}
-                  disabled={pricingVoteLoading}
-                  type="button"
-                  onClick={() => submitPricingVote("yes")}
-                >
-                  Yes
-                </button>
-                <button
-                  className={pricingVote === "no" ? "active" : ""}
-                  disabled={pricingVoteLoading}
-                  type="button"
-                  onClick={() => submitPricingVote("no")}
-                >
-                  No
-                </button>
-              </div>
-              {pricingVoteStatus ? <span>{pricingVoteStatus}</span> : null}
+                <form className="pro-waitlist-form" onSubmit={submitProWaitlist}>
+                  <label htmlFor="pro-waitlist-email">Join the Pro waitlist</label>
+                  <div className="pro-waitlist-row">
+                    <input
+                      id="pro-waitlist-email"
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      required
+                      placeholder="you@example.com"
+                      value={proWaitlistEmail}
+                      disabled={proWaitlistLoading}
+                      onChange={(event) => setProWaitlistEmail(event.target.value)}
+                    />
+                    <button type="submit" disabled={proWaitlistLoading}>
+                      {proWaitlistLoading ? "Saving..." : "Submit"}
+                    </button>
+                  </div>
+                  {proWaitlistStatus ? (
+                    <p
+                      className={`pro-waitlist-status ${
+                        proWaitlistHasError ? "error" : "success"
+                      }`}
+                      aria-live="polite"
+                    >
+                      {proWaitlistStatus}
+                    </p>
+                  ) : null}
+                </form>
+              </article>
             </div>
           </section>
 
@@ -814,7 +832,7 @@ export default function Home() {
             <article className="telegram-card">
               <div className="telegram-head">
                 <span>NextOffer shortlist</span>
-                <strong>Score 98 - Good Backup</strong>
+                <strong>Score 98 - Strong Match</strong>
               </div>
               <div className="telegram-body">
                 <p>GoKwik</p>
@@ -1035,6 +1053,7 @@ export default function Home() {
         .topbar-cta,
         .primary-cta,
         .preview-form button,
+        .pro-waitlist-form button,
         .signup-form button,
         .telegram-actions a,
         .telegram-actions button {
@@ -1780,56 +1799,69 @@ export default function Home() {
           line-height: 1;
         }
 
-        .pricing-feedback {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 16px;
-          padding: 18px;
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          border-radius: 8px;
-          background: #0b181b;
+        .pro-waitlist-form {
+          display: grid;
+          gap: 10px;
+          margin-top: 4px;
+          padding-top: 24px;
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .pricing-feedback p {
-          margin: 0;
+        .pro-waitlist-form label {
           color: #ffffff;
+          font-size: 0.94rem;
           font-weight: 850;
         }
 
-        .pricing-feedback > span {
-          color: #86efac;
+        .pro-waitlist-row {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 10px;
+        }
+
+        .pro-waitlist-form input {
+          width: 100%;
+          min-height: 46px;
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          border-radius: 8px;
+          background: #071113;
+          color: #ffffff;
+          outline: none;
+          padding: 0 14px;
+        }
+
+        .pro-waitlist-form input:focus {
+          border-color: #22c55e;
+          box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16);
+        }
+
+        .pro-waitlist-form input::placeholder {
+          color: #64748b;
+        }
+
+        .pro-waitlist-form button {
+          min-width: 96px;
+          padding: 0 16px;
+        }
+
+        .pro-waitlist-form button:disabled,
+        .pro-waitlist-form input:disabled {
+          cursor: not-allowed;
+          opacity: 0.7;
+        }
+
+        .pro-waitlist-status {
+          margin: 0;
           font-size: 0.9rem;
           font-weight: 800;
         }
 
-        .pricing-vote-actions {
-          display: flex;
-          gap: 10px;
-          margin-left: auto;
+        .pro-waitlist-status.success {
+          color: #86efac;
         }
 
-        .pricing-vote-actions button {
-          min-width: 78px;
-          min-height: 42px;
-          border: 1px solid rgba(255, 255, 255, 0.16);
-          border-radius: 8px;
-          background: #071113;
-          color: #e2e8f0;
-          cursor: pointer;
-          font-weight: 850;
-        }
-
-        .pricing-vote-actions button.active,
-        .pricing-vote-actions button:hover:not(:disabled) {
-          border-color: #22c55e;
-          background: #22c55e;
-          color: #04130a;
-        }
-
-        .pricing-vote-actions button:disabled {
-          cursor: not-allowed;
-          opacity: 0.7;
+        .pro-waitlist-status.error {
+          color: #fca5a5;
         }
 
         .sample {
@@ -2149,18 +2181,8 @@ export default function Home() {
             border-top: 1px solid rgba(255, 255, 255, 0.1);
           }
 
-          .pricing-feedback {
-            align-items: flex-start;
-            flex-direction: column;
-          }
-
-          .pricing-vote-actions {
-            width: 100%;
-            margin-left: 0;
-          }
-
-          .pricing-vote-actions button {
-            flex: 1;
+          .pro-waitlist-row {
+            grid-template-columns: 1fr;
           }
 
           .builder-avatar {

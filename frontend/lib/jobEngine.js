@@ -10,14 +10,14 @@ const CONFIG = {
 
   MAX_JOBS_PER_USER: 10,
   FETCH_TIMEOUT: 12000,
-  CRON_SCHEDULE: process.env.CRON_SCHEDULE || "30 8 * * *",
+  CRON_SCHEDULE: process.env.CRON_SCHEDULE || "0 8 * * *",
   CRON_TIMEZONE: process.env.CRON_TIMEZONE || "Asia/Kolkata",
   // Apply Today is deliberately very fresh. Preview and Telegram use separate
   // bounded windows so a useful direct-company backup never becomes an archive.
   MAX_JOB_AGE_DAYS: 2,
   PREVIEW_GOOD_BACKUP_MAX_JOB_AGE_DAYS: 7,
-  PREVIEW_MAX_JOB_AGE_DAYS: 20,
-  VERIFIED_WEB_BACKUP_MAX_JOB_AGE_DAYS: 14,
+  PREVIEW_MAX_JOB_AGE_DAYS: 14,
+  VERIFIED_WEB_BACKUP_MAX_JOB_AGE_DAYS: 7,
   TELEGRAM_MAX_JOB_AGE_DAYS: Number(process.env.TELEGRAM_MAX_JOB_AGE_DAYS || 14),
   MAX_CACHE_JOB_AGE_DAYS: 30,
   MAX_FIRST_SEEN_AGE_DAYS: 2,
@@ -271,6 +271,8 @@ const CONFIG = {
     "0-1 years",
     "0-2 years",
     "0 to 2 years",
+    "no experience required",
+    "no experience",
     "1+ years",
     "1-2 years",
     "1-3 years",
@@ -838,6 +840,7 @@ const CONFIG = {
       "ontario",
       "united kingdom",
       "london",
+      "austria",
       "taiwan",
       "taipei",
       "israel",
@@ -856,6 +859,9 @@ const CONFIG = {
       "romania",
       "cluj",
       "cluj napoca",
+      "korea",
+      "seoul",
+      "stockholm",
       "north america",
       "amer",
       "amer remote",
@@ -981,6 +987,7 @@ const CONFIG = {
       "europe",
       "emea",
       "australia",
+      "dallas",
     ],
 
     INDIA_RESTRICTION_PATTERNS: [
@@ -1146,8 +1153,11 @@ const CONFIG = {
       "usa",
       "canada",
       "united kingdom",
+      "austria",
       "australia",
       "japan",
+      "korea",
+      "seoul",
       "singapore",
       "malaysia",
       "philippines",
@@ -1160,6 +1170,8 @@ const CONFIG = {
       "new zealand",
       "italy",
       "sweden",
+      "stockholm",
+      "dallas",
       "colombia",
       "united arab emirates",
       "remote latam",
@@ -1805,10 +1817,23 @@ function getIndiaEligibility(job) {
   const explicitIndiaEligibility = hasExplicitIndiaEligibility(fullText);
   // A generic mention of "remote" in a job description must not relabel an
   // India office role as remote. Require the location or an explicit India-WFH claim.
-  const hasRemoteSignal =
+  const hasExplicitRemoteSignal =
     hasAnyTerm(locationText, CONFIG.REMOTE_KEYWORDS) ||
-    hasAnyTerm(fullText, ["remote india", "india remote", "work from home", "wfh"]) ||
-    hasWorldwideSignal;
+    hasAnyTerm(fullText, [
+      "remote india",
+      "india remote",
+      "work from home",
+      "wfh",
+      "remote worldwide",
+      "worldwide remote",
+      "remote anywhere",
+      "anywhere in the world",
+      "work from anywhere",
+      "fully remote worldwide",
+      "global remote",
+      "remote global",
+    ]);
+  const hasRemoteSignal = hasExplicitRemoteSignal;
   const hasVerifiedCompanyIndiaProof =
     job.india_hiring_verified === true ||
     normalizeTerm(job.company_india_hiring || "") === "verified";
@@ -2271,16 +2296,81 @@ function getFreshnessBucket(job) {
   return getFreshnessInfo(job).bucket;
 }
 
+const DIRECT_COMPANY_SOURCE_NAMES = new Set([
+  "productcompanyradar",
+  "greenhouse",
+  "ashby",
+  "lever",
+  "workable",
+  "workday",
+  "smartrecruiters",
+  "recruitee",
+  "personio",
+  "keka",
+  "kula",
+  "rippling",
+  "freshteam",
+  "oracle cloud",
+  "oraclecloud",
+  "official jsonld",
+  "officialjsonld",
+]);
+
+const OFFICIAL_COMPANY_PAGE_SOURCE_NAMES = new Set([
+  "official jsonld",
+  "officialjsonld",
+]);
+
+const VERIFIED_STARTUP_SOURCE_NAMES = new Set([
+  "wellfoundverifiedresearch",
+  "wellfoundverifiedresearchpreviewwindow",
+  "cutshortverifiedindia",
+]);
+
 function isDirectAtsJob(job) {
-  return ["greenhouse", "ashby", "lever", "workable", "productcompanyradar"].includes(
-    normalizeTerm(job.source || ""),
-  );
+  return DIRECT_COMPANY_SOURCE_NAMES.has(normalizeTerm(job.source || ""));
 }
 
 function isVerifiedWebSourceJob(job) {
-  return ["adzunaverifiedindia", "cutshortverifiedindia", "wellfoundverifiedresearch"].includes(
-    normalizeTerm(job.source || ""),
-  );
+  return [
+    "adzunaverifiedindia",
+    "cutshortverifiedindia",
+    "himalayasverifiedindia",
+    "jobicyverifiedindia",
+    "remotiveverifiedindia",
+    "wellfoundverifiedresearch",
+  ].includes(normalizeTerm(job.source || ""));
+}
+
+function getSourceTrustLabel(jobOrSource = {}) {
+  const source =
+    typeof jobOrSource === "string" ? jobOrSource : jobOrSource?.source || "";
+  const normalizedSource = normalizeTerm(source);
+
+  if (OFFICIAL_COMPANY_PAGE_SOURCE_NAMES.has(normalizedSource)) {
+    return "Official Company Page";
+  }
+
+  if (DIRECT_COMPANY_SOURCE_NAMES.has(normalizedSource)) {
+    return "Direct ATS";
+  }
+
+  if (VERIFIED_STARTUP_SOURCE_NAMES.has(normalizedSource)) {
+    return "Verified Startup Source";
+  }
+
+  if (isVerifiedWebSourceJob({ source })) {
+    return "Verified Remote Source";
+  }
+
+  if (typeof source === "string" && source.trim()) return source.trim();
+
+  if (source && typeof source === "object") {
+    const label = source.label || source.name || source.type;
+    if (typeof label === "string" && label.trim()) return label.trim();
+  }
+
+  return "Verified Source";
 }
 
 function hasVerifiedWebRemoteLocationLabel(job = {}) {
@@ -2438,12 +2528,12 @@ function normalizeExperienceLevel(value = "") {
   if (text.includes("0 to 4")) return "0_4";
   if (text.includes("0 4")) return "0_4";
   if (text.includes("junior friendly")) return "0_4";
-  if (text.includes("4+")) return "4_plus";
-  if (text.includes("4 plus")) return "4_plus";
-  if (text.includes("4 years")) return "4_plus";
   if (text.includes("2-4")) return "2_4";
   if (text.includes("2 to 4")) return "2_4";
   if (text.includes("2 4")) return "2_4";
+  if (text.includes("4+")) return "4_plus";
+  if (text.includes("4 plus")) return "4_plus";
+  if (text.includes("4 years")) return "4_plus";
   if (text.includes("0-2")) return "0_4";
   if (text.includes("0 to 2")) return "0_4";
   if (text.includes("0 2")) return "0_4";
@@ -2776,10 +2866,20 @@ function getExperienceFit(job, user) {
   }
 
   if (stage === "senior_manager") {
+    if (!seniorOrManager) {
+      return {
+        eligible: false,
+        hidden: true,
+        label: "non-senior role hidden",
+        status: "experience_rejected",
+        reason: "Senior lane requires senior, staff, principal, lead, manager, or 5+ YOE proof",
+      };
+    }
+
     return {
       eligible: true,
       hidden: false,
-      label: "senior/manager fit",
+      label: signals.managerTitle || level === "manager" ? "senior/manager fit" : "senior fit",
       status: "experience_verified",
       reason: "Senior track selected",
     };
@@ -2793,6 +2893,31 @@ function getExperienceFit(job, user) {
         label: "management role hidden",
         status: "experience_rejected",
         reason: "Management role",
+      };
+    }
+
+    if (
+      signals.entryTitle ||
+      signals.earlyText ||
+      level === "early" ||
+      (minYears !== null && minYears < 3)
+    ) {
+      return {
+        eligible: false,
+        hidden: true,
+        label: "junior role hidden",
+        status: "experience_rejected",
+        reason: "Too junior for selected experience",
+      };
+    }
+
+    if (level === "unknown") {
+      return {
+        eligible: true,
+        hidden: false,
+        label: "open level",
+        status: "open_level",
+        reason: "No hard junior or senior requirement found",
       };
     }
 
@@ -2872,7 +2997,10 @@ function getExperienceFit(job, user) {
     if (
       signals.managerTitle ||
       signals.staffPlusTitle ||
-      minYears >= 6 ||
+      signals.seniorTitle ||
+      signals.hiddenSeniorText ||
+      minYears >= 5 ||
+      level === "senior" ||
       level === "manager"
     ) {
       return {
@@ -2881,16 +3009,6 @@ function getExperienceFit(job, user) {
         label: "senior/manager role hidden",
         status: "experience_rejected",
         reason: "Too senior for selected experience",
-      };
-    }
-
-    if (signals.seniorTitle && minYears !== null && minYears > 4) {
-      return {
-        eligible: false,
-        hidden: true,
-        label: "senior role hidden",
-        status: "experience_rejected",
-        reason: "Senior role asks more than selected experience",
       };
     }
 
@@ -2964,6 +3082,44 @@ function getExperienceFit(job, user) {
 
 function isExperienceEligibleForUser(job, user) {
   return getExperienceFit(job, user).eligible;
+}
+
+function getOpportunityExperienceBonus(experienceFit = {}) {
+  if (experienceFit.label === "0-2 fit") return 6;
+  if (experienceFit.label === "0-4 fit") return 4;
+  if (experienceFit.label === "senior fit") return 5;
+  if (experienceFit.label === "senior/manager fit") return 5;
+  if (experienceFit.label === "4+ fit") return 4;
+  if (experienceFit.label === "stretch 3+ years fit") return -6;
+  if (experienceFit.label === "stretch 3+ years") return -12;
+  return 0;
+}
+
+function getDeliveryExperienceScore(experienceFit = {}) {
+  if (experienceFit.status === "experience_verified" && experienceFit.label === "0-2 fit") {
+    return 8;
+  }
+  if (experienceFit.status === "experience_verified" && experienceFit.label === "0-4 fit") {
+    return 6;
+  }
+  if (experienceFit.status === "experience_verified" && experienceFit.label === "senior fit") {
+    return 7;
+  }
+  if (
+    experienceFit.status === "experience_verified" &&
+    experienceFit.label === "senior/manager fit"
+  ) {
+    return 7;
+  }
+  if (experienceFit.status === "experience_verified" && experienceFit.label === "4+ fit") {
+    return 6;
+  }
+  if (experienceFit.status === "stretch" && experienceFit.label === "stretch 3+ years fit") {
+    return -8;
+  }
+  if (experienceFit.status === "stretch") return -14;
+  if (experienceFit.status === "open_level") return 2;
+  return experienceFit.status === "experience_verified" ? 4 : 0;
 }
 
 function getLocationFit(job, user) {
@@ -3653,18 +3809,7 @@ function scoreJobForUser(job, user) {
       ? 100
       : 0;
   const experienceFit = getExperienceFit(job, user);
-  const experienceBonus =
-    experienceFit.label === "0-2 fit"
-      ? 6
-      : experienceFit.label === "0-4 fit"
-        ? 4
-      : experienceFit.label === "stretch 3+ years fit"
-        ? -6
-      : experienceFit.label === "stretch 3+ years"
-        ? -12
-        : experienceFit.status === "open_level"
-          ? 0
-        : 0;
+  const experienceBonus = getOpportunityExperienceBonus(experienceFit);
 
   if (!matchedStackTerms.length && classification.role !== allowedRoles[0]) {
     return Math.max(0, roleScore + locationScore + experienceBonus - 15);
@@ -3776,18 +3921,7 @@ function scoreOpportunityForUser(job, user, options = {}) {
   const sourceScore = isDirectAtsJob(job) ? 18 : 6;
   const experienceFit = getExperienceFit(job, user);
   const earlyCareerFit = getEarlyCareerFit(job, user);
-  const experienceScore =
-    experienceFit.status === "experience_verified" && experienceFit.label === "0-2 fit"
-      ? 8
-      : experienceFit.status === "experience_verified" && experienceFit.label === "0-4 fit"
-        ? 6
-      : experienceFit.status === "stretch" && experienceFit.label === "stretch 3+ years fit"
-        ? -8
-      : experienceFit.status === "stretch"
-        ? -14
-          : experienceFit.status === "open_level"
-          ? 2
-            : 4;
+  const experienceScore = getDeliveryExperienceScore(experienceFit);
   const exactDirectAtsRoleBoost = getExactDirectAtsRoleBoost(
     job,
     user,
@@ -4024,9 +4158,9 @@ function getDecisionLocationPriority(locationStatus) {
     india_remote_verified: 6,
     india_verified: 6,
     global_india_eligible: 5,
-    no_restriction_remote: 4,
-    india_hybrid_verified: 3,
-    india_onsite_verified: 2,
+    india_hybrid_verified: 4,
+    india_onsite_verified: 3,
+    no_restriction_remote: 2,
   };
 
   return priorities[locationStatus] || 0;
@@ -4086,17 +4220,61 @@ function getDecisionVariantKey(item = {}) {
 }
 
 function compareDecisionQueueItems(a, b) {
+  const locationDiff = b.locationPriority - a.locationPriority;
+  if (locationDiff !== 0) return locationDiff;
+
+  const freshnessDiff = (b.freshness.rank || 0) - (a.freshness.rank || 0);
+  if (freshnessDiff !== 0) return freshnessDiff;
+
+  const aPostedAgeDays =
+    a.freshness.posted_age_days === null || a.freshness.posted_age_days === undefined
+      ? Number.POSITIVE_INFINITY
+      : a.freshness.posted_age_days;
+  const bPostedAgeDays =
+    b.freshness.posted_age_days === null || b.freshness.posted_age_days === undefined
+      ? Number.POSITIVE_INFINITY
+      : b.freshness.posted_age_days;
+  const postedAgeDiff = aPostedAgeDays - bPostedAgeDays;
+  if (postedAgeDiff !== 0) return postedAgeDiff;
+
   const exactRoleDiff = Number(b.roleMatch === "exact") - Number(a.roleMatch === "exact");
   if (exactRoleDiff !== 0) return exactRoleDiff;
 
   const earlyCareerDiff = (b.earlyCareerPriority || 0) - (a.earlyCareerPriority || 0);
   if (earlyCareerDiff !== 0) return earlyCareerDiff;
 
+  const applyWindowDiff = (b.applyWindow.score || 0) - (a.applyWindow.score || 0);
+  if (applyWindowDiff !== 0) return applyWindowDiff;
+
+  const scoreDiff = b.score - a.score;
+  if (scoreDiff !== 0) return scoreDiff;
+
+  return getDecisionJobTime(b.job) - getDecisionJobTime(a.job);
+}
+
+function compareVerifiedWebQueueItems(a, b) {
   const locationDiff = b.locationPriority - a.locationPriority;
   if (locationDiff !== 0) return locationDiff;
 
   const freshnessDiff = (b.freshness.rank || 0) - (a.freshness.rank || 0);
   if (freshnessDiff !== 0) return freshnessDiff;
+
+  const aPostedAgeDays =
+    a.freshness.posted_age_days === null || a.freshness.posted_age_days === undefined
+      ? Number.POSITIVE_INFINITY
+      : a.freshness.posted_age_days;
+  const bPostedAgeDays =
+    b.freshness.posted_age_days === null || b.freshness.posted_age_days === undefined
+      ? Number.POSITIVE_INFINITY
+      : b.freshness.posted_age_days;
+  const postedAgeDiff = aPostedAgeDays - bPostedAgeDays;
+  if (postedAgeDiff !== 0) return postedAgeDiff;
+
+  const earlyCareerDiff = (b.earlyCareerPriority || 0) - (a.earlyCareerPriority || 0);
+  if (earlyCareerDiff !== 0) return earlyCareerDiff;
+
+  const exactRoleDiff = Number(b.roleMatch === "exact") - Number(a.roleMatch === "exact");
+  if (exactRoleDiff !== 0) return exactRoleDiff;
 
   const applyWindowDiff = (b.applyWindow.score || 0) - (a.applyWindow.score || 0);
   if (applyWindowDiff !== 0) return applyWindowDiff;
@@ -4143,6 +4321,10 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
   const verifiedWebLimit = Math.max(0, Number(options.verifiedWebLimit ?? 0));
   const maxPerCompany = Math.max(1, Number(options.maxPerCompany ?? 2));
   const freshnessWindow = options.freshnessWindow === "preview" ? "preview" : "delivery";
+  const verifiedWebFreshnessEligible =
+    options.verifiedWebFreshnessWindow === "preview"
+      ? isPreviewFreshnessEligible
+      : isVerifiedJuniorBackupFreshnessEligible;
   const excludedJobIds = options.excludeJobIds instanceof Set ? options.excludeJobIds : new Set();
   const uniqueJobs = dedupeJobs(Array.isArray(jobs) ? jobs : []);
   const breakdown = {
@@ -4258,6 +4440,7 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
       item.directAts &&
       !applyTodayIds.has(item.job.id) &&
       hasDecisionQueueEarlyCareerProof(item, user) &&
+      item.roleMatch !== "other" &&
       (freshnessWindow !== "preview" || isPreviewGoodBackupFreshnessEligible(item.job)),
   );
   const goodBackupResult = takeDecisionQueueItems(
@@ -4277,6 +4460,7 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
             item.directAts &&
             !primaryPreviewIds.has(item.job.id) &&
             hasDecisionQueueEarlyCareerProof(item, user) &&
+            item.roleMatch !== "other" &&
             item.score >= CONFIG.MIN_SCORE &&
             item.applyWindow.score >= 55 &&
             isPreviewExploreOlderFreshnessEligible(item.job),
@@ -4295,6 +4479,8 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
   const verifiedWebLocationStatuses = new Set([
     "india_remote_verified",
     "india_verified",
+    "global_india_eligible",
+    "no_restriction_remote",
   ]);
   const verifiedWebCandidates =
     freshnessWindow === "preview"
@@ -4305,11 +4491,11 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
             !queueIds.has(item.job.id) &&
             hasDecisionQueueEarlyCareerProof(item, user) &&
             item.roleMatch !== "other" &&
-            isVerifiedJuniorBackupFreshnessEligible(item.job) &&
+            verifiedWebFreshnessEligible(item.job) &&
             hasVerifiedWebRemoteLocationLabel(item.job) &&
             verifiedWebLocationStatuses.has(item.locationFit.status) &&
             item.score >= 80,
-        )
+        ).sort(compareVerifiedWebQueueItems)
       : [];
   const verifiedWebResult = takeDecisionQueueItems(
     verifiedWebCandidates,
@@ -4501,6 +4687,7 @@ module.exports = {
   isNoRestrictionRemoteStatus,
   isDirectAtsJob,
   isVerifiedWebSourceJob,
+  getSourceTrustLabel,
   hasVerifiedWebRemoteLocationLabel,
   isVerifiedJuniorBackupFreshnessEligible,
   isIndiaBasedUser,

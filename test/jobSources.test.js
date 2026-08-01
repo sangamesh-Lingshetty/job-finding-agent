@@ -2,9 +2,13 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 
 const {
+  buildVerifiedJuniorBackupQueries,
   buildHimalayasSearchUrl,
+  getVerifiedBoardBackupRejectionReason,
+  parseJobicyJobsFromApi,
   parseCutshortVerifiedIndiaJobsFromHtml,
   parseHimalayasJobsFromApi,
+  parseRemotiveJobsFromApi,
 } = require("../frontend/lib/jobSources");
 
 function makeCutshortHtml(jobs) {
@@ -168,8 +172,8 @@ test("Himalayas parser keeps current-schema full-time India or worldwide junior 
     parsed.map((job) => job.title),
     ["Junior Full Stack Engineer", "Software Engineer"],
   );
-  assert.equal(parsed[0].location, "Worldwide");
-  assert.equal(parsed[1].location, "India");
+  assert.equal(parsed[0].location, "Worldwide Remote");
+  assert.equal(parsed[1].location, "Remote India");
   assert.equal(parsed[0].source, "HimalayasIndia");
   assert.match(parsed[0].posted, /^2026-07-26$/);
 });
@@ -187,4 +191,148 @@ test("Himalayas search URL uses the current filtered search endpoint", () => {
   assert.match(url, /seniority=Entry-level/);
   assert.match(url, /employment_type=Full\+Time/);
   assert.match(url, /page=2/);
+});
+
+test("Himalayas parser only accepts senior rows when seniorities are explicitly requested", () => {
+  const seniorJob = {
+    guid: "himalayas-senior-1",
+    title: "Senior Backend Engineer",
+    companyName: "Remote Product Co",
+    employmentType: "Full Time",
+    seniority: ["Senior"],
+    locationRestrictions: [{ alpha2: "IN", name: "India", slug: "india" }],
+    categories: ["Python"],
+    parentCategories: ["Engineering"],
+    description: "Senior backend product engineering role.",
+    pubDate: Date.UTC(2026, 6, 29),
+    applicationLink: "https://himalayas.app/jobs/senior-backend-engineer",
+  };
+
+  assert.equal(parseHimalayasJobsFromApi({ jobs: [seniorJob] }).length, 0);
+
+  const parsed = parseHimalayasJobsFromApi({ jobs: [seniorJob] }, "HimalayasIndia", {
+    allowedSeniorities: ["Senior", "Lead", "Staff", "Principal"],
+  });
+
+  assert.equal(parsed.length, 1);
+  assert.equal(parsed[0].title, "Senior Backend Engineer");
+  assert.equal(parsed[0].source_seniority, "Senior");
+});
+
+test("Jobicy parser normalizes remote board rows with level and salary evidence", () => {
+  const parsed = parseJobicyJobsFromApi(
+    {
+      jobs: [
+        {
+          id: 101,
+          url: "https://jobicy.com/jobs/software-engineer",
+          jobTitle: "Software Engineer",
+          companyName: "Remote Product Co",
+          jobGeo: "India",
+          jobIndustry: "dev",
+          jobType: "full-time",
+          jobLevel: "Entry-level",
+          jobDescription: "<p>Build React and Node product features.</p>",
+          pubDate: "2026-07-28T08:00:00+00:00",
+          salaryMin: 20000,
+          salaryMax: 40000,
+          salaryCurrency: "USD",
+        },
+      ],
+    },
+    "JobicyVerifiedIndia",
+  );
+
+  assert.equal(parsed.length, 1);
+  assert.equal(parsed[0].source, "JobicyVerifiedIndia");
+  assert.equal(parsed[0].location, "Remote India");
+  assert.equal(parsed[0].salary, "USD20000 - USD40000");
+  assert.match(parsed[0].description, /Level: Entry-level/);
+});
+
+test("Remotive parser normalizes remote board rows with source metadata", () => {
+  const parsed = parseRemotiveJobsFromApi(
+    {
+      jobs: [
+        {
+          id: 202,
+          url: "https://remotive.com/remote-jobs/software-dev/junior-backend",
+          title: "Junior Backend Engineer",
+          company_name: "Remote API Co",
+          candidate_required_location: "Worldwide",
+          category: "Software Development",
+          job_type: "full_time",
+          salary: "$20k - $50k",
+          description: "<p>Build APIs with Python.</p>",
+          publication_date: "2026-07-28T09:00:00",
+        },
+      ],
+    },
+    "RemotiveVerifiedIndia",
+  );
+
+  assert.equal(parsed.length, 1);
+  assert.equal(parsed[0].source, "RemotiveVerifiedIndia");
+  assert.equal(parsed[0].location, "Worldwide Remote");
+  assert.match(parsed[0].description, /Category: Software Development/);
+});
+
+test("verified board backup gate accepts only fresh junior remote software rows", () => {
+  const user = {
+    id: "board-backup-user",
+    job_role: "Software Engineer",
+    keywords: ["software engineer", "react", "node", "api"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const now = new Date().toISOString();
+  const job = {
+    id: "jobicyverifiedindia-101",
+    title: "Software Engineer",
+    company: "Remote Product Co",
+    location: "Remote India",
+    source: "JobicyVerifiedIndia",
+    url: "https://jobicy.com/jobs/software-engineer",
+    description:
+      "Level: Entry-level. 1-3 years experience building React, Node, and API product features.",
+    posted: now,
+  };
+
+  assert.equal(getVerifiedBoardBackupRejectionReason(job, [user]), "");
+  assert.equal(
+    getVerifiedBoardBackupRejectionReason({ ...job, source: "Jobicy" }, [user]),
+    "unverified_source",
+  );
+  assert.equal(
+    getVerifiedBoardBackupRejectionReason({ ...job, posted: "2026-06-01" }, [user]),
+    "freshness",
+  );
+  assert.equal(
+    getVerifiedBoardBackupRejectionReason(
+      { ...job, title: "Senior Backend Engineer", description: "5+ years experience." },
+      [user],
+    ),
+    "junior_proof",
+  );
+  assert.equal(
+    getVerifiedBoardBackupRejectionReason({ ...job, company: "httpswwwicloudemscomvlog" }, [user]),
+    "company_name",
+  );
+});
+
+test("verified junior backup query expansion covers core software-family roles", () => {
+  const queries = buildVerifiedJuniorBackupQueries(["backend engineer"], [
+    {
+      id: "backend-user",
+      job_role: "Backend Engineer",
+      keywords: ["backend", "node", "api"],
+      location: "India / Remote",
+      experience_level: "0-4 years",
+    },
+  ]);
+
+  assert.ok(queries.includes("junior backend engineer"));
+  assert.ok(queries.includes("junior frontend engineer"));
+  assert.ok(queries.includes("junior full stack engineer"));
+  assert.ok(queries.includes("software engineer i"));
 });

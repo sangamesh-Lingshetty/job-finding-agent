@@ -1,6 +1,6 @@
 # Radar Scout
 
-Generated: 2026-07-26T06:17:19.898Z
+Generated: 2026-08-01T07:28:27.915Z
 
 ## Target Profile
 
@@ -10,12 +10,13 @@ Generated: 2026-07-26T06:17:19.898Z
 
 ## Summary
 
-- Approved companies measured: 1
-- Verification candidates checked: 0
+- Approved companies measured: 0
+- Verification candidates checked: 20
+- Verification offset: 0
 - Passed promotion candidates: 0
-- Failed candidates: 0
-- Current approved preview qualified: 1
-- Potential preview qualified with passed candidates: 1
+- Failed candidates: 20
+- Current approved preview qualified: 0
+- Potential preview qualified with passed candidates: 0
 
 ## Passed Candidates
 
@@ -23,6 +24,8 @@ _No promotion candidates passed this run._
 
 ## Failure Reasons
 
+- fail_stale_or_outside_preview_window: 1
+- fail_empty_or_dead_ats: 19
 
 ## Rule
 

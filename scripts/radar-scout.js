@@ -22,6 +22,7 @@ const {
 const {
   companyKey,
   companyNameKey,
+  loadRepoAtsCandidates,
   slugify,
 } = require("./lib/companySeeds");
 
@@ -43,30 +44,68 @@ const TARGET_USER = {
 };
 
 const VERIFY_LIMIT = Number(process.env.RADAR_SCOUT_VERIFY_LIMIT || 25);
+const VERIFY_OFFSET = Number(process.env.RADAR_SCOUT_VERIFY_OFFSET || 0);
 const APPROVED_LIMIT = Number(process.env.RADAR_SCOUT_APPROVED_LIMIT || 80);
 const CONCURRENCY = Number(process.env.RADAR_SCOUT_CONCURRENCY || 4);
 const COMPANY_TIMEOUT_MS = Number(process.env.RADAR_SCOUT_COMPANY_TIMEOUT_MS || 30000);
+const INCLUDE_REPO_ATS_CANDIDATES = process.env.RADAR_SCOUT_INCLUDE_REPO_ATS !== "0";
 const TARGETS = new Set(
   String(process.env.RADAR_SCOUT_TARGETS || "")
     .split(",")
     .map((value) => value.trim().toLowerCase())
     .filter(Boolean),
 );
+const TARGET_ATS_TYPES = parseAtsTypesFilter(process.env.RADAR_SCOUT_ATS_TYPES || "");
 
 const SUPPORTED_ATS_TYPES = new Set([
   "ashby",
   "freshteam",
   "greenhouse",
   "keka",
+  "kula",
   "lever",
   "official_jsonld",
   "oracle_cloud",
   "personio",
   "recruitee",
+  "rippling",
   "smartrecruiters",
   "workable",
   "workday",
 ]);
+
+const TARGET_ATS_ORDER = [
+  "workday",
+  "oracle_cloud",
+  "keka",
+  "smartrecruiters",
+  "ashby",
+  "lever",
+  "greenhouse",
+  "kula",
+  "workable",
+  "recruitee",
+  "personio",
+  "rippling",
+  "official_jsonld",
+  "freshteam",
+];
+
+function normalizeAtsType(value = "") {
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[-\s]+/g, "_");
+}
+
+function parseAtsTypesFilter(value = "") {
+  return new Set(
+    String(value || "")
+      .split(",")
+      .map(normalizeAtsType)
+      .filter(Boolean),
+  );
+}
 
 const PREVIEW_QUEUE_OPTIONS = {
   freshnessWindow: "preview",
@@ -80,9 +119,13 @@ const EXACT_SEED_FILES = [
   "india-exact-ats-candidates-batch-2.json",
   "india-exact-ats-candidates-batch-3.json",
   "junior-producer-direct-ats-candidates.json",
+  "official-jsonld-candidates.json",
   "oracle-cloud-exact-ats-candidates.json",
+  "remote-india-product-ats-candidates.json",
   "role-first-junior-direct-ats-candidates.json",
+  "startup-priority-ats-candidates.json",
   "verified-web-direct-ats-candidates.json",
+  "yc-startup-radar-candidates.json",
 ];
 
 function uniqueBy(items, keyFor) {
@@ -130,14 +173,23 @@ function loadExactSeedCompanies() {
     if (!Array.isArray(rows)) continue;
 
     for (const row of rows) {
-      if (!row?.name || !row.atsType || !row.atsSlug) continue;
+      const atsType =
+        row.atsType ||
+        (row.careersUrl && Array.isArray(row.officialHosts) ? "official_jsonld" : "");
+      const atsSlug =
+        row.atsSlug ||
+        (atsType === "official_jsonld" ? row.careersUrl || "" : "");
+      if (!row?.name || !atsType || !atsSlug) continue;
       companies.push(
         asCandidateCompany(
           {
             name: row.name,
-            atsType: row.atsType,
-            atsSlug: row.atsSlug,
+            atsType,
+            atsSlug,
             careersUrl: row.careersUrl || "",
+            officialHosts: row.officialHosts || [],
+            officialJobUrls: row.officialJobUrls || [],
+            officialStaticJobs: row.officialStaticJobs || [],
             priority: row.priority || 3,
             discoveryEvidence: row.discoveryEvidence || "",
           },
@@ -163,18 +215,78 @@ function companyMatchesTargets(company) {
   return keys.some((key) => TARGETS.has(key));
 }
 
-function hasSupportedAts(company) {
-  return SUPPORTED_ATS_TYPES.has(company.atsType) && (company.atsSlug || company.atsType === "official_jsonld");
+function companyMatchesAtsFilter(company, atsTypes = TARGET_ATS_TYPES) {
+  if (!atsTypes || atsTypes.size === 0) return true;
+  return atsTypes.has(normalizeAtsType(company.atsType));
 }
 
-function selectApprovedCompanies() {
+function hasSupportedAts(company) {
+  const atsType = normalizeAtsType(company.atsType);
+  return SUPPORTED_ATS_TYPES.has(atsType) && (company.atsSlug || atsType === "official_jsonld");
+}
+
+function isBlockedForMvpSource(company) {
+  return (
+    company.registryStatus === "remove_mvp" ||
+    company.registryStatus === "reject" ||
+    company.remotePolicy === "reject_for_mvp"
+  );
+}
+
+function atsRank(atsType = "") {
+  const index = TARGET_ATS_ORDER.indexOf(normalizeAtsType(atsType));
+  return index === -1 ? TARGET_ATS_ORDER.length : index;
+}
+
+function scoutSourceRank(company) {
+  if (
+    company.scoutSource === "startup-priority-ats-candidates.json" ||
+    company.scoutSource === "yc-startup-radar-candidates.json"
+  ) {
+    return 3;
+  }
+  if (EXACT_SEED_FILES.includes(company.scoutSource)) {
+    return 0;
+  }
+  if (company.registryStatus === "watch" && company.indiaHiring === "verified") {
+    return 1;
+  }
+  if (company.registryStatus === "watch") {
+    return 2;
+  }
+  if (company.scoutSource === "repo-company-registry") {
+    return 4;
+  }
+  return 3;
+}
+
+function compareVerificationCandidates(left, right) {
+  const sourceDiff = scoutSourceRank(left) - scoutSourceRank(right);
+  if (sourceDiff !== 0) return sourceDiff;
+
+  const atsDiff = atsRank(left.atsType) - atsRank(right.atsType);
+  if (atsDiff !== 0) return atsDiff;
+
+  if ((left.priority || 9) !== (right.priority || 9)) {
+    return (left.priority || 9) - (right.priority || 9);
+  }
+
+  return left.name.localeCompare(right.name);
+}
+
+function selectApprovedCompanies(options = {}) {
+  const atsTypes = options.atsTypes || TARGET_ATS_TYPES;
   return PRODUCT_COMPANY_WATCHLIST
     .filter((company) => isApprovedRegistryCompany(company) && hasSupportedAts(company))
     .filter(companyMatchesTargets)
+    .filter((company) => companyMatchesAtsFilter(company, atsTypes))
     .slice(0, APPROVED_LIMIT);
 }
 
-function selectVerificationCandidates() {
+function selectVerificationCandidates(options = {}) {
+  const verifyLimit = Number(options.limit ?? VERIFY_LIMIT);
+  const verifyOffset = Number(options.offset ?? VERIFY_OFFSET);
+  const atsTypes = options.atsTypes || TARGET_ATS_TYPES;
   const approvedNames = new Set(
     PRODUCT_COMPANY_WATCHLIST
       .filter(isApprovedRegistryCompany)
@@ -188,27 +300,37 @@ function selectVerificationCandidates() {
   );
   const configuredWatch = PRODUCT_COMPANY_WATCHLIST
     .filter((company) => !isApprovedRegistryCompany(company))
+    .filter((company) => !isBlockedForMvpSource(company))
     .filter(hasSupportedAts)
     .map((company) => asCandidateCompany(company, "productCompanyRadar"));
+  const repoAtsCandidates = INCLUDE_REPO_ATS_CANDIDATES
+    ? loadRepoAtsCandidates()
+        .filter(hasSupportedAts)
+        .map((company) =>
+          asCandidateCompany(company, company.seedSource || "repo-company-registry"),
+        )
+    : [];
 
   const candidates = uniqueBy(
-    [...configuredWatch, ...loadExactSeedCompanies()],
+    [...configuredWatch, ...loadExactSeedCompanies(), ...repoAtsCandidates].sort(
+      compareVerificationCandidates,
+    ),
     (company) => companyKey(company) || slugify(company.name),
   )
     .filter((company) => {
       const nameKey = companyNameKey(company);
       const boardKey = companyKey(company);
-      return !approvedNames.has(nameKey) && !approvedBoards.has(boardKey);
+      return (
+        !isBlockedForMvpSource(company) &&
+        !approvedNames.has(nameKey) &&
+        !approvedBoards.has(boardKey)
+      );
     })
     .filter(companyMatchesTargets)
-    .sort((left, right) => {
-      if ((left.priority || 9) !== (right.priority || 9)) {
-        return (left.priority || 9) - (right.priority || 9);
-      }
-      return left.name.localeCompare(right.name);
-    });
+    .filter((company) => companyMatchesAtsFilter(company, atsTypes))
+    .sort(compareVerificationCandidates);
 
-  return candidates.slice(0, VERIFY_LIMIT);
+  return candidates.slice(verifyOffset, verifyOffset + verifyLimit);
 }
 
 function summarizeJob(job) {
@@ -451,6 +573,7 @@ function buildMarkdown(report) {
     "",
     `- Approved companies measured: ${report.summary.approvedCompaniesMeasured}`,
     `- Verification candidates checked: ${report.summary.verificationCandidatesChecked}`,
+    `- Verification offset: ${report.config.verifyOffset}`,
     `- Passed promotion candidates: ${report.summary.passed}`,
     `- Failed candidates: ${report.summary.failed}`,
     `- Current approved preview qualified: ${report.currentApprovedPreview.totalQualified}`,
@@ -507,13 +630,16 @@ function summarizeFailures(rows) {
 }
 
 async function main() {
-  const approvedCompanies = selectApprovedCompanies();
-  const verificationCandidates = selectVerificationCandidates();
+  const approvedCompanies = selectApprovedCompanies({ atsTypes: TARGET_ATS_TYPES });
+  const verificationCandidates = selectVerificationCandidates({ atsTypes: TARGET_ATS_TYPES });
 
   console.log("Radar Scout");
   console.log(
     `Target: ${TARGET_USER.job_role} | ${TARGET_USER.experience_level} | ${TARGET_USER.location}`,
   );
+  if (TARGET_ATS_TYPES.size) {
+    console.log(`ATS filter: ${[...TARGET_ATS_TYPES].join(", ")}`);
+  }
   console.log(`Approved measure: ${approvedCompanies.length}`);
   console.log(`Candidate verification: ${verificationCandidates.length}`);
 
@@ -535,10 +661,13 @@ async function main() {
     targetUser: TARGET_USER,
     config: {
       verifyLimit: VERIFY_LIMIT,
+      verifyOffset: VERIFY_OFFSET,
+      includeRepoAtsCandidates: INCLUDE_REPO_ATS_CANDIDATES,
       approvedLimit: APPROVED_LIMIT,
       concurrency: CONCURRENCY,
       companyTimeoutMs: COMPANY_TIMEOUT_MS,
       targets: [...TARGETS],
+      atsTypes: [...TARGET_ATS_TYPES],
     },
     summary: {
       approvedCompaniesMeasured: approvedCompanies.length,
@@ -580,6 +709,12 @@ if (require.main === module) {
 }
 
 module.exports = {
+  companyMatchesAtsFilter,
+  compareVerificationCandidates,
   decideInspection,
+  isBlockedForMvpSource,
+  normalizeAtsType,
+  parseAtsTypesFilter,
+  selectVerificationCandidates,
   summarizeQueue,
 };

@@ -39,7 +39,7 @@ const PROFILES = [
     label: "Senior Engineering",
     job_role: "Software Engineer",
     keywords: "senior software engineer, staff engineer, principal engineer, backend, frontend, full stack, java, node, react, python",
-    experience_level: "4+ years",
+    experience_level: "Senior / Manager",
   },
   {
     key: "sales_growth_0_4",

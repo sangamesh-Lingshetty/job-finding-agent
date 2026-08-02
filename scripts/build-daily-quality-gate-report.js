@@ -58,6 +58,8 @@ const SLOW_ATS_COMPANY_TIMEOUT_MS = readNumberEnv(
   22000,
 );
 const INCLUDE_VERIFIED_GROWTH = process.env.DAILY_QUALITY_INCLUDE_VERIFIED_GROWTH !== "0";
+const VERIFIED_GROWTH_FAST_ONLY =
+  process.env.DAILY_QUALITY_VERIFIED_GROWTH_FAST_ONLY === "1";
 const VERIFIED_GROWTH_TIMEOUT_MS = Number(
   process.env.DAILY_QUALITY_VERIFIED_GROWTH_TIMEOUT_MS || 40000,
 );
@@ -109,9 +111,8 @@ const TARGET_USER = {
 const PREVIEW_OPTIONS = {
   applyTodayLimit: 5,
   goodBackupLimit: 10,
-  exploreOlderLimit: 5,
+  exploreOlderLimit: 0,
   verifiedWebLimit: 10,
-  verifiedWebFreshnessWindow: "preview",
   maxPerCompany: 1,
   freshnessWindow: "preview",
 };
@@ -442,7 +443,7 @@ async function fetchVerifiedGrowthWithinTimeout() {
     "fetch-verified-growth-once.js",
     {
       VERIFIED_GROWTH_TARGET_USER: JSON.stringify(TARGET_USER),
-      VERIFIED_GROWTH_FAST_ONLY: "1",
+      VERIFIED_GROWTH_FAST_ONLY: VERIFIED_GROWTH_FAST_ONLY ? "1" : "0",
     },
     VERIFIED_GROWTH_TIMEOUT_MS,
     "daily-quality-verified-growth",
@@ -929,7 +930,7 @@ async function main() {
       slowAtsCompanyTimeoutMs: SLOW_ATS_COMPANY_TIMEOUT_MS,
       includeVerifiedGrowth: INCLUDE_VERIFIED_GROWTH,
       verifiedGrowthTimeoutMs: VERIFIED_GROWTH_TIMEOUT_MS,
-      verifiedGrowthFastOnly: true,
+      verifiedGrowthFastOnly: VERIFIED_GROWTH_FAST_ONLY,
       previewTotalJobLimit: PREVIEW_TOTAL_JOB_LIMIT,
       dailyDeliveryMinJobs: DAILY_DELIVERY_MIN_JOBS,
       childFetchTimeoutMs: CHILD_FETCH_TIMEOUT_MS,

@@ -40,6 +40,23 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function readNumberEnv(name, defaultValue) {
+  const parsed = Number(process.env[name] ?? defaultValue);
+  return Number.isFinite(parsed) ? parsed : defaultValue;
+}
+
+function readCsvEnv(name, fallback = []) {
+  const value = process.env[name];
+  if (!value) return fallback;
+
+  const items = value
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+  return items.length ? items : fallback;
+}
+
 async function fetchWithTimeout(url, options = {}) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), CONFIG.FETCH_TIMEOUT);
@@ -655,7 +672,7 @@ async function fetchRemotiveVerifiedIndia(queries, users = []) {
   const jobs = [];
   const seenIds = new Set();
   const selectedQueries = buildVerifiedJuniorBackupQueries(queries, users);
-  const queryLimit = Number(process.env.REMOTIVE_VERIFIED_QUERY_LIMIT || 8);
+  const queryLimit = readNumberEnv("REMOTIVE_VERIFIED_QUERY_LIMIT", 3);
 
   if (!hasIndiaUsers(users) || !hasEarlyCareerSoftwareUser(users)) {
     return jobs;
@@ -1005,8 +1022,10 @@ async function fetchHimalayasIndia(queries, options = {}) {
 async function fetchHimalayasVerifiedIndia(queries, users = []) {
   const jobs = await fetchHimalayasIndia(queries, {
     source: "HimalayasVerifiedIndia",
-    queryLimit: Number(process.env.HIMALAYAS_VERIFIED_QUERY_LIMIT || 5),
-    pageLimit: Number(process.env.HIMALAYAS_VERIFIED_PAGE_LIMIT || 1),
+    queryLimit: readNumberEnv("HIMALAYAS_VERIFIED_QUERY_LIMIT", 1),
+    pageLimit: readNumberEnv("HIMALAYAS_VERIFIED_PAGE_LIMIT", 1),
+    seniorities: readCsvEnv("HIMALAYAS_VERIFIED_SENIORITIES", ["Entry-level"]),
+    requestDelayMs: readNumberEnv("HIMALAYAS_VERIFIED_REQUEST_DELAY_MS", 100),
   });
 
   return jobs.filter((job) => isStrictVerifiedBoardBackupJob(job, users));
@@ -1081,7 +1100,8 @@ async function fetchJobicyVerifiedIndia(queries, users = []) {
   const jobs = [];
   const seenIds = new Set();
   const selectedQueries = buildVerifiedJuniorBackupQueries(queries, users);
-  const queryLimit = Number(process.env.JOBICY_VERIFIED_QUERY_LIMIT || 6);
+  const queryLimit = readNumberEnv("JOBICY_VERIFIED_QUERY_LIMIT", 3);
+  const retryAttempts = readNumberEnv("VERIFIED_GROWTH_BOARD_RETRIES", 0);
   const geoModes = ["", "apac"];
 
   if (!hasIndiaUsers(users) || !hasEarlyCareerSoftwareUser(users)) {
@@ -1100,6 +1120,8 @@ async function fetchJobicyVerifiedIndia(queries, users = []) {
 
         const res = await fetchWithRetry(
           `https://jobicy.com/api/v2/remote-jobs?${params.toString()}`,
+          {},
+          retryAttempts,
         );
         const data = await readJsonResponse(
           res,
@@ -1635,8 +1657,9 @@ function isStrictVerifiedBoardBackupJob(job, users = [], options = {}) {
 async function fetchAdzunaVerifiedIndia(queries, users = []) {
   const jobs = [];
   const seenIds = new Set();
-  const queryLimit = Number(process.env.ADZUNA_VERIFIED_QUERY_LIMIT || 14);
+  const queryLimit = readNumberEnv("ADZUNA_VERIFIED_QUERY_LIMIT", 4);
   const minScore = Number(process.env.ADZUNA_VERIFIED_MIN_SCORE || 80);
+  const retryAttempts = readNumberEnv("VERIFIED_GROWTH_BOARD_RETRIES", 0);
   const strictJuniorSoftware = hasEarlyCareerSoftwareUser(users);
   const selectedQueries = buildVerifiedJuniorBackupQueries(queries, users);
 
@@ -1657,6 +1680,8 @@ async function fetchAdzunaVerifiedIndia(queries, users = []) {
       });
       const res = await fetchWithRetry(
         `https://api.adzuna.com/v1/api/jobs/in/search/1?${params.toString()}`,
+        {},
+        retryAttempts,
       );
       const data = await readJsonResponse(res, `Adzuna Verified India ${query}`);
 
@@ -1702,6 +1727,7 @@ async function fetchAdzunaVerifiedIndia(queries, users = []) {
 async function fetchCutshortVerifiedIndia(users = []) {
   const jobs = [];
   const seenIds = new Set();
+  const retryAttempts = readNumberEnv("VERIFIED_GROWTH_BOARD_RETRIES", 0);
 
   if (!hasIndiaUsers(users) || !hasEarlyCareerSoftwareUser(users)) {
     return jobs;
@@ -1709,11 +1735,15 @@ async function fetchCutshortVerifiedIndia(users = []) {
 
   for (const url of CUTSHORT_VERIFIED_INDIA_URLS) {
     try {
-      const res = await fetchWithRetry(url, {
-        headers: {
-          Accept: "text/html,application/xhtml+xml",
+      const res = await fetchWithRetry(
+        url,
+        {
+          headers: {
+            Accept: "text/html,application/xhtml+xml",
+          },
         },
-      });
+        retryAttempts,
+      );
       const html = await readTextResponse(res, `Cutshort Verified India ${url}`);
       const parsedJobs = parseCutshortVerifiedIndiaJobsFromHtml(html, url);
 

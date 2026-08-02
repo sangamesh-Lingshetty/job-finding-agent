@@ -747,7 +747,9 @@ async function runLivePreviewScan(user) {
 }
 
 async function runVerifiedGrowthTopUp(user) {
-  const scannedJobs = await fetchVerifiedIndiaGrowthJobs([user], { fastOnly: true });
+  const scannedJobs = await fetchVerifiedIndiaGrowthJobs([user], {
+    fastOnly: process.env.PREVIEW_VERIFIED_GROWTH_FAST_ONLY === "1",
+  });
   return saveToJobCache(scannedJobs);
 }
 

@@ -9711,3 +9711,111 @@ Validation:
 - `node --check frontend/pages/admin.js`: passed
 - `npm.cmd test`: passed (`193/193`)
 - `git -c safe.directory='D:/job hunting agent' diff --check`: passed
+
+## 2026-08-02 - Supply Chain Fix: Full Verified Source Fill Without Filler
+
+Problem seen on live preview:
+
+- Public preview was honestly showing only `3` jobs for `Software Engineer`,
+  `0-4 years`, `India / Remote`.
+- That was not a UI bug. The stricter 7-day public promise removed stale
+  filler and exposed the real supply gap.
+- Root cause found in code: preview top-up still called
+  `fetchVerifiedIndiaGrowthJobs(..., { fastOnly: true })`, so it mostly used
+  the thin static research lane and skipped the wider verified-source sweep.
+- Daily quality report also forced verified growth fast mode, so the report was
+  under-measuring the real verified-source lane.
+
+Code update:
+
+- `frontend/pages/api/preview-jobs.js`
+  - Public preview still loads cache/direct jobs first for speed.
+  - If fewer than `10` jobs pass, the background fill now runs the full verified
+    source lane by default.
+  - `PREVIEW_VERIFIED_GROWTH_FAST_ONLY=1` can still force the old fast-only
+    behavior if production latency becomes a problem.
+- `scripts/build-daily-quality-gate-report.js`
+  - Daily report now uses the same full verified-source lane by default.
+  - `DAILY_QUALITY_VERIFIED_GROWTH_FAST_ONLY=1` can force fast-only report mode.
+  - Report preview rules were aligned to public trust copy:
+    - no older filler lane,
+    - no widened verified-source freshness window,
+    - measure against the 7-day promise.
+- `frontend/lib/jobSources.js`
+  - Added env-safe number/CSV readers.
+  - Reduced default live verified-source query budgets so one slow board does
+    not make the whole top-up useless:
+    - Himalayas verified default: `1` high-signal query, `Entry-level`, short
+      delay.
+    - Jobicy verified default: `3` queries.
+    - Remotive verified default: `3` queries.
+    - Adzuna verified default: `4` queries.
+    - Verified board retries default to `0` through
+      `VERIFIED_GROWTH_BOARD_RETRIES`.
+
+Measured result after source-budget fix:
+
+- `npm.cmd run quality:daily` with real network access completed.
+- Verified-source top-up no longer timed out.
+- Verified-source returned `20` strict rows:
+  - `6` from `WellfoundVerifiedResearch`
+  - `14` from `AdzunaVerifiedIndia`
+- Daily preview measured `9` visible before final report alignment:
+  - `6` remote
+  - `0` hybrid
+  - `3` onsite
+- Daily delivery floor measured as met:
+  - `3/3` sendable jobs
+  - all `3` delivery jobs were remote verified-source jobs.
+
+Important correction after measurement:
+
+- That `9` included one `Explore Older` direct ATS job from `Attentive.ai`
+  posted about `10` days ago.
+- Public preview promise is now strict 7-day/no older filler.
+- After aligning the daily report to the public rule, the same measured supply
+  is effectively `8` visible:
+  - `6` remote verified-source jobs
+  - `2` direct onsite jobs.
+- Final network rerun after this report-alignment patch could not be executed
+  because the environment rejected the escalated network run due usage limit.
+  Rerun `npm.cmd run quality:daily` after the limit resets to refresh the exact
+  latest count.
+
+Brutal status:
+
+- This is a real improvement from the live `3` job state.
+- The product can now recover more verified remote India jobs in background
+  instead of stopping at the thin fast lane.
+- The 10-job goal is still not guaranteed every day under strict 7-day gates.
+- The correct promise remains:
+  `Up to 10 strong matches daily. Never filler.`
+
+Next supply move:
+
+- Keep the code as-is and refresh source data daily.
+- Backtrace the visible verified-source winners into official company/ATS
+  sources first:
+  - Matrix Requirements
+  - Gravity AI
+  - TrickCV
+  - SWARA AI
+  - PNEUMA
+  - Aadyatech
+- Repair or replace the current timeout/error sources:
+  - Comprinno (`keka`)
+  - CrowdStrike (`workday`)
+  - HackerRank (`greenhouse`)
+  - NielsenIQ (`smartrecruiters`)
+  - SaaS Labs (`kula`)
+- Continue direct company expansion, but only promote sources that repeatedly
+  produce fresh India-valid engineering jobs.
+
+Validation:
+
+- `node --check frontend/lib/jobSources.js`: passed
+- `node --check frontend/pages/api/preview-jobs.js`: passed
+- `node --check scripts/build-daily-quality-gate-report.js`: passed
+- `node --test test/dailyQualityGateReport.test.js`: passed (`9/9`)
+- `npm.cmd test`: passed (`193/193`)
+- `git -c safe.directory='D:/job hunting agent' diff --check`: passed

@@ -12,6 +12,75 @@ const WEB_LEADS_PATH = path.join(process.cwd(), "reports", "verified-web-promoti
 const OUTPUT_JSON = path.join(process.cwd(), "reports", "radar-source-priority-latest.json");
 const OUTPUT_MD = path.join(process.cwd(), "reports", "radar-source-priority-latest.md");
 
+const COMPANY_SOURCE_FIRST_POLICY = {
+  promise:
+    "Fresh India engineering jobs, remote first, from direct company ATS/career pages plus verified startup platforms after strict gates.",
+  primaryGoal:
+    "Increase high-quality daily supply without turning NextOffer into a scraped job board.",
+  liveDisplayRule:
+    "A job can show only as Direct ATS/company source or as a clearly labeled Verified Source after freshness, India, role, experience, location, and company-name hygiene gates.",
+  promotionRule:
+    "Promote a company into ProductCompanyRadar only after official ATS/company proof produces fresh India-valid engineering jobs for the target profile.",
+  blockedRule:
+    "Do not fight login walls, bot protection, or broad boards for live display. Use those sources only for report-only market signals or official URL extraction.",
+};
+
+const SOURCE_EXPANSION_LANES = [
+  {
+    priority: 1,
+    lane: "official_company_ats",
+    sources: [
+      "Greenhouse",
+      "Lever",
+      "Ashby",
+      "Workday",
+      "Oracle Cloud",
+      "SmartRecruiters",
+      "Recruitee",
+      "Workable",
+      "Personio",
+      "Keka",
+      "Kula",
+      "Rippling",
+      "Freshteam",
+      "official JSON-LD career pages",
+    ],
+    liveLabel: "Direct ATS",
+    action:
+      "Run radar:scout / verify-company-ats and promote only pass candidates with fresh India-valid roles.",
+    guardrail: "No raw company is approved just because it has an ATS. It must pass the job gate.",
+  },
+  {
+    priority: 2,
+    lane: "role_lead_to_official_backtrace",
+    sources: ["Arc.dev", "YC Jobs", "Work at a Startup", "Wellfound", "Cutshort"],
+    liveLabel: "Discovery until verified; Verified Source only after source gates",
+    action:
+      "Find current strong India/remote roles first, then backtrace each winner to official careers/ATS before registry promotion.",
+    guardrail:
+      "These sources grow the pipeline, but they do not become fake Direct ATS rows.",
+  },
+  {
+    priority: 3,
+    lane: "senior_remote_india_specialist",
+    sources: ["Crossover", "Remote Rocketship"],
+    liveLabel: "Senior Verified Source candidate",
+    action:
+      "Measure separately for 4+ / senior profiles; do not use this lane to pad 0-4 delivery.",
+    guardrail: "Senior supply must never leak into 0-4 Telegram delivery.",
+  },
+  {
+    priority: 4,
+    lane: "report_only_high_noise",
+    sources: ["Naukri Apify", "LinkedIn Easy Apply", "Instahyre"],
+    liveLabel: "None",
+    action:
+      "Use only for market intelligence and official URL extraction unless a public, stable, low-risk path proves strong source quality.",
+    guardrail:
+      "No login-only scraping, no bot-protection workarounds, and no raw public display.",
+  },
+];
+
 function readJson(filePath, fallback) {
   if (!fs.existsSync(filePath)) return fallback;
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -225,17 +294,19 @@ function buildReport() {
     generatedAt: new Date().toISOString(),
     purpose:
       "Daily source-growth priority report for the 0-4 India Software Engineer lane. It explains supply loss and ranks repair/verification work before ProductCompanyRadar promotion.",
+    companySourceFirstPolicy: COMPANY_SOURCE_FIRST_POLICY,
+    sourceExpansionLanes: SOURCE_EXPANSION_LANES,
     registry: buildRegistrySummary(),
     funnel,
     approvedCompanyPriorities: approved,
     candidateBacklog,
     verifiedWebTargets,
     nextMoves: [
-      "Do not relax senior/location gates to inflate count.",
-      "Repair or demote dead candidate ATS entries so scout capacity is not wasted.",
-      "Use verified web hits as discovery leads, then require direct ATS proof before ProductCompanyRadar promotion.",
-      "Promote only companies that produce at least one fresh preview-qualified 0-4 India Software Engineer role from a direct ATS.",
-      "Track daily movement in directPreviewQualified and Apply Today, not raw direct job volume.",
+      "Keep direct ATS/company careers as the primary supply chain and verified startup platforms as honest labeled source support.",
+      "Process official ATS families first: Greenhouse, Lever, Ashby, Keka, Kula, Rippling, Workday, Oracle, SmartRecruiters, Recruitee, Workable, Personio, Freshteam, and official JSON-LD pages.",
+      "Use Arc.dev, YC Jobs, Work at a Startup, Wellfound, and Cutshort as role-first discovery/backtrace lanes, not raw job-board display.",
+      "Keep Naukri, LinkedIn, and Instahyre report-only unless they provide clean official company URLs and pass the same gate.",
+      "Promote only companies that produce fresh India-valid engineering jobs from an official source; track directPreviewQualified and remote-first visible jobs, not raw scraped volume.",
     ],
   };
 }
@@ -327,6 +398,24 @@ function buildMarkdown(report) {
       `${lead.company}: junior=${lead.juniorJobs}, fresh=${lead.freshJobs}, score=${lead.score}, source=${lead.sources.join(", ")}`,
     "_No verified web leads are waiting for direct ATS verification._",
   );
+
+  lines.push("## Company-Source-First Policy", "");
+  lines.push(`- Promise: ${report.companySourceFirstPolicy.promise}`);
+  lines.push(`- Goal: ${report.companySourceFirstPolicy.primaryGoal}`);
+  lines.push(`- Live display rule: ${report.companySourceFirstPolicy.liveDisplayRule}`);
+  lines.push(`- Promotion rule: ${report.companySourceFirstPolicy.promotionRule}`);
+  lines.push(`- Blocked rule: ${report.companySourceFirstPolicy.blockedRule}`);
+  lines.push("");
+
+  lines.push("## Source Expansion Lanes", "");
+  lines.push("| Priority | Lane | Sources | Live label | Action | Guardrail |");
+  lines.push("| ---: | --- | --- | --- | --- | --- |");
+  for (const lane of report.sourceExpansionLanes) {
+    lines.push(
+      `| ${lane.priority} | ${lane.lane} | ${lane.sources.join(", ")} | ${lane.liveLabel} | ${lane.action} | ${lane.guardrail} |`,
+    );
+  }
+  lines.push("");
 
   lines.push("## Operating Rule", "");
   for (const move of report.nextMoves) lines.push(`- ${move}`);

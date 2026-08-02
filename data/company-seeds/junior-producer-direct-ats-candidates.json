@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "name": "American Express",
+    "priority": 2,
+    "atsType": "oracle_cloud",
+    "atsSlug": "egug.fa.us2.oraclecloud.com|CX",
+    "careersUrl": "",
+    "remoteIndiaConfidence": "medium",
+    "registryStatus": "candidate",
+    "indiaHiring": "possible",
+    "remotePolicy": "india_only_until_verified",
+    "discoveryEvidence": "Verified web lead from AdzunaVerifiedIndia. Direct ATS oracle_cloud:egug.fa.us2.oraclecloud.com|CX returned 75 jobs. Latest verification stats: strictIndia=8, freshStrictIndia=6, zeroToFour=2. Radar Scout must re-check current freshness, India eligibility, and 0-4 fit before promotion."
+  },
+  {
+    "name": "Finastra Technology",
+    "priority": 2,
+    "atsType": "workday",
+    "atsSlug": "finastra.wd3.myworkdayjobs.com|finastra|finc",
+    "careersUrl": "",
+    "remoteIndiaConfidence": "medium",
+    "registryStatus": "candidate",
+    "indiaHiring": "possible",
+    "remotePolicy": "india_only_until_verified",
+    "discoveryEvidence": "Verified web lead from AdzunaVerifiedIndia. Direct ATS workday:finastra.wd3.myworkdayjobs.com|finastra|finc returned 61 jobs. Latest verification stats: strictIndia=20, freshStrictIndia=14, zeroToFour=7. Radar Scout must re-check current freshness, India eligibility, and 0-4 fit before promotion."
+  },
+  {
+    "name": "Pitney Bowes",
+    "priority": 2,
+    "atsType": "workday",
+    "atsSlug": "pitneybowes.wd1.myworkdayjobs.com|pitneybowes|pbcareers",
+    "careersUrl": "",
+    "remoteIndiaConfidence": "medium",
+    "registryStatus": "candidate",
+    "indiaHiring": "possible",
+    "remotePolicy": "india_only_until_verified",
+    "discoveryEvidence": "Verified web lead from AdzunaVerifiedIndia. Direct ATS workday:pitneybowes.wd1.myworkdayjobs.com|pitneybowes|pbcareers returned 33 jobs. Latest verification stats: strictIndia=8, freshStrictIndia=3, zeroToFour=0. Radar Scout must re-check current freshness, India eligibility, and 0-4 fit before promotion."
+  }
+]

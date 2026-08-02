@@ -308,6 +308,34 @@ test("junior producer scorecard separates active producers and repair queues", (
   assert.equal(scorecard.classifierRepairQueue[0].company, "Repair Co");
 });
 
+test("junior producer scorecard keeps no-ATS backtrace rows per company", () => {
+  const scorecard = buildJuniorProducerScorecard([
+    {
+      decision: "reject_no_direct_ats_from_role_url",
+      lead: {
+        title: "Full Stack Engineer",
+        company: "Matrix Requirements",
+        url: "https://wellfound.com/jobs/matrix",
+      },
+      best: null,
+    },
+    {
+      decision: "reject_no_direct_ats_from_role_url",
+      lead: {
+        title: "Software Developer",
+        company: "SWARA AI",
+        url: "https://wellfound.com/jobs/swara",
+      },
+      best: null,
+    },
+  ]);
+
+  assert.deepEqual(
+    scorecard.fetchRepairQueue.map((row) => row.company).sort(),
+    ["Matrix Requirements", "SWARA AI"],
+  );
+});
+
 test("official backtrace helpers extract company and official page clues", () => {
   const html = `
     <a href="/company/venwiz">Venwiz</a>

@@ -30,10 +30,14 @@ test("mixed source catalog separates direct ATS, verified source, discovery, and
   assert.equal(byId.get("product_company_radar").status, "live_direct_ats");
   assert.equal(byId.get("jobicy_verified_india").status, "live_verified_source");
   assert.equal(byId.get("remoteok").status, "discovery_only");
+  assert.equal(byId.get("arc_dev_remote_india").status, "discovery_only");
+  assert.equal(byId.get("naukri_apify").status, "blocked_report_only");
+  assert.equal(byId.get("linkedin_easy_apply").status, "blocked_report_only");
   assert.equal(byId.get("jooble").status, "disabled");
   assert.equal(inventory.liveDirectAts, 1);
   assert.ok(inventory.liveVerifiedBackup >= 6);
   assert.ok(inventory.discoveryOnly >= 10);
+  assert.ok(inventory.blockedReportOnly >= 3);
   assert.ok(inventory.disabled >= 1);
 });
 
@@ -71,5 +75,24 @@ test("discovery-only source can become a promotion candidate without being live"
   assert.equal(report.decision, "candidate_for_verified_source_promotion");
   assert.equal(report.status, "discovery_only");
   assert.equal(report.metrics.verifiedBackupCandidates, 5);
+  assert.equal(report.metrics.visibleVerifiedBackup, 0);
+});
+
+test("blocked report-only sources never become automatic promotion candidates", () => {
+  const source = getSourceCatalog().find((item) => item.id === "naukri_apify");
+  const jobs = Array.from({ length: 8 }, (_, index) =>
+    freshJob({
+      id: `naukri-report-only-${index}`,
+      title: "Junior Software Engineer",
+      company: `Large Board Company ${index % 4}`,
+      source: "Naukri",
+      url: `https://example.com/report-only/${index}`,
+    }),
+  );
+  const report = analyzeSource(source, { jobs });
+
+  assert.equal(report.decision, "keep_blocked_report_only");
+  assert.equal(report.status, "blocked_report_only");
+  assert.equal(report.metrics.visibleDirect, 0);
   assert.equal(report.metrics.visibleVerifiedBackup, 0);
 });

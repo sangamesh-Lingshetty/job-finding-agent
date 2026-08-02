@@ -100,6 +100,8 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "JPMorgan Chase", priority: 1, atsType: "oracle_cloud", atsSlug: "jpmc.fa.oraclecloud.com|CX_1001", careersUrl: "https://careers.jpmorgan.com/global/en/home", remoteIndiaConfidence: "medium" },
   { name: "Ecolab", priority: 2, atsType: "workday", atsSlug: "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external", careersUrl: "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External", remoteIndiaConfidence: "medium" },
   { name: "LSEG", priority: 2, atsType: "workday", atsSlug: "lseg.wd3.myworkdayjobs.com|lseg|careers", careersUrl: "https://lseg.wd3.myworkdayjobs.com/Careers", remoteIndiaConfidence: "medium" },
+  { name: "Finastra Technology", priority: 2, atsType: "workday", atsSlug: "finastra.wd3.myworkdayjobs.com|finastra|finc", careersUrl: "https://finastra.wd3.myworkdayjobs.com/FINC", remoteIndiaConfidence: "medium" },
+  { name: "American Express", priority: 2, atsType: "oracle_cloud", atsSlug: "egug.fa.us2.oraclecloud.com|CX", careersUrl: "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX", remoteIndiaConfidence: "medium" },
   { name: "Salesforce", priority: 2, atsType: "greenhouse", atsSlug: "salesforce", careersUrl: "https://careers.salesforce.com/", remoteIndiaConfidence: "medium" },
   { name: "Nutanix", priority: 2, atsType: "greenhouse", atsSlug: "nutanix", careersUrl: "https://www.nutanix.com/company/careers", remoteIndiaConfidence: "medium" },
   { name: "Zoom", priority: 2, atsType: "greenhouse", atsSlug: "zoom", careersUrl: "https://careers.zoom.us/", remoteIndiaConfidence: "medium" },
@@ -142,7 +144,7 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Outmarket AI", priority: 3, atsType: "ashby", atsSlug: "outmarket", careersUrl: "https://outmarket.ai/careers", remoteIndiaConfidence: "medium" },
   {
     name: "Gravity AI",
-    priority: 3,
+    priority: 1,
     atsType: "official_jsonld",
     atsSlug: "https://careers.gravity.fast/",
     careersUrl: "https://careers.gravity.fast/",
@@ -310,6 +312,8 @@ const COMPANY_REGISTRY_DECISIONS = {
   "JPMorgan Chase": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Ecolab: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   LSEG: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "Finastra Technology": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "American Express": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Notion: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   "Hevo Data": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Almabase: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
@@ -468,7 +472,14 @@ function enrichRegistryCompany(company) {
   };
 }
 
-const PRODUCT_COMPANY_WATCHLIST = RAW_PRODUCT_COMPANY_WATCHLIST.map(enrichRegistryCompany);
+const PRODUCT_COMPANY_WATCHLIST = RAW_PRODUCT_COMPANY_WATCHLIST.map(enrichRegistryCompany).sort(
+  (left, right) => {
+    if ((left.priority || 9) !== (right.priority || 9)) {
+      return (left.priority || 9) - (right.priority || 9);
+    }
+    return String(left.name || "").localeCompare(String(right.name || ""));
+  },
+);
 
 function isApprovedRegistryCompany(company) {
   return APPROVED_REGISTRY_STATUSES.has(company.registryStatus);

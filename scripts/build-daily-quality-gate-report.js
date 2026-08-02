@@ -55,7 +55,7 @@ const CONCURRENCY = Number(process.env.DAILY_QUALITY_CONCURRENCY || 8);
 const COMPANY_TIMEOUT_MS = Number(process.env.DAILY_QUALITY_COMPANY_TIMEOUT_MS || 12000);
 const SLOW_ATS_COMPANY_TIMEOUT_MS = readNumberEnv(
   "DAILY_QUALITY_SLOW_ATS_COMPANY_TIMEOUT_MS",
-  22000,
+  30000,
 );
 const INCLUDE_VERIFIED_GROWTH = process.env.DAILY_QUALITY_INCLUDE_VERIFIED_GROWTH !== "0";
 const VERIFIED_GROWTH_FAST_ONLY =
@@ -137,9 +137,9 @@ function selectCompanies() {
     .filter((company) => company.atsType && !["unknown", "custom"].includes(company.atsType))
     .filter((company) => companyMatchesTargets(company))
     .sort((left, right) => {
+      if (left.priority !== right.priority) return left.priority - right.priority;
       const rankDiff = atsRank(left.atsType) - atsRank(right.atsType);
       if (rankDiff !== 0) return rankDiff;
-      if (left.priority !== right.priority) return left.priority - right.priority;
       return left.name.localeCompare(right.name);
     })
     .slice(COMPANY_OFFSET, COMPANY_OFFSET + COMPANY_LIMIT);

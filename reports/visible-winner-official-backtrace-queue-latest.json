@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-01T08:11:03.628Z",
+  "generatedAt": "2026-08-02T16:10:28.294Z",
   "purpose": "Convert verified board winners into official company/ATS sources before ProductCompanyRadar promotion.",
   "rule": "No board-only promotion. Promote only after a supported official ATS/company source passes India, freshness, role, and 0-4 gates.",
   "targetUser": {
@@ -26,7 +26,7 @@
       "roleUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 230,
+      "priorityScore": 210,
       "directAtsCandidates": [],
       "knownRadarCompany": null,
       "companyPages": [],
@@ -53,7 +53,7 @@
       "roleUrl": "https://wellfound.com/jobs/3991521-full-stack-engineer",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 230,
+      "priorityScore": 210,
       "directAtsCandidates": [],
       "knownRadarCompany": {
         "name": "Gravity AI",
@@ -106,33 +106,6 @@
       "nextAction": "find_official_careers_url_or_supported_ats"
     },
     {
-      "company": "PNEUMA",
-      "title": "Full Stack Engineer Intern",
-      "location": "Remote India / Bangalore Urban",
-      "posted": "2026-07-28",
-      "source": "WellfoundVerifiedResearch",
-      "sourceFile": "data\\company-seeds\\visible-winner-role-first-leads.json",
-      "roleUrl": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern",
-      "decision": "reject_no_direct_ats_from_role_url",
-      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 210,
-      "directAtsCandidates": [],
-      "knownRadarCompany": null,
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "searchQueries": [
-        "\"PNEUMA\" careers \"Full Stack Engineer Intern\"",
-        "\"PNEUMA\" jobs \"Full Stack Engineer Intern\"",
-        "\"PNEUMA\" \"Full Stack Engineer Intern\" \"India\"",
-        "\"PNEUMA\" software engineer careers India remote",
-        "\"PNEUMA\" Greenhouse jobs",
-        "\"PNEUMA\" Lever jobs",
-        "\"PNEUMA\" Ashby jobs",
-        "\"PNEUMA\" Workable jobs"
-      ],
-      "nextAction": "find_official_careers_url_or_supported_ats"
-    },
-    {
       "company": "SWARA AI",
       "title": "Software Developer",
       "location": "Remote India / Worldwide",
@@ -156,6 +129,33 @@
         "\"SWARA AI\" Lever jobs",
         "\"SWARA AI\" Ashby jobs",
         "\"SWARA AI\" Workable jobs"
+      ],
+      "nextAction": "find_official_careers_url_or_supported_ats"
+    },
+    {
+      "company": "PNEUMA",
+      "title": "Full Stack Engineer Intern",
+      "location": "Remote India / Bangalore Urban",
+      "posted": "2026-07-28",
+      "source": "WellfoundVerifiedResearch",
+      "sourceFile": "data\\company-seeds\\visible-winner-role-first-leads.json",
+      "roleUrl": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 210,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "searchQueries": [
+        "\"PNEUMA\" careers \"Full Stack Engineer Intern\"",
+        "\"PNEUMA\" jobs \"Full Stack Engineer Intern\"",
+        "\"PNEUMA\" \"Full Stack Engineer Intern\" \"India\"",
+        "\"PNEUMA\" software engineer careers India remote",
+        "\"PNEUMA\" Greenhouse jobs",
+        "\"PNEUMA\" Lever jobs",
+        "\"PNEUMA\" Ashby jobs",
+        "\"PNEUMA\" Workable jobs"
       ],
       "nextAction": "find_official_careers_url_or_supported_ats"
     },

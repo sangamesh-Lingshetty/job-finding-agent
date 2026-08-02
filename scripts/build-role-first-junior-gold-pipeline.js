@@ -240,7 +240,8 @@ function cleanSlug(value = "") {
 }
 
 function candidateIdentity(candidate = {}) {
-  return `${candidate.atsType || ""}:${candidate.atsSlug || ""}`.toLowerCase();
+  if (!candidate?.atsType || !candidate?.atsSlug) return "";
+  return `${candidate.atsType}:${candidate.atsSlug}`.toLowerCase();
 }
 
 function normalizeAtsSlugForCompare(value = "") {
@@ -1654,8 +1655,10 @@ function writeMarkdown(report) {
   } else {
     for (const row of repairRows) {
       const note = row.repairNotes[0];
+      const sourceLabel =
+        row.atsType && row.atsSlug ? ` (${row.atsType}:${row.atsSlug})` : "";
       lines.push(
-        `- ${row.nextAction}: ${row.company} (${row.atsType}:${row.atsSlug}) ${note?.lead ? `from ${note.lead}` : ""}`,
+        `- ${row.nextAction}: ${row.company}${sourceLabel} ${note?.lead ? `from ${note.lead}` : ""}`,
       );
     }
     lines.push("");

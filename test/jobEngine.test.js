@@ -674,7 +674,7 @@ test("Apply Today, Good Backup, and direct preview use bounded freshness windows
   assert.equal(engine.isFreshActiveJob(deliveryBackup), true);
   assert.equal(engine.isApplyTodayFreshnessEligible(deliveryBackup), false);
   assert.equal(engine.isPreviewActiveJob(deliveryBackup), true);
-  assert.equal(engine.isFreshActiveJob(previewOnly), true);
+  assert.equal(engine.isFreshActiveJob(previewOnly), false);
   assert.equal(engine.isPreviewGoodBackupFreshnessEligible(previewOnly), false);
   assert.equal(engine.isPreviewActiveJob(previewOnly), true);
   assert.equal(engine.isPreviewFreshnessEligible(previewOnly), true);

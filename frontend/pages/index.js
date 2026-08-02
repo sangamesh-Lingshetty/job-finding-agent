@@ -355,19 +355,23 @@ export default function Home() {
     ) {
       lanes.goodBackup = fallbackJobs;
     }
-    const visibleCount =
+    const freshVisibleCount =
       lanes.topMatches.length ||
       (lanes.applyToday.length +
         lanes.goodBackup.length +
-        lanes.exploreOlder.length +
         lanes.verifiedWeb.length);
+    const olderCount = lanes.exploreOlder.length;
+    const visibleCount = freshVisibleCount + olderCount;
 
     setPreviewLanes(lanes);
     setPreviewStats({
       visibleCount,
+      freshVisibleCount,
+      olderCount,
       scanned: Number(data.totalScanned) || 0,
       matched: Number(data.totalMatched) || 0,
       eligiblePool: Number(data.eligiblePool || data.totalMatched) || 0,
+      olderEligiblePool: Number(data.olderEligiblePool) || olderCount,
       hiddenAfterCap: Number(data.hiddenAfterCap) || 0,
       freshnessWindowDays: Number(data.freshnessWindowDays) || 7,
       rejected: Number(data.totalRejected) || 0,
@@ -556,6 +560,7 @@ export default function Home() {
         : [
             ...previewLanes.applyToday,
             ...previewLanes.goodBackup,
+            ...previewLanes.exploreOlder,
             ...previewLanes.verifiedWeb,
           ]
     )
@@ -712,7 +717,7 @@ export default function Home() {
                 Preview jobs <span aria-hidden="true">&rarr;</span>
               </button>
               <p className="hero-note">
-                No credit card. Fresh 7-day matches. Never filler.
+                No credit card. Fresh first. Older jobs separate.
               </p>
             </div>
           </section>
@@ -729,6 +734,7 @@ export default function Home() {
             <div>
               <strong>Up to 10</strong>
               <span>fresh 7-day matches, never filler</span>
+              <small>Older valid jobs stay separate.</small>
             </div>
           </section>
 
@@ -799,12 +805,18 @@ export default function Home() {
               {!previewLoading && previewStats ? (
                 <div className="preview-stats">
                   <div>
-                    <strong>{previewStats.visibleCount}</strong>
-                    <span>jobs shown</span>
+                    <strong>
+                      {previewStats.freshVisibleCount ?? previewStats.visibleCount}
+                    </strong>
+                    <span>fresh jobs</span>
                   </div>
                   <div>
                     <strong>{previewStats.freshnessWindowDays}d</strong>
                     <span>fresh window</span>
+                  </div>
+                  <div>
+                    <strong>{previewStats.olderCount || 0}</strong>
+                    <span>older valid jobs</span>
                   </div>
                   <div>
                     <strong>0</strong>
@@ -836,16 +848,20 @@ export default function Home() {
               {!previewLoading && previewDone && previewStats?.visibleCount ? (
                 <div className="preview-results">
                   {renderPreviewLane(
-                    "Remote-First Matches",
-                    "Direct company jobs and verified sources, ranked remote first.",
+                    "Fresh Remote-First Matches",
+                    "Jobs from the last 7 days that cleared every gate.",
                     previewLanes.topMatches.length
                       ? previewLanes.topMatches
                       : [
                           ...previewLanes.applyToday,
                           ...previewLanes.goodBackup,
-                          ...previewLanes.exploreOlder,
                           ...previewLanes.verifiedWeb,
                         ],
+                  )}
+                  {renderPreviewLane(
+                    "More Valid Jobs",
+                    "Older 8-14 day matches kept separate so you can decide.",
+                    previewLanes.exploreOlder,
                   )}
                 </div>
               ) : null}
@@ -1383,6 +1399,12 @@ export default function Home() {
           font-size: 0.95rem;
         }
 
+        .proof-bar small {
+          color: #5eead4;
+          font-size: 0.78rem;
+          font-weight: 800;
+        }
+
         .preview-panel {
           overflow: hidden;
           max-width: 100%;
@@ -1497,7 +1519,7 @@ export default function Home() {
 
         .preview-stats {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+          grid-template-columns: repeat(4, minmax(0, 1fr));
           border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 

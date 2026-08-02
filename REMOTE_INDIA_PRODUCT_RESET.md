@@ -9819,3 +9819,408 @@ Validation:
 - `node --test test/dailyQualityGateReport.test.js`: passed (`9/9`)
 - `npm.cmd test`: passed (`193/193`)
 - `git -c safe.directory='D:/job hunting agent' diff --check`: passed
+
+## 2026-08-02 - Preview UX: Fresh First, Older Jobs Separate
+
+Decision:
+
+- Keep the main preview promise strict:
+  - last `7` days,
+  - strong profile match,
+  - India/remote eligibility,
+  - no filler.
+- Add a separate preview-only section for older valid jobs from the wider
+  `8-14` day window.
+- Do not mix older jobs into the fresh count.
+- Do not use older jobs for the morning delivery promise.
+- This is a temporary launch bridge while the supply chain keeps improving.
+
+Why:
+
+- Showing only `3` fresh jobs is honest, but it can make users think there is
+  nothing useful in the product.
+- We already have older valid/direct/verified jobs in the cache.
+- Users may still want to apply to an `8-14` day old company career-page job.
+- Separating the section protects trust:
+  - fresh jobs remain fresh,
+  - older jobs are clearly labeled,
+  - no fake padding.
+
+Code update:
+
+- `frontend/pages/api/preview-jobs.js`
+  - Re-enabled `exploreOlder` for preview API only with a limit of `10`.
+  - Main `jobs` array still contains fresh public candidates only.
+  - Older direct ATS jobs are returned in `exploreOlder`.
+  - Verified-source jobs can use the wider preview freshness window, but
+    `8-14` day rows are moved into the older section as `Older Verified Source`
+    instead of being mixed into the fresh lane.
+  - Response now includes `olderEligiblePool`.
+- `frontend/pages/index.js`
+  - Preview stats now show:
+    - fresh jobs,
+    - fresh window,
+    - older valid jobs,
+    - filler jobs.
+  - Main lane title changed to `Fresh Remote-First Matches`.
+  - Added `More Valid Jobs` lane:
+    - copy: `Older 8-14 day matches kept separate so you can decide.`
+  - Hero note changed to:
+    - `No credit card. Fresh first. Older jobs separate.`
+  - Proof bar includes:
+    - `Older valid jobs stay separate.`
+
+Important guardrail:
+
+- This does not relax Telegram/daily delivery.
+- This does not turn the product into a generic job board.
+- Older jobs remain a visibly separate preview browsing section only.
+
+Validation:
+
+- `node --check frontend/pages/api/preview-jobs.js`: passed
+- `node --check frontend/pages/index.js`: passed
+- `npm.cmd test`: passed (`193/193`)
+- `git -c safe.directory='D:/job hunting agent' diff --check`: passed
+
+## 2026-08-02 - Company-Source-First Supply Chain Guardrails
+
+Decision:
+
+- The goal is still more high-quality daily jobs, not more raw rows.
+- NextOffer must not become another job board.
+- Direct company ATS/career pages stay the primary supply chain.
+- Verified startup platforms can support delivery only with honest labels and
+  strict gates.
+- Broad/noisy/login-heavy boards are not live supply.
+
+Product promise encoded:
+
+- Fresh India engineering jobs.
+- Remote first, then hybrid/onsite only when the user/profile allows it.
+- Direct company ATS/career pages plus verified startup platforms.
+- Up to 10 strong matches, never filler.
+- Separate experience lanes: `0-4` must not receive senior leakage, and senior
+  profiles must be measured separately.
+
+Code/report update:
+
+- `scripts/build-radar-source-priority.js`
+  - Added `companySourceFirstPolicy` to the JSON report.
+  - Added source expansion lanes:
+    - Priority `1`: official ATS/company careers:
+      `Greenhouse`, `Lever`, `Ashby`, `Workday`, `Oracle Cloud`,
+      `SmartRecruiters`, `Recruitee`, `Workable`, `Personio`, `Keka`, `Kula`,
+      `Rippling`, `Freshteam`, official `JSON-LD` career pages.
+    - Priority `2`: role-first discovery/backtrace:
+      `Arc.dev`, `YC Jobs`, `Work at a Startup`, `Wellfound`, `Cutshort`.
+    - Priority `3`: senior-only remote India specialist lane:
+      `Crossover`, `Remote Rocketship`.
+    - Priority `4`: blocked/report-only high-noise lane:
+      `Naukri Apify`, `LinkedIn Easy Apply`, `Instahyre`.
+  - Updated next moves so future supply work focuses on official ATS families,
+    role-first official backtrace, and remote-first visible outcomes.
+- `scripts/build-mixed-source-gate-report.js`
+  - Added `Arc.dev Remote India` as discovery/backtrace only.
+  - Added `Crossover India` as senior verified-source candidate only.
+  - Added `Remote Rocketship` as discovery only.
+  - Added `Instahyre`, `Naukri Apify`, and `LinkedIn Easy Apply` as
+    `blocked_report_only`.
+  - Added a hard decision path: `blocked_report_only` sources return
+    `keep_blocked_report_only` and cannot auto-promote.
+- `test/mixedSourceGateReport.test.js`
+  - Added assertions for Arc.dev, Naukri, LinkedIn, and the blocked/report-only
+    promotion guard.
+
+Generated local reports:
+
+- `reports/radar-source-priority-latest.json`
+- `reports/radar-source-priority-latest.md`
+- `reports/mixed-source-gate-latest.json`
+- `reports/mixed-source-gate-latest.md`
+
+Latest local source-priority snapshot:
+
+- Registry entries: `162`
+- Approved active ATS companies: `68`
+- Direct jobs in latest shortlist report: `1158`
+- Strict India direct jobs: `971`
+- Direct preview-qualified jobs: `17`
+- Total visible shortlist jobs: `10`
+- Verified web targets waiting official backtrace: `15`
+- Candidate repair backlog: `20`
+
+Mixed-source inventory after the guardrail update:
+
+- Total tracked sources: `34`
+- Live direct ATS: `1`
+- Live verified source: `6`
+- Discovery only: `23`
+- Blocked/report-only: `3`
+- Disabled/hold: `1`
+
+Brutal next move:
+
+- Process the `15` verified web targets and visible winners as official
+  backtrace candidates first.
+- Batch verify only official ATS/company pages.
+- Promote only companies that produce fresh India-valid engineering roles.
+- Keep Naukri/LinkedIn/Instahyre as market-signal/report-only lanes unless
+  they expose clean official company URLs that pass the same gate.
+- This is the fastest path to more jobs without sacrificing the trust promise.
+
+Validation:
+
+- `node --check scripts/build-radar-source-priority.js`: passed
+- `node --check scripts/build-mixed-source-gate-report.js`: passed
+- `node --check test/mixedSourceGateReport.test.js`: passed
+- `node --test test/mixedSourceGateReport.test.js`: passed (`4/4`)
+- `npm.cmd test`: passed (`194/194`)
+- `git -c safe.directory="D:/job hunting agent" diff --check`: passed
+
+## 2026-08-02 - Verified Winner Official Backtrace Batch 1
+
+Goal:
+
+- Convert proven verified-source/web winners into official company ATS sources.
+- Promote only companies that pass the same direct ATS, India, freshness, role,
+  and `0-4` gates.
+- Keep the product company-source-first without padding from noisy boards.
+
+Batch run:
+
+- Refreshed `reports/early-career-producer-radar-latest.*`.
+- Ran the top `15` verified web producer leads through direct ATS verification:
+  - `Phenom`
+  - `Light & Wonder`
+  - `Capgemini`
+  - `Amazon`
+  - `Vertiv Group`
+  - `Align Technology`
+  - `veralto`
+  - `Upland Software`
+  - `American Express`
+  - `London Stock Exchange Group`
+  - `Maersk`
+  - `KLA`
+  - `Pitney Bowes`
+  - `Finastra Technology`
+  - `The Walt Disney Company`
+
+Verification result:
+
+- `keep_watch_candidate_junior`: `3`
+  - `Finastra Technology`
+  - `Vertiv Group`
+  - `American Express`
+- `keep_watch_candidate`: `1`
+  - `Light & Wonder`
+- `watch_candidate`: `1`
+  - `Pitney Bowes`
+- `reject_no_strict_india_jobs`: `1`
+  - `Amazon`
+- `reject_no_verified_direct_source`: `9`
+
+Important details:
+
+- `Vertiv Group` was already in ProductCompanyRadar, so it was not duplicated.
+- `Pitney Bowes` had direct ATS proof but failed the `0-4` profile gate in Radar
+  Scout, so it was not promoted.
+- `Finastra Technology` and `American Express` passed
+  `pass_promotion_candidate_0_4`.
+
+Code update:
+
+- `frontend/lib/sources/productCompanyRadar.js`
+  - Added `Finastra Technology`:
+    - ATS: `workday`
+    - slug: `finastra.wd3.myworkdayjobs.com|finastra|finc`
+    - careers: `https://finastra.wd3.myworkdayjobs.com/FINC`
+    - status: `keep_watch`
+    - India hiring: `verified`
+  - Added `American Express`:
+    - ATS: `oracle_cloud`
+    - slug: `egug.fa.us2.oraclecloud.com|CX`
+    - careers:
+      `https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX`
+    - status: `keep_watch`
+    - India hiring: `verified`
+- `scripts/build-daily-quality-gate-report.js`
+  - Increased slow ATS health timeout from `22000ms` to `30000ms`.
+  - Reason: American Express and Vertiv passed targeted Radar Scout but were
+    being falsely marked as timeout failures in the full daily report.
+
+Targeted post-promotion scout:
+
+- Approved measured: `3`
+- Candidate verification: `0`
+- `American Express`: `approved_current_0_4_supply`
+- `Finastra Technology`: `approved_current_0_4_supply`
+- `Vertiv Group`: still needs early-career proof repair in the scout decision,
+  but the later daily timeout fix allowed it to contribute profile-passed supply.
+
+Final full `quality:daily` result after promotion and timeout fix:
+
+- Companies scanned: `24`
+- Fetch failures/timeouts: `3` (down from `8`)
+- Direct jobs scanned: `920`
+- India passed: `346`
+- India + freshness passed: `136`
+- `0-4` profile passed: `33`
+- Final visible preview jobs: `10`
+- Preview work modes: `remote=6`, `hybrid=2`, `onsite=2`
+- Primary fresh visible jobs: `4`
+- Verified Source lane: `6`
+- Daily sendable jobs: `3`
+- Meets 3-job delivery floor: `yes`
+- Approved fetchable companies: `70`
+- Gap to 500 approved fetchable companies: `430`
+
+Final visible jobs from the measured report:
+
+1. `Finastra Technology` - `Associate Software Engineer` - Direct ATS -
+   Hybrid India.
+2. `American Express` - `Software Engineer II` - Direct ATS - Hybrid India.
+3. `Maersk` - `Associate Software Engineer` - Direct ATS - Onsite India.
+4. `JPMorgan Chase` - `Software Engineer II- Python` - Direct ATS - Onsite
+   India.
+5. `Matrix Requirements` - `Full Stack Engineer - Spring Boot + React` -
+   Verified Source - Remote India.
+6. `Gravity AI` - `Full Stack Engineer` - Verified Source - Remote India.
+7. `TrickCV` - `Software Engineer` - Verified Source - Remote India/Worldwide.
+8. `SWARA AI` - `Software Developer` - Verified Source - Remote
+   India/Worldwide.
+9. `PNEUMA` - `Full Stack Engineer Intern` - Verified Source - Remote India.
+10. `Aadyatech` - `Software Engineer` - Verified Source - Remote
+    India/Worldwide.
+
+Brutal status:
+
+- This batch worked.
+- Direct ATS preview supply improved without relaxing gates.
+- The direct daily delivery count is still `0` because the morning delivery is
+  correctly remote-first, and the strongest remote jobs in this run are still
+  verified-source rows.
+- The next supply bottleneck is not raw volume. It is direct-company remote
+  junior supply.
+- Next move:
+  - repair the remaining `keka` fetch timeouts:
+    `GoKwik`, `Loop Health`, `Scrut Automation`,
+  - continue official backtrace for the remaining verified-source remote
+    winners,
+  - repeat the same 15-company verification batch for the next offset.
+
+Validation:
+
+- `node --check frontend/lib/sources/productCompanyRadar.js`: passed
+- `node --check scripts/build-daily-quality-gate-report.js`: passed
+- `node --check scripts/radar-junior-verify.js`: passed
+- `node --check scripts/verify-junior-source-leads.js`: passed
+- `node --test test/dailyQualityGateReport.test.js test/mixedSourceGateReport.test.js`:
+  passed (`13/13`)
+- `npm.cmd test`: passed (`194/194`)
+- `git -c safe.directory="D:/job hunting agent" diff --check`: passed
+
+## 2026-08-02 - Supply Chain Trust Fix: Winner Backtrace + 7-Day Telegram
+
+Goal:
+
+- Increase strong jobs without turning NextOffer into another job board.
+- Keep the flow company-source-first:
+  `verified visible winner -> official company/ATS backtrace -> scout gate -> ProductCompanyRadar`.
+- Keep Telegram stricter than preview:
+  - Telegram/daily delivery: `7` days only.
+  - Landing preview: fresh first, with `8-14` day jobs allowed only in the
+    separate preview-only older lane.
+
+Code changes:
+
+- `frontend/lib/jobEngine.js`
+  - Changed the default `TELEGRAM_MAX_JOB_AGE_DAYS` from `14` to `7`.
+  - Reason: older jobs can help preview browsing, but the daily Telegram
+    promise must stay fresh.
+- `frontend/lib/sources/productCompanyRadar.js`
+  - Promoted `Gravity AI` from priority `3` to priority `1`.
+  - Reason: it is an existing official `official_jsonld` source with proven
+    remote India/profile-passed supply.
+  - Sorted `PRODUCT_COMPANY_WATCHLIST` by priority before export so high
+    priority sources are actually eligible earlier.
+- `scripts/build-daily-quality-gate-report.js`
+  - Changed daily company selection to sort by business priority before ATS
+    family.
+  - Reason: a proven official remote source should not be pushed behind lower
+    priority ATS families just because its source type is slower.
+- `scripts/build-role-first-junior-gold-pipeline.js`
+  - Fixed empty ATS candidate identity.
+  - Before: no-ATS rows keyed as `":"`, collapsing all failed visible winners
+    under one company in the scorecard.
+  - After: each company keeps its own official backtrace/repair row.
+  - Cleaned the repair queue display so no-ATS rows no longer print `(:)`.
+- `test/jobEngine.test.js`
+  - Updated freshness assertions so a `13` day job is preview-valid but not
+    Telegram/delivery-valid.
+- `test/roleFirstJuniorGoldPipeline.test.js`
+  - Added regression coverage to make sure no-ATS backtrace rows remain
+    separated per company.
+
+Official winner backtrace run:
+
+- Command: `npm.cmd run junior:visible-backtrace`
+- Visible winner leads inspected: `10`
+- Direct ATS resolved from role URLs: `0`
+- Gold role producers promoted: `0`
+- Official backtrace queue: `10`
+- Queue now correctly tracks each company separately:
+  - `Matrix Requirements`
+  - `Gravity AI`
+  - `TrickCV`
+  - `SWARA AI`
+  - `PNEUMA`
+  - `Aadyatech`
+  - `Venwiz`
+  - `Fluexy`
+  - `Toddle`
+  - `StructAI`
+
+Important interpretation:
+
+- These are still good visible jobs.
+- They did not expose a supported official ATS directly from the role URL.
+- Therefore they must not be promoted as Direct ATS yet.
+- The correct next action is manual/official-page backtrace for the top rows,
+  then scout only official ATS/company URLs.
+
+Final daily quality run after the priority and freshness fixes:
+
+- Companies scanned: `24`
+- Fetch errors/timeouts: `4`
+- Direct jobs scanned: `735`
+- India + freshness passed: `111`
+- `0-4` profile passed: `29`
+- Final visible preview jobs: `9`
+- Preview work modes: `remote=6`, `hybrid=1`, `onsite=2`
+- Strong Match lane: `3`
+- Verified Source lane: `6`
+- Explore Older lane: `0`
+- Daily sendable jobs: `3`
+- Delivery work modes: `remote=3`, `hybrid=0`, `onsite=0`
+- Meets 3-job delivery floor: `yes`
+- Gravity AI now appears in the daily source scan:
+  - `official_jsonld`
+  - `direct=1`
+  - `india=1`
+  - `fresh=1`
+  - `profile=1`
+
+Brutal status:
+
+- This was a trust and source-ordering improvement, not a volume hack.
+- The product still has the minimum Telegram floor: `3` strong fresh remote
+  jobs.
+- Landing preview is currently `9`, not `10`, because we refuse filler.
+- Direct-company remote junior supply is still the bottleneck.
+- The next supply move remains:
+  - take the top official backtrace queue rows,
+  - find official careers/ATS URLs only,
+  - promote only if the same gates pass,
+  - keep verified platforms as honest `Verified Source`, not fake Direct ATS.

@@ -1,6 +1,6 @@
 {
   "date": "2026-08-02",
-  "generatedAt": "2026-08-02T07:39:34.267Z",
+  "generatedAt": "2026-08-02T16:22:41.756Z",
   "targetUser": {
     "id": "daily-quality-software-0-4",
     "job_role": "Software Engineer",
@@ -14,7 +14,7 @@
     "targets": [],
     "concurrency": 8,
     "companyTimeoutMs": 12000,
-    "slowAtsCompanyTimeoutMs": 22000,
+    "slowAtsCompanyTimeoutMs": 30000,
     "includeVerifiedGrowth": true,
     "verifiedGrowthTimeoutMs": 40000,
     "verifiedGrowthFastOnly": false,
@@ -25,84 +25,87 @@
     "childSmartRecruitersDetailLimit": 8
   },
   "registry": {
-    "totalCompanies": 162,
-    "approvedFetchableCompanies": 68,
+    "totalCompanies": 164,
+    "approvedFetchableCompanies": 70,
     "companiesScanned": 24,
-    "fetchErrorsOrTimeouts": 5,
-    "gapTo500": 432,
+    "fetchErrorsOrTimeouts": 4,
+    "gapTo500": 430,
     "atsMix": {
+      "workday": 7,
       "greenhouse": 30,
-      "workday": 6,
-      "smartrecruiters": 1,
-      "ashby": 11,
       "lever": 8,
-      "oracle_cloud": 2,
-      "keka": 8,
       "official_jsonld": 1,
+      "ashby": 11,
+      "oracle_cloud": 3,
+      "smartrecruiters": 1,
+      "keka": 8,
       "kula": 1
     }
   },
   "gates": {
-    "scanned": 637,
-    "radarCandidateJobs": 257,
-    "indiaPassed": 293,
-    "freshnessPassed": 257,
-    "indiaFreshnessPassed": 99,
+    "scanned": 735,
+    "radarCandidateJobs": 255,
+    "indiaPassed": 263,
+    "freshnessPassed": 403,
+    "indiaFreshnessPassed": 111,
     "zeroToFourPassed": 29,
-    "rejectedSeniorNoisy": 70,
-    "lowScoreRejected": 0,
+    "rejectedSeniorNoisy": 81,
+    "lowScoreRejected": 1,
     "rejectionBreakdown": {
       "role": 55,
-      "level": 14,
-      "blocked": 1
+      "level": 25,
+      "blocked": 1,
+      "lowScore": 1
     },
     "byLocationStatus": {
-      "india_rejected": 341,
-      "india_onsite_verified": 229,
-      "global_india_eligible": 25,
-      "india_possible": 3,
-      "india_hybrid_verified": 15,
-      "india_remote_verified": 24
+      "india_rejected": 469,
+      "india_onsite_verified": 156,
+      "india_remote_verified": 26,
+      "india_hybrid_verified": 36,
+      "global_india_eligible": 27,
+      "no_restriction_remote": 18,
+      "india_possible": 3
     },
     "byRole": {
-      "unknown": 224,
-      "fullstack": 20,
-      "frontend": 6,
-      "backend": 24,
-      "mobile": 7,
-      "software": 99,
-      "qa": 14,
-      "sales": 107,
+      "sales": 81,
+      "unknown": 263,
+      "management": 46,
+      "backend": 31,
+      "support": 14,
+      "qa": 28,
+      "software": 109,
+      "frontend": 12,
+      "devops": 30,
+      "ai": 9,
       "finance": 8,
-      "product": 17,
-      "management": 27,
-      "security": 5,
-      "ai": 7,
-      "devops": 21,
-      "hr": 2,
-      "support": 20,
-      "embedded": 6,
+      "product": 24,
       "marketing": 17,
-      "data": 3,
-      "design": 3
+      "fullstack": 22,
+      "mobile": 17,
+      "security": 10,
+      "hr": 3,
+      "design": 4,
+      "embedded": 2,
+      "data": 4,
+      "content": 1
     },
     "byLevel": {
-      "unknown": 416,
-      "lead": 104,
-      "senior": 100,
-      "entry": 10,
-      "mid": 7
+      "unknown": 394,
+      "lead": 136,
+      "senior": 188,
+      "entry": 9,
+      "mid": 8
     }
   },
   "finalPreview": {
     "count": 9,
-    "primaryFreshCount": 2,
-    "olderBackupCount": 7,
-    "olderVerifiedSourceCount": 7,
+    "primaryFreshCount": 3,
+    "olderBackupCount": 6,
+    "olderVerifiedSourceCount": 6,
     "workModeCounts": {
       "remote": 6,
-      "hybrid": 0,
-      "onsite": 3,
+      "hybrid": 1,
+      "onsite": 2,
       "other": 0
     },
     "dailyDelivery": {
@@ -129,7 +132,7 @@
           "posted": "2026-07-30",
           "freshness": "Posted 3d ago",
           "freshnessRank": 35,
-          "postedAgeDays": 3.3190855787037035,
+          "postedAgeDays": 3.6823714930555553,
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
           "experience": "0-4 fit",
@@ -147,7 +150,7 @@
           "posted": "2026-07-30",
           "freshness": "Posted 3d ago",
           "freshnessRank": 35,
-          "postedAgeDays": 3.3190891666666666,
+          "postedAgeDays": 3.6823752662037035,
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
           "experience": "0-4 fit",
@@ -165,7 +168,7 @@
           "posted": "2026-07-29",
           "freshness": "Posted 4d ago",
           "freshnessRank": 35,
-          "postedAgeDays": 4.319078900462963,
+          "postedAgeDays": 4.682365162037037,
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
           "experience": "open level",
@@ -177,13 +180,31 @@
     },
     "laneCounts": {
       "applyToday": 0,
-      "strongMatch": 2,
-      "exploreOlder": 1,
+      "strongMatch": 3,
+      "exploreOlder": 0,
       "verifiedBackup": 6,
       "verifiedSource": 6
     },
     "applyToday": [],
     "strongMatch": [
+      {
+        "lane": "Strong Match",
+        "score": 100,
+        "title": "Associate Software Engineer",
+        "company": "Finastra Technology",
+        "location": "Pune",
+        "source": "ProductCompanyRadar",
+        "posted": "Posted 2 Days Ago",
+        "freshness": "Posted 1d ago",
+        "freshnessRank": 50,
+        "postedAgeDays": 1.9583333333333333,
+        "locationStatus": "india_hybrid_verified",
+        "workMode": "hybrid",
+        "experience": "0-4 fit",
+        "roleMatch": "exact",
+        "applyWindowScore": 94,
+        "url": "https://finastra.wd3.myworkdayjobs.com/FINC/job/Pune/Associate-Software-Engineer_REQ0126_0035900"
+      },
       {
         "lane": "Strong Match",
         "score": 100,
@@ -212,7 +233,7 @@
         "posted": "2026-07-31",
         "freshness": "Posted 2d ago",
         "freshnessRank": 35,
-        "postedAgeDays": 2.318919675925926,
+        "postedAgeDays": 2.682131365740741,
         "locationStatus": "india_onsite_verified",
         "workMode": "onsite",
         "experience": "0-4 fit",
@@ -221,26 +242,7 @@
         "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210746313"
       }
     ],
-    "exploreOlder": [
-      {
-        "lane": "Explore Older",
-        "score": 100,
-        "title": "Software Engineer-II (Backend)",
-        "company": "Attentive.ai",
-        "location": "Noida, UP, India",
-        "source": "ProductCompanyRadar",
-        "posted": "2026-07-23",
-        "freshness": "Posted 10d ago",
-        "freshnessRank": 35,
-        "postedAgeDays": 10.31903693287037,
-        "locationStatus": "india_onsite_verified",
-        "workMode": "onsite",
-        "experience": "0-4 fit",
-        "roleMatch": "adjacent",
-        "applyWindowScore": 79,
-        "url": "https://attentiveos.keka.com/careers/jobdetails/137190"
-      }
-    ],
+    "exploreOlder": [],
     "verifiedBackup": [
       {
         "lane": "Verified Source",
@@ -252,7 +254,7 @@
         "posted": "2026-07-30",
         "freshness": "Posted 3d ago",
         "freshnessRank": 35,
-        "postedAgeDays": 3.3190855787037035,
+        "postedAgeDays": 3.6823714930555553,
         "locationStatus": "india_remote_verified",
         "workMode": "remote",
         "experience": "0-4 fit",
@@ -270,7 +272,7 @@
         "posted": "2026-07-30",
         "freshness": "Posted 3d ago",
         "freshnessRank": 35,
-        "postedAgeDays": 3.3190891666666666,
+        "postedAgeDays": 3.6823752662037035,
         "locationStatus": "india_remote_verified",
         "workMode": "remote",
         "experience": "0-4 fit",
@@ -288,7 +290,7 @@
         "posted": "2026-07-29",
         "freshness": "Posted 4d ago",
         "freshnessRank": 35,
-        "postedAgeDays": 4.319078900462963,
+        "postedAgeDays": 4.682365162037037,
         "locationStatus": "india_remote_verified",
         "workMode": "remote",
         "experience": "open level",
@@ -306,7 +308,7 @@
         "posted": "2026-07-28",
         "freshness": "Posted 5d ago",
         "freshnessRank": 35,
-        "postedAgeDays": 5.319072418981482,
+        "postedAgeDays": 5.682359131944445,
         "locationStatus": "india_remote_verified",
         "workMode": "remote",
         "experience": "open level",
@@ -324,7 +326,7 @@
         "posted": "2026-07-28",
         "freshness": "Posted 5d ago",
         "freshnessRank": 35,
-        "postedAgeDays": 5.319075613425926,
+        "postedAgeDays": 5.682362372685184,
         "locationStatus": "india_remote_verified",
         "workMode": "remote",
         "experience": "0-4 fit",
@@ -342,7 +344,7 @@
         "posted": "2026-07-27",
         "freshness": "Posted 6d ago",
         "freshnessRank": 35,
-        "postedAgeDays": 6.319082060185185,
+        "postedAgeDays": 6.682368020833334,
         "locationStatus": "india_remote_verified",
         "workMode": "remote",
         "experience": "open level",
@@ -362,7 +364,7 @@
         "posted": "2026-07-30",
         "freshness": "Posted 3d ago",
         "freshnessRank": 35,
-        "postedAgeDays": 3.3190855787037035,
+        "postedAgeDays": 3.6823714930555553,
         "locationStatus": "india_remote_verified",
         "workMode": "remote",
         "experience": "0-4 fit",
@@ -380,7 +382,7 @@
         "posted": "2026-07-30",
         "freshness": "Posted 3d ago",
         "freshnessRank": 35,
-        "postedAgeDays": 3.3190891666666666,
+        "postedAgeDays": 3.6823752662037035,
         "locationStatus": "india_remote_verified",
         "workMode": "remote",
         "experience": "0-4 fit",
@@ -398,7 +400,7 @@
         "posted": "2026-07-29",
         "freshness": "Posted 4d ago",
         "freshnessRank": 35,
-        "postedAgeDays": 4.319078900462963,
+        "postedAgeDays": 4.682365162037037,
         "locationStatus": "india_remote_verified",
         "workMode": "remote",
         "experience": "open level",
@@ -416,7 +418,7 @@
         "posted": "2026-07-28",
         "freshness": "Posted 5d ago",
         "freshnessRank": 35,
-        "postedAgeDays": 5.319072418981482,
+        "postedAgeDays": 5.682359131944445,
         "locationStatus": "india_remote_verified",
         "workMode": "remote",
         "experience": "open level",
@@ -434,7 +436,7 @@
         "posted": "2026-07-28",
         "freshness": "Posted 5d ago",
         "freshnessRank": 35,
-        "postedAgeDays": 5.319075613425926,
+        "postedAgeDays": 5.682362372685184,
         "locationStatus": "india_remote_verified",
         "workMode": "remote",
         "experience": "0-4 fit",
@@ -452,7 +454,7 @@
         "posted": "2026-07-27",
         "freshness": "Posted 6d ago",
         "freshnessRank": 35,
-        "postedAgeDays": 6.319082060185185,
+        "postedAgeDays": 6.682368020833334,
         "locationStatus": "india_remote_verified",
         "workMode": "remote",
         "experience": "open level",
@@ -462,57 +464,41 @@
       }
     ],
     "breakdown": {
-      "freshness": 380,
-      "stale": 380,
-      "location": 158,
+      "freshness": 332,
+      "stale": 332,
+      "location": 292,
       "blocked": 1,
       "role": 55,
-      "level": 14,
+      "level": 25,
       "stack": 0,
-      "lowScore": 0,
+      "lowScore": 1,
       "alreadySent": 0,
-      "indiaVerified": 15,
-      "noRestrictionRemote": 0,
+      "indiaVerified": 17,
+      "noRestrictionRemote": 8,
       "globalIndiaEligible": 4,
-      "indiaHybrid": 1,
-      "indiaOnsite": 79
+      "indiaHybrid": 11,
+      "indiaOnsite": 71
     },
     "totalQualified": 29,
-    "totalRejected": 608
+    "totalRejected": 706
   },
   "verifiedGrowth": {
     "enabled": true,
     "timedOut": false,
     "error": "",
-    "returnedJobs": 20,
+    "returnedJobs": 22,
     "bySource": {
       "WellfoundVerifiedResearch": 6,
-      "AdzunaVerifiedIndia": 14
+      "AdzunaVerifiedIndia": 16
     },
     "note": "Verified source jobs are already filtered before this count: fresh, India/no-restriction remote, junior proof, and strong profile fit."
   },
   "repairQueue": {
-    "fetchFailuresCount": 5,
+    "fetchFailuresCount": 4,
     "fetchFailuresByAts": {
-      "keka": 1,
-      "workday": 1,
-      "greenhouse": 1,
-      "smartrecruiters": 1,
-      "kula": 1
+      "greenhouse": 4
     },
     "topFetchFailures": [
-      {
-        "company": "Comprinno",
-        "atsType": "keka",
-        "decision": "fetch_timeout",
-        "error": ""
-      },
-      {
-        "company": "CrowdStrike",
-        "atsType": "workday",
-        "decision": "fetch_timeout",
-        "error": ""
-      },
       {
         "company": "HackerRank",
         "atsType": "greenhouse",
@@ -520,26 +506,32 @@
         "error": ""
       },
       {
-        "company": "NielsenIQ",
-        "atsType": "smartrecruiters",
+        "company": "Headout",
+        "atsType": "greenhouse",
         "decision": "fetch_timeout",
         "error": ""
       },
       {
-        "company": "SaaS Labs",
-        "atsType": "kula",
-        "decision": "fetch_error",
-        "error": "This operation was aborted"
+        "company": "MongoDB",
+        "atsType": "greenhouse",
+        "decision": "fetch_timeout",
+        "error": ""
+      },
+      {
+        "company": "Okta",
+        "atsType": "greenhouse",
+        "decision": "fetch_timeout",
+        "error": ""
       }
     ],
     "goodSourceNoProfile": [
       {
-        "company": "GoKwik",
-        "atsType": "keka",
+        "company": "NielsenIQ",
+        "atsType": "smartrecruiters",
         "decision": "india_fresh_but_rejected",
-        "directJobs": 13,
-        "indiaFreshnessPassed": 10,
-        "seniorNoisyRejected": 10
+        "directJobs": 91,
+        "indiaFreshnessPassed": 18,
+        "seniorNoisyRejected": 18
       },
       {
         "company": "BrowserStack",
@@ -550,18 +542,10 @@
         "seniorNoisyRejected": 8
       },
       {
-        "company": "Teachmint",
-        "atsType": "keka",
+        "company": "Skylo",
+        "atsType": "ashby",
         "decision": "india_fresh_but_rejected",
-        "directJobs": 26,
-        "indiaFreshnessPassed": 4,
-        "seniorNoisyRejected": 4
-      },
-      {
-        "company": "WebEngage",
-        "atsType": "keka",
-        "decision": "india_fresh_but_rejected",
-        "directJobs": 16,
+        "directJobs": 37,
         "indiaFreshnessPassed": 4,
         "seniorNoisyRejected": 4
       },
@@ -582,14 +566,6 @@
         "seniorNoisyRejected": 2
       },
       {
-        "company": "Loop Health",
-        "atsType": "keka",
-        "decision": "india_fresh_but_rejected",
-        "directJobs": 22,
-        "indiaFreshnessPassed": 2,
-        "seniorNoisyRejected": 2
-      },
-      {
         "company": "GitLab",
         "atsType": "greenhouse",
         "decision": "india_fresh_but_rejected",
@@ -598,12 +574,28 @@
         "seniorNoisyRejected": 2
       },
       {
-        "company": "Scrut Automation",
-        "atsType": "keka",
+        "company": "Postman",
+        "atsType": "greenhouse",
         "decision": "india_fresh_but_rejected",
-        "directJobs": 8,
+        "directJobs": 10,
         "indiaFreshnessPassed": 2,
         "seniorNoisyRejected": 2
+      },
+      {
+        "company": "Drivetrain",
+        "atsType": "lever",
+        "decision": "india_fresh_but_rejected",
+        "directJobs": 26,
+        "indiaFreshnessPassed": 1,
+        "seniorNoisyRejected": 1
+      },
+      {
+        "company": "Mindtickle",
+        "atsType": "lever",
+        "decision": "india_fresh_but_rejected",
+        "directJobs": 21,
+        "indiaFreshnessPassed": 1,
+        "seniorNoisyRejected": 1
       },
       {
         "company": "Cloudflare",
@@ -636,10 +628,33 @@
         "directJobs": 10,
         "indiaFreshnessPassed": 0,
         "seniorNoisyRejected": 0
+      },
+      {
+        "company": "Inflection.io",
+        "atsType": "ashby",
+        "decision": "india_but_not_fresh",
+        "directJobs": 2,
+        "indiaFreshnessPassed": 0,
+        "seniorNoisyRejected": 0
       }
     ]
   },
   "companyStats": [
+    {
+      "company": "Finastra Technology",
+      "atsType": "workday",
+      "registryStatus": "keep_watch",
+      "directJobs": 54,
+      "radarCandidateJobs": 15,
+      "indiaPassed": 19,
+      "freshnessPassed": 28,
+      "indiaFreshnessPassed": 13,
+      "profilePassed": 2,
+      "seniorNoisyRejected": 10,
+      "lowScoreRejected": 1,
+      "decision": "profile_passed_supply",
+      "error": ""
+    },
     {
       "company": "JPMorgan Chase",
       "atsType": "oracle_cloud",
@@ -671,46 +686,16 @@
       "error": ""
     },
     {
-      "company": "Attentive.ai",
-      "atsType": "keka",
+      "company": "CrowdStrike",
+      "atsType": "workday",
       "registryStatus": "keep_watch",
-      "directJobs": 18,
-      "radarCandidateJobs": 15,
-      "indiaPassed": 17,
-      "freshnessPassed": 3,
-      "indiaFreshnessPassed": 3,
-      "profilePassed": 2,
-      "seniorNoisyRejected": 1,
-      "lowScoreRejected": 0,
-      "decision": "profile_passed_supply",
-      "error": ""
-    },
-    {
-      "company": "Signzy",
-      "atsType": "keka",
-      "registryStatus": "keep_watch",
-      "directJobs": 46,
-      "radarCandidateJobs": 37,
-      "indiaPassed": 46,
-      "freshnessPassed": 10,
-      "indiaFreshnessPassed": 10,
+      "directJobs": 78,
+      "radarCandidateJobs": 24,
+      "indiaPassed": 13,
+      "freshnessPassed": 77,
+      "indiaFreshnessPassed": 12,
       "profilePassed": 1,
-      "seniorNoisyRejected": 9,
-      "lowScoreRejected": 0,
-      "decision": "profile_passed_supply",
-      "error": ""
-    },
-    {
-      "company": "Vertiv Group",
-      "atsType": "oracle_cloud",
-      "registryStatus": "keep_watch",
-      "directJobs": 74,
-      "radarCandidateJobs": 35,
-      "indiaPassed": 17,
-      "freshnessPassed": 30,
-      "indiaFreshnessPassed": 5,
-      "profilePassed": 1,
-      "seniorNoisyRejected": 4,
+      "seniorNoisyRejected": 11,
       "lowScoreRejected": 0,
       "decision": "profile_passed_supply",
       "error": ""
@@ -719,10 +704,10 @@
       "company": "Ecolab",
       "atsType": "workday",
       "registryStatus": "keep_watch",
-      "directJobs": 73,
+      "directJobs": 74,
       "radarCandidateJobs": 9,
       "indiaPassed": 12,
-      "freshnessPassed": 45,
+      "freshnessPassed": 46,
       "indiaFreshnessPassed": 4,
       "profilePassed": 1,
       "seniorNoisyRejected": 3,
@@ -731,16 +716,31 @@
       "error": ""
     },
     {
-      "company": "GoKwik",
-      "atsType": "keka",
+      "company": "Gravity AI",
+      "atsType": "official_jsonld",
       "registryStatus": "keep_watch",
-      "directJobs": 13,
+      "directJobs": 1,
+      "radarCandidateJobs": 1,
+      "indiaPassed": 1,
+      "freshnessPassed": 1,
+      "indiaFreshnessPassed": 1,
+      "profilePassed": 1,
+      "seniorNoisyRejected": 0,
+      "lowScoreRejected": 0,
+      "decision": "profile_passed_supply",
+      "error": ""
+    },
+    {
+      "company": "NielsenIQ",
+      "atsType": "smartrecruiters",
+      "registryStatus": "keep_watch",
+      "directJobs": 91,
       "radarCandidateJobs": 10,
-      "indiaPassed": 13,
-      "freshnessPassed": 10,
-      "indiaFreshnessPassed": 10,
+      "indiaPassed": 18,
+      "freshnessPassed": 91,
+      "indiaFreshnessPassed": 18,
       "profilePassed": 0,
-      "seniorNoisyRejected": 10,
+      "seniorNoisyRejected": 18,
       "lowScoreRejected": 0,
       "decision": "india_fresh_but_rejected",
       "error": ""
@@ -761,28 +761,13 @@
       "error": ""
     },
     {
-      "company": "Teachmint",
-      "atsType": "keka",
+      "company": "Skylo",
+      "atsType": "ashby",
       "registryStatus": "keep_watch",
-      "directJobs": 26,
-      "radarCandidateJobs": 9,
-      "indiaPassed": 24,
-      "freshnessPassed": 4,
-      "indiaFreshnessPassed": 4,
-      "profilePassed": 0,
-      "seniorNoisyRejected": 4,
-      "lowScoreRejected": 0,
-      "decision": "india_fresh_but_rejected",
-      "error": ""
-    },
-    {
-      "company": "WebEngage",
-      "atsType": "keka",
-      "registryStatus": "keep_watch",
-      "directJobs": 16,
-      "radarCandidateJobs": 15,
-      "indiaPassed": 16,
-      "freshnessPassed": 4,
+      "directJobs": 37,
+      "radarCandidateJobs": 30,
+      "indiaPassed": 31,
+      "freshnessPassed": 7,
       "indiaFreshnessPassed": 4,
       "profilePassed": 0,
       "seniorNoisyRejected": 4,
@@ -821,21 +806,6 @@
       "error": ""
     },
     {
-      "company": "Loop Health",
-      "atsType": "keka",
-      "registryStatus": "keep_watch",
-      "directJobs": 22,
-      "radarCandidateJobs": 11,
-      "indiaPassed": 22,
-      "freshnessPassed": 2,
-      "indiaFreshnessPassed": 2,
-      "profilePassed": 0,
-      "seniorNoisyRejected": 2,
-      "lowScoreRejected": 0,
-      "decision": "india_fresh_but_rejected",
-      "error": ""
-    },
-    {
       "company": "GitLab",
       "atsType": "greenhouse",
       "registryStatus": "keep_watch",
@@ -851,16 +821,46 @@
       "error": ""
     },
     {
-      "company": "Scrut Automation",
-      "atsType": "keka",
+      "company": "Postman",
+      "atsType": "greenhouse",
       "registryStatus": "keep_watch",
-      "directJobs": 8,
-      "radarCandidateJobs": 5,
-      "indiaPassed": 8,
+      "directJobs": 10,
+      "radarCandidateJobs": 10,
+      "indiaPassed": 10,
       "freshnessPassed": 2,
       "indiaFreshnessPassed": 2,
       "profilePassed": 0,
       "seniorNoisyRejected": 2,
+      "lowScoreRejected": 0,
+      "decision": "india_fresh_but_rejected",
+      "error": ""
+    },
+    {
+      "company": "Drivetrain",
+      "atsType": "lever",
+      "registryStatus": "keep_watch",
+      "directJobs": 26,
+      "radarCandidateJobs": 25,
+      "indiaPassed": 20,
+      "freshnessPassed": 3,
+      "indiaFreshnessPassed": 1,
+      "profilePassed": 0,
+      "seniorNoisyRejected": 1,
+      "lowScoreRejected": 0,
+      "decision": "india_fresh_but_rejected",
+      "error": ""
+    },
+    {
+      "company": "Mindtickle",
+      "atsType": "lever",
+      "registryStatus": "keep_watch",
+      "directJobs": 21,
+      "radarCandidateJobs": 18,
+      "indiaPassed": 20,
+      "freshnessPassed": 1,
+      "indiaFreshnessPassed": 1,
+      "profilePassed": 0,
+      "seniorNoisyRejected": 1,
       "lowScoreRejected": 0,
       "decision": "india_fresh_but_rejected",
       "error": ""
@@ -926,33 +926,18 @@
       "error": ""
     },
     {
-      "company": "Comprinno",
-      "atsType": "keka",
+      "company": "Inflection.io",
+      "atsType": "ashby",
       "registryStatus": "keep_watch",
-      "directJobs": 0,
-      "radarCandidateJobs": 0,
-      "indiaPassed": 0,
+      "directJobs": 2,
+      "radarCandidateJobs": 2,
+      "indiaPassed": 1,
       "freshnessPassed": 0,
       "indiaFreshnessPassed": 0,
       "profilePassed": 0,
       "seniorNoisyRejected": 0,
       "lowScoreRejected": 0,
-      "decision": "fetch_timeout",
-      "error": ""
-    },
-    {
-      "company": "CrowdStrike",
-      "atsType": "workday",
-      "registryStatus": "keep_watch",
-      "directJobs": 0,
-      "radarCandidateJobs": 0,
-      "indiaPassed": 0,
-      "freshnessPassed": 0,
-      "indiaFreshnessPassed": 0,
-      "profilePassed": 0,
-      "seniorNoisyRejected": 0,
-      "lowScoreRejected": 0,
-      "decision": "fetch_timeout",
+      "decision": "india_but_not_fresh",
       "error": ""
     },
     {
@@ -971,8 +956,8 @@
       "error": ""
     },
     {
-      "company": "NielsenIQ",
-      "atsType": "smartrecruiters",
+      "company": "Headout",
+      "atsType": "greenhouse",
       "registryStatus": "keep_watch",
       "directJobs": 0,
       "radarCandidateJobs": 0,
@@ -986,8 +971,8 @@
       "error": ""
     },
     {
-      "company": "SaaS Labs",
-      "atsType": "kula",
+      "company": "MongoDB",
+      "atsType": "greenhouse",
       "registryStatus": "keep_watch",
       "directJobs": 0,
       "radarCandidateJobs": 0,
@@ -997,8 +982,23 @@
       "profilePassed": 0,
       "seniorNoisyRejected": 0,
       "lowScoreRejected": 0,
-      "decision": "fetch_error",
-      "error": "This operation was aborted"
+      "decision": "fetch_timeout",
+      "error": ""
+    },
+    {
+      "company": "Okta",
+      "atsType": "greenhouse",
+      "registryStatus": "keep_watch",
+      "directJobs": 0,
+      "radarCandidateJobs": 0,
+      "indiaPassed": 0,
+      "freshnessPassed": 0,
+      "indiaFreshnessPassed": 0,
+      "profilePassed": 0,
+      "seniorNoisyRejected": 0,
+      "lowScoreRejected": 0,
+      "decision": "fetch_timeout",
+      "error": ""
     }
   ],
   "snapshotIntegrity": {

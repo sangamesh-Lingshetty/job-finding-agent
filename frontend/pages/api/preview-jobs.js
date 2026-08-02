@@ -36,7 +36,7 @@ const PREVIEW_FALLBACK_MIN_SCORE = 58;
 const PREVIEW_APPLY_TODAY_LIMIT = 5;
 const PREVIEW_GOOD_BACKUP_LIMIT = 10;
 const PREVIEW_TOTAL_JOB_LIMIT = 10;
-const PREVIEW_EXPLORE_OLDER_LIMIT = 0;
+const PREVIEW_EXPLORE_OLDER_LIMIT = 10;
 const PREVIEW_VERIFIED_WEB_LIMIT = 10;
 const PREVIEW_RATE_LIMIT_PER_HOUR = 10;
 
@@ -594,6 +594,10 @@ function buildPreviewQueueJob(item, user, lane) {
       sourceLabel === "Verified Startup Source"
         ? "Verified Startup Source"
         : "Verified Source",
+    older_verified:
+      sourceLabel === "Verified Startup Source"
+        ? "Older Verified Startup Source"
+        : "Older Verified Source",
   };
 
   return {
@@ -657,6 +661,11 @@ function compareRemoteFirstPreviewJobs(a, b) {
   return (b.score || 0) - (a.score || 0);
 }
 
+function isFreshPreviewCandidate(job = {}) {
+  if (job.postedAgeDays === null || job.postedAgeDays === undefined) return true;
+  return job.postedAgeDays <= CONFIG.PREVIEW_GOOD_BACKUP_MAX_JOB_AGE_DAYS;
+}
+
 function getPreviewWorkMode(locationStatus = "") {
   if (
     [
@@ -681,29 +690,50 @@ function scorePreviewJobs(jobs, user) {
     goodBackupLimit: PREVIEW_GOOD_BACKUP_LIMIT,
     exploreOlderLimit: PREVIEW_EXPLORE_OLDER_LIMIT,
     verifiedWebLimit: PREVIEW_VERIFIED_WEB_LIMIT,
+    verifiedWebFreshnessWindow: "preview",
     maxPerCompany: 1,
     freshnessWindow: "preview",
   });
+  const verifiedWebCandidates = (queue.verifiedWeb || [])
+    .map((item) => buildPreviewQueueJob(item, user, "verified_web"))
+    .filter(isPublicPreviewJob);
+  const freshVerifiedWeb = verifiedWebCandidates.filter(isFreshPreviewCandidate);
+  const olderVerifiedWeb = verifiedWebCandidates
+    .filter((job) => !isFreshPreviewCandidate(job))
+    .map((job) => ({
+      ...job,
+      lane: "older_verified",
+      tier:
+        job.source === "Verified Startup Source"
+          ? "Older Verified Startup Source"
+          : "Older Verified Source",
+    }));
   const publicCandidates = [
     ...queue.applyToday.map((item) => buildPreviewQueueJob(item, user, "apply_today")),
     ...queue.goodBackup.map((item) => buildPreviewQueueJob(item, user, "good_backup")),
-    ...(queue.verifiedWeb || []).map((item) =>
-      buildPreviewQueueJob(item, user, "verified_web"),
-    ),
+    ...freshVerifiedWeb,
   ]
     .filter(isPublicPreviewJob)
     .sort(compareRemoteFirstPreviewJobs);
+  const olderCandidates = [
+    ...queue.exploreOlder.map((item) => buildPreviewQueueJob(item, user, "explore_older")),
+    ...olderVerifiedWeb,
+  ]
+    .filter(isPublicPreviewJob)
+    .sort(compareRemoteFirstPreviewJobs)
+    .slice(0, PREVIEW_EXPLORE_OLDER_LIMIT);
   const shownJobs = publicCandidates.slice(0, PREVIEW_TOTAL_JOB_LIMIT);
   const applyToday = shownJobs.filter((job) => job.lane === "apply_today");
   const goodBackup = shownJobs.filter((job) => job.lane === "good_backup");
-  const exploreOlder = [];
+  const exploreOlder = olderCandidates;
   const verifiedWeb = shownJobs.filter((job) => job.lane === "verified_web");
-  const sourceMix = shownJobs.reduce((counts, job) => {
+  const sourceMix = [...shownJobs, ...exploreOlder].reduce((counts, job) => {
     const source = job.source || "Unknown";
     counts[source] = (counts[source] || 0) + 1;
     return counts;
   }, {});
   const eligiblePool = publicCandidates.length;
+  const olderEligiblePool = olderCandidates.length;
   const displayedMatched = shownJobs.length;
 
   return {
@@ -712,8 +742,9 @@ function scorePreviewJobs(jobs, user) {
     totalExperienceHidden: queue.breakdown.level,
     breakdown: queue.breakdown,
     hiddenByCompany: queue.hiddenByCompany || {},
-    totalMatched: eligiblePool,
+    totalMatched: eligiblePool + olderEligiblePool,
     eligiblePool,
+    olderEligiblePool,
     displayedMatched,
     hiddenAfterCap: Math.max(0, eligiblePool - displayedMatched),
     sourceMix,

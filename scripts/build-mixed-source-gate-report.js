@@ -316,9 +316,70 @@ const SOURCE_CATALOG = [
     label: "YC Work at a Startup",
     kind: "startup_board",
     status: "discovery_only",
+    lane: "Role-first discovery and official ATS backtrace only",
+    fetchMode: "unsupported_in_preview_engine",
+    reason:
+      "Good for YC/product startup leads. Display only after official company/ATS proof or strict verified-source admission.",
+  },
+  {
+    id: "arc_dev_remote_india",
+    label: "Arc.dev Remote India",
+    kind: "remote_startup_platform",
+    status: "discovery_only",
+    lane: "Role-first discovery and official ATS backtrace only",
+    fetchMode: "unsupported_in_preview_engine",
+    reason:
+      "Remote India-focused public source. Use to find strong companies and roles first, then backtrace to official company/ATS before direct promotion.",
+  },
+  {
+    id: "crossover_india",
+    label: "Crossover India",
+    kind: "remote_company_platform",
+    status: "discovery_only",
+    lane: "Senior verified-source candidate only",
+    fetchMode: "unsupported_in_preview_engine",
+    reason:
+      "Useful for remote India senior/4+ profiles, but should not pad 0-4 delivery.",
+  },
+  {
+    id: "remote_rocketship",
+    label: "Remote Rocketship",
+    kind: "remote_job_board",
+    status: "discovery_only",
     lane: "Company discovery only",
     fetchMode: "unsupported_in_preview_engine",
-    reason: "Good for product/startup lead discovery, not direct job display.",
+    reason:
+      "Potential remote-company discovery source. Keep report-only until source quality and official links are proven.",
+  },
+  {
+    id: "instahyre",
+    label: "Instahyre",
+    kind: "india_startup_platform",
+    status: "blocked_report_only",
+    lane: "Official URL extraction only",
+    fetchMode: "unsupported_in_preview_engine",
+    reason:
+      "India-startup signal can be useful, but no stable public API is approved for live display.",
+  },
+  {
+    id: "naukri_apify",
+    label: "Naukri Apify",
+    kind: "job_board_scraper",
+    status: "blocked_report_only",
+    lane: "Market signal and official URL extraction only",
+    fetchMode: "unsupported_in_preview_engine",
+    reason:
+      "Huge volume but high noise and board-scraper risk. Never display raw rows in NextOffer.",
+  },
+  {
+    id: "linkedin_easy_apply",
+    label: "LinkedIn Easy Apply",
+    kind: "job_board_scraper",
+    status: "blocked_report_only",
+    lane: "Market signal and official URL extraction only",
+    fetchMode: "unsupported_in_preview_engine",
+    reason:
+      "High-volume source, but login/bot-protection risk makes it unsuitable for live supply.",
   },
   {
     id: "hn_who_is_hiring",
@@ -390,6 +451,7 @@ function getSourceInventory(catalog = SOURCE_CATALOG) {
     liveDirectAts: byStatus.live_direct_ats || 0,
     liveVerifiedBackup: (byStatus.live_verified_source || 0) + (byStatus.live_verified_backup || 0),
     discoveryOnly: byStatus.discovery_only || 0,
+    blockedReportOnly: byStatus.blocked_report_only || 0,
     disabled: byStatus.disabled || 0,
     byStatus,
     byKind,
@@ -493,6 +555,7 @@ function inspectJob(job, source) {
 
 function getSourceDecision(source, metrics) {
   if (source.status === "disabled") return "keep_disabled";
+  if (source.status === "blocked_report_only") return "keep_blocked_report_only";
   if (source.status === "live_direct_ats") return "keep_primary_direct_ats";
   if (source.status === "live_verified_source" || source.status === "live_verified_backup") {
     return metrics.visibleVerifiedBackup > 0
@@ -681,6 +744,7 @@ function buildMarkdown(report) {
   lines.push(`- Live direct ATS: ${report.inventory.liveDirectAts}`);
   lines.push(`- Live verified source: ${report.inventory.liveVerifiedBackup}`);
   lines.push(`- Discovery only: ${report.inventory.discoveryOnly}`);
+  lines.push(`- Blocked/report-only: ${report.inventory.blockedReportOnly}`);
   lines.push(`- Disabled/hold: ${report.inventory.disabled}`);
   lines.push("");
   lines.push("## Week Target");
@@ -715,6 +779,7 @@ function buildMarkdown(report) {
   lines.push("- Direct ATS stays primary.");
   lines.push("- Board/API rows display only through verified source labels.");
   lines.push("- Discovery-only rows can find companies, but they cannot show jobs.");
+  lines.push("- Blocked/report-only rows cannot be promoted automatically.");
   lines.push("- Promote a discovery source only after repeated fresh 0-4 India-valid visible supply.");
   lines.push("");
 

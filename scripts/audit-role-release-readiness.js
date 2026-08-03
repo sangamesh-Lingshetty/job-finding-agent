@@ -198,20 +198,87 @@ function compactJob(item, lane = "") {
   const job = item.job || item;
   const freshness = getFreshnessInfo(job);
   const location = getLocationFit(job, { location: "India / Remote" });
+  const directAts = isDirectAtsJob(job);
   return {
     lane,
     title: job.title,
     company: job.company,
     location: job.location,
     source: job.source,
+    sourceKind: directAts
+      ? "Direct ATS"
+      : isVerifiedWebSourceJob(job)
+        ? "Verified Source"
+        : "Other",
     posted: job.posted || "",
+    ageDays: freshness.ageDays,
     freshnessLabel: freshness.label,
     locationStatus: location.status,
+    workMode: workModeFromLocationStatus(location.status),
     score: item.score || 0,
     applyWindowScore: item.applyWindow?.score || 0,
     roleMatch: item.roleMatch || "",
     url: job.url,
   };
+}
+
+function workModeFromLocationStatus(status = "") {
+  if (
+    [
+      "india_remote_verified",
+      "india_verified",
+      "global_india_eligible",
+      "no_restriction_remote",
+    ].includes(status)
+  ) {
+    return "remote";
+  }
+  if (status === "india_hybrid_verified") return "hybrid";
+  if (status === "india_onsite_verified") return "onsite";
+  return "unknown";
+}
+
+function emptyWorkModeCounts() {
+  return { remote: 0, hybrid: 0, onsite: 0, unknown: 0 };
+}
+
+function countWorkModes(jobs = []) {
+  return jobs.reduce((counts, job) => {
+    const key = job.workMode || "unknown";
+    counts[key] = (counts[key] || 0) + 1;
+    return counts;
+  }, emptyWorkModeCounts());
+}
+
+function countSourceKinds(jobs = []) {
+  return jobs.reduce(
+    (counts, job) => {
+      const key = job.sourceKind || "Other";
+      counts[key] = (counts[key] || 0) + 1;
+      return counts;
+    },
+    { "Direct ATS": 0, "Verified Source": 0, Other: 0 },
+  );
+}
+
+function countPreviewFreshness(jobs = []) {
+  return jobs.reduce(
+    (counts, job) => {
+      if (Number.isFinite(job.ageDays) && job.ageDays <= 7) counts.fresh7 += 1;
+      else if (Number.isFinite(job.ageDays) && job.ageDays <= 14) counts.older8to14 += 1;
+      else counts.unknownOrOlder += 1;
+      return counts;
+    },
+    { fresh7: 0, older8to14: 0, unknownOrOlder: 0 },
+  );
+}
+
+function formatWorkModes(counts = {}) {
+  return `R${counts.remote || 0}/H${counts.hybrid || 0}/O${counts.onsite || 0}`;
+}
+
+function formatSourceKinds(counts = {}) {
+  return `ATS ${counts["Direct ATS"] || 0}, Verified ${counts["Verified Source"] || 0}`;
 }
 
 function buildFastDecisionQueue(jobs, user, options = {}) {
@@ -466,6 +533,11 @@ function auditLane(jobs, role, lane) {
     previewVerifiedWeb: previewJobs.filter((job) => job.lane === "Verified Web").length,
     dailyTelegramVisible: dailyTelegramJobs.length,
     firstRunTelegramVisible: firstRunTelegramJobs.length,
+    previewWorkModes: countWorkModes(previewJobs),
+    dailyTelegramWorkModes: countWorkModes(dailyTelegramJobs),
+    previewSourceKinds: countSourceKinds(previewJobs),
+    dailyTelegramSourceKinds: countSourceKinds(dailyTelegramJobs),
+    previewFreshness: countPreviewFreshness(previewJobs),
     recommendation,
     breakdown: previewQueue.breakdown,
     previewSamples: previewJobs.slice(0, 5),
@@ -499,16 +571,36 @@ function buildMarkdown(report) {
     "- Preview cap measured: 10 jobs",
     "- Daily Telegram cap measured: 10 jobs",
     "- First Telegram signup cap measured: 5 jobs",
+    "- Work mode priority remains: remote -> hybrid -> onsite",
+    "- Experience lanes are measured separately: junior jobs do not fill senior, senior jobs do not fill junior",
     "",
     "## Release Table",
     "",
-    "| Role | 0-4 Preview | 0-4 Daily TG | 4+ Preview | 4+ Daily TG | Decision |",
-    "| --- | ---: | ---: | ---: | ---: | --- |",
+    "| Role | 0-4 Preview | 0-4 Daily TG | 0-4 Modes | 4+ Preview | 4+ Daily TG | 4+ Modes | Decision |",
+    "| --- | ---: | ---: | --- | ---: | ---: | --- | --- |",
   ];
 
   for (const row of report.roles) {
     lines.push(
-      `| ${row.role} | ${row.junior.previewVisible} | ${row.junior.dailyTelegramVisible} | ${row.senior.previewVisible} | ${row.senior.dailyTelegramVisible} | ${row.recommendation} |`,
+      `| ${row.role} | ${row.junior.previewVisible} | ${row.junior.dailyTelegramVisible} | ${formatWorkModes(row.junior.dailyTelegramWorkModes)} | ${row.senior.previewVisible} | ${row.senior.dailyTelegramVisible} | ${formatWorkModes(row.senior.dailyTelegramWorkModes)} | ${row.recommendation} |`,
+    );
+  }
+
+  lines.push("", "## Source Mix By Lane", "");
+  lines.push("| Role | 0-4 Preview Sources | 0-4 TG Sources | 4+ Preview Sources | 4+ TG Sources |");
+  lines.push("| --- | --- | --- | --- | --- |");
+  for (const row of report.roles) {
+    lines.push(
+      `| ${row.role} | ${formatSourceKinds(row.junior.previewSourceKinds)} | ${formatSourceKinds(row.junior.dailyTelegramSourceKinds)} | ${formatSourceKinds(row.senior.previewSourceKinds)} | ${formatSourceKinds(row.senior.dailyTelegramSourceKinds)} |`,
+    );
+  }
+
+  lines.push("", "## Preview Freshness", "");
+  lines.push("| Role | 0-4 7d | 0-4 8-14d | 4+ 7d | 4+ 8-14d |");
+  lines.push("| --- | ---: | ---: | ---: | ---: |");
+  for (const row of report.roles) {
+    lines.push(
+      `| ${row.role} | ${row.junior.previewFreshness.fresh7} | ${row.junior.previewFreshness.older8to14} | ${row.senior.previewFreshness.fresh7} | ${row.senior.previewFreshness.older8to14} |`,
     );
   }
 

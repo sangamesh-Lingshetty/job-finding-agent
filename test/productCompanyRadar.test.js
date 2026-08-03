@@ -467,6 +467,52 @@ test("Rippling detail normalization keeps real city location and does not invent
   assert.equal(isRadarCandidate(job), true);
 });
 
+test("Rippling detail normalization reads official embedded job date and locations", () => {
+  const nextData = {
+    props: {
+      pageProps: {
+        jobPost: {
+          uuid: "98e48119-9bff-476e-954a-bff1baaef93d",
+          name: "Software Engineer - AI Platform (India)",
+          createdOn: "2026-02-05T13:56:05.135000-08:00",
+          workLocations: ["Hybrid (Bengaluru, Karnataka, IN)"],
+          description: {
+            company: "<p>Build AI platform features with Python and production services.</p>",
+            requirements: "<p>3+ years of production software engineering experience.</p>",
+          },
+        },
+      },
+    },
+  };
+
+  const job = normalizeRipplingJob(
+    {
+      ...company,
+      name: "Genios AI",
+      atsType: "rippling",
+      atsSlug: "genios-ai",
+      careersUrl: "https://ats.rippling.com/genios-ai/jobs",
+      registryStatus: "watch",
+      indiaHiring: "possible",
+      remotePolicy: "india_only_until_verified",
+    },
+    `
+      <html>
+        <head><title>Fallback title</title></head>
+        <body>
+          <script id="__NEXT_DATA__" type="application/json">${JSON.stringify(nextData)}</script>
+        </body>
+      </html>
+    `,
+    "https://ats.rippling.com/genios-ai/jobs/98e48119-9bff-476e-954a-bff1baaef93d",
+  );
+
+  assert.equal(job.title, "Software Engineer - AI Platform (India)");
+  assert.equal(job.location, "Hybrid (Bengaluru, Karnataka, IN)");
+  assert.equal(job.posted, "2026-02-05");
+  assert.match(job.description, /Build AI platform features/);
+});
+
 test("Rippling detail normalization does not treat generic onsite benefit text as location", () => {
   const job = normalizeRipplingJob(
     {
@@ -922,7 +968,7 @@ test("junior-source monitors use exact public ATS boards and approved India-only
     {
       atsType: "ashby",
       atsSlug: "outmarket",
-      registryStatus: "watch",
+      registryStatus: "keep_watch",
     },
   );
   assert.deepEqual(

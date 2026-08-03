@@ -1,4 +1,5 @@
 const recruiterEngine = require("../../lib/jobEngine");
+const { fetchVerifiedIndiaGrowthJobs } = require("../../lib/jobSources");
 const { fetchProductCompanyJobs } = require("../../lib/sources/productCompanyRadar");
 
 function getSupabaseConfig() {
@@ -2039,6 +2040,21 @@ function scoreFirstRunJobs(jobs, user, sentIds) {
     .slice(0, CONFIG.FIRST_RUN_JOBS_PER_USER);
 }
 
+async function loadFirstRunTopUpJobs(user) {
+  const results = await Promise.allSettled([
+    fetchProductCompanyJobs(),
+    fetchVerifiedIndiaGrowthJobs([user], {
+      fastOnly: process.env.TELEGRAM_VERIFIED_GROWTH_FAST_ONLY === "1",
+    }),
+  ]);
+
+  return recruiterEngine.dedupeJobs(
+    results.flatMap((result) =>
+      result.status === "fulfilled" && Array.isArray(result.value) ? result.value : [],
+    ),
+  );
+}
+
 function compareFirstRunRemoteFirstItems(a, b) {
   const locationDiff = (b.locationPriority || 0) - (a.locationPriority || 0);
   if (locationDiff !== 0) return locationDiff;
@@ -2066,7 +2082,23 @@ function compareFirstRunRemoteFirstItems(a, b) {
 async function runFirstJobsForUser(user, chatId) {
   const cachedJobs = await loadFirstRunCacheJobs();
   const sentIds = await getSentJobIds(user.id);
-  const scored = scoreFirstRunJobs(cachedJobs, user, sentIds);
+  let scored = scoreFirstRunJobs(cachedJobs, user, sentIds);
+
+  if (scored.length < CONFIG.FIRST_RUN_MIN_JOBS_PER_USER) {
+    try {
+      const topUpJobs = await loadFirstRunTopUpJobs(user);
+      if (topUpJobs.length > 0) {
+        scored = scoreFirstRunJobs(
+          recruiterEngine.dedupeJobs([...cachedJobs, ...topUpJobs]),
+          user,
+          sentIds,
+        );
+      }
+    } catch (err) {
+      console.error("First-run live top-up failed:", err.message);
+    }
+  }
+
   const toSend = scored.slice(0, CONFIG.FIRST_RUN_JOBS_PER_USER);
 
   if (toSend.length === 0) {

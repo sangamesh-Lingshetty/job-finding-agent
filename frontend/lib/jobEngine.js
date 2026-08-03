@@ -1509,6 +1509,27 @@ const CONFIG = {
   ],
 };
 
+const JOB_ANALYSIS_CACHE = new WeakMap();
+const NORMALIZED_TEXT_CACHE = new Map();
+const NORMALIZED_TEXT_CACHE_LIMIT = 5000;
+const NORMALIZED_TEXT_CACHE_MAX_KEY_LENGTH = 30000;
+
+function getCachedJobAnalysis(job, key, compute) {
+  if (!job || typeof job !== "object") return compute();
+
+  let cache = JOB_ANALYSIS_CACHE.get(job);
+  if (!cache) {
+    cache = new Map();
+    JOB_ANALYSIS_CACHE.set(job, cache);
+  }
+
+  if (cache.has(key)) return cache.get(key);
+
+  const value = compute();
+  cache.set(key, value);
+  return value;
+}
+
 Object.assign(CONFIG, COMPANY_REGISTRY);
 
 function safeText(str = "", max = 300) {
@@ -1544,7 +1565,15 @@ function normalizeList(value) {
 }
 
 function normalizeTerm(value = "") {
-  return String(value)
+  const raw = String(value);
+  const shouldCache =
+    raw.length > 0 && raw.length <= NORMALIZED_TEXT_CACHE_MAX_KEY_LENGTH;
+
+  if (shouldCache && NORMALIZED_TEXT_CACHE.has(raw)) {
+    return NORMALIZED_TEXT_CACHE.get(raw);
+  }
+
+  const normalized = raw
     .toLowerCase()
     .replace(/\bu\.s\.a?\.?/g, "us")
     .replace(/\bus\./g, "us")
@@ -1559,6 +1588,15 @@ function normalizeTerm(value = "") {
     .replace(/[^a-z0-9+#.]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+
+  if (shouldCache) {
+    if (NORMALIZED_TEXT_CACHE.size >= NORMALIZED_TEXT_CACHE_LIMIT) {
+      NORMALIZED_TEXT_CACHE.delete(NORMALIZED_TEXT_CACHE.keys().next().value);
+    }
+    NORMALIZED_TEXT_CACHE.set(raw, normalized);
+  }
+
+  return normalized;
 }
 
 function uniqueTerms(terms) {
@@ -1647,7 +1685,9 @@ function hasSpecificStackKeywords(user) {
 }
 
 function getJobText(job) {
-  return normalizeTerm(`${job.title || ""} ${job.company || ""} ${job.description || ""}`);
+  return getCachedJobAnalysis(job, "jobText", () =>
+    normalizeTerm(`${job.title || ""} ${job.company || ""} ${job.description || ""}`),
+  );
 }
 
 function includesTerm(text, term) {
@@ -1792,6 +1832,12 @@ function getCountryScopedRemoteReject(location = "") {
 }
 
 function getIndiaEligibility(job) {
+  return getCachedJobAnalysis(job, "indiaEligibility", () =>
+    computeIndiaEligibility(job),
+  );
+}
+
+function computeIndiaEligibility(job) {
   const locationText = normalizeTerm(job.location || "");
   const fullText = normalizeTerm(
     `${job.title || ""} ${job.location || ""} ${job.description || ""}`,
@@ -2614,6 +2660,12 @@ function extractRequiredYears(job) {
 }
 
 function getExperienceSignals(job) {
+  return getCachedJobAnalysis(job, "experienceSignals", () =>
+    computeExperienceSignals(job),
+  );
+}
+
+function computeExperienceSignals(job) {
   const title = normalizeTerm(job.title || "");
   const text = getJobText(job);
   const description = normalizeExperienceText(job.description || "");
@@ -3326,7 +3378,11 @@ function isEarlyCareerUser(user = {}) {
   const role = normalizeTerm(user.job_role || "");
   const stage = getUserExperienceLevel(user);
 
-  return stage === "0_4" || hasAnyTerm(role, ["fresher", "associate engineer", "new grad"]);
+  return (
+    stage === "0_2" ||
+    stage === "0_4" ||
+    hasAnyTerm(role, ["fresher", "associate engineer", "new grad"])
+  );
 }
 
 function getEarlyCareerFit(job, user = {}) {

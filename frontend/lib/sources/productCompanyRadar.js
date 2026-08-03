@@ -126,7 +126,7 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Swiggy", priority: 3, atsType: "greenhouse", atsSlug: "swiggy", careersUrl: "https://careers.swiggy.com/", remoteIndiaConfidence: "medium" },
   { name: "Sense", priority: 3, atsType: "greenhouse", atsSlug: "sense", careersUrl: "https://www.sensehq.com/careers", remoteIndiaConfidence: "medium" },
   { name: "Velocity", priority: 3, atsType: "greenhouse", atsSlug: "velocity", careersUrl: "https://velocity.in/careers", remoteIndiaConfidence: "medium" },
-  { name: "Weave", priority: 3, atsType: "greenhouse", atsSlug: "weave", careersUrl: "https://www.getweave.com/careers/", remoteIndiaConfidence: "low" },
+  { name: "Weave", priority: 1, atsType: "ashby", atsSlug: "weave", careersUrl: "https://www.getweave.com/careers/", remoteIndiaConfidence: "high" },
   { name: "Cimpress", priority: 3, atsType: "greenhouse", atsSlug: "cimpress", careersUrl: "https://careers.cimpress.com/", remoteIndiaConfidence: "low" },
   { name: "Hasura", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://hasura.io/careers/", remoteIndiaConfidence: "unverified" },
   { name: "Atlan", priority: 3, atsType: "unknown", atsSlug: "", careersUrl: "https://atlan.com/careers/", remoteIndiaConfidence: "unverified" },
@@ -141,7 +141,8 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "BJAK", priority: 3, atsType: "ashby", atsSlug: "bjakcareer", careersUrl: "https://bjak.com/careers/", remoteIndiaConfidence: "medium" },
   { name: "Reacher", priority: 3, atsType: "ashby", atsSlug: "reacher", careersUrl: "https://www.reacher.co/careers", remoteIndiaConfidence: "medium" },
   { name: "FurtherAI", priority: 3, atsType: "ashby", atsSlug: "furtherai", careersUrl: "https://www.furtherai.com/careers", remoteIndiaConfidence: "medium" },
-  { name: "Outmarket AI", priority: 3, atsType: "ashby", atsSlug: "outmarket", careersUrl: "https://outmarket.ai/careers", remoteIndiaConfidence: "medium" },
+  { name: "Outmarket AI", priority: 1, atsType: "ashby", atsSlug: "outmarket", careersUrl: "https://outmarket.ai/careers", remoteIndiaConfidence: "high" },
+  { name: "Emergence Software", priority: 1, atsType: "ashby", atsSlug: "emergence", careersUrl: "https://jobs.ashbyhq.com/emergence", remoteIndiaConfidence: "high" },
   {
     name: "Gravity AI",
     priority: 1,
@@ -256,6 +257,7 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Drivetrain", priority: 1, atsType: "lever", atsSlug: "drivetrain", careersUrl: "https://www.drivetrain.ai/careers", remoteIndiaConfidence: "high" },
   { name: "Lucidworks", priority: 1, atsType: "lever", atsSlug: "lucidworks", careersUrl: "https://lucidworks.com/company/careers", remoteIndiaConfidence: "medium" },
   { name: "Inflection.io", priority: 1, atsType: "ashby", atsSlug: "inflectionio", careersUrl: "https://www.inflection.io/careers", remoteIndiaConfidence: "high" },
+  { name: "PlayPower Labs", priority: 2, atsType: "ashby", atsSlug: "playpowerlabs", careersUrl: "https://jobs.ashbyhq.com/playpowerlabs", remoteIndiaConfidence: "high" },
   { name: "Kantiv", priority: 2, atsType: "ashby", atsSlug: "kantiv", careersUrl: "https://www.kantiv.com/careers", remoteIndiaConfidence: "high" },
   { name: "Socure", priority: 2, atsType: "ashby", atsSlug: "socure", careersUrl: "https://www.socure.com/company/careers", remoteIndiaConfidence: "medium" },
   { name: "SupplyHouse.com", priority: 2, atsType: "greenhouse", atsSlug: "supplyhouse", careersUrl: "https://www.supplyhouse.com/careers", remoteIndiaConfidence: "medium" },
@@ -332,7 +334,8 @@ const COMPANY_REGISTRY_DECISIONS = {
   BJAK: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Reacher: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   FurtherAI: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
-  "Outmarket AI": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  "Outmarket AI": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  "Emergence Software": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   OneOrigin: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Esper: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Swimlane: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
@@ -377,13 +380,14 @@ const COMPANY_REGISTRY_DECISIONS = {
   Drivetrain: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Lucidworks: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   "Inflection.io": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "PlayPower Labs": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Kantiv: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Socure: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   "SupplyHouse.com": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   "Blueberry Digital Labs": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   UiPath: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Dropbox: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
-  Weave: { status: "remove_mvp", indiaHiring: "unverified", remotePolicy: "reject_for_mvp" },
+  Weave: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
 };
 
 const STARTUP_RADAR_COMPANY_NAMES = new Set([
@@ -427,6 +431,7 @@ const STARTUP_RADAR_COMPANY_NAMES = new Set([
   "OneOrigin",
   "Oyster",
   "Pinecone",
+  "PlayPower Labs",
   "Reo.Dev",
   "Regrello",
   "Render",
@@ -441,6 +446,7 @@ const STARTUP_RADAR_COMPANY_NAMES = new Set([
   "Swimlane",
   "Open Financial Technologies",
   "Outmarket AI",
+  "Emergence Software",
   "Sourcegraph",
   "Sardine",
   "Reacher",
@@ -1377,18 +1383,67 @@ function extractRipplingLocation(lines = []) {
   return safeText(candidates[candidates.length - 1] || "", 180);
 }
 
+function parseRipplingNextData(html = "") {
+  const match = String(html || "").match(
+    /<script id=["']__NEXT_DATA__["'] type=["']application\/json["']>([\s\S]*?)<\/script>/i,
+  );
+  if (!match) return null;
+
+  try {
+    return JSON.parse(decodeHtmlEntities(match[1]));
+  } catch (_) {
+    try {
+      return JSON.parse(match[1]);
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
+function findRipplingJobPostData(value) {
+  if (!value || typeof value !== "object") return null;
+  if (value.jobPost && typeof value.jobPost === "object" && value.jobPost.uuid) {
+    return value.jobPost;
+  }
+
+  for (const child of Object.values(value)) {
+    const result = findRipplingJobPostData(child);
+    if (result) return result;
+  }
+
+  return null;
+}
+
+function extractRipplingJobPostData(html = "") {
+  return findRipplingJobPostData(parseRipplingNextData(html));
+}
+
+function extractRipplingDescription(jobPost = {}, lines = []) {
+  const sections = jobPost.description && typeof jobPost.description === "object"
+    ? Object.values(jobPost.description)
+    : [];
+  const text = sections.length
+    ? sections.map((section) => stripHtmlLong(section, 3000)).join(" ")
+    : lines.join(" ");
+  return safeText(text, 6000);
+}
+
 function normalizeRipplingJob(company, html = "", url = "") {
   const board = parseRipplingBoard(company);
+  const jobPost = extractRipplingJobPostData(html) || {};
   const lines = extractRipplingVisibleLines(html);
-  const title = extractRipplingTitle(html, lines);
+  const title = safeText(jobPost.name || extractRipplingTitle(html, lines), 180);
   if (!title) return null;
 
   const id = safeText(
-    url.match(/\/jobs\/([^/?#]+)/i)?.[1] ||
+    jobPost.uuid ||
+      url.match(/\/jobs\/([^/?#]+)/i)?.[1] ||
       title,
     120,
   );
-  const location = extractRipplingLocation(lines);
+  const location = Array.isArray(jobPost.workLocations) && jobPost.workLocations.length
+    ? safeText(jobPost.workLocations.join(", "), 180)
+    : extractRipplingLocation(lines);
 
   return {
     id: `radar-rippling-${board?.slug || company.name}-${id}`,
@@ -1402,8 +1457,8 @@ function normalizeRipplingJob(company, html = "", url = "") {
     company_india_hiring: company.indiaHiring,
     company_remote_policy: company.remotePolicy,
     india_hiring_verified: company.indiaHiring === "verified",
-    description: safeText(lines.join(" "), 6000),
-    posted: "",
+    description: extractRipplingDescription(jobPost, lines),
+    posted: safeText(jobPost.createdOn || "").slice(0, 10),
   };
 }
 

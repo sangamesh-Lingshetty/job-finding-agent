@@ -386,6 +386,19 @@ function buildVerifiedJuniorBackupQueries(queries = [], users = []) {
   ]);
 }
 
+function hasExperiencedUser(users = []) {
+  return users.some((user) =>
+    ["4_plus", "senior_manager"].includes(getUserExperienceLevel(user)),
+  );
+}
+
+function getHimalayasVerifiedSeniorities(users = []) {
+  const configured = readCsvEnv("HIMALAYAS_VERIFIED_SENIORITIES", []);
+  if (configured.length) return configured;
+  if (hasExperiencedUser(users)) return ["Mid-level", "Senior"];
+  return ["Entry-level"];
+}
+
 function hasVerifiedJuniorBackupTitle(job = {}) {
   const title = safeText(job.title, 240);
   if (!title) return false;
@@ -674,7 +687,7 @@ async function fetchRemotiveVerifiedIndia(queries, users = []) {
   const selectedQueries = buildVerifiedJuniorBackupQueries(queries, users);
   const queryLimit = readNumberEnv("REMOTIVE_VERIFIED_QUERY_LIMIT", 3);
 
-  if (!hasIndiaUsers(users) || !hasEarlyCareerSoftwareUser(users)) {
+  if (!hasIndiaUsers(users)) {
     return jobs;
   }
 
@@ -1024,7 +1037,7 @@ async function fetchHimalayasVerifiedIndia(queries, users = []) {
     source: "HimalayasVerifiedIndia",
     queryLimit: readNumberEnv("HIMALAYAS_VERIFIED_QUERY_LIMIT", 1),
     pageLimit: readNumberEnv("HIMALAYAS_VERIFIED_PAGE_LIMIT", 1),
-    seniorities: readCsvEnv("HIMALAYAS_VERIFIED_SENIORITIES", ["Entry-level"]),
+    seniorities: getHimalayasVerifiedSeniorities(users),
     requestDelayMs: readNumberEnv("HIMALAYAS_VERIFIED_REQUEST_DELAY_MS", 100),
   });
 
@@ -1104,7 +1117,7 @@ async function fetchJobicyVerifiedIndia(queries, users = []) {
   const retryAttempts = readNumberEnv("VERIFIED_GROWTH_BOARD_RETRIES", 0);
   const geoModes = ["", "apac"];
 
-  if (!hasIndiaUsers(users) || !hasEarlyCareerSoftwareUser(users)) {
+  if (!hasIndiaUsers(users)) {
     return jobs;
   }
 

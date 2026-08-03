@@ -564,6 +564,11 @@ test("0-4 users do not see senior ladder titles without explicit years", () => {
 });
 
 test("0-4 users can still see level two software engineering roles", () => {
+  const zeroToFourIndiaUser = {
+    ...juniorIndiaUser,
+    id: "u1-0-4-level-two",
+    experience_level: "0-4 years",
+  };
   const job = {
     id: "software-engineer-l3",
     title: "Software Engineer L3",
@@ -575,12 +580,12 @@ test("0-4 users can still see level two software engineering roles", () => {
     posted: new Date().toISOString(),
   };
 
-  const fit = engine.getExperienceFit(job, juniorIndiaUser);
+  const fit = engine.getExperienceFit(job, zeroToFourIndiaUser);
 
   assert.equal(engine.classifyExperienceLevel(job), "mid");
   assert.equal(fit.eligible, true);
   assert.equal(fit.label, "0-4 fit");
-  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "");
+  assert.equal(engine.getProfileRejectionReason(job, zeroToFourIndiaUser), "");
 });
 
 test("jobs without posted date are fresh only when newly discovered", () => {
@@ -1485,6 +1490,32 @@ test("junior-friendly 0-4 users accept software engineer ii roles", () => {
   assert.equal(fit.status, "experience_verified");
   assert.equal(fit.label, "0-4 fit");
   assert.equal(engine.getProfileRejectionReason(job, juniorFriendlyIndiaUser), "");
+});
+
+test("0-2 users use the unified 0-4 early-career launch bucket", () => {
+  const zeroToTwoIndiaUser = {
+    id: "u1-0-2",
+    job_role: "Backend Engineer",
+    keywords: ["node", "typescript"],
+    location: "India / Remote",
+    experience_level: "0-2 years",
+  };
+  const job = {
+    id: "se-ii-for-0-2",
+    title: "Software Engineer II, Backend",
+    company: "Example",
+    location: "Remote India",
+    description: "Build Node.js and TypeScript APIs for product teams.",
+    source: "Lever",
+    url: "https://example.com/se-ii-for-0-2",
+    posted: new Date().toISOString(),
+  };
+
+  const fit = engine.getExperienceFit(job, zeroToTwoIndiaUser);
+  assert.equal(engine.getUserExperienceLevel(zeroToTwoIndiaUser), "0_4");
+  assert.equal(fit.status, "experience_verified");
+  assert.equal(fit.label, "0-4 fit");
+  assert.equal(engine.getProfileRejectionReason(job, zeroToTwoIndiaUser), "");
 });
 
 test("0-4 users reject senior and 5+ YOE roles", () => {

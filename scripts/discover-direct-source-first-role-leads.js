@@ -116,6 +116,7 @@ const REMOTE_FOCUS = String(process.env.DIRECT_SOURCE_FIRST_REMOTE_FOCUS || "rem
 const TARGETS = new Set(
   listFromEnv("DIRECT_SOURCE_FIRST_TARGETS", []).map((value) => value.toLowerCase()),
 );
+const ALLOW_EMPTY_ROLE_LEADS = process.env.ALLOW_EMPTY_ROLE_LEADS === "1";
 
 function ensureDirs() {
   fs.mkdirSync(REPORT_DIR, { recursive: true });
@@ -549,9 +550,16 @@ function buildMarkdown(report = {}) {
 
 function writeReport(report) {
   ensureDirs();
-  writeJson(ROLE_LEADS_OUTPUT, report.roleFirstReadyLeads || []);
+  if (shouldWriteRoleLeads(report.roleFirstReadyLeads || [])) {
+    writeJson(ROLE_LEADS_OUTPUT, report.roleFirstReadyLeads || []);
+  }
   writeJson(OUTPUT_JSON, report);
   fs.writeFileSync(OUTPUT_MD, buildMarkdown(report));
+}
+
+function shouldWriteRoleLeads(roleFirstReadyLeads = [], options = {}) {
+  const allowEmpty = options.allowEmpty ?? ALLOW_EMPTY_ROLE_LEADS;
+  return Boolean(allowEmpty) || roleFirstReadyLeads.length > 0;
 }
 
 async function runDiscovery() {
@@ -608,5 +616,6 @@ module.exports = {
   normalizeCompany,
   scopeRows,
   selectDirectSourceFirstCompanies,
+  shouldWriteRoleLeads,
   targetMatches,
 };

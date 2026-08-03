@@ -1,0 +1,289 @@
+{
+  "generatedAt": "2026-08-02T18:38:41.324Z",
+  "policy": {
+    "promise": "Get more strong fresh India/global-remote jobs without becoming another job board.",
+    "sourceOrder": [
+      "Direct company ATS / official careers",
+      "Verified startup platform source",
+      "Report-only discovery signal"
+    ],
+    "hardRule": "Never promote a board/platform row as Direct ATS until an official company/ATS source passes the same gates.",
+    "dailyLoop": "daily verified winner -> official careers/ATS resolver -> scout gate -> ProductCompanyRadar promotion"
+  },
+  "bottleneck": "The agent has good verified remote jobs, but too few are converted into permanent official company/ATS sources.",
+  "targetOutcome": "Convert the highest-scoring verified remote winners into direct monitored company sources, then keep only sources that pass daily gates.",
+  "currentSupply": {
+    "previewJobs": 9,
+    "telegramJobs": 3,
+    "telegramDirectJobs": 0,
+    "telegramVerifiedSourceJobs": 3,
+    "approvedFetchableCompanies": 70,
+    "gapTo500": 430
+  },
+  "summary": {
+    "backtraceRows": 10,
+    "telegramWinnerRows": 3,
+    "scoutNowRows": 0,
+    "knownRadarRepairRows": 1,
+    "manualOfficialResolveRows": 9,
+    "actionCounts": {
+      "repair_or_refresh_existing_official_source": 1,
+      "find_official_careers_or_supported_ats": 9
+    }
+  },
+  "topGoldTargets": [
+    {
+      "company": "Gravity AI",
+      "title": "Full Stack Engineer",
+      "location": "Remote India / Bengaluru",
+      "posted": "2026-07-30",
+      "source": "WellfoundVerifiedResearch",
+      "roleUrl": "https://wellfound.com/jobs/3991521-full-stack-engineer",
+      "currentLane": "telegram_delivery",
+      "currentWorkMode": "remote",
+      "currentVisibleSource": "WellfoundVerifiedResearch",
+      "knownRadarCompany": {
+        "name": "Gravity AI",
+        "atsType": "official_jsonld",
+        "atsSlug": "https://careers.gravity.fast/",
+        "careersUrl": "https://careers.gravity.fast/",
+        "registryStatus": "keep_watch",
+        "indiaHiring": "verified",
+        "remotePolicy": "india_only_until_verified"
+      },
+      "directAtsCandidates": [],
+      "officialDiscoveryUrls": [],
+      "action": "repair_or_refresh_existing_official_source",
+      "resolverScore": 450,
+      "promotionAllowedNow": false,
+      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
+      "searchQueries": [
+        "\"Gravity AI\" careers \"Full Stack Engineer\"",
+        "\"Gravity AI\" jobs \"Full Stack Engineer\"",
+        "\"Gravity AI\" \"Full Stack Engineer\" \"India\"",
+        "\"Gravity AI\" software engineer careers India remote"
+      ]
+    },
+    {
+      "company": "TrickCV",
+      "title": "Software Engineer",
+      "location": "Remote India / Worldwide",
+      "posted": "2026-07-29",
+      "source": "WellfoundVerifiedResearch",
+      "roleUrl": "https://wellfound.com/jobs/4144645-software-engineer",
+      "currentLane": "telegram_delivery",
+      "currentWorkMode": "remote",
+      "currentVisibleSource": "WellfoundVerifiedResearch",
+      "knownRadarCompany": null,
+      "directAtsCandidates": [],
+      "officialDiscoveryUrls": [],
+      "action": "find_official_careers_or_supported_ats",
+      "resolverScore": 435,
+      "promotionAllowedNow": false,
+      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
+      "searchQueries": [
+        "\"TrickCV\" careers \"Software Engineer\"",
+        "\"TrickCV\" jobs \"Software Engineer\"",
+        "\"TrickCV\" \"Software Engineer\" \"India\"",
+        "\"TrickCV\" software engineer careers India remote"
+      ]
+    },
+    {
+      "company": "Matrix Requirements",
+      "title": "Full Stack Engineer - Spring Boot + React",
+      "location": "Remote India",
+      "posted": "2026-07-30",
+      "source": "WellfoundVerifiedResearch",
+      "roleUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
+      "currentLane": "telegram_delivery",
+      "currentWorkMode": "remote",
+      "currentVisibleSource": "WellfoundVerifiedResearch",
+      "knownRadarCompany": null,
+      "directAtsCandidates": [],
+      "officialDiscoveryUrls": [],
+      "action": "find_official_careers_or_supported_ats",
+      "resolverScore": 415,
+      "promotionAllowedNow": false,
+      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
+      "searchQueries": [
+        "\"Matrix Requirements\" careers \"Full Stack Engineer - Spring Boot + React\"",
+        "\"Matrix Requirements\" jobs \"Full Stack Engineer - Spring Boot + React\"",
+        "\"Matrix Requirements\" \"Full Stack Engineer - Spring Boot + React\" \"India\"",
+        "\"Matrix Requirements\" software engineer careers India remote"
+      ]
+    },
+    {
+      "company": "SWARA AI",
+      "title": "Software Developer",
+      "location": "Remote India / Worldwide",
+      "posted": "2026-07-28",
+      "source": "WellfoundVerifiedResearch",
+      "roleUrl": "https://wellfound.com/jobs/4475642-software-developer",
+      "currentLane": "",
+      "currentWorkMode": "",
+      "currentVisibleSource": "",
+      "knownRadarCompany": null,
+      "directAtsCandidates": [],
+      "officialDiscoveryUrls": [],
+      "action": "find_official_careers_or_supported_ats",
+      "resolverScore": 315,
+      "promotionAllowedNow": false,
+      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
+      "searchQueries": [
+        "\"SWARA AI\" careers \"Software Developer\"",
+        "\"SWARA AI\" jobs \"Software Developer\"",
+        "\"SWARA AI\" \"Software Developer\" \"India\"",
+        "\"SWARA AI\" software engineer careers India remote"
+      ]
+    },
+    {
+      "company": "PNEUMA",
+      "title": "Full Stack Engineer Intern",
+      "location": "Remote India / Bangalore Urban",
+      "posted": "2026-07-28",
+      "source": "WellfoundVerifiedResearch",
+      "roleUrl": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern",
+      "currentLane": "",
+      "currentWorkMode": "",
+      "currentVisibleSource": "",
+      "knownRadarCompany": null,
+      "directAtsCandidates": [],
+      "officialDiscoveryUrls": [],
+      "action": "find_official_careers_or_supported_ats",
+      "resolverScore": 315,
+      "promotionAllowedNow": false,
+      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
+      "searchQueries": [
+        "\"PNEUMA\" careers \"Full Stack Engineer Intern\"",
+        "\"PNEUMA\" jobs \"Full Stack Engineer Intern\"",
+        "\"PNEUMA\" \"Full Stack Engineer Intern\" \"India\"",
+        "\"PNEUMA\" software engineer careers India remote"
+      ]
+    },
+    {
+      "company": "Aadyatech",
+      "title": "Software Engineer",
+      "location": "Remote India / Worldwide",
+      "posted": "2026-07-27",
+      "source": "WellfoundVerifiedResearch",
+      "roleUrl": "https://wellfound.com/jobs/4490092-software-engineer-clone",
+      "currentLane": "",
+      "currentWorkMode": "",
+      "currentVisibleSource": "",
+      "knownRadarCompany": null,
+      "directAtsCandidates": [],
+      "officialDiscoveryUrls": [],
+      "action": "find_official_careers_or_supported_ats",
+      "resolverScore": 315,
+      "promotionAllowedNow": false,
+      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
+      "searchQueries": [
+        "\"Aadyatech\" careers \"Software Engineer\"",
+        "\"Aadyatech\" jobs \"Software Engineer\"",
+        "\"Aadyatech\" \"Software Engineer\" \"India\"",
+        "\"Aadyatech\" software engineer careers India remote"
+      ]
+    },
+    {
+      "company": "Venwiz",
+      "title": "Software Engineer Intern",
+      "location": "Remote India / Worldwide / Bengaluru",
+      "posted": "2026-07-24",
+      "source": "WellfoundVerifiedResearch",
+      "roleUrl": "https://wellfound.com/jobs/4039710-software-engineer-intern",
+      "currentLane": "",
+      "currentWorkMode": "",
+      "currentVisibleSource": "",
+      "knownRadarCompany": null,
+      "directAtsCandidates": [],
+      "officialDiscoveryUrls": [],
+      "action": "find_official_careers_or_supported_ats",
+      "resolverScore": 280,
+      "promotionAllowedNow": false,
+      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
+      "searchQueries": [
+        "\"Venwiz\" careers \"Software Engineer Intern\"",
+        "\"Venwiz\" jobs \"Software Engineer Intern\"",
+        "\"Venwiz\" \"Software Engineer Intern\" \"India\"",
+        "\"Venwiz\" software engineer careers India remote"
+      ]
+    },
+    {
+      "company": "StructAI",
+      "title": "Full Stack Developer Intern",
+      "location": "Remote India / Worldwide",
+      "posted": "2026-07-23",
+      "source": "WellfoundVerifiedResearch",
+      "roleUrl": "https://wellfound.com/jobs/4497123-full-stack-developer-intern",
+      "currentLane": "",
+      "currentWorkMode": "",
+      "currentVisibleSource": "",
+      "knownRadarCompany": null,
+      "directAtsCandidates": [],
+      "officialDiscoveryUrls": [],
+      "action": "find_official_careers_or_supported_ats",
+      "resolverScore": 280,
+      "promotionAllowedNow": false,
+      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
+      "searchQueries": [
+        "\"StructAI\" careers \"Full Stack Developer Intern\"",
+        "\"StructAI\" jobs \"Full Stack Developer Intern\"",
+        "\"StructAI\" \"Full Stack Developer Intern\" \"India\"",
+        "\"StructAI\" software engineer careers India remote"
+      ]
+    },
+    {
+      "company": "Fluexy",
+      "title": "Full Stack Software Engineer Intern",
+      "location": "Remote India / Bangalore Urban",
+      "posted": "2026-07-24",
+      "source": "WellfoundVerifiedResearch",
+      "roleUrl": "https://wellfound.com/jobs/3834066-full-stack-software-engineer-intern",
+      "currentLane": "",
+      "currentWorkMode": "",
+      "currentVisibleSource": "",
+      "knownRadarCompany": null,
+      "directAtsCandidates": [],
+      "officialDiscoveryUrls": [],
+      "action": "find_official_careers_or_supported_ats",
+      "resolverScore": 260,
+      "promotionAllowedNow": false,
+      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
+      "searchQueries": [
+        "\"Fluexy\" careers \"Full Stack Software Engineer Intern\"",
+        "\"Fluexy\" jobs \"Full Stack Software Engineer Intern\"",
+        "\"Fluexy\" \"Full Stack Software Engineer Intern\" \"India\"",
+        "\"Fluexy\" software engineer careers India remote"
+      ]
+    },
+    {
+      "company": "Toddle",
+      "title": "Associate Software Engineer, Frontend",
+      "location": "Remote India",
+      "posted": "2026-07-23",
+      "source": "WellfoundVerifiedResearch",
+      "roleUrl": "https://wellfound.com/jobs/2212997-associate-software-engineer-frontend",
+      "currentLane": "",
+      "currentWorkMode": "",
+      "currentVisibleSource": "",
+      "knownRadarCompany": null,
+      "directAtsCandidates": [],
+      "officialDiscoveryUrls": [],
+      "action": "find_official_careers_or_supported_ats",
+      "resolverScore": 260,
+      "promotionAllowedNow": false,
+      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
+      "searchQueries": [
+        "\"Toddle\" careers \"Associate Software Engineer, Frontend\"",
+        "\"Toddle\" jobs \"Associate Software Engineer, Frontend\"",
+        "\"Toddle\" \"Associate Software Engineer, Frontend\" \"India\"",
+        "\"Toddle\" software engineer careers India remote"
+      ]
+    }
+  ],
+  "nextCommands": {
+    "buildBacktraceQueue": "npm.cmd run junior:visible-backtrace",
+    "scoutPromotableOnly": "When topGoldTargets contains scout_supported_direct_ats_now rows, run npm.cmd run radar:scout with those companies only.",
+    "dailyMeasurement": "npm.cmd run quality:daily"
+  }
+}

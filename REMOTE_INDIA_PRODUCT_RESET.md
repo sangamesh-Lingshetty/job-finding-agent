@@ -10224,3 +10224,1053 @@ Brutal status:
   - find official careers/ATS URLs only,
   - promote only if the same gates pass,
   - keep verified platforms as honest `Verified Source`, not fake Direct ATS.
+
+## 2026-08-03 - Gold Source Resolver Layer
+
+Goal:
+
+- Move faster toward more strong, fresh, remote India/global jobs.
+- Do it without becoming another job board.
+- Convert proven visible winners into permanent official company sources.
+
+Brutal bottleneck now:
+
+- The agent can find good verified-source remote jobs.
+- The weak point is converting those jobs into official company/ATS sources.
+- Direct ATS supply does not grow until this conversion happens.
+
+New resolver loop:
+
+`Telegram/preview verified winner -> official careers/ATS resolver -> scout gate -> ProductCompanyRadar promotion`
+
+Code/report update:
+
+- Added `scripts/build-gold-source-resolver-report.js`
+  - Reads:
+    - `reports/daily-quality-gate-latest.json`
+    - `reports/visible-winner-official-backtrace-queue-latest.json`
+  - Ranks the best official-source conversion targets.
+  - Prioritizes rows already appearing in Telegram delivery.
+  - Separates:
+    - `scout_supported_direct_ats_now`
+    - `repair_or_refresh_existing_official_source`
+    - `inspect_discovered_official_urls`
+    - `find_official_careers_or_supported_ats`
+  - Hard-blocks board/platform rows from Direct ATS promotion until official
+    company/ATS proof exists.
+- Added npm script:
+  - `npm.cmd run supply:gold-resolver`
+- Added tests:
+  - `test/goldSourceResolverReport.test.js`
+  - Covers:
+    - Telegram verified winners rank first.
+    - Board-only rows cannot be promoted.
+    - Supported direct ATS candidates are allowed to move to scout.
+
+Generated report:
+
+- `reports/gold-source-resolver-latest.json`
+- `reports/gold-source-resolver-latest.md`
+
+Latest resolver result:
+
+- Preview jobs: `9`
+- Telegram jobs: `3`
+- Telegram Direct ATS jobs: `0`
+- Telegram Verified Source jobs: `3`
+- Approved fetchable companies: `70`
+- Gap to 500: `430`
+- Backtrace rows: `10`
+- Telegram winner rows in resolver: `3`
+- Scout-now rows: `0`
+- Known radar repair rows: `1`
+- Manual official resolve rows: `9`
+
+Top gold targets:
+
+1. `Gravity AI`
+   - Current lane: Telegram delivery via Verified Source.
+   - Known official source exists: `official_jsonld:https://careers.gravity.fast/`.
+   - Action: repair/refresh existing official source so it contributes more
+     directly.
+2. `TrickCV`
+   - Current lane: Telegram delivery via Verified Source.
+   - Action: find official careers/ATS source.
+3. `Matrix Requirements`
+   - Current lane: Telegram delivery via Verified Source.
+   - Action: find official careers/ATS source.
+4. `SWARA AI`
+5. `PNEUMA`
+6. `Aadyatech`
+7. `Venwiz`
+8. `StructAI`
+9. `Fluexy`
+10. `Toddle`
+
+Important guardrail:
+
+- Public search can return ambiguous or unrelated official pages for these
+  company names.
+- Do not add those pages blindly.
+- A source becomes Direct ATS only after:
+  - official company domain/careers proof,
+  - supported ATS/official JSON-LD proof,
+  - fresh India/remote role proof,
+  - role and experience gates pass.
+
+Brutal next move:
+
+- Resolve the top `3` Telegram winners first:
+  - `Gravity AI`
+  - `TrickCV`
+  - `Matrix Requirements`
+- If official ATS/company proof is found, run Radar Scout on that exact source.
+- If not found, keep the job as `Verified Source` only and move to the next
+  resolver row.
+- This is the clean compounding path to more gold jobs.
+
+## 2026-08-03 - Supply Reality Check And Real Source Fix
+
+Why jobs were not increasing:
+
+- Adding candidates/reports does not increase jobs by itself.
+- A company increases supply only when the live official source produces:
+  - India/remote eligible jobs,
+  - fresh posted date inside the delivery window,
+  - role match,
+  - experience match,
+  - score pass.
+- Recent official-source probes proved many tempting sources are not current
+  junior supply:
+  - `SingleStore`: official Greenhouse exists, but current India engineering
+    jobs were stale.
+  - `G-P`: Remote India engineering exists, but current roles were
+    Principal/Senior and stale for `0-4`.
+  - `Bugcrowd`: Remote India exists, but current role was `Software Engineer
+    III`, older than 7 days and senior for `0-4`.
+  - `Genios AI`, `All Generation Tech`, `Rearc`: live Rippling roles exist,
+    but official created dates show the matching India engineering roles are
+    months old.
+
+Code changes:
+
+- `frontend/lib/sources/productCompanyRadar.js`
+  - Fixed Rippling normalization to read the official embedded job object from
+    `__NEXT_DATA__`.
+  - Rippling jobs now preserve:
+    - official `createdOn` as `posted`,
+    - official `workLocations`,
+    - official job title,
+    - official description sections.
+  - This prevents stale Rippling jobs from entering as undated fresh-looking
+    jobs.
+- `frontend/lib/sources/productCompanyRadar.js`
+  - Corrected `Weave` from stale/wrong Greenhouse config to its current
+    official Ashby board.
+  - Promoted `Weave` to verified watch only after a live probe found:
+    - `Senior Backend Software Engineer`
+    - `India, Remote`
+    - posted `2026-07-30`
+    - score `100`
+    - senior lane pass.
+- `scripts/build-daily-quality-gate-report.js`
+  - Made daily quality measurement less noisy:
+    - default concurrency `8 -> 2`
+    - company timeout `12s -> 30s`
+    - slow ATS timeout `30s -> 60s`
+    - child fetch timeout `8s -> 20s`
+  - Reason: the old default produced false `fetch_error` snapshots for sources
+    that pass when fetched directly.
+- `test/productCompanyRadar.test.js`
+  - Added regression coverage for Rippling embedded `createdOn` and
+    `workLocations`.
+
+Measured result:
+
+- First `quality:daily` run with old fast settings:
+  - false degraded snapshot,
+  - `17` fetch errors,
+  - not trustworthy.
+- Reliable `quality:daily` run with slower settings:
+  - Companies scanned: `24`
+  - Fetch errors/timeouts: `0`
+  - Direct jobs scanned: `757`
+  - Radar candidate jobs: `299`
+  - India + freshness passed: `113`
+  - `0-4` profile passed: `28`
+  - Final visible preview jobs: `8`
+  - Preview work modes: `remote=6`, `hybrid=1`, `onsite=1`
+  - Strong Match lane: `2`
+  - Verified Source lane: `6`
+  - Daily sendable jobs: `3`
+  - Direct delivery jobs: `0`
+  - Verified source delivery jobs: `3`
+  - Approved fetchable companies: `71`
+
+What improved:
+
+- Source health measurement is now trustworthy again.
+- Rippling freshness is now safer.
+- Senior remote direct supply increased by one proven source:
+  - `Weave`
+  - official Ashby
+  - fresh Remote India senior backend job.
+
+What did not improve:
+
+- Junior `0-4` remote direct delivery is still not fixed.
+- Current Telegram `0-4` delivery still depends on verified startup sources:
+  - `Matrix Requirements`
+  - `Gravity AI`
+  - `TrickCV`
+- Direct remote junior supply remains the bottleneck.
+
+Brutal next move:
+
+- Stop broad company adding.
+- Run only role-first discovery for current fresh `0-4` remote India roles.
+- For every winner, backtrace to official company/ATS page.
+- Promote only if the official source itself passes with a fresh dated role.
+- Keep Wellfound/Cutshort-style platforms as `Verified Source` when official
+  ATS proof is unavailable.
+- For senior lane, continue adding proven Remote India direct sources like
+  `Weave`, but never mix them into `0-4` delivery.
+
+## 2026-08-03 - AI/Product Remote Source Sprint
+
+Goal:
+
+- Increase real supply without becoming another job board.
+- Focus on AI/product companies hiring India/global remote engineers.
+- Use public hiring feeds/search only as discovery hints.
+- Promote only official ATS/company sources after the normal gates pass.
+
+Sources probed live:
+
+- `Emergence Software` - Ashby
+- `ElevenLabs` - Ashby
+- `RevenueBase` - Ashby
+- `Hopper` - Ashby
+- `BJAK` - Ashby
+- `Reacher` - Ashby
+- `FurtherAI` - Ashby
+- `Outmarket AI` - Ashby
+- `Zimperium` - Lever
+- `AlphaSense India` - Greenhouse
+- `Twilio` - Greenhouse
+- `Karat` - Greenhouse
+- `Wokelo AI` - Ashby
+- `Cartesia` - Ashby
+- `Glacis AI` - Ashby
+- `CUBE` - Ashby
+- `NETGEAR` - Ashby
+- `UiPath` - Ashby
+- `LiveKit` - Ashby
+- `GoTo` - Workday
+
+Promoted official sources:
+
+1. `Outmarket AI`
+   - Official source: Ashby `outmarket`
+   - Registry: `keep_watch`
+   - India hiring: `verified`
+   - Remote policy: `india_or_global_ok`
+   - Proven pass:
+     - Role: `DevOps Engineer`
+     - Location: `Remote India, Remote`
+     - Posted: `2026-07-29`
+     - Age at probe: `5` days
+     - DevOps/SRE `0-4` score: `100`
+   - Important: this improves the `DevOps / SRE` lane, not the default
+     `Software Engineer` lane. We keep that separation to avoid noisy matches.
+
+2. `Emergence Software`
+   - Official source: Ashby `emergence`
+   - Registry: `keep_watch`
+   - India hiring: `verified`
+   - Remote policy: `india_or_global_ok`
+   - Proven passes:
+     - `Staff/Principal Engineer | India - Remote | Full-Time`
+       - Posted: `2026-07-28`
+       - Senior score: `100`
+     - `Software Development Engineer III`
+       - Location: `India, LATAM, Eastern Europe, MENA, Remote`
+       - Posted: `2026-08-03`
+       - Senior score: `100`
+   - Important: this improves the senior remote lane, not `0-4`.
+
+Rejected / not promoted from this sprint:
+
+- `ElevenLabs`
+  - Good official India remote engineering role found, but age was `14` days.
+  - Keep as future watch, not Telegram 7-day delivery.
+- `Cartesia`
+  - Good AI/product company, but India platform role was about `20` days old.
+- `BJAK`
+  - Many roles, but current matching roles were older than 7 days or not clean
+    India remote for the target lane.
+- `Zimperium`
+  - Good India remote AI/Python role, but stale for current delivery.
+- `AlphaSense India`
+  - Strong AI/product company, but fresh roles were senior/staff or older than
+    7 days.
+- `Wokelo AI`, `GoTo`
+  - Public hints existed, but live official API did not return a gate-passing
+    current role.
+- `Glacis AI`, `CUBE`, `NETGEAR`, `UiPath`, `LiveKit`, `Hopper`, `Reacher`,
+  `FurtherAI`, `RevenueBase`, `Karat`
+  - No current 7-day `0-4` software-family Remote India pass in this probe.
+
+Quality guardrail kept:
+
+- Do not mix DevOps into the default `Software Engineer` profile.
+- The repo already has tests for this behavior.
+- Outmarket AI should show for `DevOps / SRE` users, not as filler for generic
+  SWE users.
+
+Brutal status:
+
+- This sprint added real source supply, but not a large `Software Engineer 0-4`
+  count increase.
+- The best new junior win is role-specific: `DevOps / SRE`.
+- The best new senior wins are `Emergence Software` remote India/global roles.
+- The market remains thin for fresh 7-day junior SWE remote India direct ATS.
+
+Next count-moving sprint:
+
+- Continue role-first discovery, but split by lane:
+  - `Software Engineer 0-4`
+  - `Backend / Full Stack 0-4`
+  - `Frontend 0-4`
+  - `DevOps / SRE 0-4`
+  - `Senior Software`
+- Promote sources only into the lane they truly improve.
+- Keep public promise as:
+  - `up to 10 strong matches`
+  - `never filler`
+  - `remote-first`
+  - `direct company sources + verified startup platforms`
+
+## 2026-08-03 - Lane-Safe Supply Sprint Update
+
+Brutal product rule:
+
+- Do not mix experience lanes.
+- A `0-4` user must get only junior/open-level jobs that pass the existing
+  junior gate.
+- A senior user must get senior/mid-senior jobs from the senior lane.
+- Senior jobs must never fill junior delivery just to make the count look
+  bigger.
+- Junior jobs must never fill senior delivery unless the selected senior lane
+  accepts open-level evidence.
+
+Work mode priority remains:
+
+1. `remote`
+2. `hybrid`
+3. `onsite`
+
+Meaning:
+
+- Remote India/global-India eligible jobs rank first.
+- Hybrid India is allowed only after the remote tier is exhausted.
+- Onsite India is allowed only after remote and hybrid are exhausted.
+- This keeps the product useful without pretending every job is remote.
+
+Code update:
+
+- `scripts/audit-role-release-readiness.js`
+  - Added lane-level work mode breakdown:
+    - remote
+    - hybrid
+    - onsite
+  - Added lane-level source mix:
+    - Direct ATS
+    - Verified Source
+  - Added preview freshness split:
+    - fresh `0-7d`
+    - older preview `8-14d`
+  - This is report-only. It does not change preview ranking, Telegram
+    delivery, gates, scoring, or cache writes.
+
+Why this matters:
+
+- The old role readiness report could say a role has `10` jobs but did not
+  clearly show whether those jobs were:
+  - junior or senior,
+  - remote or onsite,
+  - Direct ATS or Verified Source,
+  - 7-day Telegram fresh or older preview backup.
+- That made the supply feel confusing.
+- The new audit format will show exactly which lane is weak before we expose
+  or market that lane.
+
+Live source checks from this pass:
+
+- `PlayPower Labs`
+  - Official ATS: Ashby `playpowerlabs`
+  - Public search showed a fresher Software Engineer role, but the live Ashby
+    API no longer returned that role.
+  - Live official source returned:
+    - `Senior Software Engineer`
+    - `Fully Remote - India Only`
+    - posted `2026-06-29`
+    - stale for 7-day Telegram delivery.
+  - Decision: added as `keep_watch`, not as current supply.
+- `Skyflow`
+  - Already in registry.
+  - Live official source has Remote India senior software supply, but current
+    matching role was stale for 7-day delivery.
+- `Kantiv`
+  - Already in registry.
+  - Live official source has Remote India senior backend supply, but current
+    matching role was stale for 7-day delivery.
+- `Yassir`
+  - Public search showed India/remote-ish roles, but the live Lever API did
+    not return clean current India engineering rows that passed the gates.
+  - Decision: do not promote.
+
+Registry update:
+
+- Added `PlayPower Labs` to `ProductCompanyRadar` as an official Ashby
+  `keep_watch` source.
+- Added `PlayPower Labs` to the startup radar company set.
+- This improves future direct-company coverage, not today's 7-day count.
+
+Validation:
+
+- `node --check frontend\lib\sources\productCompanyRadar.js` passed.
+- `node --check scripts\audit-role-release-readiness.js` passed.
+- `node --test test\productCompanyRadar.test.js` passed: `24/24`.
+- `node --check scripts\discover-direct-source-first-role-leads.js` passed.
+
+Measurement warning:
+
+- `npm run release:roles:exact` timed out twice in this local environment:
+  - full scan,
+  - bounded `800` row scan.
+- The hung Node processes were stopped.
+- The latest old `role-release-readiness` report from `2026-07-26` is stale
+  and should not be trusted for current launch decisions.
+- Use the newer `daily-quality-gate-latest` numbers until the Supabase audit
+  path is repaired or narrowed further.
+
+Current reliable launch lane from the latest daily quality report:
+
+- Target: `Software Engineer`, `0-4`, `India / Remote`
+- Preview: `8`
+- Daily Telegram sendable: `3`
+- Delivery work modes: `remote=3`, `hybrid=0`, `onsite=0`
+- Direct delivery: `0`
+- Verified Source delivery: `3`
+
+Brutal interpretation:
+
+- The product can serve a small free beta honestly today.
+- It cannot honestly promise `10 daily junior direct ATS jobs` yet.
+- The correct promise stays:
+  - `up to 10 strong matches`
+  - `never filler`
+  - `remote first`
+  - `direct company sources + verified startup platforms`
+
+Next count-moving move:
+
+- Continue fresh role-first discovery, not company-first expansion.
+- For every fresh winner:
+  1. find the exact current role,
+  2. backtrace to official ATS/company page,
+  3. verify freshness from official source,
+  4. verify India/remote/hybrid/onsite,
+  5. verify experience lane,
+  6. promote into only the lane it helps.
+- Priority lanes:
+  - `Software Engineer 0-4`
+  - `Backend / Full Stack 0-4`
+  - `Frontend 0-4`
+  - `AI / ML 0-4`
+  - `DevOps / SRE 0-4`
+  - `Senior Software`
+
+## 2026-08-03 - Real Supply Path Fix, Not More Random Sources
+
+Problem found after reading the live path:
+
+- The repo already has multiple source lanes:
+  - `ProductCompanyRadar`
+  - `WellfoundVerifiedResearch`
+  - `HimalayasVerifiedIndia`
+  - `JobicyVerifiedIndia`
+  - `RemotiveVerifiedIndia`
+  - `AdzunaVerifiedIndia`
+  - `CutshortVerifiedIndia`
+  - plus older India board lanes such as `TheMuseIndia`, `RemotiveIndia`,
+    and `AdzunaIndia`.
+- The issue was not simply "not enough source code exists".
+- The issue was that the live product path was not using the existing supply
+  aggressively enough when the cache had rows but the user's lane still had
+  low matches.
+
+Concrete bottleneck 1:
+
+- `frontend/pages/api/preview-jobs.js`
+  - Before:
+    - If cache had any rows, preview scored the cache.
+    - If preview had fewer than `10`, it only ran verified-growth top-up.
+    - It did not run the direct/source live scan unless the cache was empty.
+  - Why this hurts:
+    - Cache can have hundreds of rows but only `3` pass the selected lane.
+    - Fresh direct ATS/source jobs can exist live but not appear until cache
+      warming catches them.
+  - Fix:
+    - If preview still has fewer than `10` after verified-growth top-up, run a
+      live India-first source scan, save those jobs to cache, merge, and
+      re-score.
+    - Guard flag:
+      - `PREVIEW_DIRECT_TOP_UP_ENABLED=0` disables this if needed.
+
+Concrete bottleneck 2:
+
+- `frontend/pages/api/webhook.js`
+  - Before:
+    - First Telegram delivery only loaded cache and scored it.
+    - If cache had fewer than `3` good jobs for that user's lane, it still sent
+      fewer or none.
+  - Fix:
+    - If first-run Telegram score is below `FIRST_RUN_MIN_JOBS_PER_USER`, fetch
+      live `ProductCompanyRadar` plus `fetchVerifiedIndiaGrowthJobs`, merge
+      with cache, and re-score before sending.
+    - This makes new-user Telegram delivery less dependent on stale cache.
+
+Concrete bottleneck 3:
+
+- `frontend/lib/jobSources.js`
+  - Before:
+    - Some verified remote source fetchers were artificially junior-only:
+      - `RemotiveVerifiedIndia`
+      - `JobicyVerifiedIndia`
+    - `HimalayasVerifiedIndia` defaulted to entry-level only.
+  - Why this hurts:
+    - Senior users could select senior experience, but verified remote source
+      supply was mostly blocked before the senior gate even had a chance.
+  - Fix:
+    - `RemotiveVerifiedIndia` and `JobicyVerifiedIndia` now run for any
+      India-based experience lane.
+    - They still must pass:
+      - freshness,
+      - clean company name,
+      - explicit remote/India label,
+      - strict India/remote eligibility,
+      - user profile score.
+    - `HimalayasVerifiedIndia` now selects seniorities by user lane:
+      - junior: `Entry-level`
+      - senior/mid: `Mid-level`, `Senior`
+    - Important correction:
+      - Himalayas valid seniority is `Senior`, not `Senior-level`.
+
+Live verification after the fix:
+
+- Junior `Software Engineer 0-4` verified-growth sample:
+  - returned `5` jobs
+  - all from `WellfoundVerifiedResearch`
+  - all Remote India / Worldwide style matches
+  - examples:
+    - `SWARA AI` - `Software Developer`
+    - `PNEUMA` - `Full Stack Engineer Intern`
+    - `TrickCV` - `Software Engineer`
+    - `Matrix Requirements` - `Full Stack Engineer - Spring Boot + React`
+    - `Gravity AI` - `Full Stack Engineer`
+- Senior `Software Engineer 4+` verified-growth sample:
+  - returned `0` jobs in the bounded live check
+  - no error after fixing Himalayas seniority
+  - interpretation: senior verified-source support is now unblocked in code,
+    but the current small live source slice still has no strict pass.
+
+Brutal interpretation:
+
+- This was a real product-path fix.
+- It should improve "cache has jobs but preview still shows only 3" cases.
+- It should improve first-run Telegram reliability when cache is weak.
+- It does not fake volume.
+- It does not relax junior/senior gates.
+- It does not turn the product into a broad job board.
+
+Validation:
+
+- `node --check frontend/lib/jobSources.js` passed.
+- `node --check frontend/pages/api/preview-jobs.js` passed.
+- `node --check frontend/pages/api/webhook.js` passed.
+- `node --test test/directSourceFirstDiscovery.test.js test/productCompanyRadar.test.js`
+  passed: `31/31`.
+
+## 2026-08-03 - Cache Warmer Supply Fix
+
+Brutal failure point found:
+
+- The source code had useful verified sources, but the cache warmer was not
+  seeding them with the same user lanes that real users select.
+- `scripts/warm-strict-india-cache.js` used broad `Any experience` seed users.
+- That meant junior-gated verified sources such as Wellfound research could be
+  skipped during cache warm, even though the live preview could find those jobs
+  later for a real `0-4` user.
+- Result:
+  - cache has many jobs,
+  - selected user lane still shows only a few,
+  - preview/Telegram feels inconsistent.
+
+Fix:
+
+- Updated `scripts/warm-strict-india-cache.js` seed users to include real lanes:
+  - `Software Engineer 0-4`
+  - `Software Engineer 4+`
+  - `Backend Engineer 0-4`
+  - `Full Stack Engineer 0-4`
+  - `Frontend Engineer 0-4`
+  - existing broad/product lanes remain.
+- Default cache warm now fetches:
+  - `fetchIndiaFirstJobs`
+  - plus `fetchVerifiedIndiaGrowthJobs`
+- This can be disabled with:
+  - `WARM_INCLUDE_VERIFIED_GROWTH=0`
+- Added direct report mode:
+  - `WARM_INPUT=verified-growth`
+
+Report-only verification:
+
+- Command:
+  - `WARM_INPUT=verified-growth`
+  - `WARM_REPORT_ONLY=1`
+  - bounded query limits
+  - `node scripts/warm-strict-india-cache.js`
+- Result:
+  - raw: `20`
+  - unique: `18`
+  - sendable: `18`
+  - strong profile matches: `18`
+  - source mix:
+    - `AdzunaVerifiedIndia`: `13`
+    - `WellfoundVerifiedResearch`: `5`
+
+Why this is important:
+
+- This is actual supply from sources already in the repo.
+- It should improve daily cache quality without adding noisy new boards.
+- It keeps the same strict gates:
+  - India/remote/hybrid/onsite eligibility,
+  - role match,
+  - experience lane,
+  - clean company name,
+  - freshness.
+
+Known operational note:
+
+- Full default warm report timed out locally after `3` minutes.
+- The leftover Node process was stopped.
+- Use bounded/report-only checks for interactive diagnosis, and scheduled warm
+  jobs for full cache refresh.
+
+Small direct-source-first batch result:
+
+- Command:
+  - `DIRECT_SOURCE_FIRST_LIMIT=12`
+  - `DIRECT_SOURCE_FIRST_CONCURRENCY=2`
+  - `DIRECT_SOURCE_FIRST_REMOTE_FOCUS=remote_first`
+  - `npm run junior:direct-source-first`
+- Result:
+  - Companies selected: `12`
+  - Direct jobs read: `7`
+  - Useful official-source leads: `1`
+  - Fresh junior role-first leads written: `0`
+  - Fetch errors: `0`
+- Watch lead found:
+  - `Coinbase`
+  - `Software Engineer, EAA Integrations`
+  - `Remote - India`
+  - stale: `189d`
+- Decision:
+  - Do not promote.
+  - Do not use as current delivery.
+  - Keep hunting newer official roles.
+
+Operational fix from the batch:
+
+- The discovery command wrote `data/company-seeds/direct-source-first-role-leads.json`
+  to `[]` because this batch found no fresh leads.
+- That would have erased the existing Netomi gold lead seed.
+- Restored the Netomi seed manually.
+- Fixed `scripts/discover-direct-source-first-role-leads.js` so zero-result
+  batches do not overwrite the existing useful role-first seed.
+- Added explicit override:
+  - `ALLOW_EMPTY_ROLE_LEADS=1`
+- Added regression test:
+  - `test/directSourceFirstDiscovery.test.js`
+
+## 2026-08-03 - Clean Cache Rebuild + Matcher Health Fix
+
+Brutal intent:
+
+- Stop adding random new sources.
+- Clear the job cache completely.
+- Rebuild from the repo's existing strong source paths:
+  - verified growth sources,
+  - India web sources,
+  - direct ProductCompanyRadar/StartupRadar sources.
+- Measure what actually reaches preview/Telegram gates.
+
+Cache reset:
+
+- Command:
+  - `npm run cache:clear`
+- Result:
+  - `job_cache cleared: 2264 -> 0`
+
+Warm results:
+
+- Verified growth warm:
+  - raw: `20`
+  - unique: `18`
+  - saved: `18`
+  - sources:
+    - `AdzunaVerifiedIndia`: `13`
+    - `WellfoundVerifiedResearch`: `5`
+- India web warm:
+  - raw: `153`
+  - unique: `151`
+  - sendable: `105`
+  - saved: `105`
+  - sources:
+    - `TheMuseIndia`: `51` sendable
+    - `AdzunaIndia`: `46` sendable
+    - `RemotiveIndia`: `8` sendable
+- Direct radar warm:
+  - timed out before the final 2 chunks,
+  - but completed `8/10` chunks,
+  - raw: `1074`
+  - unique: `944`
+  - strict unique: `742`
+  - saved: `742`
+
+Important performance bug fixed:
+
+- Full-cache matching was too slow.
+- Before fix:
+  - `500` cache rows for `Software Engineer 0-4` took about `116s`.
+- After fix:
+  - same `500` rows took about `8s`.
+- Fix:
+  - cache deterministic per-job analysis in `frontend/lib/jobEngine.js`:
+    - normalized job text,
+    - India eligibility,
+    - experience signals,
+    - bounded normalized text cache.
+- Product impact:
+  - preview and Telegram can now scan the rebuilt cache instead of timing out
+    or behaving like only a tiny slice exists.
+
+Experience routing bug fixed:
+
+- `0-2 years` was being normalized into `0-4`.
+- That allowed `Software Engineer II`/mid roles to leak into strict 0-2 users.
+- Fixed `normalizeExperienceLevel()`:
+  - `0-2` now maps to `0_2`,
+  - `0-4` remains broader,
+  - numeric `years_experience <= 2` maps to `0_2`.
+- Added regression:
+  - `0-2 users reject software engineer ii roles`.
+
+Measured after clean rebuild:
+
+| Profile | Telegram direct shortlist | Preview primary with verified sources | Preview older 8-14d |
+| --- | ---: | ---: | ---: |
+| Software Engineer 0-2 | 3 | not re-run in full preview audit | not re-run |
+| Software Engineer 0-4 | 5 | 9 | 4 |
+| Full Stack Engineer 0-4 | 7 | 10 | 4 |
+| Backend Engineer 0-4 | 7 | 10 | 4 |
+| Frontend Engineer 0-4 | 7 | 10 | 4 |
+| Software Engineer 4+ | 10 | 10 | 6 |
+
+Preview composition from the full-cache audit:
+
+- `Software Engineer 0-4`:
+  - primary preview: `9`
+  - remote: `6`
+  - hybrid: `2`
+  - onsite: `5` including older preview
+  - direct ATS: `9`
+  - verified startup source: `4`
+- `Full Stack / Backend / Frontend 0-4`:
+  - primary preview: `10`
+  - direct fresh: `7`
+  - verified startup fresh: `4`
+  - older preview: `4`
+- Senior software:
+  - primary preview: `10`
+  - all direct ATS
+  - older preview: `6`
+
+Brutal interpretation:
+
+- The source problem was partly real, but not the only failure.
+- The repo already had more usable source paths than the live product was
+  effectively using.
+- The cache was weak because source warming did not feed the real user lanes.
+- The matcher was too slow, so full-cache scoring was operationally unsafe.
+- `0-2` was too broad, causing mid-level leakage.
+- After cleaning the cache and warming existing sources, the product can show:
+  - `9-10` preview jobs for broad 0-4 software-family lanes,
+  - `3` strict 0-2 direct Telegram jobs,
+  - `10` senior direct ATS jobs.
+
+Next operational move:
+
+- Schedule cache warm in separate bounded stages instead of one huge run:
+  - `cache:warm:verified`
+  - `cache:warm:india-web`
+  - `cache:warm:radar`
+- Finish the remaining direct radar chunks with smaller chunk size.
+- Keep Telegram delivery at strict 7-day freshness.
+- Keep preview primary at 7 days, with a clearly labeled 8-14 day older section.
+- Do not add broad/noisy boards until the existing source warmer is stable.
+
+Validation:
+
+- `node --check frontend/lib/jobEngine.js` passed.
+- `node --check frontend/pages/api/preview-jobs.js` passed.
+- `node --check frontend/pages/api/webhook.js` passed.
+- `node --check scripts/warm-strict-india-cache.js` passed.
+- `node --test test/jobEngine.test.js` passed: `94/94`.
+
+Follow-up completion:
+
+- Finished the missing direct radar slice with:
+  - `WARM_RADAR_START_OFFSET=64`
+  - `WARM_RADAR_MAX_COMPANIES=10`
+  - `WARM_RADAR_CHUNK_SIZE=5`
+- Companies covered:
+  - `Razorpay`
+  - `Redwood Software`
+  - `Sarvam AI`
+  - `Scrut Automation`
+  - `SigNoz`
+  - `Signzy`
+  - `Stripe`
+  - `Teachmint`
+  - `WebEngage`
+  - `Yugabyte`
+- Result:
+  - raw: `166`
+  - unique: `161`
+  - sendable: `160`
+  - saved: `160`
+  - failed chunks: `0`
+
+Final measured preview/Telegram after completed rebuild:
+
+| Profile | Direct Telegram 7d | Preview primary 7d | Preview older 8-14d |
+| --- | ---: | ---: | ---: |
+| Software Engineer 0-2 | 3 | 6 | 4 |
+| Software Engineer 0-4 | 5 | 9 | 4 |
+| Full Stack Engineer 0-4 | 8 | 10 | 4 |
+| Backend Engineer 0-4 | 8 | 10 | 4 |
+| Frontend Engineer 0-4 | 8 | 10 | 4 |
+| Software Engineer 4+ | 10 | 10 | 7 |
+
+Final practical meaning:
+
+- For launch landing preview:
+  - show primary 7-day matches first,
+  - show a clearly labeled older 8-14 day section when primary is thin.
+- For Telegram:
+  - keep strict 7-day delivery.
+- For strict 0-2 users:
+  - do not promise 10 daily direct jobs yet,
+  - current measured direct delivery is `3`.
+- For 0-4 software-family users:
+  - preview can show close to/full 10 with verified sources,
+  - Telegram direct count is stronger for role-specific lanes than generic
+    Software Engineer.
+
+Public launch unlock:
+
+- Unlock these measured public roles:
+  - `Remote India Engineering`
+  - `Software Engineer`
+  - `Backend Engineer`
+  - `Full Stack Engineer`
+  - `Frontend Engineer`
+- Keep hidden for now:
+  - `AI / ML Engineer`
+  - `Data Engineer`
+  - `DevOps / SRE`
+  - `QA / SDET`
+  - `Security Engineer`
+  - `Mobile Developer`
+  - non-engineering roles
+- Public experience dropdown:
+  - `0-4 years`
+  - `4+ years`
+  - `Senior / Manager`
+- Do not expose a separate `0-2 years` option publicly yet.
+  - Freshers and 0-2 users should select `0-4 years`.
+  - Internal/admin `0-2 years` remains strict so it does not leak `II`/mid roles.
+- Hide `Any experience` from the public landing form for launch because it is
+  less personalized and can mix levels too broadly.
+
+## 2026-08-03 - Daily Supply Health + Winner Backtrace + Scheduled Cache Warm
+
+Brutal decision:
+
+- Do not depend on a user clicking `Preview jobs` to fetch fresh supply.
+- Do not clear cache every day.
+- Do not add more random source code.
+- Use the repo's existing source paths properly, on a schedule, before
+  Telegram delivery.
+
+Production flow:
+
+1. Scheduled cache warm runs before delivery.
+2. Cache warm upserts fresh jobs into `job_cache`.
+3. Preview reads/scoring mostly uses the warmed cache.
+4. Telegram delivery reads/scoring uses the warmed cache.
+5. Daily supply health tells us what each role/experience lane can actually
+   deliver.
+6. Visible verified-source winners are backtraced into official-company source
+   leads.
+
+New command:
+
+- `npm run supply:daily`
+
+Stages inside `supply:daily`:
+
+1. `warm_verified_growth`
+   - runs `scripts/warm-strict-india-cache.js verified-growth`
+   - purpose: Wellfound/Adzuna/Cutshort/Himalayas/Jobicy/Remotive verified
+     remote/startup support, with strict gates.
+2. `warm_india_web`
+   - runs `scripts/warm-strict-india-cache.js india-web`
+   - purpose: repo-supported India web sources, bounded query count.
+3. `warm_direct_radar`
+   - runs `scripts/warm-strict-india-cache.js radar`
+   - purpose: direct ProductCompanyRadar/StartupRadar company sources.
+4. `role_supply_health`
+   - runs `scripts/audit-role-release-readiness.js`
+   - purpose: measure 0-4 and 4+ lane health.
+5. `daily_quality_gate`
+   - runs `scripts/build-daily-quality-gate-report.js`
+   - purpose: source quality and rejection visibility.
+   - non-required for delivery so a report timeout does not block warmed cache.
+6. `visible_winner_backtrace_leads`
+   - runs `scripts/build-visible-winner-backtrace-leads.js`
+   - purpose: convert good verified-source winners into official ATS/company
+     backtrace targets.
+   - report-only; does not promote automatically.
+
+Scheduled automation:
+
+- Added GitHub Actions workflow:
+  - `.github/workflows/supply-cache.yml`
+- Schedule:
+  - `00:45 UTC`
+  - about `06:15 IST`
+- Existing Telegram delivery workflow remains:
+  - `.github/workflows/jobs.yml`
+  - `02:30 UTC`
+  - about `08:00 IST`
+- Reason:
+  - cache warm happens before delivery,
+  - delivery does not need to do a huge live scan at send time,
+  - preview becomes stable because cache is already warm.
+
+Real validation run:
+
+- Command:
+  - `npm.cmd run supply:daily`
+- First sandbox run failed because live network access was unavailable.
+- Network-enabled run passed.
+- Total runtime:
+  - about `14m 03s`
+- Stage results:
+  - `warm_verified_growth`: `14s`, ok
+  - `warm_india_web`: `43s`, ok
+  - `warm_direct_radar`: `338s`, ok
+  - `role_supply_health`: `282s`, ok
+  - `daily_quality_gate`: `165s`, ok
+  - `visible_winner_backtrace_leads`: `0s`, ok
+
+Warm results from the validation run:
+
+- Verified growth:
+  - raw: `20`
+  - unique: `18`
+  - sendable/saved: `18`
+- India web:
+  - raw: `153`
+  - unique: `151`
+  - sendable/saved: `105`
+- Direct radar:
+  - raw: `1235`
+  - unique: `1100`
+  - sendable/saved: `897`
+  - chunks: `10`
+  - failed chunks: `0`
+
+Daily lane health from the validation run:
+
+| Role | 0-4 preview | 0-4 daily Telegram | 4+ preview | 4+ daily Telegram |
+| --- | ---: | ---: | ---: | ---: |
+| Remote India Engineering | 10 | 10 | 10 | 10 |
+| Software Engineer | 10 | 6 | 10 | 10 |
+| Backend Engineer | 10 | 8 | 10 | 10 |
+| Full Stack Engineer | 10 | 8 | 10 | 10 |
+| Frontend Engineer | 10 | 8 | 10 | 10 |
+
+Important caution:
+
+- The role health script also reports apparent supply for some hidden roles
+  such as AI/ML, DevOps, Data, QA, Security.
+- Do not unlock those yet from one run.
+- Public launch remains software-family only until those lanes pass repeated
+  quality checks and manual sample review.
+
+Correct operating rule:
+
+- Daily normal job:
+  - run `npm run supply:daily`
+- Manual emergency/reset only:
+  - run `npm run cache:clear`
+- Never clear cache as the daily production path.
+
+## 2026-08-04 - Launch Gate: Merge 0-2 Into 0-4 Early-Career Bucket
+
+Decision:
+
+- Public launch keeps one early-career experience option:
+  - `0-4 years`
+- Any existing/internal `0-2 years` profile now normalizes into the same
+  `0-4` gate for preview and Telegram delivery.
+- Senior/4+ remains separate.
+
+Why:
+
+- The public dropdown only exposes `0-4 years`.
+- Strict `0-2` supply is still thinner than the combined early-career pool.
+- Splitting `0-2` too early makes the product look empty even when the same
+  person would be happy applying to strong `0-4` roles.
+- This is not filter relaxation into noise; senior, lead, staff, manager,
+  principal, architect, and clearly 5+ roles remain blocked for early-career
+  users.
+
+Current measured direction:
+
+- Strict 2-year Full Stack remote/hybrid was weaker than public `0-4`.
+- Public `0-4` gives the honest launch pool while we keep improving source
+  supply.
+
+Re-split rule:
+
+- Bring back a separate `0-2 years` public option only after that lane has:
+  - `5+` Telegram-safe direct/verified jobs,
+  - `8+` preview-safe jobs,
+  - across `3` consecutive daily supply runs,
+  - with manual sample review showing no senior/noisy leakage.

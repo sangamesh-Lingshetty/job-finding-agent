@@ -1,0 +1,53 @@
+name: NextOffer Daily Supply Cache
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+on:
+  schedule:
+    # Warm source cache before the 08:00 IST Telegram delivery workflow.
+    # 00:45 UTC = 06:15 IST. GitHub scheduled workflows can be delayed.
+    - cron: '45 0 * * *'
+
+  workflow_dispatch:
+
+jobs:
+  warm-supply-cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run Daily Supply Pipeline
+        run: npm run supply:daily
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          FINDWORK_API_KEY: ${{ secrets.FINDWORK_API_KEY }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+
+      - name: Preserve Supply Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-supply-reports
+          path: |
+            reports/daily-supply-pipeline-latest.*
+            reports/role-release-readiness-latest.*
+            reports/daily-quality-gate-latest.*
+            reports/visible-winner-backtrace-leads-latest.*
+            reports/warm-strict-india-cache-radar-latest.json
+          if-no-files-found: ignore
+          retention-days: 30

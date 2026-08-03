@@ -1,6 +1,6 @@
 # Direct-Source-First Role Lead Discovery
 
-Generated: 2026-08-01T09:15:36.327Z
+Generated: 2026-08-03T16:04:13.780Z
 
 ## Rule
 
@@ -11,44 +11,44 @@ Report-only. Do not promote or deliver anything from this lane until the existin
 - Active product path changed: no
 - Complete run: yes
 - Timed out: no
-- Scope: approved_plus_queue
+- Scope: queue
 - Remote focus: remote_first
 - Remote lead statuses: india_remote_verified, global_india_eligible, no_restriction_remote
-- Companies selected: 8
-- Direct jobs read: 101
-- Radar jobs read: 98
-- Useful official-source leads: 4
-- Fresh junior role-first leads written: 1
-- Fetch errors: 2
+- Companies selected: 12
+- Direct jobs read: 7
+- Radar jobs read: 7
+- Useful official-source leads: 1
+- Fresh junior role-first leads written: 0
+- Fetch errors: 0
 - Role lead output: data\company-seeds\direct-source-first-role-leads.json
-- Decisions: {"fresh_junior_gold_lead":1,"fresh_open_level_watch":1,"stale_junior_watch":2}
+- Decisions: {"stale_junior_watch":1}
 
 ## ATS Mix
 
-- greenhouse: 5
-- keka: 1
-- lever: 2
+- greenhouse: 12
 
 ## Fresh Junior Role-First Leads
 
-- Netomi - SDE I (FullStack) - Remote - India - 2026-07-30 - https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7
+_No fresh junior official-source leads found in this run._
 
 ## Watch Leads
 
-- fresh_open_level_watch: Netomi - SDE II - Backend - Remote - India - Posted 5d ago
-- stale_junior_watch: Netomi - SDE I - Backend - Remote - India - Posted 96d ago
-- stale_junior_watch: Canonical - Associate Linux Support Engineer - Home based - Worldwide - Posted 537d ago
+- stale_junior_watch: Coinbase - Software Engineer, EAA Integrations - Remote - India - Posted 189d ago
 
 ## Selected Sources
 
+- Atlassian - greenhouse - network_verification_queue - priority=1
 - Automattic - greenhouse - network_verification_queue - priority=1
-- Zuddl - keka - network_verification_queue - priority=1
-- Canonical - greenhouse - approved_live_registry - priority=1
-- GitLab - greenhouse - approved_live_registry - priority=1
-- HackerRank - greenhouse - approved_live_registry - priority=1
-- Postman - greenhouse - approved_live_registry - priority=1
-- Drivetrain - lever - approved_live_registry - priority=1
-- Netomi - lever - approved_live_registry - priority=2
+- Coinbase - greenhouse - network_verification_queue - priority=1
+- Couchbase - greenhouse - network_verification_queue - priority=1
+- Freshworks - greenhouse - network_verification_queue - priority=1
+- HashiCorp - greenhouse - network_verification_queue - priority=1
+- ServiceNow - greenhouse - network_verification_queue - priority=1
+- Veza - greenhouse - network_verification_queue - priority=1
+- Zapier - greenhouse - network_verification_queue - priority=1
+- Akamai - greenhouse - network_verification_queue - priority=2
+- Avalara - greenhouse - network_verification_queue - priority=2
+- Bugcrowd - greenhouse - network_verification_queue - priority=2
 
 ## Next Commands
 

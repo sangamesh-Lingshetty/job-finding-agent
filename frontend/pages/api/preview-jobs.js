@@ -39,6 +39,8 @@ const PREVIEW_TOTAL_JOB_LIMIT = 10;
 const PREVIEW_EXPLORE_OLDER_LIMIT = 10;
 const PREVIEW_VERIFIED_WEB_LIMIT = 10;
 const PREVIEW_RATE_LIMIT_PER_HOUR = 10;
+const PREVIEW_DIRECT_TOP_UP_ENABLED =
+  process.env.PREVIEW_DIRECT_TOP_UP_ENABLED !== "0";
 
 function supabaseHeaders(prefer) {
   return {
@@ -864,6 +866,23 @@ export default async function handler(req, res) {
       }
     } catch (err) {
       console.error("Verified growth top-up failed:", err.message);
+    }
+  }
+
+  if (
+    !fastOnly &&
+    PREVIEW_DIRECT_TOP_UP_ENABLED &&
+    (result.displayedMatched || 0) < PREVIEW_TOTAL_JOB_LIMIT
+  ) {
+    try {
+      const directTopUpJobs = await runLivePreviewScan(user);
+      if (directTopUpJobs.length > 0) {
+        jobs = dedupeJobs([...jobs, ...directTopUpJobs]);
+        result = scorePreviewJobs(jobs, user);
+        liveTopUp = true;
+      }
+    } catch (err) {
+      console.error("Direct/source preview top-up failed:", err.message);
     }
   }
 

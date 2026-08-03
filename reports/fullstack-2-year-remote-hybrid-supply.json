@@ -1,0 +1,278 @@
+{
+  "generatedAt": "2026-08-03T18:50:56.865Z",
+  "intent": "2-year Full Stack Engineer looking for India remote/hybrid jobs only. Onsite excluded from counts.",
+  "reports": [
+    {
+      "profile": "Full Stack Engineer 0-2 years",
+      "scanned": 1014,
+      "totalQualifiedAllWorkModes": 34,
+      "directTelegram7dRemoteHybrid": 2,
+      "preview7dRemoteHybrid": 5,
+      "olderPreview8to14dRemoteHybrid": 1,
+      "modeCountsPrimary": {
+        "remote": 4,
+        "hybrid": 1
+      },
+      "sourceCountsPrimary": {
+        "Direct ATS": 2,
+        "Verified Startup Source": 3
+      },
+      "directFresh": [
+        {
+          "lane": "good_backup",
+          "title": "SDE I (FullStack)",
+          "company": "Netomi",
+          "location": "Remote - India",
+          "source": "Direct ATS",
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "Posted 4d ago",
+          "postedAgeDays": 4.7853753356481485,
+          "score": 100,
+          "applyWindowScore": 92,
+          "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7"
+        },
+        {
+          "lane": "good_backup",
+          "title": "Associate Software Engineer",
+          "company": "Finastra Technology",
+          "location": "Pune",
+          "source": "Direct ATS",
+          "workMode": "hybrid",
+          "locationStatus": "india_hybrid_verified",
+          "freshness": "Posted 2d ago",
+          "postedAgeDays": 2.9583333333333335,
+          "score": 98,
+          "applyWindowScore": 84,
+          "url": "https://finastra.wd3.myworkdayjobs.com/FINC/job/Pune/Associate-Software-Engineer_REQ0126_0035900"
+        }
+      ],
+      "verifiedFresh": [
+        {
+          "lane": "verified_source",
+          "title": "Software Engineer",
+          "company": "TrickCV",
+          "location": "Remote India / Worldwide",
+          "source": "Verified Startup Source",
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "Posted 5d ago",
+          "postedAgeDays": 5.785375335648148,
+          "score": 80,
+          "applyWindowScore": 62,
+          "url": "https://wellfound.com/jobs/4144645-software-engineer"
+        },
+        {
+          "lane": "verified_source",
+          "title": "Software Developer",
+          "company": "SWARA AI",
+          "location": "Remote India / Worldwide",
+          "source": "Verified Startup Source",
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "Posted 6d ago",
+          "postedAgeDays": 6.785375347222222,
+          "score": 80,
+          "applyWindowScore": 62,
+          "url": "https://wellfound.com/jobs/4475642-software-developer"
+        },
+        {
+          "lane": "verified_source",
+          "title": "Full Stack Engineer Intern",
+          "company": "PNEUMA",
+          "location": "Remote India / Bangalore Urban",
+          "source": "Verified Startup Source",
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "Posted 6d ago",
+          "postedAgeDays": 6.785375347222222,
+          "score": 92,
+          "applyWindowScore": 67,
+          "url": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern"
+        }
+      ],
+      "older": [
+        {
+          "lane": "explore_older",
+          "title": "Full Stack Developer",
+          "company": "Gravity AI",
+          "location": "Bengaluru, India / Work From Home",
+          "source": "Direct ATS",
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "Posted 11d ago",
+          "postedAgeDays": 11.785375347222223,
+          "score": 81,
+          "applyWindowScore": 67,
+          "url": "https://careers.gravity.fast/jobs/cmqdma84i0bc8pezfzqra4bpl"
+        }
+      ],
+      "rejectionBreakdown": {
+        "freshness": 758,
+        "stale": 758,
+        "location": 0,
+        "blocked": 4,
+        "role": 162,
+        "level": 56,
+        "stack": 0,
+        "lowScore": 0,
+        "alreadySent": 0,
+        "indiaVerified": 26,
+        "noRestrictionRemote": 19,
+        "globalIndiaEligible": 0,
+        "indiaHybrid": 19,
+        "indiaOnsite": 192
+      }
+    },
+    {
+      "profile": "Full Stack Engineer 0-4 years",
+      "scanned": 1014,
+      "totalQualifiedAllWorkModes": 43,
+      "directTelegram7dRemoteHybrid": 3,
+      "preview7dRemoteHybrid": 7,
+      "olderPreview8to14dRemoteHybrid": 1,
+      "modeCountsPrimary": {
+        "remote": 5,
+        "hybrid": 2
+      },
+      "sourceCountsPrimary": {
+        "Direct ATS": 3,
+        "Verified Startup Source": 4
+      },
+      "directFresh": [
+        {
+          "lane": "good_backup",
+          "title": "SDE I (FullStack)",
+          "company": "Netomi",
+          "location": "Remote - India",
+          "source": "Direct ATS",
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "Posted 4d ago",
+          "postedAgeDays": 4.785380381944445,
+          "score": 100,
+          "applyWindowScore": 92,
+          "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7"
+        },
+        {
+          "lane": "good_backup",
+          "title": "Software Engineer II",
+          "company": "American Express",
+          "location": "Bengaluru, KA, India, Hybrid",
+          "source": "Direct ATS",
+          "workMode": "hybrid",
+          "locationStatus": "india_hybrid_verified",
+          "freshness": "Posted 18h ago",
+          "postedAgeDays": 0.7853803819444445,
+          "score": 98,
+          "applyWindowScore": 100,
+          "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26010279"
+        },
+        {
+          "lane": "good_backup",
+          "title": "Associate Software Engineer",
+          "company": "Finastra Technology",
+          "location": "Pune",
+          "source": "Direct ATS",
+          "workMode": "hybrid",
+          "locationStatus": "india_hybrid_verified",
+          "freshness": "Posted 2d ago",
+          "postedAgeDays": 2.9583333333333335,
+          "score": 96,
+          "applyWindowScore": 84,
+          "url": "https://finastra.wd3.myworkdayjobs.com/FINC/job/Pune/Associate-Software-Engineer_REQ0126_0035900"
+        }
+      ],
+      "verifiedFresh": [
+        {
+          "lane": "verified_source",
+          "title": "Full Stack Engineer - Spring Boot + React",
+          "company": "Matrix Requirements",
+          "location": "Remote India",
+          "source": "Verified Startup Source",
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "Posted 4d ago",
+          "postedAgeDays": 4.785380381944445,
+          "score": 90,
+          "applyWindowScore": 67,
+          "url": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react"
+        },
+        {
+          "lane": "verified_source",
+          "title": "Software Engineer",
+          "company": "TrickCV",
+          "location": "Remote India / Worldwide",
+          "source": "Verified Startup Source",
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "Posted 5d ago",
+          "postedAgeDays": 5.785380381944445,
+          "score": 80,
+          "applyWindowScore": 62,
+          "url": "https://wellfound.com/jobs/4144645-software-engineer"
+        },
+        {
+          "lane": "verified_source",
+          "title": "Software Developer",
+          "company": "SWARA AI",
+          "location": "Remote India / Worldwide",
+          "source": "Verified Startup Source",
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "Posted 6d ago",
+          "postedAgeDays": 6.785380381944445,
+          "score": 80,
+          "applyWindowScore": 62,
+          "url": "https://wellfound.com/jobs/4475642-software-developer"
+        },
+        {
+          "lane": "verified_source",
+          "title": "Full Stack Engineer Intern",
+          "company": "PNEUMA",
+          "location": "Remote India / Bangalore Urban",
+          "source": "Verified Startup Source",
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "Posted 6d ago",
+          "postedAgeDays": 6.785380381944445,
+          "score": 90,
+          "applyWindowScore": 67,
+          "url": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern"
+        }
+      ],
+      "older": [
+        {
+          "lane": "explore_older",
+          "title": "Full Stack Developer",
+          "company": "Gravity AI",
+          "location": "Bengaluru, India / Work From Home",
+          "source": "Direct ATS",
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "freshness": "Posted 11d ago",
+          "postedAgeDays": 11.785380381944444,
+          "score": 100,
+          "applyWindowScore": 92,
+          "url": "https://careers.gravity.fast/jobs/cmqdma84i0bc8pezfzqra4bpl"
+        }
+      ],
+      "rejectionBreakdown": {
+        "freshness": 758,
+        "stale": 758,
+        "location": 0,
+        "blocked": 4,
+        "role": 162,
+        "level": 47,
+        "stack": 0,
+        "lowScore": 0,
+        "alreadySent": 0,
+        "indiaVerified": 26,
+        "noRestrictionRemote": 19,
+        "globalIndiaEligible": 0,
+        "indiaHybrid": 19,
+        "indiaOnsite": 192
+      }
+    }
+  ]
+}

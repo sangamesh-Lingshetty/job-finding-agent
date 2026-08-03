@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Head from "next/head";
 import { PUBLIC_LAUNCH_ROLE_OPTIONS } from "../lib/roleOptions";
 
-const EXPERIENCE_OPTIONS = ["0-4 years", "4+ years", "Senior / Manager", "Any experience"];
+const EXPERIENCE_OPTIONS = ["0-4 years", "4+ years", "Senior / Manager"];
 
 const initialForm = {
   name: "",
@@ -191,11 +191,24 @@ const proPlanFeatures = [
 ];
 
 function keywordsForPreviewRole(role) {
-  if (role === "Remote India Engineering") {
-    return "software engineer, engineer, backend, frontend, full stack, platform, cloud, devops";
+  const roleKeywords = {
+    "Remote India Engineering":
+      "software engineer, engineer, backend, frontend, full stack, platform, cloud, devops",
+    "Software Engineer":
+      "software engineer, associate software engineer, sde 1, java, python, javascript, react, node",
+    "Backend Engineer":
+      "backend engineer, backend developer, software engineer, node, java, python, api, spring boot, django",
+    "Full Stack Engineer":
+      "full stack engineer, fullstack developer, software engineer, react, node, javascript, typescript, mongodb",
+    "Frontend Engineer":
+      "frontend engineer, frontend developer, software engineer, react, next.js, javascript, typescript, html, css",
+  };
+
+  if (roleKeywords[role]) {
+    return roleKeywords[role];
   }
 
-  return "software engineer, associate software engineer, sde 1, java, python, javascript, react, node";
+  return roleKeywords["Software Engineer"];
 }
 
 export default function Home() {

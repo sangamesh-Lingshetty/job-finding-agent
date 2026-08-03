@@ -22,8 +22,12 @@ const {
   scoreOpportunityForUser,
 } = require("../frontend/lib/jobEngine");
 const {
+  fetchAdzunaIndia,
   fetchHimalayasIndia,
   fetchIndiaFirstJobs,
+  fetchRemotiveIndia,
+  fetchTheMuseIndia,
+  fetchVerifiedIndiaGrowthJobs,
 } = require("../frontend/lib/jobSources");
 const {
   PRODUCT_COMPANY_WATCHLIST,
@@ -33,7 +37,7 @@ const {
 
 const SUPABASE_URL = process.env.SUPABASE_URL?.replace(/\/$/, "");
 const SUPABASE_KEY = process.env.SUPABASE_KEY;
-const WARM_INPUT = process.env.WARM_INPUT || "india-first";
+const WARM_INPUT = process.argv[2] || process.env.WARM_INPUT || "india-first";
 const REPORT_ONLY = process.env.WARM_REPORT_ONLY === "1";
 const MIN_PROFILE_SCORE = Number(process.env.WARM_MIN_PROFILE_SCORE || CONFIG.MIN_SCORE);
 const WARM_RADAR_CHUNK_SIZE = Number(process.env.WARM_RADAR_CHUNK_SIZE || 10);
@@ -42,6 +46,7 @@ const WARM_RADAR_MAX_COMPANIES = process.env.WARM_RADAR_MAX_COMPANIES
   ? Number(process.env.WARM_RADAR_MAX_COMPANIES)
   : null;
 const WARM_RADAR_CHUNK_DELAY_MS = Number(process.env.WARM_RADAR_CHUNK_DELAY_MS || 1000);
+const WARM_INDIA_WEB_QUERY_LIMIT = Number(process.env.WARM_INDIA_WEB_QUERY_LIMIT || 1);
 const WARM_RADAR_REPORT_JSON =
   process.env.WARM_RADAR_REPORT_JSON ||
   path.join("reports", "warm-strict-india-cache-radar-latest.json");
@@ -55,11 +60,39 @@ const INDIA_SEED_USERS = [
     experience_level: "Any experience",
   },
   {
-    id: "seed-software-engineer",
+    id: "seed-software-engineer-0-4",
     job_role: "Software Engineer",
     keywords: ["node", "typescript", "java", "python", "react", "api", "aws"],
     location: "India / Remote",
-    experience_level: "Any experience",
+    experience_level: "0-4 years",
+  },
+  {
+    id: "seed-software-engineer-senior",
+    job_role: "Software Engineer",
+    keywords: ["node", "typescript", "java", "python", "react", "api", "aws", "architecture"],
+    location: "India / Remote",
+    experience_level: "4+ years",
+  },
+  {
+    id: "seed-backend-0-4",
+    job_role: "Backend Engineer",
+    keywords: ["backend", "node", "java", "python", "api", "microservices"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  },
+  {
+    id: "seed-full-stack-0-4",
+    job_role: "Full Stack Engineer",
+    keywords: ["full stack", "react", "node", "typescript", "java", "python"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  },
+  {
+    id: "seed-frontend-0-4",
+    job_role: "Frontend Engineer",
+    keywords: ["frontend", "react", "next.js", "typescript", "javascript"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
   },
   {
     id: "seed-ai-ml",
@@ -539,8 +572,28 @@ async function main() {
     return;
   } else if (WARM_INPUT === "himalayas-india") {
     jobs = await fetchHimalayasIndia(INDIA_SOURCE_AUDIT_QUERIES);
+  } else if (WARM_INPUT === "india-web") {
+    const webQueries = INDIA_SOURCE_AUDIT_QUERIES.slice(
+      0,
+      Math.max(1, WARM_INDIA_WEB_QUERY_LIMIT),
+    );
+    const results = await Promise.all([
+      fetchRemotiveIndia(webQueries),
+      fetchTheMuseIndia(webQueries),
+      fetchAdzunaIndia(webQueries),
+    ]);
+    jobs = results.flat();
+  } else if (WARM_INPUT === "verified-growth") {
+    jobs = await fetchVerifiedIndiaGrowthJobs(INDIA_SEED_USERS);
   } else {
-    jobs = await fetchIndiaFirstJobs(INDIA_SEED_USERS);
+    const includeVerifiedGrowth = process.env.WARM_INCLUDE_VERIFIED_GROWTH !== "0";
+    const results = await Promise.all([
+      fetchIndiaFirstJobs(INDIA_SEED_USERS),
+      includeVerifiedGrowth
+        ? fetchVerifiedIndiaGrowthJobs(INDIA_SEED_USERS)
+        : Promise.resolve([]),
+    ]);
+    jobs = results.flat();
   }
   const unique = dedupeJobs(jobs);
   console.log(`Fetched raw=${jobs.length}, unique=${unique.length}.`);

@@ -20,4 +20,7 @@ export const ROLE_OPTIONS = [
 export const PUBLIC_LAUNCH_ROLE_OPTIONS = [
   "Remote India Engineering",
   "Software Engineer",
+  "Backend Engineer",
+  "Full Stack Engineer",
+  "Frontend Engineer",
 ];

@@ -8,6 +8,7 @@ const {
   isRemoteFirstLead,
   scopeRows,
   selectDirectSourceFirstCompanies,
+  shouldWriteRoleLeads,
   targetMatches,
 } = require("../scripts/discover-direct-source-first-role-leads");
 
@@ -217,4 +218,15 @@ test("direct-source-first lead filter keeps fully remote India/global statuses o
   assert.equal(isRemoteFirstLead({ locationStatus: "no_restriction_remote" }), true);
   assert.equal(isRemoteFirstLead({ locationStatus: "india_hybrid_verified" }), false);
   assert.equal(isRemoteFirstLead({ locationStatus: "india_onsite_verified" }), false);
+});
+
+test("direct-source-first keeps prior lead seed when a scout batch returns empty", () => {
+  assert.equal(shouldWriteRoleLeads([], { allowEmpty: false }), false);
+  assert.equal(shouldWriteRoleLeads([], { allowEmpty: true }), true);
+  assert.equal(
+    shouldWriteRoleLeads([{ company: "Netomi", title: "SDE I (FullStack)" }], {
+      allowEmpty: false,
+    }),
+    true,
+  );
 });

@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-08-03T18:50:11.673Z",
+  "startedAt": "2026-08-03T18:43:22.859Z",
+  "finishedAt": "2026-08-03T18:50:11.673Z",
+  "durationMs": 408814,
+  "status": "ok",
+  "stages": [
+    {
+      "name": "warm_verified_growth",
+      "required": true,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/warm-strict-india-cache.js verified-growth",
+      "startedAt": "2026-08-03T18:43:22.859Z",
+      "finishedAt": "2026-08-03T18:43:36.301Z",
+      "durationMs": 13442,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\nFetching verified-growth sources...\nFetched raw=20, unique=18.\n\nRemote India supply funnel by source\nsource                   raw  explicit  no_restrict  possible  sendable  strong  rejected top_reject\nAdzunaVerifiedIndia       13        13            0         0        13      13         0 -\nWellfoundVerifiedRese      5         5            0         0         5       5         0 -\n\nSaving sendable Remote India jobs...\nRemote India cache warmed: raw=20, unique=18, sendable=18, saved=18, maxPerUser=10\n",
+      "stderr": ""
+    },
+    {
+      "name": "warm_india_web",
+      "required": true,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/warm-strict-india-cache.js india-web",
+      "startedAt": "2026-08-03T18:43:36.309Z",
+      "finishedAt": "2026-08-03T18:44:13.157Z",
+      "durationMs": 36848,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]\nFetching india-web sources...\nFetched raw=153, unique=151.\n\nRemote India supply funnel by source\nsource                   raw  explicit  no_restrict  possible  sendable  strong  rejected top_reject\nTheMuseIndia              71        23           28         0        51      16        20 location:20\nAdzunaIndia               49        45            1         0        46      31         3 role:9\nRemotiveIndia             31         0            8         0         8       3        23 location:23\n\nSaving sendable Remote India jobs...\nRemote India cache warmed: raw=153, unique=151, sendable=105, saved=105, maxPerUser=10\n",
+      "stderr": ""
+    },
+    {
+      "name": "warm_direct_radar",
+      "required": true,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/warm-strict-india-cache.js radar",
+      "startedAt": "2026-08-03T18:44:13.158Z",
+      "finishedAt": "2026-08-03T18:47:18.194Z",
+      "durationMs": 185036,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]\nFetching radar sources...\nFetching radar sources in chunks: companies=74/74, startOffset=0, chunkSize=8, reportOnly=false\n\nRadar chunk 1/10: offset=0, companies=BrowserStack, Canonical, Cloudflare, Datadog, Drivetrain, Elastic, Emergence Software, GitLab\nProductCompanyRadar: 94 jobs from 8/8 companies (offset=0, total=74, concurrency=2)\nRadar chunk 1/10 saved: raw=94, unique=74, sendable=66, saved=66\nPartial radar warm report written: reports\\warm-strict-india-cache-radar-latest.json\n\nRadar chunk 2/10: offset=8, companies=Gravity AI, HackerRank, Headout, Inflection.io, JPMorgan Chase, Mindtickle, MongoDB, NielsenIQ\nProductCompanyRadar: 75 jobs from 8/8 companies (offset=8, total=74, concurrency=2)\nRadar chunk 2/10 saved: raw=75, unique=74, sendable=68, saved=68\nPartial radar warm report written: reports\\warm-strict-india-cache-radar-latest.json\n\nRadar chunk 3/10: offset=16, companies=Okta, Outmarket AI, Postman, Skylo, Weave, AlphaSense, American Express, Comprinno\nProductCompanyRadar: 130 jobs from 8/8 companies (offset=16, total=74, concurrency=2)\nRadar chunk 3/10 saved: raw=130, unique=121, sendable=100, saved=100\nPartial radar warm report written: reports\\warm-strict-india-cache-radar-latest.json\n\nRadar chunk 4/10: offset=24, companies=CrowdStrike, Ecolab, Finastra Technology, Five9, Kantiv, Karat, Kobie, Light & Wonder\nProductCompanyRadar: 82 jobs from 7/8 companies (offset=24, total=74, concurrency=2)\nRadar chunk 4/10 saved: raw=82, unique=70, sendable=50, saved=50\nPartial radar warm report written: reports\\warm-strict-india-cache-radar-latest.json\n\nRadar chunk 5/10: offset=32, companies=LiveKit, LSEG, Maersk, MariaDB, Netomi, PlayPower Labs, Precision Medicine Group, Rubrik\nProductCompanyRadar: 80 jobs from 8/8 companies (offset=32, total=74, concurrency=2)\nRadar chunk 5/10 saved: raw=80, unique=66, sendable=50, saved=50\nPartial radar warm report written: reports\\warm-strict-india-cache-radar-latest.json\n\nRadar chunk 6/10: offset=40, companies=SaaS Labs, Skyflow, Sophos, Twilio, UiPath, Vertiv Group, Zeta, Zscaler\nProductCompanyRadar: 267 jobs from 8/8 companies (offset=40, total=74, concurrency=2)\nRadar chunk 6/10 saved: raw=267, unique=219, sendable=109, saved=109\nPartial radar warm report written: reports\\warm-strict-india-cache-radar-latest.json\n\nRadar chunk 7/10: offset=48, companies=66degrees, Airbnb, Almabase, Attentive.ai, ClickHouse, CloudSEK, Druva, Glance\nProductCompanyRadar: 61 jobs from 7/8 companies (offset=48, total=74, concurrency=2)\nRadar chunk 7/10 saved: raw=61, unique=59, sendable=54, saved=54\nPartial radar warm report written: reports\\warm-strict-india-cache-radar-latest.json\n\nRadar chunk 8/10: offset=56, companies=GoKwik, Hevo Data, Loop Health, Nanonets, Notion, Ontic, Paytm, Point72\nProductCompanyRadar: 281 jobs from 8/8 companies (offset=56, total=74, concurrency=2)\nRadar chunk 8/10 saved: raw=281, unique=258, sendable=242, saved=242\nPartial radar warm report written: reports\\warm-strict-india-cache-radar-latest.json\n\nRadar chunk 9/10: offset=64, companies=Razorpay, Redwood Software, Sarvam AI, Scrut Automation, SigNoz, Signzy, Stripe, Teachmint\nProductCompanyRadar: 137 jobs from 8/8 companies (offset=64, total=74, concurrency=2)\nRadar chunk 9/10 saved: raw=137, unique=135, sendable=134, saved=134\nPartial radar warm report written: reports\\warm-strict-india-cache-radar-latest.json\n\nRadar chunk 10/10: offset=72, companies=WebEngage, Yugabyte\nProductCompanyRadar: 25 jobs from 2/2 companies (offset=72, total=74, concurrency=2)\nRadar chunk 10/10 saved: raw=25, unique=22, sendable=22, saved=22\nPartial radar warm report written: reports\\warm-strict-india-cache-radar-latest.json\n\nRemote India supply funnel by source\nsource                   raw  explicit  no_restrict  possible  sendable  strong  rejected top_reject\nProductCompanyRadar     1098       877           18         0       895     499       203 role:315\nRadar warm report w\n... truncated 180 chars",
+      "stderr": ""
+    },
+    {
+      "name": "role_supply_health",
+      "required": true,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/audit-role-release-readiness.js",
+      "startedAt": "2026-08-03T18:47:18.194Z",
+      "finishedAt": "2026-08-03T18:48:41.010Z",
+      "durationMs": 82816,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }\n[cache] loaded 500 recent rows\n[cache] loaded 1000 recent rows\n[cache] loaded 1029 recent rows\n[audit] 1/16: Remote India Engineering\n[audit] 2/16: Fresher / Associate Engineer\n[audit] 3/16: Software Engineer\n[audit] 4/16: Backend Engineer\n[audit] 5/16: Full Stack Engineer\n[audit] 6/16: Frontend Engineer\n[audit] 7/16: AI / ML Engineer\n[audit] 8/16: Data Engineer\n[audit] 9/16: DevOps / SRE\n[audit] 10/16: Platform Engineer\n[audit] 11/16: Cloud Engineer\n[audit] 12/16: QA / SDET\n[audit] 13/16: Security Engineer\n[audit] 14/16: Mobile Developer\n[audit] 15/16: Sales / Business Development\n[audit] 16/16: Marketing / Growth\nRole Release Readiness Audit\nCache rows scanned: 1014\n┌─────────┬────────────────────────────────┬───────────────┬─────────────────────┬───────────────┬─────────────────────┬───────────────────────────────────────────────┐\n│ (index) │ role                           │ juniorPreview │ juniorDailyTelegram │ seniorPreview │ seniorDailyTelegram │ decision                                      │\n├─────────┼────────────────────────────────┼───────────────┼─────────────────────┼───────────────┼─────────────────────┼───────────────────────────────────────────────┤\n│ 0       │ 'Remote India Engineering'     │ 10            │ 10                  │ 10            │ 10                  │ 'keep_public_for_0_4'                         │\n│ 1       │ 'Fresher / Associate Engineer' │ 10            │ 8                   │ 10            │ 10                  │ 'keep_public_but_do_not_claim_10_daily'       │\n│ 2       │ 'Software Engineer'            │ 10            │ 6                   │ 10            │ 10                  │ 'keep_public_but_do_not_claim_10_daily'       │\n│ 3       │ 'Backend Engineer'             │ 10            │ 8                   │ 10            │ 10                  │ 'keep_public_but_do_not_claim_10_daily'       │\n│ 4       │ 'Full Stack Engineer'          │ 10            │ 8                   │ 10            │ 10                  │ 'keep_public_but_do_not_claim_10_daily'       │\n│ 5       │ 'Frontend Engineer'            │ 10            │ 8                   │ 10            │ 10                  │ 'keep_public_but_do_not_claim_10_daily'       │\n│ 6       │ 'AI / ML Engineer'             │ 10            │ 8                   │ 10            │ 10                  │ 'keep_public_but_do_not_claim_10_daily'       │\n│ 7       │ 'Data Engineer'                │ 10            │ 7                   │ 10            │ 10                  │ 'keep_public_but_do_not_claim_10_daily'       │\n│ 8       │ 'DevOps / SRE'                 │ 10            │ 9                   │ 10            │ 10                  │ 'keep_public_but_do_not_claim_10_daily'       │\n│ 9       │ 'Platform Engineer'            │ 10            │ 9                   │ 10            │ 10                  │ 'keep_public_but_do_not_claim_10_daily'       │\n│ 10      │ 'Cloud Engineer'               │ 10            │ 9                   │ 10            │ 10                  │ 'keep_public_but_do_not_claim_10_daily'       │\n│ 11      │ 'QA / SDET'                    │ 10            │ 8                   │ 10            │ 10                  │ 'keep_public_but_do_not_claim_10_daily'       │\n│ 12      │ 'Security Engineer'            │ 10            │ 9                   │ 10            │ 10                  │ 'keep_public_but_do_not_claim_10_daily'       │\n│ 13      │ 'Mobile Developer'             │ 10            │ 8                   │ 10            │ 9                   │ 'keep_public_but_do_not_claim_10_daily'       │\n│ 14      │ 'Sales / Business Development' │ 5             │ 4                   │ 6             │ 4                   │ 'hide_for_junior_or_label_as_senior_stronger' │\n│ 15      │ 'Marketing / Growth'           │ 0             │ 0                   │ 0             │ 0                   │ 'remove_from_public_dropdown_for_now'         │\n└─────────┴─────────────────────────────\n... truncated 273 chars",
+      "stderr": ""
+    },
+    {
+      "name": "daily_quality_gate",
+      "required": false,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-daily-quality-gate-report.js",
+      "startedAt": "2026-08-03T18:48:41.010Z",
+      "finishedAt": "2026-08-03T18:50:11.565Z",
+      "durationMs": 90555,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]\n1/24 BrowserStack: direct=13 india=12 fresh=9 profile=0 india_fresh_but_rejected\n2/24 JPMorgan Chase: direct=101 india=13 fresh=47 profile=2 profile_passed_supply\n3/24 NielsenIQ: direct=91 india=20 fresh=91 profile=1 profile_passed_supply\n4/24 Canonical: direct=10 india=10 fresh=0 profile=0 india_but_not_fresh\n5/24 Cloudflare: direct=7 india=7 fresh=1 profile=0 india_fresh_but_rejected\n6/24 Datadog: direct=9 india=6 fresh=1 profile=0 india_but_not_fresh\n7/24 Elastic: direct=6 india=6 fresh=1 profile=0 india_fresh_but_rejected\n8/24 GitLab: direct=10 india=10 fresh=2 profile=0 india_fresh_but_rejected\n9/24 HackerRank: direct=10 india=10 fresh=0 profile=0 india_but_not_fresh\n10/24 Headout: direct=7 india=7 fresh=0 profile=0 india_but_not_fresh\n11/24 MongoDB: direct=10 india=10 fresh=3 profile=0 india_fresh_but_rejected\n12/24 Okta: direct=9 india=9 fresh=1 profile=0 india_fresh_but_rejected\n13/24 Postman: direct=10 india=9 fresh=2 profile=0 india_fresh_but_rejected\n14/24 Emergence Software: direct=15 india=7 fresh=8 profile=0 india_fresh_but_rejected\n15/24 Inflection.io: direct=2 india=1 fresh=0 profile=0 india_but_not_fresh\n16/24 Outmarket AI: direct=22 india=13 fresh=1 profile=0 india_fresh_but_rejected\n17/24 Skylo: direct=37 india=31 fresh=7 profile=0 india_fresh_but_rejected\n18/24 Weave: direct=30 india=10 fresh=10 profile=0 india_fresh_but_rejected\n19/24 Drivetrain: direct=26 india=20 fresh=1 profile=0 india_fresh_but_rejected\n20/24 Mindtickle: direct=22 india=21 fresh=2 profile=0 india_fresh_but_rejected\n21/24 Gravity AI: direct=1 india=1 fresh=1 profile=1 profile_passed_supply\n22/24 CrowdStrike: direct=81 india=18 fresh=81 profile=1 profile_passed_supply\n23/24 Ecolab: direct=79 india=12 fresh=54 profile=0 india_fresh_but_rejected\n24/24 Finastra Technology: direct=56 india=21 fresh=30 profile=2 profile_passed_supply\nWrote D:\\job hunting agent\\reports\\daily-quality-gate-latest.json\nWrote D:\\job hunting agent\\reports\\daily-quality-gate-latest.md\nWrote D:\\job hunting agent\\reports\\daily-quality-gate-2026-08-03.json\nWrote D:\\job hunting agent\\reports\\daily-quality-gate-2026-08-03.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "visible_winner_backtrace_leads",
+      "required": false,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-visible-winner-backtrace-leads.js",
+      "startedAt": "2026-08-03T18:50:11.565Z",
+      "finishedAt": "2026-08-03T18:50:11.673Z",
+      "durationMs": 108,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "Visible targets: 10\nLeads written: 10\nOutput: data\\company-seeds\\visible-winner-role-first-leads.json\nReport: reports\\visible-winner-backtrace-leads-latest.md\n",
+      "stderr": ""
+    }
+  ]
+}

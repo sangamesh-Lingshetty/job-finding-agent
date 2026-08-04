@@ -1,6 +1,6 @@
 # Role-First Official Backtrace Queue
 
-Generated: 2026-08-02T16:10:28.294Z
+Generated: 2026-08-04T17:30:51.958Z
 
 ## Rule
 
@@ -36,7 +36,7 @@ No board-only promotion. Promote only after a supported official ATS/company sou
   - Source: WellfoundVerifiedResearch | https://wellfound.com/jobs/3324911-full-stack-engineer-intern
   - Search: "PNEUMA" careers "Full Stack Engineer Intern"
   - Search: "PNEUMA" jobs "Full Stack Engineer Intern"
-- Aadyatech: Software Engineer | Remote India / Worldwide | 2026-07-27 | score=210 | find_official_careers_url_or_supported_ats
+- Aadyatech: Software Engineer | Remote India / Worldwide | 2026-07-27 | score=180 | find_official_careers_url_or_supported_ats
   - Source: WellfoundVerifiedResearch | https://wellfound.com/jobs/4490092-software-engineer-clone
   - Search: "Aadyatech" careers "Software Engineer"
   - Search: "Aadyatech" jobs "Software Engineer"

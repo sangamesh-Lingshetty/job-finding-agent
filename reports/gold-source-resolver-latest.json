@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-02T18:38:41.324Z",
+  "generatedAt": "2026-08-04T17:30:52.377Z",
   "policy": {
     "promise": "Get more strong fresh India/global-remote jobs without becoming another job board.",
     "sourceOrder": [
@@ -13,16 +13,16 @@
   "bottleneck": "The agent has good verified remote jobs, but too few are converted into permanent official company/ATS sources.",
   "targetOutcome": "Convert the highest-scoring verified remote winners into direct monitored company sources, then keep only sources that pass daily gates.",
   "currentSupply": {
-    "previewJobs": 9,
-    "telegramJobs": 3,
-    "telegramDirectJobs": 0,
-    "telegramVerifiedSourceJobs": 3,
-    "approvedFetchableCompanies": 70,
-    "gapTo500": 430
+    "previewJobs": 10,
+    "telegramJobs": 5,
+    "telegramDirectJobs": 5,
+    "telegramVerifiedSourceJobs": 0,
+    "approvedFetchableCompanies": 74,
+    "gapTo500": 426
   },
   "summary": {
     "backtraceRows": 10,
-    "telegramWinnerRows": 3,
+    "telegramWinnerRows": 0,
     "scoutNowRows": 0,
     "knownRadarRepairRows": 1,
     "manualOfficialResolveRows": 9,
@@ -39,9 +39,9 @@
       "posted": "2026-07-30",
       "source": "WellfoundVerifiedResearch",
       "roleUrl": "https://wellfound.com/jobs/3991521-full-stack-engineer",
-      "currentLane": "telegram_delivery",
-      "currentWorkMode": "remote",
-      "currentVisibleSource": "WellfoundVerifiedResearch",
+      "currentLane": "",
+      "currentWorkMode": "",
+      "currentVisibleSource": "",
       "knownRadarCompany": {
         "name": "Gravity AI",
         "atsType": "official_jsonld",
@@ -54,7 +54,7 @@
       "directAtsCandidates": [],
       "officialDiscoveryUrls": [],
       "action": "repair_or_refresh_existing_official_source",
-      "resolverScore": 450,
+      "resolverScore": 330,
       "promotionAllowedNow": false,
       "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
       "searchQueries": [
@@ -71,14 +71,14 @@
       "posted": "2026-07-29",
       "source": "WellfoundVerifiedResearch",
       "roleUrl": "https://wellfound.com/jobs/4144645-software-engineer",
-      "currentLane": "telegram_delivery",
-      "currentWorkMode": "remote",
-      "currentVisibleSource": "WellfoundVerifiedResearch",
+      "currentLane": "",
+      "currentWorkMode": "",
+      "currentVisibleSource": "",
       "knownRadarCompany": null,
       "directAtsCandidates": [],
       "officialDiscoveryUrls": [],
       "action": "find_official_careers_or_supported_ats",
-      "resolverScore": 435,
+      "resolverScore": 315,
       "promotionAllowedNow": false,
       "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
       "searchQueries": [
@@ -86,30 +86,6 @@
         "\"TrickCV\" jobs \"Software Engineer\"",
         "\"TrickCV\" \"Software Engineer\" \"India\"",
         "\"TrickCV\" software engineer careers India remote"
-      ]
-    },
-    {
-      "company": "Matrix Requirements",
-      "title": "Full Stack Engineer - Spring Boot + React",
-      "location": "Remote India",
-      "posted": "2026-07-30",
-      "source": "WellfoundVerifiedResearch",
-      "roleUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
-      "currentLane": "telegram_delivery",
-      "currentWorkMode": "remote",
-      "currentVisibleSource": "WellfoundVerifiedResearch",
-      "knownRadarCompany": null,
-      "directAtsCandidates": [],
-      "officialDiscoveryUrls": [],
-      "action": "find_official_careers_or_supported_ats",
-      "resolverScore": 415,
-      "promotionAllowedNow": false,
-      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
-      "searchQueries": [
-        "\"Matrix Requirements\" careers \"Full Stack Engineer - Spring Boot + React\"",
-        "\"Matrix Requirements\" jobs \"Full Stack Engineer - Spring Boot + React\"",
-        "\"Matrix Requirements\" \"Full Stack Engineer - Spring Boot + React\" \"India\"",
-        "\"Matrix Requirements\" software engineer careers India remote"
       ]
     },
     {
@@ -161,12 +137,12 @@
       ]
     },
     {
-      "company": "Aadyatech",
-      "title": "Software Engineer",
-      "location": "Remote India / Worldwide",
-      "posted": "2026-07-27",
+      "company": "Matrix Requirements",
+      "title": "Full Stack Engineer - Spring Boot + React",
+      "location": "Remote India",
+      "posted": "2026-07-30",
       "source": "WellfoundVerifiedResearch",
-      "roleUrl": "https://wellfound.com/jobs/4490092-software-engineer-clone",
+      "roleUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
       "currentLane": "",
       "currentWorkMode": "",
       "currentVisibleSource": "",
@@ -174,14 +150,14 @@
       "directAtsCandidates": [],
       "officialDiscoveryUrls": [],
       "action": "find_official_careers_or_supported_ats",
-      "resolverScore": 315,
+      "resolverScore": 295,
       "promotionAllowedNow": false,
       "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
       "searchQueries": [
-        "\"Aadyatech\" careers \"Software Engineer\"",
-        "\"Aadyatech\" jobs \"Software Engineer\"",
-        "\"Aadyatech\" \"Software Engineer\" \"India\"",
-        "\"Aadyatech\" software engineer careers India remote"
+        "\"Matrix Requirements\" careers \"Full Stack Engineer - Spring Boot + React\"",
+        "\"Matrix Requirements\" jobs \"Full Stack Engineer - Spring Boot + React\"",
+        "\"Matrix Requirements\" \"Full Stack Engineer - Spring Boot + React\" \"India\"",
+        "\"Matrix Requirements\" software engineer careers India remote"
       ]
     },
     {
@@ -230,6 +206,30 @@
         "\"StructAI\" jobs \"Full Stack Developer Intern\"",
         "\"StructAI\" \"Full Stack Developer Intern\" \"India\"",
         "\"StructAI\" software engineer careers India remote"
+      ]
+    },
+    {
+      "company": "Aadyatech",
+      "title": "Software Engineer",
+      "location": "Remote India / Worldwide",
+      "posted": "2026-07-27",
+      "source": "WellfoundVerifiedResearch",
+      "roleUrl": "https://wellfound.com/jobs/4490092-software-engineer-clone",
+      "currentLane": "",
+      "currentWorkMode": "",
+      "currentVisibleSource": "",
+      "knownRadarCompany": null,
+      "directAtsCandidates": [],
+      "officialDiscoveryUrls": [],
+      "action": "find_official_careers_or_supported_ats",
+      "resolverScore": 260,
+      "promotionAllowedNow": false,
+      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
+      "searchQueries": [
+        "\"Aadyatech\" careers \"Software Engineer\"",
+        "\"Aadyatech\" jobs \"Software Engineer\"",
+        "\"Aadyatech\" \"Software Engineer\" \"India\"",
+        "\"Aadyatech\" software engineer careers India remote"
       ]
     },
     {

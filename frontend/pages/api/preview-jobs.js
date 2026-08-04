@@ -560,6 +560,8 @@ function emptyPreviewResult(message = "No jobs are available right now. Try agai
     totalMatched: 0,
     eligiblePool: 0,
     displayedMatched: 0,
+    newArrivalCount: 0,
+    stillFreshCount: 0,
     hiddenAfterCap: 0,
     sourceMix: {},
     freshnessWindowDays: CONFIG.PREVIEW_GOOD_BACKUP_MAX_JOB_AGE_DAYS,
@@ -588,6 +590,10 @@ function emptyPreviewResult(message = "No jobs are available right now. Try agai
 function buildPreviewQueueJob(item, user, lane) {
   const { job, freshness, locationFit } = item;
   const sourceLabel = getPreviewSourceLabel(job.source);
+  const firstSeenAgeHours =
+    freshness.first_seen_age_hours === null || freshness.first_seen_age_hours === undefined
+      ? null
+      : freshness.first_seen_age_hours;
   const tierByLane = {
     apply_today: "Apply Today",
     good_backup: "Strong Match",
@@ -614,6 +620,10 @@ function buildPreviewQueueJob(item, user, lane) {
     freshnessBucket: freshness.bucket,
     freshnessLabel: freshness.label,
     freshnessRank: freshness.rank,
+    firstSeenAgeHours,
+    isNewArrival:
+      firstSeenAgeHours !== null &&
+      firstSeenAgeHours <= CONFIG.NEWLY_DISCOVERED_WINDOW_HOURS,
     postedAgeDays: freshness.posted_age_days,
     roleMatch: item.roleMatch,
     title: getPreviewText(job.title, "Untitled role"),
@@ -639,9 +649,12 @@ function getPreviewLanePriority(lane = "") {
   }[lane] || 0;
 }
 
-function compareRemoteFirstPreviewJobs(a, b) {
+function compareFreshFirstPreviewJobs(a, b) {
   const workModeDiff = getPreviewWorkModePriority(b.workMode) - getPreviewWorkModePriority(a.workMode);
   if (workModeDiff !== 0) return workModeDiff;
+
+  const newArrivalDiff = Number(b.isNewArrival) - Number(a.isNewArrival);
+  if (newArrivalDiff !== 0) return newArrivalDiff;
 
   const freshnessDiff = (b.freshnessRank || 0) - (a.freshnessRank || 0);
   if (freshnessDiff !== 0) return freshnessDiff;
@@ -716,13 +729,13 @@ function scorePreviewJobs(jobs, user) {
     ...freshVerifiedWeb,
   ]
     .filter(isPublicPreviewJob)
-    .sort(compareRemoteFirstPreviewJobs);
+    .sort(compareFreshFirstPreviewJobs);
   const olderCandidates = [
     ...queue.exploreOlder.map((item) => buildPreviewQueueJob(item, user, "explore_older")),
     ...olderVerifiedWeb,
   ]
     .filter(isPublicPreviewJob)
-    .sort(compareRemoteFirstPreviewJobs)
+    .sort(compareFreshFirstPreviewJobs)
     .slice(0, PREVIEW_EXPLORE_OLDER_LIMIT);
   const shownJobs = publicCandidates.slice(0, PREVIEW_TOTAL_JOB_LIMIT);
   const applyToday = shownJobs.filter((job) => job.lane === "apply_today");
@@ -737,6 +750,8 @@ function scorePreviewJobs(jobs, user) {
   const eligiblePool = publicCandidates.length;
   const olderEligiblePool = olderCandidates.length;
   const displayedMatched = shownJobs.length;
+  const newArrivalCount = shownJobs.filter((job) => job.isNewArrival).length;
+  const stillFreshCount = Math.max(0, displayedMatched - newArrivalCount);
 
   return {
     totalScanned: queue.totalScanned,
@@ -748,6 +763,8 @@ function scorePreviewJobs(jobs, user) {
     eligiblePool,
     olderEligiblePool,
     displayedMatched,
+    newArrivalCount,
+    stillFreshCount,
     hiddenAfterCap: Math.max(0, eligiblePool - displayedMatched),
     sourceMix,
     freshnessWindowDays: CONFIG.PREVIEW_GOOD_BACKUP_MAX_JOB_AGE_DAYS,
@@ -895,7 +912,11 @@ export default async function handler(req, res) {
     message:
       (result.displayedMatched || 0) > 0 &&
       (result.displayedMatched || 0) < PREVIEW_TOTAL_JOB_LIMIT
-        ? `Showing ${result.displayedMatched} jobs from the last ${result.freshnessWindowDays || 7} days that cleared every gate. We never pad with filler.`
+        ? `Showing ${result.displayedMatched} strong matches: ${
+            result.newArrivalCount || 0
+          } new since today's scan and ${
+            result.stillFreshCount || 0
+          } still fresh from the ${result.freshnessWindowDays || 7}-day window. We never pad with filler.`
         : result.message,
     ...result,
   });

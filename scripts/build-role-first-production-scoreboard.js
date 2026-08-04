@@ -68,10 +68,15 @@ function countBy(items, getKey) {
 
 function getVisibleJobs(dailyQuality = {}) {
   const preview = dailyQuality.finalPreview || {};
+  if (Array.isArray(preview.jobs) && preview.jobs.length) {
+    return preview.jobs;
+  }
+
   return [
     ...asArray(preview.applyToday),
     ...asArray(preview.strongMatch),
     ...asArray(preview.exploreOlder),
+    ...asArray(preview.verifiedSource),
     ...asArray(preview.verifiedBackup),
   ];
 }

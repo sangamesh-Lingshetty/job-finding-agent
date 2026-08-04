@@ -1,0 +1,710 @@
+{
+  "generatedAt": "2026-08-04T18:52:02.429Z",
+  "inputs": {
+    "roleRelease": "D:\\job hunting agent\\reports\\role-release-readiness-latest.json",
+    "dailyQuality": "D:\\job hunting agent\\reports\\daily-quality-gate-latest.json",
+    "productionScoreboard": "D:\\job hunting agent\\reports\\role-first-production-scoreboard-latest.json",
+    "freshResolver": "D:\\job hunting agent\\reports\\fresh-direct-ats-resolver-latest.json"
+  },
+  "summary": {
+    "approvedFetchableCompanies": 75,
+    "directJobsScanned": 2085,
+    "indiaFreshnessPassed": 248,
+    "zeroToFourPassed": 31,
+    "previewJobs": 10,
+    "deliveryJobs": 5,
+    "deliveryRemote": 5,
+    "directAtsTargetJobs": 7,
+    "directAtsRemote": 2,
+    "directAtsHybrid": 1,
+    "directAtsOnsite": 4,
+    "directAtsNewArrivals": 0,
+    "strongRemoteDirectFamilies": 0,
+    "remoteSupplyWorkRoleFamilies": 10
+  },
+  "roles": [
+    {
+      "role": "Software Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "junior": {
+        "preview": 10,
+        "daily": 8,
+        "firstRun": 5,
+        "remote": 1,
+        "hybrid": 2,
+        "onsite": 5,
+        "direct": 8,
+        "verified": 0,
+        "fresh7": 8,
+        "older8to14": 2,
+        "sample": {
+          "lane": "Good Backup",
+          "title": "SDE I (FullStack)",
+          "company": "Netomi",
+          "location": "Remote - India",
+          "source": "ProductCompanyRadar",
+          "sourceKind": "Direct ATS",
+          "posted": "2026-07-30",
+          "ageDays": 5.783823136574075,
+          "freshnessLabel": "Posted 5d ago",
+          "locationStatus": "india_remote_verified",
+          "workMode": "remote",
+          "score": 100,
+          "applyWindowScore": 92,
+          "roleMatch": "adjacent",
+          "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7"
+        }
+      },
+      "senior": {
+        "preview": 10,
+        "daily": 10,
+        "remote": 3,
+        "hybrid": 4,
+        "onsite": 3,
+        "direct": 10,
+        "verified": 0,
+        "fresh7": 10
+      }
+    },
+    {
+      "role": "Backend Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "junior": {
+        "preview": 10,
+        "daily": 9,
+        "firstRun": 5,
+        "remote": 1,
+        "hybrid": 2,
+        "onsite": 6,
+        "direct": 9,
+        "verified": 0,
+        "fresh7": 9,
+        "older8to14": 1,
+        "sample": {
+          "lane": "Good Backup",
+          "title": "SDE I (FullStack)",
+          "company": "Netomi",
+          "location": "Remote - India",
+          "source": "ProductCompanyRadar",
+          "sourceKind": "Direct ATS",
+          "posted": "2026-07-30",
+          "ageDays": 5.784002291666667,
+          "freshnessLabel": "Posted 5d ago",
+          "locationStatus": "india_remote_verified",
+          "workMode": "remote",
+          "score": 98,
+          "applyWindowScore": 92,
+          "roleMatch": "adjacent",
+          "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7"
+        }
+      },
+      "senior": {
+        "preview": 10,
+        "daily": 10,
+        "remote": 3,
+        "hybrid": 4,
+        "onsite": 3,
+        "direct": 10,
+        "verified": 0,
+        "fresh7": 10
+      }
+    },
+    {
+      "role": "Full Stack Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "junior": {
+        "preview": 10,
+        "daily": 9,
+        "firstRun": 5,
+        "remote": 1,
+        "hybrid": 2,
+        "onsite": 6,
+        "direct": 9,
+        "verified": 0,
+        "fresh7": 9,
+        "older8to14": 1,
+        "sample": {
+          "lane": "Good Backup",
+          "title": "SDE I (FullStack)",
+          "company": "Netomi",
+          "location": "Remote - India",
+          "source": "ProductCompanyRadar",
+          "sourceKind": "Direct ATS",
+          "posted": "2026-07-30",
+          "ageDays": 5.7841050925925925,
+          "freshnessLabel": "Posted 5d ago",
+          "locationStatus": "india_remote_verified",
+          "workMode": "remote",
+          "score": 100,
+          "applyWindowScore": 92,
+          "roleMatch": "exact",
+          "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7"
+        }
+      },
+      "senior": {
+        "preview": 10,
+        "daily": 10,
+        "remote": 3,
+        "hybrid": 4,
+        "onsite": 3,
+        "direct": 10,
+        "verified": 0,
+        "fresh7": 10
+      }
+    },
+    {
+      "role": "Frontend Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "junior": {
+        "preview": 10,
+        "daily": 9,
+        "firstRun": 5,
+        "remote": 1,
+        "hybrid": 2,
+        "onsite": 6,
+        "direct": 9,
+        "verified": 0,
+        "fresh7": 9,
+        "older8to14": 1,
+        "sample": {
+          "lane": "Good Backup",
+          "title": "SDE I (FullStack)",
+          "company": "Netomi",
+          "location": "Remote - India",
+          "source": "ProductCompanyRadar",
+          "sourceKind": "Direct ATS",
+          "posted": "2026-07-30",
+          "ageDays": 5.784170277777778,
+          "freshnessLabel": "Posted 5d ago",
+          "locationStatus": "india_remote_verified",
+          "workMode": "remote",
+          "score": 100,
+          "applyWindowScore": 92,
+          "roleMatch": "adjacent",
+          "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7"
+        }
+      },
+      "senior": {
+        "preview": 10,
+        "daily": 10,
+        "remote": 3,
+        "hybrid": 4,
+        "onsite": 3,
+        "direct": 10,
+        "verified": 0,
+        "fresh7": 10
+      }
+    },
+    {
+      "role": "DevOps / SRE",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "junior": {
+        "preview": 10,
+        "daily": 10,
+        "firstRun": 5,
+        "remote": 1,
+        "hybrid": 2,
+        "onsite": 7,
+        "direct": 10,
+        "verified": 0,
+        "fresh7": 10,
+        "older8to14": 0,
+        "sample": {
+          "lane": "Good Backup",
+          "title": "DevOps Engineer",
+          "company": "Outmarket AI",
+          "location": "Remote India, Remote",
+          "source": "ProductCompanyRadar",
+          "sourceKind": "Direct ATS",
+          "posted": "2026-07-29",
+          "ageDays": 6.784298506944444,
+          "freshnessLabel": "Posted 6d ago",
+          "locationStatus": "india_remote_verified",
+          "workMode": "remote",
+          "score": 92,
+          "applyWindowScore": 87,
+          "roleMatch": "exact",
+          "url": "https://jobs.ashbyhq.com/outmarket/d9eab5ed-5911-4c3a-abcf-1a224fdb703d"
+        }
+      },
+      "senior": {
+        "preview": 10,
+        "daily": 10,
+        "remote": 4,
+        "hybrid": 3,
+        "onsite": 3,
+        "direct": 10,
+        "verified": 0,
+        "fresh7": 10
+      }
+    },
+    {
+      "role": "AI / ML Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "junior": {
+        "preview": 10,
+        "daily": 9,
+        "firstRun": 5,
+        "remote": 0,
+        "hybrid": 2,
+        "onsite": 7,
+        "direct": 9,
+        "verified": 0,
+        "fresh7": 9,
+        "older8to14": 1,
+        "sample": {
+          "lane": "Good Backup",
+          "title": "Software Engineer II",
+          "company": "American Express",
+          "location": "Bengaluru, KA, India, Hybrid",
+          "source": "ProductCompanyRadar",
+          "sourceKind": "Direct ATS",
+          "posted": "2026-08-03",
+          "ageDays": 1.7842073032407406,
+          "freshnessLabel": "Posted 1d ago",
+          "locationStatus": "india_hybrid_verified",
+          "workMode": "hybrid",
+          "score": 94,
+          "applyWindowScore": 94,
+          "roleMatch": "adjacent",
+          "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26010279"
+        }
+      },
+      "senior": {
+        "preview": 10,
+        "daily": 10,
+        "remote": 2,
+        "hybrid": 4,
+        "onsite": 4,
+        "direct": 10,
+        "verified": 0,
+        "fresh7": 10
+      }
+    },
+    {
+      "role": "Data Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "junior": {
+        "preview": 10,
+        "daily": 9,
+        "firstRun": 5,
+        "remote": 0,
+        "hybrid": 2,
+        "onsite": 7,
+        "direct": 9,
+        "verified": 0,
+        "fresh7": 9,
+        "older8to14": 1,
+        "sample": {
+          "lane": "Good Backup",
+          "title": "Software Engineer II",
+          "company": "American Express",
+          "location": "Bengaluru, KA, India, Hybrid",
+          "source": "ProductCompanyRadar",
+          "sourceKind": "Direct ATS",
+          "posted": "2026-08-03",
+          "ageDays": 1.7842455324074074,
+          "freshnessLabel": "Posted 1d ago",
+          "locationStatus": "india_hybrid_verified",
+          "workMode": "hybrid",
+          "score": 90,
+          "applyWindowScore": 94,
+          "roleMatch": "adjacent",
+          "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26010279"
+        }
+      },
+      "senior": {
+        "preview": 10,
+        "daily": 10,
+        "remote": 2,
+        "hybrid": 4,
+        "onsite": 4,
+        "direct": 10,
+        "verified": 0,
+        "fresh7": 10
+      }
+    },
+    {
+      "role": "QA / SDET",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "junior": {
+        "preview": 10,
+        "daily": 9,
+        "firstRun": 5,
+        "remote": 0,
+        "hybrid": 2,
+        "onsite": 7,
+        "direct": 9,
+        "verified": 0,
+        "fresh7": 9,
+        "older8to14": 1,
+        "sample": {
+          "lane": "Good Backup",
+          "title": "Software Engineer II",
+          "company": "American Express",
+          "location": "Bengaluru, KA, India, Hybrid",
+          "source": "ProductCompanyRadar",
+          "sourceKind": "Direct ATS",
+          "posted": "2026-08-03",
+          "ageDays": 1.784745462962963,
+          "freshnessLabel": "Posted 1d ago",
+          "locationStatus": "india_hybrid_verified",
+          "workMode": "hybrid",
+          "score": 90,
+          "applyWindowScore": 94,
+          "roleMatch": "adjacent",
+          "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26010279"
+        }
+      },
+      "senior": {
+        "preview": 10,
+        "daily": 10,
+        "remote": 3,
+        "hybrid": 4,
+        "onsite": 3,
+        "direct": 10,
+        "verified": 0,
+        "fresh7": 10
+      }
+    },
+    {
+      "role": "Mobile Developer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "junior": {
+        "preview": 10,
+        "daily": 10,
+        "firstRun": 5,
+        "remote": 0,
+        "hybrid": 3,
+        "onsite": 7,
+        "direct": 10,
+        "verified": 0,
+        "fresh7": 10,
+        "older8to14": 0,
+        "sample": {
+          "lane": "Good Backup",
+          "title": "Software Engineer II",
+          "company": "American Express",
+          "location": "Bengaluru, KA, India, Hybrid",
+          "source": "ProductCompanyRadar",
+          "sourceKind": "Direct ATS",
+          "posted": "2026-08-03",
+          "ageDays": 1.784806863425926,
+          "freshnessLabel": "Posted 1d ago",
+          "locationStatus": "india_hybrid_verified",
+          "workMode": "hybrid",
+          "score": 86,
+          "applyWindowScore": 94,
+          "roleMatch": "adjacent",
+          "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26010279"
+        }
+      },
+      "senior": {
+        "preview": 10,
+        "daily": 10,
+        "remote": 2,
+        "hybrid": 4,
+        "onsite": 4,
+        "direct": 10,
+        "verified": 0,
+        "fresh7": 10
+      }
+    },
+    {
+      "role": "Security Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "junior": {
+        "preview": 10,
+        "daily": 10,
+        "firstRun": 5,
+        "remote": 1,
+        "hybrid": 2,
+        "onsite": 7,
+        "direct": 10,
+        "verified": 0,
+        "fresh7": 10,
+        "older8to14": 0,
+        "sample": {
+          "lane": "Good Backup",
+          "title": "DevOps Engineer",
+          "company": "Outmarket AI",
+          "location": "Remote India, Remote",
+          "source": "ProductCompanyRadar",
+          "sourceKind": "Direct ATS",
+          "posted": "2026-07-29",
+          "ageDays": 6.78478037037037,
+          "freshnessLabel": "Posted 6d ago",
+          "locationStatus": "india_remote_verified",
+          "workMode": "remote",
+          "score": 84,
+          "applyWindowScore": 87,
+          "roleMatch": "adjacent",
+          "url": "https://jobs.ashbyhq.com/outmarket/d9eab5ed-5911-4c3a-abcf-1a224fdb703d"
+        }
+      },
+      "senior": {
+        "preview": 10,
+        "daily": 10,
+        "remote": 4,
+        "hybrid": 3,
+        "onsite": 3,
+        "direct": 10,
+        "verified": 0,
+        "fresh7": 10
+      }
+    }
+  ],
+  "remoteSupplyWorkRoles": [
+    {
+      "role": "Software Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "juniorDaily": 8,
+      "juniorRemote": 1,
+      "juniorDirect": 8,
+      "juniorFresh7": 8
+    },
+    {
+      "role": "Backend Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "juniorDaily": 9,
+      "juniorRemote": 1,
+      "juniorDirect": 9,
+      "juniorFresh7": 9
+    },
+    {
+      "role": "Full Stack Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "juniorDaily": 9,
+      "juniorRemote": 1,
+      "juniorDirect": 9,
+      "juniorFresh7": 9
+    },
+    {
+      "role": "Frontend Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "juniorDaily": 9,
+      "juniorRemote": 1,
+      "juniorDirect": 9,
+      "juniorFresh7": 9
+    },
+    {
+      "role": "DevOps / SRE",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "juniorDaily": 10,
+      "juniorRemote": 1,
+      "juniorDirect": 10,
+      "juniorFresh7": 10
+    },
+    {
+      "role": "AI / ML Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "juniorDaily": 9,
+      "juniorRemote": 0,
+      "juniorDirect": 9,
+      "juniorFresh7": 9
+    },
+    {
+      "role": "Data Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "juniorDaily": 9,
+      "juniorRemote": 0,
+      "juniorDirect": 9,
+      "juniorFresh7": 9
+    },
+    {
+      "role": "QA / SDET",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "juniorDaily": 9,
+      "juniorRemote": 0,
+      "juniorDirect": 9,
+      "juniorFresh7": 9
+    },
+    {
+      "role": "Mobile Developer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "juniorDaily": 10,
+      "juniorRemote": 0,
+      "juniorDirect": 10,
+      "juniorFresh7": 10
+    },
+    {
+      "role": "Security Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "juniorDaily": 10,
+      "juniorRemote": 1,
+      "juniorDirect": 10,
+      "juniorFresh7": 10
+    }
+  ],
+  "topDirectSuppliers": [
+    {
+      "company": "Nike",
+      "atsType": "workday",
+      "directJobs": 53,
+      "indiaFreshnessPassed": 21,
+      "profilePassed": 4
+    },
+    {
+      "company": "Finastra Technology",
+      "atsType": "workday",
+      "directJobs": 53,
+      "indiaFreshnessPassed": 12,
+      "profilePassed": 3
+    },
+    {
+      "company": "Attentive.ai",
+      "atsType": "keka",
+      "directJobs": 19,
+      "indiaFreshnessPassed": 6,
+      "profilePassed": 3
+    },
+    {
+      "company": "CrowdStrike",
+      "atsType": "workday",
+      "directJobs": 83,
+      "indiaFreshnessPassed": 14,
+      "profilePassed": 2
+    },
+    {
+      "company": "Maersk",
+      "atsType": "workday",
+      "directJobs": 39,
+      "indiaFreshnessPassed": 7,
+      "profilePassed": 2
+    },
+    {
+      "company": "Ecolab",
+      "atsType": "workday",
+      "directJobs": 73,
+      "indiaFreshnessPassed": 6,
+      "profilePassed": 2
+    },
+    {
+      "company": "Netomi",
+      "atsType": "lever",
+      "directJobs": 28,
+      "indiaFreshnessPassed": 3,
+      "profilePassed": 2
+    },
+    {
+      "company": "NielsenIQ",
+      "atsType": "smartrecruiters",
+      "directJobs": 92,
+      "indiaFreshnessPassed": 18,
+      "profilePassed": 1
+    },
+    {
+      "company": "Signzy",
+      "atsType": "keka",
+      "directJobs": 33,
+      "indiaFreshnessPassed": 13,
+      "profilePassed": 1
+    },
+    {
+      "company": "JPMorgan Chase",
+      "atsType": "oracle_cloud",
+      "directJobs": 99,
+      "indiaFreshnessPassed": 12,
+      "profilePassed": 1
+    },
+    {
+      "company": "UiPath",
+      "atsType": "ashby",
+      "directJobs": 92,
+      "indiaFreshnessPassed": 9,
+      "profilePassed": 1
+    },
+    {
+      "company": "Vertiv Group",
+      "atsType": "oracle_cloud",
+      "directJobs": 65,
+      "indiaFreshnessPassed": 7,
+      "profilePassed": 1
+    }
+  ],
+  "visibleVerifiedBacktraceTargets": [
+    {
+      "company": "Matrix Requirements",
+      "title": "Full Stack Engineer - Spring Boot + React",
+      "workMode": "remote",
+      "nextAction": "find_official_careers_url_or_supported_ats",
+      "alreadyQueued": true
+    },
+    {
+      "company": "Gravity AI",
+      "title": "Full Stack Engineer",
+      "workMode": "remote",
+      "nextAction": "repair_or_recheck_existing_radar_company",
+      "alreadyQueued": true
+    },
+    {
+      "company": "TrickCV",
+      "title": "Software Engineer",
+      "workMode": "remote",
+      "nextAction": "find_official_careers_url_or_supported_ats",
+      "alreadyQueued": true
+    }
+  ],
+  "resolverVerifyTargets": [],
+  "nextMove": "Run supply only against role families with thin remote-first depth. Use verified-platform winners as leads, backtrace to official ATS/careers, and promote only sources that produce India-valid fresh jobs. Do not add raw job-board rows to delivery."
+}

@@ -44,15 +44,17 @@ function buildStages() {
   return [
     stage("warm_verified_growth", ["scripts/warm-strict-india-cache.js", "verified-growth"], {
       env: {
-        REMOTIVE_VERIFIED_QUERY_LIMIT: process.env.REMOTIVE_VERIFIED_QUERY_LIMIT || "2",
-        JOBICY_VERIFIED_QUERY_LIMIT: process.env.JOBICY_VERIFIED_QUERY_LIMIT || "2",
-        HIMALAYAS_VERIFIED_QUERY_LIMIT: process.env.HIMALAYAS_VERIFIED_QUERY_LIMIT || "1",
-        HIMALAYAS_VERIFIED_PAGE_LIMIT: process.env.HIMALAYAS_VERIFIED_PAGE_LIMIT || "1",
+        REMOTIVE_VERIFIED_QUERY_LIMIT: process.env.REMOTIVE_VERIFIED_QUERY_LIMIT || "5",
+        JOBICY_VERIFIED_QUERY_LIMIT: process.env.JOBICY_VERIFIED_QUERY_LIMIT || "5",
+        ADZUNA_VERIFIED_QUERY_LIMIT: process.env.ADZUNA_VERIFIED_QUERY_LIMIT || "8",
+        HIMALAYAS_VERIFIED_QUERY_LIMIT: process.env.HIMALAYAS_VERIFIED_QUERY_LIMIT || "3",
+        HIMALAYAS_VERIFIED_PAGE_LIMIT: process.env.HIMALAYAS_VERIFIED_PAGE_LIMIT || "2",
+        VERIFIED_GROWTH_BOARD_RETRIES: process.env.VERIFIED_GROWTH_BOARD_RETRIES || "1",
       },
     }),
     stage("warm_india_web", ["scripts/warm-strict-india-cache.js", "india-web"], {
       env: {
-        WARM_INDIA_WEB_QUERY_LIMIT: process.env.WARM_INDIA_WEB_QUERY_LIMIT || "1",
+        WARM_INDIA_WEB_QUERY_LIMIT: process.env.WARM_INDIA_WEB_QUERY_LIMIT || "4",
       },
     }),
     stage("warm_direct_radar", ["scripts/warm-strict-india-cache.js", "radar"], {
@@ -77,12 +79,20 @@ function buildStages() {
       timeoutMs: numberEnv("DAILY_SUPPLY_QUALITY_TIMEOUT_MS", 8 * 60 * 1000),
       required: process.env.DAILY_SUPPLY_REQUIRE_QUALITY === "1",
       env: {
-        DAILY_QUALITY_COMPANY_LIMIT: process.env.DAILY_QUALITY_COMPANY_LIMIT || "24",
-        DAILY_QUALITY_CONCURRENCY: process.env.DAILY_QUALITY_CONCURRENCY || "1",
+        DAILY_QUALITY_COMPANY_LIMIT: process.env.DAILY_QUALITY_COMPANY_LIMIT || "100",
+        DAILY_QUALITY_CONCURRENCY: process.env.DAILY_QUALITY_CONCURRENCY || "3",
       },
+    }),
+    stage("role_family_supply_health", ["scripts/build-role-family-supply-health.js"], {
+      timeoutMs: numberEnv("DAILY_SUPPLY_ROLE_FAMILY_TIMEOUT_MS", 60 * 1000),
+      required: false,
     }),
     stage("visible_winner_backtrace_leads", ["scripts/build-visible-winner-backtrace-leads.js"], {
       timeoutMs: numberEnv("DAILY_SUPPLY_BACKTRACE_TIMEOUT_MS", 2 * 60 * 1000),
+      required: false,
+    }),
+    stage("fresh_direct_ats_resolver", ["scripts/run-fresh-direct-ats-resolver.js"], {
+      timeoutMs: numberEnv("DAILY_SUPPLY_FRESH_DIRECT_RESOLVER_TIMEOUT_MS", 12 * 60 * 1000),
       required: false,
     }),
   ];
@@ -170,8 +180,9 @@ function buildMarkdown(report) {
     "2. Warm India web sources already supported by the repo.",
     "3. Warm direct ProductCompanyRadar/StartupRadar sources.",
     "4. Build lane health for 0-4 and 4+ software-family roles.",
-    "5. Build daily quality report.",
+    "5. Build daily quality report with the 5-direct-ATS target.",
     "6. Build visible-winner backtrace leads.",
+    "7. Convert verified-platform winners into official ATS resolver targets.",
     "",
     "## Stages",
     "",
@@ -193,13 +204,18 @@ function buildMarkdown(report) {
     "",
     "- `reports/role-release-readiness-latest.md`",
     "- `reports/daily-quality-gate-latest.md`",
+    "- `reports/role-family-supply-health-latest.md`",
     "- `reports/visible-winner-backtrace-leads-latest.md`",
+    "- `reports/fresh-direct-ats-resolver-latest.md`",
+    "- `reports/gold-source-resolver-latest.md`",
     "- `reports/warm-strict-india-cache-radar-latest.json`",
     "",
     "## Notes",
     "",
     "- This command does not clear cache.",
     "- Normal production warm upserts fresh jobs and lets cache freshness gates hide stale rows.",
+    "- The core launch KPI is 5 fresh strong direct-company ATS jobs/day.",
+    "- Verified startup sources can help preview, but they must not hide a direct ATS supply gap.",
     "- If a non-required report stage fails, delivery cache warm can still be considered usable.",
   );
 

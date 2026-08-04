@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-19T15:42:10.665Z",
+  "generatedAt": "2026-08-04T17:30:44.150Z",
   "purpose": "Promotion inbox for Verified India Web leads. Feed verify_direct_ats_now rows into the existing junior-source verifier, then promote only verified direct ATS companies into ProductCompanyRadar.",
   "user": {
     "id": "verified-web-promotion-software-0-4",
@@ -8,308 +8,13 @@
     "location": "India / Remote",
     "experience_level": "0-4 years"
   },
-  "rawJobs": 88,
-  "companyLeads": 25,
-  "recommendedForVerification": 24,
-  "existingRadarLeads": 1,
+  "rawJobs": 8,
+  "companyLeads": 7,
+  "recommendedForVerification": 5,
+  "existingRadarLeads": 2,
   "topCompanyLeads": [
     {
-      "company": "Phenom",
-      "score": 100,
-      "freshJobs": 6,
-      "juniorJobs": 3,
-      "totalJobs": 6,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5806702831",
-          "title": "Product Development Engineer I – Backend",
-          "company": "Phenom",
-          "location": "Hyderabad, Telangana",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806702831?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level signal found\ntitle: backend, engineer\nstack: backend, frontend\nrole: backend, engineer\nopportunity: posted 15h ago, onsite india, early career match, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5806702836",
-          "title": "Product Development Engineer II / III",
-          "company": "Phenom",
-          "location": "Hyderabad, Telangana",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806702836?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\ntitle: engineer\nstack: backend, frontend, javascript, full stack, java\nrole: backend, engineer\nopportunity: posted 15h ago, onsite india, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5806702829",
-          "title": "Product Development Engineer I",
-          "company": "Phenom",
-          "location": "Hyderabad, Telangana",
-          "source": "AdzunaVerifiedIndia",
-          "score": 94,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806702829?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level signal found\ntitle: engineer\nstack: backend\nrole: backend, developer, engineer\nopportunity: posted 15h ago, onsite india, early career match, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5806702775",
-          "title": "Product Development Engineer I",
-          "company": "Phenom",
-          "location": "Hyderabad, Telangana",
-          "source": "AdzunaVerifiedIndia",
-          "score": 94,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806702775?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level signal found\ntitle: engineer\nstack: backend\nrole: backend, engineer\nopportunity: posted 15h ago, onsite india, early career match, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5806702830",
-          "title": "Product Development Engineer II",
-          "company": "Phenom",
-          "location": "Hyderabad, Telangana",
-          "source": "AdzunaVerifiedIndia",
-          "score": 84,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806702830?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\ntitle: engineer\nstack: backend\nrole: backend, engineer\nopportunity: posted 15h ago, onsite india, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5806702776",
-          "title": "PDE II Fullstack",
-          "company": "Phenom",
-          "location": "Bangalore, Karnataka",
-          "source": "AdzunaVerifiedIndia",
-          "score": 84,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806702776?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: fullstack\nstack: fullstack\nrole: fullstack\nopportunity: posted 15h ago, onsite india, open level"
-        }
-      ]
-    },
-    {
-      "company": "Amazon",
-      "score": 84,
-      "freshJobs": 3,
-      "juniorJobs": 2,
-      "totalJobs": 3,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5806557419",
-          "title": "Software Development Engineer II, Selling Partner Financial Technology",
-          "company": "Amazon",
-          "location": "India",
-          "source": "AdzunaVerifiedIndia",
-          "score": 84,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806557419?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\ntitle: software development engineer, engineer\nrole: software, software development engineer, engineer\nopportunity: posted 15h ago, onsite india, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5802316596",
-          "title": "Software Development Engineer I, Amazon Payments",
-          "company": "Amazon",
-          "location": "Hyderabad, Telangana",
-          "source": "AdzunaVerifiedIndia",
-          "score": 82,
-          "posted": "2026-07-16",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 3d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5802316596?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software development engineer i, early level signal found\ntitle: software development engineer, engineer\nrole: software, software development engineer, engineer\nopportunity: posted 3d ago, onsite india, early career match, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5801675460",
-          "title": "Software Development Engineer I, Amazon Payments",
-          "company": "Amazon",
-          "location": "India",
-          "source": "AdzunaVerifiedIndia",
-          "score": 82,
-          "posted": "2026-07-16",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 3d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5801675460?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software development engineer i, early level signal found\ntitle: software development engineer, engineer\nrole: software, software development engineer, engineer\nopportunity: posted 3d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Light & Wonder",
-      "score": 100,
-      "freshJobs": 2,
-      "juniorJobs": 2,
-      "totalJobs": 2,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5806557528",
-          "title": "Associate Software Engineer",
-          "company": "Light & Wonder",
-          "location": "India",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806557528?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 15h ago, onsite india, early career match, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5806452843",
-          "title": "Associate Software Engineer",
-          "company": "Light & Wonder",
-          "location": "India",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806452843?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, java, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 15h ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Align Technology",
-      "score": 100,
-      "freshJobs": 2,
-      "juniorJobs": 2,
-      "totalJobs": 2,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5796414110",
-          "title": "Associate Software Engineer, ServiceNow",
-          "company": "Align Technology",
-          "location": "Hyderabad, Telangana",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-11",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 8d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5796414110?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 8d ago, onsite india, early career match, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5796414126",
-          "title": "Associate Software Engineer, ServiceNow",
-          "company": "Align Technology",
-          "location": "Hyderabad, Telangana",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-11",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 8d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5796414126?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, api, javascript, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 8d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Capgemini",
-      "score": 100,
-      "freshJobs": 2,
-      "juniorJobs": 2,
-      "totalJobs": 2,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5792256499",
-          "title": "Associate Software Engineer",
-          "company": "Capgemini",
-          "location": "India",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-08",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 11d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5792256499?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 11d ago, onsite india, early career match, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5790876602",
-          "title": "Associate Software Engineer",
-          "company": "Capgemini",
-          "location": "Pune, Maharashtra",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-07",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 12d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5790876602?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 12d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Vertiv Group",
+      "company": "Nike",
       "score": 98,
       "freshJobs": 2,
       "juniorJobs": 2,
@@ -324,358 +29,37 @@
       "recommendedAction": "verify_direct_ats_now",
       "sampleJobs": [
         {
-          "id": "adzuna-verified-in-5799163009",
-          "title": "Associate Engineer Software",
-          "company": "Vertiv Group",
-          "location": "Pune, Maharashtra",
+          "id": "adzuna-verified-in-5825755078",
+          "title": "Software Engineer I, ITC",
+          "company": "Nike",
+          "location": "India",
           "source": "AdzunaVerifiedIndia",
           "score": 98,
-          "posted": "2026-07-14",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 5d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5799163009?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate engineer, early level signal found\ntitle: engineer\nstack: backend, frontend, full stack, python\nrole: software, software developer, developer, engineer\nopportunity: posted 5d ago, onsite india, early career match, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5796122948",
-          "title": "Engineer I Software Engineering IX",
-          "company": "Vertiv Group",
-          "location": "Pune, Maharashtra",
-          "source": "AdzunaVerifiedIndia",
-          "score": 82,
-          "posted": "2026-07-11",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 8d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5796122948?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level signal found\ntitle: engineer\nstack: backend\nrole: backend, engineer\nopportunity: posted 8d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "veralto",
-      "score": 100,
-      "freshJobs": 2,
-      "juniorJobs": 1,
-      "totalJobs": 2,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5806705268",
-          "title": "Software Engineer I",
-          "company": "veralto",
-          "location": "Bangalore, Karnataka",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806705268?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer, backend, server, frontend\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 15h ago, onsite india, early career match, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5806705302",
-          "title": "Software Engineer II",
-          "company": "veralto",
-          "location": "Bangalore, Karnataka",
-          "source": "AdzunaVerifiedIndia",
-          "score": 96,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806705302?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 15h ago, onsite india, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Upland Software",
-      "score": 100,
-      "freshJobs": 2,
-      "juniorJobs": 1,
-      "totalJobs": 2,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5806478624",
-          "title": "Software Engineer I",
-          "company": "Upland Software",
-          "location": "India",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806478624?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer, backend\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 15h ago, onsite india, early career match, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5798250048",
-          "title": "Software Engineer II",
-          "company": "Upland Software",
-          "location": "India",
-          "source": "AdzunaVerifiedIndia",
-          "score": 88,
-          "posted": "2026-07-13",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 6d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5798250048?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\ntitle: software engineer, engineer\nstack: software engineer, full stack\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 6d ago, onsite india, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "American Express",
-      "score": 100,
-      "freshJobs": 2,
-      "juniorJobs": 1,
-      "totalJobs": 2,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5805362747",
-          "title": "Software Engineer II",
-          "company": "American Express",
-          "location": "India",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-18",
-          "freshness": "fresh",
-          "freshnessLabel": "Posted 1d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5805362747?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\ntitle: software engineer, engineer\nstack: software engineer, backend, frontend, react, full stack\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 1d ago, onsite india, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5791037421",
-          "title": "Software Engineer I",
-          "company": "American Express",
-          "location": "Chennai, Tamil Nadu",
-          "source": "AdzunaVerifiedIndia",
-          "score": 94,
-          "posted": "2026-07-07",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 12d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5791037421?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 12d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Blueberry Digital Labs",
-      "score": 100,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "totalJobs": 1,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5806704614",
-          "title": "Software Engineer- Intern",
-          "company": "Blueberry Digital Labs",
-          "location": "Hyderabad, Telangana",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806704614?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level signal found\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 15h ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Valtitude",
-      "score": 100,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "totalJobs": 1,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5805535218",
-          "title": "Associate Software Engineer Full Stack and Cloud Pune India Office",
-          "company": "Valtitude",
-          "location": "Pune, Maharashtra",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-18",
-          "freshness": "fresh",
-          "freshnessLabel": "Posted 1d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5805535218?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, full stack, associate software engineer, engineer\nstack: software engineer, backend, frontend, javascript, full stack, python, associate software engineer\nrole: fullstack, software engineer, associate software engineer, engineer\nopportunity: posted 1d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "London Stock Exchange Group",
-      "score": 100,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "totalJobs": 1,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5805363138",
-          "title": "Associate Software Engineer",
-          "company": "London Stock Exchange Group",
-          "location": "India",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-18",
-          "freshness": "fresh",
-          "freshnessLabel": "Posted 1d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5805363138?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 1d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "ReliaQuest",
-      "score": 100,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "totalJobs": 1,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5805357290",
-          "title": "Associate Software Engineer",
-          "company": "ReliaQuest",
-          "location": "Pune, Maharashtra",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-18",
-          "freshness": "fresh",
-          "freshnessLabel": "Posted 1d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5805357290?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 1d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Electronic Arts",
-      "score": 100,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "totalJobs": 1,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5804686541",
-          "title": "Associate Software Engineer",
-          "company": "Electronic Arts",
-          "location": "Hyderabad, Telangana",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-17",
+          "posted": "2026-08-02",
           "freshness": "recent",
           "freshnessLabel": "Posted 2d ago",
           "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5804686541?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 2d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Maersk",
-      "score": 100,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "totalJobs": 1,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
+          "url": "https://www.adzuna.in/details/5825755078?utm_medium=api&utm_source=ecc2f1f3",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer, full stack\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 2d ago, onsite india, early career match, 0 4 fit"
+        },
         {
-          "id": "adzuna-verified-in-5803871940",
-          "title": "Associate Software Engineer",
-          "company": "Maersk",
-          "location": "India",
+          "id": "adzuna-verified-in-5825362243",
+          "title": "Software Engineer I, ITC",
+          "company": "Nike",
+          "location": "Karnataka, India",
           "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-17",
+          "score": 98,
+          "posted": "2026-08-02",
           "freshness": "recent",
           "freshnessLabel": "Posted 2d ago",
           "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5803871940?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, full stack, associate software engineer\nrole: software, software engineer, developer, associate software engineer, engineer\nopportunity: posted 2d ago, onsite india, early career match, 0 4 fit"
+          "url": "https://www.adzuna.in/details/5825362243?utm_medium=api&utm_source=ecc2f1f3",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer, full stack\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 2d ago, onsite india, early career match, 0 4 fit"
         }
       ]
     },
     {
-      "company": "KLA",
+      "company": "OpenTalent",
       "score": 100,
       "freshJobs": 1,
       "juniorJobs": 1,
@@ -690,86 +74,55 @@
       "recommendedAction": "verify_direct_ats_now",
       "sampleJobs": [
         {
-          "id": "adzuna-verified-in-5800410293",
-          "title": "Associate Software Engineer",
-          "company": "KLA",
+          "id": "adzuna-verified-in-5827200211",
+          "title": "Junior Software Engineer Full stack Intern Cloud Counselage",
+          "company": "OpenTalent",
+          "location": "Mumbai, Maharashtra",
+          "source": "AdzunaVerifiedIndia",
+          "score": 100,
+          "posted": "2026-08-04",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 17h ago",
+          "locationStatus": "india_onsite_verified",
+          "url": "https://www.adzuna.in/details/5827200211?utm_medium=api&utm_source=ecc2f1f3",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - junior software engineer, early level signal found\ntitle: software engineer, full stack, junior software engineer, engineer\nstack: software engineer, full stack\nrole: fullstack, software engineer, junior software engineer, engineer\nopportunity: posted 17h ago, onsite india, early career match, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "Songdew",
+      "score": 100,
+      "freshJobs": 1,
+      "juniorJobs": 1,
+      "totalJobs": 1,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "existingRadar": false,
+      "existingRadarStatus": "",
+      "existingAtsType": "",
+      "existingAtsSlug": "",
+      "recommendedAction": "verify_direct_ats_now",
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5827200377",
+          "title": "Software Engineering Intern Backe Python Dgo Gurugram India",
+          "company": "Songdew",
           "location": "India",
           "source": "AdzunaVerifiedIndia",
           "score": 100,
-          "posted": "2026-07-15",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 4d ago",
+          "posted": "2026-08-04",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 17h ago",
           "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5800410293?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 4d ago, onsite india, early career match, 0 4 fit"
+          "url": "https://www.adzuna.in/details/5827200377?utm_medium=api&utm_source=ecc2f1f3",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineering intern, early level signal found\ntitle: python\nstack: software engineer, backend, python\nrole: software, software engineer, engineer\nopportunity: posted 17h ago, onsite india, early career match, 0 4 fit"
         }
       ]
     },
     {
-      "company": "Pitney Bowes",
-      "score": 100,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "totalJobs": 1,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5798275135",
-          "title": "Associate Software Engineer",
-          "company": "Pitney Bowes",
-          "location": "India",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-13",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 6d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5798275135?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 6d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Financial Services",
-      "score": 100,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "totalJobs": 1,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5798264247",
-          "title": "Associate Software Engineer",
-          "company": "Financial Services",
-          "location": "Bangalore, Karnataka",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-13",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 6d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5798264247?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 6d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Veeva Systems",
-      "score": 100,
+      "company": "Netomi",
+      "score": 90,
       "freshJobs": 1,
       "juniorJobs": 1,
       "totalJobs": 1,
@@ -777,128 +130,35 @@
         "AdzunaVerifiedIndia"
       ],
       "existingRadar": true,
-      "existingRadarStatus": "watch",
+      "existingRadarStatus": "keep_watch",
       "existingAtsType": "lever",
-      "existingAtsSlug": "veeva",
+      "existingAtsSlug": "netomi",
       "recommendedAction": "audit_existing_radar_entry",
       "sampleJobs": [
         {
-          "id": "adzuna-verified-in-5796413657",
-          "title": "Associate Software Engineer Test Automation",
-          "company": "Veeva Systems",
-          "location": "Hyderabad, Telangana",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-11",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 8d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5796413657?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 8d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Finastra Technology",
-      "score": 100,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "totalJobs": 1,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5794759810",
-          "title": "Associate Software Engineer",
-          "company": "Finastra Technology",
-          "location": "Pune, Maharashtra",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-10",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 9d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5794759810?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, 1-2 years, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, associate software engineer\nrole: software, software engineer, developer, associate software engineer, engineer\nopportunity: posted 9d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Smart Financial Decisions Made Simple",
-      "score": 100,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "totalJobs": 1,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5794665937",
-          "title": "Associate Software Engineer",
-          "company": "Smart Financial Decisions Made Simple",
-          "location": "Mumbai, Maharashtra",
-          "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-10",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 9d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5794665937?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, full stack, python, fastapi, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 9d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "The Walt Disney Company",
-      "score": 100,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "totalJobs": 1,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5806557829",
-          "title": "Product Software Engineer I",
-          "company": "The Walt Disney Company",
+          "id": "adzuna-verified-in-5824135172",
+          "title": "SDE I (FullStack)",
+          "company": "Netomi",
           "location": "India",
           "source": "AdzunaVerifiedIndia",
-          "score": 100,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
+          "score": 90,
+          "posted": "2026-08-01",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 3d ago",
           "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806557829?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 15h ago, onsite india, early career match, 0 4 fit"
+          "url": "https://www.adzuna.in/details/5824135172?utm_medium=api&utm_source=ecc2f1f3",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - sde i, early level signal found\ntitle: fullstack, sde, sde i\nstack: fullstack\nrole: fullstack, sde, sde i\nopportunity: posted 3d ago, onsite india, early career match, 0 4 fit"
         }
       ]
     },
     {
-      "company": "Verisk Analytics",
+      "company": "TrickCV",
       "score": 100,
       "freshJobs": 1,
-      "juniorJobs": 1,
+      "juniorJobs": 0,
       "totalJobs": 1,
       "sources": [
-        "AdzunaVerifiedIndia"
+        "WellfoundVerifiedResearch"
       ],
       "existingRadar": false,
       "existingRadarStatus": "",
@@ -907,29 +167,29 @@
       "recommendedAction": "verify_direct_ats_now",
       "sampleJobs": [
         {
-          "id": "adzuna-verified-in-5806534990",
-          "title": "Software Engineer I",
-          "company": "Verisk Analytics",
-          "location": "Hyderabad, Telangana",
-          "source": "AdzunaVerifiedIndia",
+          "id": "wellfound-trickcv-4144645",
+          "title": "Software Engineer",
+          "company": "TrickCV",
+          "location": "Remote India / Worldwide",
+          "source": "WellfoundVerifiedResearch",
           "score": 100,
-          "posted": "2026-07-19",
-          "freshness": "hot",
-          "freshnessLabel": "Posted 15h ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5806534990?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 15h ago, onsite india, early career match, 0 4 fit"
+          "posted": "2026-07-29",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 6d ago",
+          "locationStatus": "india_remote_verified",
+          "url": "https://wellfound.com/jobs/4144645-software-engineer",
+          "why": "location: Remote India - Remote India signal confirmed\nexperience: Open-Level Role - No hard senior requirement found\nearly_career: Early Career Match - no experience signal found\ntitle: software engineer, engineer\nstack: software engineer, backend, javascript, java, python\nrole: software, software engineer, engineer\nlocation: remote, worldwide\nopportunity: posted 6d ago, remote india, early career match, open level"
         }
       ]
     },
     {
-      "company": "Quorum Software",
+      "company": "Matrix Requirements",
       "score": 100,
       "freshJobs": 1,
-      "juniorJobs": 1,
+      "juniorJobs": 0,
       "totalJobs": 1,
       "sources": [
-        "AdzunaVerifiedIndia"
+        "WellfoundVerifiedResearch"
       ],
       "existingRadar": false,
       "existingRadarStatus": "",
@@ -938,49 +198,49 @@
       "recommendedAction": "verify_direct_ats_now",
       "sampleJobs": [
         {
-          "id": "adzuna-verified-in-5805406064",
-          "title": "Software Engineer I - DaWinci (Hybrid Work Model)",
-          "company": "Quorum Software",
-          "location": "Pune, Maharashtra",
-          "source": "AdzunaVerifiedIndia",
+          "id": "wellfound-matrix-requirements-3976865",
+          "title": "Full Stack Engineer - Spring Boot + React",
+          "company": "Matrix Requirements",
+          "location": "Remote India",
+          "source": "WellfoundVerifiedResearch",
           "score": 100,
-          "posted": "2026-07-18",
-          "freshness": "fresh",
-          "freshnessLabel": "Posted 1d ago",
-          "locationStatus": "india_hybrid_verified",
-          "url": "https://www.adzuna.in/details/5805406064?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Hybrid India - Hybrid India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 1d ago, hybrid india, early career match, 0 4 fit"
+          "posted": "2026-07-30",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 5d ago",
+          "locationStatus": "india_remote_verified",
+          "url": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
+          "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\nearly_career: Early Career Match - 1-3 years, 3+ years signal found\ntitle: react, full stack, springboot, engineer\nstack: react, javascript, full stack, java, springboot\nrole: fullstack, engineer\nlocation: remote\nopportunity: posted 5d ago, remote india, early career match, 0 4 fit"
         }
       ]
     },
     {
-      "company": "Nike",
+      "company": "Gravity AI",
       "score": 100,
       "freshJobs": 1,
-      "juniorJobs": 1,
+      "juniorJobs": 0,
       "totalJobs": 1,
       "sources": [
-        "AdzunaVerifiedIndia"
+        "WellfoundVerifiedResearch"
       ],
-      "existingRadar": false,
-      "existingRadarStatus": "",
-      "existingAtsType": "",
-      "existingAtsSlug": "",
-      "recommendedAction": "verify_direct_ats_now",
+      "existingRadar": true,
+      "existingRadarStatus": "keep_watch",
+      "existingAtsType": "official_jsonld",
+      "existingAtsSlug": "https://careers.gravity.fast/",
+      "recommendedAction": "audit_existing_radar_entry",
       "sampleJobs": [
         {
-          "id": "adzuna-verified-in-5805402029",
-          "title": "Software Engineer I, ITC",
-          "company": "Nike",
-          "location": "India",
-          "source": "AdzunaVerifiedIndia",
+          "id": "wellfound-gravity-ai-3991521",
+          "title": "Full Stack Engineer",
+          "company": "Gravity AI",
+          "location": "Remote India / Bengaluru",
+          "source": "WellfoundVerifiedResearch",
           "score": 100,
-          "posted": "2026-07-18",
-          "freshness": "fresh",
-          "freshnessLabel": "Posted 1d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5805402029?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 1d ago, onsite india, early career match, 0 4 fit"
+          "posted": "2026-07-30",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 5d ago",
+          "locationStatus": "india_remote_verified",
+          "url": "https://wellfound.com/jobs/3991521-full-stack-engineer",
+          "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level, 1-3 years signal found\ntitle: full stack, engineer\nstack: full stack, python\nrole: fullstack, engineer\nlocation: remote\nopportunity: posted 5d ago, remote india, early career match, 0 4 fit"
         }
       ]
     }

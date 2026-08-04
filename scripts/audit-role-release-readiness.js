@@ -211,7 +211,7 @@ function compactJob(item, lane = "") {
         ? "Verified Source"
         : "Other",
     posted: job.posted || "",
-    ageDays: freshness.ageDays,
+    ageDays: freshness.posted_age_days,
     freshnessLabel: freshness.label,
     locationStatus: location.status,
     workMode: workModeFromLocationStatus(location.status),

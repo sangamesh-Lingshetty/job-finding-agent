@@ -2178,6 +2178,7 @@ function getFreshnessInfo(job = {}) {
         source_posted_at: sourcePostedAt,
         first_seen_at: firstSeenAt,
         last_seen_at: lastSeenAt,
+        first_seen_age_hours: firstSeenAgeHours,
         posted_age_days: postedAgeDays,
         last_seen_age_hours: lastSeenAgeHours,
       };
@@ -2191,6 +2192,7 @@ function getFreshnessInfo(job = {}) {
         source_posted_at: sourcePostedAt,
         first_seen_at: firstSeenAt,
         last_seen_at: lastSeenAt,
+        first_seen_age_hours: firstSeenAgeHours,
         posted_age_days: postedAgeDays,
         last_seen_age_hours: lastSeenAgeHours,
       };
@@ -2204,6 +2206,7 @@ function getFreshnessInfo(job = {}) {
         source_posted_at: sourcePostedAt,
         first_seen_at: firstSeenAt,
         last_seen_at: lastSeenAt,
+        first_seen_age_hours: firstSeenAgeHours,
         posted_age_days: postedAgeDays,
         last_seen_age_hours: lastSeenAgeHours,
       };
@@ -2217,6 +2220,7 @@ function getFreshnessInfo(job = {}) {
         source_posted_at: sourcePostedAt,
         first_seen_at: firstSeenAt,
         last_seen_at: lastSeenAt,
+        first_seen_age_hours: firstSeenAgeHours,
         posted_age_days: postedAgeDays,
         last_seen_age_hours: lastSeenAgeHours,
       };
@@ -2229,6 +2233,7 @@ function getFreshnessInfo(job = {}) {
       source_posted_at: sourcePostedAt,
       first_seen_at: firstSeenAt,
       last_seen_at: lastSeenAt,
+      first_seen_age_hours: firstSeenAgeHours,
       posted_age_days: postedAgeDays,
       last_seen_age_hours: lastSeenAgeHours,
     };
@@ -2245,6 +2250,7 @@ function getFreshnessInfo(job = {}) {
       source_posted_at: "",
       first_seen_at: firstSeenAt,
       last_seen_at: lastSeenAt,
+      first_seen_age_hours: firstSeenAgeHours,
       posted_age_days: null,
       last_seen_age_hours: lastSeenAgeHours,
     };
@@ -2258,6 +2264,7 @@ function getFreshnessInfo(job = {}) {
       source_posted_at: "",
       first_seen_at: firstSeenAt,
       last_seen_at: lastSeenAt,
+      first_seen_age_hours: firstSeenAgeHours,
       posted_age_days: null,
       last_seen_age_hours: lastSeenAgeHours,
     };
@@ -2270,6 +2277,7 @@ function getFreshnessInfo(job = {}) {
     source_posted_at: "",
     first_seen_at: firstSeenAt,
     last_seen_at: lastSeenAt,
+    first_seen_age_hours: firstSeenAgeHours,
     posted_age_days: null,
     last_seen_age_hours: lastSeenAgeHours,
   };

@@ -1,6 +1,6 @@
 # Gold Source Resolver
 
-Generated: 2026-08-02T18:38:41.324Z
+Generated: 2026-08-04T17:30:52.377Z
 
 ## Rule
 
@@ -12,17 +12,17 @@ The agent has good verified remote jobs, but too few are converted into permanen
 
 ## Current Supply
 
-- Preview jobs: 9
-- Telegram jobs: 3
-- Telegram Direct ATS jobs: 0
-- Telegram Verified Source jobs: 3
-- Approved fetchable companies: 70
-- Gap to 500: 430
+- Preview jobs: 10
+- Telegram jobs: 5
+- Telegram Direct ATS jobs: 5
+- Telegram Verified Source jobs: 0
+- Approved fetchable companies: 74
+- Gap to 500: 426
 
 ## Resolver Summary
 
 - Backtrace rows: 10
-- Telegram winner rows in resolver: 3
+- Telegram winner rows in resolver: 0
 - Scout-now rows: 0
 - Known radar repair rows: 1
 - Manual official resolve rows: 9
@@ -30,22 +30,15 @@ The agent has good verified remote jobs, but too few are converted into permanen
 
 ## Top Gold Targets
 
-- Gravity AI: Full Stack Engineer | Remote India / Bengaluru | score=450 | repair_or_refresh_existing_official_source
-  - Current lane: telegram_delivery (WellfoundVerifiedResearch)
+- Gravity AI: Full Stack Engineer | Remote India / Bengaluru | score=330 | repair_or_refresh_existing_official_source
   - Known official source: official_jsonld:https://careers.gravity.fast/
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "Gravity AI" careers "Full Stack Engineer"
   - Search: "Gravity AI" jobs "Full Stack Engineer"
-- TrickCV: Software Engineer | Remote India / Worldwide | score=435 | find_official_careers_or_supported_ats
-  - Current lane: telegram_delivery (WellfoundVerifiedResearch)
+- TrickCV: Software Engineer | Remote India / Worldwide | score=315 | find_official_careers_or_supported_ats
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "TrickCV" careers "Software Engineer"
   - Search: "TrickCV" jobs "Software Engineer"
-- Matrix Requirements: Full Stack Engineer - Spring Boot + React | Remote India | score=415 | find_official_careers_or_supported_ats
-  - Current lane: telegram_delivery (WellfoundVerifiedResearch)
-  - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
-  - Search: "Matrix Requirements" careers "Full Stack Engineer - Spring Boot + React"
-  - Search: "Matrix Requirements" jobs "Full Stack Engineer - Spring Boot + React"
 - SWARA AI: Software Developer | Remote India / Worldwide | score=315 | find_official_careers_or_supported_ats
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "SWARA AI" careers "Software Developer"
@@ -54,10 +47,10 @@ The agent has good verified remote jobs, but too few are converted into permanen
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "PNEUMA" careers "Full Stack Engineer Intern"
   - Search: "PNEUMA" jobs "Full Stack Engineer Intern"
-- Aadyatech: Software Engineer | Remote India / Worldwide | score=315 | find_official_careers_or_supported_ats
+- Matrix Requirements: Full Stack Engineer - Spring Boot + React | Remote India | score=295 | find_official_careers_or_supported_ats
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
-  - Search: "Aadyatech" careers "Software Engineer"
-  - Search: "Aadyatech" jobs "Software Engineer"
+  - Search: "Matrix Requirements" careers "Full Stack Engineer - Spring Boot + React"
+  - Search: "Matrix Requirements" jobs "Full Stack Engineer - Spring Boot + React"
 - Venwiz: Software Engineer Intern | Remote India / Worldwide / Bengaluru | score=280 | find_official_careers_or_supported_ats
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "Venwiz" careers "Software Engineer Intern"
@@ -66,6 +59,10 @@ The agent has good verified remote jobs, but too few are converted into permanen
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "StructAI" careers "Full Stack Developer Intern"
   - Search: "StructAI" jobs "Full Stack Developer Intern"
+- Aadyatech: Software Engineer | Remote India / Worldwide | score=260 | find_official_careers_or_supported_ats
+  - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
+  - Search: "Aadyatech" careers "Software Engineer"
+  - Search: "Aadyatech" jobs "Software Engineer"
 - Fluexy: Full Stack Software Engineer Intern | Remote India / Bangalore Urban | score=260 | find_official_careers_or_supported_ats
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "Fluexy" careers "Full Stack Software Engineer Intern"

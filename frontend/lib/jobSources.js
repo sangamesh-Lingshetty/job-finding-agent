@@ -310,6 +310,7 @@ const CUTSHORT_REJECT_COMPANY_PATTERNS = [
   /\bpeak\s+hire\b/i,
   /\brecruit\s+square\b/i,
   /\bcutshort\s+lightning\b/i,
+  /\bjobgether\b/i,
 ];
 
 const CUTSHORT_SOFTWARE_TITLE_PATTERN =
@@ -320,6 +321,7 @@ function hasCleanVerifiedBackupCompanyName(company = "") {
   if (!value) return false;
   if (/(?:https?:?|www|\.com|\.in|\.io|\.ai|\.co)/i.test(value)) return false;
   if (/^[a-z0-9]{18,}$/i.test(value) && !/\s/.test(value)) return false;
+  if (CUTSHORT_REJECT_COMPANY_PATTERNS.some((pattern) => pattern.test(value))) return false;
   return true;
 }
 
@@ -373,12 +375,96 @@ function hasEarlyCareerSoftwareUser(users = []) {
   );
 }
 
+function getEarlyCareerSoftwareRolePriorityQueries(users = []) {
+  const queries = [];
+
+  for (const user of users) {
+    if (!hasEarlyCareerSoftwareUser([user])) continue;
+
+    const role = normalizeTerm(user.job_role || "");
+    const terms = uniqueTerms([
+      role,
+      ...getRoleTerms(user.job_role),
+      ...getStackTerms(user),
+    ]).join(" ");
+    const isBroadSoftwareRole =
+      role === "software engineer" || role === "remote india engineering";
+
+    if (
+      role === "full stack engineer" ||
+      (isBroadSoftwareRole && /\bfull\s*stack\b|\bfullstack\b/.test(terms))
+    ) {
+      queries.push(
+        "junior full stack engineer",
+        "full stack engineer",
+        "full stack developer",
+        "fullstack engineer",
+        "sde 1 full stack",
+        "software engineer full stack",
+      );
+    }
+
+    if (
+      role === "backend engineer" ||
+      (isBroadSoftwareRole && /\bbackend\b|\bapi\b|\bnode\b|\bjava\b|\bpython\b/.test(terms))
+    ) {
+      queries.push(
+        "junior backend engineer",
+        "backend engineer",
+        "backend developer",
+        "sde 1 backend",
+        "software engineer backend",
+        "api engineer",
+      );
+    }
+
+    if (
+      role === "frontend engineer" ||
+      (isBroadSoftwareRole && /\bfrontend\b|\bfront\s*end\b|\breact\b|\bnext\.?js\b/.test(terms))
+    ) {
+      queries.push(
+        "junior frontend engineer",
+        "frontend engineer",
+        "frontend developer",
+        "sde 1 frontend",
+        "software engineer frontend",
+        "react developer",
+      );
+    }
+
+    if (isBroadSoftwareRole) {
+      queries.push(
+        "software engineer i",
+        "associate software engineer",
+        "software development engineer i",
+        "sde 1",
+        "junior software engineer",
+      );
+    }
+
+    if (role === "fresher / associate engineer") {
+      queries.push(
+        "associate software engineer",
+        "software engineering intern",
+        "software developer intern",
+        "new grad software engineer",
+        "graduate software engineer",
+      );
+    }
+  }
+
+  return uniqueTerms(queries).filter(Boolean);
+}
+
 function buildVerifiedJuniorBackupQueries(queries = [], users = []) {
   if (!hasEarlyCareerSoftwareUser(users)) {
     return uniqueTerms(queries).filter(Boolean);
   }
 
+  const rolePriorityQueries = getEarlyCareerSoftwareRolePriorityQueries(users);
+
   return uniqueTerms([
+    ...rolePriorityQueries,
     ...VERIFIED_JUNIOR_BACKUP_SEARCH_QUERIES,
     ...queries.filter((query) =>
       /associate|software engineer i|sde\s*-?1|junior|graduate|new grad|entry level|intern/i.test(query),
@@ -596,7 +682,9 @@ function parseCutshortVerifiedIndiaJobsFromHtml(html = "", pageUrl = "") {
 function getIndiaSearchQueries(users = []) {
   const roleTerms = users.flatMap((user) => getRoleTerms(user.job_role));
   const stackTerms = users.flatMap((user) => getStackTerms(user));
+  const rolePriorityQueries = getEarlyCareerSoftwareRolePriorityQueries(users);
   const queries = uniqueTerms([
+    ...rolePriorityQueries,
     ...JUNIOR_INDIA_SEARCH_QUERIES,
     ...roleTerms,
     ...stackTerms,

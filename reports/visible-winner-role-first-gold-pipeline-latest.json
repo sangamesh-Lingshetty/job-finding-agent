@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-02T16:10:28.294Z",
+  "generatedAt": "2026-08-04T17:30:51.958Z",
   "purpose": "Role-first junior supply: exact role URLs -> direct ATS proof -> trusted 0-4 India Software Engineer producer seeds.",
   "targetUser": {
     "id": "role-first-junior-gold-software-0-4",
@@ -9,12 +9,12 @@
     "experience_level": "0-4 years"
   },
   "config": {
-    "roleLimit": 15,
+    "roleLimit": 30,
     "roleOffset": 0,
     "fetchTimeoutMs": 25000,
     "companyTimeoutMs": 30000,
     "rateLimitMs": 600,
-    "discoveryPageLimit": 3,
+    "discoveryPageLimit": 2,
     "manualRoleLeads": "data\\company-seeds\\visible-winner-role-first-leads.json",
     "seedOutput": "data\\company-seeds\\role-first-junior-direct-ats-candidates.json",
     "officialBacktraceQueueJson": "reports\\visible-winner-official-backtrace-queue-latest.json",
@@ -954,7 +954,7 @@
       "roleUrl": "https://wellfound.com/jobs/4490092-software-engineer-clone",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 210,
+      "priorityScore": 180,
       "directAtsCandidates": [],
       "knownRadarCompany": null,
       "companyPages": [],
@@ -1257,7 +1257,7 @@
         "sourceFile": "data\\company-seeds\\visible-winner-role-first-leads.json",
         "sourcePath": "$",
         "url": "https://wellfound.com/jobs/4490092-software-engineer-clone",
-        "inspectionScore": 135
+        "inspectionScore": 120
       },
       "evidence": [
         {

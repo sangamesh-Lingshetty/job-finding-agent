@@ -318,6 +318,10 @@ test("verified board backup gate accepts only fresh junior remote software rows"
     getVerifiedBoardBackupRejectionReason({ ...job, company: "httpswwwicloudemscomvlog" }, [user]),
     "company_name",
   );
+  assert.equal(
+    getVerifiedBoardBackupRejectionReason({ ...job, company: "Jobgether" }, [user]),
+    "company_name",
+  );
 });
 
 test("verified junior backup query expansion covers core software-family roles", () => {
@@ -335,4 +339,28 @@ test("verified junior backup query expansion covers core software-family roles",
   assert.ok(queries.includes("junior frontend engineer"));
   assert.ok(queries.includes("junior full stack engineer"));
   assert.ok(queries.includes("software engineer i"));
+});
+
+test("verified junior backup queries prioritize the selected software-family lane", () => {
+  const makeUser = (role, keywords = []) => ({
+    id: role.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    job_role: role,
+    keywords,
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  });
+
+  const backendQueries = buildVerifiedJuniorBackupQueries([], [
+    makeUser("Backend Engineer", ["node", "api"]),
+  ]);
+  const fullStackQueries = buildVerifiedJuniorBackupQueries([], [
+    makeUser("Full Stack Engineer", ["react", "node"]),
+  ]);
+  const frontendQueries = buildVerifiedJuniorBackupQueries([], [
+    makeUser("Frontend Engineer", ["react", "next.js"]),
+  ]);
+
+  assert.equal(backendQueries[0], "junior backend engineer");
+  assert.equal(fullStackQueries[0], "junior full stack engineer");
+  assert.equal(frontendQueries[0], "junior frontend engineer");
 });

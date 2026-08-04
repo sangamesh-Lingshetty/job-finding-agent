@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-08-04T17:30:52.412Z",
+  "startedAt": "2026-08-04T17:29:24.580Z",
+  "finishedAt": "2026-08-04T17:30:52.412Z",
+  "durationMs": 87832,
+  "status": "ok",
+  "summary": {
+    "stagesOk": 3,
+    "stagesFailed": 0,
+    "verifiedWebRawJobs": 8,
+    "verifiedWebCompanyLeads": 7,
+    "verifiedWebVerifyNow": 5,
+    "backtraceRows": 10,
+    "goldTargets": 10,
+    "scoutNowRows": 0,
+    "directAtsTargetJobs": 7,
+    "directAtsNewArrivals": 0
+  },
+  "stages": [
+    {
+      "name": "verified_web_promotion_leads",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-verified-web-promotion-leads.js",
+      "required": true,
+      "startedAt": "2026-08-04T17:29:24.580Z",
+      "finishedAt": "2026-08-04T17:30:44.259Z",
+      "durationMs": 79679,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }\nVerified Web promotion leads\nRaw jobs: 8\nCompany leads: 7\nVerify now: 5\nExisting radar: 2\n- [verify_direct_ats_now] Nike jobs=2 junior=2 score=98\n- [verify_direct_ats_now] OpenTalent jobs=1 junior=1 score=100\n- [verify_direct_ats_now] Songdew jobs=1 junior=1 score=100\n- [audit_existing_radar_entry] Netomi jobs=1 junior=1 score=90\n- [verify_direct_ats_now] TrickCV jobs=1 junior=0 score=100\n- [verify_direct_ats_now] Matrix Requirements jobs=1 junior=0 score=100\n- [audit_existing_radar_entry] Gravity AI jobs=1 junior=0 score=100\nReport: D:\\job hunting agent\\reports\\verified-web-promotion-leads.json\n",
+      "stderr": "Himalayas India junior full stack engineer Worldwide Entry-level failed: This operation was aborted\nHimalayas India full stack engineer India Entry-level failed: fetch failed\nHimalayas India full stack engineer India Entry-level failed: fetch failed\nHimalayas India full stack engineer Worldwide Entry-level failed: fetch failed\nHimalayas India full stack developer India Entry-level failed: This operation was aborted\nHimalayas India full stack developer Worldwide Entry-level failed: This operation was aborted\n"
+    },
+    {
+      "name": "visible_winner_official_backtrace",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/run-visible-winner-official-backtrace.js",
+      "required": false,
+      "startedAt": "2026-08-04T17:30:44.264Z",
+      "finishedAt": "2026-08-04T17:30:52.012Z",
+      "durationMs": 7748,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }\n[1/10] Inspecting Full Stack Engineer - Spring Boot + React at Matrix Requirements\n[2/10] Inspecting Full Stack Engineer at Gravity AI\n[3/10] Inspecting Software Engineer at TrickCV\n[4/10] Inspecting Software Developer at SWARA AI\n[5/10] Inspecting Full Stack Engineer Intern at PNEUMA\n[6/10] Inspecting Software Engineer at Aadyatech\n[7/10] Inspecting Software Engineer Intern at Venwiz\n[8/10] Inspecting Full Stack Software Engineer Intern at Fluexy\n[9/10] Inspecting Associate Software Engineer, Frontend at Toddle\n[10/10] Inspecting Full Stack Developer Intern at StructAI\nRole-first junior gold pipeline complete\nRole leads found: 10\nRole leads inspected: 10\nGold role producers: 0\nNew seed candidates added: 0\nOfficial backtrace queue: 10\nSeed output: D:\\job hunting agent\\data\\company-seeds\\role-first-junior-direct-ats-candidates.json\nReport: D:\\job hunting agent\\reports\\visible-winner-role-first-gold-pipeline-latest.json\nOfficial queue: D:\\job hunting agent\\reports\\visible-winner-official-backtrace-queue-latest.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "gold_source_resolver",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-gold-source-resolver-report.js",
+      "required": false,
+      "startedAt": "2026-08-04T17:30:52.013Z",
+      "finishedAt": "2026-08-04T17:30:52.412Z",
+      "durationMs": 399,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "Gold targets: 10\nTelegram winner rows: 0\nScout-now rows: 0\nReport: reports\\gold-source-resolver-latest.md\n",
+      "stderr": ""
+    }
+  ]
+}

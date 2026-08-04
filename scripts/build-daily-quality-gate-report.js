@@ -49,7 +49,7 @@ function readNumberEnv(name, defaultValue) {
   return Number.isFinite(parsed) ? parsed : defaultValue;
 }
 
-const COMPANY_LIMIT = readNumberEnv("DAILY_QUALITY_COMPANY_LIMIT", 24);
+const COMPANY_LIMIT = readNumberEnv("DAILY_QUALITY_COMPANY_LIMIT", 100);
 const COMPANY_OFFSET = readNumberEnv("DAILY_QUALITY_COMPANY_OFFSET", 0);
 const CONCURRENCY = Number(process.env.DAILY_QUALITY_CONCURRENCY || 1);
 const COMPANY_TIMEOUT_MS = Number(process.env.DAILY_QUALITY_COMPANY_TIMEOUT_MS || 45000);
@@ -64,7 +64,9 @@ const VERIFIED_GROWTH_TIMEOUT_MS = Number(
   process.env.DAILY_QUALITY_VERIFIED_GROWTH_TIMEOUT_MS || 40000,
 );
 const PREVIEW_TOTAL_JOB_LIMIT = readNumberEnv("DAILY_QUALITY_PREVIEW_TOTAL_JOB_LIMIT", 10);
-const DAILY_DELIVERY_MIN_JOBS = readNumberEnv("DAILY_QUALITY_MIN_SENDABLE_JOBS", 3);
+const DAILY_DELIVERY_MIN_JOBS = readNumberEnv("DAILY_QUALITY_MIN_SENDABLE_JOBS", 5);
+const DAILY_DIRECT_ATS_MIN_JOBS = readNumberEnv("DAILY_QUALITY_MIN_DIRECT_ATS_JOBS", 5);
+const NEW_ARRIVAL_WINDOW_HOURS = readNumberEnv("DAILY_QUALITY_NEW_ARRIVAL_WINDOW_HOURS", 24);
 const CHILD_FETCH_TIMEOUT_MS = readNumberEnv("DAILY_QUALITY_CHILD_FETCH_TIMEOUT_MS", 30000);
 const CHILD_GREENHOUSE_DETAIL_LIMIT = readNumberEnv(
   "DAILY_QUALITY_GREENHOUSE_DETAIL_LIMIT",
@@ -471,6 +473,11 @@ function buildVerifiedGrowthReport(fetchResult) {
 function compactQueueItem(item, lane) {
   const job = item.job;
   const locationStatus = item.locationFit?.status || "";
+  const firstSeenAgeHours =
+    item.freshness?.first_seen_age_hours === null ||
+    item.freshness?.first_seen_age_hours === undefined
+      ? null
+      : item.freshness.first_seen_age_hours;
 
   return {
     lane,
@@ -482,6 +489,9 @@ function compactQueueItem(item, lane) {
     posted: job.posted || "",
     freshness: item.freshness?.label || "",
     freshnessRank: item.freshness?.rank || 0,
+    firstSeenAgeHours,
+    isNewArrival:
+      firstSeenAgeHours !== null && firstSeenAgeHours <= NEW_ARRIVAL_WINDOW_HOURS,
     postedAgeDays: item.freshness?.posted_age_days,
     locationStatus,
     workMode: getWorkModeBucket(locationStatus),
@@ -531,9 +541,12 @@ function getLanePriority(lane = "") {
   }[lane] || 0;
 }
 
-function compareRemoteFirstPreviewJobs(a, b) {
+function compareFreshFirstPreviewJobs(a, b) {
   const workModeDiff = getWorkModePriority(b.workMode) - getWorkModePriority(a.workMode);
   if (workModeDiff !== 0) return workModeDiff;
+
+  const newArrivalDiff = Number(b.isNewArrival) - Number(a.isNewArrival);
+  if (newArrivalDiff !== 0) return newArrivalDiff;
 
   const freshnessDiff = (b.freshnessRank || 0) - (a.freshnessRank || 0);
   if (freshnessDiff !== 0) return freshnessDiff;
@@ -563,7 +576,7 @@ function buildFinalPreview(jobs) {
     ...queue.exploreOlder.map((item) => compactQueueItem(item, "Explore Older")),
     ...queue.verifiedWeb.map((item) => compactQueueItem(item, VERIFIED_SOURCE_LANE)),
   ]
-    .sort(compareRemoteFirstPreviewJobs)
+    .sort(compareFreshFirstPreviewJobs)
     .slice(0, PREVIEW_TOTAL_JOB_LIMIT);
   const applyToday = visibleJobs.filter((job) => job.lane === "Apply Today");
   const strongMatch = visibleJobs.filter((job) => job.lane === "Strong Match");
@@ -572,13 +585,29 @@ function buildFinalPreview(jobs) {
   const dailyDeliveryJobs = visibleJobs.slice(0, DAILY_DELIVERY_MIN_JOBS);
   const directDelivery = dailyDeliveryJobs.filter((job) => !isVerifiedSourceLane(job.lane));
   const verifiedTopUp = dailyDeliveryJobs.filter((job) => isVerifiedSourceLane(job.lane));
+  const directAtsVisibleJobs = visibleJobs.filter((job) => !isVerifiedSourceLane(job.lane));
+  const newArrivalCount = visibleJobs.filter((job) => job.isNewArrival).length;
+  const dailyNewArrivalCount = dailyDeliveryJobs.filter((job) => job.isNewArrival).length;
+  const directAtsNewArrivalCount = directAtsVisibleJobs.filter((job) => job.isNewArrival).length;
 
   return {
     count: visibleJobs.length,
+    jobs: visibleJobs,
+    newArrivalCount,
+    stillFreshCount: Math.max(0, visibleJobs.length - newArrivalCount),
     primaryFreshCount: applyToday.length + strongMatch.length,
     olderBackupCount: exploreOlder.length + verifiedSource.length,
     olderVerifiedSourceCount: exploreOlder.length + verifiedSource.length,
     workModeCounts: countWorkModes(visibleJobs),
+    directAtsTarget: {
+      minimumTarget: DAILY_DIRECT_ATS_MIN_JOBS,
+      count: directAtsVisibleJobs.length,
+      meetsMinimum: directAtsVisibleJobs.length >= DAILY_DIRECT_ATS_MIN_JOBS,
+      newArrivalCount: directAtsNewArrivalCount,
+      stillFreshCount: Math.max(0, directAtsVisibleJobs.length - directAtsNewArrivalCount),
+      workModeCounts: countWorkModes(directAtsVisibleJobs),
+      jobs: directAtsVisibleJobs,
+    },
     dailyDelivery: {
       minimumTarget: DAILY_DELIVERY_MIN_JOBS,
       count: dailyDeliveryJobs.length,
@@ -586,6 +615,8 @@ function buildFinalPreview(jobs) {
       directCount: directDelivery.length,
       verifiedBackupTopUpCount: verifiedTopUp.length,
       verifiedSourceTopUpCount: verifiedTopUp.length,
+      newArrivalCount: dailyNewArrivalCount,
+      stillFreshCount: Math.max(0, dailyDeliveryJobs.length - dailyNewArrivalCount),
       workModeCounts: countWorkModes(dailyDeliveryJobs),
       jobs: dailyDeliveryJobs,
     },
@@ -724,6 +755,8 @@ function buildMarkdown(report) {
   lines.push(`- Rejected senior/noisy: ${report.gates.rejectedSeniorNoisy}`);
   lines.push(`- Low score rejected: ${report.gates.lowScoreRejected}`);
   lines.push(`- Final visible preview jobs: ${report.finalPreview.count}`);
+  lines.push(`- New arrivals in preview: ${report.finalPreview.newArrivalCount}`);
+  lines.push(`- Still-fresh 7-day preview jobs: ${report.finalPreview.stillFreshCount}`);
   lines.push(
     `- Preview work modes: remote=${report.finalPreview.workModeCounts.remote}, hybrid=${report.finalPreview.workModeCounts.hybrid}, onsite=${report.finalPreview.workModeCounts.onsite}, other=${report.finalPreview.workModeCounts.other}`,
   );
@@ -734,6 +767,18 @@ function buildMarkdown(report) {
   lines.push(`- Explore Older lane: ${report.finalPreview.laneCounts.exploreOlder}`);
   lines.push(`- Verified Source lane: ${report.finalPreview.laneCounts.verifiedSource}`);
   lines.push(`- Daily sendable jobs: ${report.finalPreview.dailyDelivery.count}`);
+  lines.push(`- Daily new arrivals: ${report.finalPreview.dailyDelivery.newArrivalCount}`);
+  lines.push(`- Daily still-fresh backup jobs: ${report.finalPreview.dailyDelivery.stillFreshCount}`);
+  lines.push(`- Direct ATS target jobs: ${report.finalPreview.directAtsTarget.count}`);
+  lines.push(
+    `- Meets ${report.finalPreview.directAtsTarget.minimumTarget}-direct-ATS target: ${
+      report.finalPreview.directAtsTarget.meetsMinimum ? "yes" : "no"
+    }`,
+  );
+  lines.push(`- Direct ATS new arrivals: ${report.finalPreview.directAtsTarget.newArrivalCount}`);
+  lines.push(
+    `- Direct ATS work modes: remote=${report.finalPreview.directAtsTarget.workModeCounts.remote}, hybrid=${report.finalPreview.directAtsTarget.workModeCounts.hybrid}, onsite=${report.finalPreview.directAtsTarget.workModeCounts.onsite}, other=${report.finalPreview.directAtsTarget.workModeCounts.other}`,
+  );
   lines.push(
     `- Meets ${report.finalPreview.dailyDelivery.minimumTarget}-job delivery floor: ${
       report.finalPreview.dailyDelivery.meetsMinimum ? "yes" : "no"
@@ -766,7 +811,7 @@ function buildMarkdown(report) {
   lines.push("## Final Visible Jobs");
   lines.push("");
 
-  const visibleJobs = [
+  const visibleJobs = report.finalPreview.jobs || [
     ...report.finalPreview.applyToday,
     ...report.finalPreview.strongMatch,
     ...report.finalPreview.exploreOlder,
@@ -784,6 +829,19 @@ function buildMarkdown(report) {
   }
 
   lines.push("");
+  lines.push("## Direct ATS Target Jobs");
+  lines.push("");
+  if (!report.finalPreview.directAtsTarget.jobs.length) {
+    lines.push("- None cleared the direct ATS target queue.");
+  } else {
+    report.finalPreview.directAtsTarget.jobs.forEach((job, index) => {
+      lines.push(
+        `${index + 1}. ${job.title} - ${job.company} (${job.lane}, ${job.score}/100, ${job.workMode}, ${job.locationStatus}, ${job.experience}, ${job.isNewArrival ? "new arrival" : "still fresh"})`,
+      );
+    });
+  }
+
+  lines.push("");
   lines.push("## Daily Sendable Jobs");
   lines.push("");
   if (!report.finalPreview.dailyDelivery.jobs.length) {
@@ -791,7 +849,7 @@ function buildMarkdown(report) {
   } else {
     report.finalPreview.dailyDelivery.jobs.forEach((job, index) => {
       lines.push(
-        `${index + 1}. ${job.title} - ${job.company} (${job.lane}, ${job.score}/100, ${job.workMode}, ${job.locationStatus}, ${job.experience})`,
+        `${index + 1}. ${job.title} - ${job.company} (${job.lane}, ${job.score}/100, ${job.workMode}, ${job.locationStatus}, ${job.experience}, ${job.isNewArrival ? "new arrival" : "still fresh"})`,
       );
     });
   }
@@ -933,6 +991,8 @@ async function main() {
       verifiedGrowthFastOnly: VERIFIED_GROWTH_FAST_ONLY,
       previewTotalJobLimit: PREVIEW_TOTAL_JOB_LIMIT,
       dailyDeliveryMinJobs: DAILY_DELIVERY_MIN_JOBS,
+      dailyDirectAtsMinJobs: DAILY_DIRECT_ATS_MIN_JOBS,
+      newArrivalWindowHours: NEW_ARRIVAL_WINDOW_HOURS,
       childFetchTimeoutMs: CHILD_FETCH_TIMEOUT_MS,
       childGreenhouseDetailLimit: CHILD_GREENHOUSE_DETAIL_LIMIT,
       childSmartRecruitersDetailLimit: CHILD_SMARTRECRUITERS_DETAIL_LIMIT,

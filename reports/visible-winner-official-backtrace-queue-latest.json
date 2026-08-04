@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-02T16:10:28.294Z",
+  "generatedAt": "2026-08-04T17:30:51.958Z",
   "purpose": "Convert verified board winners into official company/ATS sources before ProductCompanyRadar promotion.",
   "rule": "No board-only promotion. Promote only after a supported official ATS/company source passes India, freshness, role, and 0-4 gates.",
   "targetUser": {
@@ -169,7 +169,7 @@
       "roleUrl": "https://wellfound.com/jobs/4490092-software-engineer-clone",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 210,
+      "priorityScore": 180,
       "directAtsCandidates": [],
       "knownRadarCompany": null,
       "companyPages": [],

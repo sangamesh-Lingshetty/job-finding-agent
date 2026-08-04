@@ -385,6 +385,8 @@ export default function Home() {
       matched: Number(data.totalMatched) || 0,
       eligiblePool: Number(data.eligiblePool || data.totalMatched) || 0,
       olderEligiblePool: Number(data.olderEligiblePool) || olderCount,
+      newArrivalCount: Number(data.newArrivalCount) || 0,
+      stillFreshCount: Number(data.stillFreshCount) || Math.max(0, freshVisibleCount),
       hiddenAfterCap: Number(data.hiddenAfterCap) || 0,
       freshnessWindowDays: Number(data.freshnessWindowDays) || 7,
       rejected: Number(data.totalRejected) || 0,
@@ -818,14 +820,14 @@ export default function Home() {
               {!previewLoading && previewStats ? (
                 <div className="preview-stats">
                   <div>
+                    <strong>{previewStats.newArrivalCount || 0}</strong>
+                    <span>new today</span>
+                  </div>
+                  <div>
                     <strong>
                       {previewStats.freshVisibleCount ?? previewStats.visibleCount}
                     </strong>
-                    <span>fresh jobs</span>
-                  </div>
-                  <div>
-                    <strong>{previewStats.freshnessWindowDays}d</strong>
-                    <span>fresh window</span>
+                    <span>fresh 7d jobs</span>
                   </div>
                   <div>
                     <strong>{previewStats.olderCount || 0}</strong>
@@ -861,8 +863,8 @@ export default function Home() {
               {!previewLoading && previewDone && previewStats?.visibleCount ? (
                 <div className="preview-results">
                   {renderPreviewLane(
-                    "Fresh Remote-First Matches",
-                    "Jobs from the last 7 days that cleared every gate.",
+                    "Fresh Matches",
+                    "Newest strong matches first. Remote roles still get priority when freshness is close.",
                     previewLanes.topMatches.length
                       ? previewLanes.topMatches
                       : [

@@ -1,0 +1,1119 @@
+[
+  {
+    "name": "Accenture",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer",
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 13,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Custom Software Engineer",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829209431?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Custom Software Engineer",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829201466?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Custom Software Engineer",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829201202?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Custom Software Engineer",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829200845?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Custom Software Engineer",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829199785?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Honeywell",
+    "source": "verified_platform_company_inbox",
+    "priority": 1,
+    "status": "resolve_official_source_next",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 1,
+    "freshStrongJobs": 2,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Software Engr II",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829184496?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Software Engr I",
+        "location": "Madurai, Tamil Nadu",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5828766392?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Binance",
+    "source": "verified_platform_company_inbox",
+    "priority": 1,
+    "status": "audit_existing_official_source",
+    "sources": [
+      "JobicyVerifiedIndia"
+    ],
+    "roles": [
+      "Backend Engineer"
+    ],
+    "remoteFreshStrongJobs": 1,
+    "freshStrongJobs": 1,
+    "knownRadar": {
+      "name": "Binance",
+      "atsType": "lever",
+      "atsSlug": "binance",
+      "careersUrl": "https://jobs.lever.co/binance",
+      "registryStatus": "keep_watch",
+      "approved": true
+    },
+    "sampleJobs": [
+      {
+        "title": "Data/ Java Engineer (AI/LLM Chatbot, Customer Service)",
+        "location": "Remote APAC",
+        "source": "JobicyVerifiedIndia",
+        "posted": "2026-08-01",
+        "url": "https://jobicy.com/jobs/150065-data-java-engineer-ai-llm-chatbot-customer-service"
+      }
+    ]
+  },
+  {
+    "name": "Gravity AI",
+    "source": "verified_platform_company_inbox",
+    "priority": 1,
+    "status": "audit_existing_official_source",
+    "sources": [
+      "WellfoundVerifiedResearch"
+    ],
+    "roles": [
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 1,
+    "freshStrongJobs": 1,
+    "knownRadar": {
+      "name": "Gravity AI",
+      "atsType": "official_jsonld",
+      "atsSlug": "https://careers.gravity.fast/",
+      "careersUrl": "https://careers.gravity.fast/",
+      "registryStatus": "keep_watch",
+      "approved": true
+    },
+    "sampleJobs": [
+      {
+        "title": "Full Stack Engineer",
+        "location": "Remote India / Bengaluru",
+        "source": "WellfoundVerifiedResearch",
+        "posted": "2026-07-30",
+        "url": "https://wellfound.com/jobs/3991521-full-stack-engineer"
+      }
+    ]
+  },
+  {
+    "name": "Adobe",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Frontend Engineer",
+      "Full Stack Engineer",
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 3,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Computer Scientist ( Full Stack - Frontend Heavy )",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829181586?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Computer Scientist 2 – Fullstack (Frontend Heavy)",
+        "location": "Noida, Ghaziabad",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829182565?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Software Development Engineer",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829188021?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Matrix Requirements",
+    "source": "verified_platform_company_inbox",
+    "priority": 1,
+    "status": "resolve_official_source_next",
+    "sources": [
+      "WellfoundVerifiedResearch"
+    ],
+    "roles": [
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 1,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Full Stack Engineer - Spring Boot + React",
+        "location": "Remote India",
+        "source": "WellfoundVerifiedResearch",
+        "posted": "2026-07-30",
+        "url": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react"
+      }
+    ]
+  },
+  {
+    "name": "CrowdStrike",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "audit_existing_official_source",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Backend Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 2,
+    "knownRadar": {
+      "name": "CrowdStrike",
+      "atsType": "workday",
+      "atsSlug": "crowdstrike.wd5.myworkdayjobs.com|crowdstrike|crowdstrikecareers",
+      "careersUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers",
+      "registryStatus": "keep_watch",
+      "approved": true
+    },
+    "sampleJobs": [
+      {
+        "title": "Backend Engineer III (Hybrid)",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829199801?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Backend Engineer III - Cloud",
+        "location": "Pune, Maharashtra",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829199249?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "JPMorganChase",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "audit_existing_official_source",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 2,
+    "knownRadar": {
+      "name": "JPMorgan Chase",
+      "atsType": "oracle_cloud",
+      "atsSlug": "jpmc.fa.oraclecloud.com|CX_1001",
+      "careersUrl": "https://careers.jpmorgan.com/global/en/home",
+      "registryStatus": "keep_watch",
+      "approved": true
+    },
+    "sampleJobs": [
+      {
+        "title": "Software Engineer II - Java, UI, Spark, Kafka",
+        "location": "Mumbai, Maharashtra",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829200475?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Software Engineer III– UI React Developer",
+        "location": "Hyderabad, Telangana",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829199700?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Nike",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "audit_existing_official_source",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 2,
+    "knownRadar": {
+      "name": "Nike",
+      "atsType": "workday",
+      "atsSlug": "nike.wd1.myworkdayjobs.com|nike|nke",
+      "careersUrl": "https://nike.wd1.myworkdayjobs.com/nke",
+      "registryStatus": "keep_watch",
+      "approved": true
+    },
+    "sampleJobs": [
+      {
+        "title": "Software Engineer I, ITC",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-02",
+        "url": "https://www.adzuna.in/details/5825755078?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Software Engineer I, ITC",
+        "location": "Karnataka, India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-02",
+        "url": "https://www.adzuna.in/details/5825362243?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Amazon",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 2,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "SDE-1, IN Pay Cards Core Processing, IN Payments - Cards Core Processing",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5828761331?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Software Development Engineer I, Amazon Payments",
+        "location": "Hyderabad, Telangana",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5828958849?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Emerson",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 2,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Graduate Engineer Trainee",
+        "location": "Pune, Maharashtra",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829196138?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Graduate Engineer Trainee",
+        "location": "Pune, Maharashtra",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5828765136?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Google",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 2,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Software Engineer, Cloud",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-07-30",
+        "url": "https://www.adzuna.in/details/5821225999?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Senior Software Engineer, Fabric Networking",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829194730?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Microsoft",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 2,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Software Engineer II",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829206207?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Principal Software Engineer",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829200256?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "TransUnion",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Backend Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 2,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Sr Developer, C# .NET & APIs",
+        "location": "Pune, Maharashtra",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829210648?utm_medium=api&utm_source=ecc2f1f3"
+      },
+      {
+        "title": "Lead Developer, C# .NET & APIs",
+        "location": "Pune, Maharashtra",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829188042?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Ecolab",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "audit_existing_official_source",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": {
+      "name": "Ecolab",
+      "atsType": "workday",
+      "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+      "careersUrl": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External",
+      "registryStatus": "keep_watch",
+      "approved": true
+    },
+    "sampleJobs": [
+      {
+        "title": "Associate Software Engineer",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829183729?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Netomi",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "audit_existing_official_source",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": {
+      "name": "Netomi",
+      "atsType": "lever",
+      "atsSlug": "netomi",
+      "careersUrl": "https://www.netomi.com/careers",
+      "registryStatus": "keep_watch",
+      "approved": true
+    },
+    "sampleJobs": [
+      {
+        "title": "SDE I (FullStack)",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-01",
+        "url": "https://www.adzuna.in/details/5824135172?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Airbus",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Developer - Full Stack",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829184506?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Amadeus",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Software Development Engineer 2",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829194009?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Amgen",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Specialist Software Engineer",
+        "location": "Hyderabad, Telangana",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829206909?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Ares Operations",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Full Stack Developer (Analyst), Legal & Compliance Technology",
+        "location": "Mumbai, Maharashtra",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829199202?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "AVEVA",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "R&D Member of Technical Staff - II, Technical Writing",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829200624?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Barclays",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Full Stack Engineer",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829187375?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "BNY Mellon",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Senior Specialist, Full-Stack Engineer",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829188965?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "bswift India",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Software Engineer",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829190674?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "CGI",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Senior Software Engineer- Java FS",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829194039?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Convatec",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Full Stack Data Engineer",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829191556?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Cornerstone OnDemand",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "AI / ML Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Senior Al Engineer - India",
+        "location": "Hyderabad, Telangana",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829188288?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Deutsche Bank",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Full Stack Engineer, AVP",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829184125?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Fivetran",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Staff Software Engineer",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829206921?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Fractal",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Senior Full stack Engineer",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829200975?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Hexaware",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Microsoft Full Stack Engineer - Professional",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829190939?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Johnson Controls",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "DevOps Software Engineer I",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829178482?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Kotak Mahindra Bank",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Software Engineering I-SUPPORT SERVICES-AI & Platforms - In House Engineering",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829178863?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "MetLife",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Associate Software Engineer II",
+        "location": "Hyderabad, Telangana",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-04",
+        "url": "https://www.adzuna.in/details/5828030678?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Michelin",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Full Stack Application Developer",
+        "location": "Pune, Maharashtra",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829195926?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Microchip",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Senior Software Engineer II",
+        "location": "Chennai, Tamil Nadu",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829195547?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "MiQ",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Senior Software Engineer",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829193207?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Motorola Solutions",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Software Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Senior Software Engineer(Angular, Java, Spring boot)",
+        "location": "Bangalore, Karnataka",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-07-31",
+        "url": "https://www.adzuna.in/details/5822433654?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "Newfold Digital",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Backend Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Java Backend Software Engineer",
+        "location": "Mumbai, Maharashtra",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-02",
+        "url": "https://www.adzuna.in/details/5825754984?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  },
+  {
+    "name": "NewVison",
+    "source": "verified_platform_company_inbox",
+    "priority": 2,
+    "status": "watch_verified_platform_company",
+    "sources": [
+      "AdzunaVerifiedIndia"
+    ],
+    "roles": [
+      "Full Stack Engineer"
+    ],
+    "remoteFreshStrongJobs": 0,
+    "freshStrongJobs": 1,
+    "knownRadar": null,
+    "sampleJobs": [
+      {
+        "title": "Senior Full-Stack Engineer",
+        "location": "India",
+        "source": "AdzunaVerifiedIndia",
+        "posted": "2026-08-05",
+        "url": "https://www.adzuna.in/details/5829181752?utm_medium=api&utm_source=ecc2f1f3"
+      }
+    ]
+  }
+]

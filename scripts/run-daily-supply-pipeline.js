@@ -94,6 +94,12 @@ function buildStages() {
     stage("fresh_direct_ats_resolver", ["scripts/run-fresh-direct-ats-resolver.js"], {
       timeoutMs: numberEnv("DAILY_SUPPLY_FRESH_DIRECT_RESOLVER_TIMEOUT_MS", 12 * 60 * 1000),
       required: false,
+      env: {
+        FRESH_DIRECT_OFFICIAL_CONVERSION_LIMIT:
+          process.env.FRESH_DIRECT_OFFICIAL_CONVERSION_LIMIT ||
+          process.env.DAILY_SUPPLY_OFFICIAL_CONVERSION_LIMIT ||
+          "5",
+      },
     }),
   ];
 }
@@ -182,7 +188,7 @@ function buildMarkdown(report) {
     "4. Build lane health for 0-4 and 4+ software-family roles.",
     "5. Build daily quality report with the 5-direct-ATS target.",
     "6. Build visible-winner backtrace leads.",
-    "7. Convert verified-platform winners into official ATS resolver targets.",
+    "7. Convert only the top 5 verified-platform winners into official ATS resolver targets.",
     "",
     "## Stages",
     "",
@@ -216,6 +222,8 @@ function buildMarkdown(report) {
     "- Normal production warm upserts fresh jobs and lets cache freshness gates hide stale rows.",
     "- The core launch KPI is 5 fresh strong direct-company ATS jobs/day.",
     "- Verified startup sources can help preview, but they must not hide a direct ATS supply gap.",
+    "- Supply expansion target is approved direct sources 76 -> 120 before chasing broader 500-company volume.",
+    "- Promotion rule: India Remote/Worldwide-India role proof + software-family/AI role + 0-4 or 4+ fit + official ATS/company page evidence.",
     "- If a non-required report stage fails, delivery cache warm can still be considered usable.",
   );
 

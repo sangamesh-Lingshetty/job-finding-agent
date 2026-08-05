@@ -33,6 +33,13 @@ const CONFIG = {
   TELEGRAM_MIN_APPLY_WINDOW_SCORE: Number(
     process.env.TELEGRAM_MIN_APPLY_WINDOW_SCORE || 65,
   ),
+  TELEGRAM_CACHE_SCAN_LIMIT: Number(process.env.TELEGRAM_CACHE_SCAN_LIMIT || 3000),
+  TELEGRAM_CACHE_PAGE_SIZE: Number(process.env.TELEGRAM_CACHE_PAGE_SIZE || 1000),
+  TELEGRAM_CACHE_WINDOW_DAYS: Number(
+    process.env.TELEGRAM_CACHE_WINDOW_DAYS ||
+      recruiterEngine.CONFIG.TELEGRAM_MAX_JOB_AGE_DAYS ||
+      7,
+  ),
   FETCH_TIMEOUT: 12000,
   CRON_SCHEDULE: process.env.CRON_SCHEDULE || "0 8 * * *",
   CRON_TIMEZONE: process.env.CRON_TIMEZONE || "Asia/Kolkata",
@@ -950,6 +957,27 @@ async function supabaseRequest(path, options = {}) {
   }
 
   return data;
+}
+
+async function supabasePagedRequest(path, maxRows, pageSize = CONFIG.TELEGRAM_CACHE_PAGE_SIZE) {
+  const rows = [];
+
+  for (let start = 0; start < maxRows; start += pageSize) {
+    const end = Math.min(start + pageSize, maxRows) - 1;
+    const page = await supabaseRequest(path, {
+      headers: {
+        Range: `${start}-${end}`,
+      },
+    });
+
+    if (!Array.isArray(page) || page.length === 0) break;
+
+    rows.push(...page);
+
+    if (page.length < pageSize) break;
+  }
+
+  return rows;
 }
 
 async function fetchWithTimeout(url, options = {}) {
@@ -2357,6 +2385,19 @@ async function getActiveUsers() {
   );
 }
 
+async function loadRecentDeliveryCacheJobs() {
+  const activeCutoff = new Date(
+    Date.now() - CONFIG.TELEGRAM_CACHE_WINDOW_DAYS * 24 * 60 * 60 * 1000,
+  ).toISOString();
+
+  return supabasePagedRequest(
+    `job_cache?last_seen=gte.${encodeURIComponent(
+      activeCutoff,
+    )}&select=id,title,company,location,salary,url,source,description,posted,cached_at,first_seen,last_seen,status,role,level,skills,remote_scope,confidence,classification_version&order=first_seen.desc`,
+    CONFIG.TELEGRAM_CACHE_SCAN_LIMIT,
+  );
+}
+
 const CACHE_AUDIT_USER = { location: "India / Remote" };
 
 function incrementCount(map, key, amount = 1) {
@@ -2945,18 +2986,24 @@ async function runForUser(user, jobs) {
   const decisionQueue = recruiterEngine.buildUserDecisionQueue(uniqueJobs, user, {
     applyTodayLimit,
     goodBackupLimit: CONFIG.MAX_JOBS_PER_USER,
+    verifiedWebLimit: CONFIG.MAX_JOBS_PER_USER,
+    verifiedWebFreshnessWindow: "preview",
+    freshnessWindow: "preview",
     maxPerCompany: 1,
     excludeJobIds: sentJobs,
   });
-  const shortlisted = [...decisionQueue.applyToday, ...decisionQueue.goodBackup].slice(
-    0,
-    CONFIG.MAX_JOBS_PER_USER,
-  );
+  const shortlisted = [
+    ...decisionQueue.applyToday,
+    ...decisionQueue.goodBackup,
+    ...decisionQueue.verifiedWeb,
+  ]
+    .sort(recruiterEngine.compareDecisionQueueItems)
+    .slice(0, CONFIG.MAX_JOBS_PER_USER);
   const finalJobs = shortlisted;
   let sentCount = 0;
 
   console.log(
-    `${user.email || user.id}: raw=${jobs.length}, unique=${uniqueJobs.length}, freshActive=${freshActive.length}, locationEligible=${locationEligible.length}, indiaPossible=${indiaPossible}, verifiedLocation=${verifiedLocationEligible.length}, experienceHidden=${experienceHidden.length}, experienceEligible=${experienceEligible.length}, matched=${matched.length}, freshQualified=${decisionQueue.totalQualified}, applyToday=${decisionQueue.applyToday.length}, goodBackup=${decisionQueue.goodBackup.length}, telegramShortlist=${shortlisted.length}, alreadySent=${decisionQueue.breakdown.alreadySent}, telegramCap=${CONFIG.MAX_JOBS_PER_USER}`,
+    `${user.email || user.id}: raw=${jobs.length}, unique=${uniqueJobs.length}, freshActive=${freshActive.length}, locationEligible=${locationEligible.length}, indiaPossible=${indiaPossible}, verifiedLocation=${verifiedLocationEligible.length}, experienceHidden=${experienceHidden.length}, experienceEligible=${experienceEligible.length}, matched=${matched.length}, freshQualified=${decisionQueue.totalQualified}, applyToday=${decisionQueue.applyToday.length}, goodBackup=${decisionQueue.goodBackup.length}, verifiedWeb=${decisionQueue.verifiedWeb.length}, telegramShortlist=${shortlisted.length}, alreadySent=${decisionQueue.breakdown.alreadySent}, telegramCap=${CONFIG.MAX_JOBS_PER_USER}`,
   );
 
   for (const item of finalJobs) {
@@ -2978,7 +3025,12 @@ async function runForUser(user, jobs) {
 
     await sendTelegramSafe(
       user.telegram_chat_id,
-      summary,
+      summary
+        .replace("Fresh direct matches", "Fresh strong matches")
+        .replace(
+          "Only exact-role, India-eligible, direct-company jobs cleared this alert.",
+          "Remote-first, India-eligible jobs from direct company sources and verified startup sources only.",
+        ),
       `Summary send failed for ${user.email || user.id}`,
     );
     await sendTelegramFeedbackPrompt(user.telegram_chat_id, "daily");
@@ -2991,6 +3043,7 @@ async function runForUser(user, jobs) {
     experience: user.experience_level || "",
     newApplyToday: decisionQueue.applyToday.length,
     newGoodBackup: decisionQueue.goodBackup.length,
+    newVerifiedWeb: decisionQueue.verifiedWeb.length,
     freshQualified: decisionQueue.totalQualified,
     alreadySentBlocked: decisionQueue.breakdown.alreadySent,
     applyTodaySources: decisionQueue.applyToday.map((item) => item.job.source || "Unknown"),
@@ -3022,20 +3075,34 @@ async function run() {
     return;
   }
 
+  let warmCacheJobs = [];
+  try {
+    warmCacheJobs = await loadRecentDeliveryCacheJobs();
+    console.log(
+      `Warm delivery cache loaded: ${warmCacheJobs.length} jobs from last ${CONFIG.TELEGRAM_CACHE_WINDOW_DAYS} days`,
+    );
+  } catch (err) {
+    console.error("Warm delivery cache load failed:", err.message);
+  }
+
   const allJobs = await fetchAllJobs(users);
   const cachedJobs = await saveToJobCache(allJobs);
-  console.log(`Raw jobs: ${allJobs.length}`);
+  const deliveryJobs = dedupeJobs([
+    ...warmCacheJobs,
+    ...((cachedJobs && cachedJobs.length ? cachedJobs : allJobs) || []),
+  ]);
+  console.log(`Raw jobs: ${allJobs.length}; delivery pool=${deliveryJobs.length}`);
 
   let totalSent = 0;
   const userRuns = [];
 
   for (const user of users) {
-    const userRun = await runForUser(user, cachedJobs || allJobs);
+    const userRun = await runForUser(user, deliveryJobs);
     totalSent += userRun.sentCount;
     userRuns.push(userRun);
   }
 
-  const deliveryQuality = buildDeliveryQualityReport(allJobs, cachedJobs || allJobs, userRuns);
+  const deliveryQuality = buildDeliveryQualityReport(allJobs, deliveryJobs, userRuns);
   const deliveryReportPath = writeDeliveryQualityReport(deliveryQuality);
   printDeliveryQualityReport(deliveryQuality, deliveryReportPath);
 

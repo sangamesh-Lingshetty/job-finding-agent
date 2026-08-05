@@ -1,0 +1,1941 @@
+{
+  "generatedAt": "2026-08-05T19:05:50.221Z",
+  "policy": {
+    "sourceRole": "Verified platforms discover high-signal companies and roles.",
+    "promotionRule": "Promote only official company ATS/careers sources after scout gates pass.",
+    "productPromise": "More fresh strong India/global-remote jobs without becoming another job board."
+  },
+  "summary": {
+    "rawJobs": 84,
+    "companyLeads": 40,
+    "resolveOfficialNext": 2,
+    "existingOfficialAudit": 7,
+    "remoteFreshStrongCompanyLeads": 4
+  },
+  "discoveryLanes": [
+    {
+      "id": "verified-platform-software-0-4",
+      "role": "Software Engineer",
+      "experience": "0-4 years",
+      "jobs": 6
+    },
+    {
+      "id": "verified-platform-backend-0-4",
+      "role": "Backend Engineer",
+      "experience": "0-4 years",
+      "jobs": 11
+    },
+    {
+      "id": "verified-platform-fullstack-0-4",
+      "role": "Full Stack Engineer",
+      "experience": "0-4 years",
+      "jobs": 12
+    },
+    {
+      "id": "verified-platform-frontend-0-4",
+      "role": "Frontend Engineer",
+      "experience": "0-4 years",
+      "jobs": 13
+    },
+    {
+      "id": "verified-platform-ai-0-4",
+      "role": "AI / ML Engineer",
+      "experience": "0-4 years",
+      "jobs": 23
+    },
+    {
+      "id": "verified-platform-software-senior",
+      "role": "Software Engineer",
+      "experience": "4+ years",
+      "jobs": 54
+    },
+    {
+      "id": "verified-platform-backend-senior",
+      "role": "Backend Engineer",
+      "experience": "4+ years",
+      "jobs": 15
+    },
+    {
+      "id": "verified-platform-fullstack-senior",
+      "role": "Full Stack Engineer",
+      "experience": "4+ years",
+      "jobs": 30
+    },
+    {
+      "id": "verified-platform-frontend-senior",
+      "role": "Frontend Engineer",
+      "experience": "4+ years",
+      "jobs": 20
+    },
+    {
+      "id": "verified-platform-ai-senior",
+      "role": "AI / ML Engineer",
+      "experience": "4+ years",
+      "jobs": 1
+    }
+  ],
+  "supabase": {
+    "attempted": false,
+    "ok": false,
+    "reason": "SUPPLY_COMPANY_LEADS_UPSERT is not 1"
+  },
+  "leads": [
+    {
+      "company": "Accenture",
+      "key": "accenture",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 845,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 13,
+      "strongJobs": 13,
+      "freshStrongJobs": 13,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer",
+        "Full Stack Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829209431",
+          "title": "Custom Software Engineer",
+          "company": "Accenture",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829209431?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956168634259259,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level, 2+ years signal found\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, early career match, 0 4 fit"
+        },
+        {
+          "id": "adzuna-verified-in-5829201466",
+          "title": "Custom Software Engineer",
+          "company": "Accenture",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829201466?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956183796296297,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\nearly_career: Early Career Match - 3+ years signal found\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, early career match, 0 4 fit"
+        },
+        {
+          "id": "adzuna-verified-in-5829201202",
+          "title": "Custom Software Engineer",
+          "company": "Accenture",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829201202?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956201041666667,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\nearly_career: Early Career Match - 3+ years signal found\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, early career match, 0 4 fit"
+        },
+        {
+          "id": "adzuna-verified-in-5829200845",
+          "title": "Custom Software Engineer",
+          "company": "Accenture",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829200845?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956216666666666,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\nearly_career: Early Career Match - 3+ years signal found\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, early career match, 0 4 fit"
+        },
+        {
+          "id": "adzuna-verified-in-5829199785",
+          "title": "Custom Software Engineer",
+          "company": "Accenture",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829199785?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956233101851852,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\nearly_career: Early Career Match - 3+ years signal found\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, early career match, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "Honeywell",
+      "key": "honeywell",
+      "decision": "resolve_official_source_next",
+      "priorityScore": 230,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 2,
+      "strongJobs": 2,
+      "freshStrongJobs": 2,
+      "remoteFreshStrongJobs": 1,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829184496",
+          "title": "Software Engr II",
+          "company": "Honeywell",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829184496?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7957052546296296,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 93,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\nearly_career: Early Career Match - 4+ years signal found\nstack: software engineer, full stack\nrole: fullstack, software engineer, engineer\nopportunity: posted 19h ago, onsite india, early career match, 0 4 fit"
+        },
+        {
+          "id": "adzuna-verified-in-5828766392",
+          "title": "Software Engr I",
+          "company": "Honeywell",
+          "location": "Madurai, Tamil Nadu",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5828766392?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7957067939814815,
+          "firstSeenAgeHours": null,
+          "locationStatus": "no_restriction_remote",
+          "workMode": "remote",
+          "role": "Software Engineer",
+          "score": 84,
+          "rejection": "",
+          "why": "location: No-Restriction Remote - Worldwide remote with no country restriction found\nexperience: Open-Level Role - No hard senior requirement found\nstack: software engineer\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 19h ago, no restriction remote, open level"
+        }
+      ]
+    },
+    {
+      "company": "Binance",
+      "key": "binance",
+      "decision": "audit_existing_official_source",
+      "priorityScore": 195,
+      "sources": [
+        "JobicyVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 1,
+      "roles": [
+        "Backend Engineer"
+      ],
+      "knownRadar": {
+        "name": "Binance",
+        "atsType": "lever",
+        "atsSlug": "binance",
+        "careersUrl": "https://jobs.lever.co/binance",
+        "registryStatus": "keep_watch",
+        "approved": true
+      },
+      "sampleJobs": [
+        {
+          "id": "jobicyverifiedindia-150065",
+          "title": "Data/ Java Engineer (AI/LLM Chatbot, Customer Service)",
+          "company": "Binance",
+          "location": "Remote APAC",
+          "source": "JobicyVerifiedIndia",
+          "url": "https://jobicy.com/jobs/150065-data-java-engineer-ai-llm-chatbot-customer-service",
+          "posted": "2026-08-01",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 4d ago",
+          "postedAgeDays": 4.795711192129629,
+          "firstSeenAgeHours": null,
+          "locationStatus": "no_restriction_remote",
+          "workMode": "remote",
+          "role": "Backend Engineer",
+          "score": 84,
+          "rejection": "",
+          "why": "location: No-Restriction Remote - Worldwide remote with no country restriction found\nexperience: Open-Level Role - No hard senior requirement found\ntitle: java\nstack: backend, java\nrole: backend\nlocation: remote\nopportunity: posted 4d ago, no restriction remote, open level"
+        }
+      ]
+    },
+    {
+      "company": "Gravity AI",
+      "key": "gravityai",
+      "decision": "audit_existing_official_source",
+      "priorityScore": 195,
+      "sources": [
+        "WellfoundVerifiedResearch"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 1,
+      "roles": [
+        "Full Stack Engineer"
+      ],
+      "knownRadar": {
+        "name": "Gravity AI",
+        "atsType": "official_jsonld",
+        "atsSlug": "https://careers.gravity.fast/",
+        "careersUrl": "https://careers.gravity.fast/",
+        "registryStatus": "keep_watch",
+        "approved": true
+      },
+      "sampleJobs": [
+        {
+          "id": "wellfound-gravity-ai-3991521",
+          "title": "Full Stack Engineer",
+          "company": "Gravity AI",
+          "location": "Remote India / Bengaluru",
+          "source": "WellfoundVerifiedResearch",
+          "url": "https://wellfound.com/jobs/3991521-full-stack-engineer",
+          "posted": "2026-07-30",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 6d ago",
+          "postedAgeDays": 6.795590601851852,
+          "firstSeenAgeHours": 163.09417444444443,
+          "locationStatus": "india_remote_verified",
+          "workMode": "remote",
+          "role": "Full Stack Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level, 1-3 years signal found\ntitle: full stack, full stack engineer\nstack: full stack, react.js, nodejs, typescript, python\nrole: fullstack, full stack engineer, full stack, react.js, nodejs\nlocation: remote\nopportunity: posted 6d ago, remote india, early career match, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "Adobe",
+      "key": "adobe",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 195,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 3,
+      "strongJobs": 3,
+      "freshStrongJobs": 3,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Frontend Engineer",
+        "Full Stack Engineer",
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829181586",
+          "title": "Computer Scientist ( Full Stack - Frontend Heavy )",
+          "company": "Adobe",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829181586?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.795684525462963,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Frontend Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: frontend, full stack\nstack: frontend, full stack\nrole: frontend\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        },
+        {
+          "id": "adzuna-verified-in-5829182565",
+          "title": "Computer Scientist 2 – Fullstack (Frontend Heavy)",
+          "company": "Adobe",
+          "location": "Noida, Ghaziabad",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829182565?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956829861111111,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Full Stack Engineer",
+          "score": 96,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: fullstack, frontend\nstack: fullstack, frontend\nrole: frontend, fullstack\nopportunity: posted 19h ago, onsite india, open level"
+        },
+        {
+          "id": "adzuna-verified-in-5829188021",
+          "title": "Software Development Engineer",
+          "company": "Adobe",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829188021?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956815972222223,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 92,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software development engineer, engineer\nstack: backend, full stack, java, nodejs\nrole: software, software development engineer, engineer\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "Matrix Requirements",
+      "key": "matrixrequirements",
+      "decision": "resolve_official_source_next",
+      "priorityScore": 165,
+      "sources": [
+        "WellfoundVerifiedResearch"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 1,
+      "roles": [
+        "Full Stack Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "wellfound-matrix-requirements-3976865",
+          "title": "Full Stack Engineer - Spring Boot + React",
+          "company": "Matrix Requirements",
+          "location": "Remote India",
+          "source": "WellfoundVerifiedResearch",
+          "url": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
+          "posted": "2026-07-30",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 6d ago",
+          "postedAgeDays": 6.7955889120370365,
+          "firstSeenAgeHours": 163.09413388888888,
+          "locationStatus": "india_remote_verified",
+          "workMode": "remote",
+          "role": "Full Stack Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Remote India - Remote India signal confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\nearly_career: Early Career Match - 1-3 years, 3+ years signal found\ntitle: full stack, react, springboot, full stack engineer\nstack: full stack, react, typescript, javascript, java, springboot\nrole: fullstack, full stack engineer, full stack, react, javascript\nlocation: remote\nopportunity: posted 6d ago, remote india, early career match, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "CrowdStrike",
+      "key": "crowdstrike",
+      "decision": "audit_existing_official_source",
+      "priorityScore": 160,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 2,
+      "strongJobs": 2,
+      "freshStrongJobs": 2,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Backend Engineer"
+      ],
+      "knownRadar": {
+        "name": "CrowdStrike",
+        "atsType": "workday",
+        "atsSlug": "crowdstrike.wd5.myworkdayjobs.com|crowdstrike|crowdstrikecareers",
+        "careersUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers",
+        "registryStatus": "keep_watch",
+        "approved": true
+      },
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829199801",
+          "title": "Backend Engineer III (Hybrid)",
+          "company": "CrowdStrike",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829199801?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956663773148148,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_hybrid_verified",
+          "workMode": "other",
+          "role": "Backend Engineer",
+          "score": 94,
+          "rejection": "",
+          "why": "location: Hybrid India - Hybrid India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: backend, backend engineer\nstack: backend, distributed systems\nrole: backend, backend engineer\nopportunity: posted 19h ago, hybrid india, 4+ fit"
+        },
+        {
+          "id": "adzuna-verified-in-5829199249",
+          "title": "Backend Engineer III - Cloud",
+          "company": "CrowdStrike",
+          "location": "Pune, Maharashtra",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829199249?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956678587962963,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Backend Engineer",
+          "score": 92,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: backend, backend engineer\nstack: backend, distributed systems\nrole: backend, backend engineer\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "JPMorganChase",
+      "key": "jpmorganchase",
+      "decision": "audit_existing_official_source",
+      "priorityScore": 160,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 2,
+      "strongJobs": 2,
+      "freshStrongJobs": 2,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": {
+        "name": "JPMorgan Chase",
+        "atsType": "oracle_cloud",
+        "atsSlug": "jpmc.fa.oraclecloud.com|CX_1001",
+        "careersUrl": "https://careers.jpmorgan.com/global/en/home",
+        "registryStatus": "keep_watch",
+        "approved": true
+      },
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829200475",
+          "title": "Software Engineer II - Java, UI, Spark, Kafka",
+          "company": "JPMorganChase",
+          "location": "Mumbai, Maharashtra",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829200475?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956430092592592,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\ntitle: software engineer, java, engineer\nstack: software engineer, full stack, java\nrole: software, software engineer, developer, engineer\nopportunity: posted 19h ago, onsite india, 0 4 fit"
+        },
+        {
+          "id": "adzuna-verified-in-5829199700",
+          "title": "Software Engineer III– UI React Developer",
+          "company": "JPMorganChase",
+          "location": "Hyderabad, Telangana",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829199700?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956445601851851,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, react, developer, engineer\nstack: software engineer, react\nrole: software, software engineer, developer, engineer\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "Nike",
+      "key": "nike",
+      "decision": "audit_existing_official_source",
+      "priorityScore": 160,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 2,
+      "strongJobs": 2,
+      "freshStrongJobs": 2,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": {
+        "name": "Nike",
+        "atsType": "workday",
+        "atsSlug": "nike.wd1.myworkdayjobs.com|nike|nke",
+        "careersUrl": "https://nike.wd1.myworkdayjobs.com/nke",
+        "registryStatus": "keep_watch",
+        "approved": true
+      },
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5825755078",
+          "title": "Software Engineer I, ITC",
+          "company": "Nike",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5825755078?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-02",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 3d ago",
+          "postedAgeDays": 3.79559375,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 98,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer, full stack\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 3d ago, onsite india, early career match, 0 4 fit"
+        },
+        {
+          "id": "adzuna-verified-in-5825362243",
+          "title": "Software Engineer I, ITC",
+          "company": "Nike",
+          "location": "Karnataka, India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5825362243?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-02",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 3d ago",
+          "postedAgeDays": 3.7955953587962963,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 98,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer, full stack\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 3d ago, onsite india, early career match, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "Amazon",
+      "key": "amazon",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 130,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 2,
+      "strongJobs": 2,
+      "freshStrongJobs": 2,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5828761331",
+          "title": "SDE-1, IN Pay Cards Core Processing, IN Payments - Cards Core Processing",
+          "company": "Amazon",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5828761331?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956108564814816,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - sde 1, early level signal found\ntitle: sde 1, sde\nstack: sde 1\nrole: software, sde, sde 1, engineer\nopportunity: posted 19h ago, onsite india, early career match, 0 4 fit"
+        },
+        {
+          "id": "adzuna-verified-in-5828958849",
+          "title": "Software Development Engineer I, Amazon Payments",
+          "company": "Amazon",
+          "location": "Hyderabad, Telangana",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5828958849?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956092824074075,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 94,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software development engineer i, early level signal found\ntitle: software development engineer, engineer\nrole: software, software development engineer, engineer\nopportunity: posted 19h ago, onsite india, early career match, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "Emerson",
+      "key": "emerson",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 130,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 2,
+      "strongJobs": 2,
+      "freshStrongJobs": 2,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829196138",
+          "title": "Graduate Engineer Trainee",
+          "company": "Emerson",
+          "location": "Pune, Maharashtra",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829196138?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7955983796296296,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 94,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - graduate engineer, graduate engineer trainee, early level signal found\ntitle: graduate engineer, engineer\nrole: software, graduate engineer, engineer\nopportunity: posted 19h ago, onsite india, early career match, 0 4 fit"
+        },
+        {
+          "id": "adzuna-verified-in-5828765136",
+          "title": "Graduate Engineer Trainee",
+          "company": "Emerson",
+          "location": "Pune, Maharashtra",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5828765136?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7955998611111111,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 94,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - graduate engineer, graduate engineer trainee, early level signal found\ntitle: graduate engineer, engineer\nrole: software, graduate engineer, engineer\nopportunity: posted 19h ago, onsite india, early career match, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "Google",
+      "key": "google",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 130,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 2,
+      "strongJobs": 2,
+      "freshStrongJobs": 2,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5821225999",
+          "title": "Software Engineer, Cloud",
+          "company": "Google",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5821225999?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-07-30",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 6d ago",
+          "postedAgeDays": 6.795647523148148,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - early level, 2+ years signal found\ntitle: software engineer, engineer\nstack: software engineer, back end, java, python\nrole: software, software engineer, engineer\nopportunity: posted 6d ago, onsite india, early career match, 0 4 fit"
+        },
+        {
+          "id": "adzuna-verified-in-5829194730",
+          "title": "Senior Software Engineer, Fabric Networking",
+          "company": "Google",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829194730?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956490625,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "Microsoft",
+      "key": "microsoft",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 130,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 2,
+      "strongJobs": 2,
+      "freshStrongJobs": 2,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829206207",
+          "title": "Software Engineer II",
+          "company": "Microsoft",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829206207?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956385416666666,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 96,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, 0 4 fit"
+        },
+        {
+          "id": "adzuna-verified-in-5829200256",
+          "title": "Principal Software Engineer",
+          "company": "Microsoft",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829200256?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956400578703704,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "TransUnion",
+      "key": "transunion",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 130,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 2,
+      "strongJobs": 2,
+      "freshStrongJobs": 2,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Backend Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829210648",
+          "title": "Sr Developer, C# .NET & APIs",
+          "company": "TransUnion",
+          "location": "Pune, Maharashtra",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829210648?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.795712962962963,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Backend Engineer",
+          "score": 80,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\nstack: backend\nrole: backend\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        },
+        {
+          "id": "adzuna-verified-in-5829188042",
+          "title": "Lead Developer, C# .NET & APIs",
+          "company": "TransUnion",
+          "location": "Pune, Maharashtra",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829188042?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7957143287037037,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Backend Engineer",
+          "score": 80,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\nstack: backend\nrole: backend\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "Ecolab",
+      "key": "ecolab",
+      "decision": "audit_existing_official_source",
+      "priorityScore": 95,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": {
+        "name": "Ecolab",
+        "atsType": "workday",
+        "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+        "careersUrl": "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External",
+        "registryStatus": "keep_watch",
+        "approved": true
+      },
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829183729",
+          "title": "Associate Software Engineer",
+          "company": "Ecolab",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829183729?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956028125,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - associate software engineer, early level signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 19h ago, onsite india, early career match, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "Netomi",
+      "key": "netomi",
+      "decision": "audit_existing_official_source",
+      "priorityScore": 95,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Full Stack Engineer"
+      ],
+      "knownRadar": {
+        "name": "Netomi",
+        "atsType": "lever",
+        "atsSlug": "netomi",
+        "careersUrl": "https://www.netomi.com/careers",
+        "registryStatus": "keep_watch",
+        "approved": true
+      },
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5824135172",
+          "title": "SDE I (FullStack)",
+          "company": "Netomi",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5824135172?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-01",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 4d ago",
+          "postedAgeDays": 4.7955968981481485,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Full Stack Engineer",
+          "score": 94,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - sde i, early level signal found\ntitle: fullstack\nstack: fullstack\nrole: fullstack\nopportunity: posted 4d ago, onsite india, early career match, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "Airbus",
+      "key": "airbus",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Full Stack Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829184506",
+          "title": "Developer - Full Stack",
+          "company": "Airbus",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829184506?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7957035069444444,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Full Stack Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: full stack\nstack: full stack\nrole: fullstack, full stack\nopportunity: posted 19h ago, onsite india, open level"
+        }
+      ]
+    },
+    {
+      "company": "Amadeus",
+      "key": "amadeus",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829194009",
+          "title": "Software Development Engineer 2",
+          "company": "Amadeus",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829194009?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956510648148148,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 92,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\ntitle: software development engineer, engineer\nstack: full stack, python\nrole: software, software development engineer, engineer\nopportunity: posted 19h ago, onsite india, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "Amgen",
+      "key": "amgen",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829206909",
+          "title": "Specialist Software Engineer",
+          "company": "Amgen",
+          "location": "Hyderabad, Telangana",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829206909?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956370023148148,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer, engineer\nstack: software engineer, react, full stack, python, fastapi\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, open level"
+        }
+      ]
+    },
+    {
+      "company": "Ares Operations",
+      "key": "aresoperations",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Full Stack Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829199202",
+          "title": "Full Stack Developer (Analyst), Legal & Compliance Technology",
+          "company": "Ares Operations",
+          "location": "Mumbai, Maharashtra",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829199202?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956692824074074,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Full Stack Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: full stack\nstack: full stack\nrole: fullstack, full stack\nopportunity: posted 19h ago, onsite india, open level"
+        }
+      ]
+    },
+    {
+      "company": "AVEVA",
+      "key": "aveva",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829200624",
+          "title": "R&D Member of Technical Staff - II, Technical Writing",
+          "company": "AVEVA",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829200624?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956414583333333,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_hybrid_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 96,
+          "rejection": "",
+          "why": "location: Hybrid India - Hybrid India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - member of technical staff, early level signal found\ntitle: member of technical staff\nrole: software, member of technical staff\nopportunity: posted 19h ago, hybrid india, early career match, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "Barclays",
+      "key": "barclays",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Full Stack Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829187375",
+          "title": "Full Stack Engineer",
+          "company": "Barclays",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829187375?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7957019212962964,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Full Stack Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: full stack, full stack engineer\nstack: full stack\nrole: fullstack, full stack engineer, full stack\nopportunity: posted 19h ago, onsite india, open level"
+        }
+      ]
+    },
+    {
+      "company": "BNY Mellon",
+      "key": "bnymellon",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Full Stack Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829188965",
+          "title": "Senior Specialist, Full-Stack Engineer",
+          "company": "BNY Mellon",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829188965?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7957005902777778,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Full Stack Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: full stack, full stack engineer\nstack: full stack\nrole: fullstack, full stack engineer, full stack\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "bswift India",
+      "key": "bswiftindia",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829190674",
+          "title": "Software Engineer",
+          "company": "bswift India",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829190674?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956800694444445,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, open level"
+        }
+      ]
+    },
+    {
+      "company": "CGI",
+      "key": "cgi",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829194039",
+          "title": "Senior Software Engineer- Java FS",
+          "company": "CGI",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829194039?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956773842592592,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, java, engineer\nstack: software engineer, java\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "Convatec",
+      "key": "convatec",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Full Stack Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829191556",
+          "title": "Full Stack Data Engineer",
+          "company": "Convatec",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829191556?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956973958333333,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Full Stack Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: full stack\nstack: full stack\nrole: fullstack, full stack\nopportunity: posted 19h ago, onsite india, open level"
+        }
+      ]
+    },
+    {
+      "company": "Cornerstone OnDemand",
+      "key": "cornerstoneondemand",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "AI / ML Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829188288",
+          "title": "Senior Al Engineer - India",
+          "company": "Cornerstone OnDemand",
+          "location": "Hyderabad, Telangana",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829188288?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7957188078703704,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_hybrid_verified",
+          "workMode": "other",
+          "role": "AI / ML Engineer",
+          "score": 86,
+          "rejection": "",
+          "why": "location: Hybrid India - Hybrid India location confirmed\nexperience: Experience Verified - Fits selected experience\nstack: ai engineer, rag\nrole: ai\nopportunity: posted 19h ago, hybrid india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "Deutsche Bank",
+      "key": "deutschebank",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Full Stack Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829184125",
+          "title": "Full Stack Engineer, AVP",
+          "company": "Deutsche Bank",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829184125?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7957082291666667,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Full Stack Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: full stack, full stack engineer\nstack: full stack\nrole: fullstack, full stack engineer, full stack\nopportunity: posted 19h ago, onsite india, open level"
+        }
+      ]
+    },
+    {
+      "company": "Fivetran",
+      "key": "fivetran",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829206921",
+          "title": "Staff Software Engineer",
+          "company": "Fivetran",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829206921?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956622453703703,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "Fractal",
+      "key": "fractal",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Full Stack Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829200975",
+          "title": "Senior Full stack Engineer",
+          "company": "Fractal",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829200975?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956649537037036,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Full Stack Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: full stack, full stack engineer\nstack: full stack\nrole: fullstack, full stack engineer, full stack\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "Hexaware",
+      "key": "hexaware",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Full Stack Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829190939",
+          "title": "Microsoft Full Stack Engineer - Professional",
+          "company": "Hexaware",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829190939?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956989699074074,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Full Stack Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: full stack, full stack engineer\nstack: full stack\nrole: fullstack, full stack engineer, full stack, api\nopportunity: posted 19h ago, onsite india, open level"
+        }
+      ]
+    },
+    {
+      "company": "Johnson Controls",
+      "key": "johnsoncontrols",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829178482",
+          "title": "DevOps Software Engineer I",
+          "company": "Johnson Controls",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829178482?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956077199074074,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 19h ago, onsite india, early career match, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "Kotak Mahindra Bank",
+      "key": "kotakmahindrabank",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829178863",
+          "title": "Software Engineering I-SUPPORT SERVICES-AI & Platforms - In House Engineering",
+          "company": "Kotak Mahindra Bank",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829178863?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956582638888889,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 98,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - 1-3 years, early level signal found\nstack: sde 1\nrole: software, software development engineer, sde, sde 1, engineer\nopportunity: posted 19h ago, onsite india, early career match, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "MetLife",
+      "key": "metlife",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5828030678",
+          "title": "Associate Software Engineer II",
+          "company": "MetLife",
+          "location": "Hyderabad, Telangana",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5828030678?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-04",
+          "freshness": "fresh",
+          "freshnessLabel": "Posted 1d ago",
+          "postedAgeDays": 1.7956058564814814,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 100,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly 0-4 YOE role\nearly_career: Early Career Match - associate software engineer signal found\ntitle: software engineer, associate software engineer, engineer\nstack: software engineer, back end, front end, associate software engineer\nrole: software, software engineer, associate software engineer, engineer\nopportunity: posted 1d ago, onsite india, early career match, 0 4 fit"
+        }
+      ]
+    },
+    {
+      "company": "Michelin",
+      "key": "michelin",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Full Stack Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829195926",
+          "title": "Full Stack Application Developer",
+          "company": "Michelin",
+          "location": "Pune, Maharashtra",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829195926?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956944444444445,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Full Stack Engineer",
+          "score": 92,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: full stack\nstack: full stack, typescript\nrole: fullstack, full stack, front end, back end\nopportunity: posted 19h ago, onsite india, open level"
+        }
+      ]
+    },
+    {
+      "company": "Microchip",
+      "key": "microchip",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829195547",
+          "title": "Senior Software Engineer II",
+          "company": "Microchip",
+          "location": "Chennai, Tamil Nadu",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829195547?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956726851851852,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nstack: software engineer\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "MiQ",
+      "key": "miq",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829193207",
+          "title": "Senior Software Engineer",
+          "company": "MiQ",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829193207?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7956787268518518,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 92,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, engineer\nstack: software engineer, java\nrole: software, software engineer, engineer\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "Motorola Solutions",
+      "key": "motorolasolutions",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Software Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5822433654",
+          "title": "Senior Software Engineer(Angular, Java, Spring boot)",
+          "company": "Motorola Solutions",
+          "location": "Bangalore, Karnataka",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5822433654?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-07-31",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 5d ago",
+          "postedAgeDays": 5.79568892361111,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Software Engineer",
+          "score": 89,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: software engineer, java, springboot, engineer\nstack: software engineer, java, springboot\nrole: software, software engineer, engineer\nopportunity: posted 5d ago, onsite india, 4+ fit"
+        }
+      ]
+    },
+    {
+      "company": "Newfold Digital",
+      "key": "newfolddigital",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Backend Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5825754984",
+          "title": "Java Backend Software Engineer",
+          "company": "Newfold Digital",
+          "location": "Mumbai, Maharashtra",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5825754984?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-02",
+          "freshness": "recent",
+          "freshnessLabel": "Posted 3d ago",
+          "postedAgeDays": 3.795687372685185,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Backend Engineer",
+          "score": 89,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\ntitle: backend, java, software engineer\nstack: backend, java, microservices\nrole: backend, microservices, software engineer\nopportunity: posted 3d ago, onsite india, open level"
+        }
+      ]
+    },
+    {
+      "company": "NewVison",
+      "key": "newvison",
+      "decision": "watch_verified_platform_company",
+      "priorityScore": 65,
+      "sources": [
+        "AdzunaVerifiedIndia"
+      ],
+      "totalJobs": 1,
+      "strongJobs": 1,
+      "freshStrongJobs": 1,
+      "remoteFreshStrongJobs": 0,
+      "roles": [
+        "Full Stack Engineer"
+      ],
+      "knownRadar": null,
+      "sampleJobs": [
+        {
+          "id": "adzuna-verified-in-5829181752",
+          "title": "Senior Full-Stack Engineer",
+          "company": "NewVison",
+          "location": "India",
+          "source": "AdzunaVerifiedIndia",
+          "url": "https://www.adzuna.in/details/5829181752?utm_medium=api&utm_source=ecc2f1f3",
+          "posted": "2026-08-05",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 19h ago",
+          "postedAgeDays": 0.7957098148148148,
+          "firstSeenAgeHours": null,
+          "locationStatus": "india_onsite_verified",
+          "workMode": "other",
+          "role": "Full Stack Engineer",
+          "score": 88,
+          "rejection": "",
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Fits selected experience\ntitle: full stack, full stack engineer\nstack: full stack\nrole: fullstack, full stack engineer, full stack\nopportunity: posted 19h ago, onsite india, 4+ fit"
+        }
+      ]
+    }
+  ]
+}

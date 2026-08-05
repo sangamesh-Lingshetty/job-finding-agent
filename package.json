@@ -20,6 +20,7 @@
     "radar:source-priority": "node scripts/build-radar-source-priority.js",
     "radar:cache-quality": "node scripts/build-radar-cache-quality-report.js",
     "radar:web-candidates": "node scripts/build-verified-web-radar-candidates.js",
+    "radar:platform-inbox": "node scripts/build-verified-platform-company-inbox.js",
     "radar:scorecard": "node scripts/audit-product-radar-performance.js",
     "quality:daily": "node scripts/build-daily-quality-gate-report.js",
     "production:scoreboard": "node scripts/build-role-first-production-scoreboard.js",

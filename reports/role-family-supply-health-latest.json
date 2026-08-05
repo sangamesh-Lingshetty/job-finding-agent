@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T18:52:02.429Z",
+  "generatedAt": "2026-08-05T18:42:01.836Z",
   "inputs": {
     "roleRelease": "D:\\job hunting agent\\reports\\role-release-readiness-latest.json",
     "dailyQuality": "D:\\job hunting agent\\reports\\daily-quality-gate-latest.json",
@@ -7,20 +7,20 @@
     "freshResolver": "D:\\job hunting agent\\reports\\fresh-direct-ats-resolver-latest.json"
   },
   "summary": {
-    "approvedFetchableCompanies": 75,
-    "directJobsScanned": 2085,
-    "indiaFreshnessPassed": 248,
-    "zeroToFourPassed": 31,
-    "previewJobs": 10,
+    "approvedFetchableCompanies": 76,
+    "directJobsScanned": 2116,
+    "indiaFreshnessPassed": 236,
+    "zeroToFourPassed": 26,
+    "previewJobs": 6,
     "deliveryJobs": 5,
-    "deliveryRemote": 5,
-    "directAtsTargetJobs": 7,
+    "deliveryRemote": 3,
+    "directAtsTargetJobs": 5,
     "directAtsRemote": 2,
-    "directAtsHybrid": 1,
-    "directAtsOnsite": 4,
+    "directAtsHybrid": 0,
+    "directAtsOnsite": 3,
     "directAtsNewArrivals": 0,
-    "strongRemoteDirectFamilies": 0,
-    "remoteSupplyWorkRoleFamilies": 10
+    "strongRemoteDirectFamilies": 3,
+    "remoteSupplyWorkRoleFamilies": 7
   },
   "roles": [
     {
@@ -33,8 +33,8 @@
         "preview": 10,
         "daily": 8,
         "firstRun": 5,
-        "remote": 1,
-        "hybrid": 2,
+        "remote": 2,
+        "hybrid": 1,
         "onsite": 5,
         "direct": 8,
         "verified": 0,
@@ -48,8 +48,8 @@
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
           "posted": "2026-07-30",
-          "ageDays": 5.783823136574075,
-          "freshnessLabel": "Posted 5d ago",
+          "ageDays": 6.777069907407408,
+          "freshnessLabel": "Posted 6d ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
           "score": 100,
@@ -61,9 +61,9 @@
       "senior": {
         "preview": 10,
         "daily": 10,
-        "remote": 3,
+        "remote": 5,
         "hybrid": 4,
-        "onsite": 3,
+        "onsite": 1,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -71,45 +71,43 @@
     },
     {
       "role": "Backend Engineer",
-      "decision": "usable_but_supply_work_needed",
-      "blockers": [
-        "remote_supply_thin"
-      ],
+      "decision": "healthy_for_public_preview",
+      "blockers": [],
       "junior": {
         "preview": 10,
-        "daily": 9,
+        "daily": 10,
         "firstRun": 5,
-        "remote": 1,
-        "hybrid": 2,
+        "remote": 3,
+        "hybrid": 1,
         "onsite": 6,
-        "direct": 9,
+        "direct": 10,
         "verified": 0,
-        "fresh7": 9,
-        "older8to14": 1,
+        "fresh7": 10,
+        "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "SDE I (FullStack)",
-          "company": "Netomi",
-          "location": "Remote - India",
+          "title": "Software Engineer (Go - Internship)",
+          "company": "Matrice AI",
+          "location": "India (Remote)",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-07-30",
-          "ageDays": 5.784002291666667,
-          "freshnessLabel": "Posted 5d ago",
+          "posted": "2026-08-05",
+          "ageDays": 0.777227037037037,
+          "freshnessLabel": "Posted 18h ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
-          "score": 98,
-          "applyWindowScore": 92,
+          "score": 100,
+          "applyWindowScore": 100,
           "roleMatch": "adjacent",
-          "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7"
+          "url": "https://matrice.ai/careers#software-engineer-go-internship"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
-        "remote": 3,
+        "remote": 5,
         "hybrid": 4,
-        "onsite": 3,
+        "onsite": 1,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -117,45 +115,43 @@
     },
     {
       "role": "Full Stack Engineer",
-      "decision": "usable_but_supply_work_needed",
-      "blockers": [
-        "remote_supply_thin"
-      ],
+      "decision": "healthy_for_public_preview",
+      "blockers": [],
       "junior": {
         "preview": 10,
-        "daily": 9,
+        "daily": 10,
         "firstRun": 5,
-        "remote": 1,
-        "hybrid": 2,
+        "remote": 3,
+        "hybrid": 1,
         "onsite": 6,
-        "direct": 9,
+        "direct": 10,
         "verified": 0,
-        "fresh7": 9,
-        "older8to14": 1,
+        "fresh7": 10,
+        "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "SDE I (FullStack)",
-          "company": "Netomi",
-          "location": "Remote - India",
+          "title": "Software Engineer (Go - Internship)",
+          "company": "Matrice AI",
+          "location": "India (Remote)",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-07-30",
-          "ageDays": 5.7841050925925925,
-          "freshnessLabel": "Posted 5d ago",
+          "posted": "2026-08-05",
+          "ageDays": 0.777354212962963,
+          "freshnessLabel": "Posted 18h ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
-          "score": 100,
-          "applyWindowScore": 92,
-          "roleMatch": "exact",
-          "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7"
+          "score": 96,
+          "applyWindowScore": 100,
+          "roleMatch": "adjacent",
+          "url": "https://matrice.ai/careers#software-engineer-go-internship"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
-        "remote": 3,
-        "hybrid": 4,
-        "onsite": 3,
+        "remote": 5,
+        "hybrid": 3,
+        "onsite": 2,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -163,45 +159,43 @@
     },
     {
       "role": "Frontend Engineer",
-      "decision": "usable_but_supply_work_needed",
-      "blockers": [
-        "remote_supply_thin"
-      ],
+      "decision": "healthy_for_public_preview",
+      "blockers": [],
       "junior": {
         "preview": 10,
-        "daily": 9,
+        "daily": 10,
         "firstRun": 5,
-        "remote": 1,
-        "hybrid": 2,
+        "remote": 3,
+        "hybrid": 1,
         "onsite": 6,
-        "direct": 9,
+        "direct": 10,
         "verified": 0,
-        "fresh7": 9,
-        "older8to14": 1,
+        "fresh7": 10,
+        "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "SDE I (FullStack)",
-          "company": "Netomi",
-          "location": "Remote - India",
+          "title": "Software Engineer (Go - Internship)",
+          "company": "Matrice AI",
+          "location": "India (Remote)",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-07-30",
-          "ageDays": 5.784170277777778,
-          "freshnessLabel": "Posted 5d ago",
+          "posted": "2026-08-05",
+          "ageDays": 0.7774396064814816,
+          "freshnessLabel": "Posted 18h ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
-          "score": 100,
-          "applyWindowScore": 92,
+          "score": 92,
+          "applyWindowScore": 100,
           "roleMatch": "adjacent",
-          "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7"
+          "url": "https://matrice.ai/careers#software-engineer-go-internship"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
-        "remote": 3,
-        "hybrid": 4,
-        "onsite": 3,
+        "remote": 5,
+        "hybrid": 3,
+        "onsite": 2,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -215,31 +209,31 @@
       ],
       "junior": {
         "preview": 10,
-        "daily": 10,
+        "daily": 9,
         "firstRun": 5,
         "remote": 1,
-        "hybrid": 2,
+        "hybrid": 1,
         "onsite": 7,
-        "direct": 10,
+        "direct": 9,
         "verified": 0,
-        "fresh7": 10,
-        "older8to14": 0,
+        "fresh7": 9,
+        "older8to14": 1,
         "sample": {
           "lane": "Good Backup",
-          "title": "DevOps Engineer",
-          "company": "Outmarket AI",
-          "location": "Remote India, Remote",
+          "title": "Software Engineer (Go - Internship)",
+          "company": "Matrice AI",
+          "location": "India (Remote)",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-07-29",
-          "ageDays": 6.784298506944444,
-          "freshnessLabel": "Posted 6d ago",
+          "posted": "2026-08-05",
+          "ageDays": 0.7775862731481481,
+          "freshnessLabel": "Posted 18h ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
-          "score": 92,
-          "applyWindowScore": 87,
-          "roleMatch": "exact",
-          "url": "https://jobs.ashbyhq.com/outmarket/d9eab5ed-5911-4c3a-abcf-1a224fdb703d"
+          "score": 88,
+          "applyWindowScore": 100,
+          "roleMatch": "adjacent",
+          "url": "https://matrice.ai/careers#software-engineer-go-internship"
         }
       },
       "senior": {
@@ -263,36 +257,36 @@
         "preview": 10,
         "daily": 9,
         "firstRun": 5,
-        "remote": 0,
-        "hybrid": 2,
+        "remote": 1,
+        "hybrid": 1,
         "onsite": 7,
         "direct": 9,
         "verified": 0,
         "fresh7": 9,
         "older8to14": 1,
         "sample": {
-          "lane": "Good Backup",
-          "title": "Software Engineer II",
-          "company": "American Express",
-          "location": "Bengaluru, KA, India, Hybrid",
+          "lane": "Apply Today",
+          "title": "ML Engineer (CV/LLM - All Levels)",
+          "company": "Matrice AI",
+          "location": "India (Remote)",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-08-03",
-          "ageDays": 1.7842073032407406,
-          "freshnessLabel": "Posted 1d ago",
-          "locationStatus": "india_hybrid_verified",
-          "workMode": "hybrid",
-          "score": 94,
-          "applyWindowScore": 94,
-          "roleMatch": "adjacent",
-          "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26010279"
+          "posted": "2026-08-05",
+          "ageDays": 0.7774912037037037,
+          "freshnessLabel": "Posted 18h ago",
+          "locationStatus": "india_remote_verified",
+          "workMode": "remote",
+          "score": 100,
+          "applyWindowScore": 100,
+          "roleMatch": "exact",
+          "url": "https://matrice.ai/careers#ml-engineer-cv-llm-all-levels"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
-        "remote": 2,
-        "hybrid": 4,
+        "remote": 3,
+        "hybrid": 3,
         "onsite": 4,
         "direct": 10,
         "verified": 0,
@@ -309,8 +303,8 @@
         "preview": 10,
         "daily": 9,
         "firstRun": 5,
-        "remote": 0,
-        "hybrid": 2,
+        "remote": 1,
+        "hybrid": 1,
         "onsite": 7,
         "direct": 9,
         "verified": 0,
@@ -318,27 +312,27 @@
         "older8to14": 1,
         "sample": {
           "lane": "Good Backup",
-          "title": "Software Engineer II",
-          "company": "American Express",
-          "location": "Bengaluru, KA, India, Hybrid",
+          "title": "Software Engineer (Go - Internship)",
+          "company": "Matrice AI",
+          "location": "India (Remote)",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-08-03",
-          "ageDays": 1.7842455324074074,
-          "freshnessLabel": "Posted 1d ago",
-          "locationStatus": "india_hybrid_verified",
-          "workMode": "hybrid",
-          "score": 90,
-          "applyWindowScore": 94,
+          "posted": "2026-08-05",
+          "ageDays": 0.7775329861111112,
+          "freshnessLabel": "Posted 18h ago",
+          "locationStatus": "india_remote_verified",
+          "workMode": "remote",
+          "score": 92,
+          "applyWindowScore": 100,
           "roleMatch": "adjacent",
-          "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26010279"
+          "url": "https://matrice.ai/careers#software-engineer-go-internship"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
-        "remote": 2,
-        "hybrid": 4,
+        "remote": 3,
+        "hybrid": 3,
         "onsite": 4,
         "direct": 10,
         "verified": 0,
@@ -353,38 +347,38 @@
       ],
       "junior": {
         "preview": 10,
-        "daily": 9,
+        "daily": 10,
         "firstRun": 5,
-        "remote": 0,
-        "hybrid": 2,
-        "onsite": 7,
-        "direct": 9,
+        "remote": 1,
+        "hybrid": 1,
+        "onsite": 8,
+        "direct": 10,
         "verified": 0,
-        "fresh7": 9,
-        "older8to14": 1,
+        "fresh7": 10,
+        "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "Software Engineer II",
-          "company": "American Express",
-          "location": "Bengaluru, KA, India, Hybrid",
+          "title": "Software Engineer (Go - Internship)",
+          "company": "Matrice AI",
+          "location": "India (Remote)",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-08-03",
-          "ageDays": 1.784745462962963,
-          "freshnessLabel": "Posted 1d ago",
-          "locationStatus": "india_hybrid_verified",
-          "workMode": "hybrid",
-          "score": 90,
-          "applyWindowScore": 94,
+          "posted": "2026-08-05",
+          "ageDays": 0.7777683912037037,
+          "freshnessLabel": "Posted 18h ago",
+          "locationStatus": "india_remote_verified",
+          "workMode": "remote",
+          "score": 92,
+          "applyWindowScore": 100,
           "roleMatch": "adjacent",
-          "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26010279"
+          "url": "https://matrice.ai/careers#software-engineer-go-internship"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
-        "remote": 3,
-        "hybrid": 4,
+        "remote": 4,
+        "hybrid": 3,
         "onsite": 3,
         "direct": 10,
         "verified": 0,
@@ -401,36 +395,36 @@
         "preview": 10,
         "daily": 10,
         "firstRun": 5,
-        "remote": 0,
-        "hybrid": 3,
-        "onsite": 7,
+        "remote": 1,
+        "hybrid": 1,
+        "onsite": 8,
         "direct": 10,
         "verified": 0,
         "fresh7": 10,
         "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "Software Engineer II",
-          "company": "American Express",
-          "location": "Bengaluru, KA, India, Hybrid",
+          "title": "Software Engineer (Go - Internship)",
+          "company": "Matrice AI",
+          "location": "India (Remote)",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-08-03",
-          "ageDays": 1.784806863425926,
-          "freshnessLabel": "Posted 1d ago",
-          "locationStatus": "india_hybrid_verified",
-          "workMode": "hybrid",
-          "score": 86,
-          "applyWindowScore": 94,
+          "posted": "2026-08-05",
+          "ageDays": 0.7778519212962963,
+          "freshnessLabel": "Posted 18h ago",
+          "locationStatus": "india_remote_verified",
+          "workMode": "remote",
+          "score": 88,
+          "applyWindowScore": 100,
           "roleMatch": "adjacent",
-          "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/26010279"
+          "url": "https://matrice.ai/careers#software-engineer-go-internship"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
-        "remote": 2,
-        "hybrid": 4,
+        "remote": 4,
+        "hybrid": 2,
         "onsite": 4,
         "direct": 10,
         "verified": 0,
@@ -445,31 +439,31 @@
       ],
       "junior": {
         "preview": 10,
-        "daily": 10,
+        "daily": 9,
         "firstRun": 5,
         "remote": 1,
-        "hybrid": 2,
+        "hybrid": 1,
         "onsite": 7,
-        "direct": 10,
+        "direct": 9,
         "verified": 0,
-        "fresh7": 10,
-        "older8to14": 0,
+        "fresh7": 9,
+        "older8to14": 1,
         "sample": {
           "lane": "Good Backup",
-          "title": "DevOps Engineer",
-          "company": "Outmarket AI",
-          "location": "Remote India, Remote",
+          "title": "Software Engineer (Go - Internship)",
+          "company": "Matrice AI",
+          "location": "India (Remote)",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-07-29",
-          "ageDays": 6.78478037037037,
-          "freshnessLabel": "Posted 6d ago",
+          "posted": "2026-08-05",
+          "ageDays": 0.7778174189814814,
+          "freshnessLabel": "Posted 18h ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
-          "score": 84,
-          "applyWindowScore": 87,
+          "score": 92,
+          "applyWindowScore": 100,
           "roleMatch": "adjacent",
-          "url": "https://jobs.ashbyhq.com/outmarket/d9eab5ed-5911-4c3a-abcf-1a224fdb703d"
+          "url": "https://matrice.ai/careers#software-engineer-go-internship"
         }
       },
       "senior": {
@@ -492,42 +486,9 @@
         "remote_supply_thin"
       ],
       "juniorDaily": 8,
-      "juniorRemote": 1,
+      "juniorRemote": 2,
       "juniorDirect": 8,
       "juniorFresh7": 8
-    },
-    {
-      "role": "Backend Engineer",
-      "decision": "usable_but_supply_work_needed",
-      "blockers": [
-        "remote_supply_thin"
-      ],
-      "juniorDaily": 9,
-      "juniorRemote": 1,
-      "juniorDirect": 9,
-      "juniorFresh7": 9
-    },
-    {
-      "role": "Full Stack Engineer",
-      "decision": "usable_but_supply_work_needed",
-      "blockers": [
-        "remote_supply_thin"
-      ],
-      "juniorDaily": 9,
-      "juniorRemote": 1,
-      "juniorDirect": 9,
-      "juniorFresh7": 9
-    },
-    {
-      "role": "Frontend Engineer",
-      "decision": "usable_but_supply_work_needed",
-      "blockers": [
-        "remote_supply_thin"
-      ],
-      "juniorDaily": 9,
-      "juniorRemote": 1,
-      "juniorDirect": 9,
-      "juniorFresh7": 9
     },
     {
       "role": "DevOps / SRE",
@@ -535,10 +496,10 @@
       "blockers": [
         "remote_supply_thin"
       ],
-      "juniorDaily": 10,
+      "juniorDaily": 9,
       "juniorRemote": 1,
-      "juniorDirect": 10,
-      "juniorFresh7": 10
+      "juniorDirect": 9,
+      "juniorFresh7": 9
     },
     {
       "role": "AI / ML Engineer",
@@ -547,7 +508,7 @@
         "remote_supply_thin"
       ],
       "juniorDaily": 9,
-      "juniorRemote": 0,
+      "juniorRemote": 1,
       "juniorDirect": 9,
       "juniorFresh7": 9
     },
@@ -558,7 +519,7 @@
         "remote_supply_thin"
       ],
       "juniorDaily": 9,
-      "juniorRemote": 0,
+      "juniorRemote": 1,
       "juniorDirect": 9,
       "juniorFresh7": 9
     },
@@ -568,10 +529,10 @@
       "blockers": [
         "remote_supply_thin"
       ],
-      "juniorDaily": 9,
-      "juniorRemote": 0,
-      "juniorDirect": 9,
-      "juniorFresh7": 9
+      "juniorDaily": 10,
+      "juniorRemote": 1,
+      "juniorDirect": 10,
+      "juniorFresh7": 10
     },
     {
       "role": "Mobile Developer",
@@ -580,7 +541,7 @@
         "remote_supply_thin"
       ],
       "juniorDaily": 10,
-      "juniorRemote": 0,
+      "juniorRemote": 1,
       "juniorDirect": 10,
       "juniorFresh7": 10
     },
@@ -590,95 +551,95 @@
       "blockers": [
         "remote_supply_thin"
       ],
-      "juniorDaily": 10,
+      "juniorDaily": 9,
       "juniorRemote": 1,
-      "juniorDirect": 10,
-      "juniorFresh7": 10
+      "juniorDirect": 9,
+      "juniorFresh7": 9
     }
   ],
   "topDirectSuppliers": [
     {
       "company": "Nike",
       "atsType": "workday",
-      "directJobs": 53,
-      "indiaFreshnessPassed": 21,
-      "profilePassed": 4
+      "directJobs": 60,
+      "indiaFreshnessPassed": 16,
+      "profilePassed": 3
     },
     {
       "company": "Finastra Technology",
       "atsType": "workday",
-      "directJobs": 53,
+      "directJobs": 51,
       "indiaFreshnessPassed": 12,
+      "profilePassed": 3
+    },
+    {
+      "company": "Netomi",
+      "atsType": "lever",
+      "directJobs": 28,
+      "indiaFreshnessPassed": 4,
       "profilePassed": 3
     },
     {
       "company": "Attentive.ai",
       "atsType": "keka",
       "directJobs": 19,
-      "indiaFreshnessPassed": 6,
-      "profilePassed": 3
+      "indiaFreshnessPassed": 5,
+      "profilePassed": 2
+    },
+    {
+      "company": "Matrice AI",
+      "atsType": "official_jsonld",
+      "directJobs": 4,
+      "indiaFreshnessPassed": 4,
+      "profilePassed": 2
     },
     {
       "company": "CrowdStrike",
       "atsType": "workday",
-      "directJobs": 83,
+      "directJobs": 80,
       "indiaFreshnessPassed": 14,
-      "profilePassed": 2
-    },
-    {
-      "company": "Maersk",
-      "atsType": "workday",
-      "directJobs": 39,
-      "indiaFreshnessPassed": 7,
-      "profilePassed": 2
-    },
-    {
-      "company": "Ecolab",
-      "atsType": "workday",
-      "directJobs": 73,
-      "indiaFreshnessPassed": 6,
-      "profilePassed": 2
-    },
-    {
-      "company": "Netomi",
-      "atsType": "lever",
-      "directJobs": 28,
-      "indiaFreshnessPassed": 3,
-      "profilePassed": 2
-    },
-    {
-      "company": "NielsenIQ",
-      "atsType": "smartrecruiters",
-      "directJobs": 92,
-      "indiaFreshnessPassed": 18,
       "profilePassed": 1
     },
     {
       "company": "Signzy",
       "atsType": "keka",
       "directJobs": 33,
-      "indiaFreshnessPassed": 13,
-      "profilePassed": 1
-    },
-    {
-      "company": "JPMorgan Chase",
-      "atsType": "oracle_cloud",
-      "directJobs": 99,
-      "indiaFreshnessPassed": 12,
+      "indiaFreshnessPassed": 14,
       "profilePassed": 1
     },
     {
       "company": "UiPath",
       "atsType": "ashby",
-      "directJobs": 92,
-      "indiaFreshnessPassed": 9,
+      "directJobs": 102,
+      "indiaFreshnessPassed": 8,
       "profilePassed": 1
     },
     {
       "company": "Vertiv Group",
       "atsType": "oracle_cloud",
-      "directJobs": 65,
+      "directJobs": 61,
       "indiaFreshnessPassed": 7,
+      "profilePassed": 1
+    },
+    {
+      "company": "Sarvam AI",
+      "atsType": "ashby",
+      "directJobs": 58,
+      "indiaFreshnessPassed": 4,
+      "profilePassed": 1
+    },
+    {
+      "company": "Maersk",
+      "atsType": "workday",
+      "directJobs": 42,
+      "indiaFreshnessPassed": 3,
+      "profilePassed": 1
+    },
+    {
+      "company": "Almabase",
+      "atsType": "ashby",
+      "directJobs": 5,
+      "indiaFreshnessPassed": 2,
       "profilePassed": 1
     }
   ],

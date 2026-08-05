@@ -11,6 +11,7 @@ const OUTPUT_JSON =
 const OUTPUT_MD =
   process.env.FRESH_DIRECT_ATS_RESOLVER_MD ||
   path.join(REPORTS_DIR, "fresh-direct-ats-resolver-latest.md");
+const OFFICIAL_CONVERSION_LIMIT = readNumberEnv("FRESH_DIRECT_OFFICIAL_CONVERSION_LIMIT", 5);
 
 function readNumberEnv(name, fallback) {
   const parsed = Number(process.env[name]);
@@ -41,12 +42,24 @@ function buildStages() {
         VERIFIED_GROWTH_BOARD_RETRIES: process.env.VERIFIED_GROWTH_BOARD_RETRIES || "1",
       },
     }),
+    stage("verified_platform_company_inbox", ["scripts/build-verified-platform-company-inbox.js"], {
+      timeoutMs: readNumberEnv("FRESH_DIRECT_PLATFORM_INBOX_TIMEOUT_MS", 4 * 60 * 1000),
+      required: false,
+      env: {
+        REMOTIVE_VERIFIED_QUERY_LIMIT: process.env.REMOTIVE_VERIFIED_QUERY_LIMIT || "5",
+        JOBICY_VERIFIED_QUERY_LIMIT: process.env.JOBICY_VERIFIED_QUERY_LIMIT || "5",
+        ADZUNA_VERIFIED_QUERY_LIMIT: process.env.ADZUNA_VERIFIED_QUERY_LIMIT || "8",
+        HIMALAYAS_VERIFIED_QUERY_LIMIT: process.env.HIMALAYAS_VERIFIED_QUERY_LIMIT || "3",
+        HIMALAYAS_VERIFIED_PAGE_LIMIT: process.env.HIMALAYAS_VERIFIED_PAGE_LIMIT || "2",
+        VERIFIED_GROWTH_BOARD_RETRIES: process.env.VERIFIED_GROWTH_BOARD_RETRIES || "1",
+      },
+    }),
     stage("visible_winner_official_backtrace", ["scripts/run-visible-winner-official-backtrace.js"], {
       timeoutMs: readNumberEnv("FRESH_DIRECT_BACKTRACE_TIMEOUT_MS", 10 * 60 * 1000),
       required: process.env.FRESH_DIRECT_REQUIRE_BACKTRACE === "1",
       env: {
         VISIBLE_WINNER_ROLE_FIRST_LIMIT:
-          process.env.VISIBLE_WINNER_ROLE_FIRST_LIMIT || "30",
+          process.env.VISIBLE_WINNER_ROLE_FIRST_LIMIT || String(OFFICIAL_CONVERSION_LIMIT),
       },
     }),
     stage("gold_source_resolver", ["scripts/build-gold-source-resolver-report.js"], {
@@ -130,6 +143,9 @@ function readJson(filePath, fallback = {}) {
 
 function buildSummary(stages) {
   const verifiedLeads = readJson(path.join(REPORTS_DIR, "verified-web-promotion-leads.json"));
+  const platformInbox = readJson(
+    path.join(REPORTS_DIR, "verified-platform-company-inbox-latest.json"),
+  );
   const backtraceQueue = readJson(path.join(REPORTS_DIR, "visible-winner-official-backtrace-queue-latest.json"));
   const goldResolver = readJson(path.join(REPORTS_DIR, "gold-source-resolver-latest.json"));
   const dailyQuality = readJson(path.join(REPORTS_DIR, "daily-quality-gate-latest.json"));
@@ -140,6 +156,12 @@ function buildSummary(stages) {
     verifiedWebRawJobs: Number(verifiedLeads.rawJobs || 0),
     verifiedWebCompanyLeads: Number(verifiedLeads.companyLeads || 0),
     verifiedWebVerifyNow: Number(verifiedLeads.recommendedForVerification || 0),
+    platformCompanyLeads: Number(platformInbox.summary?.companyLeads || 0),
+    platformResolveOfficialNext: Number(platformInbox.summary?.resolveOfficialNext || 0),
+    platformExistingOfficialAudit: Number(platformInbox.summary?.existingOfficialAudit || 0),
+    platformRemoteFreshStrongLeads: Number(
+      platformInbox.summary?.remoteFreshStrongCompanyLeads || 0,
+    ),
     backtraceRows: Array.isArray(backtraceQueue.queue) ? backtraceQueue.queue.length : 0,
     goldTargets: Array.isArray(goldResolver.topGoldTargets) ? goldResolver.topGoldTargets.length : 0,
     scoutNowRows: Number(goldResolver.summary?.scoutNowRows || 0),
@@ -158,6 +180,7 @@ function buildMarkdown(report) {
     "## Purpose",
     "",
     "Convert verified-platform winners into official company ATS sources without turning NextOffer into another job board.",
+    `Daily official-source conversion limit: ${OFFICIAL_CONVERSION_LIMIT}`,
     "",
     "## Summary",
     "",
@@ -166,6 +189,10 @@ function buildMarkdown(report) {
     `- Verified web raw jobs: ${report.summary.verifiedWebRawJobs}`,
     `- Verified web company leads: ${report.summary.verifiedWebCompanyLeads}`,
     `- Verify-now company leads: ${report.summary.verifiedWebVerifyNow}`,
+    `- Verified platform company inbox leads: ${report.summary.platformCompanyLeads}`,
+    `- Platform leads to resolve official source: ${report.summary.platformResolveOfficialNext}`,
+    `- Platform leads with existing official source: ${report.summary.platformExistingOfficialAudit}`,
+    `- Remote fresh strong platform company leads: ${report.summary.platformRemoteFreshStrongLeads}`,
     `- Official backtrace rows: ${report.summary.backtraceRows}`,
     `- Gold targets: ${report.summary.goldTargets}`,
     `- Scout-now rows: ${report.summary.scoutNowRows}`,
@@ -189,12 +216,14 @@ function buildMarkdown(report) {
     "## Reports",
     "",
     "- `reports/verified-web-promotion-leads.json`",
+    "- `reports/verified-platform-company-inbox-latest.md`",
     "- `reports/visible-winner-official-backtrace-queue-latest.md`",
     "- `reports/gold-source-resolver-latest.md`",
     "",
     "## Rule",
     "",
     "Verified platforms are discovery. ProductCompanyRadar promotion still requires official careers/ATS proof and the existing gates.",
+    "Default daily resolver scope is top 5 winner backtraces; increase only when the top queue is clean.",
   );
 
   return `${lines.join("\n")}\n`;

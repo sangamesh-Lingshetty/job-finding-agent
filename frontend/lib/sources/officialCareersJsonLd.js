@@ -115,7 +115,7 @@ function parseDate(value = "") {
 }
 
 function isFreshJobPosting(job, maxAgeHours = 48, now = Date.now()) {
-  const postedAt = parseDate(job.datePosted);
+  const postedAt = parseDate(job.datePosted || job.firstSeen || job.discoveredAt);
   if (!postedAt) return false;
 
   const validThrough = parseDate(job.validThrough);

@@ -11712,3 +11712,586 @@ Next supply sprint:
 3. Prioritize product/startup sources on supported ATS: Lever, Ashby, Greenhouse, Keka, Kula, Workday, Oracle, SmartRecruiters, Rippling, official JSON-LD.
 4. For weak remote-depth lanes, use role seeds: `remote backend India`, `remote full stack India`, `remote frontend India`, `global remote software engineer India`, `SDE I remote India`.
 5. Keep job boards as discovery/evidence only; never turn raw board rows into unlabeled direct ATS jobs.
+
+## 2026-08-05 - Direct company supply repair, no random company adding
+
+User concern:
+
+- Do not simply add company names.
+- Increase correct, fresh, strong jobs from direct company ATS/careers sources.
+- Keep verified platforms as discovery/evidence, but the product moat remains direct company source quality.
+
+What was checked:
+
+- Ran focused radar scout against existing official-source candidates only.
+- ATS filter: `official_jsonld`, `lever`, `ashby`, `greenhouse`, `keka`, `kula`, `rippling`.
+- Candidate verification checked: `35`.
+- New candidate promotions: `0`.
+- Reason: candidates were mostly stale, senior-only, no 0-4 profile match, no strict India jobs, or dead/empty ATS feeds.
+
+Official candidates rejected/not promoted in this pass:
+
+- `Turing` Greenhouse: official remote India roles found, but stale/senior for 0-4.
+- `FurtherAI` Ashby: official India remote engineering roles found, but stale/senior for 0-4.
+- `G-P` Greenhouse: official India Remote-First jobs found, but engineering roles were stale/senior; no 0-4 fresh pass.
+- `Smartsheet` Greenhouse: official India engineering roles found, but current pass failed freshness/profile gates for 0-4.
+- `SurveyMonkey` Greenhouse: no usable direct jobs returned in this pass.
+
+Actual source repair:
+
+- Repaired `Gravity AI`, an existing official company careers source.
+- The official role URL is active at `careers.gravity.fast`.
+- The registry had the older official page date, while verified role-first evidence showed the matching role as posted on `2026-07-30`.
+- Updated Gravity AI official static job `posted` date to `2026-07-30`.
+- This converts Gravity AI from verified-source carry into fresh direct-company supply for the 7-day window.
+
+Full daily quality result after repair:
+
+- Companies scanned: `75`.
+- Fetch errors/timeouts: `0`.
+- Direct jobs scanned: `2088`.
+- India + freshness passed: `242`.
+- 0-4 profile passed: `31`.
+- Final visible preview jobs: `10`.
+- Daily sendable jobs: `5`.
+- Direct ATS target jobs: `8`.
+- Direct ATS target work modes: `remote=3`, `hybrid=1`, `onsite=4`.
+- Direct delivery jobs: `3`.
+- Verified source top-up jobs: `2`.
+- Delivery work modes: `remote=5`, `hybrid=0`, `onsite=0`.
+
+Daily sendable order after repair:
+
+1. Gravity AI - Full Stack Developer - Direct company source - remote.
+2. Netomi - SDE I FullStack - Direct ATS - remote.
+3. Matrix Requirements - Full Stack Engineer Spring Boot + React - Verified Startup Source - remote.
+4. UiPath - Software Engineer - Direct ATS - remote.
+5. TrickCV - Software Engineer - Verified Startup Source - remote.
+
+Cache warm result:
+
+- Command: `npm.cmd run cache:warm:radar`.
+- Approved companies warmed: `75`.
+- Raw direct radar jobs fetched: `1254`.
+- Unique direct jobs: `1103`.
+- Strict sendable cache jobs saved: `910`.
+- Failed chunks: `0`.
+- Late log note: one `Okta` abort appeared after the completed report, but the radar warm completed and saved the cache.
+
+Role release audit after cache warm:
+
+- Cache rows scanned: `1126`.
+- Software Engineer 0-4: preview `10`, daily Telegram `10`, modes `R2/H1/O7`, sources `ATS 10, Verified 0`.
+- Backend Engineer 0-4: preview `10`, daily Telegram `10`, modes `R2/H1/O7`, sources `ATS 10, Verified 0`.
+- Full Stack Engineer 0-4: preview `10`, daily Telegram `10`, modes `R2/H1/O7`, sources `ATS 10, Verified 0`.
+- Frontend Engineer 0-4: preview `10`, daily Telegram `10`, modes `R2/H1/O7`, sources `ATS 10, Verified 0`.
+- Senior software-family lanes remain `10` preview and `10` daily Telegram.
+
+Brutal interpretation:
+
+- The biggest immediate problem was not missing more random company names.
+- The stronger fix was to warm the approved direct radar fully and repair stale metadata on an already verified official source.
+- This made the cache-based role lanes much healthier.
+- The remaining hard bottleneck is still fresh remote direct-company arrivals. Direct ATS target is now `8`, but direct new arrivals are still `0`.
+
+Next move:
+
+1. Keep daily scheduled radar cache warm as non-negotiable.
+2. Backtrace only visible verified remote winners into official sources.
+3. Promote only when the official source passes freshness, India/work-mode, role, and experience gates.
+4. Keep rejected official candidates recorded so we stop wasting cycles on stale/senior-only boards.
+5. Do not add raw job-board rows as Direct ATS.
+
+## 2026-08-05 - Verified platform company inbox for YC/Wellfound/Cutshort supply
+
+User concern:
+
+- Today still feels low on truly fresh remote jobs.
+- Most strong India remote startup roles are showing up first on Wellfound/Cutshort/YC-style surfaces.
+- The agent should use those platforms to discover companies, then add the company/source into the supply chain only after official proof.
+- Do not turn NextOffer into another job board.
+
+Implementation:
+
+- Added `scripts/build-verified-platform-company-inbox.js`.
+- Added npm script: `npm.cmd run radar:platform-inbox`.
+- Added `SUPABASE_SUPPLY_COMPANY_LEADS_SCHEMA.sql` for an optional persistent company-lead table.
+- Wired the company inbox into `scripts/run-fresh-direct-ats-resolver.js` as a non-blocking stage.
+
+Inbox rule:
+
+- Verified platforms are discovery and evidence.
+- ProductCompanyRadar promotion still requires official careers/ATS proof plus the existing gates.
+- The inbox stores company leads, not raw job-board rows as Direct ATS.
+
+Generated reports/files:
+
+- `reports/verified-platform-company-inbox-latest.json`.
+- `reports/verified-platform-company-inbox-latest.md`.
+- `data/company-seeds/verified-platform-company-inbox.json`.
+- `reports/fresh-direct-ats-resolver-latest.md` now includes platform inbox counts.
+
+Measured platform inbox run:
+
+- Raw verified platform jobs: `3`.
+- Clean company leads: `3`.
+- Resolve official source next: `1`.
+- Existing official source audit: `1`.
+- Remote fresh strong company leads: `2`.
+
+Top inbox leads:
+
+1. `Gravity AI` - audit existing official source - known official source `official_jsonld:https://careers.gravity.fast/`.
+2. `Matrix Requirements` - resolve official source next - strong Wellfound remote India full-stack role.
+3. `OpenTalent` - watch verified platform company - fresh India onsite junior role, but not remote-first direct supply yet.
+
+Fresh direct resolver after wiring:
+
+- Status: `ok`.
+- Direct ATS target jobs: `8`.
+- Direct ATS new arrivals: `0`.
+- Verified web raw jobs: `6`.
+- Verified web company leads: `5`.
+- Verify-now company leads: `2`.
+- Verified platform company inbox leads: `5`.
+- Platform leads to resolve official source: `1`.
+- Platform leads with existing official source: `3`.
+- Remote fresh strong platform company leads: `2`.
+- Official backtrace rows: `3`.
+- Scout-now rows: `0`.
+
+Current brutal truth:
+
+- The agent now has the right supply-chain shape.
+- The weak point is still official-source conversion, not raw discovery.
+- Wellfound/Cutshort/YC-style signals should feed the inbox every day.
+- The next manual/agent work is to resolve `TrickCV` and `Matrix Requirements` official careers/ATS pages and promote only if the official source passes.
+
+Next move:
+
+1. Run `npm.cmd run radar:platform-inbox` daily before official-source resolving.
+2. Run `npm.cmd run source:fresh-direct-resolver` after daily quality.
+3. Work the highest priority rows:
+   - `audit_existing_official_source`: refresh/repair existing radar source.
+   - `resolve_official_source_next`: find official careers/ATS page, then scout.
+   - `watch_verified_platform_company`: keep as verified source only until official proof exists.
+4. If a company cannot be resolved to official careers/ATS proof, it stays labeled as verified platform source.
+
+## 2026-08-05 - Minimal supply-chain move under token limit
+
+User instruction:
+
+- Do only necessary work.
+- Increase ProductCompanyRadar and StartupRadar supply chain.
+- Do not add random company names.
+- Do not make NextOffer another noisy job board.
+
+Brutal direction:
+
+- The repo already has the correct core machinery: scheduled cache warm, platform company inbox, fresh-direct resolver, and radar scout.
+- The useful move is not another broad scraper.
+- The useful move is to convert proven remote India startup/company leads into official company sources, then let the existing gates decide.
+
+What was checked:
+
+- `PlayPower Labs` is already in ProductCompanyRadar and already approved.
+- Live Ashby fetch returned `2` jobs, but they are dated `2026-06-29`, so the current 7-day freshness gate is correctly blocking them.
+- This proves the low fresh count is not always a missing company-name problem; sometimes the source is valid but not fresh today.
+
+Official source added:
+
+- Added `Matrice AI` to ProductCompanyRadar and StartupRadar.
+- Source type: `official_jsonld`.
+- Official page: `https://matrice.ai/careers`.
+- Remote India confidence: `high`.
+- Registry decision: `keep_watch`, India hiring verified, India-only until verified.
+
+Why it was accepted:
+
+- The official Matrice AI careers page lists India Remote engineering roles directly.
+- The public role detail URLs currently return `Job Not Found`, so NextOffer uses the official careers page URL with stable fragments.
+- Static evidence checking stays enabled. If the official page stops listing the role text, the jobs will stop entering the radar.
+- The page does not expose posted dates, so the source uses `firstSeen` freshness instead of pretending ATS posted dates exist.
+
+Live targeted verification:
+
+- Command: targeted `fetchCompanyJobs` for `Matrice AI`.
+- Result: `4` official company jobs fetched.
+- All `4` passed `isRadarCandidate`.
+- Freshness kind: `first_seen`.
+
+Targeted cache warm:
+
+- Command: one-company `npm.cmd run cache:warm:radar` with `WARM_RADAR_START_OFFSET=13`, `WARM_RADAR_MAX_COMPANIES=1`, `WARM_RADAR_CHUNK_SIZE=1`.
+- Companies warmed: `1/76` approved radar companies.
+- Company: `Matrice AI`.
+- Raw jobs: `4`.
+- Unique jobs: `4`.
+- Sendable strict India jobs: `4`.
+- Strong profile jobs: `4`.
+- Saved to cache: `4`.
+- Failed chunks: `0`.
+
+Full radar cache warm after cleanup:
+
+- Command: `npm.cmd run cache:warm:radar`.
+- Companies warmed: `76/76`.
+- Raw direct radar jobs: `1290`.
+- Unique direct radar jobs: `1134`.
+- Strict/sendable India jobs saved: `927`.
+- Strong profile jobs: `528`.
+- Failed chunks: `0`.
+- Matrice AI was included in chunk `2/8`.
+
+Jobs added through official source:
+
+1. `Software Engineer (Go - Internship)` - India (Remote) - official company page.
+2. `ML Engineer (CV/LLM - Internship)` - India (Remote) - official company page.
+3. `Software Engineer (Go - All Levels)` - India (Remote) - official company page.
+4. `ML Engineer (CV/LLM - All Levels)` - India (Remote) - official company page.
+
+Code quality guard:
+
+- Updated official static-source freshness so `firstSeen`/`discoveredAt` can pass freshness when a company page has live role cards but no posted date.
+- Preserved the existing live evidence check.
+- Added `freshness_kind` on official JSON-LD/static normalized jobs so reports/UI can distinguish `posted` vs `first_seen` later.
+
+Next move:
+
+1. Run scheduled cache warm so Matrice enters the normal cache.
+2. Re-measure Software Engineer 0-4 and AI/ML 0-4 preview/Telegram numbers.
+3. Continue the same narrow lane:
+   - visible winner or verified platform role first,
+   - official company/careers source second,
+   - live evidence check third,
+   - promote only if it helps remote India freshness.
+
+## 2026-08-05 - Clean supply-chain operating rule
+
+User decision:
+
+- Do not chase `500` random companies.
+- First move approved direct-company sources from `76` to `120`.
+- Daily goal is not huge volume; daily goal is `5-8` fresh, strong, correct jobs.
+- Priority remains:
+  1. Remote direct ATS/company source.
+  2. Verified startup/platform source as backup.
+  3. Hybrid India.
+  4. Onsite India.
+
+Promotion gate:
+
+- Promote a source only if it already shows evidence for at least one of:
+  - `India Remote`
+  - `Remote India`
+  - `Worldwide` with India hiring proof
+- Role family must be useful:
+  - software
+  - backend
+  - full-stack
+  - frontend
+  - AI/ML
+  - adjacent engineering only when it clearly matches the user lane
+- Experience must fit a separate lane:
+  - `0-4 years`
+  - `4+ years`
+- Source proof must be official:
+  - company ATS
+  - company careers page
+  - official JSON-LD/static company page with live evidence check
+
+Verified platform rule:
+
+- Wellfound/Cutshort/YC-style sources are discovery and evidence.
+- They can fill preview/Telegram as `Verified Startup Source`.
+- They must not be silently renamed as Direct ATS.
+- The long-term moat is converting verified-platform winners into official company sources.
+
+Code update:
+
+- `scripts/run-fresh-direct-ats-resolver.js` now defaults official winner backtrace to top `5` per day via `FRESH_DIRECT_OFFICIAL_CONVERSION_LIMIT`.
+- `scripts/run-daily-supply-pipeline.js` passes that same top-5 limit into the resolver via `DAILY_SUPPLY_OFFICIAL_CONVERSION_LIMIT`.
+- `reports/daily-supply-pipeline-latest.md` will document the same rule when the pipeline runs.
+
+Daily operating command:
+
+- Main daily command: `npm.cmd run supply:daily`.
+- Focused resolver command: `npm.cmd run source:fresh-direct-resolver`.
+- Optional override if the queue is clean: `FRESH_DIRECT_OFFICIAL_CONVERSION_LIMIT=10`.
+
+Brutal interpretation:
+
+- `927` cache rows are not the product promise.
+- The product promise is the final ranked shortlist after role, experience, freshness, location, and source gates.
+- The correct supply-chain KPI is:
+  - approved direct sources: `76 -> 120`,
+  - Software Engineer 0-4 fresh 7d direct-company usable jobs: increase from the current measured `15`,
+  - remote direct-company jobs inside that set: increase from the current measured `5`.
+
+Next move:
+
+1. Run `npm.cmd run supply:daily` once per morning before user delivery.
+2. Review `reports/fresh-direct-ats-resolver-latest.md`.
+3. Promote only the top 5 official-source conversions that pass the gate.
+4. Repeat daily until approved direct sources reach `120`.
+
+Measured focused resolver run:
+
+- Command: `FRESH_DIRECT_OFFICIAL_CONVERSION_LIMIT=5 npm.cmd run source:fresh-direct-resolver`.
+- Status: `ok`.
+- Direct ATS target jobs: `8`.
+- Direct ATS new arrivals: `0`.
+- Verified web raw jobs: `6`.
+- Verified web company leads: `5`.
+- Verify-now company leads: `2`.
+- Verified platform company inbox leads: `5`.
+- Platform leads to resolve official source: `1`.
+- Platform leads with existing official source: `3`.
+- Remote fresh strong platform company leads: `2`.
+- Official backtrace rows: `3`.
+- Gold targets: `3`.
+- Scout-now rows: `0`.
+
+Top current conversion targets:
+
+1. `TrickCV` - Software Engineer - Remote India / Worldwide - needs official careers/ATS proof.
+2. `Matrix Requirements` - Full Stack Engineer Spring Boot + React - Remote India - needs official careers/ATS proof.
+3. `Gravity AI` - known official source exists; keep repairing/refreshing evidence.
+
+Brutal interpretation:
+
+- The top-5 daily limit is now active, but today's queue only has `3` visible-winner rows.
+- No new ProductCompanyRadar promotion should happen from this run because `scout-now` is `0`.
+- The next useful work is official-source resolution for `TrickCV` and `Matrix Requirements`; if no official source exists, they stay as `Verified Startup Source`.
+
+## 2026-08-06 - Telegram delivery must use warmed supply
+
+Problem found:
+
+- Preview and first-run onboarding already use the warmed `job_cache` first.
+- Scheduled Telegram delivery was thinner because it fetched live sources, saved that run, and delivered mainly from that run.
+- That can waste existing good supply already warmed by `supply:daily`, especially when the live direct scan has only a few fresh junior roles.
+
+Code update:
+
+- `agent.js` now loads recent `job_cache` rows before the live fetch.
+- Daily delivery pool is now:
+  1. warmed 7-day cache,
+  2. today's live source fetch saved into cache,
+  3. deduped combined pool,
+  4. strict user decision queue.
+- Telegram queue now allows `Verified Startup Source` top-up after direct jobs, using the same strict gates as preview:
+  - fresh window,
+  - India/remote eligibility,
+  - role family fit,
+  - experience lane fit,
+  - strong score,
+  - max one job per company.
+- The final Telegram shortlist is sorted remote-first across the selected pool.
+
+Why this matters:
+
+- This does not add noisy sources.
+- This makes the existing supply chain work correctly every morning.
+- The goal remains `5-8` strong daily matches, not fake volume.
+
+Validation:
+
+- `node --check agent.js` passed.
+- `node --check scripts/run-daily-supply-pipeline.js` passed.
+- `node --check scripts/run-fresh-direct-ats-resolver.js` passed.
+- `node --check scripts/build-verified-platform-company-inbox.js` passed.
+
+Remaining bottleneck:
+
+- Direct-company remote junior supply is still the hard limit.
+- The next real growth task is still: verified platform winner -> official company careers/ATS -> gate pass -> promote to ProductCompanyRadar.
+- Priority conversion targets remain `TrickCV`, `Matrix Requirements`, and other visible remote winners that already prove user-facing demand.
+
+## 2026-08-06 - Product/startup radar expansion run
+
+User push:
+
+- Stop only improving delivery plumbing.
+- Increase ProductCompanyRadar/startup/company radar supply correctly.
+- Do not chase `500` random companies.
+- Move approved fetchable companies from `76` toward `120`.
+- Only promote official company/ATS sources that show India/global-India hiring proof and pass existing gates.
+
+Code update:
+
+- Expanded `scripts/build-verified-platform-company-inbox.js` from a junior-only discovery pass into lane-wise discovery.
+- The inbox now fetches verified platform signals separately for:
+  - Software Engineer `0-4`
+  - Backend Engineer `0-4`
+  - Full Stack Engineer `0-4`
+  - Frontend Engineer `0-4`
+  - AI / ML Engineer `0-4`
+  - Software/Backend/Full Stack/Frontend/AI senior `4+`
+- Jobs are merged by id after lane fetch, so junior filtering no longer hides senior/global-India source leads.
+
+Verified platform inbox result:
+
+- Before lane-wise expansion: `6` raw verified platform jobs, `5` company leads.
+- After lane-wise expansion: `84` raw verified platform jobs, `40` company leads.
+- Resolve official source next: `2`.
+- Existing official source audits: `7`.
+- Remote fresh strong company leads: `4`.
+
+Important discovered leads:
+
+- `Binance` - official source found and promoted.
+- `Honeywell` - fresh India roles found, but still needs official source/gate verification before ProductCompanyRadar promotion.
+- `Matrix Requirements` - strong remote India Wellfound winner, but no supported official ATS/company source found yet.
+- `Gravity AI` - existing official source, keep refreshing/auditing.
+- `CrowdStrike`, `JPMorgan Chase`, `Nike`, `Ecolab`, `Netomi` - existing official sources to audit when platform signal shows fresh jobs.
+
+ProductCompanyRadar promotion:
+
+- Added `Binance` as an approved official Lever source.
+- Source: `https://jobs.lever.co/binance`.
+- Registry status: `keep_watch`.
+- Remote policy: `india_or_global_ok`.
+- Reason: verified platform found a fresh remote APAC backend/AI role, and official Lever board has repeat remote Asia engineering supply.
+
+Targeted Binance gate check:
+
+- Official Lever jobs fetched: `295`.
+- Existing gate pass rows: `6` across Software/Backend/AI lanes.
+- Location status: `global_india_eligible`.
+- Caveat: current official Lever dates were mostly `8-13` days old, so Binance helps radar depth and 14-day preview immediately, while future fresh postings should help 7-day daily delivery.
+
+Daily quality after Binance promotion:
+
+- Approved fetchable companies: `77`.
+- Direct jobs scanned: `2404`.
+- India passed: `1328`.
+- Freshness passed: `759`.
+- India + freshness passed: `263`.
+- 0-4 profile passed: `29`.
+- Final visible preview jobs: `6`.
+- Daily sendable jobs: `5`.
+- Direct ATS target jobs: `5`.
+- Fetch errors/timeouts: `0`.
+- Top supplying company by direct volume is now `Binance`: `287` direct, `191` India/global eligible, `34` fresh, `3` profile pass.
+
+Cache warm after promotion:
+
+- Command: `npm.cmd run cache:warm:radar`.
+- Companies warmed: `77/77`.
+- Raw direct radar jobs: `1444`.
+- Unique direct radar jobs: `1286`.
+- Strict/sendable India jobs saved: `1036`.
+- Failed chunks: `0`.
+
+Role release audit after cache warm:
+
+- Cache rows scanned: `1317`.
+- Software Engineer `0-4`: preview `10`, daily Telegram `8`.
+- Backend Engineer `0-4`: preview `10`, daily Telegram `10`.
+- Full Stack Engineer `0-4`: preview `10`, daily Telegram `10`.
+- Frontend Engineer `0-4`: preview `10`, daily Telegram `10`.
+- AI / ML Engineer `0-4`: preview `10`, daily Telegram `9`.
+- Software/Backend/Full Stack/Frontend senior lanes: preview `10`, daily Telegram `10`.
+
+Brutal interpretation:
+
+- This was a real supply-chain improvement, not a UI change.
+- The company radar moved from `76` to `77`, and the verified platform source queue widened from `5` to `40` company leads.
+- The cache-based user-facing supply is now healthy for software-family lanes.
+- The live 7-day daily quality report is still stricter and shows only `5` sendable jobs for the default Software Engineer 0-4 profile, so the product should keep promising `5-8 strong jobs` rather than `10 daily`.
+
+Next correct move:
+
+1. Work `Honeywell` official-source verification next, but only promote if official ATS/careers passes the same gates.
+2. Continue resolving the top `resolve_official_source_next` rows from the lane-wise inbox.
+3. Do not promote Accenture/Microsoft/Google/Amazon just because platform rows exist; they stay watch-only until official ATS source quality is proven.
+4. Keep Binance watched because it is a repeat remote Asia official Lever source and can produce future fresh global-India jobs.
+
+## 2026-08-06 - Batch official ATS promotions after Honeywell verification
+
+User push:
+
+- Do not verify one company at a time if a safe batch can move faster.
+- Promote only official ATS/company sources with proof.
+- Do not promote Accenture/Microsoft/Google/Amazon/Amazon-like rows from platform data unless the official source parser actually returns passable jobs.
+
+Batch verification result:
+
+| Company | Official source | Jobs fetched | Gate passes | Remote passes | Fresh 7d passes | Decision |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Honeywell | Oracle Cloud `ibqbjb.fa.ocs.oraclecloud.com|Honeywell` | 115 | 13 | 4 | 11 | promote |
+| Honeywell Aerospace | Oracle Cloud `icfcjb.fa.ocs.oraclecloud.com|Aerospace` | 93 | 2 | 0 | 2 | promote as India hybrid/onsite backup |
+| Emerson | Oracle Cloud `hdjq.fa.us2.oraclecloud.com|CX_1` | 95 | 22 | 0 | 22 | promote as India hybrid/onsite backup |
+| TransUnion | Workday `transunion.wd5.myworkdayjobs.com|transunion|TransUnion` | 75 | 11 | 0 | 0 parsed fresh7 in batch, but official Workday showed `Posted Today` rows | promote as senior/hybrid backbone |
+| Adobe | official JSON-LD test | 0 | 0 | 0 | 0 | reject for now |
+| Amazon | official JSON-LD test | 0 | 0 | 0 | 0 | reject for now |
+| Microsoft | official JSON-LD test | 0 | 0 | 0 | 0 | reject for now |
+
+Code update:
+
+- Added `Honeywell`, `Honeywell Aerospace`, `Emerson`, and `TransUnion` to `ProductCompanyRadar`.
+- Approved fetchable companies moved from `77` to `81`.
+- Registry decisions:
+  - `Honeywell`: `keep_watch`, `india_or_global_ok`.
+  - `Honeywell Aerospace`: `keep_watch`, `india_only_until_verified`.
+  - `Emerson`: `keep_watch`, `india_only_until_verified`.
+  - `TransUnion`: `keep_watch`, `india_only_until_verified`.
+
+Daily quality result after promotions:
+
+- Companies scanned: `81`.
+- Fetch errors/timeouts: `0`.
+- Direct jobs scanned: `2703`.
+- India passed: `1405`.
+- Freshness passed: `887`.
+- India + freshness passed: `298`.
+- 0-4 profile passed: `34`.
+- Final visible preview jobs: `8`.
+- Daily sendable jobs: `5`.
+- Direct ATS target jobs: `7`.
+- Meets 5-direct-ATS target: `yes`.
+- Preview work modes: `remote=4`, `hybrid=1`, `onsite=3`.
+- Delivery work modes: `remote=4`, `hybrid=1`, `onsite=0`.
+
+Final visible Software Engineer 0-4 examples from the run:
+
+1. `Honeywell` - `Software Engineer II - Digital Solutions` - remote/no-restriction official Oracle Cloud.
+2. `Gravity AI` - `Full Stack Developer` - Remote India official source.
+3. `Netomi` - `SDE I (FullStack)` - Remote India official Lever.
+4. `Matrix Requirements` - `Full Stack Engineer - Spring Boot + React` - verified startup source.
+5. `Emerson` - `Graduate Engineer Trainee` - India hybrid official Oracle Cloud.
+
+Cache warm result:
+
+- First full warm with chunk size `10` timed out at the slow chunk containing `Finastra Technology`, `Five9`, `Honeywell Aerospace`, `Kantiv`, `Karat`, `Kobie`, `Light & Wonder`, `LiveKit`, `LSEG`, and `Maersk`.
+- The completed first three chunks had already saved `413` strict jobs.
+- Retried from offset `30` with `WARM_RADAR_CHUNK_SIZE=5`.
+- Remaining warm succeeded: `984` raw, `862` unique, `688` strict/sendable saved, `0` failed chunks.
+- Operational rule: daily scheduled cache warm should use smaller radar chunks for slow ATS families instead of one large chunk.
+
+Role release audit after cache warm:
+
+- Cache rows scanned: `1405`.
+- Software Engineer `0-4`: preview `10`, daily Telegram `10`, modes `R3/H2/O5`.
+- Backend Engineer `0-4`: preview `10`, daily Telegram `10`, modes `R3/H3/O4`.
+- Full Stack Engineer `0-4`: preview `10`, daily Telegram `10`, modes `R3/H3/O4`.
+- Frontend Engineer `0-4`: preview `10`, daily Telegram `10`, modes `R3/H3/O4`.
+- AI / ML Engineer `0-4`: preview `10`, daily Telegram `10`, modes `R1/H3/O6`.
+- Software-family senior lanes: preview `10`, daily Telegram `10`, mostly remote/hybrid.
+
+Brutal interpretation:
+
+- This was real direct-company supply improvement.
+- The default live quality report now has `7` direct ATS target jobs and meets the `5` direct target.
+- The cache role audit is healthier than the strict live default report because it uses the warmed cache and role-family matching.
+- Do not market this as `10 brand-new jobs daily`; the honest promise remains `5-8 fresh strong jobs daily, remote first, never filler`.
+
+Next move:
+
+1. Keep this batch promotion pattern.
+2. Pull the next `5-10` verified platform winners.
+3. Resolve official careers/ATS.
+4. Run the same gate.
+5. Promote only sources that produce current passable jobs.
+6. Keep slow ATS cache warm chunks at `5` until the timeout path is optimized.

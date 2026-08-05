@@ -69,6 +69,11 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Canonical", priority: 1, atsType: "greenhouse", atsSlug: "canonical", careersUrl: "https://canonical.com/careers/all", remoteIndiaConfidence: "high" },
   { name: "Automattic", priority: 1, atsType: "greenhouse", atsSlug: "automattic", careersUrl: "https://automattic.com/work-with-us/", remoteIndiaConfidence: "high" },
   { name: "Atlassian", priority: 1, atsType: "greenhouse", atsSlug: "atlassian", careersUrl: "https://www.atlassian.com/company/careers/all-jobs", remoteIndiaConfidence: "high" },
+  { name: "Binance", priority: 1, atsType: "lever", atsSlug: "binance", careersUrl: "https://jobs.lever.co/binance", remoteIndiaConfidence: "medium" },
+  { name: "Honeywell", priority: 1, atsType: "oracle_cloud", atsSlug: "ibqbjb.fa.ocs.oraclecloud.com|Honeywell", careersUrl: "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell", remoteIndiaConfidence: "medium" },
+  { name: "Honeywell Aerospace", priority: 2, atsType: "oracle_cloud", atsSlug: "icfcjb.fa.ocs.oraclecloud.com|Aerospace", careersUrl: "https://icfcjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Aerospace", remoteIndiaConfidence: "medium" },
+  { name: "Emerson", priority: 2, atsType: "oracle_cloud", atsSlug: "hdjq.fa.us2.oraclecloud.com|CX_1", careersUrl: "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", remoteIndiaConfidence: "medium" },
+  { name: "TransUnion", priority: 2, atsType: "workday", atsSlug: "transunion.wd5.myworkdayjobs.com|transunion|TransUnion", careersUrl: "https://transunion.wd5.myworkdayjobs.com/TransUnion", remoteIndiaConfidence: "medium" },
   { name: "BrowserStack", priority: 1, atsType: "workday", atsSlug: "https://browserstack.wd3.myworkdayjobs.com/External", careersUrl: "https://www.browserstack.com/careers", remoteIndiaConfidence: "high" },
   { name: "Freshworks", priority: 1, atsType: "greenhouse", atsSlug: "freshworks", careersUrl: "https://www.freshworks.com/company/careers/", remoteIndiaConfidence: "high" },
   { name: "Postman", priority: 1, atsType: "greenhouse", atsSlug: "postman", careersUrl: "https://www.postman.com/company/careers/", remoteIndiaConfidence: "high" },
@@ -157,12 +162,67 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
         title: "Full Stack Developer",
         url: "https://careers.gravity.fast/jobs/cmqdma84i0bc8pezfzqra4bpl",
         location: "Bengaluru, India / Work From Home",
-        posted: "2026-07-23",
+        posted: "2026-07-30",
         employmentType: "Full-time",
         requiredEvidence: ["Full Stack Developer", "building scalable full-stack web apps", "Work From Home"],
         description: "Full-stack product engineering role for 1-3 years experience. Stack proof includes React, Python, Kubernetes, and browser automation. Location proof from official careers page: Bengaluru or Work From Home.",
         freshnessEvidence: "Wellfound role-first discovery showed the matching Gravity AI full-stack role as posted about 1 week ago on 2026-07-30.",
         sourceEvidence: "Official company job URL at careers.gravity.fast.",
+      },
+    ],
+  },
+  {
+    name: "Matrice AI",
+    priority: 1,
+    atsType: "official_jsonld",
+    atsSlug: "https://matrice.ai/careers",
+    careersUrl: "https://matrice.ai/careers",
+    officialHosts: ["matrice.ai"],
+    remoteIndiaConfidence: "high",
+    officialStaticJobs: [
+      {
+        title: "Software Engineer (Go - Internship)",
+        url: "https://matrice.ai/careers#software-engineer-go-internship",
+        location: "India (Remote)",
+        firstSeen: "2026-08-05",
+        employmentType: "Internship",
+        requiredEvidence: ["Software Engineer (Go - Internship)", "India (Remote)", "Internship"],
+        description: "Official active India Remote internship engineering role. Page-level source is used because the public role detail links currently return Job Not Found while the official careers page still lists the role card.",
+        freshnessEvidence: "First seen by NextOffer on the official Matrice AI careers page on 2026-08-05; the page does not expose a posted date.",
+        sourceEvidence: "Official Matrice AI careers page lists this role under open roles with India (Remote).",
+      },
+      {
+        title: "ML Engineer (CV/LLM - Internship)",
+        url: "https://matrice.ai/careers#ml-engineer-cv-llm-internship",
+        location: "India (Remote)",
+        firstSeen: "2026-08-05",
+        employmentType: "Internship",
+        requiredEvidence: ["ML Engineer (CV/LLM - Internship)", "India (Remote)", "Internship"],
+        description: "Official active India Remote AI/ML internship role. Page-level source is used because the public role detail links currently return Job Not Found while the official careers page still lists the role card.",
+        freshnessEvidence: "First seen by NextOffer on the official Matrice AI careers page on 2026-08-05; the page does not expose a posted date.",
+        sourceEvidence: "Official Matrice AI careers page lists this role under open roles with India (Remote).",
+      },
+      {
+        title: "Software Engineer (Go - All Levels)",
+        url: "https://matrice.ai/careers#software-engineer-go-all-levels",
+        location: "India (Remote)",
+        firstSeen: "2026-08-05",
+        employmentType: "Full-time",
+        requiredEvidence: ["Software Engineer (Go - All Levels)", "India (Remote)", "Full-time"],
+        description: "Official active India Remote software engineering role. Page-level source is used because the public role detail links currently return Job Not Found while the official careers page still lists the role card.",
+        freshnessEvidence: "First seen by NextOffer on the official Matrice AI careers page on 2026-08-05; the page does not expose a posted date.",
+        sourceEvidence: "Official Matrice AI careers page lists this role under open roles with India (Remote).",
+      },
+      {
+        title: "ML Engineer (CV/LLM - All Levels)",
+        url: "https://matrice.ai/careers#ml-engineer-cv-llm-all-levels",
+        location: "India (Remote)",
+        firstSeen: "2026-08-05",
+        employmentType: "Full-time",
+        requiredEvidence: ["ML Engineer (CV/LLM - All Levels)", "India (Remote)", "Full-time"],
+        description: "Official active India Remote AI/ML engineering role. Page-level source is used because the public role detail links currently return Job Not Found while the official careers page still lists the role card.",
+        freshnessEvidence: "First seen by NextOffer on the official Matrice AI careers page on 2026-08-05; the page does not expose a posted date.",
+        sourceEvidence: "Official Matrice AI careers page lists this role under open roles with India (Remote).",
       },
     ],
   },
@@ -274,6 +334,11 @@ const COMPANY_REGISTRY_DECISIONS = {
   MongoDB: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   GitLab: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Postman: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Binance: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  Honeywell: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
+  "Honeywell Aerospace": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Emerson: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  TransUnion: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Rubrik: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Twilio: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Elastic: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
@@ -287,6 +352,7 @@ const COMPANY_REGISTRY_DECISIONS = {
   Netomi: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Ontic: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "Gravity AI": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "Matrice AI": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "SaaS Labs": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Sophos: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Razorpay: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
@@ -424,6 +490,7 @@ const STARTUP_RADAR_COMPANY_NAMES = new Set([
   "Locus",
   "LiveKit",
   "Lucidworks",
+  "Matrice AI",
   "Nanonets",
   "Netomi",
   "Netlify",
@@ -2158,7 +2225,8 @@ function normalizeOfficialJsonLdJob(company, job) {
         .join(" "),
       2400,
     ),
-    posted: safeText(job.datePosted).slice(0, 10),
+    posted: safeText(job.datePosted || job.firstSeen || job.discoveredAt).slice(0, 10),
+    freshness_kind: job.datePosted ? "posted" : "first_seen",
   };
 }
 
@@ -2186,11 +2254,16 @@ async function fetchConfiguredOfficialJobs(company) {
   for (const configuredJob of configuredJobs.slice(0, OFFICIAL_JSONLD_DETAIL_LIMIT)) {
     const url = toOfficialUrl(configuredJob.url, baseUrl, company);
     const title = safeText(configuredJob.title, 300);
-    const datePosted = safeText(configuredJob.posted || configuredJob.datePosted, 80);
-    if (!url || !title || !datePosted) continue;
+    const datePosted = safeText(
+      configuredJob.posted || configuredJob.datePosted,
+      80,
+    );
+    const firstSeen = safeText(configuredJob.firstSeen || configuredJob.discoveredAt, 80);
+    if (!url || !title || (!datePosted && !firstSeen)) continue;
 
     const freshnessProbe = {
       datePosted,
+      firstSeen,
       validThrough: safeText(configuredJob.validThrough, 80),
     };
     if (!isFreshJobPosting(freshnessProbe, CONFIG.PREVIEW_MAX_JOB_AGE_DAYS * 24)) {
@@ -2212,6 +2285,7 @@ async function fetchConfiguredOfficialJobs(company) {
         location: safeText(configuredJob.location || "Remote", 300),
         url,
         datePosted,
+        firstSeen,
         validThrough: safeText(configuredJob.validThrough, 80),
         employmentType: safeText(configuredJob.employmentType, 120),
         description: safeText(

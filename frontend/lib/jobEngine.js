@@ -990,6 +990,44 @@ const CONFIG = {
       "dallas",
     ],
 
+    COUNTRY_SCOPED_REMOTE_REJECT_PATTERNS: [
+      "united states",
+      "usa",
+      "canada",
+      "united kingdom",
+      "australia",
+      "new zealand",
+      "japan",
+      "korea",
+      "south korea",
+      "singapore",
+      "malaysia",
+      "philippines",
+      "thailand",
+      "vietnam",
+      "indonesia",
+      "hong kong",
+      "china",
+      "taiwan",
+      "israel",
+      "mexico",
+      "brazil",
+      "colombia",
+      "united arab emirates",
+      "morocco",
+      "austria",
+      "ireland",
+      "italy",
+      "sweden",
+      "spain",
+      "france",
+      "germany",
+      "portugal",
+      "netherlands",
+      "poland",
+      "romania",
+    ],
+
     INDIA_RESTRICTION_PATTERNS: [
       "us only",
       "u.s. only",
@@ -1804,11 +1842,39 @@ function getIndiaWorkMode(locationText = "", fullText = "") {
 
 function getCountryScopedRemoteReject(location = "") {
   const raw = String(location || "");
+  const locationText = normalizeTerm(raw);
 
   if (!/\bremote\b/i.test(raw)) return "";
+  if (hasAnyTerm(locationText, CONFIG.LOCATION_RULES.INDIA_OFFICE_PATTERNS)) return "";
+  if (
+    hasAnyTerm(locationText, [
+      "worldwide",
+      "global",
+      "anywhere",
+      "apac",
+      "asia",
+      "asia pacific",
+      "work from anywhere",
+    ])
+  ) {
+    return "";
+  }
 
   const match = raw.match(/\bremote\s*(?:,|-|–|—|\/|:)\s*([^;|]+)/i);
-  if (!match) return "";
+  if (!match) {
+    const scopedTerm = CONFIG.LOCATION_RULES.COUNTRY_SCOPED_REMOTE_REJECT_PATTERNS.find(
+      (term) => includesTerm(locationText, term),
+    );
+    if (scopedTerm) return scopedTerm;
+
+    const countryBeforeRemote = raw.match(/\b([A-Za-z][A-Za-z\s.'()]+?)\s*(?:,|-|\/|:)\s*remote\b/i);
+    if (countryBeforeRemote) {
+      const prefix = normalizeTerm(countryBeforeRemote[1] || "");
+      if (prefix && !hasAnyTerm(prefix, ["multiple locations", "all locations"])) return prefix;
+    }
+
+    return "";
+  }
 
   const suffix = normalizeTerm(match[1] || "");
   if (!suffix) return "";

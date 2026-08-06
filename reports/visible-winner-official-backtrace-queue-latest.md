@@ -1,6 +1,6 @@
 # Role-First Official Backtrace Queue
 
-Generated: 2026-08-05T19:05:52.632Z
+Generated: 2026-08-06T17:27:50.414Z
 
 ## Rule
 
@@ -24,7 +24,7 @@ No board-only promotion. Promote only after a supported official ATS/company sou
   - Known radar: Gravity AI (official_jsonld:https://careers.gravity.fast/)
   - Search: "Gravity AI" careers "Full Stack Engineer"
   - Search: "Gravity AI" jobs "Full Stack Engineer"
-- TrickCV: Software Engineer | Remote India / Worldwide | 2026-07-29 | score=210 | find_official_careers_url_or_supported_ats
+- TrickCV: Software Engineer | Remote India / Worldwide | 2026-07-29 | score=180 | find_official_careers_url_or_supported_ats
   - Source: WellfoundVerifiedResearch | https://wellfound.com/jobs/4144645-software-engineer
   - Search: "TrickCV" careers "Software Engineer"
   - Search: "TrickCV" jobs "Software Engineer"

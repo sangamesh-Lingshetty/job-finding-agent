@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T19:05:52.632Z",
+  "generatedAt": "2026-08-06T17:27:50.414Z",
   "purpose": "Role-first junior supply: exact role URLs -> direct ATS proof -> trusted 0-4 India Software Engineer producer seeds.",
   "targetUser": {
     "id": "role-first-junior-gold-software-0-4",
@@ -341,7 +341,7 @@
       "roleUrl": "https://wellfound.com/jobs/4144645-software-engineer",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 210,
+      "priorityScore": 180,
       "directAtsCandidates": [],
       "knownRadarCompany": null,
       "companyPages": [],
@@ -449,7 +449,7 @@
         "sourceFile": "data\\company-seeds\\visible-winner-role-first-leads.json",
         "sourcePath": "$",
         "url": "https://wellfound.com/jobs/4144645-software-engineer",
-        "inspectionScore": 135
+        "inspectionScore": 120
       },
       "evidence": [
         {

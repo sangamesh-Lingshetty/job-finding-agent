@@ -173,6 +173,39 @@ test("keeps global remote sendable as no-restriction remote", () => {
   assert.equal(engine.getTrustBadges(job, juniorIndiaUser)[0].label, "No-Restriction Remote");
 });
 
+test("rejects country-scoped remote jobs when India is not explicit", () => {
+  const job = {
+    id: "honeywell-morocco-remote",
+    title: "Software Engineer II - Digital Solutions",
+    company: "Honeywell",
+    location: "Morocco, Remote",
+    description: "Remote software engineering role for digital solutions.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/honeywell-morocco-remote",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_rejected");
+  assert.equal(engine.isVerifiedLocationEligibleForUser(job, juniorIndiaUser), false);
+  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "location");
+});
+
+test("keeps worldwide remote jobs eligible after country-scoped remote guard", () => {
+  const job = {
+    id: "worldwide-remote-after-country-guard",
+    title: "Software Engineer",
+    company: "Global Product Co",
+    location: "Remote - Worldwide",
+    description: "Work from anywhere in the world with distributed teams.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/worldwide-remote-after-country-guard",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "no_restriction_remote");
+  assert.equal(engine.isVerifiedLocationEligibleForUser(job, juniorIndiaUser), true);
+});
+
 test("keeps plain remote jobs sendable only when no country restriction is found", () => {
   const job = {
     id: "plain-remote-open",

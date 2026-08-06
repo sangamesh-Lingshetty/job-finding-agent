@@ -1,6 +1,6 @@
 # Gold Source Resolver
 
-Generated: 2026-08-05T19:05:52.761Z
+Generated: 2026-08-06T17:27:50.530Z
 
 ## Rule
 
@@ -12,12 +12,12 @@ The agent has good verified remote jobs, but too few are converted into permanen
 
 ## Current Supply
 
-- Preview jobs: 6
+- Preview jobs: 8
 - Telegram jobs: 5
 - Telegram Direct ATS jobs: 4
 - Telegram Verified Source jobs: 1
-- Approved fetchable companies: 76
-- Gap to 500: 424
+- Approved fetchable companies: 81
+- Gap to 500: 419
 
 ## Resolver Summary
 
@@ -41,7 +41,7 @@ The agent has good verified remote jobs, but too few are converted into permanen
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "Gravity AI" careers "Full Stack Engineer"
   - Search: "Gravity AI" jobs "Full Stack Engineer"
-- TrickCV: Software Engineer | Remote India / Worldwide | score=315 | find_official_careers_or_supported_ats
+- TrickCV: Software Engineer | Remote India / Worldwide | score=260 | find_official_careers_or_supported_ats
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "TrickCV" careers "Software Engineer"
   - Search: "TrickCV" jobs "Software Engineer"

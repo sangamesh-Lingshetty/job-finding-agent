@@ -1,6 +1,6 @@
 # Visible Winner Backtrace Leads
 
-Generated: 2026-08-05T19:05:50.362Z
+Generated: 2026-08-06T17:27:48.160Z
 
 This is report-only targeting. It does not promote a source or change delivery.
 

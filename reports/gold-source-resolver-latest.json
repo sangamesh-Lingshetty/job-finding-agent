@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T19:05:52.761Z",
+  "generatedAt": "2026-08-06T17:27:50.530Z",
   "policy": {
     "promise": "Get more strong fresh India/global-remote jobs without becoming another job board.",
     "sourceOrder": [
@@ -13,12 +13,12 @@
   "bottleneck": "The agent has good verified remote jobs, but too few are converted into permanent official company/ATS sources.",
   "targetOutcome": "Convert the highest-scoring verified remote winners into direct monitored company sources, then keep only sources that pass daily gates.",
   "currentSupply": {
-    "previewJobs": 6,
+    "previewJobs": 8,
     "telegramJobs": 5,
     "telegramDirectJobs": 4,
     "telegramVerifiedSourceJobs": 1,
-    "approvedFetchableCompanies": 76,
-    "gapTo500": 424
+    "approvedFetchableCompanies": 81,
+    "gapTo500": 419
   },
   "summary": {
     "backtraceRows": 3,
@@ -102,7 +102,7 @@
       "directAtsCandidates": [],
       "officialDiscoveryUrls": [],
       "action": "find_official_careers_or_supported_ats",
-      "resolverScore": 315,
+      "resolverScore": 260,
       "promotionAllowedNow": false,
       "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
       "searchQueries": [

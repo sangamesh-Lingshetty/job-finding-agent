@@ -1,6 +1,6 @@
 # Fresh Direct ATS Resolver
 
-Generated: 2026-08-05T19:05:52.799Z
+Generated: 2026-08-06T17:27:50.571Z
 Status: ok
 
 ## Purpose
@@ -10,11 +10,11 @@ Daily official-source conversion limit: 5
 
 ## Summary
 
-- Direct ATS target jobs: 5
+- Direct ATS target jobs: 7
 - Direct ATS new arrivals: 0
-- Verified web raw jobs: 6
-- Verified web company leads: 5
-- Verify-now company leads: 2
+- Verified web raw jobs: 4
+- Verified web company leads: 3
+- Verify-now company leads: 1
 - Verified platform company inbox leads: 40
 - Platform leads to resolve official source: 2
 - Platform leads with existing official source: 7
@@ -27,8 +27,8 @@ Daily official-source conversion limit: 5
 
 | Stage | Status | Duration | Required |
 | --- | --- | ---: | --- |
-| verified_web_promotion_leads | ok | 27s | yes |
-| verified_platform_company_inbox | ok | 233s | no |
+| verified_web_promotion_leads | ok | 37s | yes |
+| verified_platform_company_inbox | timeout | 240s | no |
 | visible_winner_official_backtrace | ok | 2s | no |
 | gold_source_resolver | ok | 0s | no |
 

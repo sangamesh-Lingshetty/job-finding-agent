@@ -821,7 +821,7 @@ export default function Home() {
                 <div className="preview-stats">
                   <div>
                     <strong>{previewStats.newArrivalCount || 0}</strong>
-                    <span>new today</span>
+                    <span>newly found</span>
                   </div>
                   <div>
                     <strong>
@@ -864,7 +864,7 @@ export default function Home() {
                 <div className="preview-results">
                   {renderPreviewLane(
                     "Fresh Matches",
-                    "Newest strong matches first. Remote roles still get priority when freshness is close.",
+                    "Remote-first matches. Newest jobs are ranked inside each work-mode tier.",
                     previewLanes.topMatches.length
                       ? previewLanes.topMatches
                       : [

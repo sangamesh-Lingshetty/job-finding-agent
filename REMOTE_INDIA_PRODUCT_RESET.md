@@ -12295,3 +12295,346 @@ Next move:
 4. Run the same gate.
 5. Promote only sources that produce current passable jobs.
 6. Keep slow ATS cache warm chunks at `5` until the timeout path is optimized.
+
+## 2026-08-06 - Preview trust fix after live user review
+
+User showed today's live Software Engineer `0-4` preview:
+
+- Fresh section showed `7` jobs.
+- Older valid section showed `5` jobs.
+- Problem row: `Honeywell - Software Engineer II - Digital Solutions - Morocco, Remote`.
+- Problem copy: stat said `new today`, but the value means newly found by NextOffer, not necessarily posted today.
+- Problem copy: section said newest first, but ranking is intentionally remote-first inside the fresh window.
+
+Code updates:
+
+- Tightened `frontend/lib/jobEngine.js` country-scoped remote eligibility.
+- `Remote - Country` and `Country, Remote` now reject for India users when the country is not India and there is no explicit worldwide/global/anywhere/APAC/India eligibility signal.
+- Added a focused reject list for country-scoped remote labels including `morocco`.
+- Kept valid global/open remote signals accepted:
+  - `Remote - Worldwide`
+  - `Remote APAC`
+  - `work from anywhere`
+  - explicit `remote India` / `India remote`
+- Updated preview stat label from `new today` to `newly found`.
+- Updated preview API sentence from `new since today's scan` to `newly found by NextOffer`.
+- Updated Fresh section copy to: `Remote-first matches. Newest jobs are ranked inside each work-mode tier.`
+- Older valid jobs remain in the separate `More Valid Jobs` section.
+
+Regression tests added:
+
+- `Morocco, Remote` now returns `india_rejected`.
+- `Remote - Worldwide` still returns `no_restriction_remote`.
+
+Validation:
+
+- `node --check frontend/lib/jobEngine.js` passed.
+- `node --check frontend/pages/index.js` passed.
+- `node --check frontend/pages/api/preview-jobs.js` passed.
+- `node --test test/jobEngine.test.js` passed: `96/96`.
+- Local check for the Honeywell row now returns:
+  - eligibility: `india_rejected`.
+  - reason: `Country-scoped remote location: morocco`.
+  - profile rejection: `location`.
+  - strict cache eligible: `false`.
+
+Daily quality after the tighter gate:
+
+- Companies scanned: `81`.
+- Fetch errors/timeouts: `0`.
+- Direct jobs scanned: `2711`.
+- India + freshness passed: `310`.
+- 0-4 profile passed: `33`.
+- Final visible preview jobs: `7`.
+- Daily sendable jobs: `5`.
+- Direct ATS target jobs: `7`.
+- Meets 5-direct-ATS target: `yes`.
+- Preview work modes: `remote=0`, `hybrid=1`, `onsite=6`.
+- Delivery work modes: `remote=0`, `hybrid=1`, `onsite=4`.
+- Verified source jobs used for delivery floor: `0`.
+
+Brutal interpretation:
+
+- The preview now has fewer remote jobs because the previous remote slot was not trustworthy for India.
+- This is the correct tradeoff.
+- The live direct supply still meets the immediate target of `5` sendable jobs.
+- The next supply bottleneck is now clearer: we need more real Remote India/global-India direct sources, not looser remote interpretation.
+
+Source expansion batch after the trust fix:
+
+- Ran `npm.cmd run source:fresh-direct-resolver`.
+- Verified web raw jobs: `4`.
+- Verified web company leads: `3`.
+- Verify-now company leads: `1`.
+- Verified platform company inbox leads: `40`.
+- Platform leads to resolve official source: `2`.
+- Platform leads with existing official source: `7`.
+- Gold targets: `3`.
+- Scout-now rows: `0`.
+- No company was promoted because no new official ATS proof passed.
+
+OpenTalent note:
+
+- `OpenTalent` appeared as a `verify_direct_ats_now` lead from Adzuna.
+- Official careers page exists at `https://www.opentalent.in/careers`.
+- The official page did not prove the exact Adzuna row `Junior Software Engineer Full stack Intern Cloud Counselage`.
+- Decision: do not promote yet. Keep as a verification lead until an official matching role/careers source is proven.
+
+Next move:
+
+1. Re-run source expansion in smaller platform-inbox slices because the full `verified_platform_company_inbox` stage hit its internal timeout.
+2. Prioritize real remote official-source conversions from `Matrix Requirements`, `TrickCV`, and the top Wellfound/Cutshort-style winners.
+3. Keep Honeywell watched, but do not allow country-scoped remote roles to rank as India-valid.
+4. Keep the public promise as `5-8 fresh strong jobs daily, remote first, never filler`.
+
+## 2026-08-06 - Claude agent continuation handoff
+
+Purpose of this section:
+
+- The next agent may be Claude, not Codex.
+- Read this before making changes.
+- Do not restart the product direction from scratch.
+- Do not add random scrapers or random company names.
+
+Product truth:
+
+- NextOffer is not another job board.
+- It is an India engineering job agent.
+- Promise: `5-8 fresh strong jobs daily, remote first, never filler`.
+- Source priority:
+  1. Direct company ATS/careers source.
+  2. Verified startup/platform source only when labeled correctly.
+  3. Hybrid India only after remote is exhausted.
+  4. Onsite India only after remote/hybrid are exhausted.
+- Fresh preview:
+  - Main fresh lane is `0-7 days`.
+  - Older valid lane is `8-14 days`, separate from fresh.
+  - Telegram should stay strict 7-day/fresh and strong, not padded.
+
+Current brutal status:
+
+- Approved direct radar companies: `81`.
+- Latest strict live quality after trust fix:
+  - Companies scanned: `81`.
+  - Fetch errors/timeouts: `0`.
+  - Direct jobs scanned: `2711`.
+  - India + freshness passed: `310`.
+  - 0-4 profile passed: `33`.
+  - Final visible preview jobs: `7`.
+  - Daily sendable jobs: `5`.
+  - Direct ATS target jobs: `7`.
+  - Preview work modes: `remote=0`, `hybrid=1`, `onsite=6`.
+  - Delivery work modes: `remote=0`, `hybrid=1`, `onsite=4`.
+- Important interpretation:
+  - The preview lost remote jobs because `Honeywell - Morocco, Remote` was correctly rejected.
+  - This is the right trust tradeoff.
+  - The supply bottleneck is real Remote India/global-India direct sources, not the scoring logic.
+
+Main code map:
+
+- `agent.js`
+  - Telegram bot and delivery loop.
+  - Scheduled delivery uses warmed cache plus live fetch.
+  - Keep Telegram delivery from warmed `job_cache`; do not make users wait for all sources at send time.
+- `frontend/pages/index.js`
+  - Landing page and preview UI.
+  - Current copy says `newly found`, not `new today`.
+  - Fresh lane copy says: `Remote-first matches. Newest jobs are ranked inside each work-mode tier.`
+- `frontend/pages/api/preview-jobs.js`
+  - Preview API.
+  - Uses cache first, then top-up.
+  - Message now says `newly found by NextOffer`.
+- `frontend/pages/api/webhook.js`
+  - Telegram webhook/onboarding.
+- `frontend/pages/api/signup.js`
+  - Landing signup.
+- `frontend/pages/api/feedback.js`
+  - Landing feedback/pro waitlist feedback table path.
+- `frontend/pages/admin.js`
+  - Admin panel.
+- `frontend/pages/api/admin/users.js`
+  - Admin users/cache/feedback data API.
+- `frontend/lib/jobEngine.js`
+  - Core truth engine: role gates, experience gates, India eligibility, freshness, ranking, queue building.
+  - This is the highest-risk file. Test before/after every edit.
+  - Country-scoped remote guard was added here. `Morocco, Remote` now rejects.
+- `frontend/lib/jobSources.js`
+  - Verified web/platform source fetchers: Adzuna, Jobicy, Wellfound-style research, Remotive, Himalayas, etc.
+  - These are verified/source/top-up lanes, not automatically Direct ATS.
+- `frontend/lib/sources/productCompanyRadar.js`
+  - Direct company ATS/careers radar.
+  - Approved source list and registry decisions live here.
+  - Recently promoted official sources include `Binance`, `Honeywell`, `Honeywell Aerospace`, `Emerson`, `TransUnion`, and `Matrice AI`.
+- `frontend/lib/sources/officialCareersJsonLd.js`
+  - Official company static/JSON-LD extractor.
+- `frontend/lib/radarCacheHealth.js`
+  - Admin cache health.
+- `frontend/lib/roleOptions.js`
+  - Public role options.
+
+Important scripts:
+
+- `npm.cmd run quality:daily`
+  - Main strict daily quality measurement.
+  - Produces `reports/daily-quality-gate-latest.*`.
+  - Use this for honest launch/supply numbers.
+- `npm.cmd run cache:warm:radar`
+  - Warms strict India direct radar jobs into `job_cache`.
+  - Use `WARM_RADAR_CHUNK_SIZE=5` for slow ATS families.
+- `npm.cmd run release:roles:exact`
+  - Measures cache-based preview/Telegram capacity by role and experience.
+  - This can look healthier than strict live quality because it uses warmed cache.
+- `npm.cmd run source:fresh-direct-resolver`
+  - Converts verified platform winners into official-source candidates.
+  - It must not promote without official careers/ATS proof.
+- `npm.cmd run radar:platform-inbox`
+  - Builds lane-wise verified platform company inbox.
+  - It may timeout when run as a full batch; next move is smaller slices or stage timeout repair.
+- `npm.cmd run test`
+  - Full test suite.
+- `node --test test/jobEngine.test.js`
+  - Fastest high-value trust test.
+
+Tests:
+
+- `test/jobEngine.test.js` is the most important file.
+- Latest focused run passed `96/96`.
+- Regression tests now cover:
+  - `Morocco, Remote` rejects for India users.
+  - `Remote - Worldwide` still passes.
+  - 0-4 users reject senior/5+ roles.
+  - Software-family sibling matching works.
+  - Verified source lanes remain separate from Direct ATS.
+
+Current dirty files from latest work:
+
+- `REMOTE_INDIA_PRODUCT_RESET.md`
+- `frontend/lib/jobEngine.js`
+- `frontend/pages/index.js`
+- `frontend/pages/api/preview-jobs.js`
+- `test/jobEngine.test.js`
+- Generated reports:
+  - `reports/daily-quality-gate-latest.*`
+  - `reports/daily-quality-gate-2026-08-06.*`
+  - `reports/fresh-direct-ats-resolver-latest.*`
+  - `reports/gold-source-resolver-latest.*`
+  - `reports/verified-web-promotion-leads.json`
+  - visible-winner report files
+
+Recent user-facing live preview issue and fix:
+
+- User saw `Honeywell - Software Engineer II - Digital Solutions - Morocco, Remote`.
+- It was wrongly treated as no-restriction remote.
+- Fix:
+  - `Country, Remote` and `Remote - Country` are rejected unless India/worldwide/global/APAC/anywhere/India eligibility is explicit.
+  - UI now says `newly found`, not `new today`.
+  - Fresh lane copy now admits remote-first sorting.
+
+Do not do:
+
+- Do not loosen India eligibility to get more jobs.
+- Do not label raw Adzuna/Naukri/LinkedIn/etc. rows as Direct ATS.
+- Do not promote Accenture/Microsoft/Google/Amazon from platform rows unless official ATS parser passes.
+- Do not chase `500` random companies.
+- Do not claim `10 brand-new jobs daily`.
+- Do not merge senior and junior lanes.
+- Do not remove verified startup/platform source lane; it is useful but must be labeled.
+
+Correct supply expansion approach:
+
+1. Start from visible/verified winners.
+2. Resolve official company careers/ATS.
+3. Run existing gates.
+4. Promote only if the official source returns current passable jobs.
+5. Prefer real Remote India/global-India proof.
+6. Use hybrid/onsite as backup only.
+
+Current source expansion queue:
+
+- `Matrix Requirements`
+  - Strong Wellfound remote India winner.
+  - Needs official company careers/ATS proof.
+- `TrickCV`
+  - Strong visible verified source winner.
+  - Needs official company careers/ATS proof.
+- `Gravity AI`
+  - Existing official source.
+  - Keep auditing/repairing as needed.
+- `OpenTalent`
+  - Appeared as `verify_direct_ats_now` from Adzuna.
+  - Official careers page exists: `https://www.opentalent.in/careers`.
+  - Do not promote yet because official page did not prove the exact Adzuna junior role.
+- `Honeywell`
+  - Keep watched, but reject non-India country-scoped remote rows.
+- `Nike`, `Netomi`, `JPMorgan Chase`, `Emerson`, `Ecolab`
+  - Existing official sources producing direct supply; audit rather than re-add.
+
+Operational next move for Claude:
+
+1. Run `node --test test/jobEngine.test.js` first.
+2. Run `npm.cmd run quality:daily` to get fresh honest numbers.
+3. Run `npm.cmd run source:fresh-direct-resolver`.
+4. If `radar:platform-inbox` times out, do not ignore it; repair/slice that stage.
+5. Promote at most `5-10` official sources per batch, only when proof passes.
+6. Update this `.md` with:
+   - command run,
+   - numbers,
+   - promotions,
+   - rejected sources and why,
+   - next move.
+
+Current best product decision:
+
+- Launch/feedback path is acceptable if user says yes, because daily sendable is `5`.
+- But do not market it as a huge job board.
+- Honest line:
+  - `Fresh India engineering jobs, remote first. Usually 5-8 strong matches daily. Direct company sources plus verified startup platforms. Never filler.`
+
+Final note for Claude:
+
+- The user is worried because supply is low and token/time has been spent without visible job-count growth.
+- Be brutally honest with numbers.
+- If a change does not increase trusted supply or trust quality, do not do it.
+- Every source promotion must answer: `Which exact fresh job did this official source produce today or this week?`
+
+## 2026-08-06 - Final quality run before handoff
+
+Command:
+
+- `npm.cmd run quality:daily`
+
+Result:
+
+- Companies scanned: `81`.
+- Fetch errors/timeouts: `0`.
+- Direct jobs scanned: `2713`.
+- India + freshness passed: `311`.
+- 0-4 profile passed: `33`.
+- Final visible preview jobs: `7`.
+- Daily sendable jobs: `5`.
+- Direct ATS target jobs: `7`.
+- Meets 5-job delivery floor: `yes`.
+- Preview work modes: `remote=0`, `hybrid=1`, `onsite=6`.
+- Delivery work modes: `remote=0`, `hybrid=1`, `onsite=4`.
+
+Top sendable jobs:
+
+1. `Emerson` - `Graduate Engineer Trainee` - hybrid India - Direct ATS.
+2. `JPMorgan Chase` - `Software Engineer II` - onsite India - Direct ATS.
+3. `Netomi` - `SDE II - Frontend` - onsite India - Direct ATS.
+4. `Ecolab` - `Associate Software Engineer` - onsite India - Direct ATS.
+5. `Nike` - `Software Engineer II, ITC` - onsite India - Direct ATS.
+
+Brutal truth:
+
+- After fixing the fake `Morocco, Remote` leak, supply is trust-clean.
+- Remote supply is thin today: `0` remote jobs in the strict Software Engineer `0-4` fresh preview.
+- The product still meets the immediate `5` sendable job floor, but the next agent must focus only on real Remote India/global-India official source conversions.
+
+Next agent focus:
+
+1. Do not loosen the remote/India gate.
+2. Find real Remote India/global-India roles first.
+3. Backtrace each winning role to official company careers/ATS.
+4. Promote only official sources that produce passable fresh jobs.
+5. Prioritize `Matrix Requirements`, `TrickCV`, Wellfound/Cutshort-style remote winners, and any existing source that has remote India proof.

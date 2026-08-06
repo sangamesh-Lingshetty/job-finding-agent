@@ -914,7 +914,7 @@ export default async function handler(req, res) {
       (result.displayedMatched || 0) < PREVIEW_TOTAL_JOB_LIMIT
         ? `Showing ${result.displayedMatched} strong matches: ${
             result.newArrivalCount || 0
-          } new since today's scan and ${
+          } newly found by NextOffer and ${
             result.stillFreshCount || 0
           } still fresh from the ${result.freshnessWindowDays || 7}-day window. We never pad with filler.`
         : result.message,

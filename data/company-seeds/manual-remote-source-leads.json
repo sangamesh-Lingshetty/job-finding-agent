@@ -1,0 +1,12 @@
+[
+  {
+    "disabled": true,
+    "company": "Example Company",
+    "title": "Software Engineer",
+    "location": "Remote India",
+    "url": "https://jobs.lever.co/example-company/example-job-id",
+    "source": "manual_remote_discovery_example",
+    "posted": "YYYY-MM-DD",
+    "notes": "Replace this example with real remote India/global-India leads from Wellfound, Cutshort, YC, founder posts, or official careers pages. This file is discovery-only and never user-visible."
+  }
+]

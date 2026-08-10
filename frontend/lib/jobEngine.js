@@ -385,10 +385,10 @@ const CONFIG = {
     nextjs: ["nextjs", "next.js", "react", "full stack"],
     backend: ["backend", "back end", "api", "server", "node"],
     frontend: ["frontend", "front end", "react", "javascript"],
-    fullstack: ["fullstack", "full stack", "frontend", "backend"],
-    "full stack": ["full stack", "fullstack", "frontend", "backend"],
-    "full stack developer": ["full stack", "fullstack", "frontend", "backend"],
-    "full stack engineer": ["full stack", "fullstack", "frontend", "backend"],
+    fullstack: ["fullstack", "full stack", "mern stack", "mern", "frontend", "backend"],
+    "full stack": ["full stack", "fullstack", "mern stack", "mern", "frontend", "backend"],
+    "full stack developer": ["full stack", "fullstack", "mern stack", "mern", "frontend", "backend"],
+    "full stack engineer": ["full stack", "fullstack", "mern stack", "mern", "frontend", "backend"],
     embedded: ["embedded", "embedded systems", "embedded linux", "bare metal", "firmware"],
     firmware: ["firmware", "embedded", "bootloader", "device driver"],
     fpga: ["fpga", "vhdl", "verilog", "rtl", "xilinx", "altera"],
@@ -1325,7 +1325,7 @@ const CONFIG = {
       "web engineer",
       "javascript engineer",
     ],
-    fullstack: ["full stack", "fullstack"],
+    fullstack: ["full stack", "fullstack", "mern stack", "mern"],
     devops: [
       "devops",
       "dev ops",
@@ -1502,6 +1502,8 @@ const CONFIG = {
     nextjs: ["frontend", "fullstack"],
     fullstack: ["fullstack", "backend", "frontend"],
     "full stack": ["fullstack", "backend", "frontend"],
+    "mern stack": ["fullstack", "backend", "frontend", "software"],
+    mern: ["fullstack", "backend", "frontend", "software"],
     "software engineer": ["software", "backend", "frontend", "fullstack"],
     "software developer": ["software", "backend", "frontend", "fullstack"],
     devops: ["devops"],
@@ -1962,6 +1964,17 @@ function computeIndiaEligibility(job) {
   const locationExcludeReject = CONFIG.LOCATION_RULES.INDIA_LOCATION_EXCLUDE_PATTERNS.find(
     (term) => includesTerm(locationText, term),
   );
+  const hasLocationRemoteSignal = hasAnyTerm(locationText, CONFIG.REMOTE_KEYWORDS);
+  const hasVagueRegionLocationSignal = hasAnyTerm(
+    locationText,
+    CONFIG.LOCATION_RULES.VAGUE_REGION_PATTERNS,
+  );
+  const hasSpecificNonIndiaLocation =
+    Boolean(locationText) &&
+    !hasIndiaLocationSignal &&
+    !hasOpenGlobalLocationSignal &&
+    !hasLocationRemoteSignal &&
+    !hasVagueRegionLocationSignal;
 
   if (
     (locationHardReject || locationExcludeReject) &&
@@ -1999,6 +2012,15 @@ function computeIndiaEligibility(job) {
     return {
       status: "india_rejected",
       reason: `Restricted location: ${hardReject}`,
+      verified: false,
+      possible: false,
+    };
+  }
+
+  if (hasSpecificNonIndiaLocation && !explicitIndiaEligibility) {
+    return {
+      status: "india_rejected",
+      reason: `Specific non-India job location: ${job.location || ""}`,
       verified: false,
       possible: false,
     };

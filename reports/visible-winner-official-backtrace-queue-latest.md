@@ -1,6 +1,6 @@
 # Role-First Official Backtrace Queue
 
-Generated: 2026-08-06T17:27:50.414Z
+Generated: 2026-08-10T18:41:33.037Z
 
 ## Rule
 
@@ -15,11 +15,11 @@ No board-only promotion. Promote only after a supported official ATS/company sou
 
 ## Queue
 
-- Matrix Requirements: Full Stack Engineer - Spring Boot + React | Remote India | 2026-07-30 | score=210 | find_official_careers_url_or_supported_ats
+- Matrix Requirements: Full Stack Engineer - Spring Boot + React | Remote India | 2026-07-30 | score=180 | find_official_careers_url_or_supported_ats
   - Source: WellfoundVerifiedResearch | https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react
   - Search: "Matrix Requirements" careers "Full Stack Engineer - Spring Boot + React"
   - Search: "Matrix Requirements" jobs "Full Stack Engineer - Spring Boot + React"
-- Gravity AI: Full Stack Engineer | Remote India / Bengaluru | 2026-07-30 | score=210 | repair_or_recheck_existing_radar_company
+- Gravity AI: Full Stack Engineer | Remote India / Bengaluru | 2026-07-30 | score=180 | repair_or_recheck_existing_radar_company
   - Source: WellfoundVerifiedResearch | https://wellfound.com/jobs/3991521-full-stack-engineer
   - Known radar: Gravity AI (official_jsonld:https://careers.gravity.fast/)
   - Search: "Gravity AI" careers "Full Stack Engineer"

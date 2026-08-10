@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T17:23:48.018Z",
+  "generatedAt": "2026-08-10T18:38:05.087Z",
   "purpose": "Promotion inbox for Verified India Web leads. Feed verify_direct_ats_now rows into the existing junior-source verifier, then promote only verified direct ATS companies into ProductCompanyRadar.",
   "user": {
     "id": "verified-web-promotion-software-0-4",
@@ -8,56 +8,11 @@
     "location": "India / Remote",
     "experience_level": "0-4 years"
   },
-  "rawJobs": 4,
-  "companyLeads": 3,
+  "rawJobs": 1,
+  "companyLeads": 1,
   "recommendedForVerification": 1,
-  "existingRadarLeads": 2,
+  "existingRadarLeads": 0,
   "topCompanyLeads": [
-    {
-      "company": "Nike",
-      "score": 98,
-      "freshJobs": 2,
-      "juniorJobs": 2,
-      "totalJobs": 2,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": true,
-      "existingRadarStatus": "keep_watch",
-      "existingAtsType": "workday",
-      "existingAtsSlug": "nike.wd1.myworkdayjobs.com|nike|nke",
-      "recommendedAction": "audit_existing_radar_entry",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5825755078",
-          "title": "Software Engineer I, ITC",
-          "company": "Nike",
-          "location": "India",
-          "source": "AdzunaVerifiedIndia",
-          "score": 98,
-          "posted": "2026-08-02",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 4d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5825755078?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer, full stack\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 4d ago, onsite india, early career match, 0 4 fit"
-        },
-        {
-          "id": "adzuna-verified-in-5825362243",
-          "title": "Software Engineer I, ITC",
-          "company": "Nike",
-          "location": "Karnataka, India",
-          "source": "AdzunaVerifiedIndia",
-          "score": 98,
-          "posted": "2026-08-02",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 4d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5825362243?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - software engineer i, early level signal found\ntitle: software engineer, software engineer i, engineer\nstack: software engineer, full stack\nrole: software, software engineer, software engineer i, engineer\nopportunity: posted 4d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
     {
       "company": "OpenTalent",
       "score": 100,
@@ -82,41 +37,10 @@
           "score": 100,
           "posted": "2026-08-04",
           "freshness": "recent",
-          "freshnessLabel": "Posted 2d ago",
+          "freshnessLabel": "Posted 6d ago",
           "locationStatus": "india_onsite_verified",
           "url": "https://www.adzuna.in/details/5827200211?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - junior software engineer, early level signal found\ntitle: software engineer, full stack, junior software engineer, engineer\nstack: software engineer, full stack\nrole: fullstack, software engineer, junior software engineer, engineer\nopportunity: posted 2d ago, onsite india, early career match, 0 4 fit"
-        }
-      ]
-    },
-    {
-      "company": "Netomi",
-      "score": 90,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "totalJobs": 1,
-      "sources": [
-        "AdzunaVerifiedIndia"
-      ],
-      "existingRadar": true,
-      "existingRadarStatus": "keep_watch",
-      "existingAtsType": "lever",
-      "existingAtsSlug": "netomi",
-      "recommendedAction": "audit_existing_radar_entry",
-      "sampleJobs": [
-        {
-          "id": "adzuna-verified-in-5824135172",
-          "title": "SDE I (FullStack)",
-          "company": "Netomi",
-          "location": "India",
-          "source": "AdzunaVerifiedIndia",
-          "score": 90,
-          "posted": "2026-08-01",
-          "freshness": "recent",
-          "freshnessLabel": "Posted 5d ago",
-          "locationStatus": "india_onsite_verified",
-          "url": "https://www.adzuna.in/details/5824135172?utm_medium=api&utm_source=ecc2f1f3",
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - sde i, early level signal found\ntitle: fullstack, sde, sde i\nstack: fullstack\nrole: fullstack, sde, sde i\nopportunity: posted 5d ago, onsite india, early career match, 0 4 fit"
+          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Experience Verified - Junior-friendly early-career role\nearly_career: Early Career Match - junior software engineer, early level signal found\ntitle: software engineer, full stack, junior software engineer, engineer\nstack: software engineer, full stack\nrole: fullstack, software engineer, junior software engineer, engineer\nopportunity: posted 6d ago, onsite india, early career match, 0 4 fit"
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-06T17:27:50.530Z",
+  "generatedAt": "2026-08-10T18:41:33.175Z",
   "policy": {
     "promise": "Get more strong fresh India/global-remote jobs without becoming another job board.",
     "sourceOrder": [
@@ -13,49 +13,25 @@
   "bottleneck": "The agent has good verified remote jobs, but too few are converted into permanent official company/ATS sources.",
   "targetOutcome": "Convert the highest-scoring verified remote winners into direct monitored company sources, then keep only sources that pass daily gates.",
   "currentSupply": {
-    "previewJobs": 8,
+    "previewJobs": 5,
     "telegramJobs": 5,
-    "telegramDirectJobs": 4,
-    "telegramVerifiedSourceJobs": 1,
+    "telegramDirectJobs": 5,
+    "telegramVerifiedSourceJobs": 0,
     "approvedFetchableCompanies": 81,
     "gapTo500": 419
   },
   "summary": {
     "backtraceRows": 3,
-    "telegramWinnerRows": 2,
+    "telegramWinnerRows": 0,
     "scoutNowRows": 0,
     "knownRadarRepairRows": 1,
     "manualOfficialResolveRows": 2,
     "actionCounts": {
-      "find_official_careers_or_supported_ats": 2,
-      "repair_or_refresh_existing_official_source": 1
+      "repair_or_refresh_existing_official_source": 1,
+      "find_official_careers_or_supported_ats": 2
     }
   },
   "topGoldTargets": [
-    {
-      "company": "Matrix Requirements",
-      "title": "Full Stack Engineer - Spring Boot + React",
-      "location": "Remote India",
-      "posted": "2026-07-30",
-      "source": "WellfoundVerifiedResearch",
-      "roleUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
-      "currentLane": "telegram_delivery",
-      "currentWorkMode": "remote",
-      "currentVisibleSource": "WellfoundVerifiedResearch",
-      "knownRadarCompany": null,
-      "directAtsCandidates": [],
-      "officialDiscoveryUrls": [],
-      "action": "find_official_careers_or_supported_ats",
-      "resolverScore": 415,
-      "promotionAllowedNow": false,
-      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
-      "searchQueries": [
-        "\"Matrix Requirements\" careers \"Full Stack Engineer - Spring Boot + React\"",
-        "\"Matrix Requirements\" jobs \"Full Stack Engineer - Spring Boot + React\"",
-        "\"Matrix Requirements\" \"Full Stack Engineer - Spring Boot + React\" \"India\"",
-        "\"Matrix Requirements\" software engineer careers India remote"
-      ]
-    },
     {
       "company": "Gravity AI",
       "title": "Full Stack Engineer",
@@ -63,9 +39,9 @@
       "posted": "2026-07-30",
       "source": "WellfoundVerifiedResearch",
       "roleUrl": "https://wellfound.com/jobs/3991521-full-stack-engineer",
-      "currentLane": "Strong Match",
-      "currentWorkMode": "remote",
-      "currentVisibleSource": "ProductCompanyRadar",
+      "currentLane": "",
+      "currentWorkMode": "",
+      "currentVisibleSource": "",
       "knownRadarCompany": {
         "name": "Gravity AI",
         "atsType": "official_jsonld",
@@ -78,7 +54,7 @@
       "directAtsCandidates": [],
       "officialDiscoveryUrls": [],
       "action": "repair_or_refresh_existing_official_source",
-      "resolverScore": 390,
+      "resolverScore": 275,
       "promotionAllowedNow": false,
       "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
       "searchQueries": [
@@ -110,6 +86,30 @@
         "\"TrickCV\" jobs \"Software Engineer\"",
         "\"TrickCV\" \"Software Engineer\" \"India\"",
         "\"TrickCV\" software engineer careers India remote"
+      ]
+    },
+    {
+      "company": "Matrix Requirements",
+      "title": "Full Stack Engineer - Spring Boot + React",
+      "location": "Remote India",
+      "posted": "2026-07-30",
+      "source": "WellfoundVerifiedResearch",
+      "roleUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
+      "currentLane": "",
+      "currentWorkMode": "",
+      "currentVisibleSource": "",
+      "knownRadarCompany": null,
+      "directAtsCandidates": [],
+      "officialDiscoveryUrls": [],
+      "action": "find_official_careers_or_supported_ats",
+      "resolverScore": 240,
+      "promotionAllowedNow": false,
+      "promotionBlockedReason": "Needs official company/ATS proof before ProductCompanyRadar promotion.",
+      "searchQueries": [
+        "\"Matrix Requirements\" careers \"Full Stack Engineer - Spring Boot + React\"",
+        "\"Matrix Requirements\" jobs \"Full Stack Engineer - Spring Boot + React\"",
+        "\"Matrix Requirements\" \"Full Stack Engineer - Spring Boot + React\" \"India\"",
+        "\"Matrix Requirements\" software engineer careers India remote"
       ]
     }
   ],

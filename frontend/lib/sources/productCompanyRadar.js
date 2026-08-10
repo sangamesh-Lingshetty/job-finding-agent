@@ -172,6 +172,54 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
     ],
   },
   {
+    name: "Troopr.ai",
+    priority: 1,
+    atsType: "official_jsonld",
+    atsSlug: "https://troopr.freshteam.com/jobs",
+    careersUrl: "https://troopr.freshteam.com/jobs",
+    officialHosts: ["troopr.freshteam.com"],
+    remoteIndiaConfidence: "high",
+    officialStaticJobs: [
+      {
+        title: "MERN Stack Software Product Developer (Remote)",
+        url: "https://troopr.freshteam.com/jobs/eqRkOkjUJvtw/mern-stack-software-product-developer-remote",
+        location: "Bengaluru, India / Remote India",
+        posted: "2026-08-11",
+        employmentType: "Full Time",
+        requiredEvidence: [
+          "MERN Stack Software Product Developer (Remote)",
+          "Bengaluru, India",
+          "Remote",
+        ],
+        description: "Official Freshteam role for Troopr Labs / Enjo. MERN product developer role using React, Node.js, MongoDB, and AI products. Wellfound cross-check shows Remote India and 1+ years junior-friendly proof.",
+        freshnessEvidence: "Wellfound Remote India result showed the matching Troopr.ai AI-First MERN Stack Developer as posted today on 2026-08-11.",
+        sourceEvidence: "Official Troopr Freshteam job URL.",
+      },
+    ],
+  },
+  {
+    name: "Wysa",
+    priority: 1,
+    atsType: "official_jsonld",
+    atsSlug: "https://www.wysa.com/careers",
+    careersUrl: "https://www.wysa.com/careers",
+    officialHosts: ["www.wysa.com", "wysa.com"],
+    remoteIndiaConfidence: "high",
+    officialStaticJobs: [
+      {
+        title: "Associate Full Stack Engineer",
+        url: "https://www.wysa.com/careers",
+        location: "Bengaluru, India / Remote India",
+        firstSeen: "2026-08-11",
+        employmentType: "Full Time",
+        requiredEvidence: ["Associate Full Stack Engineer"],
+        description: "Official Wysa careers page lists Associate Full Stack Engineer under current openings. Wellfound cross-check shows the matching junior/full-stack India remote lane with 1+ years proof.",
+        freshnessEvidence: "First seen on the official Wysa careers page by NextOffer on 2026-08-11; the official page does not expose a posted date.",
+        sourceEvidence: "Official Wysa careers page.",
+      },
+    ],
+  },
+  {
     name: "Matrice AI",
     priority: 1,
     atsType: "official_jsonld",
@@ -352,6 +400,8 @@ const COMPANY_REGISTRY_DECISIONS = {
   Netomi: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Ontic: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "Gravity AI": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "Troopr.ai": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Wysa: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "Matrice AI": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "SaaS Labs": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Sophos: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
@@ -440,7 +490,7 @@ const COMPANY_REGISTRY_DECISIONS = {
   Veza: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   CertifyOS: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Harvey: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
-  NETGEAR: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  NETGEAR: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "d-Matrix": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   "Reo.Dev": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   FUTO: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
@@ -2231,7 +2281,7 @@ function normalizeOfficialJsonLdJob(company, job) {
 }
 
 function staticEvidenceMatches(html = "", job = {}) {
-  const haystack = safeText(html, 120000).toLowerCase();
+  const haystack = safeText(html, 2000000).toLowerCase();
   const evidenceTerms = [
     job.title,
     ...(Array.isArray(job.requiredEvidence) ? job.requiredEvidence : []),

@@ -1,11 +1,11 @@
 # Radar Source Priority
 
-Generated: 2026-08-02T15:22:02.191Z
+Generated: 2026-08-10T19:28:35.532Z
 
 ## Registry Reality
 
-- Total registry entries: 164
-- Approved active ATS companies measured by shortlist/scout: 70
+- Total registry entries: 173
+- Approved active ATS companies measured by shortlist/scout: 82
 
 ## Why 1242 Becomes The Visible List
 
@@ -27,34 +27,54 @@ Generated: 2026-08-02T15:22:02.191Z
 
 ## Proven Direct Producers
 
-1. Finastra Technology: qualified=2, previewActive=14, strictIndia=20
-2. Vertiv Group: qualified=1, previewActive=9, strictIndia=29
-3. American Express: qualified=1, previewActive=6, strictIndia=8
+1. GoKwik: qualified=3, previewActive=18, strictIndia=20
+2. Vertiv Group: qualified=3, previewActive=17, strictIndia=37
+3. NielsenIQ: qualified=3, previewActive=17, strictIndia=17
+4. Maersk: qualified=1, previewActive=10, strictIndia=12
+5. Rubrik: qualified=1, previewActive=6, strictIndia=14
+6. Stripe: qualified=1, previewActive=5, strictIndia=21
+7. Sophos: qualified=1, previewActive=4, strictIndia=26
+8. Ontic: qualified=1, previewActive=4, strictIndia=7
+9. Scrut Automation: qualified=1, previewActive=3, strictIndia=6
+10. Headout: qualified=1, previewActive=2, strictIndia=8
 
 ## Approved Companies To Diagnose
 
-_No profile-repair companies found._
+1. Paytm: previewActive=44, strictIndia=176, sample=no sample
+2. Skylo: previewActive=14, strictIndia=34, sample=no sample
+3. GitLab: previewActive=13, strictIndia=21, sample=no sample
+4. Signzy: previewActive=12, strictIndia=38, sample=no sample
+5. BrowserStack: previewActive=12, strictIndia=22, sample=no sample
+6. Razorpay: previewActive=10, strictIndia=14, sample=no sample
+7. Zscaler: previewActive=9, strictIndia=30, sample=no sample
+8. Zeta: previewActive=9, strictIndia=25, sample=no sample
+9. Five9: previewActive=8, strictIndia=30, sample=no sample
+10. MongoDB: previewActive=8, strictIndia=30, sample=no sample
+11. WebEngage: previewActive=7, strictIndia=16, sample=no sample
+12. AlphaSense: previewActive=6, strictIndia=26, sample=no sample
 
 ## Stale Watchlist
 
-_No stale-watch companies found._
+1. Point72: strictIndia=27, previewActive=0
+2. Comprinno: strictIndia=23, previewActive=0
+3. Drivetrain: strictIndia=22, previewActive=0
+4. Kobie: strictIndia=12, previewActive=0
+5. Redwood Software: strictIndia=10, previewActive=0
+6. Datadog: strictIndia=9, previewActive=0
+7. Light & Wonder: strictIndia=9, previewActive=0
+8. Yugabyte: strictIndia=9, previewActive=0
+9. ClickHouse: strictIndia=8, previewActive=0
+10. Druva: strictIndia=8, previewActive=0
 
 ## Candidate Repair Backlog
 
-- Failed candidates: 0
+- Failed candidates: 15
+- fail_no_strict_india_jobs: 5
+- fail_no_relevant_radar_roles: 10
 
 ## Verified Web Leads To Convert Into Direct ATS Proof
 
-1. Phenom: junior=3, fresh=6, score=100, source=AdzunaVerifiedIndia
-2. Amazon: junior=2, fresh=3, score=84, source=AdzunaVerifiedIndia
-3. Light & Wonder: junior=2, fresh=2, score=100, source=AdzunaVerifiedIndia
-4. Align Technology: junior=2, fresh=2, score=100, source=AdzunaVerifiedIndia
-5. Capgemini: junior=2, fresh=2, score=100, source=AdzunaVerifiedIndia
-6. Vertiv Group: junior=2, fresh=2, score=98, source=AdzunaVerifiedIndia
-7. veralto: junior=1, fresh=2, score=100, source=AdzunaVerifiedIndia
-8. Upland Software: junior=1, fresh=2, score=100, source=AdzunaVerifiedIndia
-9. American Express: junior=1, fresh=2, score=100, source=AdzunaVerifiedIndia
-10. Blueberry Digital Labs: junior=1, fresh=1, score=100, source=AdzunaVerifiedIndia
+1. OpenTalent: junior=1, fresh=1, score=100, source=AdzunaVerifiedIndia
 
 ## Company-Source-First Policy
 

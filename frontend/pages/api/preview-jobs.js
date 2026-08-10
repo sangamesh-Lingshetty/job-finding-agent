@@ -39,6 +39,10 @@ const PREVIEW_TOTAL_JOB_LIMIT = 10;
 const PREVIEW_EXPLORE_OLDER_LIMIT = 10;
 const PREVIEW_VERIFIED_WEB_LIMIT = 10;
 const PREVIEW_RATE_LIMIT_PER_HOUR = 10;
+const PREVIEW_TOP_UP_MIN_DISPLAYED = Math.min(
+  PREVIEW_TOTAL_JOB_LIMIT,
+  Number(process.env.PREVIEW_TOP_UP_MIN_DISPLAYED || 5),
+);
 const PREVIEW_DIRECT_TOP_UP_ENABLED =
   process.env.PREVIEW_DIRECT_TOP_UP_ENABLED !== "0";
 
@@ -873,7 +877,7 @@ export default async function handler(req, res) {
 
   let result = scorePreviewJobs(jobs, user);
 
-  if (!fastOnly && (result.displayedMatched || 0) < PREVIEW_TOTAL_JOB_LIMIT) {
+  if (!fastOnly && (result.displayedMatched || 0) < PREVIEW_TOP_UP_MIN_DISPLAYED) {
     try {
       const growthJobs = await runVerifiedGrowthTopUp(user);
       if (growthJobs.length > 0) {
@@ -889,7 +893,7 @@ export default async function handler(req, res) {
   if (
     !fastOnly &&
     PREVIEW_DIRECT_TOP_UP_ENABLED &&
-    (result.displayedMatched || 0) < PREVIEW_TOTAL_JOB_LIMIT
+    (result.displayedMatched || 0) < PREVIEW_TOP_UP_MIN_DISPLAYED
   ) {
     try {
       const directTopUpJobs = await runLivePreviewScan(user);
@@ -907,8 +911,13 @@ export default async function handler(req, res) {
     cacheTotal,
     liveTopUp,
     targetVisible: PREVIEW_TOTAL_JOB_LIMIT,
-    needsMore: (result.displayedMatched || 0) < PREVIEW_TOTAL_JOB_LIMIT,
-    resultMode: fastOnly ? "fast" : "filled",
+    deliveryFloor: PREVIEW_TOP_UP_MIN_DISPLAYED,
+    needsMore: (result.displayedMatched || 0) < PREVIEW_TOP_UP_MIN_DISPLAYED,
+    resultMode: fastOnly
+      ? "fast"
+      : (result.displayedMatched || 0) >= PREVIEW_TOP_UP_MIN_DISPLAYED
+        ? "cache_floor_met"
+        : "filled",
     message:
       (result.displayedMatched || 0) > 0 &&
       (result.displayedMatched || 0) < PREVIEW_TOTAL_JOB_LIMIT

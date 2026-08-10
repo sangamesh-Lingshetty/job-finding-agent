@@ -222,6 +222,39 @@ test("keeps plain remote jobs sendable only when no country restriction is found
   assert.equal(engine.isVerifiedLocationEligibleForUser(job, juniorIndiaUser), true);
 });
 
+test("rejects specific non-India onsite locations even when description mentions remote", () => {
+  const job = {
+    id: "warsaw-onsite-remote-copy",
+    title: "Backend Engineer",
+    company: "Remote Copy Co",
+    location: "Warsaw, OnSite",
+    description: "Remote-first team building Node.js services across global markets.",
+    source: "Ashby",
+    url: "https://example.com/warsaw-onsite",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_rejected");
+  assert.equal(engine.isVerifiedLocationEligibleForUser(job, juniorIndiaUser), false);
+  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "location");
+});
+
+test("rejects specific non-India office countries despite generic remote-first copy", () => {
+  const job = {
+    id: "saudi-specific-remote-copy",
+    title: "Software Engineer",
+    company: "Remote Copy Co",
+    location: "Saudi Arabia",
+    description: "Join a remote-first engineering culture building APIs.",
+    source: "Ashby",
+    url: "https://example.com/saudi-specific",
+    posted: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getIndiaEligibility(job).status, "india_rejected");
+  assert.equal(engine.isVerifiedLocationEligibleForUser(job, juniorIndiaUser), false);
+});
+
 test("rejects plain remote jobs with US-only restrictions", () => {
   const job = {
     id: "plain-remote-us-only",

@@ -1,6 +1,6 @@
 # Gold Source Resolver
 
-Generated: 2026-08-06T17:27:50.530Z
+Generated: 2026-08-10T18:41:33.175Z
 
 ## Rule
 
@@ -12,31 +12,25 @@ The agent has good verified remote jobs, but too few are converted into permanen
 
 ## Current Supply
 
-- Preview jobs: 8
+- Preview jobs: 5
 - Telegram jobs: 5
-- Telegram Direct ATS jobs: 4
-- Telegram Verified Source jobs: 1
+- Telegram Direct ATS jobs: 5
+- Telegram Verified Source jobs: 0
 - Approved fetchable companies: 81
 - Gap to 500: 419
 
 ## Resolver Summary
 
 - Backtrace rows: 3
-- Telegram winner rows in resolver: 2
+- Telegram winner rows in resolver: 0
 - Scout-now rows: 0
 - Known radar repair rows: 1
 - Manual official resolve rows: 2
-- Action mix: {"find_official_careers_or_supported_ats":2,"repair_or_refresh_existing_official_source":1}
+- Action mix: {"repair_or_refresh_existing_official_source":1,"find_official_careers_or_supported_ats":2}
 
 ## Top Gold Targets
 
-- Matrix Requirements: Full Stack Engineer - Spring Boot + React | Remote India | score=415 | find_official_careers_or_supported_ats
-  - Current lane: telegram_delivery (WellfoundVerifiedResearch)
-  - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
-  - Search: "Matrix Requirements" careers "Full Stack Engineer - Spring Boot + React"
-  - Search: "Matrix Requirements" jobs "Full Stack Engineer - Spring Boot + React"
-- Gravity AI: Full Stack Engineer | Remote India / Bengaluru | score=390 | repair_or_refresh_existing_official_source
-  - Current lane: Strong Match (ProductCompanyRadar)
+- Gravity AI: Full Stack Engineer | Remote India / Bengaluru | score=275 | repair_or_refresh_existing_official_source
   - Known official source: official_jsonld:https://careers.gravity.fast/
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "Gravity AI" careers "Full Stack Engineer"
@@ -45,6 +39,10 @@ The agent has good verified remote jobs, but too few are converted into permanen
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "TrickCV" careers "Software Engineer"
   - Search: "TrickCV" jobs "Software Engineer"
+- Matrix Requirements: Full Stack Engineer - Spring Boot + React | Remote India | score=240 | find_official_careers_or_supported_ats
+  - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
+  - Search: "Matrix Requirements" careers "Full Stack Engineer - Spring Boot + React"
+  - Search: "Matrix Requirements" jobs "Full Stack Engineer - Spring Boot + React"
 
 ## Next Move
 

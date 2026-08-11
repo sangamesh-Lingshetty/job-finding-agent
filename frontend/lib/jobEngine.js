@@ -2717,6 +2717,7 @@ function normalizeExperienceText(value = "") {
 function extractRequiredYears(job) {
   const text = normalizeExperienceText(`${job.title || ""} ${job.description || ""}`);
   const signals = [];
+  const rangeSpans = [];
   const rangePattern =
     /\b(\d{1,2})\s*(?:-|to)\s*(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\b/g;
   const patterns = [
@@ -2728,6 +2729,10 @@ function extractRequiredYears(job) {
   ];
 
   for (const match of text.matchAll(rangePattern)) {
+    rangeSpans.push({
+      start: match.index || 0,
+      end: (match.index || 0) + match[0].length,
+    });
     signals.push({
       min: Number(match[1]),
       max: Number(match[2]),
@@ -2736,6 +2741,15 @@ function extractRequiredYears(job) {
 
   for (const pattern of patterns) {
     for (const match of text.matchAll(pattern)) {
+      const matchIndex = match.index || 0;
+      if (
+        rangeSpans.some(
+          (span) => matchIndex >= span.start && matchIndex < span.end,
+        )
+      ) {
+        continue;
+      }
+
       signals.push({
         min: Number(match[1]),
         max: null,

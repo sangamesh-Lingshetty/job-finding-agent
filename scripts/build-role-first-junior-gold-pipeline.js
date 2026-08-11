@@ -133,6 +133,11 @@ const SOFTWARE_ROLE_REGEXES = [
   /\bsoftware\s+engineering\b/i,
   /\bsoftware\s+developer\b/i,
   /\bsoftware\s+developer\s+intern(?:ship)?\b/i,
+  /\bweb\s+developer\b/i,
+  /\bpython\s+developer\b/i,
+  /\bflutter\s+developer\b/i,
+  /\bandroid\s+developer\b/i,
+  /\breact\s+native\s+developer\b/i,
   /\bbackend\s+(?:engineer|developer)\b/i,
   /\bfront\s*end\s+(?:engineer|developer)\b/i,
   /\bfull\s*stack\s+(?:engineer|developer)\b/i,
@@ -551,6 +556,16 @@ function hasSeniorOrMidSignal(lead = {}) {
   return includesAny(text, SENIOR_OR_MID_REGEXES);
 }
 
+function hasVerifiedPlatformJuniorDeveloperTitle(lead = {}) {
+  const title = safeText(lead.title);
+  return includesAny(title, [
+    /\bsde\s*-?\s*(?:i|1)?\s*intern(?:ship)?\b/i,
+    /\bfull\s*stack\s+sde\s+intern(?:ship)?\b/i,
+    /\binternship\s+full\s*stack\s+engineer\b/i,
+    /\b(?:web|python|flutter|android|react\s+native)\s+developer\s+intern(?:ship)?\b/i,
+  ]);
+}
+
 function hasJuniorMonthsProof(text = "") {
   for (const match of String(text || "").matchAll(/\b(\d{1,2})\+?\s+months?\s+(?:of\s+)?experience\b/gi)) {
     const months = Number(match[1]);
@@ -567,6 +582,7 @@ function isOpenLevelDirectSoftwareLead(lead = {}) {
 function isRoleFirstJuniorLead(lead = {}) {
   if (!lead?.title || !lead?.url) return false;
   if (hasSeniorOrMidSignal(lead)) return false;
+  if (hasVerifiedPlatformJuniorDeveloperTitle(lead)) return true;
   if (!hasSoftwareRoleSignal(lead)) return false;
   if (hasInputJuniorProof(lead)) return true;
   return isOpenLevelDirectSoftwareLead(lead);

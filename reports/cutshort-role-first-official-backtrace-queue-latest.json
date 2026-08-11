@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-08-11T17:47:46.735Z",
+  "purpose": "Convert verified board winners into official company/ATS sources before ProductCompanyRadar promotion.",
+  "rule": "No board-only promotion. Promote only after a supported official ATS/company source passes India, freshness, role, and 0-4 gates.",
+  "targetUser": {
+    "id": "role-first-junior-gold-software-0-4",
+    "job_role": "Software Engineer",
+    "keywords": "software engineer, associate software engineer, software engineer i, sde i, sde 1, backend, frontend, full stack, fullstack, mobile, react native, java, python, javascript, react, node",
+    "location": "India / Remote",
+    "experience_level": "0-4 years"
+  },
+  "summary": {
+    "roleLeadsInspected": 0,
+    "queueCompanies": 0,
+    "directAtsResolved": 0,
+    "goldRoleProducers": 0
+  },
+  "queue": []
+}

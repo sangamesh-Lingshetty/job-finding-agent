@@ -1804,6 +1804,34 @@ test("0-4 users still accept explicit 2-4 year ranges", () => {
   assert.equal(fit.label, "0-4 fit");
 });
 
+test("0-4 users parse mixed 1-5 year ranges without treating the upper bound as standalone senior proof", () => {
+  const juniorFriendlyIndiaUser = {
+    id: "u1-0-4-mixed-range",
+    job_role: "Software Engineer",
+    keywords: ["golang", "backend"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "one-five-range",
+    title: "Software Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Looking for 1-5 years experience building Golang backend services.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/one-five-range",
+    posted: new Date().toISOString(),
+  };
+
+  const requiredYears = engine.extractRequiredYears(job);
+  const fit = engine.getExperienceFit(job, juniorFriendlyIndiaUser);
+
+  assert.equal(requiredYears.min, 1);
+  assert.equal(requiredYears.max, 5);
+  assert.equal(fit.status, "experience_verified");
+  assert.equal(fit.label, "0-4 fit");
+});
+
 test("2-4 users reject senior titles even when years are omitted", () => {
   const twoToFourUser = {
     id: "u1-2-4-no-senior",

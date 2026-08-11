@@ -1,0 +1,1566 @@
+{
+  "generatedAt": "2026-08-11T18:04:11.139Z",
+  "stages": [
+    {
+      "name": "wellfound_export_ingest",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/ingest-wellfound-remote-export.js",
+      "ok": true,
+      "exitCode": 0,
+      "startedAt": "2026-08-11T18:04:02.108Z",
+      "finishedAt": "2026-08-11T18:04:02.379Z",
+      "durationMs": 271,
+      "stdout": "Wellfound Remote Export Ingest\nSkipped: input text not found or empty\nInput: D:\\job hunting agent\\data\\company-seeds\\wellfound-remote-export.txt\nReport: D:\\job hunting agent\\reports\\wellfound-export-ingest-latest.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "wellfound_official_backtrace",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-role-first-junior-gold-pipeline.js",
+      "ok": true,
+      "exitCode": 0,
+      "startedAt": "2026-08-11T18:04:02.385Z",
+      "finishedAt": "2026-08-11T18:04:11.139Z",
+      "durationMs": 8754,
+      "stdout": "◇ injected env (8) from .env // tip: ◈ encrypted .env [www.dotenvx.com]\n[1/11] Inspecting Web Developer Intern (Full Stack) at TantrShell\n[2/11] Inspecting Flutter Developer Intern (Remote) at WhatBytes\n[3/11] Inspecting Software Engineering Intern – MCP Server Development at Kyron Data Tech\n[4/11] Inspecting Android Developer Intern (Kotlin / React Native – Scratch Build) at WellMindAi\n[5/11] Inspecting Junior Software Developer at Sygnius Digital\n[6/11] Inspecting Software Engineer Intern (Next.js, Supabase & AI) at Vitraga\n[7/11] Inspecting Python Developer Intern (Web Scraping & Data Engineering) at Veloxio Technologies\n[8/11] Inspecting Software Development Engineer (SDE-1) Intern at YummyPerks\n[9/11] Inspecting SDE Intern at Decentro\n[10/11] Inspecting Internship Full Stack Engineer – Next.js (Website Front-end + Backend) at Obrive Industries\n[11/11] Inspecting Full Stack SDE Intern- Founding Team at TaskLabs\nRole-first junior gold pipeline complete\nRole leads found: 11\nRole leads inspected: 11\nGold role producers: 0\nNew seed candidates added: 0\nOfficial backtrace queue: 11\nSeed output: D:\\job hunting agent\\data\\company-seeds\\role-first-junior-direct-ats-candidates.json\nReport: D:\\job hunting agent\\reports\\role-first-junior-gold-pipeline-latest.json\nOfficial queue: D:\\job hunting agent\\reports\\role-first-official-backtrace-queue-latest.json\n",
+      "stderr": ""
+    }
+  ],
+  "ingest": {
+    "generatedAt": "2026-08-11T18:04:02.325Z",
+    "inputPath": "D:\\job hunting agent\\data\\company-seeds\\wellfound-remote-export.txt",
+    "outputLeadsPath": "D:\\job hunting agent\\data\\company-seeds\\wellfound-remote-export-leads.json",
+    "verifiedResearchPath": "D:\\job hunting agent\\data\\verified-junior-backup-research.json",
+    "skipped": true,
+    "reason": "input_text_not_found_or_empty",
+    "summary": {
+      "companyBlocks": 0,
+      "rawCandidates": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "appended": 0,
+      "duplicates": 0,
+      "maxAppend": 40
+    },
+    "rejectionMix": {},
+    "accepted": [],
+    "appended": [],
+    "rejected": []
+  },
+  "roleFirst": {
+    "generatedAt": "2026-08-11T18:04:11.110Z",
+    "purpose": "Role-first junior supply: exact role URLs -> direct ATS proof -> trusted 0-4 India Software Engineer producer seeds.",
+    "targetUser": {
+      "id": "role-first-junior-gold-software-0-4",
+      "job_role": "Software Engineer",
+      "keywords": "software engineer, associate software engineer, software engineer i, sde i, sde 1, backend, frontend, full stack, fullstack, mobile, react native, java, python, javascript, react, node",
+      "location": "India / Remote",
+      "experience_level": "0-4 years"
+    },
+    "config": {
+      "roleLimit": 50,
+      "roleOffset": 0,
+      "fetchTimeoutMs": 25000,
+      "companyTimeoutMs": 30000,
+      "rateLimitMs": 600,
+      "discoveryPageLimit": 2,
+      "manualRoleLeads": "data\\company-seeds\\wellfound-remote-export-leads.json",
+      "seedOutput": "data\\company-seeds\\role-first-junior-direct-ats-candidates.json",
+      "officialBacktraceQueueJson": "reports\\role-first-official-backtrace-queue-latest.json",
+      "officialBacktraceQueueMd": "reports\\role-first-official-backtrace-queue-latest.md"
+    },
+    "summary": {
+      "roleLeadsFound": 11,
+      "roleLeadsInspected": 11,
+      "directAtsResolved": 0,
+      "goldRoleProducers": 0,
+      "seedCandidatesTotal": 1,
+      "seedCandidatesAdded": 0,
+      "decisions": {
+        "reject_no_direct_ats_from_role_url": 11
+      }
+    },
+    "juniorProducerScorecard": {
+      "rows": [
+        {
+          "company": "Decentro",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "SDE Intern",
+              "location": "Remote India",
+              "posted": "2026-08-10",
+              "url": "https://wellfound.com/company/decentro/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "SDE Intern",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "Kyron Data Tech",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Software Engineering Intern – MCP Server Development",
+              "location": "Remote Worldwide",
+              "posted": "2026-08-08",
+              "url": "https://wellfound.com/company/kyron-data-tech/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Software Engineering Intern – MCP Server Development",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "Obrive Industries",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Internship Full Stack Engineer – Next.js (Website Front-end + Backend)",
+              "location": "Remote Worldwide",
+              "posted": "2026-08-07",
+              "url": "https://wellfound.com/company/obrive-industries/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Internship Full Stack Engineer – Next.js (Website Front-end + Backend)",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "Sygnius Digital",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Junior Software Developer",
+              "location": "Remote India",
+              "posted": "2026-08-07",
+              "url": "https://wellfound.com/company/sygnius-digital/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Junior Software Developer",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "TantrShell",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Web Developer Intern (Full Stack)",
+              "location": "Remote India",
+              "posted": "2026-08-10",
+              "url": "https://wellfound.com/company/tantrshell/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Web Developer Intern (Full Stack)",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "TaskLabs",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Full Stack SDE Intern- Founding Team",
+              "location": "Remote India",
+              "posted": "2026-08-07",
+              "url": "https://wellfound.com/company/tasklabs/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Full Stack SDE Intern- Founding Team",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "Veloxio Technologies",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Python Developer Intern (Web Scraping & Data Engineering)",
+              "location": "Remote Worldwide",
+              "posted": "2026-08-05",
+              "url": "https://wellfound.com/company/veloxio-technologies/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Python Developer Intern (Web Scraping & Data Engineering)",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "Vitraga",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Software Engineer Intern (Next.js, Supabase & AI)",
+              "location": "Remote Worldwide",
+              "posted": "2026-08-06",
+              "url": "https://wellfound.com/company/vitraga/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Software Engineer Intern (Next.js, Supabase & AI)",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "WellMindAi",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Android Developer Intern (Kotlin / React Native – Scratch Build)",
+              "location": "Remote Worldwide",
+              "posted": "2026-08-08",
+              "url": "https://wellfound.com/company/wellmindai/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Android Developer Intern (Kotlin / React Native – Scratch Build)",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "WhatBytes",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Flutter Developer Intern (Remote)",
+              "location": "Remote Worldwide",
+              "posted": "2026-08-10",
+              "url": "https://wellfound.com/company/whatbytes/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Flutter Developer Intern (Remote)",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "YummyPerks",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Software Development Engineer (SDE-1) Intern",
+              "location": "Remote India",
+              "posted": "2026-08-05",
+              "url": "https://wellfound.com/company/yummyperks/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Software Development Engineer (SDE-1) Intern",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        }
+      ],
+      "activeJuniorProducers": [],
+      "staleJuniorProducers": [],
+      "classifierRepairQueue": [],
+      "fetchRepairQueue": [
+        {
+          "company": "Decentro",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "SDE Intern",
+              "location": "Remote India",
+              "posted": "2026-08-10",
+              "url": "https://wellfound.com/company/decentro/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "SDE Intern",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "Kyron Data Tech",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Software Engineering Intern – MCP Server Development",
+              "location": "Remote Worldwide",
+              "posted": "2026-08-08",
+              "url": "https://wellfound.com/company/kyron-data-tech/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Software Engineering Intern – MCP Server Development",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "Obrive Industries",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Internship Full Stack Engineer – Next.js (Website Front-end + Backend)",
+              "location": "Remote Worldwide",
+              "posted": "2026-08-07",
+              "url": "https://wellfound.com/company/obrive-industries/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Internship Full Stack Engineer – Next.js (Website Front-end + Backend)",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "Sygnius Digital",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Junior Software Developer",
+              "location": "Remote India",
+              "posted": "2026-08-07",
+              "url": "https://wellfound.com/company/sygnius-digital/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Junior Software Developer",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "TantrShell",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Web Developer Intern (Full Stack)",
+              "location": "Remote India",
+              "posted": "2026-08-10",
+              "url": "https://wellfound.com/company/tantrshell/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Web Developer Intern (Full Stack)",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "TaskLabs",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Full Stack SDE Intern- Founding Team",
+              "location": "Remote India",
+              "posted": "2026-08-07",
+              "url": "https://wellfound.com/company/tasklabs/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Full Stack SDE Intern- Founding Team",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "Veloxio Technologies",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Python Developer Intern (Web Scraping & Data Engineering)",
+              "location": "Remote Worldwide",
+              "posted": "2026-08-05",
+              "url": "https://wellfound.com/company/veloxio-technologies/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Python Developer Intern (Web Scraping & Data Engineering)",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "Vitraga",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Software Engineer Intern (Next.js, Supabase & AI)",
+              "location": "Remote Worldwide",
+              "posted": "2026-08-06",
+              "url": "https://wellfound.com/company/vitraga/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Software Engineer Intern (Next.js, Supabase & AI)",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "WellMindAi",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Android Developer Intern (Kotlin / React Native – Scratch Build)",
+              "location": "Remote Worldwide",
+              "posted": "2026-08-08",
+              "url": "https://wellfound.com/company/wellmindai/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Android Developer Intern (Kotlin / React Native – Scratch Build)",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "WhatBytes",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Flutter Developer Intern (Remote)",
+              "location": "Remote Worldwide",
+              "posted": "2026-08-10",
+              "url": "https://wellfound.com/company/whatbytes/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Flutter Developer Intern (Remote)",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        },
+        {
+          "company": "YummyPerks",
+          "atsType": "",
+          "atsSlug": "",
+          "decisionCounts": {
+            "reject_no_direct_ats_from_role_url": 1
+          },
+          "roleLeadsInspected": 1,
+          "directJobs": 0,
+          "radarJobs": 0,
+          "strictIndia": 0,
+          "previewActiveStrictIndia": 0,
+          "previewProfileMatches": 0,
+          "trustedPreviewJunior": 0,
+          "staleTrustedJunior": 0,
+          "exactRoleMatches": 0,
+          "queueQualified": 0,
+          "producerScore": 0,
+          "nextAction": "repair_fetch_or_exact_ats_slug",
+          "leadSamples": [
+            {
+              "title": "Software Development Engineer (SDE-1) Intern",
+              "location": "Remote India",
+              "posted": "2026-08-05",
+              "url": "https://wellfound.com/company/yummyperks/jobs"
+            }
+          ],
+          "visibleJuniorSamples": [],
+          "staleJuniorSamples": [],
+          "openLevelSamples": [],
+          "repairNotes": [
+            {
+              "decision": "reject_no_direct_ats_from_role_url",
+              "lead": "Software Development Engineer (SDE-1) Intern",
+              "reason": "direct ATS did not produce strict India junior supply"
+            }
+          ]
+        }
+      ]
+    },
+    "officialBacktraceQueue": [
+      {
+        "company": "TantrShell",
+        "title": "Web Developer Intern (Full Stack)",
+        "location": "Remote India",
+        "posted": "2026-08-10",
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "roleUrl": "https://wellfound.com/company/tantrshell/jobs",
+        "decision": "reject_no_direct_ats_from_role_url",
+        "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+        "priorityScore": 210,
+        "directAtsCandidates": [],
+        "knownRadarCompany": null,
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "searchQueries": [
+          "\"TantrShell\" careers \"Web Developer Intern (Full Stack)\"",
+          "\"TantrShell\" jobs \"Web Developer Intern (Full Stack)\"",
+          "\"TantrShell\" \"Web Developer Intern (Full Stack)\" \"India\"",
+          "\"TantrShell\" software engineer careers India remote",
+          "\"TantrShell\" Greenhouse jobs",
+          "\"TantrShell\" Lever jobs",
+          "\"TantrShell\" Ashby jobs",
+          "\"TantrShell\" Workable jobs"
+        ],
+        "nextAction": "find_official_careers_url_or_supported_ats"
+      },
+      {
+        "company": "WhatBytes",
+        "title": "Flutter Developer Intern (Remote)",
+        "location": "Remote Worldwide",
+        "posted": "2026-08-10",
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "roleUrl": "https://wellfound.com/company/whatbytes/jobs",
+        "decision": "reject_no_direct_ats_from_role_url",
+        "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+        "priorityScore": 210,
+        "directAtsCandidates": [],
+        "knownRadarCompany": null,
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "searchQueries": [
+          "\"WhatBytes\" careers \"Flutter Developer Intern (Remote)\"",
+          "\"WhatBytes\" jobs \"Flutter Developer Intern (Remote)\"",
+          "\"WhatBytes\" \"Flutter Developer Intern (Remote)\" \"India\"",
+          "\"WhatBytes\" software engineer careers India remote",
+          "\"WhatBytes\" Greenhouse jobs",
+          "\"WhatBytes\" Lever jobs",
+          "\"WhatBytes\" Ashby jobs",
+          "\"WhatBytes\" Workable jobs"
+        ],
+        "nextAction": "find_official_careers_url_or_supported_ats"
+      },
+      {
+        "company": "Kyron Data Tech",
+        "title": "Software Engineering Intern – MCP Server Development",
+        "location": "Remote Worldwide",
+        "posted": "2026-08-08",
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "roleUrl": "https://wellfound.com/company/kyron-data-tech/jobs",
+        "decision": "reject_no_direct_ats_from_role_url",
+        "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+        "priorityScore": 190,
+        "directAtsCandidates": [],
+        "knownRadarCompany": null,
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "searchQueries": [
+          "\"Kyron Data Tech\" careers \"Software Engineering Intern – MCP Server Development\"",
+          "\"Kyron Data Tech\" jobs \"Software Engineering Intern – MCP Server Development\"",
+          "\"Kyron Data Tech\" \"Software Engineering Intern – MCP Server Development\" \"India\"",
+          "\"Kyron Data Tech\" software engineer careers India remote",
+          "\"Kyron Data Tech\" Greenhouse jobs",
+          "\"Kyron Data Tech\" Lever jobs",
+          "\"Kyron Data Tech\" Ashby jobs",
+          "\"Kyron Data Tech\" Workable jobs"
+        ],
+        "nextAction": "find_official_careers_url_or_supported_ats"
+      },
+      {
+        "company": "WellMindAi",
+        "title": "Android Developer Intern (Kotlin / React Native – Scratch Build)",
+        "location": "Remote Worldwide",
+        "posted": "2026-08-08",
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "roleUrl": "https://wellfound.com/company/wellmindai/jobs",
+        "decision": "reject_no_direct_ats_from_role_url",
+        "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+        "priorityScore": 190,
+        "directAtsCandidates": [],
+        "knownRadarCompany": null,
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "searchQueries": [
+          "\"WellMindAi\" careers \"Android Developer Intern (Kotlin / React Native – Scratch Build)\"",
+          "\"WellMindAi\" jobs \"Android Developer Intern (Kotlin / React Native – Scratch Build)\"",
+          "\"WellMindAi\" \"Android Developer Intern (Kotlin / React Native – Scratch Build)\" \"India\"",
+          "\"WellMindAi\" software engineer careers India remote",
+          "\"WellMindAi\" Greenhouse jobs",
+          "\"WellMindAi\" Lever jobs",
+          "\"WellMindAi\" Ashby jobs",
+          "\"WellMindAi\" Workable jobs"
+        ],
+        "nextAction": "find_official_careers_url_or_supported_ats"
+      },
+      {
+        "company": "Sygnius Digital",
+        "title": "Junior Software Developer",
+        "location": "Remote India",
+        "posted": "2026-08-07",
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "roleUrl": "https://wellfound.com/company/sygnius-digital/jobs",
+        "decision": "reject_no_direct_ats_from_role_url",
+        "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+        "priorityScore": 190,
+        "directAtsCandidates": [],
+        "knownRadarCompany": null,
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "searchQueries": [
+          "\"Sygnius Digital\" careers \"Junior Software Developer\"",
+          "\"Sygnius Digital\" jobs \"Junior Software Developer\"",
+          "\"Sygnius Digital\" \"Junior Software Developer\" \"India\"",
+          "\"Sygnius Digital\" software engineer careers India remote",
+          "\"Sygnius Digital\" Greenhouse jobs",
+          "\"Sygnius Digital\" Lever jobs",
+          "\"Sygnius Digital\" Ashby jobs",
+          "\"Sygnius Digital\" Workable jobs"
+        ],
+        "nextAction": "find_official_careers_url_or_supported_ats"
+      },
+      {
+        "company": "Vitraga",
+        "title": "Software Engineer Intern (Next.js, Supabase & AI)",
+        "location": "Remote Worldwide",
+        "posted": "2026-08-06",
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "roleUrl": "https://wellfound.com/company/vitraga/jobs",
+        "decision": "reject_no_direct_ats_from_role_url",
+        "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+        "priorityScore": 190,
+        "directAtsCandidates": [],
+        "knownRadarCompany": null,
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "searchQueries": [
+          "\"Vitraga\" careers \"Software Engineer Intern (Next.js, Supabase & AI)\"",
+          "\"Vitraga\" jobs \"Software Engineer Intern (Next.js, Supabase & AI)\"",
+          "\"Vitraga\" \"Software Engineer Intern (Next.js, Supabase & AI)\" \"India\"",
+          "\"Vitraga\" software engineer careers India remote",
+          "\"Vitraga\" Greenhouse jobs",
+          "\"Vitraga\" Lever jobs",
+          "\"Vitraga\" Ashby jobs",
+          "\"Vitraga\" Workable jobs"
+        ],
+        "nextAction": "find_official_careers_url_or_supported_ats"
+      },
+      {
+        "company": "Veloxio Technologies",
+        "title": "Python Developer Intern (Web Scraping & Data Engineering)",
+        "location": "Remote Worldwide",
+        "posted": "2026-08-05",
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "roleUrl": "https://wellfound.com/company/veloxio-technologies/jobs",
+        "decision": "reject_no_direct_ats_from_role_url",
+        "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+        "priorityScore": 190,
+        "directAtsCandidates": [],
+        "knownRadarCompany": null,
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "searchQueries": [
+          "\"Veloxio Technologies\" careers \"Python Developer Intern (Web Scraping & Data Engineering)\"",
+          "\"Veloxio Technologies\" jobs \"Python Developer Intern (Web Scraping & Data Engineering)\"",
+          "\"Veloxio Technologies\" \"Python Developer Intern (Web Scraping & Data Engineering)\" \"India\"",
+          "\"Veloxio Technologies\" software engineer careers India remote",
+          "\"Veloxio Technologies\" Greenhouse jobs",
+          "\"Veloxio Technologies\" Lever jobs",
+          "\"Veloxio Technologies\" Ashby jobs",
+          "\"Veloxio Technologies\" Workable jobs"
+        ],
+        "nextAction": "find_official_careers_url_or_supported_ats"
+      },
+      {
+        "company": "YummyPerks",
+        "title": "Software Development Engineer (SDE-1) Intern",
+        "location": "Remote India",
+        "posted": "2026-08-05",
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "roleUrl": "https://wellfound.com/company/yummyperks/jobs",
+        "decision": "reject_no_direct_ats_from_role_url",
+        "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+        "priorityScore": 190,
+        "directAtsCandidates": [],
+        "knownRadarCompany": null,
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "searchQueries": [
+          "\"YummyPerks\" careers \"Software Development Engineer (SDE-1) Intern\"",
+          "\"YummyPerks\" jobs \"Software Development Engineer (SDE-1) Intern\"",
+          "\"YummyPerks\" \"Software Development Engineer (SDE-1) Intern\" \"India\"",
+          "\"YummyPerks\" software engineer careers India remote",
+          "\"YummyPerks\" Greenhouse jobs",
+          "\"YummyPerks\" Lever jobs",
+          "\"YummyPerks\" Ashby jobs",
+          "\"YummyPerks\" Workable jobs"
+        ],
+        "nextAction": "find_official_careers_url_or_supported_ats"
+      },
+      {
+        "company": "Decentro",
+        "title": "SDE Intern",
+        "location": "Remote India",
+        "posted": "2026-08-10",
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "roleUrl": "https://wellfound.com/company/decentro/jobs",
+        "decision": "reject_no_direct_ats_from_role_url",
+        "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+        "priorityScore": 110,
+        "directAtsCandidates": [],
+        "knownRadarCompany": null,
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "searchQueries": [
+          "\"Decentro\" careers \"SDE Intern\"",
+          "\"Decentro\" jobs \"SDE Intern\"",
+          "\"Decentro\" \"SDE Intern\" \"India\"",
+          "\"Decentro\" software engineer careers India remote",
+          "\"Decentro\" Greenhouse jobs",
+          "\"Decentro\" Lever jobs",
+          "\"Decentro\" Ashby jobs",
+          "\"Decentro\" Workable jobs"
+        ],
+        "nextAction": "find_official_careers_url_or_supported_ats"
+      },
+      {
+        "company": "Obrive Industries",
+        "title": "Internship Full Stack Engineer – Next.js (Website Front-end + Backend)",
+        "location": "Remote Worldwide",
+        "posted": "2026-08-07",
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "roleUrl": "https://wellfound.com/company/obrive-industries/jobs",
+        "decision": "reject_no_direct_ats_from_role_url",
+        "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+        "priorityScore": 90,
+        "directAtsCandidates": [],
+        "knownRadarCompany": null,
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "searchQueries": [
+          "\"Obrive Industries\" careers \"Internship Full Stack Engineer – Next.js (Website Front-end + Backend)\"",
+          "\"Obrive Industries\" jobs \"Internship Full Stack Engineer – Next.js (Website Front-end + Backend)\"",
+          "\"Obrive Industries\" \"Internship Full Stack Engineer – Next.js (Website Front-end + Backend)\" \"India\"",
+          "\"Obrive Industries\" software engineer careers India remote",
+          "\"Obrive Industries\" Greenhouse jobs",
+          "\"Obrive Industries\" Lever jobs",
+          "\"Obrive Industries\" Ashby jobs",
+          "\"Obrive Industries\" Workable jobs"
+        ],
+        "nextAction": "find_official_careers_url_or_supported_ats"
+      },
+      {
+        "company": "TaskLabs",
+        "title": "Full Stack SDE Intern- Founding Team",
+        "location": "Remote India",
+        "posted": "2026-08-07",
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "roleUrl": "https://wellfound.com/company/tasklabs/jobs",
+        "decision": "reject_no_direct_ats_from_role_url",
+        "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+        "priorityScore": 90,
+        "directAtsCandidates": [],
+        "knownRadarCompany": null,
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "searchQueries": [
+          "\"TaskLabs\" careers \"Full Stack SDE Intern- Founding Team\"",
+          "\"TaskLabs\" jobs \"Full Stack SDE Intern- Founding Team\"",
+          "\"TaskLabs\" \"Full Stack SDE Intern- Founding Team\" \"India\"",
+          "\"TaskLabs\" software engineer careers India remote",
+          "\"TaskLabs\" Greenhouse jobs",
+          "\"TaskLabs\" Lever jobs",
+          "\"TaskLabs\" Ashby jobs",
+          "\"TaskLabs\" Workable jobs"
+        ],
+        "nextAction": "find_official_careers_url_or_supported_ats"
+      }
+    ],
+    "seedCandidatesAdded": [],
+    "seedCandidates": [
+      {
+        "name": "Ecolab.Wd1.Myworkdayjobs.Com",
+        "atsType": "workday",
+        "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+        "careersUrl": "",
+        "priority": 1,
+        "remoteIndiaConfidence": "medium",
+        "registryStatus": "candidate",
+        "indiaHiring": "verified",
+        "remotePolicy": "india_only_until_verified",
+        "seedSource": "role-first-junior-gold-pipeline",
+        "discoveryEvidence": "https://www.adzuna.in/details/5808495076?utm_medium=api&utm_source=ecc2f1f3",
+        "proofTitle": "Associate Software Engineer",
+        "proofPosted": "Posted 16 Days Ago",
+        "candidateSlug": "ecolab-wd1-myworkdayjobs-com"
+      }
+    ],
+    "results": [
+      {
+        "lead": {
+          "title": "Web Developer Intern (Full Stack)",
+          "company": "TantrShell",
+          "location": "Remote India",
+          "posted": "2026-08-10",
+          "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote India. Freshness evidence: Posted yesterday.",
+          "score": 0,
+          "source": "WellfoundVerifiedResearch",
+          "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+          "sourcePath": "$",
+          "url": "https://wellfound.com/company/tantrshell/jobs",
+          "inspectionScore": 125
+        },
+        "evidence": [
+          {
+            "inputUrl": "https://wellfound.com/company/tantrshell/jobs",
+            "finalUrl": "https://wellfound.com/company/tantrshell/jobs",
+            "status": 403,
+            "source": "role-url"
+          }
+        ],
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "candidates": [],
+        "inspections": [],
+        "best": null,
+        "decision": "reject_no_direct_ats_from_role_url"
+      },
+      {
+        "lead": {
+          "title": "Flutter Developer Intern (Remote)",
+          "company": "WhatBytes",
+          "location": "Remote Worldwide",
+          "posted": "2026-08-10",
+          "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote Worldwide. Freshness evidence: Posted yesterday.",
+          "score": 0,
+          "source": "WellfoundVerifiedResearch",
+          "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+          "sourcePath": "$",
+          "url": "https://wellfound.com/company/whatbytes/jobs",
+          "inspectionScore": 125
+        },
+        "evidence": [
+          {
+            "inputUrl": "https://wellfound.com/company/whatbytes/jobs",
+            "finalUrl": "https://wellfound.com/company/whatbytes/jobs",
+            "status": 403,
+            "source": "role-url"
+          }
+        ],
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "candidates": [],
+        "inspections": [],
+        "best": null,
+        "decision": "reject_no_direct_ats_from_role_url"
+      },
+      {
+        "lead": {
+          "title": "Software Engineering Intern – MCP Server Development",
+          "company": "Kyron Data Tech",
+          "location": "Remote Worldwide",
+          "posted": "2026-08-08",
+          "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote Worldwide. Freshness evidence: Posted 3 days ago.",
+          "score": 0,
+          "source": "WellfoundVerifiedResearch",
+          "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+          "sourcePath": "$",
+          "url": "https://wellfound.com/company/kyron-data-tech/jobs",
+          "inspectionScore": 115
+        },
+        "evidence": [
+          {
+            "inputUrl": "https://wellfound.com/company/kyron-data-tech/jobs",
+            "finalUrl": "https://wellfound.com/company/kyron-data-tech/jobs",
+            "status": 403,
+            "source": "role-url"
+          }
+        ],
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "candidates": [],
+        "inspections": [],
+        "best": null,
+        "decision": "reject_no_direct_ats_from_role_url"
+      },
+      {
+        "lead": {
+          "title": "Android Developer Intern (Kotlin / React Native – Scratch Build)",
+          "company": "WellMindAi",
+          "location": "Remote Worldwide",
+          "posted": "2026-08-08",
+          "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote Worldwide. Freshness evidence: Posted 3 days ago.",
+          "score": 0,
+          "source": "WellfoundVerifiedResearch",
+          "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+          "sourcePath": "$",
+          "url": "https://wellfound.com/company/wellmindai/jobs",
+          "inspectionScore": 115
+        },
+        "evidence": [
+          {
+            "inputUrl": "https://wellfound.com/company/wellmindai/jobs",
+            "finalUrl": "https://wellfound.com/company/wellmindai/jobs",
+            "status": 403,
+            "source": "role-url"
+          }
+        ],
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "candidates": [],
+        "inspections": [],
+        "best": null,
+        "decision": "reject_no_direct_ats_from_role_url"
+      },
+      {
+        "lead": {
+          "title": "Junior Software Developer",
+          "company": "Sygnius Digital",
+          "location": "Remote India",
+          "posted": "2026-08-07",
+          "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote India. Freshness evidence: Posted 4 days ago.",
+          "score": 0,
+          "source": "WellfoundVerifiedResearch",
+          "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+          "sourcePath": "$",
+          "url": "https://wellfound.com/company/sygnius-digital/jobs",
+          "inspectionScore": 115
+        },
+        "evidence": [
+          {
+            "inputUrl": "https://wellfound.com/company/sygnius-digital/jobs",
+            "finalUrl": "https://wellfound.com/company/sygnius-digital/jobs",
+            "status": 403,
+            "source": "role-url"
+          }
+        ],
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "candidates": [],
+        "inspections": [],
+        "best": null,
+        "decision": "reject_no_direct_ats_from_role_url"
+      },
+      {
+        "lead": {
+          "title": "Software Engineer Intern (Next.js, Supabase & AI)",
+          "company": "Vitraga",
+          "location": "Remote Worldwide",
+          "posted": "2026-08-06",
+          "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote Worldwide. Freshness evidence: Posted 5 days ago.",
+          "score": 0,
+          "source": "WellfoundVerifiedResearch",
+          "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+          "sourcePath": "$",
+          "url": "https://wellfound.com/company/vitraga/jobs",
+          "inspectionScore": 115
+        },
+        "evidence": [
+          {
+            "inputUrl": "https://wellfound.com/company/vitraga/jobs",
+            "finalUrl": "https://wellfound.com/company/vitraga/jobs",
+            "status": 403,
+            "source": "role-url"
+          }
+        ],
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "candidates": [],
+        "inspections": [],
+        "best": null,
+        "decision": "reject_no_direct_ats_from_role_url"
+      },
+      {
+        "lead": {
+          "title": "Python Developer Intern (Web Scraping & Data Engineering)",
+          "company": "Veloxio Technologies",
+          "location": "Remote Worldwide",
+          "posted": "2026-08-05",
+          "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote Worldwide. Freshness evidence: Posted 6 days ago.",
+          "score": 0,
+          "source": "WellfoundVerifiedResearch",
+          "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+          "sourcePath": "$",
+          "url": "https://wellfound.com/company/veloxio-technologies/jobs",
+          "inspectionScore": 115
+        },
+        "evidence": [
+          {
+            "inputUrl": "https://wellfound.com/company/veloxio-technologies/jobs",
+            "finalUrl": "https://wellfound.com/company/veloxio-technologies/jobs",
+            "status": 403,
+            "source": "role-url"
+          }
+        ],
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "candidates": [],
+        "inspections": [],
+        "best": null,
+        "decision": "reject_no_direct_ats_from_role_url"
+      },
+      {
+        "lead": {
+          "title": "Software Development Engineer (SDE-1) Intern",
+          "company": "YummyPerks",
+          "location": "Remote India",
+          "posted": "2026-08-05",
+          "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote India. Freshness evidence: Posted 6 days ago.",
+          "score": 0,
+          "source": "WellfoundVerifiedResearch",
+          "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+          "sourcePath": "$",
+          "url": "https://wellfound.com/company/yummyperks/jobs",
+          "inspectionScore": 115
+        },
+        "evidence": [
+          {
+            "inputUrl": "https://wellfound.com/company/yummyperks/jobs",
+            "finalUrl": "https://wellfound.com/company/yummyperks/jobs",
+            "status": 403,
+            "source": "role-url"
+          }
+        ],
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "candidates": [],
+        "inspections": [],
+        "best": null,
+        "decision": "reject_no_direct_ats_from_role_url"
+      },
+      {
+        "lead": {
+          "title": "SDE Intern",
+          "company": "Decentro",
+          "location": "Remote India",
+          "posted": "2026-08-10",
+          "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote India. Freshness evidence: Posted yesterday.",
+          "score": 0,
+          "source": "WellfoundVerifiedResearch",
+          "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+          "sourcePath": "$",
+          "url": "https://wellfound.com/company/decentro/jobs",
+          "inspectionScore": 65
+        },
+        "evidence": [
+          {
+            "inputUrl": "https://wellfound.com/company/decentro/jobs",
+            "finalUrl": "https://wellfound.com/company/decentro/jobs",
+            "status": 403,
+            "source": "role-url"
+          }
+        ],
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "candidates": [],
+        "inspections": [],
+        "best": null,
+        "decision": "reject_no_direct_ats_from_role_url"
+      },
+      {
+        "lead": {
+          "title": "Internship Full Stack Engineer – Next.js (Website Front-end + Backend)",
+          "company": "Obrive Industries",
+          "location": "Remote Worldwide",
+          "posted": "2026-08-07",
+          "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote Worldwide. Freshness evidence: Posted 4 days ago.",
+          "score": 0,
+          "source": "WellfoundVerifiedResearch",
+          "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+          "sourcePath": "$",
+          "url": "https://wellfound.com/company/obrive-industries/jobs",
+          "inspectionScore": 55
+        },
+        "evidence": [
+          {
+            "inputUrl": "https://wellfound.com/company/obrive-industries/jobs",
+            "finalUrl": "https://wellfound.com/company/obrive-industries/jobs",
+            "status": 403,
+            "source": "role-url"
+          }
+        ],
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "candidates": [],
+        "inspections": [],
+        "best": null,
+        "decision": "reject_no_direct_ats_from_role_url"
+      },
+      {
+        "lead": {
+          "title": "Full Stack SDE Intern- Founding Team",
+          "company": "TaskLabs",
+          "location": "Remote India",
+          "posted": "2026-08-07",
+          "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote India. Freshness evidence: Posted 4 days ago.",
+          "score": 0,
+          "source": "WellfoundVerifiedResearch",
+          "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+          "sourcePath": "$",
+          "url": "https://wellfound.com/company/tasklabs/jobs",
+          "inspectionScore": 55
+        },
+        "evidence": [
+          {
+            "inputUrl": "https://wellfound.com/company/tasklabs/jobs",
+            "finalUrl": "https://wellfound.com/company/tasklabs/jobs",
+            "status": 403,
+            "source": "role-url"
+          }
+        ],
+        "companyPages": [],
+        "officialDiscoveryUrls": [],
+        "candidates": [],
+        "inspections": [],
+        "best": null,
+        "decision": "reject_no_direct_ats_from_role_url"
+      }
+    ]
+  }
+}

@@ -159,7 +159,7 @@ function getPreviewSourceLabel(source) {
     if (typeof label === "string" && label.trim()) return label.trim();
   }
 
-  return "Verified Source";
+  return "Verified Startup Source";
 }
 
 function getPreviewText(value, fallback = "") {

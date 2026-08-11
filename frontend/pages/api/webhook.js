@@ -1064,7 +1064,7 @@ function getTelegramSourceLabel(job = {}) {
     return recruiterEngine.getSourceTrustLabel(job);
   }
 
-  return recruiterEngine.isDirectAtsJob?.(job) ? "Direct ATS" : "Verified Source";
+  return recruiterEngine.isDirectAtsJob?.(job) ? "Direct ATS" : "Verified Startup Source";
 }
 
 async function sendTelegram(chatId, message, extraPayload = {}) {

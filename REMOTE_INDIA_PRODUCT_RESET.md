@@ -13841,3 +13841,1172 @@ Validation:
 - `RADAR_SCOUT_TARGETS=Wysa npm.cmd run radar:scout` passed with `preview=1`.
 - `npm.cmd run quality:daily` completed successfully.
 - `node --test test/jobEngine.test.js` passed: `98/98`.
+
+## 2026-08-11 - Path B Source Tier Implementation
+
+Co-founder decision:
+
+- Use Path B with transparent source tiers.
+- Do not pretend Wellfound/Cutshort jobs are `Direct ATS`.
+- Treat high-quality Wellfound/Cutshort roles as first-class `Verified Startup Source` when the role itself proves:
+  - Remote India, India Remote, or remote worldwide with no India exclusion.
+  - Software/backend/frontend/full-stack/mobile/AI engineering fit.
+  - 0-4 junior proof such as intern, SDE-1, junior, associate, no experience, 1 year, or 2-4 years.
+  - Fresh within the 7-day delivery window.
+- Keep priority order:
+  - Remote first.
+  - Hybrid next.
+  - Onsite only after remote/hybrid are exhausted.
+- Keep source labels honest:
+  - `Direct ATS` only for official company/ATS/careers sources.
+  - `Verified Startup Source` for Wellfound/Cutshort-style startup platform roles.
+
+Data update:
+
+- Added the fresh manual Wellfound Remote Asia winners into `data/verified-junior-backup-research.json`.
+- Added only fresh software-family rows from the 280-result manual list:
+  - `DafoTalk` - Backend Engineer (Python/Django) - remote worldwide - posted 3d.
+  - `DafoTalk` - Founding Full Stack Engineer - remote India - posted 5d.
+  - `yuktee.ai` - Software Engineer - remote India - posted 1d.
+  - `Vitraga` - Software Engineer Intern (Next.js, Supabase & AI) - remote worldwide - posted 5d.
+  - `TaskLabs` - Full Stack SDE Intern - remote India - posted 4d.
+  - `Nthread.io` - FullStack Engineer - WFH/remote everywhere - posted 5d.
+  - `ReThink` - Tech Intern (MERN Stack & React Native) - remote worldwide - posted 3d.
+  - `Decentro` - SDE Intern - remote India/Bangalore - posted yesterday.
+  - `StepSecurity` - Software Engineer - remote India - posted 2d.
+  - `Sygnius Digital` - Junior Software Developer - remote India - posted 4d.
+  - `YummyPerks` - SDE-1 Intern - remote India - posted 6d.
+  - `Kyron Data Tech` - Software Engineering Intern - MCP Server Development - remote worldwide - posted 3d.
+  - `TantrShell` - Web Developer Intern (Full Stack) - remote India - posted yesterday.
+  - `Himaya AI` - Associate Member of Technical Staff, Detection Engineering - remote India - posted 6d.
+  - `WhatBytes` - Flutter Developer Intern (Remote) - remote worldwide - posted yesterday.
+- Used exact role URLs where available.
+- Where the pasted Wellfound export did not include an individual job href, used the company jobs page as the temporary apply surface instead of a generic Wellfound search URL.
+- Next resolver pass should replace those temporary company jobs URLs with exact role URLs when the role page is discoverable.
+- Did not add stale 1-month rows like `Botsplash`, `Emplay`, `HSV Digital`, or `Muze` to the fresh delivery pool.
+- Those older rows can be kept for older valid preview only if needed, but they must not inflate fresh daily promise.
+
+Code update:
+
+- `scripts/build-daily-quality-gate-report.js`
+  - Changed the quality report lane label from `Verified Source` to `Verified Startup Source`.
+  - Kept backward compatibility for older report rows that still say `Verified Source` or `Verified Backup`.
+- `frontend/pages/api/webhook.js`
+  - Changed Telegram fallback source label from `Verified Source` to `Verified Startup Source`.
+- `frontend/pages/api/preview-jobs.js`
+  - Changed preview fallback source label from `Verified Source` to `Verified Startup Source`.
+
+Measured `quality:daily` result after adding fresh verified startup source rows:
+
+- Command: `npm.cmd run quality:daily`
+- Companies scanned: `84`
+- Fetch errors/timeouts: `0`
+- Direct jobs scanned: `2781`
+- India passed: `1148`
+- Freshness passed: `912`
+- India + freshness passed: `294`
+- 0-4 profile passed: `35`
+- Rejected senior/noisy: `259`
+- Final visible preview jobs: `10`
+- Preview work modes: `remote=7`, `hybrid=1`, `onsite=2`
+- Direct ATS target jobs: `5`
+- Daily sendable jobs: `5`
+- Direct delivery jobs: `2`
+- Verified startup source jobs used for delivery floor: `3`
+- Delivery work modes: `remote=5`, `hybrid=0`, `onsite=0`
+- Meets 5-job delivery floor: `yes`
+- Meets 5-direct-ATS target: `yes`
+
+Final visible preview after the update:
+
+1. `Troopr.ai` - MERN Stack Software Product Developer (Remote) - Direct ATS - remote.
+2. `Wysa` - Associate Full Stack Engineer - Direct ATS - remote.
+3. `Decentro` - SDE Intern - Verified Startup Source - remote.
+4. `TaskLabs` - Full Stack SDE Intern - Verified Startup Source - remote.
+5. `Sygnius Digital` - Junior Software Developer - Verified Startup Source - remote.
+6. `Vitraga` - Software Engineer Intern (Next.js, Supabase & AI) - Verified Startup Source - remote.
+7. `YummyPerks` - SDE-1 Intern - Verified Startup Source - remote.
+8. `NETGEAR` - Engineer I, Smart Switch Software Development - Direct ATS - hybrid.
+9. `Maersk` - Software Engineer - Java and Spring Boot - Direct ATS - onsite.
+10. `Teachmint` - Member of Technical Staff - Device & Embedded Systems - Direct ATS - onsite.
+
+Daily Telegram sendable list after the update:
+
+1. `Troopr.ai` - Direct ATS - remote.
+2. `Wysa` - Direct ATS - remote.
+3. `Decentro` - Verified Startup Source - remote.
+4. `TaskLabs` - Verified Startup Source - remote.
+5. `Sygnius Digital` - Verified Startup Source - remote.
+
+Brutal read:
+
+- This is the first run that actually satisfies the immediate beta goal:
+  - `5` sendable jobs.
+  - all `5` are remote.
+  - no filler.
+  - source labels are honest.
+- Direct ATS-only remote junior supply is still thin:
+  - only `2` remote Direct ATS jobs are in the daily delivery list today.
+- The market reality remains:
+  - Indian remote junior startup jobs often live directly on Wellfound/Cutshort, not a separate company ATS.
+  - For NextOffer, those should be treated as `Verified Startup Source`, not hidden as backup and not mislabeled as Direct ATS.
+- Next work should not be more UI.
+- Next work should be:
+  - convert the new verified startup source winners into official company/careers sources when possible.
+  - keep the original startup-platform role active when official ATS does not exist.
+  - repeat this daily from the Wellfound/Cutshort manual/API discovery inbox.
+
+Validation:
+
+- JSON parse for `data/verified-junior-backup-research.json` passed with `34` rows.
+- `node --check frontend/lib/jobSources.js` passed.
+- `node --check frontend/lib/jobEngine.js` passed.
+- `node --check scripts/build-daily-quality-gate-report.js` passed.
+- `node --check frontend/pages/api/webhook.js` passed.
+- `node --check frontend/pages/api/preview-jobs.js` passed.
+- `node --test test/dailyQualityGateReport.test.js` passed: `9/9`.
+- `node --test test/jobEngine.test.js` passed: `98/98`.
+- `git diff --check` passed.
+
+## 2026-08-11 - Wellfound Export Ingest + Real Bottleneck Check
+
+Question checked:
+
+- Why are we still scanning only about `84` ProductCompanyRadar companies when there are many more company/source rows in the repo?
+- Why did the 280 Wellfound list not automatically produce lots more jobs?
+
+Codebase truth:
+
+- `frontend/lib/sources/productCompanyRadar.js` has `175` ProductCompanyRadar watchlist entries.
+- Only statuses `keep` and `keep_watch` are live fetchable.
+- Current live fetchable ProductCompanyRadar count is `84`.
+- The rest are:
+  - `watch`: `46`
+  - `candidate`: `44`
+  - `remove_mvp`: `1`
+- This is intentional. It prevents candidate/unverified companies from polluting preview and Telegram.
+- The repo also has hundreds of raw ATS slugs in `frontend/lib/companyRegistry.js`, but those are not the same as approved live ProductCompanyRadar sources.
+- Raw registry/ATS slugs must pass scout/gates before promotion.
+
+Brutal bottleneck:
+
+- The issue is not that the code has no company lists.
+- The issue is that only a small approved subset is allowed into live delivery.
+- That is correct for quality.
+- The missing bridge was: pasted Wellfound exports were stuck as chat/manual evidence, not a repeatable structured ingest.
+
+Implemented:
+
+- Added `scripts/ingest-wellfound-remote-export.js`.
+- Added npm script:
+  - `npm.cmd run wellfound:ingest`
+- The ingester reads a pasted Wellfound export from:
+  - `WELLFOUND_EXPORT_TEXT_PATH`
+  - or `data/company-seeds/wellfound-remote-export.txt`
+- It parses company blocks and remote role cards.
+- It rejects noisy rows before they touch delivery:
+  - missing freshness
+  - senior/lead/staff/manager/CTO/cofounder
+  - unpaid/commission/non-engineering/product-manager/customer-success
+  - service/consultancy companies
+  - missing junior proof
+  - weak location/role/profile gates
+- It runs the existing NextOffer gate logic:
+  - `getProfileRejectionReason`
+  - `getLocationFit`
+  - `getFreshnessInfo`
+  - `scoreOpportunityForUser`
+- It writes accepted rows to:
+  - `data/company-seeds/wellfound-remote-export-leads.json`
+- It merges new accepted rows into:
+  - `data/verified-junior-backup-research.json`
+- It writes reports:
+  - `reports/wellfound-export-ingest-latest.json`
+  - `reports/wellfound-export-ingest-latest.md`
+
+Also updated:
+
+- `scripts/run-remote-first-daily-process.js`
+  - Added optional `wellfound_export_ingest` stage after first quality measurement.
+  - If no export file exists, the stage now exits cleanly with a skipped report.
+  - If a fresh export file exists, it ingests strict verified startup source rows before resolver/cache work.
+
+Measured result from the shared 280 Wellfound export:
+
+- Command:
+  - `WELLFOUND_EXPORT_TEXT_PATH=<pasted export path> npm.cmd run wellfound:ingest`
+- Company blocks parsed: `279`
+- Raw remote-ish role candidates: `337`
+- Accepted fresh junior remote roles: `10`
+- Existing duplicates skipped: `10`
+- New rows appended after duplicate/noise cleanup: `0`
+- Earlier before clone cleanup it appended `3`; then the `(Clone)` duplicate was removed and the parser was tightened.
+
+Accepted strict rows from the Wellfound export:
+
+1. `Veloxio Technologies` - Python Developer Intern (Web Scraping & Data Engineering) - Remote Worldwide.
+2. `Vitraga` - Software Engineer Intern (Next.js, Supabase & AI) - Remote Worldwide.
+3. `TaskLabs` - Full Stack SDE Intern - Remote India.
+4. `Decentro` - SDE Intern - Remote India.
+5. `Sygnius Digital` - Junior Software Developer - Remote India.
+6. `YummyPerks` - SDE-1 Intern - Remote India.
+7. `Kyron Data Tech` - Software Engineering Intern - MCP Server Development - Remote Worldwide.
+8. `TantrShell` - Web Developer Intern (Full Stack) - Remote India.
+9. `WellMindAi` - Android Developer Intern - Remote Worldwide.
+10. `WhatBytes` - Flutter Developer Intern - Remote Worldwide.
+
+Rejected mix from the same export:
+
+- `missing_freshness`: `211`
+- `missing_junior_proof`: `59`
+- `senior_or_lead`: `32`
+- `profile_stale`: `17`
+- `profile_role`: `3`
+- `non_engineering_or_low_quality`: `3`
+- `service_company`: `1`
+
+Measured `quality:daily` after ingest:
+
+- Command:
+  - `npm.cmd run quality:daily`
+- Companies scanned: `84`
+- Fetch errors/timeouts: `0`
+- Direct jobs scanned: `2781`
+- India + freshness passed: `296`
+- 0-4 profile passed: `38`
+- Final visible preview jobs: `10`
+- Preview work modes: `remote=10`, `hybrid=0`, `onsite=0`
+- Direct ATS target jobs: `2`
+- Daily sendable jobs: `5`
+- Direct delivery jobs: `2`
+- Verified startup source jobs used for delivery floor: `3`
+- Delivery work modes: `remote=5`, `hybrid=0`, `onsite=0`
+- Verified startup source jobs available: `11`
+
+Final visible preview after ingest:
+
+1. `Troopr.ai` - MERN Stack Software Product Developer - Direct ATS - remote.
+2. `Wysa` - Associate Full Stack Engineer - Direct ATS - remote.
+3. `Decentro` - SDE Intern - Verified Startup Source - remote.
+4. `TantrShell` - Web Developer Intern (Full Stack) - Verified Startup Source - remote.
+5. `Kyron Data Tech` - Software Engineering Intern - MCP Server Development - Verified Startup Source - remote.
+6. `TaskLabs` - Full Stack SDE Intern - Verified Startup Source - remote.
+7. `Sygnius Digital` - Junior Software Developer - Verified Startup Source - remote.
+8. `Vitraga` - Software Engineer Intern (Next.js, Supabase & AI) - Verified Startup Source - remote.
+9. `YummyPerks` - SDE-1 Intern - Verified Startup Source - remote.
+10. `Himaya AI` - Associate Member of Technical Staff, Detection Engineering - Verified Startup Source - remote.
+
+Daily Telegram sendable after ingest:
+
+1. `Troopr.ai` - Direct ATS - remote.
+2. `Wysa` - Direct ATS - remote.
+3. `Decentro` - Verified Startup Source - remote.
+4. `TantrShell` - Verified Startup Source - remote.
+5. `Kyron Data Tech` - Verified Startup Source - remote.
+
+Brutal read:
+
+- The 280 Wellfound list is valuable, but it is not 280 usable jobs.
+- Strict fresh junior remote software signal from that export is about `10` jobs.
+- That is still a big win because the product goal is `5-8` strong daily jobs, not hundreds.
+- Direct ATS remains the thin layer:
+  - only `2` direct remote junior jobs today.
+- The correct move is not to scan all `watch/candidate` sources directly in production.
+- The correct move is:
+  1. Use Wellfound/Cutshort/YC exports/API/search as discovery.
+  2. Ingest strict verified startup source rows for immediate beta supply.
+  3. Backtrace accepted winners into official careers/ATS.
+  4. Promote only official sources that prove fresh India remote/hybrid software supply.
+  5. Slowly move `watch`/`candidate` companies into `keep_watch` only after a scout pass.
+
+Next exact move:
+
+- Run `npm.cmd run supply:remote-daily` with a fresh Wellfound export file present at `data/company-seeds/wellfound-remote-export.txt`.
+- Then inspect:
+  - `reports/wellfound-export-ingest-latest.md`
+  - `reports/fresh-direct-ats-resolver-latest.md`
+  - `reports/radar-scout/latest.md`
+  - `reports/daily-quality-gate-latest.md`
+- Promote only companies that produce official source proof.
+- Target for next source sprint:
+  - increase live approved fetchable ProductCompanyRadar from `84` to `100`, not 500.
+  - keep the 5-job daily floor stable with Verified Startup Source.
+  - increase Direct ATS remote delivery from `2` to `3-5`.
+
+Validation:
+
+- `node --check scripts/ingest-wellfound-remote-export.js` passed.
+- `node --check scripts/run-remote-first-daily-process.js` passed.
+- `node --check scripts/build-daily-quality-gate-report.js` passed.
+- `node --test test/dailyQualityGateReport.test.js` passed: `9/9`.
+- `git diff --check` passed.
+
+## 2026-08-11 - Direct ATS Remote Backtrace Attempt
+
+Goal:
+
+- Increase Direct ATS remote delivery from `2` toward `3-5`.
+- Use accepted Wellfound winners as proof-first leads.
+- Promote only official company careers/ATS sources that prove current fresh India-remote SWE roles.
+- Target ProductCompanyRadar live approved count should move `84 -> 100` over time, not random `500`.
+
+Current quality baseline before direct promotion:
+
+- `npm.cmd run quality:daily`
+- Companies scanned: `84`
+- Fetch errors/timeouts: `0`
+- Direct jobs scanned: `2781`
+- India + freshness passed: `296`
+- 0-4 profile passed: `38`
+- Final visible preview jobs: `10`
+- Preview work modes: `remote=10`, `hybrid=0`, `onsite=0`
+- Direct ATS target jobs: `2`
+- Direct delivery jobs: `2`
+- Verified startup source top-up used for delivery: `3`
+- Daily sendable jobs: `5`
+- Delivery work modes: `remote=5`, `hybrid=0`, `onsite=0`
+
+Direct ATS jobs currently carrying the official remote lane:
+
+1. `Troopr.ai` - MERN Stack Software Product Developer (Remote) - Direct ATS - remote.
+2. `Wysa` - Associate Full Stack Engineer - Direct ATS - remote.
+
+Verified Startup Source jobs currently carrying the 5-job delivery floor:
+
+1. `Decentro` - SDE Intern - Remote India.
+2. `TantrShell` - Web Developer Intern (Full Stack) - Remote India.
+3. `Kyron Data Tech` - Software Engineering Intern - MCP Server Development - Remote Worldwide.
+
+Backtrace result from accepted Wellfound winners:
+
+- `Vitraga`
+  - Official exact careers page found for `Software Engineer Intern (Next.js, Supabase & AI)`.
+  - Official page date is `2026-07-01`, which is outside the fresh 7-day promise.
+  - Decision: do not promote as fresh Direct ATS today. Keep as Verified Startup Source when Wellfound has fresh proof.
+- `Decentro`
+  - Wellfound has the exact `SDE Intern` role.
+  - Official careers page did not expose the matching fresh role through the current public page/scout path.
+  - Decision: keep as Verified Startup Source, not Direct ATS.
+- `TaskLabs`
+  - Wellfound/company profile proof exists.
+  - No verified official careers/ATS role was found through the current public official-source path.
+  - Decision: keep as Verified Startup Source only.
+- `WhatBytes`
+  - Wellfound exact role proof exists.
+  - No verified official careers/ATS role was found through the current public official-source path.
+  - Decision: keep as Verified Startup Source only.
+- `Sygnius Digital`
+  - Public careers page found, but visible role proof was not the accepted junior SWE role.
+  - The visible official lead was non-SWE/low-quality for this lane.
+  - Decision: do not promote.
+- `Veloxio Technologies`
+  - Public careers/domain signals found, but the matching accepted Python intern role was not proven on a fresh official ATS/company page.
+  - Some external signals indicate unpaid internship risk.
+  - Decision: do not promote.
+- `WellMindAi`
+  - Public platform signals exist, but official/fresh engineering proof was weak and unpaid-internship risk appeared in external signals.
+  - Decision: do not promote.
+
+Radar candidate scout batches:
+
+- Ran three candidate batches against supported ATS families:
+  - `ashby`
+  - `lever`
+  - `greenhouse`
+  - `keka`
+  - `kula`
+  - `rippling`
+  - `freshteam`
+  - `workable`
+  - `smartrecruiters`
+  - `official_jsonld`
+- Candidate offsets checked: `0`, `40`, `80`
+- Total candidate sources checked in this pass: `120`
+- Passed promotion candidates: `0`
+- Promoted companies: `0`
+
+Notable scout finding:
+
+- `Supabase` had strict India/open-level roles, but failed `fail_open_level_without_early_career_proof`.
+- Correct decision: do not promote for the 0-4 lane without junior proof.
+
+Brutal read:
+
+- The code path is not the immediate failure.
+- The gates are protecting trust correctly.
+- Wellfound export ingestion is working and gives the product enough remote jobs for the beta delivery floor.
+- Direct ATS remote junior supply is still only `2` because most fresh Indian startup roles are apply-on-Wellfound, not mirrored on official ATS pages.
+- For Indian remote junior jobs, `Verified Startup Source` is not filler. It is a real source tier.
+- Do not lie by relabeling Wellfound-only jobs as Direct ATS.
+
+Decision:
+
+- No companies were promoted in this direct-backtrace attempt.
+- This is correct. Promotion without official fresh proof would damage the product promise.
+- Keep Path B:
+  - Direct ATS is highest trust.
+  - Verified Startup Source is first-class, transparent, and allowed.
+  - Hybrid/onsite remains lower priority after remote.
+
+Next exact move:
+
+1. Keep ingesting fresh Wellfound/Cutshort/YC remote exports daily to maintain the 5-job delivery floor.
+2. Backtrace only accepted winners, not random companies.
+3. Promote only when the official company careers/ATS page proves:
+   - current fresh role,
+   - India Remote / Remote India / Worldwide with India allowed,
+   - software/backend/frontend/full-stack/AI fit,
+   - 0-4 or senior lane proof,
+   - apply URL is official company/ATS.
+4. Use search API later only as report-only discovery:
+   - no auto-promotion,
+   - no direct user-facing rows from search alone,
+   - all results must pass the same official-source resolver.
+
+Launch implication:
+
+- Beta is launchable with transparent source tiers because daily sendable remote jobs are `5`.
+- Direct ATS moat is still weak.
+- NextOffer should message:
+  - "Fresh India engineering jobs - remote first."
+  - "Direct company ATS + verified startup platforms."
+  - "Up to 10 strong matches, never filler."
+
+Validation in this pass:
+
+- `npm.cmd run wellfound:ingest` completed.
+- `npm.cmd run quality:daily` completed.
+- `npm.cmd run radar:scout` completed for candidate offsets `0`, `40`, and `80`.
+- Latest quality report confirms the 5-job remote delivery floor is met.
+
+## 2026-08-11 - Role-First Direct ATS Lift: StepSecurity
+
+Goal:
+
+- Increase Direct ATS remote jobs from `2` to `3-5`.
+- Do not add random companies.
+- Use role-first proof first, then official company proof, then promote into ProductCompanyRadar.
+
+Role-first proof:
+
+- `StepSecurity` was found from remote India backend/software role signals.
+- Official company page proof:
+  - `https://www.stepsecurity.io/company`
+  - Official page currently lists `Software Engineer`.
+  - Official page location proof is `India (Remote)`.
+  - Official page role proof says the work is backend services in `Golang`.
+- Platform proof:
+  - Cutshort role-first result showed matching `Golang Backend Engineer`.
+  - Remote only / India remote.
+  - Experience proof: `1-5 years`.
+
+Code changes:
+
+- Added `StepSecurity` to `frontend/lib/sources/productCompanyRadar.js`.
+- Source type:
+  - `official_jsonld`
+  - `officialStaticJobs`
+  - official URL: `https://www.stepsecurity.io/company#careers`
+- Registry decision:
+  - `status: keep_watch`
+  - `indiaHiring: verified`
+  - `remotePolicy: india_only_until_verified`
+
+Important bug fixed:
+
+- The experience parser was incorrectly reading `1-5 years` as standalone `5+ years`.
+- That caused a valid mixed early-career range to be rejected as senior.
+- Fixed `extractRequiredYears()` so standalone year matches inside an already detected range are ignored.
+- Added regression test:
+  - `0-4 users parse mixed 1-5 year ranges without treating the upper bound as standalone senior proof`
+
+Targeted StepSecurity validation after the fix:
+
+- Location gate: `india_remote_verified`
+- Experience gate: `0-4 fit`
+- Early-career proof: `early level`, `1-5 years`
+- Profile rejection: none
+- Score: `100`
+
+Measured `quality:daily` after the change:
+
+- Companies scanned: `85`
+- Fetch errors/timeouts: `0`
+- Direct jobs scanned: `2784`
+- India + freshness passed: `299`
+- 0-4 profile passed: `38`
+- Final visible preview jobs: `10`
+- Preview work modes: `remote=10`, `hybrid=0`, `onsite=0`
+- Direct ATS target jobs: `3`
+- Direct ATS work modes: `remote=3`, `hybrid=0`, `onsite=0`
+- Direct delivery jobs: `3`
+- Verified startup source jobs used for delivery floor: `2`
+- Daily sendable jobs: `5`
+- Delivery work modes: `remote=5`, `hybrid=0`, `onsite=0`
+
+Final visible direct remote jobs after this pass:
+
+1. `StepSecurity` - Software Engineer - India (Remote) - Direct/ProductCompanyRadar.
+2. `Troopr.ai` - MERN Stack Software Product Developer (Remote) - Direct/ProductCompanyRadar.
+3. `Wysa` - Associate Full Stack Engineer - Direct/ProductCompanyRadar.
+
+Brutal read:
+
+- This was the correct kind of radar expansion.
+- Approved fetchable companies moved `84 -> 85`, but the important number moved `2 -> 3` direct remote jobs.
+- This proves the bottleneck is not only company count.
+- The real unlock is:
+  - role-first discovery,
+  - official page proof,
+  - parser/gate correctness,
+  - then promotion.
+- Do not chase `500` companies right now.
+- Next milestone is `3 -> 5` Direct ATS remote jobs.
+
+Next exact move:
+
+1. Repeat this same role-first conversion pattern.
+2. Prioritize companies where the official page itself lists `India Remote` or `Remote India`.
+3. Look for mixed early-career ranges like:
+   - `1-3 years`
+   - `1-5 years`
+   - `2-4 years`
+   - `0-2 years`
+4. Do not promote platform-only jobs unless they stay transparently labelled `Verified Startup Source`.
+5. Candidate discovery lanes for the next pass:
+   - Cutshort remote India backend/full-stack.
+   - Wellfound Remote India software jobs.
+   - founder/recruiter posts that link back to official company pages.
+   - official company pages with no ATS but visible current role cards.
+
+Validation:
+
+- `node --check frontend/lib/jobEngine.js` passed.
+- `node --check frontend/lib/sources/productCompanyRadar.js` passed.
+- `node --test test/jobEngine.test.js` passed: `99/99`.
+- Targeted live StepSecurity fetch passed all profile/location/score gates.
+- `npm.cmd run quality:daily` completed after the change.
+
+## 2026-08-11 - Wellfound Batch Backtrace Sprint
+
+Goal:
+
+- Move faster than one-company-at-a-time source checks.
+- Use the user's pasted Wellfound Remote Asia export as the proof-first source list.
+- Keep the source promise clean:
+  - Wellfound roles can enter as `Verified Startup Source`.
+  - ProductCompanyRadar / Direct ATS promotion still requires official company careers/ATS proof.
+  - No board-only role is relabelled as Direct ATS.
+
+Code changes:
+
+- Added `scripts/run-wellfound-batch-backtrace.js`.
+- Added npm script:
+  - `npm.cmd run wellfound:batch-backtrace`
+- The batch command does two stages:
+  1. `scripts/ingest-wellfound-remote-export.js`
+  2. `scripts/build-role-first-junior-gold-pipeline.js` with `data/company-seeds/wellfound-remote-export-leads.json` as the role-first input.
+- Tightened/fixed the Wellfound export parser:
+  - explicit `Internship` now counts as junior proof.
+  - This is not a broad relaxation; freshness, India/remote, role, senior/noisy, and profile gates still run after it.
+
+Batch input:
+
+- Attachment export from Wellfound Remote Asia search:
+  - 279 company blocks parsed.
+  - 337 raw remote role candidates found.
+
+Batch ingest result:
+
+- Accepted fresh junior remote roles: `11`
+- New verified source rows appended: `1`
+- Existing duplicates skipped: `10`
+- Newly recovered row:
+  - `Obrive Industries` - `Internship Full Stack Engineer - Next.js (Website Front-end + Backend)` - Remote Worldwide - `2026-08-07`
+
+Accepted verified source leads from this batch:
+
+1. `Obrive Industries` - Internship Full Stack Engineer - Next.js (Website Front-end + Backend)
+2. `Veloxio Technologies` - Python Developer Intern (Web Scraping & Data Engineering)
+3. `Vitraga` - Software Engineer Intern (Next.js, Supabase & AI)
+4. `TaskLabs` - Full Stack SDE Intern - Founding Team
+5. `Decentro` - SDE Intern
+6. `Sygnius Digital` - Junior Software Developer
+7. `YummyPerks` - Software Development Engineer (SDE-1) Intern
+8. `Kyron Data Tech` - Software Engineering Intern - MCP Server Development
+9. `TantrShell` - Web Developer Intern (Full Stack)
+10. `WellMindAi` - Android Developer Intern (Kotlin / React Native)
+11. `WhatBytes` - Flutter Developer Intern (Remote)
+
+Rejection mix from the 337 remote candidates:
+
+- `missing_freshness`: `211`
+- `missing_junior_proof`: `56`
+- `senior_or_lead`: `32`
+- `profile_stale`: `19`
+- `non_engineering_or_low_quality`: `4`
+- `profile_role`: `3`
+- `service_company`: `1`
+
+Official backtrace result:
+
+- Official leads inspected by the batch resolver: `4`
+- Direct ATS resolved: `0`
+- Gold direct producers found: `0`
+- New direct seed candidates added: `0`
+- Official backtrace queue now contains:
+  1. `Kyron Data Tech` - find official careers URL or supported ATS.
+  2. `Sygnius Digital` - find official careers URL or supported ATS.
+  3. `Vitraga` - find official careers URL or supported ATS.
+  4. `YummyPerks` - find official careers URL or supported ATS.
+
+Manual official proof spot-check:
+
+- `Obrive Industries` official careers page exists at `https://obrive.com/career`.
+- Official page did not prove the exact fresh Wellfound internship role inside the 7-day promise.
+- Decision: keep Obrive as `Verified Startup Source`; do not promote to Direct ATS.
+
+Important read:
+
+- The user's Wellfound export is useful and should be processed daily.
+- It does not automatically solve Direct ATS because many Indian remote startup roles are apply-on-Wellfound only.
+- The correct product behavior remains:
+  - show them transparently as `Verified Startup Source`,
+  - backtrace them in batches,
+  - promote only the rare official-source matches.
+
+Operational blocker found:
+
+- `npm.cmd run quality:daily` timed out after 10 minutes in this pass.
+- Stuck processes from the timed-out run were cleaned:
+  - npm wrapper process.
+  - `scripts/build-daily-quality-gate-report.js`.
+- This timeout path still needs a dedicated repair pass before relying on full daily measurement during launch operations.
+
+Validation:
+
+- `node --check scripts/ingest-wellfound-remote-export.js` passed.
+- `node --check scripts/run-wellfound-batch-backtrace.js` passed.
+- `node --test test/boardRoleFirstDiscovery.test.js test/visibleWinnerBacktraceLeads.test.js` passed: `5/5`.
+- `node --test test/jobEngine.test.js` passed: `99/99`.
+- `git diff --check` passed.
+
+Next exact move:
+
+1. Repair `quality:daily` timeout/hang path so full daily measurement is dependable.
+2. Keep running `wellfound:batch-backtrace` on fresh Wellfound exports.
+3. Add Cutshort export ingestion through the same batch interface, not as a separate noisy feed.
+4. For Direct ATS remote `3 -> 5`, continue only official-source proof checks from the queue:
+   - official careers page,
+   - supported ATS/source URL,
+   - current role proof,
+   - India Remote / Remote India / Worldwide with India allowed,
+   - 0-4 SWE-family profile pass.
+
+## 2026-08-11 - Quality Over Quantity Source Expansion
+
+Goal:
+
+- Increase high-quality fresh job supply without turning NextOffer into another job board.
+- Use verified platforms only as role-first discovery lanes.
+- Promote to ProductCompanyRadar / Direct ATS only after official company/ATS proof.
+
+Decision:
+
+- Wellfound and Cutshort are first-class `Verified Startup Source` lanes.
+- They are not random job-board filler.
+- They are useful because many Indian remote startups use the platform itself as their apply surface.
+- However, they become `Direct ATS` only if an official company careers page or supported ATS proves the role/source.
+
+Code added:
+
+- Added `scripts/run-cutshort-batch-backtrace.js`.
+- Added npm command:
+  - `npm.cmd run cutshort:batch-backtrace`
+- Cutshort resolver reports are isolated from the shared role-first latest report:
+  - `reports/cutshort-role-first-junior-gold-pipeline-latest.json`
+  - `reports/cutshort-role-first-junior-gold-pipeline-latest.md`
+  - `reports/cutshort-role-first-official-backtrace-queue-latest.json`
+  - `reports/cutshort-role-first-official-backtrace-queue-latest.md`
+
+What the new command does:
+
+1. Fetches the existing strict Cutshort lane:
+   - remote only,
+   - product/product-services companies,
+   - software/backend/frontend/full-stack role family,
+   - 0-4 proof,
+   - fresh enough for the verified source gate,
+   - India-valid strict cache gate.
+2. Writes role leads to:
+   - `data/company-seeds/cutshort-verified-role-leads.json`
+3. Runs the existing role-first official resolver on those leads.
+4. Writes reports:
+   - `reports/cutshort-batch-backtrace-latest.json`
+   - `reports/cutshort-batch-backtrace-latest.md`
+5. Does not auto-promote anything.
+
+Important rule:
+
+- `cutshort:batch-backtrace` can create an official backtrace queue.
+- It can discover possible direct producers.
+- It must not relabel Cutshort-only jobs as `Direct ATS`.
+- Promotion remains manual/code-reviewed:
+  - official company page found,
+  - supported ATS/source found,
+  - current Remote India / India Remote / Worldwide-India role found,
+  - same India/freshness/experience/profile gates pass.
+
+Why this matters:
+
+- The current bottleneck is not ranking.
+- The bottleneck is fresh Remote India official-source discovery.
+- The fastest clean path is:
+  - Wellfound/Cutshort current winner,
+  - backtrace official company source,
+  - promote only proof-backed companies,
+  - keep platform-only wins transparently labelled.
+
+Daily operating order after this change:
+
+1. `npm.cmd run wellfound:batch-backtrace` when a fresh Wellfound export is available.
+2. `npm.cmd run cutshort:batch-backtrace` for live Cutshort strict-source leads.
+3. Inspect the official backtrace queues.
+4. Add only proven official sources to `ProductCompanyRadar`.
+5. Run `npm.cmd run quality:daily`.
+6. Warm cache only after the daily report is trustworthy.
+
+Brutal read:
+
+- This is the correct direction for quality over quantity.
+- It will not instantly create 20 jobs.
+- It should improve the probability of finding the next `Wysa` / `Troopr.ai` / `StepSecurity` direct source.
+- The immediate metric to move is Direct ATS remote from `3 -> 5`, not approved companies from `85 -> 500`.
+
+Measured Cutshort run:
+
+- Command:
+  - `npm.cmd run cutshort:batch-backtrace`
+- Result:
+  - Cutshort verified roles found: `0`
+  - Role leads written: `0`
+  - Official leads inspected: `0`
+  - Direct ATS resolved: `0`
+  - Gold direct producers found: `0`
+  - Official backtrace queue: `0`
+- Report:
+  - `reports/cutshort-batch-backtrace-latest.md`
+
+Interpretation:
+
+- Cutshort batch path is now built and ready.
+- Today it did not add supply under the current strict gate.
+- Do not relax Cutshort quality just to create count.
+- Next supply work should continue with:
+  - fresh Wellfound export winners,
+  - manual/AI search leads,
+  - official company page backtrace,
+  - promotion only after official proof.
+
+Validation:
+
+- `node --check scripts/run-cutshort-batch-backtrace.js` passed.
+- `node -e "JSON.parse(require('fs').readFileSync('package.json','utf8')); console.log('package json ok')"` passed.
+- `node --test test/jobSources.test.js test/boardRoleFirstDiscovery.test.js test/visibleWinnerBacktraceLeads.test.js` passed: `14/14`.
+- `git diff --check` passed.
+
+## 2026-08-11 - Wellfound Backtrace Leak Fixed
+
+Admin panel context shared by user:
+
+- Total users: `37`
+- Active Telegram users: `26`
+- Fresh active jobs: `300`
+- Sent in 7 days: `820`
+- Feedback yes/no: `12 yes`, `4 no`
+- Product 0-4 visible: `10`
+- Startup 0-4 visible: `2`
+- Product senior visible: `15`
+- Noisy fresh radar rows: `189`
+- Product fresh strict India: `292`
+- Startup fresh strict India: `58`
+
+Brutal read from admin data:
+
+- The scanner has enough raw data.
+- The problem is not only scraping volume.
+- The problem is source quality and role-fit conversion:
+  - many fresh strict India rows are not useful engineering 0-4 rows,
+  - startup visible is still too thin,
+  - direct remote producers are still rare.
+
+Concrete leak found:
+
+- Wellfound ingest accepted `11` strict fresh junior remote winners.
+- The official-source resolver inspected only `4`.
+- Reason:
+  - resolver software-role pattern was too narrow.
+  - It skipped valid junior developer titles:
+    - `Python Developer Intern`
+    - `Flutter Developer Intern`
+    - `Android Developer Intern`
+    - `Web Developer Intern`
+    - `Internship Full Stack Engineer`
+    - `Full Stack SDE Intern`
+    - `SDE Intern`
+
+Code change:
+
+- Updated `scripts/build-role-first-junior-gold-pipeline.js`.
+- Added resolver-only junior developer title fallback:
+  - `SDE Intern`
+  - `Full Stack SDE Intern`
+  - `Internship Full Stack Engineer`
+  - `Web Developer Intern`
+  - `Python Developer Intern`
+  - `Flutter Developer Intern`
+  - `Android Developer Intern`
+  - `React Native Developer Intern`
+- This does not relax preview delivery.
+- This only makes proven verified-platform winners eligible for official company/ATS backtrace.
+
+Regression test:
+
+- Updated `test/boardRoleFirstDiscovery.test.js`.
+- New coverage confirms the resolver inspects junior developer platform winners.
+
+Measured result:
+
+- Before fix:
+  - accepted Wellfound winners: `11`
+  - official leads inspected: `4`
+  - official backtrace queue: `4`
+- After fix:
+  - accepted Wellfound winners: `11`
+  - resolver eligibility check: `11/11`
+  - official leads inspected: `11`
+  - official backtrace queue: `11`
+  - Direct ATS resolved: `0`
+  - Gold direct producers found: `0`
+
+Current official backtrace queue:
+
+1. `TantrShell` - `Web Developer Intern (Full Stack)` - Remote India.
+2. `WhatBytes` - `Flutter Developer Intern (Remote)` - Remote Worldwide.
+3. `Kyron Data Tech` - `Software Engineering Intern - MCP Server Development` - Remote Worldwide.
+4. `WellMindAi` - `Android Developer Intern (Kotlin / React Native)` - Remote Worldwide.
+5. `Sygnius Digital` - `Junior Software Developer` - Remote India.
+6. `Vitraga` - `Software Engineer Intern (Next.js, Supabase & AI)` - Remote Worldwide.
+7. `Veloxio Technologies` - `Python Developer Intern (Web Scraping & Data Engineering)` - Remote Worldwide.
+8. `YummyPerks` - `Software Development Engineer (SDE-1) Intern` - Remote India.
+9. `Decentro` - `SDE Intern` - Remote India.
+10. `Obrive Industries` - `Internship Full Stack Engineer - Next.js` - Remote Worldwide.
+11. `TaskLabs` - `Full Stack SDE Intern - Founding Team` - Remote India.
+
+Important interpretation:
+
+- This increases source-process quality.
+- It does not fake direct supply.
+- Automated pass still found `0` supported official ATS conversions.
+- These roles should remain `Verified Startup Source` unless manual/AI search finds official proof.
+
+Next exact supply move:
+
+1. Manually/AI-search the 11 queue companies for:
+   - official website,
+   - careers page,
+   - supported ATS,
+   - exact current role proof.
+2. Promote only official proof-backed companies into `ProductCompanyRadar`.
+3. Do not promote from Wellfound alone.
+4. Keep Wellfound-only roles visible as `Verified Startup Source` when they pass user gates.
+5. Keep daily target:
+   - minimum `5-8` strong fresh jobs,
+   - remote first,
+   - hybrid/onsite only after remote is exhausted,
+   - no filler.
+
+Validation:
+
+- `node --check scripts/build-role-first-junior-gold-pipeline.js` passed.
+- `node --test test/boardRoleFirstDiscovery.test.js` passed: `4/4`.
+- Manual resolver eligibility check passed: `11/11`.
+- `npm.cmd run wellfound:batch-backtrace` completed and inspected `11/11`.
+
+## 2026-08-12 - Manual Official Backtrace Pass: 11 Wellfound Winners
+
+Goal:
+
+- Take the `11` accepted Wellfound remote junior winners.
+- Search for official company/careers proof.
+- Promote only if the official page proves a current Remote India / India-eligible SWE-family role.
+- Keep platform-only roles as `Verified Startup Source`.
+
+Manual/AI search result:
+
+- `Veloxio Technologies`
+  - Official website found:
+    - `https://www.veloxio.in/`
+  - Official careers page found:
+    - `https://www.veloxio.in/careers`
+  - Official careers page lists:
+    - `Mern Stack Intern`
+    - `Software Engineer Intern`
+    - both under Engineering / Remote / internship.
+  - Cross-source role proof:
+    - LinkedIn job page for Veloxio Technologies links to `https://www.veloxio.in/careers`.
+    - That listing says the internship location is Remote India.
+  - Decision:
+    - Promote as medium-confidence official source, not gold product-company source.
+  - Quality caveat:
+    - Veloxio describes itself as a web development + AI agency.
+    - One related LinkedIn internship listing says unpaid.
+    - Keep watch, but do not treat as a top-tier product producer.
+
+Code change:
+
+- Added `Veloxio Technologies` to `frontend/lib/sources/productCompanyRadar.js`.
+- Source type:
+  - `official_jsonld`
+  - official page with `officialStaticJobs`
+- Added official static jobs:
+  1. `Software Engineer Intern`
+  2. `Mern Stack Intern`
+- Registry decision:
+  - `status: keep_watch`
+  - `indiaHiring: verified`
+  - `remotePolicy: india_only_until_verified`
+  - `remoteIndiaConfidence: medium`
+
+Companies checked but not promoted:
+
+- `Sygnius Digital`
+  - Official careers page found, but it lists `Appointment Setter`, not the junior software role.
+  - Decision: keep Wellfound role as `Verified Startup Source`; no Direct ATS promotion.
+- `Decentro`
+  - Official careers page found, but the fresh SDE Intern role is proven on Wellfound, not the official page in the current automated/static path.
+  - Decision: keep as `Verified Startup Source`.
+- `Obrive Industries`
+  - Official careers page found, but official role dates are old/stale for the 7-day fresh promise.
+  - Decision: no fresh Direct ATS promotion.
+- `TaskLabs`
+  - Search result still points to Wellfound as the active source; no official careers/ATS proof found.
+  - Decision: no Direct ATS promotion.
+- `Vitraga`
+  - LinkedIn/company proof exists, but official/current role proof is weak/stale and not a supported direct ATS source.
+  - Decision: no Direct ATS promotion.
+- `WhatBytes`
+  - External/AICTE proof exists for mobile internship, but no current official company careers/ATS source found for the Wellfound role.
+  - Decision: no Direct ATS promotion.
+- `Kyron Data Tech`
+  - No supported official careers/ATS proof found in this pass.
+  - Decision: no Direct ATS promotion.
+- `WellMindAi`
+  - Company website/LinkedIn proof exists, but role proof shows unpaid/non-engineering internship risk and not a supported official engineering ATS source.
+  - Decision: no Direct ATS promotion.
+- `YummyPerks`
+  - Search results collide with unrelated `Yummy Jobs`; no supported official source found.
+  - Decision: no Direct ATS promotion.
+- `TantrShell`
+  - No supported official careers/ATS proof found in this pass.
+  - Decision: no Direct ATS promotion.
+
+Targeted official fetch validation:
+
+- Command:
+  - targeted `fetchCompanyJobs()` for `Veloxio Technologies`
+- Result:
+  - `Software Engineer Intern` - India (Remote) - ProductCompanyRadar - posted `2026-08-11`
+  - `Mern Stack Intern` - India (Remote) - ProductCompanyRadar - posted `2026-08-11`
+
+Measured `quality:daily` after Veloxio:
+
+- Companies scanned: `86`
+- Fetch errors/timeouts: `0`
+- Direct jobs scanned: `2789`
+- India + freshness passed: `294`
+- 0-4 profile passed: `40`
+- Rejected senior/noisy: `254`
+- Final visible preview jobs: `10`
+- Preview work modes:
+  - `remote=10`
+  - `hybrid=0`
+  - `onsite=0`
+- Daily sendable jobs: `5`
+- Direct ATS target jobs: `4`
+- Meets 5-direct-ATS target: `no`
+- Direct ATS work modes:
+  - `remote=4`
+  - `hybrid=0`
+  - `onsite=0`
+- Direct delivery jobs: `4`
+- Verified startup source jobs used for delivery floor: `1`
+- Delivery work modes:
+  - `remote=5`
+  - `hybrid=0`
+  - `onsite=0`
+
+Final visible preview after Veloxio:
+
+1. `StepSecurity` - Software Engineer - Direct ATS - remote.
+2. `Troopr.ai` - MERN Stack Software Product Developer (Remote) - Direct ATS - remote.
+3. `Veloxio Technologies` - Software Engineer Intern - Direct ATS - remote.
+4. `Wysa` - Associate Full Stack Engineer - Direct ATS - remote.
+5. `Decentro` - SDE Intern - Verified Startup Source - remote.
+6. `TantrShell` - Web Developer Intern (Full Stack) - Verified Startup Source - remote.
+7. `Kyron Data Tech` - Software Engineering Intern - MCP Server Development - Verified Startup Source - remote.
+8. `TaskLabs` - Full Stack SDE Intern - Founding Team - Verified Startup Source - remote.
+9. `Sygnius Digital` - Junior Software Developer - Verified Startup Source - remote.
+10. `Vitraga` - Software Engineer Intern (Next.js, Supabase & AI) - Verified Startup Source - remote.
+
+Daily sendable list after Veloxio:
+
+1. `StepSecurity` - Direct ATS - remote.
+2. `Troopr.ai` - Direct ATS - remote.
+3. `Veloxio Technologies` - Direct ATS - remote.
+4. `Wysa` - Direct ATS - remote.
+5. `Decentro` - Verified Startup Source - remote.
+
+Brutal read:
+
+- Direct ATS remote moved from `3 -> 4`.
+- This is real movement, not filler.
+- Still not at the `5` Direct ATS target.
+- Veloxio is useful for the beta floor, but it is medium confidence because of agency/unpaid risk.
+- Next direct target should be a stronger product/AI startup official source, not another agency internship.
+
+Validation:
+
+- `node --check frontend/lib/sources/productCompanyRadar.js` passed.
+- Targeted `fetchCompanyJobs(Veloxio Technologies)` returned `2` official remote internships.
+- `npm.cmd run quality:daily` completed.
+
+## 2026-08-12 - ByteSimplified Official Product/AI Source Promotion
+
+Goal:
+
+- Find one stronger official product/AI source to move Direct ATS remote from `4 -> 5`.
+- Prefer product/AI/platform work, not an agency-only source and not an unpaid-only internship.
+- Keep the existing gates unchanged.
+
+Official proof:
+
+- Company:
+  - `ByteSimplified`
+- Official careers page:
+  - `https://bytesimplified.com/careers`
+- Official page proof:
+  - `Software Engineering - All Levels`
+  - `Location: India / Remote`
+  - `Engagement: Full-Time / Internship / Project-Based`
+  - `Software Engineer - Backend (1+ YoE)`
+  - `Frontend Developer (1+ YoE)`
+  - `Development Intern (0-1 YoE)`
+- Product/AI proof from the official page:
+  - platform combines e-commerce, live demos, tutorials, AI-powered chatbots, real-time data platforms, and system-clone learning.
+  - backend role uses Python, Django, Flask, FastAPI, REST, GraphQL, scalable pipelines, and ML prototype integration.
+  - frontend role uses React/Vue/Angular, Storybook, GraphQL subscriptions, WebSockets, PWA, performance, accessibility, and SEO.
+
+Code change:
+
+- Added `ByteSimplified` to `frontend/lib/sources/productCompanyRadar.js`.
+- Source type:
+  - `official_jsonld`
+  - official page with `officialStaticJobs`
+- Added official static jobs:
+  1. `Software Engineer - Backend (1+ YoE)`
+  2. `Frontend Developer (1+ YoE)`
+  3. `Development Intern (0-1 YoE)`
+- Registry decision:
+  - `status: keep_watch`
+  - `indiaHiring: verified`
+  - `remotePolicy: india_only_until_verified`
+  - `remoteIndiaConfidence: high`
+
+Important implementation note:
+
+- First draft preserved `1+ YoE` only in `requiredEvidence`.
+- The delivery queue does not read `requiredEvidence` directly for the 0-4 proof gate.
+- Fixed by preserving the official `1+ YoE` text in the job title/description.
+- This is not a gate relaxation.
+- It is official evidence preservation so the existing 0-4 gate can see the proof.
+
+Targeted source validation:
+
+- Targeted `fetchCompanyJobs(ByteSimplified)` returned `3` official jobs:
+  1. `Software Engineer - Backend (1+ YoE)` - India (Remote) - posted `2026-08-12`
+  2. `Frontend Developer (1+ YoE)` - India (Remote) - posted `2026-08-12`
+  3. `Development Intern (0-1 YoE)` - India (Remote) - posted `2026-08-12`
+- Targeted delivery queue validation for `Software Engineer / 0-4 years`:
+  - backend role: `100/100`, `india_remote_verified`, `0-4 fit`, early proof `1+ years`
+  - frontend role: `100/100`, `india_remote_verified`, `0-4 fit`, early proof `1+ years`
+  - development intern: accepted by experience/location, but role match is `other`, so it does not enter the Software Engineer delivery queue.
+
+Measured `quality:daily` after ByteSimplified:
+
+- Companies scanned: `87`
+- Fetch errors/timeouts: `0`
+- Direct jobs scanned: `2790`
+- India + freshness passed: `294`
+- 0-4 profile passed: `41`
+- Rejected senior/noisy: `253`
+- Final visible preview jobs: `10`
+- Preview work modes:
+  - `remote=10`
+  - `hybrid=0`
+  - `onsite=0`
+- Daily sendable jobs: `5`
+- Direct ATS target jobs: `5`
+- Meets 5-direct-ATS target: `yes`
+- Direct ATS work modes:
+  - `remote=5`
+  - `hybrid=0`
+  - `onsite=0`
+- Direct delivery jobs: `5`
+- Verified source jobs used for delivery floor: `0`
+
+Final Direct ATS delivery floor after ByteSimplified:
+
+1. `ByteSimplified` - `Software Engineer - Backend (1+ YoE)` - Direct ATS - remote.
+2. `StepSecurity` - `Software Engineer` - Direct ATS - remote.
+3. `Troopr.ai` - `MERN Stack Software Product Developer (Remote)` - Direct ATS - remote.
+4. `Veloxio Technologies` - `Software Engineer Intern` - Direct ATS - remote.
+5. `Wysa` - `Associate Full Stack Engineer` - Direct ATS - remote.
+
+Brutal read:
+
+- Direct ATS remote moved from `4 -> 5`.
+- This meets the current minimum direct-delivery floor.
+- The preview still has `10` remote jobs because verified startup sources remain as transparent backup after direct ATS.
+- This is the right kind of supply-chain work:
+  - fresh role proof first,
+  - official careers page second,
+  - existing gate third,
+  - promote only after measurement.
+
+Remaining caveat:
+
+- ByteSimplified is an official source and looks stronger than the agency/unpaid-internship lane, but its careers page does not expose a machine-readable posted date.
+- We use `firstSeen: 2026-08-12`, same as other official static sources that do not expose posted dates.
+- Next agent must revisit static official sources regularly and remove/age them out if the role disappears from the official page.
+
+Validation:
+
+- `node --check frontend/lib/sources/productCompanyRadar.js` passed.
+- Targeted `fetchCompanyJobs(ByteSimplified)` passed and returned `3` official India Remote roles.
+- Targeted Software Engineer 0-4 queue check passed:
+  - backend and frontend entered `goodBackup`.
+- `npm.cmd run quality:daily` completed.
+- `node --test test/jobSources.test.js test/boardRoleFirstDiscovery.test.js test/visibleWinnerBacktraceLeads.test.js` passed: `15/15`.
+- `git -c safe.directory='D:/job hunting agent' diff --check` passed.
+
+Next brutal move:
+
+- Do not add random companies.
+- Find `2-3` more ByteSimplified/StepSecurity-quality official sources:
+  - product/AI/platform company,
+  - official careers page or supported ATS,
+  - explicit Remote India / India Remote / worldwide India-eligible,
+  - explicit 0-4 proof,
+  - full-time preferred over internship.
+- Target is to replace the weaker direct floor item first, not merely increase count.

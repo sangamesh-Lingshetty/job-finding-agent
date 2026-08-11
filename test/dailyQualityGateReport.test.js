@@ -139,7 +139,7 @@ test("repair queue separates fetch failures from working sources with no 0-4 fit
   assert.equal(queue.goodSourceNoProfile[0].company, "Senior Heavy");
 });
 
-test("daily quality final preview caps at 10 and reports 3-job delivery floor", () => {
+test("daily quality final preview caps at 10 and reports 5-job delivery floor", () => {
   const directJobs = [
     makeDailyQualityJob("direct-one"),
     makeDailyQualityJob("direct-two", { company: "Company direct-two" }),
@@ -154,11 +154,11 @@ test("daily quality final preview caps at 10 and reports 3-job delivery floor", 
   const preview = buildFinalPreview([...directJobs, ...verifiedJobs]);
 
   assert.equal(preview.count, 10);
-  assert.equal(preview.dailyDelivery.minimumTarget, 3);
+  assert.equal(preview.dailyDelivery.minimumTarget, 5);
   assert.equal(preview.dailyDelivery.meetsMinimum, true);
   assert.equal(preview.dailyDelivery.directCount, 2);
-  assert.equal(preview.dailyDelivery.verifiedBackupTopUpCount, 1);
-  assert.equal(preview.dailyDelivery.verifiedSourceTopUpCount, 1);
+  assert.equal(preview.dailyDelivery.verifiedBackupTopUpCount, 3);
+  assert.equal(preview.dailyDelivery.verifiedSourceTopUpCount, 3);
   assert.deepEqual(preview.workModeCounts, {
     remote: 10,
     hybrid: 0,
@@ -166,7 +166,7 @@ test("daily quality final preview caps at 10 and reports 3-job delivery floor", 
     other: 0,
   });
   assert.deepEqual(preview.dailyDelivery.workModeCounts, {
-    remote: 3,
+    remote: 5,
     hybrid: 0,
     onsite: 0,
     other: 0,

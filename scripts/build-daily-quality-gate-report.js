@@ -118,10 +118,10 @@ const PREVIEW_OPTIONS = {
   maxPerCompany: 1,
   freshnessWindow: "preview",
 };
-const VERIFIED_SOURCE_LANE = "Verified Source";
+const VERIFIED_SOURCE_LANE = "Verified Startup Source";
 
 function isVerifiedSourceLane(lane = "") {
-  return lane === VERIFIED_SOURCE_LANE || lane === "Verified Backup";
+  return lane === VERIFIED_SOURCE_LANE || lane === "Verified Source" || lane === "Verified Backup";
 }
 
 function ensureReportsDir() {

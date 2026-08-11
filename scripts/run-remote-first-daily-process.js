@@ -48,6 +48,10 @@ function buildStages() {
         DAILY_QUALITY_CONCURRENCY: process.env.DAILY_QUALITY_CONCURRENCY || "2",
       },
     }),
+    stage("wellfound_export_ingest", ["scripts/ingest-wellfound-remote-export.js"], {
+      timeoutMs: numberEnv("REMOTE_DAILY_WELLFOUND_INGEST_TIMEOUT_MS", 60 * 1000),
+      required: false,
+    }),
     stage("manual_remote_source_discovery", ["scripts/build-manual-remote-source-discovery.js"], {
       timeoutMs: numberEnv("REMOTE_DAILY_MANUAL_DISCOVERY_TIMEOUT_MS", 60 * 1000),
       required: false,
@@ -225,9 +229,22 @@ function getCandidateScoutSummary() {
   };
 }
 
+function getWellfoundIngestSummary() {
+  const report = readJson(path.join(REPORTS_DIR, "wellfound-export-ingest-latest.json"));
+  return {
+    skipped: Boolean(report.skipped),
+    companyBlocks: report.summary?.companyBlocks || 0,
+    rawCandidates: report.summary?.rawCandidates || 0,
+    accepted: report.summary?.accepted || 0,
+    appended: report.summary?.appended || 0,
+    duplicates: report.summary?.duplicates || 0,
+  };
+}
+
 function buildSummary() {
   return {
     dailyQuality: getDailyQualitySummary(),
+    wellfoundIngest: getWellfoundIngestSummary(),
     resolver: getResolverSummary(),
     candidateScout: getCandidateScoutSummary(),
     radarWarm: getRadarWarmSummary(),
@@ -236,6 +253,7 @@ function buildSummary() {
 
 function buildMarkdown(report) {
   const q = report.summary.dailyQuality;
+  const wellfound = report.summary.wellfoundIngest;
   const resolver = report.summary.resolver;
   const scout = report.summary.candidateScout;
   const warm = report.summary.radarWarm;
@@ -252,12 +270,13 @@ function buildMarkdown(report) {
     "## Flow",
     "",
     "1. Measure current quality first.",
-    "2. Normalize manual/API remote leads into official-source candidates.",
-    "3. Resolve verified winners into official-source candidates.",
-    "4. Scout a small official ATS candidate batch without remeasuring approved companies.",
-    "5. Build source priority so promotion work is evidence-led.",
-    "6. Warm direct ProductCompanyRadar cache with slow-safe chunk size 5.",
-    "7. Measure role release readiness from cache.",
+    "2. Ingest a pasted Wellfound Remote export into strict verified startup source rows when present.",
+    "3. Normalize manual/API remote leads into official-source candidates.",
+    "4. Resolve verified winners into official-source candidates.",
+    "5. Scout a small official ATS candidate batch without remeasuring approved companies.",
+    "6. Build source priority so promotion work is evidence-led.",
+    "7. Warm direct ProductCompanyRadar cache with slow-safe chunk size 5.",
+    "8. Measure role release readiness from cache.",
     "",
     "## Stages",
     "",
@@ -288,6 +307,15 @@ function buildMarkdown(report) {
     `- Daily sendable jobs: ${q.dailySendable}`,
     `- Preview work modes: remote=${q.previewWorkModes.remote || 0}, hybrid=${q.previewWorkModes.hybrid || 0}, onsite=${q.previewWorkModes.onsite || 0}`,
     `- Delivery work modes: remote=${q.deliveryWorkModes.remote || 0}, hybrid=${q.deliveryWorkModes.hybrid || 0}, onsite=${q.deliveryWorkModes.onsite || 0}`,
+    "",
+    "## Wellfound Export Ingest",
+    "",
+    `- Skipped: ${wellfound.skipped ? "yes" : "no"}`,
+    `- Company blocks parsed: ${wellfound.companyBlocks}`,
+    `- Raw remote candidates: ${wellfound.rawCandidates}`,
+    `- Accepted fresh junior remote roles: ${wellfound.accepted}`,
+    `- New verified source rows appended: ${wellfound.appended}`,
+    `- Existing duplicates skipped: ${wellfound.duplicates}`,
     "",
     "## Resolver",
     "",

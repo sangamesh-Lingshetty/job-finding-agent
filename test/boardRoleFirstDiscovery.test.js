@@ -6,6 +6,7 @@ const {
   dedupeLeads,
   summarizeForRoleFirst,
 } = require("../scripts/discover-board-role-first-junior-leads");
+const { isRoleFirstJuniorLead } = require("../scripts/build-role-first-junior-gold-pipeline");
 
 function boardJob(overrides = {}) {
   return {
@@ -66,4 +67,32 @@ test("dedupeLeads keeps the strongest lead for the same URL", () => {
 
   assert.equal(deduped.length, 1);
   assert.equal(deduped[0].source, "CutshortVerifiedIndia");
+});
+
+test("role-first resolver inspects junior developer platform winners", () => {
+  const titles = [
+    "Python Developer Intern (Web Scraping & Data Engineering)",
+    "Flutter Developer Intern (Remote)",
+    "Android Developer Intern (Kotlin / React Native)",
+    "Web Developer Intern (Full Stack)",
+    "Internship Full Stack Engineer - Next.js (Website Front-end + Backend)",
+    "Full Stack SDE Intern- Founding Team",
+    "SDE Intern",
+  ];
+
+  for (const title of titles) {
+    assert.equal(
+      isRoleFirstJuniorLead({
+        title,
+        company: "Verified Startup",
+        location: "Remote India",
+        source: "WellfoundVerifiedResearch",
+        posted: new Date().toISOString().slice(0, 10),
+        url: "https://wellfound.com/company/verified-startup/jobs",
+        description: "Fresh remote India internship role from verified startup source.",
+      }),
+      true,
+      title,
+    );
+  }
 });

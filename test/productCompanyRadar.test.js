@@ -850,6 +850,19 @@ test("junior-source monitors use exact public ATS boards and approved India-only
   const esper = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Esper");
   const swimlane = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Swimlane");
   const saasLabs = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "SaaS Labs");
+  const stackBinary = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "StackBinary");
+  const codeVector = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "CodeVector");
+  const footballParadise = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Football Paradise");
+  const veloriaTech = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Veloria Tech");
+  const nugen = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Nugen Intelligence");
+  const yipitData = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "YipitData");
+  const apollo = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Apollo.io");
+  const singleStore = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "SingleStore");
+  const gp = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "G-P");
+  const veza = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Veza");
+  const oliv = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Oliv AI");
+  const particle41 = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Particle41");
+  const precisionAq = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Precision AQ");
 
   assert.deepEqual(
     { atsType: netomi.atsType, atsSlug: netomi.atsSlug, registryStatus: netomi.registryStatus },
@@ -1142,6 +1155,162 @@ test("junior-source monitors use exact public ATS boards and approved India-only
       registryStatus: "keep_watch",
     },
   );
+  assert.deepEqual(
+    {
+      atsType: stackBinary.atsType,
+      atsSlug: stackBinary.atsSlug,
+      registryStatus: stackBinary.registryStatus,
+    },
+    {
+      atsType: "official_jsonld",
+      atsSlug: "https://www.stackbinary.io/careers",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: codeVector.atsType,
+      atsSlug: codeVector.atsSlug,
+      registryStatus: codeVector.registryStatus,
+    },
+    {
+      atsType: "official_jsonld",
+      atsSlug: "https://www.codevector.in/careers",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: footballParadise.atsType,
+      atsSlug: footballParadise.atsSlug,
+      registryStatus: footballParadise.registryStatus,
+    },
+    {
+      atsType: "official_jsonld",
+      atsSlug: "https://www.footballparadise.com/career/associate-software-engineer",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: veloriaTech.atsType,
+      atsSlug: veloriaTech.atsSlug,
+      registryStatus: veloriaTech.registryStatus,
+    },
+    {
+      atsType: "official_jsonld",
+      atsSlug: "https://veloriatech.com/careers",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: nugen.atsType,
+      atsSlug: nugen.atsSlug,
+      registryStatus: nugen.registryStatus,
+    },
+    {
+      atsType: "official_jsonld",
+      atsSlug: "https://nugen.in/careers",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: yipitData.atsType,
+      atsSlug: yipitData.atsSlug,
+      registryStatus: yipitData.registryStatus,
+    },
+    {
+      atsType: "greenhouse",
+      atsSlug: "yipitdata",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: apollo.atsType,
+      atsSlug: apollo.atsSlug,
+      registryStatus: apollo.registryStatus,
+    },
+    {
+      atsType: "greenhouse",
+      atsSlug: "apolloio",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: singleStore.atsType,
+      atsSlug: singleStore.atsSlug,
+      registryStatus: singleStore.registryStatus,
+    },
+    {
+      atsType: "greenhouse",
+      atsSlug: "singlestore",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: gp.atsType,
+      atsSlug: gp.atsSlug,
+      registryStatus: gp.registryStatus,
+    },
+    {
+      atsType: "greenhouse",
+      atsSlug: "globalizationpartners",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: veza.atsType,
+      atsSlug: veza.atsSlug,
+      registryStatus: veza.registryStatus,
+    },
+    {
+      atsType: "greenhouse",
+      atsSlug: "veza",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: oliv.atsType,
+      atsSlug: oliv.atsSlug,
+      registryStatus: oliv.registryStatus,
+    },
+    {
+      atsType: "greenhouse",
+      atsSlug: "olivai",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: particle41.atsType,
+      atsSlug: particle41.atsSlug,
+      registryStatus: particle41.registryStatus,
+    },
+    {
+      atsType: "greenhouse",
+      atsSlug: "particle41llc",
+      registryStatus: "keep_watch",
+    },
+  );
+  assert.deepEqual(
+    {
+      atsType: precisionAq.atsType,
+      atsSlug: precisionAq.atsSlug,
+      registryStatus: precisionAq.registryStatus,
+    },
+    {
+      atsType: "greenhouse",
+      atsSlug: "precisionaq",
+      registryStatus: "keep_watch",
+    },
+  );
   assert.equal(COMPANY_REGISTRY_DECISIONS.Netomi.remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS.Ontic.remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS["Redwood Software"].remotePolicy, "india_only_until_verified");
@@ -1159,6 +1328,11 @@ test("junior-source monitors use exact public ATS boards and approved India-only
   assert.equal(COMPANY_REGISTRY_DECISIONS.Kantiv.remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS["Gravity AI"].remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS["SaaS Labs"].remotePolicy, "india_only_until_verified");
+  assert.equal(COMPANY_REGISTRY_DECISIONS.StackBinary.remotePolicy, "india_only_until_verified");
+  assert.equal(COMPANY_REGISTRY_DECISIONS.CodeVector.remotePolicy, "india_only_until_verified");
+  assert.equal(COMPANY_REGISTRY_DECISIONS["Football Paradise"].remotePolicy, "india_only_until_verified");
+  assert.equal(COMPANY_REGISTRY_DECISIONS["Veloria Tech"].remotePolicy, "india_only_until_verified");
+  assert.equal(COMPANY_REGISTRY_DECISIONS["Nugen Intelligence"].remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS.OneOrigin.remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS.Esper.remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS.Swimlane.remotePolicy, "india_only_until_verified");
@@ -1167,6 +1341,10 @@ test("junior-source monitors use exact public ATS boards and approved India-only
   assert.equal(isStartupRadarCompany("Kantiv"), true);
   assert.equal(isStartupRadarCompany("Blueberry Digital Labs"), true);
   assert.equal(isStartupRadarCompany("SaaS Labs"), true);
+  assert.equal(isStartupRadarCompany("CodeVector"), true);
+  assert.equal(isStartupRadarCompany("Football Paradise"), true);
+  assert.equal(isStartupRadarCompany("Veloria Tech"), true);
+  assert.equal(isStartupRadarCompany("Nugen Intelligence"), true);
   assert.equal(isStartupRadarCompany("OneOrigin"), true);
   assert.equal(isStartupRadarCompany("Esper"), true);
   assert.equal(isStartupRadarCompany("Swimlane"), true);

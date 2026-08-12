@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T18:41:33.037Z",
+  "generatedAt": "2026-08-12T18:02:28.486Z",
   "purpose": "Role-first junior supply: exact role URLs -> direct ATS proof -> trusted 0-4 India Software Engineer producer seeds.",
   "targetUser": {
     "id": "role-first-junior-gold-software-0-4",
@@ -9,7 +9,7 @@
     "experience_level": "0-4 years"
   },
   "config": {
-    "roleLimit": 5,
+    "roleLimit": 50,
     "roleOffset": 0,
     "fetchTimeoutMs": 25000,
     "companyTimeoutMs": 30000,
@@ -396,9 +396,10 @@
       "evidence": [
         {
           "inputUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
-          "finalUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
-          "status": 410,
-          "source": "role-url"
+          "finalUrl": "",
+          "status": 0,
+          "source": "role-url",
+          "error": "fetch failed"
         }
       ],
       "companyPages": [],
@@ -425,9 +426,10 @@
       "evidence": [
         {
           "inputUrl": "https://wellfound.com/jobs/3991521-full-stack-engineer",
-          "finalUrl": "https://wellfound.com/jobs/3991521-full-stack-engineer",
-          "status": 403,
-          "source": "role-url"
+          "finalUrl": "",
+          "status": 0,
+          "source": "role-url",
+          "error": "fetch failed"
         }
       ],
       "companyPages": [],
@@ -454,9 +456,10 @@
       "evidence": [
         {
           "inputUrl": "https://wellfound.com/jobs/4144645-software-engineer",
-          "finalUrl": "https://wellfound.com/jobs/4144645-software-engineer",
-          "status": 410,
-          "source": "role-url"
+          "finalUrl": "",
+          "status": 0,
+          "source": "role-url",
+          "error": "fetch failed"
         }
       ],
       "companyPages": [],

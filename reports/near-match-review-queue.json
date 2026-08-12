@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-07-12T20:06:23.618Z",
-  "auditInput": "cache",
-  "rowsChecked": 1099,
+  "generatedAt": "2026-08-12T18:50:20.718Z",
+  "auditInput": "radar-live",
+  "rowsChecked": 0,
   "nearScoreBand": "68-75",
   "minApplyWindowScore": 65,
   "profiles": [
@@ -9,11 +9,11 @@
       "profile": "Full Stack Node AWS LLM 0-4",
       "nearMatches": [],
       "rejectedBreakdown": {
-        "stale": 920,
+        "stale": 0,
         "location": 0,
-        "blocked": 3,
-        "role": 150,
-        "level": 21,
+        "blocked": 0,
+        "role": 0,
+        "level": 0,
         "stack": 0,
         "lowScore": 0
       }
@@ -22,46 +22,24 @@
       "profile": "Backend 0-4",
       "nearMatches": [],
       "rejectedBreakdown": {
-        "stale": 920,
+        "stale": 0,
         "location": 0,
-        "blocked": 3,
-        "role": 148,
-        "level": 24,
+        "blocked": 0,
+        "role": 0,
+        "level": 0,
         "stack": 0,
-        "lowScore": 2
+        "lowScore": 0
       }
     },
     {
       "profile": "Frontend 0-4",
-      "nearMatches": [
-        {
-          "profile": "Frontend 0-4",
-          "score": 72,
-          "rejection": "lowScore",
-          "title": "Forward Deployed Engineer",
-          "company": "Sarvam AI",
-          "location": "Bengaluru",
-          "source": "ProductCompanyRadar",
-          "posted": "2026-07-07",
-          "first_seen": "2026-07-08T05:37:06.351+00:00",
-          "freshness": "recent",
-          "registry_status": "",
-          "experience": "open level",
-          "experience_reason": "No hard senior requirement found",
-          "stackWeight": 1,
-          "roleEligible": true,
-          "applyWindow": "Okay",
-          "applyWindowScore": 74,
-          "why": "location: Onsite India - Onsite India location confirmed\nexperience: Open-Level Role - No hard senior requirement found\nstack: full stack\nrole: fullstack\nopportunity: posted 5d ago, direct ats, onsite india, open level",
-          "url": "https://jobs.ashbyhq.com/sarvam/81ee59c9-c296-4ff0-9012-4e0f51b4a7f7"
-        }
-      ],
+      "nearMatches": [],
       "rejectedBreakdown": {
-        "stale": 920,
+        "stale": 0,
         "location": 0,
-        "blocked": 3,
-        "role": 151,
-        "level": 20,
+        "blocked": 0,
+        "role": 0,
+        "level": 0,
         "stack": 0,
         "lowScore": 0
       }
@@ -70,24 +48,24 @@
       "profile": "Java Spring 0-4",
       "nearMatches": [],
       "rejectedBreakdown": {
-        "stale": 920,
+        "stale": 0,
         "location": 0,
-        "blocked": 3,
-        "role": 150,
-        "level": 22,
+        "blocked": 0,
+        "role": 0,
+        "level": 0,
         "stack": 0,
-        "lowScore": 2
+        "lowScore": 0
       }
     },
     {
       "profile": "Node React 0-4",
       "nearMatches": [],
       "rejectedBreakdown": {
-        "stale": 920,
+        "stale": 0,
         "location": 0,
-        "blocked": 3,
-        "role": 150,
-        "level": 21,
+        "blocked": 0,
+        "role": 0,
+        "level": 0,
         "stack": 0,
         "lowScore": 0
       }

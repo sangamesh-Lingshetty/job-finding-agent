@@ -63,7 +63,7 @@ const VERIFIED_GROWTH_FAST_ONLY =
 const VERIFIED_GROWTH_TIMEOUT_MS = Number(
   process.env.DAILY_QUALITY_VERIFIED_GROWTH_TIMEOUT_MS || 40000,
 );
-const PREVIEW_TOTAL_JOB_LIMIT = readNumberEnv("DAILY_QUALITY_PREVIEW_TOTAL_JOB_LIMIT", 10);
+const PREVIEW_TOTAL_JOB_LIMIT = readNumberEnv("DAILY_QUALITY_PREVIEW_TOTAL_JOB_LIMIT", 15);
 const DAILY_DELIVERY_MIN_JOBS = readNumberEnv("DAILY_QUALITY_MIN_SENDABLE_JOBS", 5);
 const DAILY_DIRECT_ATS_MIN_JOBS = readNumberEnv("DAILY_QUALITY_MIN_DIRECT_ATS_JOBS", 5);
 const NEW_ARRIVAL_WINDOW_HOURS = readNumberEnv("DAILY_QUALITY_NEW_ARRIVAL_WINDOW_HOURS", 24);
@@ -112,9 +112,9 @@ const TARGET_USER = {
 
 const PREVIEW_OPTIONS = {
   applyTodayLimit: 5,
-  goodBackupLimit: 10,
+  goodBackupLimit: 15,
   exploreOlderLimit: 0,
-  verifiedWebLimit: 10,
+  verifiedWebLimit: 15,
   maxPerCompany: 1,
   freshnessWindow: "preview",
 };

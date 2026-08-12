@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-11T18:04:11.139Z",
+  "generatedAt": "2026-08-12T18:02:12.381Z",
   "stages": [
     {
       "name": "wellfound_export_ingest",
       "command": "C:\\Program Files\\nodejs\\node.exe scripts/ingest-wellfound-remote-export.js",
       "ok": true,
       "exitCode": 0,
-      "startedAt": "2026-08-11T18:04:02.108Z",
-      "finishedAt": "2026-08-11T18:04:02.379Z",
-      "durationMs": 271,
+      "startedAt": "2026-08-12T18:02:03.216Z",
+      "finishedAt": "2026-08-12T18:02:03.314Z",
+      "durationMs": 98,
       "stdout": "Wellfound Remote Export Ingest\nSkipped: input text not found or empty\nInput: D:\\job hunting agent\\data\\company-seeds\\wellfound-remote-export.txt\nReport: D:\\job hunting agent\\reports\\wellfound-export-ingest-latest.md\n",
       "stderr": ""
     },
@@ -17,15 +17,15 @@
       "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-role-first-junior-gold-pipeline.js",
       "ok": true,
       "exitCode": 0,
-      "startedAt": "2026-08-11T18:04:02.385Z",
-      "finishedAt": "2026-08-11T18:04:11.139Z",
-      "durationMs": 8754,
-      "stdout": "◇ injected env (8) from .env // tip: ◈ encrypted .env [www.dotenvx.com]\n[1/11] Inspecting Web Developer Intern (Full Stack) at TantrShell\n[2/11] Inspecting Flutter Developer Intern (Remote) at WhatBytes\n[3/11] Inspecting Software Engineering Intern – MCP Server Development at Kyron Data Tech\n[4/11] Inspecting Android Developer Intern (Kotlin / React Native – Scratch Build) at WellMindAi\n[5/11] Inspecting Junior Software Developer at Sygnius Digital\n[6/11] Inspecting Software Engineer Intern (Next.js, Supabase & AI) at Vitraga\n[7/11] Inspecting Python Developer Intern (Web Scraping & Data Engineering) at Veloxio Technologies\n[8/11] Inspecting Software Development Engineer (SDE-1) Intern at YummyPerks\n[9/11] Inspecting SDE Intern at Decentro\n[10/11] Inspecting Internship Full Stack Engineer – Next.js (Website Front-end + Backend) at Obrive Industries\n[11/11] Inspecting Full Stack SDE Intern- Founding Team at TaskLabs\nRole-first junior gold pipeline complete\nRole leads found: 11\nRole leads inspected: 11\nGold role producers: 0\nNew seed candidates added: 0\nOfficial backtrace queue: 11\nSeed output: D:\\job hunting agent\\data\\company-seeds\\role-first-junior-direct-ats-candidates.json\nReport: D:\\job hunting agent\\reports\\role-first-junior-gold-pipeline-latest.json\nOfficial queue: D:\\job hunting agent\\reports\\role-first-official-backtrace-queue-latest.json\n",
+      "startedAt": "2026-08-12T18:02:03.316Z",
+      "finishedAt": "2026-08-12T18:02:12.381Z",
+      "durationMs": 9065,
+      "stdout": "◇ injected env (8) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }\n[1/11] Inspecting Web Developer Intern (Full Stack) at TantrShell\n[2/11] Inspecting Flutter Developer Intern (Remote) at WhatBytes\n[3/11] Inspecting Software Engineering Intern – MCP Server Development at Kyron Data Tech\n[4/11] Inspecting Android Developer Intern (Kotlin / React Native – Scratch Build) at WellMindAi\n[5/11] Inspecting Junior Software Developer at Sygnius Digital\n[6/11] Inspecting Software Engineer Intern (Next.js, Supabase & AI) at Vitraga\n[7/11] Inspecting Python Developer Intern (Web Scraping & Data Engineering) at Veloxio Technologies\n[8/11] Inspecting Software Development Engineer (SDE-1) Intern at YummyPerks\n[9/11] Inspecting SDE Intern at Decentro\n[10/11] Inspecting Internship Full Stack Engineer – Next.js (Website Front-end + Backend) at Obrive Industries\n[11/11] Inspecting Full Stack SDE Intern- Founding Team at TaskLabs\nRole-first junior gold pipeline complete\nRole leads found: 11\nRole leads inspected: 11\nGold role producers: 0\nNew seed candidates added: 0\nOfficial backtrace queue: 11\nSeed output: D:\\job hunting agent\\data\\company-seeds\\role-first-junior-direct-ats-candidates.json\nReport: D:\\job hunting agent\\reports\\role-first-junior-gold-pipeline-latest.json\nOfficial queue: D:\\job hunting agent\\reports\\role-first-official-backtrace-queue-latest.json\n",
       "stderr": ""
     }
   ],
   "ingest": {
-    "generatedAt": "2026-08-11T18:04:02.325Z",
+    "generatedAt": "2026-08-12T18:02:03.291Z",
     "inputPath": "D:\\job hunting agent\\data\\company-seeds\\wellfound-remote-export.txt",
     "outputLeadsPath": "D:\\job hunting agent\\data\\company-seeds\\wellfound-remote-export-leads.json",
     "verifiedResearchPath": "D:\\job hunting agent\\data\\verified-junior-backup-research.json",
@@ -46,7 +46,7 @@
     "rejected": []
   },
   "roleFirst": {
-    "generatedAt": "2026-08-11T18:04:11.110Z",
+    "generatedAt": "2026-08-12T18:02:12.343Z",
     "purpose": "Role-first junior supply: exact role URLs -> direct ATS proof -> trusted 0-4 India Software Engineer producer seeds.",
     "targetUser": {
       "id": "role-first-junior-gold-software-0-4",
@@ -1098,7 +1098,15 @@
         "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
         "priorityScore": 190,
         "directAtsCandidates": [],
-        "knownRadarCompany": null,
+        "knownRadarCompany": {
+          "name": "Veloxio Technologies",
+          "atsType": "official_jsonld",
+          "atsSlug": "https://www.veloxio.in/careers",
+          "careersUrl": "https://www.veloxio.in/careers",
+          "registryStatus": "keep_watch",
+          "indiaHiring": "verified",
+          "remotePolicy": "india_only_until_verified"
+        },
         "companyPages": [],
         "officialDiscoveryUrls": [],
         "searchQueries": [
@@ -1111,7 +1119,7 @@
           "\"Veloxio Technologies\" Ashby jobs",
           "\"Veloxio Technologies\" Workable jobs"
         ],
-        "nextAction": "find_official_careers_url_or_supported_ats"
+        "nextAction": "repair_or_recheck_existing_radar_company"
       },
       {
         "company": "YummyPerks",

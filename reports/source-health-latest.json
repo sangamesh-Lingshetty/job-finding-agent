@@ -1,0 +1,667 @@
+{
+  "generatedAt": "2026-08-12T18:06:56.600Z",
+  "durationMs": 110673,
+  "targetUser": {
+    "id": "source-health-software-0-4",
+    "job_role": "Software Engineer",
+    "keywords": "software engineer, associate software engineer, sde 1, backend, frontend, full stack, java, python, javascript, react, node",
+    "location": "India / Remote",
+    "experience_level": "0-4 years"
+  },
+  "summary": {
+    "sourcesConfigured": 7,
+    "sourcesEnabled": 7,
+    "sourcesWithJobs": 6,
+    "sourcesWithZeroJobs": 1,
+    "sourcesFailed": 0,
+    "rawJobs": 2064,
+    "uniqueJobs": 1795,
+    "passedIndia": 1249,
+    "passedFresh": 466,
+    "passedIndiaFresh": 355,
+    "passedProfile": 75,
+    "remote": 22,
+    "hybrid": 5,
+    "onsite": 48
+  },
+  "sources": [
+    {
+      "source": "ProductCompanyRadar",
+      "enabled": true,
+      "disabledReason": "",
+      "startedAt": "2026-08-12T18:05:05.931Z",
+      "durationMs": 47381,
+      "timedOut": false,
+      "error": "",
+      "rawCount": 1885,
+      "uniqueCount": 1633,
+      "passedIndiaCount": 1126,
+      "passedFreshCount": 349,
+      "passedIndiaFreshCount": 253,
+      "passedProfileCount": 33,
+      "remoteCount": 11,
+      "hybridCount": 4,
+      "onsiteCount": 18,
+      "rejectedCount": 1600,
+      "topRejectReasons": [
+        {
+          "key": "freshness",
+          "count": 873
+        },
+        {
+          "key": "india",
+          "count": 507
+        },
+        {
+          "key": "role",
+          "count": 157
+        },
+        {
+          "key": "level",
+          "count": 61
+        },
+        {
+          "key": "blocked",
+          "count": 2
+        }
+      ],
+      "locationStatusCounts": {
+        "india_rejected": 507,
+        "global_india_eligible": 34,
+        "india_onsite_verified": 778,
+        "india_remote_verified": 119,
+        "india_hybrid_verified": 195
+      },
+      "freshnessCounts": {
+        "archive": 990,
+        "older": 272,
+        "hot": 64,
+        "recent": 239,
+        "fresh": 46,
+        "unknown": 22
+      },
+      "queueQualified": 32,
+      "queueBreakdown": {
+        "freshness": 1284,
+        "stale": 1284,
+        "location": 96,
+        "blocked": 2,
+        "role": 157,
+        "level": 61,
+        "stack": 0,
+        "lowScore": 1,
+        "alreadySent": 0,
+        "indiaVerified": 37,
+        "noRestrictionRemote": 0,
+        "globalIndiaEligible": 1,
+        "indiaHybrid": 49,
+        "indiaOnsite": 166
+      },
+      "diagnostics": null,
+      "samplePassedJobs": [
+        {
+          "title": "Engineer - Datacenter Operations",
+          "company": "BrowserStack",
+          "location": "Mumbai - WFO",
+          "posted": "Posted Today",
+          "score": 74,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "open level",
+          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai---WFO/Engineer---Datacenter-Operations_JR103569-1"
+        },
+        {
+          "title": "Software Engineer - Backend (1+ YoE)",
+          "company": "ByteSimplified",
+          "location": "India (Remote)",
+          "posted": "2026-08-12",
+          "score": 100,
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "experience": "0-4 fit",
+          "url": "https://bytesimplified.com/careers#software-engineer-backend"
+        },
+        {
+          "title": "Frontend Developer (1+ YoE)",
+          "company": "ByteSimplified",
+          "location": "India (Remote)",
+          "posted": "2026-08-12",
+          "score": 100,
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "experience": "0-4 fit",
+          "url": "https://bytesimplified.com/careers#frontend-developer"
+        },
+        {
+          "title": "Backend Engineer, Geo Team",
+          "company": "GitLab",
+          "location": "Bangalore, India",
+          "posted": "2026-08-11",
+          "score": 92,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "open level",
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8695515002"
+        },
+        {
+          "title": "Full Stack Developer",
+          "company": "Gravity AI",
+          "location": "Bengaluru, India / Work From Home",
+          "posted": "2026-07-30",
+          "score": 100,
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "experience": "0-4 fit",
+          "url": "https://careers.gravity.fast/jobs/cmqdma84i0bc8pezfzqra4bpl"
+        }
+      ]
+    },
+    {
+      "source": "RemotiveIndia",
+      "enabled": true,
+      "disabledReason": "",
+      "startedAt": "2026-08-12T18:05:06.078Z",
+      "durationMs": 2834,
+      "timedOut": false,
+      "error": "",
+      "rawCount": 17,
+      "uniqueCount": 17,
+      "passedIndiaCount": 5,
+      "passedFreshCount": 6,
+      "passedIndiaFreshCount": 4,
+      "passedProfileCount": 1,
+      "remoteCount": 1,
+      "hybridCount": 0,
+      "onsiteCount": 0,
+      "rejectedCount": 16,
+      "topRejectReasons": [
+        {
+          "key": "india",
+          "count": 12
+        },
+        {
+          "key": "role",
+          "count": 3
+        },
+        {
+          "key": "freshness",
+          "count": 1
+        }
+      ],
+      "locationStatusCounts": {
+        "no_restriction_remote": 5,
+        "india_rejected": 12
+      },
+      "freshnessCounts": {
+        "recent": 6,
+        "older": 10,
+        "archive": 1
+      },
+      "queueQualified": 0,
+      "queueBreakdown": {
+        "freshness": 11,
+        "stale": 11,
+        "location": 2,
+        "blocked": 0,
+        "role": 3,
+        "level": 0,
+        "stack": 0,
+        "lowScore": 1,
+        "alreadySent": 0,
+        "indiaVerified": 0,
+        "noRestrictionRemote": 4,
+        "globalIndiaEligible": 0,
+        "indiaHybrid": 0,
+        "indiaOnsite": 0
+      },
+      "diagnostics": null,
+      "samplePassedJobs": [
+        {
+          "title": "Tier III Service Desk Engineer",
+          "company": "Unio Digital",
+          "location": "Worldwide Remote",
+          "posted": "2026-08-06",
+          "score": 54,
+          "workMode": "remote",
+          "locationStatus": "no_restriction_remote",
+          "experience": "open level",
+          "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045"
+        }
+      ]
+    },
+    {
+      "source": "TheMuseIndia",
+      "enabled": true,
+      "disabledReason": "",
+      "startedAt": "2026-08-12T18:05:06.080Z",
+      "durationMs": 7640,
+      "timedOut": false,
+      "error": "",
+      "rawCount": 42,
+      "uniqueCount": 41,
+      "passedIndiaCount": 15,
+      "passedFreshCount": 12,
+      "passedIndiaFreshCount": 2,
+      "passedProfileCount": 1,
+      "remoteCount": 1,
+      "hybridCount": 0,
+      "onsiteCount": 0,
+      "rejectedCount": 40,
+      "topRejectReasons": [
+        {
+          "key": "india",
+          "count": 26
+        },
+        {
+          "key": "freshness",
+          "count": 13
+        },
+        {
+          "key": "role",
+          "count": 1
+        }
+      ],
+      "locationStatusCounts": {
+        "india_rejected": 26,
+        "india_remote_verified": 4,
+        "india_onsite_verified": 10,
+        "india_hybrid_verified": 1
+      },
+      "freshnessCounts": {
+        "older": 8,
+        "recent": 12,
+        "archive": 21
+      },
+      "queueQualified": 0,
+      "queueBreakdown": {
+        "freshness": 29,
+        "stale": 29,
+        "location": 10,
+        "blocked": 0,
+        "role": 1,
+        "level": 0,
+        "stack": 0,
+        "lowScore": 1,
+        "alreadySent": 0,
+        "indiaVerified": 2,
+        "noRestrictionRemote": 0,
+        "globalIndiaEligible": 0,
+        "indiaHybrid": 0,
+        "indiaOnsite": 0
+      },
+      "diagnostics": null,
+      "samplePassedJobs": [
+        {
+          "title": "Forward Deployed Engineer",
+          "company": "Atlassian",
+          "location": "Bangalore, India, Flexible / Remote",
+          "posted": "2026-08-10",
+          "score": 58,
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "experience": "open level",
+          "url": "https://www.themuse.com/jobs/atlassian/forward-deployed-engineer-3510cb"
+        }
+      ]
+    },
+    {
+      "source": "AdzunaIndia",
+      "enabled": true,
+      "disabledReason": "",
+      "startedAt": "2026-08-12T18:05:06.082Z",
+      "durationMs": 18165,
+      "timedOut": false,
+      "error": "",
+      "rawCount": 108,
+      "uniqueCount": 95,
+      "passedIndiaCount": 92,
+      "passedFreshCount": 88,
+      "passedIndiaFreshCount": 85,
+      "passedProfileCount": 29,
+      "remoteCount": 0,
+      "hybridCount": 1,
+      "onsiteCount": 28,
+      "rejectedCount": 66,
+      "topRejectReasons": [
+        {
+          "key": "level",
+          "count": 49
+        },
+        {
+          "key": "freshness",
+          "count": 7
+        },
+        {
+          "key": "role",
+          "count": 7
+        },
+        {
+          "key": "india",
+          "count": 3
+        }
+      ],
+      "locationStatusCounts": {
+        "india_onsite_verified": 87,
+        "india_remote_verified": 2,
+        "india_hybrid_verified": 3,
+        "india_rejected": 3
+      },
+      "freshnessCounts": {
+        "hot": 44,
+        "fresh": 9,
+        "recent": 35,
+        "archive": 7
+      },
+      "queueQualified": 29,
+      "queueBreakdown": {
+        "freshness": 7,
+        "stale": 7,
+        "location": 3,
+        "blocked": 0,
+        "role": 7,
+        "level": 49,
+        "stack": 0,
+        "lowScore": 0,
+        "alreadySent": 0,
+        "indiaVerified": 2,
+        "noRestrictionRemote": 0,
+        "globalIndiaEligible": 0,
+        "indiaHybrid": 3,
+        "indiaOnsite": 80
+      },
+      "diagnostics": null,
+      "samplePassedJobs": [
+        {
+          "title": "Full stack Developer",
+          "company": "Fractal",
+          "location": "Hyderabad, Telangana",
+          "posted": "2026-08-12",
+          "score": 88,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "open level",
+          "url": "https://www.adzuna.in/details/5838510313?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Full Stack Engineer - I",
+          "company": "MyAdvice",
+          "location": "Bangalore, Karnataka",
+          "posted": "2026-08-12",
+          "score": 100,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "0-4 fit",
+          "url": "https://www.adzuna.in/details/5837138522?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Full Stack Engineer",
+          "company": "EXL",
+          "location": "Noida, Ghaziabad",
+          "posted": "2026-08-04",
+          "score": 80,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "open level",
+          "url": "https://www.adzuna.in/details/5827925276?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Junior Software Engineer Full stack Intern Cloud Counselage",
+          "company": "OpenTalent",
+          "location": "Mumbai, Maharashtra",
+          "posted": "2026-08-04",
+          "score": 100,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "0-4 fit",
+          "url": "https://www.adzuna.in/details/5827200211?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Junior Engineer",
+          "company": "Ford Motor",
+          "location": "Chennai, Tamil Nadu",
+          "posted": "2026-08-12",
+          "score": 84,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "0-4 fit",
+          "url": "https://www.adzuna.in/details/5838505082?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "source": "AdzunaVerifiedIndia",
+      "enabled": true,
+      "disabledReason": "",
+      "startedAt": "2026-08-12T18:05:06.087Z",
+      "durationMs": 19044,
+      "timedOut": false,
+      "error": "",
+      "rawCount": 2,
+      "uniqueCount": 2,
+      "passedIndiaCount": 2,
+      "passedFreshCount": 2,
+      "passedIndiaFreshCount": 2,
+      "passedProfileCount": 2,
+      "remoteCount": 0,
+      "hybridCount": 0,
+      "onsiteCount": 2,
+      "rejectedCount": 0,
+      "topRejectReasons": [],
+      "locationStatusCounts": {
+        "india_onsite_verified": 2
+      },
+      "freshnessCounts": {
+        "hot": 2
+      },
+      "queueQualified": 2,
+      "queueBreakdown": {
+        "freshness": 0,
+        "stale": 0,
+        "location": 0,
+        "blocked": 0,
+        "role": 0,
+        "level": 0,
+        "stack": 0,
+        "lowScore": 0,
+        "alreadySent": 0,
+        "indiaVerified": 0,
+        "noRestrictionRemote": 0,
+        "globalIndiaEligible": 0,
+        "indiaHybrid": 0,
+        "indiaOnsite": 2
+      },
+      "diagnostics": null,
+      "samplePassedJobs": [
+        {
+          "title": "Software Engineer I ( Java UI ) full stack developer",
+          "company": "Chicago Mercantile Exchange",
+          "location": "India",
+          "posted": "2026-08-12",
+          "score": 100,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "0-4 fit",
+          "url": "https://www.adzuna.in/details/5838466094?utm_medium=api&utm_source=ecc2f1f3"
+        },
+        {
+          "title": "Associate Software Engineer",
+          "company": "Gartner",
+          "location": "India",
+          "posted": "2026-08-12",
+          "score": 100,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "0-4 fit",
+          "url": "https://www.adzuna.in/details/5838440638?utm_medium=api&utm_source=ecc2f1f3"
+        }
+      ]
+    },
+    {
+      "source": "WellfoundVerifiedResearch",
+      "enabled": true,
+      "disabledReason": "",
+      "startedAt": "2026-08-12T18:05:06.090Z",
+      "durationMs": 486,
+      "timedOut": false,
+      "error": "",
+      "rawCount": 10,
+      "uniqueCount": 9,
+      "passedIndiaCount": 9,
+      "passedFreshCount": 9,
+      "passedIndiaFreshCount": 9,
+      "passedProfileCount": 9,
+      "remoteCount": 9,
+      "hybridCount": 0,
+      "onsiteCount": 0,
+      "rejectedCount": 0,
+      "topRejectReasons": [],
+      "locationStatusCounts": {
+        "india_remote_verified": 8,
+        "no_restriction_remote": 1
+      },
+      "freshnessCounts": {
+        "recent": 9
+      },
+      "queueQualified": 9,
+      "queueBreakdown": {
+        "freshness": 0,
+        "stale": 0,
+        "location": 0,
+        "blocked": 0,
+        "role": 0,
+        "level": 0,
+        "stack": 0,
+        "lowScore": 0,
+        "alreadySent": 0,
+        "indiaVerified": 8,
+        "noRestrictionRemote": 1,
+        "globalIndiaEligible": 0,
+        "indiaHybrid": 0,
+        "indiaOnsite": 0
+      },
+      "diagnostics": null,
+      "samplePassedJobs": [
+        {
+          "title": "Backend Engineer (Python/Django)",
+          "company": "DafoTalk",
+          "location": "Remote India / Worldwide",
+          "posted": "2026-08-08",
+          "score": 93,
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "experience": "open level",
+          "url": "https://wellfound.com/company/dafotalk/jobs"
+        },
+        {
+          "title": "Software Engineer Intern (Next.js, Supabase & AI)",
+          "company": "Vitraga",
+          "location": "Remote India / Worldwide",
+          "posted": "2026-08-06",
+          "score": 100,
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "experience": "0-4 fit",
+          "url": "https://wellfound.com/jobs/4385681-software-engineer-intern-next-js-supabase-ai"
+        },
+        {
+          "title": "Full Stack SDE Intern - Founding Team",
+          "company": "TaskLabs",
+          "location": "Remote India",
+          "posted": "2026-08-07",
+          "score": 100,
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "experience": "0-4 fit",
+          "url": "https://wellfound.com/company/tasklabs-1/jobs"
+        },
+        {
+          "title": "SDE Intern",
+          "company": "Decentro",
+          "location": "Remote India / Bangalore Urban",
+          "posted": "2026-08-10",
+          "score": 100,
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "experience": "0-4 fit",
+          "url": "https://wellfound.com/jobs/3263581-sde-intern"
+        },
+        {
+          "title": "Software Engineer",
+          "company": "StepSecurity",
+          "location": "Remote India",
+          "posted": "2026-08-09",
+          "score": 84,
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "experience": "open level",
+          "url": "https://wellfound.com/company/stepsecurity/jobs"
+        }
+      ]
+    },
+    {
+      "source": "CutshortVerifiedIndia",
+      "enabled": true,
+      "disabledReason": "",
+      "startedAt": "2026-08-12T18:05:06.571Z",
+      "durationMs": 4589,
+      "timedOut": false,
+      "error": "",
+      "rawCount": 0,
+      "uniqueCount": 0,
+      "passedIndiaCount": 0,
+      "passedFreshCount": 0,
+      "passedIndiaFreshCount": 0,
+      "passedProfileCount": 0,
+      "remoteCount": 0,
+      "hybridCount": 0,
+      "onsiteCount": 0,
+      "rejectedCount": 0,
+      "topRejectReasons": [],
+      "locationStatusCounts": {},
+      "freshnessCounts": {},
+      "queueQualified": 0,
+      "queueBreakdown": {
+        "freshness": 0,
+        "stale": 0,
+        "location": 0,
+        "blocked": 0,
+        "role": 0,
+        "level": 0,
+        "stack": 0,
+        "lowScore": 0,
+        "alreadySent": 0,
+        "indiaVerified": 0,
+        "noRestrictionRemote": 0,
+        "globalIndiaEligible": 0,
+        "indiaHybrid": 0,
+        "indiaOnsite": 0
+      },
+      "diagnostics": {
+        "candidateCount": 0,
+        "rejectedCandidateCount": 1,
+        "errorCount": 0,
+        "topCandidateRejectReasons": [
+          {
+            "key": "company_name",
+            "count": 1
+          }
+        ],
+        "sampleRejectedCandidates": [
+          {
+            "id": "cutshort-verified-in-6a72dc5771fb1750ad6dd99e",
+            "title": "AI/ML Engineer – Fresher",
+            "company": "httpswwwicloudemscomvlog",
+            "location": "Remote India",
+            "posted": "2026-08-05",
+            "url": "https://cutshort.io/job/AI-ML-Engineer-Fresher-httpswwwicloudemscomvlog-rB8npqQg",
+            "pageUrl": "https://cutshort.io/jobs/remote-jobs",
+            "rejectReason": "company_name"
+          }
+        ],
+        "sampleAcceptedCandidates": [],
+        "errors": []
+      },
+      "samplePassedJobs": []
+    }
+  ]
+}

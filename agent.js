@@ -11,6 +11,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const xml2js = require("xml2js");
 const recruiterEngine = require("./frontend/lib/jobEngine");
+const { fetchIndiaFirstJobs: fetchSharedIndiaFirstJobs } = require("./frontend/lib/jobSources");
 const {
   fetchProductCompanyJobs,
   isStartupRadarCompany,
@@ -47,7 +48,7 @@ const CONFIG = {
   MAX_FIRST_SEEN_AGE_DAYS: 2,
   ACTIVE_CACHE_WINDOW_HOURS: 36,
   MIN_SCORE: 70,
-  SOURCE_COUNT: 4,
+  SOURCE_COUNT: 7,
   SENT_JOB_TTL_DAYS: 90,
 
   DEFAULT_KEYWORDS: [
@@ -2348,16 +2349,7 @@ async function fetchAllJobs(users = []) {
   const indiaSearchQueries = getIndiaSearchQueries(users);
   console.log(`Remote India search queries: ${indiaSearchQueries.join(", ")}`);
 
-  const results = await Promise.all([
-    runSource("ProductCompanyRadar", fetchProductCompanyJobs),
-    runSource("RemotiveIndia", () => fetchRemotiveIndia(indiaSearchQueries)),
-    runSource("TheMuseIndia", () => fetchMuseIndia(indiaSearchQueries)),
-    runSource("AdzunaIndia", () => fetchAdzunaIndia(indiaSearchQueries)),
-  ]);
-
-  logSourceSummary(results);
-
-  return results.flatMap((result) => result.jobs);
+  return fetchSharedIndiaFirstJobs(users);
 }
 
 function dedupeJobs(jobs) {

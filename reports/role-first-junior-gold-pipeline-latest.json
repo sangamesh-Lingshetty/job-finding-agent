@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-11T18:04:11.110Z",
+  "generatedAt": "2026-08-12T18:02:12.343Z",
   "purpose": "Role-first junior supply: exact role URLs -> direct ATS proof -> trusted 0-4 India Software Engineer producer seeds.",
   "targetUser": {
     "id": "role-first-junior-gold-software-0-4",
@@ -1051,7 +1051,15 @@
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
       "priorityScore": 190,
       "directAtsCandidates": [],
-      "knownRadarCompany": null,
+      "knownRadarCompany": {
+        "name": "Veloxio Technologies",
+        "atsType": "official_jsonld",
+        "atsSlug": "https://www.veloxio.in/careers",
+        "careersUrl": "https://www.veloxio.in/careers",
+        "registryStatus": "keep_watch",
+        "indiaHiring": "verified",
+        "remotePolicy": "india_only_until_verified"
+      },
       "companyPages": [],
       "officialDiscoveryUrls": [],
       "searchQueries": [
@@ -1064,7 +1072,7 @@
         "\"Veloxio Technologies\" Ashby jobs",
         "\"Veloxio Technologies\" Workable jobs"
       ],
-      "nextAction": "find_official_careers_url_or_supported_ats"
+      "nextAction": "repair_or_recheck_existing_radar_company"
     },
     {
       "company": "YummyPerks",

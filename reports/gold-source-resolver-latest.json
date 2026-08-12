@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-10T18:41:33.175Z",
+  "generatedAt": "2026-08-12T18:02:26.371Z",
   "policy": {
     "promise": "Get more strong fresh India/global-remote jobs without becoming another job board.",
     "sourceOrder": [
@@ -13,12 +13,12 @@
   "bottleneck": "The agent has good verified remote jobs, but too few are converted into permanent official company/ATS sources.",
   "targetOutcome": "Convert the highest-scoring verified remote winners into direct monitored company sources, then keep only sources that pass daily gates.",
   "currentSupply": {
-    "previewJobs": 5,
+    "previewJobs": 10,
     "telegramJobs": 5,
     "telegramDirectJobs": 5,
     "telegramVerifiedSourceJobs": 0,
-    "approvedFetchableCompanies": 81,
-    "gapTo500": 419
+    "approvedFetchableCompanies": 87,
+    "gapTo500": 413
   },
   "summary": {
     "backtraceRows": 3,

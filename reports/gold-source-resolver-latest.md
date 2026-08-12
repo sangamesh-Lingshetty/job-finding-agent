@@ -1,6 +1,6 @@
 # Gold Source Resolver
 
-Generated: 2026-08-10T18:41:33.175Z
+Generated: 2026-08-12T18:02:26.371Z
 
 ## Rule
 
@@ -12,12 +12,12 @@ The agent has good verified remote jobs, but too few are converted into permanen
 
 ## Current Supply
 
-- Preview jobs: 5
+- Preview jobs: 10
 - Telegram jobs: 5
 - Telegram Direct ATS jobs: 5
 - Telegram Verified Source jobs: 0
-- Approved fetchable companies: 81
-- Gap to 500: 419
+- Approved fetchable companies: 87
+- Gap to 500: 413
 
 ## Resolver Summary
 

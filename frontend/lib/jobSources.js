@@ -116,6 +116,145 @@ async function runSource(name, fetcher) {
   }
 }
 
+function buildIndiaFirstSourceDefinitions(users = []) {
+  const indiaSearchQueries = getIndiaSearchQueries(users);
+  const hasAdzunaKeys = Boolean(CONFIG.ADZUNA_APP_ID && CONFIG.ADZUNA_APP_KEY);
+  const indiaUser = hasIndiaUsers(users);
+  const earlyCareerSoftwareUser = hasEarlyCareerSoftwareUser(users);
+
+  return [
+    {
+      name: "ProductCompanyRadar",
+      enabled: true,
+      disabledReason: "",
+      healthTimeoutMs: 180000,
+      fetcher: fetchProductCompanyJobs,
+    },
+    {
+      name: "RemotiveIndia",
+      enabled: true,
+      disabledReason: "",
+      fetcher: () => fetchRemotiveIndia(indiaSearchQueries),
+    },
+    {
+      name: "TheMuseIndia",
+      enabled: true,
+      disabledReason: "",
+      healthTimeoutMs: 90000,
+      fetcher: () => fetchTheMuseIndia(indiaSearchQueries),
+    },
+    {
+      name: "AdzunaIndia",
+      enabled: hasAdzunaKeys,
+      disabledReason: hasAdzunaKeys ? "" : "missing_adzuna_api_keys",
+      fetcher: () => fetchAdzunaIndia(indiaSearchQueries),
+    },
+    {
+      name: "AdzunaVerifiedIndia",
+      enabled: hasAdzunaKeys && indiaUser,
+      disabledReason: !hasAdzunaKeys
+        ? "missing_adzuna_api_keys"
+        : indiaUser
+          ? ""
+          : "no_india_user",
+      fetcher: () => fetchAdzunaVerifiedIndia(indiaSearchQueries, users),
+    },
+    {
+      name: "WellfoundVerifiedResearch",
+      enabled: indiaUser && earlyCareerSoftwareUser,
+      disabledReason: !indiaUser
+        ? "no_india_user"
+        : earlyCareerSoftwareUser
+          ? ""
+          : "requires_early_career_software_user",
+      fetcher: () => fetchVerifiedJuniorResearchJobs(users),
+    },
+    {
+      name: "CutshortVerifiedIndia",
+      enabled: indiaUser && earlyCareerSoftwareUser,
+      disabledReason: !indiaUser
+        ? "no_india_user"
+        : earlyCareerSoftwareUser
+          ? ""
+          : "requires_early_career_software_user",
+      fetcher: () => fetchCutshortVerifiedIndia(users),
+      diagnosticsFetcher: () => inspectCutshortVerifiedIndia(users),
+    },
+  ];
+}
+
+async function runSourceWithHealth(source, options = {}) {
+  const startedAt = new Date();
+  const timeoutMs = Number(
+    source.healthTimeoutMs ||
+      options.timeoutMs ||
+      process.env.SOURCE_HEALTH_TIMEOUT_MS ||
+      45000,
+  );
+
+  if (!source.enabled) {
+    return {
+      name: source.name,
+      enabled: false,
+      disabledReason: source.disabledReason || "disabled",
+      startedAt: startedAt.toISOString(),
+      finishedAt: startedAt.toISOString(),
+      durationMs: 0,
+      timedOut: false,
+      error: "",
+      jobs: [],
+      diagnostics: null,
+    };
+  }
+
+  let timeoutId;
+  try {
+    const jobs = await Promise.race([
+      source.fetcher(),
+      new Promise((_, reject) => {
+        timeoutId = setTimeout(() => {
+          const error = new Error(`timed out after ${timeoutMs}ms`);
+          error.code = "SOURCE_TIMEOUT";
+          reject(error);
+        }, timeoutMs);
+      }),
+    ]);
+    const diagnostics = source.diagnosticsFetcher
+      ? await source.diagnosticsFetcher().catch((error) => ({ error: error.message }))
+      : null;
+    const finishedAt = new Date();
+
+    return {
+      name: source.name,
+      enabled: true,
+      disabledReason: "",
+      startedAt: startedAt.toISOString(),
+      finishedAt: finishedAt.toISOString(),
+      durationMs: finishedAt.getTime() - startedAt.getTime(),
+      timedOut: false,
+      error: "",
+      jobs: Array.isArray(jobs) ? jobs : [],
+      diagnostics,
+    };
+  } catch (error) {
+    const finishedAt = new Date();
+    return {
+      name: source.name,
+      enabled: true,
+      disabledReason: "",
+      startedAt: startedAt.toISOString(),
+      finishedAt: finishedAt.toISOString(),
+      durationMs: finishedAt.getTime() - startedAt.getTime(),
+      timedOut: error.code === "SOURCE_TIMEOUT",
+      error: error.message,
+      jobs: [],
+      diagnostics: null,
+    };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 function parseRemoteOkDate(value) {
   if (!value) return "";
 
@@ -677,6 +816,81 @@ function parseCutshortVerifiedIndiaJobsFromHtml(html = "", pageUrl = "") {
   if (!Array.isArray(jobs)) return [];
 
   return jobs.filter(isCutshortVerifiedJuniorIndiaJob).map((job) => normalizeCutshortJob(job, pageUrl));
+}
+
+function getCutshortVerifiedIndiaCandidateRejectReason(job = {}, users = []) {
+  if (!job.id || !job.url || !job.title || !job.company) return "missing_required_fields";
+  if (!hasCleanVerifiedBackupCompanyName(job.company)) return "company_name";
+  if (!isVerifiedJuniorBackupFreshnessEligible(job)) return "freshness";
+  if (!isStrictIndiaCacheJob(job)) return "location";
+  if (getBestVerifiedIndiaProfileFit(job, users) < 80) return "low_score";
+  return "";
+}
+
+async function inspectCutshortVerifiedIndia(users = []) {
+  const candidates = [];
+  const rejected = [];
+  const errors = [];
+
+  if (!hasIndiaUsers(users) || !hasEarlyCareerSoftwareUser(users)) {
+    return {
+      candidates,
+      rejected,
+      errors,
+      disabledReason: "requires_india_early_career_software_user",
+    };
+  }
+
+  const retryAttempts = readNumberEnv("VERIFIED_GROWTH_BOARD_RETRIES", 0);
+
+  for (const url of CUTSHORT_VERIFIED_INDIA_URLS) {
+    try {
+      const res = await fetchWithRetry(
+        url,
+        {
+          headers: {
+            Accept: "text/html,application/xhtml+xml",
+          },
+        },
+        retryAttempts,
+      );
+      const html = await readTextResponse(res, `Cutshort Verified India diagnostics ${url}`);
+      const parsedJobs = parseCutshortVerifiedIndiaJobsFromHtml(html, url);
+
+      for (const job of parsedJobs) {
+        const rejectReason = getCutshortVerifiedIndiaCandidateRejectReason(job, users);
+        const item = {
+          id: job.id,
+          title: job.title,
+          company: job.company,
+          location: job.location,
+          posted: job.posted,
+          url: job.url,
+          pageUrl: url,
+          rejectReason,
+        };
+
+        if (rejectReason) {
+          rejected.push(item);
+        } else {
+          candidates.push(item);
+        }
+      }
+
+      await sleep(250);
+    } catch (error) {
+      errors.push({
+        url,
+        error: error.message,
+      });
+    }
+  }
+
+  return {
+    candidates,
+    rejected,
+    errors,
+  };
 }
 
 function getIndiaSearchQueries(users = []) {
@@ -1596,19 +1810,17 @@ async function fetchTheMuse() {
 async function fetchTheMuseIndia(queries) {
   const jobs = [];
   const seenIds = new Set();
-  const locations = [
+  const queryLimit = readNumberEnv("THEMUSE_INDIA_QUERY_LIMIT", 1);
+  const locations = readCsvEnv("THEMUSE_INDIA_LOCATIONS", [
     "India",
+    "Remote",
     "Bengaluru, India",
     "Hyderabad, India",
     "Pune, India",
-    "Mumbai, India",
-    "Chennai, India",
-    "Delhi, India",
-    "Remote",
-  ];
-  const categories = ["Software Engineering", "Sales", "Marketing"];
+  ]);
+  const categories = readCsvEnv("THEMUSE_INDIA_CATEGORIES", ["Software Engineering"]);
 
-  for (const query of queries.slice(0, 4)) {
+  for (const query of queries.slice(0, queryLimit)) {
     for (const category of categories) {
       for (const location of locations) {
         try {
@@ -1945,20 +2157,24 @@ async function fetchAllJobs(users = []) {
 }
 
 async function fetchIndiaFirstJobs(users = []) {
-  const indiaSearchQueries = getIndiaSearchQueries(users);
-  const results = await Promise.all([
-    runSource("ProductCompanyRadar", fetchProductCompanyJobs),
-    runSource("RemotiveIndia", () => fetchRemotiveIndia(indiaSearchQueries)),
-    runSource("TheMuseIndia", () => fetchTheMuseIndia(indiaSearchQueries)),
-    runSource("AdzunaIndia", () => fetchAdzunaIndia(indiaSearchQueries)),
-    runSource("AdzunaVerifiedIndia", () =>
-      fetchAdzunaVerifiedIndia(indiaSearchQueries, users),
-    ),
-    runSource("WellfoundVerifiedResearch", () => fetchVerifiedJuniorResearchJobs(users)),
-    runSource("CutshortVerifiedIndia", () => fetchCutshortVerifiedIndia(users)),
-  ]);
+  const results = await Promise.all(
+    buildIndiaFirstSourceDefinitions(users)
+      .filter((source) => source.enabled)
+      .map((source) => runSource(source.name, source.fetcher)),
+  );
 
   return results.flat();
+}
+
+async function fetchIndiaFirstJobsWithHealth(users = [], options = {}) {
+  const sourceResults = await Promise.all(
+    buildIndiaFirstSourceDefinitions(users).map((source) => runSourceWithHealth(source, options)),
+  );
+
+  return {
+    sources: sourceResults,
+    jobs: sourceResults.flatMap((source) => source.jobs),
+  };
 }
 
 module.exports = {
@@ -1972,7 +2188,9 @@ module.exports = {
   fetchHimalayasIndia,
   fetchHimalayasVerifiedIndia,
   fetchHimalayas,
+  fetchIndiaFirstJobsWithHealth,
   fetchIndiaFirstJobs,
+  inspectCutshortVerifiedIndia,
   fetchJobicy,
   fetchJobicyVerifiedIndia,
   fetchJobsCollider,

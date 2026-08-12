@@ -1,6 +1,6 @@
 # Role-First Official Backtrace Queue
 
-Generated: 2026-08-11T18:04:11.110Z
+Generated: 2026-08-12T18:02:12.343Z
 
 ## Rule
 
@@ -39,8 +39,9 @@ No board-only promotion. Promote only after a supported official ATS/company sou
   - Source: WellfoundVerifiedResearch | https://wellfound.com/company/vitraga/jobs
   - Search: "Vitraga" careers "Software Engineer Intern (Next.js, Supabase & AI)"
   - Search: "Vitraga" jobs "Software Engineer Intern (Next.js, Supabase & AI)"
-- Veloxio Technologies: Python Developer Intern (Web Scraping & Data Engineering) | Remote Worldwide | 2026-08-05 | score=190 | find_official_careers_url_or_supported_ats
+- Veloxio Technologies: Python Developer Intern (Web Scraping & Data Engineering) | Remote Worldwide | 2026-08-05 | score=190 | repair_or_recheck_existing_radar_company
   - Source: WellfoundVerifiedResearch | https://wellfound.com/company/veloxio-technologies/jobs
+  - Known radar: Veloxio Technologies (official_jsonld:https://www.veloxio.in/careers)
   - Search: "Veloxio Technologies" careers "Python Developer Intern (Web Scraping & Data Engineering)"
   - Search: "Veloxio Technologies" jobs "Python Developer Intern (Web Scraping & Data Engineering)"
 - YummyPerks: Software Development Engineer (SDE-1) Intern | Remote India | 2026-08-05 | score=190 | find_official_careers_url_or_supported_ats

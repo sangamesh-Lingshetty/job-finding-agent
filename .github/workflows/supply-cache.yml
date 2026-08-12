@@ -47,6 +47,7 @@ jobs:
             reports/daily-supply-pipeline-latest.*
             reports/role-release-readiness-latest.*
             reports/daily-quality-gate-latest.*
+            reports/source-health-latest.*
             reports/visible-winner-backtrace-leads-latest.*
             reports/warm-strict-india-cache-radar-latest.json
           if-no-files-found: ignore

@@ -83,6 +83,10 @@ function buildStages() {
         DAILY_QUALITY_CONCURRENCY: process.env.DAILY_QUALITY_CONCURRENCY || "3",
       },
     }),
+    stage("source_health", ["scripts/build-source-health-report.js"], {
+      timeoutMs: numberEnv("DAILY_SUPPLY_SOURCE_HEALTH_TIMEOUT_MS", 6 * 60 * 1000),
+      required: false,
+    }),
     stage("role_family_supply_health", ["scripts/build-role-family-supply-health.js"], {
       timeoutMs: numberEnv("DAILY_SUPPLY_ROLE_FAMILY_TIMEOUT_MS", 60 * 1000),
       required: false,
@@ -210,6 +214,7 @@ function buildMarkdown(report) {
     "",
     "- `reports/role-release-readiness-latest.md`",
     "- `reports/daily-quality-gate-latest.md`",
+    "- `reports/source-health-latest.md`",
     "- `reports/role-family-supply-health-latest.md`",
     "- `reports/visible-winner-backtrace-leads-latest.md`",
     "- `reports/fresh-direct-ats-resolver-latest.md`",

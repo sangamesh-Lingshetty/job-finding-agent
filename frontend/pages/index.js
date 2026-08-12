@@ -38,7 +38,7 @@ const PREVIEW_LOADING_STEPS = [
   "Preparing your preview jobs",
 ];
 const MIN_PREVIEW_LOADING_MS = 1200;
-const PREVIEW_VISIBLE_TARGET = 10;
+const PREVIEW_VISIBLE_TARGET = 15;
 const PREVIEW_FILL_MESSAGES = [
   "Finding more verified matches",
   "Checking verified startup sources",
@@ -155,7 +155,7 @@ const problemRows = [
   ["200+ applicants in first hour", "Direct from company ATS"],
   ["Stale reposts from weeks ago", "Freshness verified daily"],
   ["US-only jobs hiding as remote", "India eligibility confirmed"],
-  ["No India eligibility check", "Up to 10 fresh 7-day matches, never filler"],
+  ["No India eligibility check", "Preview up to 15 fresh matches, never filler"],
 ];
 
 const steps = [
@@ -178,7 +178,7 @@ const steps = [
 
 const freePlanFeatures = [
   "Fresh daily jobs with the top 3 matched first",
-  "Preview up to 10 strong 7-day jobs, never filler",
+  "Preview up to 15 strong 7-day jobs, never filler",
   "Delivery through Telegram",
   "A useful shortlist every 24 hours",
 ];
@@ -699,7 +699,7 @@ export default function Home() {
         <title>NextOffer - Fresh India engineering jobs, remote first</title>
         <meta
           name="description"
-          content="Fresh India engineering jobs - remote first. Direct company sources plus verified startup platforms. Up to 10 strong matches daily. Free forever, Pro coming soon."
+          content="Fresh India engineering jobs - remote first. Direct company sources plus verified startup platforms. Up to 10 strong daily matches and preview up to 15. Free forever, Pro coming soon."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -726,7 +726,8 @@ export default function Home() {
               <p className="hero-copy">
                 Fresh India engineering jobs - remote first. Direct company
                 sources plus verified startup platforms. Up to 10 strong
-                matches daily. Free forever, Pro coming soon.
+                daily matches and preview up to 15. Free forever, Pro coming
+                soon.
               </p>
               <button className="primary-cta" type="button" onClick={scrollToPreview}>
                 Preview jobs <span aria-hidden="true">&rarr;</span>
@@ -747,8 +748,8 @@ export default function Home() {
               <span>companies monitored</span>
             </div>
             <div>
-              <strong>Up to 10</strong>
-              <span>fresh 7-day matches, never filler</span>
+              <strong>Up to 15</strong>
+              <span>preview matches, never filler</span>
               <small>Older valid jobs stay separate.</small>
             </div>
           </section>

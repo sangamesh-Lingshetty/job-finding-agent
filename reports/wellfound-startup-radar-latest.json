@@ -1,0 +1,1358 @@
+{
+  "generatedAt": "2026-08-12T19:54:12.983Z",
+  "inputPath": "data\\company-seeds\\wellfound-discover-remote-startups.txt",
+  "activeDeliveryChanged": false,
+  "rule": "Wellfound Discover companies are StartupRadar seeds only. Do not show to users and do not promote until official careers/ATS plus existing gates pass.",
+  "summary": {
+    "parsedCompanies": 54,
+    "backtraceNow": 21,
+    "checkNext": 15,
+    "checkLater": 0,
+    "lowPriority": 18
+  },
+  "backtraceNow": [
+    {
+      "company": "AE Studio",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 80,
+      "signals": [
+        "priority_one_from_founder_review",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"AE Studio\" careers",
+        "\"AE Studio\" jobs software engineer remote India",
+        "\"AE Studio\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "MailerLite",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 76,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"MailerLite\" careers",
+        "\"MailerLite\" jobs software engineer remote India",
+        "\"MailerLite\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "YipitData",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 76,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:data"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"YipitData\" careers",
+        "\"YipitData\" jobs software engineer remote India",
+        "\"YipitData\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "AgentPress",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"AgentPress\" careers",
+        "\"AgentPress\" jobs software engineer remote India",
+        "\"AgentPress\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Alpaca",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Alpaca\" careers",
+        "\"Alpaca\" jobs software engineer remote India",
+        "\"Alpaca\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Boost My School",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Boost My School\" careers",
+        "\"Boost My School\" jobs software engineer remote India",
+        "\"Boost My School\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "BVNK",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"BVNK\" careers",
+        "\"BVNK\" jobs software engineer remote India",
+        "\"BVNK\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Contra",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Contra\" careers",
+        "\"Contra\" jobs software engineer remote India",
+        "\"Contra\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Countly",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Countly\" careers",
+        "\"Countly\" jobs software engineer remote India",
+        "\"Countly\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Develocity",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Develocity\" careers",
+        "\"Develocity\" jobs software engineer remote India",
+        "\"Develocity\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Figment",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Figment\" careers",
+        "\"Figment\" jobs software engineer remote India",
+        "\"Figment\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Finite State",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Finite State\" careers",
+        "\"Finite State\" jobs software engineer remote India",
+        "\"Finite State\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "FlexPoint",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"FlexPoint\" careers",
+        "\"FlexPoint\" jobs software engineer remote India",
+        "\"FlexPoint\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Hospitable.com",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Hospitable.com\" careers",
+        "\"Hospitable.com\" jobs software engineer remote India",
+        "\"Hospitable.com\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Kard",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Kard\" careers",
+        "\"Kard\" jobs software engineer remote India",
+        "\"Kard\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "LearnLux",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"LearnLux\" careers",
+        "\"LearnLux\" jobs software engineer remote India",
+        "\"LearnLux\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Podium",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Podium\" careers",
+        "\"Podium\" jobs software engineer remote India",
+        "\"Podium\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Prismatic",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Prismatic\" careers",
+        "\"Prismatic\" jobs software engineer remote India",
+        "\"Prismatic\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Saeloun",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Saeloun\" careers",
+        "\"Saeloun\" jobs software engineer remote India",
+        "\"Saeloun\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "TengriSys",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"TengriSys\" careers",
+        "\"TengriSys\" jobs software engineer remote India",
+        "\"TengriSys\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "XeroDefect",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"XeroDefect\" careers",
+        "\"XeroDefect\" jobs software engineer remote India",
+        "\"XeroDefect\" greenhouse OR lever OR ashby careers"
+      ]
+    }
+  ],
+  "checkNext": [
+    {
+      "company": "Metaworkers.ai",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 66,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Metaworkers.ai\" careers",
+        "\"Metaworkers.ai\" jobs software engineer remote India",
+        "\"Metaworkers.ai\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "SCARCE Labs",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 60,
+      "signals": [
+        "priority_two_from_founder_review",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"SCARCE Labs\" careers",
+        "\"SCARCE Labs\" jobs software engineer remote India",
+        "\"SCARCE Labs\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Caimera",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 56,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:ai"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Caimera\" careers",
+        "\"Caimera\" jobs software engineer remote India",
+        "\"Caimera\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "HelplineSoftware.com",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 56,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:software"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"HelplineSoftware.com\" careers",
+        "\"HelplineSoftware.com\" jobs software engineer remote India",
+        "\"HelplineSoftware.com\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Decisionly",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Decisionly\" careers",
+        "\"Decisionly\" jobs software engineer remote India",
+        "\"Decisionly\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "DeepSigns",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"DeepSigns\" careers",
+        "\"DeepSigns\" jobs software engineer remote India",
+        "\"DeepSigns\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Edvo",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Edvo\" careers",
+        "\"Edvo\" jobs software engineer remote India",
+        "\"Edvo\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Ensombl",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Ensombl\" careers",
+        "\"Ensombl\" jobs software engineer remote India",
+        "\"Ensombl\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Finley",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Finley\" careers",
+        "\"Finley\" jobs software engineer remote India",
+        "\"Finley\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Instrumentl",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Instrumentl\" careers",
+        "\"Instrumentl\" jobs software engineer remote India",
+        "\"Instrumentl\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Legato Audio",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Legato Audio\" careers",
+        "\"Legato Audio\" jobs software engineer remote India",
+        "\"Legato Audio\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Listen2It",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Listen2It\" careers",
+        "\"Listen2It\" jobs software engineer remote India",
+        "\"Listen2It\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Prokeep",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Prokeep\" careers",
+        "\"Prokeep\" jobs software engineer remote India",
+        "\"Prokeep\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "TenFore Golf",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"TenFore Golf\" careers",
+        "\"TenFore Golf\" jobs software engineer remote India",
+        "\"TenFore Golf\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Uniblox",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Uniblox\" careers",
+        "\"Uniblox\" jobs software engineer remote India",
+        "\"Uniblox\" greenhouse OR lever OR ashby careers"
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "company": "AE Studio",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 80,
+      "signals": [
+        "priority_one_from_founder_review",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"AE Studio\" careers",
+        "\"AE Studio\" jobs software engineer remote India",
+        "\"AE Studio\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "MailerLite",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 76,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"MailerLite\" careers",
+        "\"MailerLite\" jobs software engineer remote India",
+        "\"MailerLite\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "YipitData",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 76,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:data"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"YipitData\" careers",
+        "\"YipitData\" jobs software engineer remote India",
+        "\"YipitData\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "AgentPress",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"AgentPress\" careers",
+        "\"AgentPress\" jobs software engineer remote India",
+        "\"AgentPress\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Alpaca",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Alpaca\" careers",
+        "\"Alpaca\" jobs software engineer remote India",
+        "\"Alpaca\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Boost My School",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Boost My School\" careers",
+        "\"Boost My School\" jobs software engineer remote India",
+        "\"Boost My School\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "BVNK",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"BVNK\" careers",
+        "\"BVNK\" jobs software engineer remote India",
+        "\"BVNK\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Contra",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Contra\" careers",
+        "\"Contra\" jobs software engineer remote India",
+        "\"Contra\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Countly",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Countly\" careers",
+        "\"Countly\" jobs software engineer remote India",
+        "\"Countly\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Develocity",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Develocity\" careers",
+        "\"Develocity\" jobs software engineer remote India",
+        "\"Develocity\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Figment",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Figment\" careers",
+        "\"Figment\" jobs software engineer remote India",
+        "\"Figment\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Finite State",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Finite State\" careers",
+        "\"Finite State\" jobs software engineer remote India",
+        "\"Finite State\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "FlexPoint",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"FlexPoint\" careers",
+        "\"FlexPoint\" jobs software engineer remote India",
+        "\"FlexPoint\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Hospitable.com",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Hospitable.com\" careers",
+        "\"Hospitable.com\" jobs software engineer remote India",
+        "\"Hospitable.com\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Kard",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Kard\" careers",
+        "\"Kard\" jobs software engineer remote India",
+        "\"Kard\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "LearnLux",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"LearnLux\" careers",
+        "\"LearnLux\" jobs software engineer remote India",
+        "\"LearnLux\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Podium",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Podium\" careers",
+        "\"Podium\" jobs software engineer remote India",
+        "\"Podium\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Prismatic",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Prismatic\" careers",
+        "\"Prismatic\" jobs software engineer remote India",
+        "\"Prismatic\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Saeloun",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Saeloun\" careers",
+        "\"Saeloun\" jobs software engineer remote India",
+        "\"Saeloun\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "TengriSys",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"TengriSys\" careers",
+        "\"TengriSys\" jobs software engineer remote India",
+        "\"TengriSys\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "XeroDefect",
+      "source": "wellfound_discover_export",
+      "status": "BACKTRACE_NOW",
+      "score": 70,
+      "signals": [
+        "priority_one_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"XeroDefect\" careers",
+        "\"XeroDefect\" jobs software engineer remote India",
+        "\"XeroDefect\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Metaworkers.ai",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 66,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Metaworkers.ai\" careers",
+        "\"Metaworkers.ai\" jobs software engineer remote India",
+        "\"Metaworkers.ai\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "SCARCE Labs",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 60,
+      "signals": [
+        "priority_two_from_founder_review",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"SCARCE Labs\" careers",
+        "\"SCARCE Labs\" jobs software engineer remote India",
+        "\"SCARCE Labs\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Caimera",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 56,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:ai"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Caimera\" careers",
+        "\"Caimera\" jobs software engineer remote India",
+        "\"Caimera\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "HelplineSoftware.com",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 56,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:software"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"HelplineSoftware.com\" careers",
+        "\"HelplineSoftware.com\" jobs software engineer remote India",
+        "\"HelplineSoftware.com\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Decisionly",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Decisionly\" careers",
+        "\"Decisionly\" jobs software engineer remote India",
+        "\"Decisionly\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "DeepSigns",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"DeepSigns\" careers",
+        "\"DeepSigns\" jobs software engineer remote India",
+        "\"DeepSigns\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Edvo",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Edvo\" careers",
+        "\"Edvo\" jobs software engineer remote India",
+        "\"Edvo\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Ensombl",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Ensombl\" careers",
+        "\"Ensombl\" jobs software engineer remote India",
+        "\"Ensombl\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Finley",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Finley\" careers",
+        "\"Finley\" jobs software engineer remote India",
+        "\"Finley\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Instrumentl",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Instrumentl\" careers",
+        "\"Instrumentl\" jobs software engineer remote India",
+        "\"Instrumentl\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Legato Audio",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Legato Audio\" careers",
+        "\"Legato Audio\" jobs software engineer remote India",
+        "\"Legato Audio\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Listen2It",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Listen2It\" careers",
+        "\"Listen2It\" jobs software engineer remote India",
+        "\"Listen2It\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Prokeep",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Prokeep\" careers",
+        "\"Prokeep\" jobs software engineer remote India",
+        "\"Prokeep\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "TenFore Golf",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"TenFore Golf\" careers",
+        "\"TenFore Golf\" jobs software engineer remote India",
+        "\"TenFore Golf\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Uniblox",
+      "source": "wellfound_discover_export",
+      "status": "CHECK_NEXT",
+      "score": 50,
+      "signals": [
+        "priority_two_from_founder_review"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Uniblox\" careers",
+        "\"Uniblox\" jobs software engineer remote India",
+        "\"Uniblox\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Collaboration.Ai",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 16,
+      "signals": [
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Collaboration.Ai\" careers",
+        "\"Collaboration.Ai\" jobs software engineer remote India",
+        "\"Collaboration.Ai\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Vannevar Labs",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 10,
+      "signals": [
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Vannevar Labs\" careers",
+        "\"Vannevar Labs\" jobs software engineer remote India",
+        "\"Vannevar Labs\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "AirPay",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 6,
+      "signals": [
+        "tech_signal:ai"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"AirPay\" careers",
+        "\"AirPay\" jobs software engineer remote India",
+        "\"AirPay\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Brain.fm",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 6,
+      "signals": [
+        "tech_signal:ai"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Brain.fm\" careers",
+        "\"Brain.fm\" jobs software engineer remote India",
+        "\"Brain.fm\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Accelerator App",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Accelerator App\" careers",
+        "\"Accelerator App\" jobs software engineer remote India",
+        "\"Accelerator App\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Aligned",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Aligned\" careers",
+        "\"Aligned\" jobs software engineer remote India",
+        "\"Aligned\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Cofiato",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Cofiato\" careers",
+        "\"Cofiato\" jobs software engineer remote India",
+        "\"Cofiato\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Farm Insights",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Farm Insights\" careers",
+        "\"Farm Insights\" jobs software engineer remote India",
+        "\"Farm Insights\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Hive Collective",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Hive Collective\" careers",
+        "\"Hive Collective\" jobs software engineer remote India",
+        "\"Hive Collective\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Invsto",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Invsto\" careers",
+        "\"Invsto\" jobs software engineer remote India",
+        "\"Invsto\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Nexweave",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Nexweave\" careers",
+        "\"Nexweave\" jobs software engineer remote India",
+        "\"Nexweave\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Pepper",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Pepper\" careers",
+        "\"Pepper\" jobs software engineer remote India",
+        "\"Pepper\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Pie Systems",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Pie Systems\" careers",
+        "\"Pie Systems\" jobs software engineer remote India",
+        "\"Pie Systems\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Script Sense",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Script Sense\" careers",
+        "\"Script Sense\" jobs software engineer remote India",
+        "\"Script Sense\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "SENTRIQS",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"SENTRIQS\" careers",
+        "\"SENTRIQS\" jobs software engineer remote India",
+        "\"SENTRIQS\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Symmetric Health Solutions",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Symmetric Health Solutions\" careers",
+        "\"Symmetric Health Solutions\" jobs software engineer remote India",
+        "\"Symmetric Health Solutions\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "UXHack",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"UXHack\" careers",
+        "\"UXHack\" jobs software engineer remote India",
+        "\"UXHack\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Zipline",
+      "source": "wellfound_discover_export",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Zipline\" careers",
+        "\"Zipline\" jobs software engineer remote India",
+        "\"Zipline\" greenhouse OR lever OR ashby careers"
+      ]
+    }
+  ]
+}

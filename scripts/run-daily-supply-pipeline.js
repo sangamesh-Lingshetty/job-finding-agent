@@ -79,7 +79,7 @@ function buildStages() {
       timeoutMs: numberEnv("DAILY_SUPPLY_QUALITY_TIMEOUT_MS", 8 * 60 * 1000),
       required: process.env.DAILY_SUPPLY_REQUIRE_QUALITY === "1",
       env: {
-        DAILY_QUALITY_COMPANY_LIMIT: process.env.DAILY_QUALITY_COMPANY_LIMIT || "100",
+        DAILY_QUALITY_COMPANY_LIMIT: process.env.DAILY_QUALITY_COMPANY_LIMIT || "120",
         DAILY_QUALITY_CONCURRENCY: process.env.DAILY_QUALITY_CONCURRENCY || "3",
       },
     }),

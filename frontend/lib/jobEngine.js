@@ -282,6 +282,7 @@ const CONFIG = {
     "fresh graduate",
     "new graduate",
     "campus",
+    "internship",
     "apprenticeship",
     "intern to fte",
     "internship to full time",

@@ -34,13 +34,17 @@ const PREVIEW_CACHE_WINDOW_DAYS = CONFIG.PREVIEW_MAX_JOB_AGE_DAYS;
 const PREVIEW_CACHE_PAGE_SIZE = 1000;
 const PREVIEW_FALLBACK_MIN_SCORE = 58;
 const PREVIEW_APPLY_TODAY_LIMIT = 5;
-const PREVIEW_GOOD_BACKUP_LIMIT = 15;
-const PREVIEW_TOTAL_JOB_LIMIT = 15;
-const PREVIEW_EXPLORE_OLDER_LIMIT = 10;
-const PREVIEW_VERIFIED_WEB_LIMIT = 15;
+const PREVIEW_GOOD_BACKUP_LIMIT = Number.POSITIVE_INFINITY;
+const PREVIEW_EXPLORE_OLDER_LIMIT = Number.POSITIVE_INFINITY;
+const PREVIEW_VERIFIED_WEB_LIMIT = Number.POSITIVE_INFINITY;
+const PREVIEW_BACKGROUND_FILL_TARGET = 15;
+const PREVIEW_MAX_PER_COMPANY = Math.max(
+  1,
+  Number(process.env.PREVIEW_MAX_PER_COMPANY || 3),
+);
 const PREVIEW_RATE_LIMIT_PER_HOUR = 10;
 const PREVIEW_TOP_UP_MIN_DISPLAYED = Math.min(
-  PREVIEW_TOTAL_JOB_LIMIT,
+  PREVIEW_BACKGROUND_FILL_TARGET,
   Number(process.env.PREVIEW_TOP_UP_MIN_DISPLAYED || 5),
 );
 const PREVIEW_DIRECT_TOP_UP_ENABLED =
@@ -701,16 +705,58 @@ function getPreviewWorkMode(locationStatus = "") {
   return "other";
 }
 
+function getRequestedPreviewWorkMode(location = "") {
+  const rawLocation = String(location || "").trim().toLowerCase();
+  if (
+    !rawLocation ||
+    rawLocation === "india / remote" ||
+    rawLocation === "india/remote" ||
+    rawLocation === "all india modes"
+  ) {
+    return "";
+  }
+
+  const locationText = normalizeTerm(location);
+
+  if (includesTerm(locationText, "hybrid india")) return "hybrid";
+  if (includesTerm(locationText, "onsite india")) return "onsite";
+  if (
+    includesTerm(locationText, "remote india") ||
+    includesTerm(locationText, "india remote")
+  ) {
+    return "remote";
+  }
+
+  return "";
+}
+
+function filterPreviewJobsByRequestedWorkMode(jobs = [], requestedWorkMode = "") {
+  if (!requestedWorkMode) return jobs;
+  return jobs.filter((job) => job.workMode === requestedWorkMode);
+}
+
+function countPreviewWorkModes(jobs = []) {
+  return jobs.reduce(
+    (counts, job) => {
+      const workMode = job.workMode || "other";
+      counts[workMode] = (counts[workMode] || 0) + 1;
+      return counts;
+    },
+    { remote: 0, hybrid: 0, onsite: 0, other: 0 },
+  );
+}
+
 function scorePreviewJobs(jobs, user) {
   if (!jobs || jobs.length === 0) return emptyPreviewResult();
 
+  const requestedWorkMode = getRequestedPreviewWorkMode(user.location);
   const queue = buildUserDecisionQueue(jobs, user, {
     applyTodayLimit: PREVIEW_APPLY_TODAY_LIMIT,
     goodBackupLimit: PREVIEW_GOOD_BACKUP_LIMIT,
     exploreOlderLimit: PREVIEW_EXPLORE_OLDER_LIMIT,
     verifiedWebLimit: PREVIEW_VERIFIED_WEB_LIMIT,
     verifiedWebFreshnessWindow: "preview",
-    maxPerCompany: 1,
+    maxPerCompany: PREVIEW_MAX_PER_COMPANY,
     freshnessWindow: "preview",
   });
   const verifiedWebCandidates = (queue.verifiedWeb || [])
@@ -739,23 +785,29 @@ function scorePreviewJobs(jobs, user) {
     ...olderVerifiedWeb,
   ]
     .filter(isPublicPreviewJob)
-    .sort(compareFreshFirstPreviewJobs)
-    .slice(0, PREVIEW_EXPLORE_OLDER_LIMIT);
-  const shownJobs = publicCandidates.slice(0, PREVIEW_TOTAL_JOB_LIMIT);
+    .sort(compareFreshFirstPreviewJobs);
+  const shownJobs = filterPreviewJobsByRequestedWorkMode(
+    publicCandidates,
+    requestedWorkMode,
+  );
   const applyToday = shownJobs.filter((job) => job.lane === "apply_today");
   const goodBackup = shownJobs.filter((job) => job.lane === "good_backup");
-  const exploreOlder = olderCandidates;
+  const exploreOlder = filterPreviewJobsByRequestedWorkMode(
+    olderCandidates,
+    requestedWorkMode,
+  );
   const verifiedWeb = shownJobs.filter((job) => job.lane === "verified_web");
   const sourceMix = [...shownJobs, ...exploreOlder].reduce((counts, job) => {
     const source = job.source || "Unknown";
     counts[source] = (counts[source] || 0) + 1;
     return counts;
   }, {});
-  const eligiblePool = publicCandidates.length;
-  const olderEligiblePool = olderCandidates.length;
+  const eligiblePool = shownJobs.length;
+  const olderEligiblePool = exploreOlder.length;
   const displayedMatched = shownJobs.length;
   const newArrivalCount = shownJobs.filter((job) => job.isNewArrival).length;
   const stillFreshCount = Math.max(0, displayedMatched - newArrivalCount);
+  const workModeCounts = countPreviewWorkModes(shownJobs);
 
   return {
     totalScanned: queue.totalScanned,
@@ -769,8 +821,10 @@ function scorePreviewJobs(jobs, user) {
     displayedMatched,
     newArrivalCount,
     stillFreshCount,
-    hiddenAfterCap: Math.max(0, eligiblePool - displayedMatched),
+    hiddenAfterCap: 0,
     sourceMix,
+    workModeCounts,
+    requestedWorkMode,
     freshnessWindowDays: CONFIG.PREVIEW_GOOD_BACKUP_MAX_JOB_AGE_DAYS,
     maxBackupWindowDays: CONFIG.PREVIEW_MAX_JOB_AGE_DAYS,
     applyToday,
@@ -838,7 +892,7 @@ export default async function handler(req, res) {
     id: "preview",
     job_role: String(jobRole).slice(0, 100),
     keywords: String(keywords || "").slice(0, 200),
-    location: "India / Remote",
+    location: String(location || "India / Remote").slice(0, 60),
     experience_level: String(experienceLevel || "Any experience").slice(0, 40),
     telegram_chat_id: null,
   };
@@ -910,7 +964,7 @@ export default async function handler(req, res) {
   return res.status(200).json({
     cacheTotal,
     liveTopUp,
-    targetVisible: PREVIEW_TOTAL_JOB_LIMIT,
+    targetVisible: PREVIEW_BACKGROUND_FILL_TARGET,
     deliveryFloor: PREVIEW_TOP_UP_MIN_DISPLAYED,
     needsMore: (result.displayedMatched || 0) < PREVIEW_TOP_UP_MIN_DISPLAYED,
     resultMode: fastOnly
@@ -919,8 +973,7 @@ export default async function handler(req, res) {
         ? "cache_floor_met"
         : "filled",
     message:
-      (result.displayedMatched || 0) > 0 &&
-      (result.displayedMatched || 0) < PREVIEW_TOTAL_JOB_LIMIT
+      (result.displayedMatched || 0) > 0
         ? `Showing ${result.displayedMatched} strong matches: ${
             result.newArrivalCount || 0
           } newly found by NextOffer and ${

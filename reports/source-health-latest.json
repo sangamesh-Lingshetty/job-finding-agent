@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-08-12T18:06:56.600Z",
-  "durationMs": 110673,
+  "generatedAt": "2026-08-13T11:32:51.526Z",
+  "durationMs": 122207,
   "targetUser": {
     "id": "source-health-software-0-4",
     "job_role": "Software Engineer",
@@ -8,151 +8,152 @@
     "location": "India / Remote",
     "experience_level": "0-4 years"
   },
+  "config": {
+    "radarCompanyLimit": 30,
+    "radarCompanyOffset": "rotating",
+    "radarConcurrency": 2,
+    "radarCompanyTimeoutMs": 15000
+  },
   "summary": {
     "sourcesConfigured": 7,
     "sourcesEnabled": 7,
-    "sourcesWithJobs": 6,
-    "sourcesWithZeroJobs": 1,
+    "sourcesWithJobs": 5,
+    "sourcesWithZeroJobs": 2,
     "sourcesFailed": 0,
-    "rawJobs": 2064,
-    "uniqueJobs": 1795,
-    "passedIndia": 1249,
-    "passedFresh": 466,
-    "passedIndiaFresh": 355,
-    "passedProfile": 75,
-    "remote": 22,
+    "rawJobs": 803,
+    "uniqueJobs": 680,
+    "passedIndia": 461,
+    "passedFresh": 283,
+    "passedIndiaFresh": 231,
+    "passedProfile": 70,
+    "remote": 9,
     "hybrid": 5,
-    "onsite": 48
+    "onsite": 56
   },
   "sources": [
     {
       "source": "ProductCompanyRadar",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-12T18:05:05.931Z",
-      "durationMs": 47381,
+      "startedAt": "2026-08-13T11:30:49.325Z",
+      "durationMs": 37287,
       "timedOut": false,
       "error": "",
-      "rawCount": 1885,
-      "uniqueCount": 1633,
-      "passedIndiaCount": 1126,
-      "passedFreshCount": 349,
-      "passedIndiaFreshCount": 253,
-      "passedProfileCount": 33,
-      "remoteCount": 11,
-      "hybridCount": 4,
-      "onsiteCount": 18,
-      "rejectedCount": 1600,
+      "rawCount": 544,
+      "uniqueCount": 443,
+      "passedIndiaCount": 266,
+      "passedFreshCount": 94,
+      "passedIndiaFreshCount": 59,
+      "passedProfileCount": 8,
+      "remoteCount": 0,
+      "hybridCount": 1,
+      "onsiteCount": 7,
+      "rejectedCount": 435,
       "topRejectReasons": [
         {
           "key": "freshness",
-          "count": 873
+          "count": 207
         },
         {
           "key": "india",
-          "count": 507
+          "count": 177
         },
         {
           "key": "role",
-          "count": 157
+          "count": 35
         },
         {
           "key": "level",
-          "count": 61
-        },
-        {
-          "key": "blocked",
-          "count": 2
+          "count": 16
         }
       ],
       "locationStatusCounts": {
-        "india_rejected": 507,
-        "global_india_eligible": 34,
-        "india_onsite_verified": 778,
-        "india_remote_verified": 119,
-        "india_hybrid_verified": 195
+        "india_rejected": 177,
+        "india_onsite_verified": 169,
+        "india_hybrid_verified": 41,
+        "india_remote_verified": 56
       },
       "freshnessCounts": {
-        "archive": 990,
-        "older": 272,
-        "hot": 64,
-        "recent": 239,
-        "fresh": 46,
-        "unknown": 22
+        "recent": 77,
+        "archive": 240,
+        "older": 86,
+        "fresh": 9,
+        "hot": 8,
+        "unknown": 23
       },
-      "queueQualified": 32,
+      "queueQualified": 7,
       "queueBreakdown": {
-        "freshness": 1284,
-        "stale": 1284,
-        "location": 96,
-        "blocked": 2,
-        "role": 157,
-        "level": 61,
+        "freshness": 349,
+        "stale": 349,
+        "location": 35,
+        "blocked": 0,
+        "role": 35,
+        "level": 16,
         "stack": 0,
         "lowScore": 1,
         "alreadySent": 0,
-        "indiaVerified": 37,
+        "indiaVerified": 5,
         "noRestrictionRemote": 0,
-        "globalIndiaEligible": 1,
-        "indiaHybrid": 49,
-        "indiaOnsite": 166
+        "globalIndiaEligible": 0,
+        "indiaHybrid": 11,
+        "indiaOnsite": 43
       },
       "diagnostics": null,
       "samplePassedJobs": [
         {
-          "title": "Engineer - Datacenter Operations",
-          "company": "BrowserStack",
-          "location": "Mumbai - WFO",
+          "title": "Software Engineer - Java and Spring Boot",
+          "company": "Maersk",
+          "location": "India, Bengaluru, 560064",
+          "posted": "Posted 2 Days Ago",
+          "score": 100,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "0-4 fit",
+          "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Software-Engineer---Java-and-Spring-Boot_R192175"
+        },
+        {
+          "title": "Associate Software Engineer",
+          "company": "Maersk",
+          "location": "India, Pune, 411014",
+          "posted": "Posted 3 Days Ago",
+          "score": 100,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "0-4 fit",
+          "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R190317"
+        },
+        {
+          "title": "SDE II - Frontend",
+          "company": "Netomi",
+          "location": "Gurugram",
+          "posted": "2026-08-05",
+          "score": 96,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "0-4 fit",
+          "url": "https://jobs.lever.co/netomi/4fbdaf57-644a-47a6-9248-88fc0bf4a2dd"
+        },
+        {
+          "title": "Software Engineer II, ITC",
+          "company": "Nike",
+          "location": "Karnataka, India",
           "posted": "Posted Today",
-          "score": 74,
+          "score": 100,
           "workMode": "onsite",
           "locationStatus": "india_onsite_verified",
+          "experience": "0-4 fit",
+          "url": "https://nike.wd1.myworkdayjobs.com/nke/job/Karnataka-India/Software-Engineer-II--ITC_R-77036"
+        },
+        {
+          "title": "Engineer, Java & Spark",
+          "company": "TransUnion",
+          "location": "Chennai",
+          "posted": "Posted Today",
+          "score": 88,
+          "workMode": "hybrid",
+          "locationStatus": "india_hybrid_verified",
           "experience": "open level",
-          "url": "https://browserstack.wd3.myworkdayjobs.com/job/Mumbai---WFO/Engineer---Datacenter-Operations_JR103569-1"
-        },
-        {
-          "title": "Software Engineer - Backend (1+ YoE)",
-          "company": "ByteSimplified",
-          "location": "India (Remote)",
-          "posted": "2026-08-12",
-          "score": 100,
-          "workMode": "remote",
-          "locationStatus": "india_remote_verified",
-          "experience": "0-4 fit",
-          "url": "https://bytesimplified.com/careers#software-engineer-backend"
-        },
-        {
-          "title": "Frontend Developer (1+ YoE)",
-          "company": "ByteSimplified",
-          "location": "India (Remote)",
-          "posted": "2026-08-12",
-          "score": 100,
-          "workMode": "remote",
-          "locationStatus": "india_remote_verified",
-          "experience": "0-4 fit",
-          "url": "https://bytesimplified.com/careers#frontend-developer"
-        },
-        {
-          "title": "Backend Engineer, Geo Team",
-          "company": "GitLab",
-          "location": "Bangalore, India",
-          "posted": "2026-08-11",
-          "score": 92,
-          "workMode": "onsite",
-          "locationStatus": "india_onsite_verified",
-          "experience": "open level",
-          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8695515002"
-        },
-        {
-          "title": "Full Stack Developer",
-          "company": "Gravity AI",
-          "location": "Bengaluru, India / Work From Home",
-          "posted": "2026-07-30",
-          "score": 100,
-          "workMode": "remote",
-          "locationStatus": "india_remote_verified",
-          "experience": "0-4 fit",
-          "url": "https://careers.gravity.fast/jobs/cmqdma84i0bc8pezfzqra4bpl"
+          "url": "https://transunion.wd5.myworkdayjobs.com/TransUnion/job/Chennai/Engineer--Java---Spark_19041410"
         }
       ]
     },
@@ -160,20 +161,20 @@
       "source": "RemotiveIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-12T18:05:06.078Z",
-      "durationMs": 2834,
+      "startedAt": "2026-08-13T11:30:49.568Z",
+      "durationMs": 3203,
       "timedOut": false,
       "error": "",
-      "rawCount": 17,
-      "uniqueCount": 17,
-      "passedIndiaCount": 5,
-      "passedFreshCount": 6,
-      "passedIndiaFreshCount": 4,
+      "rawCount": 18,
+      "uniqueCount": 18,
+      "passedIndiaCount": 6,
+      "passedFreshCount": 8,
+      "passedIndiaFreshCount": 5,
       "passedProfileCount": 1,
       "remoteCount": 1,
       "hybridCount": 0,
       "onsiteCount": 0,
-      "rejectedCount": 16,
+      "rejectedCount": 17,
       "topRejectReasons": [
         {
           "key": "india",
@@ -184,32 +185,37 @@
           "count": 3
         },
         {
+          "key": "blocked",
+          "count": 1
+        },
+        {
           "key": "freshness",
           "count": 1
         }
       ],
       "locationStatusCounts": {
-        "no_restriction_remote": 5,
-        "india_rejected": 12
+        "india_rejected": 12,
+        "no_restriction_remote": 6
       },
       "freshnessCounts": {
-        "recent": 6,
-        "older": 10,
-        "archive": 1
+        "fresh": 1,
+        "recent": 7,
+        "older": 8,
+        "archive": 2
       },
       "queueQualified": 0,
       "queueBreakdown": {
-        "freshness": 11,
-        "stale": 11,
-        "location": 2,
-        "blocked": 0,
+        "freshness": 10,
+        "stale": 10,
+        "location": 3,
+        "blocked": 1,
         "role": 3,
         "level": 0,
         "stack": 0,
         "lowScore": 1,
         "alreadySent": 0,
         "indiaVerified": 0,
-        "noRestrictionRemote": 4,
+        "noRestrictionRemote": 5,
         "globalIndiaEligible": 0,
         "indiaHybrid": 0,
         "indiaOnsite": 0
@@ -233,20 +239,20 @@
       "source": "TheMuseIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-12T18:05:06.080Z",
-      "durationMs": 7640,
+      "startedAt": "2026-08-13T11:30:49.571Z",
+      "durationMs": 7554,
       "timedOut": false,
       "error": "",
-      "rawCount": 42,
-      "uniqueCount": 41,
-      "passedIndiaCount": 15,
+      "rawCount": 43,
+      "uniqueCount": 42,
+      "passedIndiaCount": 16,
       "passedFreshCount": 12,
-      "passedIndiaFreshCount": 2,
-      "passedProfileCount": 1,
-      "remoteCount": 1,
+      "passedIndiaFreshCount": 3,
+      "passedProfileCount": 0,
+      "remoteCount": 0,
       "hybridCount": 0,
       "onsiteCount": 0,
-      "rejectedCount": 40,
+      "rejectedCount": 42,
       "topRejectReasons": [
         {
           "key": "india",
@@ -258,116 +264,106 @@
         },
         {
           "key": "role",
-          "count": 1
+          "count": 3
         }
       ],
       "locationStatusCounts": {
         "india_rejected": 26,
-        "india_remote_verified": 4,
-        "india_onsite_verified": 10,
+        "india_remote_verified": 3,
+        "india_onsite_verified": 12,
         "india_hybrid_verified": 1
       },
       "freshnessCounts": {
-        "older": 8,
-        "recent": 12,
-        "archive": 21
+        "archive": 21,
+        "older": 9,
+        "recent": 8,
+        "fresh": 4
       },
       "queueQualified": 0,
       "queueBreakdown": {
-        "freshness": 29,
-        "stale": 29,
-        "location": 10,
+        "freshness": 30,
+        "stale": 30,
+        "location": 9,
         "blocked": 0,
-        "role": 1,
+        "role": 3,
         "level": 0,
         "stack": 0,
-        "lowScore": 1,
+        "lowScore": 0,
         "alreadySent": 0,
-        "indiaVerified": 2,
+        "indiaVerified": 1,
         "noRestrictionRemote": 0,
         "globalIndiaEligible": 0,
         "indiaHybrid": 0,
-        "indiaOnsite": 0
+        "indiaOnsite": 2
       },
       "diagnostics": null,
-      "samplePassedJobs": [
-        {
-          "title": "Forward Deployed Engineer",
-          "company": "Atlassian",
-          "location": "Bangalore, India, Flexible / Remote",
-          "posted": "2026-08-10",
-          "score": 58,
-          "workMode": "remote",
-          "locationStatus": "india_remote_verified",
-          "experience": "open level",
-          "url": "https://www.themuse.com/jobs/atlassian/forward-deployed-engineer-3510cb"
-        }
-      ]
+      "samplePassedJobs": []
     },
     {
       "source": "AdzunaIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-12T18:05:06.082Z",
-      "durationMs": 18165,
+      "startedAt": "2026-08-13T11:30:49.574Z",
+      "durationMs": 8428,
       "timedOut": false,
       "error": "",
-      "rawCount": 108,
-      "uniqueCount": 95,
-      "passedIndiaCount": 92,
-      "passedFreshCount": 88,
-      "passedIndiaFreshCount": 85,
-      "passedProfileCount": 29,
+      "rawCount": 190,
+      "uniqueCount": 171,
+      "passedIndiaCount": 165,
+      "passedFreshCount": 161,
+      "passedIndiaFreshCount": 156,
+      "passedProfileCount": 53,
       "remoteCount": 0,
-      "hybridCount": 1,
-      "onsiteCount": 28,
-      "rejectedCount": 66,
+      "hybridCount": 4,
+      "onsiteCount": 49,
+      "rejectedCount": 118,
       "topRejectReasons": [
         {
           "key": "level",
-          "count": 49
-        },
-        {
-          "key": "freshness",
-          "count": 7
+          "count": 81
         },
         {
           "key": "role",
-          "count": 7
+          "count": 22
+        },
+        {
+          "key": "freshness",
+          "count": 9
         },
         {
           "key": "india",
-          "count": 3
+          "count": 6
         }
       ],
       "locationStatusCounts": {
-        "india_onsite_verified": 87,
+        "india_onsite_verified": 151,
+        "india_hybrid_verified": 12,
         "india_remote_verified": 2,
-        "india_hybrid_verified": 3,
-        "india_rejected": 3
+        "india_rejected": 6
       },
       "freshnessCounts": {
-        "hot": 44,
-        "fresh": 9,
-        "recent": 35,
-        "archive": 7
+        "fresh": 43,
+        "recent": 72,
+        "archive": 9,
+        "hot": 46,
+        "older": 1
       },
-      "queueQualified": 29,
+      "queueQualified": 49,
       "queueBreakdown": {
-        "freshness": 7,
-        "stale": 7,
-        "location": 3,
+        "freshness": 10,
+        "stale": 10,
+        "location": 5,
         "blocked": 0,
-        "role": 7,
-        "level": 49,
+        "role": 22,
+        "level": 81,
         "stack": 0,
-        "lowScore": 0,
+        "lowScore": 4,
         "alreadySent": 0,
         "indiaVerified": 2,
         "noRestrictionRemote": 0,
         "globalIndiaEligible": 0,
-        "indiaHybrid": 3,
-        "indiaOnsite": 80
+        "indiaHybrid": 12,
+        "indiaOnsite": 142
       },
       "diagnostics": null,
       "samplePassedJobs": [
@@ -376,7 +372,7 @@
           "company": "Fractal",
           "location": "Hyderabad, Telangana",
           "posted": "2026-08-12",
-          "score": 88,
+          "score": 84,
           "workMode": "onsite",
           "locationStatus": "india_onsite_verified",
           "experience": "open level",
@@ -416,15 +412,15 @@
           "url": "https://www.adzuna.in/details/5827200211?utm_medium=api&utm_source=ecc2f1f3"
         },
         {
-          "title": "Junior Engineer",
-          "company": "Ford Motor",
-          "location": "Chennai, Tamil Nadu",
-          "posted": "2026-08-12",
-          "score": 84,
+          "title": "Fullstack Engineer_Node.js & Typescript",
+          "company": "Wissen Technology",
+          "location": "Hyderabad, Telangana",
+          "posted": "2026-08-13",
+          "score": 97,
           "workMode": "onsite",
           "locationStatus": "india_onsite_verified",
-          "experience": "0-4 fit",
-          "url": "https://www.adzuna.in/details/5838505082?utm_medium=api&utm_source=ecc2f1f3"
+          "experience": "open level",
+          "url": "https://www.adzuna.in/details/5840174976?utm_medium=api&utm_source=ecc2f1f3"
         }
       ]
     },
@@ -432,28 +428,24 @@
       "source": "AdzunaVerifiedIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-12T18:05:06.087Z",
-      "durationMs": 19044,
+      "startedAt": "2026-08-13T11:30:49.582Z",
+      "durationMs": 5611,
       "timedOut": false,
       "error": "",
-      "rawCount": 2,
-      "uniqueCount": 2,
-      "passedIndiaCount": 2,
-      "passedFreshCount": 2,
-      "passedIndiaFreshCount": 2,
-      "passedProfileCount": 2,
+      "rawCount": 0,
+      "uniqueCount": 0,
+      "passedIndiaCount": 0,
+      "passedFreshCount": 0,
+      "passedIndiaFreshCount": 0,
+      "passedProfileCount": 0,
       "remoteCount": 0,
       "hybridCount": 0,
-      "onsiteCount": 2,
+      "onsiteCount": 0,
       "rejectedCount": 0,
       "topRejectReasons": [],
-      "locationStatusCounts": {
-        "india_onsite_verified": 2
-      },
-      "freshnessCounts": {
-        "hot": 2
-      },
-      "queueQualified": 2,
+      "locationStatusCounts": {},
+      "freshnessCounts": {},
+      "queueQualified": 0,
       "queueBreakdown": {
         "freshness": 0,
         "stale": 0,
@@ -468,61 +460,38 @@
         "noRestrictionRemote": 0,
         "globalIndiaEligible": 0,
         "indiaHybrid": 0,
-        "indiaOnsite": 2
+        "indiaOnsite": 0
       },
       "diagnostics": null,
-      "samplePassedJobs": [
-        {
-          "title": "Software Engineer I ( Java UI ) full stack developer",
-          "company": "Chicago Mercantile Exchange",
-          "location": "India",
-          "posted": "2026-08-12",
-          "score": 100,
-          "workMode": "onsite",
-          "locationStatus": "india_onsite_verified",
-          "experience": "0-4 fit",
-          "url": "https://www.adzuna.in/details/5838466094?utm_medium=api&utm_source=ecc2f1f3"
-        },
-        {
-          "title": "Associate Software Engineer",
-          "company": "Gartner",
-          "location": "India",
-          "posted": "2026-08-12",
-          "score": 100,
-          "workMode": "onsite",
-          "locationStatus": "india_onsite_verified",
-          "experience": "0-4 fit",
-          "url": "https://www.adzuna.in/details/5838440638?utm_medium=api&utm_source=ecc2f1f3"
-        }
-      ]
+      "samplePassedJobs": []
     },
     {
       "source": "WellfoundVerifiedResearch",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-12T18:05:06.090Z",
-      "durationMs": 486,
+      "startedAt": "2026-08-13T11:30:49.586Z",
+      "durationMs": 566,
       "timedOut": false,
       "error": "",
-      "rawCount": 10,
-      "uniqueCount": 9,
-      "passedIndiaCount": 9,
-      "passedFreshCount": 9,
-      "passedIndiaFreshCount": 9,
-      "passedProfileCount": 9,
-      "remoteCount": 9,
+      "rawCount": 8,
+      "uniqueCount": 8,
+      "passedIndiaCount": 8,
+      "passedFreshCount": 8,
+      "passedIndiaFreshCount": 8,
+      "passedProfileCount": 8,
+      "remoteCount": 8,
       "hybridCount": 0,
       "onsiteCount": 0,
       "rejectedCount": 0,
       "topRejectReasons": [],
       "locationStatusCounts": {
-        "india_remote_verified": 8,
+        "india_remote_verified": 7,
         "no_restriction_remote": 1
       },
       "freshnessCounts": {
-        "recent": 9
+        "recent": 8
       },
-      "queueQualified": 9,
+      "queueQualified": 8,
       "queueBreakdown": {
         "freshness": 0,
         "stale": 0,
@@ -533,7 +502,7 @@
         "stack": 0,
         "lowScore": 0,
         "alreadySent": 0,
-        "indiaVerified": 8,
+        "indiaVerified": 7,
         "noRestrictionRemote": 1,
         "globalIndiaEligible": 0,
         "indiaHybrid": 0,
@@ -551,17 +520,6 @@
           "locationStatus": "india_remote_verified",
           "experience": "open level",
           "url": "https://wellfound.com/company/dafotalk/jobs"
-        },
-        {
-          "title": "Software Engineer Intern (Next.js, Supabase & AI)",
-          "company": "Vitraga",
-          "location": "Remote India / Worldwide",
-          "posted": "2026-08-06",
-          "score": 100,
-          "workMode": "remote",
-          "locationStatus": "india_remote_verified",
-          "experience": "0-4 fit",
-          "url": "https://wellfound.com/jobs/4385681-software-engineer-intern-next-js-supabase-ai"
         },
         {
           "title": "Full Stack SDE Intern - Founding Team",
@@ -595,6 +553,17 @@
           "locationStatus": "india_remote_verified",
           "experience": "open level",
           "url": "https://wellfound.com/company/stepsecurity/jobs"
+        },
+        {
+          "title": "Junior Software Developer",
+          "company": "Sygnius Digital",
+          "location": "Remote India",
+          "posted": "2026-08-07",
+          "score": 90,
+          "workMode": "remote",
+          "locationStatus": "india_remote_verified",
+          "experience": "0-4 fit",
+          "url": "https://sygnius.io/careers/"
         }
       ]
     },
@@ -602,8 +571,8 @@
       "source": "CutshortVerifiedIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-12T18:05:06.571Z",
-      "durationMs": 4589,
+      "startedAt": "2026-08-13T11:30:50.149Z",
+      "durationMs": 5294,
       "timedOut": false,
       "error": "",
       "rawCount": 0,

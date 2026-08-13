@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-12T18:02:12.381Z",
+  "generatedAt": "2026-08-13T11:33:55.161Z",
   "stages": [
     {
       "name": "wellfound_export_ingest",
       "command": "C:\\Program Files\\nodejs\\node.exe scripts/ingest-wellfound-remote-export.js",
       "ok": true,
       "exitCode": 0,
-      "startedAt": "2026-08-12T18:02:03.216Z",
-      "finishedAt": "2026-08-12T18:02:03.314Z",
-      "durationMs": 98,
+      "startedAt": "2026-08-13T11:33:43.118Z",
+      "finishedAt": "2026-08-13T11:33:43.509Z",
+      "durationMs": 391,
       "stdout": "Wellfound Remote Export Ingest\nSkipped: input text not found or empty\nInput: D:\\job hunting agent\\data\\company-seeds\\wellfound-remote-export.txt\nReport: D:\\job hunting agent\\reports\\wellfound-export-ingest-latest.md\n",
       "stderr": ""
     },
@@ -17,15 +17,15 @@
       "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-role-first-junior-gold-pipeline.js",
       "ok": true,
       "exitCode": 0,
-      "startedAt": "2026-08-12T18:02:03.316Z",
-      "finishedAt": "2026-08-12T18:02:12.381Z",
-      "durationMs": 9065,
-      "stdout": "◇ injected env (8) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }\n[1/11] Inspecting Web Developer Intern (Full Stack) at TantrShell\n[2/11] Inspecting Flutter Developer Intern (Remote) at WhatBytes\n[3/11] Inspecting Software Engineering Intern – MCP Server Development at Kyron Data Tech\n[4/11] Inspecting Android Developer Intern (Kotlin / React Native – Scratch Build) at WellMindAi\n[5/11] Inspecting Junior Software Developer at Sygnius Digital\n[6/11] Inspecting Software Engineer Intern (Next.js, Supabase & AI) at Vitraga\n[7/11] Inspecting Python Developer Intern (Web Scraping & Data Engineering) at Veloxio Technologies\n[8/11] Inspecting Software Development Engineer (SDE-1) Intern at YummyPerks\n[9/11] Inspecting SDE Intern at Decentro\n[10/11] Inspecting Internship Full Stack Engineer – Next.js (Website Front-end + Backend) at Obrive Industries\n[11/11] Inspecting Full Stack SDE Intern- Founding Team at TaskLabs\nRole-first junior gold pipeline complete\nRole leads found: 11\nRole leads inspected: 11\nGold role producers: 0\nNew seed candidates added: 0\nOfficial backtrace queue: 11\nSeed output: D:\\job hunting agent\\data\\company-seeds\\role-first-junior-direct-ats-candidates.json\nReport: D:\\job hunting agent\\reports\\role-first-junior-gold-pipeline-latest.json\nOfficial queue: D:\\job hunting agent\\reports\\role-first-official-backtrace-queue-latest.json\n",
+      "startedAt": "2026-08-13T11:33:43.514Z",
+      "finishedAt": "2026-08-13T11:33:55.161Z",
+      "durationMs": 11647,
+      "stdout": "◇ injected env (8) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\n[1/11] Inspecting Web Developer Intern (Full Stack) at TantrShell\n[2/11] Inspecting Flutter Developer Intern (Remote) at WhatBytes\n[3/11] Inspecting Software Engineering Intern – MCP Server Development at Kyron Data Tech\n[4/11] Inspecting Android Developer Intern (Kotlin / React Native – Scratch Build) at WellMindAi\n[5/11] Inspecting Junior Software Developer at Sygnius Digital\n[6/11] Inspecting Software Engineer Intern (Next.js, Supabase & AI) at Vitraga\n[7/11] Inspecting Python Developer Intern (Web Scraping & Data Engineering) at Veloxio Technologies\n[8/11] Inspecting Software Development Engineer (SDE-1) Intern at YummyPerks\n[9/11] Inspecting SDE Intern at Decentro\n[10/11] Inspecting Internship Full Stack Engineer – Next.js (Website Front-end + Backend) at Obrive Industries\n[11/11] Inspecting Full Stack SDE Intern- Founding Team at TaskLabs\nRole-first junior gold pipeline complete\nRole leads found: 11\nRole leads inspected: 11\nGold role producers: 0\nNew seed candidates added: 0\nOfficial backtrace queue: 11\nSeed output: D:\\job hunting agent\\data\\company-seeds\\role-first-junior-direct-ats-candidates.json\nReport: D:\\job hunting agent\\reports\\role-first-junior-gold-pipeline-latest.json\nOfficial queue: D:\\job hunting agent\\reports\\role-first-official-backtrace-queue-latest.json\n",
       "stderr": ""
     }
   ],
   "ingest": {
-    "generatedAt": "2026-08-12T18:02:03.291Z",
+    "generatedAt": "2026-08-13T11:33:43.443Z",
     "inputPath": "D:\\job hunting agent\\data\\company-seeds\\wellfound-remote-export.txt",
     "outputLeadsPath": "D:\\job hunting agent\\data\\company-seeds\\wellfound-remote-export-leads.json",
     "verifiedResearchPath": "D:\\job hunting agent\\data\\verified-junior-backup-research.json",
@@ -46,7 +46,7 @@
     "rejected": []
   },
   "roleFirst": {
-    "generatedAt": "2026-08-12T18:02:12.343Z",
+    "generatedAt": "2026-08-13T11:33:55.009Z",
     "purpose": "Role-first junior supply: exact role URLs -> direct ATS proof -> trusted 0-4 India Software Engineer producer seeds.",
     "targetUser": {
       "id": "role-first-junior-gold-software-0-4",
@@ -56,7 +56,7 @@
       "experience_level": "0-4 years"
     },
     "config": {
-      "roleLimit": 50,
+      "roleLimit": 20,
       "roleOffset": 0,
       "fetchTimeoutMs": 25000,
       "companyTimeoutMs": 30000,
@@ -934,7 +934,7 @@
         "roleUrl": "https://wellfound.com/company/tantrshell/jobs",
         "decision": "reject_no_direct_ats_from_role_url",
         "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-        "priorityScore": 210,
+        "priorityScore": 190,
         "directAtsCandidates": [],
         "knownRadarCompany": null,
         "companyPages": [],
@@ -961,7 +961,7 @@
         "roleUrl": "https://wellfound.com/company/whatbytes/jobs",
         "decision": "reject_no_direct_ats_from_role_url",
         "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-        "priorityScore": 210,
+        "priorityScore": 190,
         "directAtsCandidates": [],
         "knownRadarCompany": null,
         "companyPages": [],
@@ -1071,7 +1071,15 @@
         "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
         "priorityScore": 190,
         "directAtsCandidates": [],
-        "knownRadarCompany": null,
+        "knownRadarCompany": {
+          "name": "Vitraga",
+          "atsType": "official_jsonld",
+          "atsSlug": "https://www.vitraga.com/careers",
+          "careersUrl": "https://www.vitraga.com/careers",
+          "registryStatus": "keep_watch",
+          "indiaHiring": "verified",
+          "remotePolicy": "india_only_until_verified"
+        },
         "companyPages": [],
         "officialDiscoveryUrls": [],
         "searchQueries": [
@@ -1084,7 +1092,7 @@
           "\"Vitraga\" Ashby jobs",
           "\"Vitraga\" Workable jobs"
         ],
-        "nextAction": "find_official_careers_url_or_supported_ats"
+        "nextAction": "repair_or_recheck_existing_radar_company"
       },
       {
         "company": "Veloxio Technologies",
@@ -1096,7 +1104,7 @@
         "roleUrl": "https://wellfound.com/company/veloxio-technologies/jobs",
         "decision": "reject_no_direct_ats_from_role_url",
         "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-        "priorityScore": 190,
+        "priorityScore": 160,
         "directAtsCandidates": [],
         "knownRadarCompany": {
           "name": "Veloxio Technologies",
@@ -1131,7 +1139,7 @@
         "roleUrl": "https://wellfound.com/company/yummyperks/jobs",
         "decision": "reject_no_direct_ats_from_role_url",
         "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-        "priorityScore": 190,
+        "priorityScore": 160,
         "directAtsCandidates": [],
         "knownRadarCompany": null,
         "companyPages": [],
@@ -1158,7 +1166,7 @@
         "roleUrl": "https://wellfound.com/company/decentro/jobs",
         "decision": "reject_no_direct_ats_from_role_url",
         "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-        "priorityScore": 110,
+        "priorityScore": 90,
         "directAtsCandidates": [],
         "knownRadarCompany": null,
         "companyPages": [],
@@ -1262,7 +1270,7 @@
           "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
           "sourcePath": "$",
           "url": "https://wellfound.com/company/tantrshell/jobs",
-          "inspectionScore": 125
+          "inspectionScore": 115
         },
         "evidence": [
           {
@@ -1291,7 +1299,7 @@
           "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
           "sourcePath": "$",
           "url": "https://wellfound.com/company/whatbytes/jobs",
-          "inspectionScore": 125
+          "inspectionScore": 115
         },
         "evidence": [
           {
@@ -1436,7 +1444,7 @@
           "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
           "sourcePath": "$",
           "url": "https://wellfound.com/company/veloxio-technologies/jobs",
-          "inspectionScore": 115
+          "inspectionScore": 100
         },
         "evidence": [
           {
@@ -1465,7 +1473,7 @@
           "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
           "sourcePath": "$",
           "url": "https://wellfound.com/company/yummyperks/jobs",
-          "inspectionScore": 115
+          "inspectionScore": 100
         },
         "evidence": [
           {
@@ -1494,7 +1502,7 @@
           "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
           "sourcePath": "$",
           "url": "https://wellfound.com/company/decentro/jobs",
-          "inspectionScore": 65
+          "inspectionScore": 55
         },
         "evidence": [
           {

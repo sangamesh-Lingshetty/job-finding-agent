@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-20T18:43:40.599Z",
+  "generatedAt": "2026-08-13T09:51:50.214Z",
   "purpose": "Discovery-only: use API results to find companies to verify via direct careers/ATS. Do not send these jobs directly.",
   "channels": [
     "remoteOkGlobal",
@@ -7,13 +7,13 @@
     "remotiveGlobal"
   ],
   "queryLimit": 10,
-  "rawJobs": 16,
-  "scoredJobs": 6,
+  "rawJobs": 6,
+  "scoredJobs": 2,
   "channelSummary": {
     "remoteOkGlobal": {
       "skipped": false,
       "reason": "",
-      "jobs": 8
+      "jobs": 2
     },
     "himalayasGlobal": {
       "skipped": false,
@@ -23,135 +23,10 @@
     "remotiveGlobal": {
       "skipped": false,
       "reason": "",
-      "jobs": 8
+      "jobs": 4
     }
   },
   "topCompanyLeads": [
-    {
-      "company": "Work Force Nexus",
-      "key": "work-force-nexus",
-      "score": 84,
-      "jobs": 1,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "sources": [
-        "RemoteOKGlobal"
-      ],
-      "queries": [
-        "global-remote-india-eligible"
-      ],
-      "sampleJobs": [
-        {
-          "title": "Junior QA Tester",
-          "location": "Remote",
-          "source": "RemoteOKGlobal",
-          "query": "global-remote-india-eligible",
-          "posted": "2026-07-16",
-          "ageDays": 4,
-          "score": 72,
-          "url": "https://remoteOK.com/remote-jobs/remote-junior-qa-tester-work-force-nexus-1134935"
-        }
-      ],
-      "reasons": [
-        "junior-title+35",
-        "india-location+25",
-        "fresh-14d+12"
-      ],
-      "recommendedAction": "verify_direct_ats_now"
-    },
-    {
-      "company": "HelpBnk",
-      "key": "helpbnk",
-      "score": 62,
-      "jobs": 1,
-      "freshJobs": 1,
-      "juniorJobs": 0,
-      "sources": [
-        "RemoteOKGlobal"
-      ],
-      "queries": [
-        "global-remote-india-eligible"
-      ],
-      "sampleJobs": [
-        {
-          "title": "React Native Engineer",
-          "location": "Remote",
-          "source": "RemoteOKGlobal",
-          "query": "global-remote-india-eligible",
-          "posted": "2026-07-18",
-          "ageDays": 2,
-          "score": 50,
-          "url": "https://remoteOK.com/remote-jobs/remote-react-native-engineer-helpbnk-1135014"
-        }
-      ],
-      "reasons": [
-        "india-location+25",
-        "fresh-3d+25"
-      ],
-      "recommendedAction": "watch_company_only"
-    },
-    {
-      "company": "Bedrok",
-      "key": "bedrok",
-      "score": 62,
-      "jobs": 1,
-      "freshJobs": 1,
-      "juniorJobs": 0,
-      "sources": [
-        "RemoteOKGlobal"
-      ],
-      "queries": [
-        "global-remote-india-eligible"
-      ],
-      "sampleJobs": [
-        {
-          "title": "Et",
-          "location": "Any-Martin-Rieux,",
-          "source": "RemoteOKGlobal",
-          "query": "global-remote-india-eligible",
-          "posted": "2026-07-17",
-          "ageDays": 3,
-          "score": 50,
-          "url": "https://remoteOK.com/remote-jobs/remote-et-bedrok-1135024"
-        }
-      ],
-      "reasons": [
-        "india-location+25",
-        "fresh-3d+25"
-      ],
-      "recommendedAction": "watch_company_only"
-    },
-    {
-      "company": "Lockwood Publishing Ltd",
-      "key": "lockwood-publishing",
-      "score": 49,
-      "jobs": 1,
-      "freshJobs": 1,
-      "juniorJobs": 0,
-      "sources": [
-        "RemoteOKGlobal"
-      ],
-      "queries": [
-        "global-remote-india-eligible"
-      ],
-      "sampleJobs": [
-        {
-          "title": "Engineers",
-          "location": "Remote",
-          "source": "RemoteOKGlobal",
-          "query": "global-remote-india-eligible",
-          "posted": "2026-07-16",
-          "ageDays": 4,
-          "score": 37,
-          "url": "https://remoteOK.com/remote-jobs/remote-engineers-lockwood-publishing-ltd-1134919"
-        }
-      ],
-      "reasons": [
-        "india-location+25",
-        "fresh-14d+12"
-      ],
-      "recommendedAction": "watch_company_only"
-    },
     {
       "company": "Credit Wellness, LLC",
       "key": "credit-wellness",
@@ -171,8 +46,8 @@
           "location": "Worldwide",
           "source": "RemotiveGlobal",
           "query": "software-dev",
-          "posted": "2026-07-08",
-          "ageDays": 12,
+          "posted": "2026-08-08",
+          "ageDays": 5,
           "score": 37,
           "url": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540"
         }
@@ -184,11 +59,11 @@
       "recommendedAction": "watch_company_only"
     },
     {
-      "company": "Clerky, Inc.",
-      "key": "clerky",
-      "score": 29,
+      "company": "Unio Digital",
+      "key": "unio-digital",
+      "score": 49,
       "jobs": 1,
-      "freshJobs": 0,
+      "freshJobs": 1,
       "juniorJobs": 0,
       "sources": [
         "RemotiveGlobal"
@@ -198,115 +73,26 @@
       ],
       "sampleJobs": [
         {
-          "title": "Customer Operations & Writing Specialist",
+          "title": "Tier III Service Desk Engineer",
           "location": "Worldwide",
           "source": "RemotiveGlobal",
           "query": "software-dev",
-          "posted": "2026-07-02",
-          "ageDays": 18,
-          "score": 25,
-          "url": "https://remotive.com/remote-jobs/customer-service/customer-operations-writing-specialist-2090942"
+          "posted": "2026-08-06",
+          "ageDays": 7,
+          "score": 37,
+          "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045"
         }
       ],
       "reasons": [
-        "india-location+25"
+        "india-location+25",
+        "fresh-14d+12"
       ],
       "recommendedAction": "watch_company_only"
     }
   ],
-  "verificationQueue": [
-    {
-      "company": "Work Force Nexus",
-      "score": 84,
-      "freshJobs": 1,
-      "juniorJobs": 1,
-      "sources": [
-        "RemoteOKGlobal"
-      ],
-      "sampleTitles": [
-        "Junior QA Tester"
-      ],
-      "verifyQueries": [
-        "Work Force Nexus careers",
-        "Work Force Nexus jobs India",
-        "Work Force Nexus software engineer I India careers",
-        "Work Force Nexus associate software engineer careers",
-        "Work Force Nexus greenhouse ashby lever workday jobs"
-      ],
-      "nextStep": "Find official careers page and ATS slug. Promote nowhere until direct ATS fetch proves fresh India-valid 0-4/open-level roles."
-    }
-  ],
+  "verificationQueue": [],
   "verificationQueueTextPath": "reports/global-remote-india-leads-verification-queue.txt",
   "topJobs": [
-    {
-      "id": "remoteok-global:1134935",
-      "title": "Junior QA Tester",
-      "company": "Work Force Nexus",
-      "location": "Remote",
-      "url": "https://remoteOK.com/remote-jobs/remote-junior-qa-tester-work-force-nexus-1134935",
-      "source": "RemoteOKGlobal",
-      "query": "global-remote-india-eligible",
-      "description": "testing, quality assurance, junior | Posted 1:44:56 PM. Job Title : Junior QA TesterLocation: RemoteEmployment Type: Full-TimeExperience: 0â1 YearAbout Theâ¦See this and similar jobs on LinkedIn. Please mention the word **OPTIMISM** and tag RMTAzLjIxNS4yMzcuMTk2 when applying to show you read the job post completely (#RMTAzLjIxNS4yMzcuMTk2). This is a beta feature to avoid spam applicants. Companies can search these words to find applicants that read this and see they're human.",
-      "posted": "2026-07-16",
-      "score": 72,
-      "reasons": [
-        "junior-title+35",
-        "india-location+25",
-        "fresh-14d+12"
-      ],
-      "ageDays": 4
-    },
-    {
-      "id": "remoteok-global:1135014",
-      "title": "React Native Engineer",
-      "company": "HelpBnk",
-      "location": "Remote",
-      "url": "https://remoteOK.com/remote-jobs/remote-react-native-engineer-helpbnk-1135014",
-      "source": "RemoteOKGlobal",
-      "query": "global-remote-india-eligible",
-      "description": "dev, react native, mobile, iOS, android | About us At HelpBnk, we donât just build software; we build infrastructure for a future where everyone has the agency to follow their dreams. Co-founded by Simon Squibb, we are on a mission to Free Humanity from the trap of unfulfilling work and the looming challenges of AI-driven automation. We are a high-growth startup under the Dream Inc umbrella, creating a social platform and business-starting tools that empower people to take control of their lives. If you are tired of \"just a job\" and want to fight for something that matters, read on. Our Culture Ownership. We're small, so there's a lot of open ground. If you spot something broken, you're th",
-      "posted": "2026-07-18",
-      "score": 50,
-      "reasons": [
-        "india-location+25",
-        "fresh-3d+25"
-      ],
-      "ageDays": 2
-    },
-    {
-      "id": "remoteok-global:1135024",
-      "title": "Et",
-      "company": "Bedrok",
-      "location": "Any-Martin-Rieux,",
-      "url": "https://remoteOK.com/remote-jobs/remote-et-bedrok-1135024",
-      "source": "RemoteOKGlobal",
-      "query": "global-remote-india-eligible",
-      "description": "game dev, microsoft, full time, marketing, sales, non tech | Quos officiis recusandae consequuntur. Rerum occaecati enim magnam est temporibus des Sales & Marketing Position Full-time Location Remote (Any) Salary D.O.E. Department Sales & Marketing Contributors Full name Job title, Company name Full name Job title, Company name Full name Job title, Company name Subscribe to newsletter By subscribing you agree to with our Privacy Policy. Thank you! Your submission has been received! Oops! Something went wrong while submitting the form. Share Repellat eum fuga deleniti dignissimos excepturi. Numquam ad vel beatae quidem nostrum adipisci. Reprehenderit aut tempore quos fugit cupiditate. Est rer",
-      "posted": "2026-07-17",
-      "score": 50,
-      "reasons": [
-        "india-location+25",
-        "fresh-3d+25"
-      ],
-      "ageDays": 3
-    },
-    {
-      "id": "remoteok-global:1134919",
-      "title": "Engineers",
-      "company": "Lockwood Publishing Ltd",
-      "location": "Remote",
-      "url": "https://remoteOK.com/remote-jobs/remote-engineers-lockwood-publishing-ltd-1134919",
-      "source": "RemoteOKGlobal",
-      "query": "global-remote-india-eligible",
-      "description": "mobile, engineer | Posted 9:52:50 AM. Engineer (All Levels)Location: UK, RemoteTeam: EngineeringProduct: Avakin Life (Live Service Mobileâ¦See this and similar jobs on LinkedIn. Please mention the word **FAVORITE** and tag RMTAzLjIxNS4yMzcuMTk2 when applying to show you read the job post completely (#RMTAzLjIxNS4yMzcuMTk2). This is a beta feature to avoid spam applicants. Companies can search these words to find applicants that read this and see they're human.",
-      "posted": "2026-07-16",
-      "score": 37,
-      "reasons": [
-        "india-location+25",
-        "fresh-14d+12"
-      ],
-      "ageDays": 4
-    },
     {
       "id": "remotive-global:2086540",
       "title": "Inside Sales Contractor",
@@ -316,29 +102,30 @@
       "source": "RemotiveGlobal",
       "query": "software-dev",
       "description": "CRM, google sheets, financial services, Inside Sales | About Us We are a financial services start up focusing on helping to improve consumer credit profiles. We are currently seeking KPI driven sales representatives looking to earn up to 45K in their first year while working remotely. We offer comprehensive training and continuous sales coaching to help you meet your financial goals. During our training period we offer a guaranteed training stipend while our trainees are acclimating to the position (*see weekly pay below). If you are a seasoned sales professional looking for the autonomy of a remote position combined with great compensation, we want to hear from you! Compensation Structure T",
-      "posted": "2026-07-08",
+      "posted": "2026-08-08",
       "score": 37,
       "reasons": [
         "india-location+25",
         "fresh-14d+12"
       ],
-      "ageDays": 12
+      "ageDays": 5
     },
     {
-      "id": "remotive-global:2090942",
-      "title": "Customer Operations & Writing Specialist",
-      "company": "Clerky, Inc.",
+      "id": "remotive-global:2091045",
+      "title": "Tier III Service Desk Engineer",
+      "company": "Unio Digital",
       "location": "Worldwide",
-      "url": "https://remotive.com/remote-jobs/customer-service/customer-operations-writing-specialist-2090942",
+      "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
       "source": "RemotiveGlobal",
       "query": "software-dev",
-      "description": "AI/ML, startup, fundraising, testing | Here at Clerky, we build software to make legal paperwork easier for startups and their attorneys. We're profitable and growing sustainably. We're the most popular way for high-growth technology startups to form, and are also used by many top-tier startups for hiring and fundraising. As a Customer Operations & Writing Specialist at Clerky, you will be the voice of the company to thousands of startup founders, investors, and attorneys. These customers use Clerky to get critical legal paperwork done, often on a tight timeline. Our success is based on word-of-mouth, so we have a strong culture of providing world-class service (ask us about our satisfaction",
-      "posted": "2026-07-02",
-      "score": 25,
+      "description": "azure, cisco, security, video, documentation, hardware, helpdesk, onboarding, MSP, ticketing, Microsoft 365, IT systems | Unió Digital is an Arizona-based managed service provider (MSP) delivering Managed IT Services, Low Voltage Cabling, Access Control, Video Surveillance, and Intrusion Services. We believe technology should be intuitive, not intimidating. We are looking for an experienced Tier 3 Service Desk Technician with exceptional problem-solving skills. You will serve as the escalation point within the team, resolving complex technical issues while also leading client onboarding and project initiatives. You are expected to be involved in direct end-user support when required. If you ",
+      "posted": "2026-08-06",
+      "score": 37,
       "reasons": [
-        "india-location+25"
+        "india-location+25",
+        "fresh-14d+12"
       ],
-      "ageDays": 18
+      "ageDays": 7
     }
   ]
 }

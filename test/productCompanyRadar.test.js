@@ -13,6 +13,7 @@ const {
   normalizeKulaJob,
   normalizeOracleCloudJob,
   normalizeRipplingJob,
+  parseGreenhouseHostedBoardJobs,
   parseKulaJobLinks,
   parseRipplingJobLinks,
 } = require("../frontend/lib/sources/productCompanyRadar");
@@ -195,6 +196,38 @@ test("Greenhouse fetch falls back to first_published list rows when details fail
   } finally {
     global.fetch = originalFetch;
   }
+});
+
+test("Greenhouse hosted board parser reads Remix job payload with published dates", () => {
+  const html = `<html><body><script>window.__remixContext = ${JSON.stringify({
+    state: {
+      loaderData: {
+        "routes/$url_token": {
+          jobPosts: {
+            data: [
+              {
+                id: 613,
+                title: "Software Engineer I",
+                location: "Remote - India",
+                absolute_url: "https://job-boards.greenhouse.io/example/jobs/613",
+                published_at: "2026-08-12T08:30:00-04:00",
+                updated_at: "2026-08-13T08:30:00-04:00",
+                department: { name: "Engineering" },
+              },
+            ],
+          },
+        },
+      },
+    },
+  })};</script></body></html>`;
+
+  const jobs = parseGreenhouseHostedBoardJobs(html);
+
+  assert.equal(jobs.length, 1);
+  assert.equal(jobs[0].title, "Software Engineer I");
+  assert.equal(jobs[0].location, "Remote - India");
+  assert.equal(jobs[0].first_published, "2026-08-12T08:30:00-04:00");
+  assert.match(jobs[0].content, /Engineering/);
 });
 
 test("Ashby preserves the source workplace type for India location labeling", () => {
@@ -863,6 +896,30 @@ test("junior-source monitors use exact public ATS boards and approved India-only
   const oliv = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Oliv AI");
   const particle41 = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Particle41");
   const precisionAq = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === "Precision AQ");
+  const nextRemoteAtsSources = [
+    ["Coinbase", "greenhouse", "coinbase"],
+    ["BJAK", "ashby", "bjakcareer"],
+    ["Swimlane", "rippling", "swimlane"],
+    ["Bugcrowd", "greenhouse", "bugcrowd"],
+    ["CertifyOS", "ashby", "certifyos"],
+    ["InfoTrust", "greenhouse", "infotrust"],
+    ["Sezzle", "greenhouse", "sezzle"],
+    ["Salary Finance", "greenhouse", "salaryfinance"],
+    ["LivePerson", "greenhouse", "liveperson"],
+    ["Tech Holding", "greenhouse", "techholding"],
+    ["Sprinto", "lever", "Sprinto"],
+    ["Yassir", "lever", "Yassir"],
+    ["Endpoint Clinical", "lever", "endpointclinical"],
+    ["AHEAD", "lever", "thinkahead"],
+    ["Symmetry AI", "ashby", "symmetry"],
+    ["Joist AI", "ashby", "joist-ai"],
+    ["Cyberhaven", "ashby", "cyberhaven"],
+    ["Granica", "ashby", "granica"],
+  ];
+  const juniorRemoteOfficialSources = [
+    ["Vitraga", "official_jsonld", "https://www.vitraga.com/careers"],
+    ["Xendworks", "official_jsonld", "https://xendworks.jobspage.co/"],
+  ];
 
   assert.deepEqual(
     { atsType: netomi.atsType, atsSlug: netomi.atsSlug, registryStatus: netomi.registryStatus },
@@ -1128,7 +1185,7 @@ test("junior-source monitors use exact public ATS boards and approved India-only
     {
       atsType: "rippling",
       atsSlug: "swimlane",
-      registryStatus: "watch",
+      registryStatus: "keep_watch",
     },
   );
   assert.deepEqual(
@@ -1311,6 +1368,39 @@ test("junior-source monitors use exact public ATS boards and approved India-only
       registryStatus: "keep_watch",
     },
   );
+  for (const [name, atsType, atsSlug] of nextRemoteAtsSources) {
+    const source = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === name);
+    assert.deepEqual(
+      {
+        atsType: source.atsType,
+        atsSlug: source.atsSlug,
+        registryStatus: source.registryStatus,
+      },
+      {
+        atsType,
+        atsSlug,
+        registryStatus: "keep_watch",
+      },
+    );
+    assert.equal(COMPANY_REGISTRY_DECISIONS[name].remotePolicy, "india_only_until_verified");
+  }
+  for (const [name, atsType, atsSlug] of juniorRemoteOfficialSources) {
+    const source = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === name);
+    assert.deepEqual(
+      {
+        atsType: source.atsType,
+        atsSlug: source.atsSlug,
+        registryStatus: source.registryStatus,
+      },
+      {
+        atsType,
+        atsSlug,
+        registryStatus: "keep_watch",
+      },
+    );
+    assert.equal(COMPANY_REGISTRY_DECISIONS[name].remotePolicy, "india_only_until_verified");
+    assert.equal(isStartupRadarCompany(name), true);
+  }
   assert.equal(COMPANY_REGISTRY_DECISIONS.Netomi.remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS.Ontic.remotePolicy, "india_only_until_verified");
   assert.equal(COMPANY_REGISTRY_DECISIONS["Redwood Software"].remotePolicy, "india_only_until_verified");

@@ -49,9 +49,9 @@ function readNumberEnv(name, defaultValue) {
   return Number.isFinite(parsed) ? parsed : defaultValue;
 }
 
-const COMPANY_LIMIT = readNumberEnv("DAILY_QUALITY_COMPANY_LIMIT", 100);
+const COMPANY_LIMIT = readNumberEnv("DAILY_QUALITY_COMPANY_LIMIT", 120);
 const COMPANY_OFFSET = readNumberEnv("DAILY_QUALITY_COMPANY_OFFSET", 0);
-const CONCURRENCY = Number(process.env.DAILY_QUALITY_CONCURRENCY || 1);
+const CONCURRENCY = Number(process.env.DAILY_QUALITY_CONCURRENCY || 3);
 const COMPANY_TIMEOUT_MS = Number(process.env.DAILY_QUALITY_COMPANY_TIMEOUT_MS || 45000);
 const SLOW_ATS_COMPANY_TIMEOUT_MS = readNumberEnv(
   "DAILY_QUALITY_SLOW_ATS_COMPANY_TIMEOUT_MS",
@@ -63,7 +63,8 @@ const VERIFIED_GROWTH_FAST_ONLY =
 const VERIFIED_GROWTH_TIMEOUT_MS = Number(
   process.env.DAILY_QUALITY_VERIFIED_GROWTH_TIMEOUT_MS || 40000,
 );
-const PREVIEW_TOTAL_JOB_LIMIT = readNumberEnv("DAILY_QUALITY_PREVIEW_TOTAL_JOB_LIMIT", 15);
+const PREVIEW_TOTAL_JOB_LIMIT = readNumberEnv("DAILY_QUALITY_PREVIEW_TOTAL_JOB_LIMIT", 0);
+const PREVIEW_MAX_PER_COMPANY = readNumberEnv("DAILY_QUALITY_PREVIEW_MAX_PER_COMPANY", 3);
 const DAILY_DELIVERY_MIN_JOBS = readNumberEnv("DAILY_QUALITY_MIN_SENDABLE_JOBS", 5);
 const DAILY_DIRECT_ATS_MIN_JOBS = readNumberEnv("DAILY_QUALITY_MIN_DIRECT_ATS_JOBS", 5);
 const NEW_ARRIVAL_WINDOW_HOURS = readNumberEnv("DAILY_QUALITY_NEW_ARRIVAL_WINDOW_HOURS", 24);
@@ -112,10 +113,10 @@ const TARGET_USER = {
 
 const PREVIEW_OPTIONS = {
   applyTodayLimit: 5,
-  goodBackupLimit: 15,
+  goodBackupLimit: Number.POSITIVE_INFINITY,
   exploreOlderLimit: 0,
-  verifiedWebLimit: 15,
-  maxPerCompany: 1,
+  verifiedWebLimit: Number.POSITIVE_INFINITY,
+  maxPerCompany: PREVIEW_MAX_PER_COMPANY,
   freshnessWindow: "preview",
 };
 const VERIFIED_SOURCE_LANE = "Verified Startup Source";
@@ -502,6 +503,195 @@ function compactQueueItem(item, lane) {
   };
 }
 
+function getJobIdentity(job = {}) {
+  const url = String(job.url || "").trim().toLowerCase();
+  if (url) return `url:${url}`;
+
+  return [
+    "job",
+    job.source || "",
+    job.company || "",
+    job.title || "",
+    job.location || "",
+    job.posted || job.source_posted_at || "",
+  ]
+    .map((value) => String(value).trim().toLowerCase())
+    .join(":");
+}
+
+function getCompactJobIdentity(job = {}) {
+  return getJobIdentity(job);
+}
+
+function getSourceTier(job = {}) {
+  if (String(job.source || "") === "ProductCompanyRadar") return "direct_ats";
+  if (["WellfoundVerifiedResearch", "CutshortVerifiedIndia", "JobicyVerifiedIndia"].includes(job.source)) {
+    return "verified_startup_source";
+  }
+  return "other_source";
+}
+
+function compactPostProfileJob(item, status, reason = "") {
+  const { job, gates } = item;
+  const locationStatus = gates.locationStatus || getLocationFit(job, TARGET_USER).status;
+  const workMode = getWorkModeBucket(locationStatus);
+  const sourceTier = getSourceTier(job);
+  const freshness = getFreshnessInfo(job);
+
+  return {
+    title: job.title || "",
+    company: job.company || "",
+    source: job.source || "",
+    sourceTier,
+    location: job.location || "",
+    workMode,
+    locationStatus,
+    posted: job.posted || job.source_posted_at || "",
+    freshness: gates.freshnessLabel || freshness.label || "",
+    postedAgeDays: freshness.posted_age_days,
+    score: gates.score || 0,
+    role: gates.role || "",
+    level: gates.level || "",
+    experience: gates.experienceLabel || "",
+    status,
+    reason,
+    url: job.url || "",
+  };
+}
+
+function sortPostProfileJobs(left, right) {
+  const modeDiff = getWorkModePriority(right.workMode) - getWorkModePriority(left.workMode);
+  if (modeDiff !== 0) return modeDiff;
+
+  const tierPriority = { direct_ats: 3, verified_startup_source: 2, other_source: 1 };
+  const tierDiff = (tierPriority[right.sourceTier] || 0) - (tierPriority[left.sourceTier] || 0);
+  if (tierDiff !== 0) return tierDiff;
+
+  const leftAge =
+    left.postedAgeDays === null || left.postedAgeDays === undefined
+      ? Number.POSITIVE_INFINITY
+      : left.postedAgeDays;
+  const rightAge =
+    right.postedAgeDays === null || right.postedAgeDays === undefined
+      ? Number.POSITIVE_INFINITY
+      : right.postedAgeDays;
+  const ageDiff = leftAge - rightAge;
+  if (ageDiff !== 0) return ageDiff;
+
+  const scoreDiff = (right.score || 0) - (left.score || 0);
+  if (scoreDiff !== 0) return scoreDiff;
+
+  return `${left.company} ${left.title}`.localeCompare(`${right.company} ${right.title}`);
+}
+
+function buildPostProfileAudit(jobs, finalPreview) {
+  const inspected = dedupeJobs(jobs).map((job) => ({ job, gates: inspectJob(job) }));
+  const profilePassed = inspected.filter((item) => item.gates.profilePassed);
+  const selectedPreviewIds = new Set((finalPreview.jobs || []).map(getCompactJobIdentity));
+
+  const queue = buildUserDecisionQueue(jobs, TARGET_USER, PREVIEW_OPTIONS);
+  const actualQueueItems = [
+    ...queue.applyToday,
+    ...queue.goodBackup,
+    ...queue.exploreOlder,
+    ...queue.verifiedWeb,
+  ];
+  const actualQueueIds = new Set(actualQueueItems.map((item) => getJobIdentity(item.job)));
+
+  const expandedQueue = buildUserDecisionQueue(jobs, TARGET_USER, {
+    ...PREVIEW_OPTIONS,
+    applyTodayLimit: 100,
+    goodBackupLimit: 100,
+    exploreOlderLimit: 100,
+    verifiedWebLimit: 100,
+  });
+  const expandedQueueIds = new Set(
+    [
+      ...expandedQueue.applyToday,
+      ...expandedQueue.goodBackup,
+      ...expandedQueue.exploreOlder,
+      ...expandedQueue.verifiedWeb,
+    ].map((item) => getJobIdentity(item.job)),
+  );
+
+  const noCompanyCapQueue = buildUserDecisionQueue(jobs, TARGET_USER, {
+    ...PREVIEW_OPTIONS,
+    applyTodayLimit: 100,
+    goodBackupLimit: 100,
+    exploreOlderLimit: 100,
+    verifiedWebLimit: 100,
+    maxPerCompany: 100,
+  });
+  const noCompanyCapQueueIds = new Set(
+    [
+      ...noCompanyCapQueue.applyToday,
+      ...noCompanyCapQueue.goodBackup,
+      ...noCompanyCapQueue.exploreOlder,
+      ...noCompanyCapQueue.verifiedWeb,
+    ].map((item) => getJobIdentity(item.job)),
+  );
+
+  const rows = profilePassed.map((item) => {
+    const id = getJobIdentity(item.job);
+    if (selectedPreviewIds.has(id)) {
+      return compactPostProfileJob(item, "selected_preview", "shown in preview shortlist");
+    }
+    if (actualQueueIds.has(id)) {
+      return compactPostProfileJob(
+        item,
+        "selected_queue_hidden_by_preview_cap",
+        "qualified for a preview lane, but lost the final 15-job cap",
+      );
+    }
+    if (expandedQueueIds.has(id)) {
+      return compactPostProfileJob(
+        item,
+        "hidden_by_lane_limit",
+        "qualified when lane limits are expanded, but lost apply-today/strong-match/verified-source lane limits",
+      );
+    }
+    if (noCompanyCapQueueIds.has(id)) {
+      return compactPostProfileJob(
+        item,
+        "hidden_by_company_cap",
+        "qualified only when per-company cap is removed",
+      );
+    }
+    return compactPostProfileJob(
+      item,
+      "profile_passed_but_not_preview_lane",
+      "passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label",
+    );
+  });
+
+  const selected = rows
+    .filter((job) => job.status === "selected_preview")
+    .sort(sortPostProfileJobs);
+  const notSelected = rows
+    .filter((job) => job.status !== "selected_preview")
+    .sort(sortPostProfileJobs);
+
+  return {
+    profilePassedCount: profilePassed.length,
+    selectedPreviewCount: selected.length,
+    notSelectedCount: notSelected.length,
+    statusCounts: countBy(rows, (job) => job.status),
+    reasonCounts: countBy(notSelected, (job) => job.reason),
+    workModeCounts: countWorkModes(rows),
+    sourceTierCounts: countBy(rows, (job) => job.sourceTier),
+    selectedWorkModeCounts: countWorkModes(selected),
+    notSelectedWorkModeCounts: countWorkModes(notSelected),
+    directRemoteProfilePassedCount: rows.filter(
+      (job) => job.sourceTier === "direct_ats" && job.workMode === "remote",
+    ).length,
+    verifiedRemoteProfilePassedCount: rows.filter(
+      (job) => job.sourceTier === "verified_startup_source" && job.workMode === "remote",
+    ).length,
+    selected: selected.slice(0, 20),
+    notSelected: notSelected.slice(0, 30),
+  };
+}
+
 function getWorkModeBucket(locationStatus = "") {
   if (
     [
@@ -570,14 +760,17 @@ function compareFreshFirstPreviewJobs(a, b) {
 
 function buildFinalPreview(jobs) {
   const queue = buildUserDecisionQueue(jobs, TARGET_USER, PREVIEW_OPTIONS);
-  const visibleJobs = [
+  const sortedVisibleJobs = [
     ...queue.applyToday.map((item) => compactQueueItem(item, "Apply Today")),
     ...queue.goodBackup.map((item) => compactQueueItem(item, "Strong Match")),
     ...queue.exploreOlder.map((item) => compactQueueItem(item, "Explore Older")),
     ...queue.verifiedWeb.map((item) => compactQueueItem(item, VERIFIED_SOURCE_LANE)),
   ]
-    .sort(compareFreshFirstPreviewJobs)
-    .slice(0, PREVIEW_TOTAL_JOB_LIMIT);
+    .sort(compareFreshFirstPreviewJobs);
+  const visibleJobs =
+    PREVIEW_TOTAL_JOB_LIMIT > 0
+      ? sortedVisibleJobs.slice(0, PREVIEW_TOTAL_JOB_LIMIT)
+      : sortedVisibleJobs;
   const applyToday = visibleJobs.filter((job) => job.lane === "Apply Today");
   const strongMatch = visibleJobs.filter((job) => job.lane === "Strong Match");
   const exploreOlder = visibleJobs.filter((job) => job.lane === "Explore Older");
@@ -829,6 +1022,39 @@ function buildMarkdown(report) {
   }
 
   lines.push("");
+  lines.push("## Post-Profile Audit");
+  lines.push("");
+  const postProfileAudit = report.postProfileAudit || {};
+  lines.push(`- 0-4 profile-passed jobs: ${postProfileAudit.profilePassedCount || 0}`);
+  lines.push(`- Selected for preview: ${postProfileAudit.selectedPreviewCount || 0}`);
+  lines.push(`- Not selected after profile pass: ${postProfileAudit.notSelectedCount || 0}`);
+  lines.push(
+    `- Profile-passed work modes: remote=${postProfileAudit.workModeCounts?.remote || 0}, hybrid=${postProfileAudit.workModeCounts?.hybrid || 0}, onsite=${postProfileAudit.workModeCounts?.onsite || 0}, other=${postProfileAudit.workModeCounts?.other || 0}`,
+  );
+  lines.push(
+    `- Direct remote profile-passed: ${postProfileAudit.directRemoteProfilePassedCount || 0}`,
+  );
+  lines.push(
+    `- Verified startup remote profile-passed: ${postProfileAudit.verifiedRemoteProfilePassedCount || 0}`,
+  );
+  const statusEntries = Object.entries(postProfileAudit.statusCounts || {})
+    .sort((left, right) => right[1] - left[1])
+    .map(([status, count]) => `${status}: ${count}`)
+    .join(", ");
+  lines.push(`- Post-profile statuses: ${statusEntries || "none"}`);
+  lines.push("");
+  if (!postProfileAudit.notSelected?.length) {
+    lines.push("- No profile-passed jobs were hidden after the final preview selection.");
+  } else {
+    lines.push("Profile-passed jobs not selected:");
+    postProfileAudit.notSelected.slice(0, 20).forEach((job, index) => {
+      lines.push(
+        `${index + 1}. ${job.title} - ${job.company} (${job.sourceTier}, ${job.score}/100, ${job.workMode}, ${job.locationStatus}, ${job.experience}) - ${job.status}: ${job.reason}`,
+      );
+    });
+  }
+
+  lines.push("");
   lines.push("## Direct ATS Target Jobs");
   lines.push("");
   if (!report.finalPreview.directAtsTarget.jobs.length) {
@@ -963,6 +1189,7 @@ async function main() {
   const jobs = dedupeJobs([...directJobs, ...verifiedGrowthJobs]);
   const gates = summarizeGates(jobs);
   const finalPreview = buildFinalPreview(jobs);
+  const postProfileAudit = buildPostProfileAudit(jobs, finalPreview);
   const sortedCompanyStats = companyStats.sort((left, right) => {
     if (right.profilePassed !== left.profilePassed) return right.profilePassed - left.profilePassed;
     if (right.indiaFreshnessPassed !== left.indiaFreshnessPassed) {
@@ -989,7 +1216,8 @@ async function main() {
       includeVerifiedGrowth: INCLUDE_VERIFIED_GROWTH,
       verifiedGrowthTimeoutMs: VERIFIED_GROWTH_TIMEOUT_MS,
       verifiedGrowthFastOnly: VERIFIED_GROWTH_FAST_ONLY,
-      previewTotalJobLimit: PREVIEW_TOTAL_JOB_LIMIT,
+      previewTotalJobLimit: PREVIEW_TOTAL_JOB_LIMIT > 0 ? PREVIEW_TOTAL_JOB_LIMIT : "unlimited",
+      previewMaxPerCompany: PREVIEW_MAX_PER_COMPANY,
       dailyDeliveryMinJobs: DAILY_DELIVERY_MIN_JOBS,
       dailyDirectAtsMinJobs: DAILY_DIRECT_ATS_MIN_JOBS,
       newArrivalWindowHours: NEW_ARRIVAL_WINDOW_HOURS,
@@ -1009,6 +1237,7 @@ async function main() {
     },
     gates,
     finalPreview,
+    postProfileAudit,
     verifiedGrowth,
     repairQueue: buildRepairQueue(sortedCompanyStats),
     companyStats: sortedCompanyStats,
@@ -1055,6 +1284,7 @@ if (require.main === module) {
 
 module.exports = {
   buildFinalPreview,
+  buildPostProfileAudit,
   buildRepairQueue,
   companyMatchesTargets,
   getCompanyTimeoutMs,

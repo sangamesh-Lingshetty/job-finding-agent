@@ -15997,3 +15997,878 @@ Validation:
 - `node --test test/productCompanyRadar.test.js` passed.
 - `npm.cmd run wellfound:startup-radar` passed.
 - `npm.cmd run quality:daily` passed with real network access.
+
+## 2026-08-13 - Official Radar Expansion 100 -> 113 + Quality Cap 120
+
+Goal:
+
+- Continue the official-source supply sprint.
+- Do not split public role-family dropdowns yet because Software Engineer and Full Stack still overlap heavily.
+- Move toward:
+  - approved fetchable companies `100 -> 120`,
+  - direct remote stable `10 -> 15`,
+  - daily sendable direct remote `5 -> 8`.
+- Use Wellfound/Cutshort/search only as discovery.
+- Promote only official ATS/company sources.
+
+Important measurement bug found:
+
+- After adding more than 100 approved fetchable companies, `quality:daily` still scanned only `100`.
+- This meant new sources after the sorted first 100 could be approved but not measured in the daily quality report.
+- Fixed the measurement/pipeline cap:
+  - `scripts/build-daily-quality-gate-report.js`
+    - default `DAILY_QUALITY_COMPANY_LIMIT: 100 -> 120`
+    - default `DAILY_QUALITY_CONCURRENCY: 1 -> 3`
+  - `scripts/run-daily-supply-pipeline.js`
+    - daily quality stage default `100 -> 120`
+  - `scripts/run-remote-first-daily-process.js`
+    - daily quality stage default `100 -> 120`
+    - default concurrency `2 -> 3`
+
+Official-source additions/promotions:
+
+1. `InfoTrust`
+   - ATS: `greenhouse`
+   - Slug: `infotrust`
+   - Careers: `https://www.infotrust.com/careers/`
+   - Proof target: `Associate Full-Stack Engineer`, `Remote, India`.
+2. `Sezzle`
+   - ATS: `greenhouse`
+   - Slug: `sezzle`
+   - Careers: `https://sezzle.com/careers`
+   - Proof target: India remote AI/software roles.
+3. `Salary Finance`
+   - ATS: `greenhouse`
+   - Slug: `salaryfinance`
+   - Careers: `https://www.salaryfinance.com/us/careers/`
+   - Proof target: India remote engineering roles.
+4. `LivePerson`
+   - ATS: `greenhouse`
+   - Slug: `liveperson`
+   - Careers: `https://www.liveperson.com/company/careers/`
+   - Proof target: India remote SDE roles.
+5. `Tech Holding`
+   - ATS: `greenhouse`
+   - Slug: `techholding`
+   - Careers: `https://www.techholding.co/careers`
+   - Proof target: India remote software-family roles.
+6. `Sprinto`
+   - ATS: `lever`
+   - Slug: `Sprinto`
+   - Careers: `https://sprinto.com/careers/`
+   - Proof target: India software/security engineering roles.
+7. `Yassir`
+   - ATS: `lever`
+   - Slug: `Yassir`
+   - Careers: `https://yassir.com/careers`
+   - Proof target: remote/global software roles; current run found no India-verified pass.
+8. `Endpoint Clinical`
+   - ATS: `lever`
+   - Slug: `endpointclinical`
+   - Careers: `https://www.endpointclinical.com/careers/`
+   - Proof target: India software/technical roles.
+9. `AHEAD`
+   - ATS: `lever`
+   - Slug: `thinkahead`
+   - Careers: `https://www.ahead.com/careers/`
+   - Proof target: India remote/cloud engineering roles.
+10. `Symmetry AI`
+    - ATS: `ashby`
+    - Slug: `symmetry`
+    - Careers: `https://www.symmetry.dev/careers`
+    - Proof target: AI/product engineering roles.
+11. `Joist AI`
+    - ATS: `ashby`
+    - Slug: `joist-ai`
+    - Careers: `https://www.joist.ai/careers`
+    - Proof target: AI/product engineering roles.
+12. `Cyberhaven`
+    - ATS: `ashby`
+    - Slug: `cyberhaven`
+    - Careers: `https://www.cyberhaven.com/company/careers`
+    - Proof target: India remote security/software roles.
+13. `Granica`
+    - ATS: `ashby`
+    - Slug: `granica`
+    - Careers: `https://www.granica.ai/careers`
+    - Proof target: India remote AI/data/software roles.
+
+Registry decisions:
+
+- All 13 sources were added/promoted as:
+  - `status: keep_watch`
+  - `indiaHiring: verified`
+  - `remotePolicy: india_only_until_verified`
+
+Measured result with fixed `120` cap:
+
+- Command: `npm.cmd run quality:daily`
+- Companies scanned: `113`
+- Fetch errors/timeouts: `0`
+- Direct jobs scanned: `3147`
+- Radar candidate jobs: `1589`
+- India passed: `1286`
+- Freshness passed: `932`
+- India + freshness passed: `311`
+- 0-4 profile passed: `39`
+- Rejected senior/noisy: `268`
+- Final visible preview jobs: `15`
+- Preview work modes:
+  - remote: `15`
+  - hybrid: `0`
+  - onsite: `0`
+- Direct ATS target jobs: `10`
+- Direct ATS work modes:
+  - remote: `10`
+  - hybrid: `0`
+  - onsite: `0`
+- Daily sendable jobs: `5`
+- Direct delivery jobs: `5`
+- Verified source jobs used for delivery floor: `0`
+- Delivery work modes:
+  - remote: `5`
+  - hybrid: `0`
+  - onsite: `0`
+
+Behavior of newly added sources in the first full 113-company run:
+
+| Source | Direct | India | Fresh | Profile | Read |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `InfoTrust` | `0` | `0` | `0` | `0` | official board returned empty today |
+| `Sezzle` | `4` | `4` | `0` | `0` | India remote roles exist, but not fresh today |
+| `Salary Finance` | `1` | `1` | `0` | `0` | India role exists, not fresh today |
+| `LivePerson` | `0` | `0` | `0` | `0` | official board returned empty today |
+| `Tech Holding` | `5` | `5` | `1` | `0` | fresh India role exists, rejected by 0-4/profile gate |
+| `Sprinto` | `27` | `24` | `5` | `0` | strong India source, but current fresh roles rejected by 0-4/profile gate |
+| `Yassir` | `137` | `0` | `4` | `0` | many fresh roles, no India-verified pass |
+| `Endpoint Clinical` | `18` | `14` | `3` | `0` | India/fresh supply, no 0-4/profile pass today |
+| `AHEAD` | `127` | `52` | `23` | `0` | large India/fresh source, but current roles rejected by 0-4/profile gate |
+| `Symmetry AI` | `2` | `0` | `0` | `0` | no India pass today |
+| `Joist AI` | `0` | `0` | `0` | `0` | official board returned empty today |
+| `Cyberhaven` | `11` | `4` | `1` | `0` | India source, no fresh 0-4/profile pass today |
+| `Granica` | `9` | `1` | `3` | `0` | fresh rows exist, no 0-4/profile pass today |
+
+Brutal read:
+
+- The radar expansion is real:
+  - approved fetchable measured sources: `100 -> 113`
+  - full report cap now supports `120`
+  - fetch failures stayed `0`
+  - direct remote target jobs stayed `10`
+  - preview stayed `15/15` remote
+  - delivery stayed `5/5` direct remote
+- This batch improved monitoring and senior/mid durability more than junior visible count.
+- The 0-4 bottleneck is still not code. It is fresh junior/open-level Remote India official-source availability.
+- Public role-family splitting should still wait:
+  - Software Engineer and Full Stack previews remain heavily overlapping.
+  - Keep broad Software Engineer-family public lane until exact Backend/Frontend/Full Stack unique supply is strong.
+
+Next target:
+
+1. Find `7` more proof-backed official sources to move measured approved fetchable `113 -> 120`.
+2. Bias harder toward junior/open-level source proof:
+   - `Associate Full-Stack Engineer`
+   - `Software Engineer I`
+   - `Software Engineer II` with `2-4` proof
+   - `Backend Engineer` with `1+` or `2+`
+   - `Frontend Engineer` with `1+` or `2+`
+   - `Intern` / `Graduate` / `Trainee`
+3. Avoid adding more senior-heavy sources unless they are valuable for the senior lane.
+4. Keep replacing static first-seen sources with official ATS pages that expose real posted dates.
+
+Validation:
+
+- `node --check frontend/lib/sources/productCompanyRadar.js` passed.
+- `node --check test/productCompanyRadar.test.js` passed.
+- `node --check scripts/build-daily-quality-gate-report.js` passed.
+- `node --check scripts/run-daily-supply-pipeline.js` passed.
+- `node --check scripts/run-remote-first-daily-process.js` passed.
+- `node --test test/productCompanyRadar.test.js` passed.
+- `node --test test/productCompanyRadar.test.js test/jobSources.test.js test/agentSourceWiring.test.js` passed.
+- `git diff --check` passed.
+
+## 2026-08-13 - Junior Remote Official Source Sprint 113 -> 120
+
+Goal:
+
+Move the approved fetchable ProductCompanyRadar count from `113` to `120`, but only with junior/open-level Remote India proof. No random companies. No senior-heavy additions for the junior lane. Every source in this sprint needed at least one of:
+
+- official Remote India / India Remote software-family role proof
+- official open-level / junior / intern / 2-4 years proof
+- official ATS/company careers page that the existing fetcher can read
+
+Promoted sources:
+
+1. `Vitraga`
+   - Source type: official static company careers page
+   - Careers: `https://www.vitraga.com/careers`
+   - Proof role: `Software Engineer Intern (Next.js, Supabase & AI)`
+   - Location proof: `India (Remote)`
+   - Decision: added as `keep_watch`
+2. `Xendworks`
+   - Source type: official Jobspage/company careers page
+   - Careers: `https://xendworks.jobspage.co/`
+   - Proof role: `Software Engineer Intern`
+   - Location proof: `Chennai, India / Remote friendly`
+   - Decision: added as `keep_watch`
+3. `Coinbase`
+   - Source type: Greenhouse
+   - Proof roles found on official board:
+     - `Machine Learning Engineer`
+     - `Software Engineer, EAA Integrations`
+   - Location proof: Remote India / India remote rows on official board
+   - Experience proof: `2+` / `3+` years style open-level proof
+   - Decision: promoted to `keep_watch`
+4. `BJAK`
+   - Source type: Ashby
+   - Proof roles found on official board:
+     - `Full Stack Software Engineer - AI Finance Agent | India, Remote`
+     - India remote backend/AI engineering board rows
+   - Decision: promoted to `keep_watch`
+5. `Swimlane`
+   - Source type: Rippling
+   - Proof roles found on official board:
+     - `Platform/ Devops/ CICD Engineer`
+     - `Professional Services Engineer`
+   - Location proof: `Remote (India)`
+   - Decision: promoted to `keep_watch`
+6. `Bugcrowd`
+   - Source type: Greenhouse
+   - Proof role: `Software Engineer II`
+   - Location proof: `Remote - India`
+   - Experience proof: `3+` years
+   - Decision: promoted to `keep_watch`
+7. `CertifyOS`
+   - Source type: Ashby
+   - Proof role: `AI Intern`
+   - Location proof: `Pune, India, Remote`
+   - Decision: promoted to `keep_watch`
+
+Rejected or held:
+
+- `Sardine`: official India remote backend role exists, but it requires `7+` years, so it is senior-lane only and was not promoted for this junior/open sprint.
+- `GoTo`: historical Remote India associate/software role snippets exist, but current official fetch returned no usable Remote India junior/open hit.
+- `Ciena`: historical remote developer snippets exist, but current official fetch returned no Remote India junior/open hit.
+- `Trellix`: official fetch worked, but no current Remote India junior/open SWE hit.
+- `Infios`: adapter returned `0` current jobs.
+- `Emplay`: role looked promising in search, but official page evidence did not pass the exact repo guard.
+- `Veeva`: search produced false-positive broad board results, not clean Remote India junior/open proof.
+- `SupplyHouse.com`: not targeted SWE 0-4 enough for this sprint.
+
+Measured result after promotion:
+
+- Command: `npm.cmd run quality:daily`
+- Companies scanned: `120`
+- Fetch errors/timeouts: `0`
+- Direct jobs scanned: `3353`
+- Radar candidate jobs: `1697`
+- India passed: `1311`
+- Freshness passed: `1012`
+- India + freshness passed: `319`
+- 0-4 profile passed: `41`
+- Rejected senior/noisy: `274`
+- Low score rejected: `4`
+- Final visible preview jobs: `15`
+- New arrivals in preview: `0`
+- Still-fresh 7-day preview jobs: `15`
+- Preview work modes:
+  - remote: `15`
+  - hybrid: `0`
+  - onsite: `0`
+- Primary fresh visible jobs: `12`
+- Older/source visible jobs: `3`
+- Apply Today lane: `5`
+- Strong Match lane: `7`
+- Verified Source lane: `3`
+- Daily sendable jobs: `5`
+- Direct ATS target jobs: `12`
+- Direct ATS work modes:
+  - remote: `12`
+  - hybrid: `0`
+  - onsite: `0`
+- Direct delivery jobs: `5`
+- Verified source jobs used for delivery floor: `0`
+- Delivery work modes:
+  - remote: `5`
+  - hybrid: `0`
+  - onsite: `0`
+
+Behavior of the 7 promoted sources in the first full 120-company run:
+
+| Source | Direct | India | Fresh | Profile | Read |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `Vitraga` | `1` | `1` | `1` | `1` | visible junior remote supply |
+| `Xendworks` | `1` | `1` | `1` | `1` | visible junior remote supply |
+| `Coinbase` | `6` | `6` | `0` | `0` | official India remote source, but not fresh today |
+| `BJAK` | `178` | `4` | `67` | `0` | official India/remote board, but no 0-4 profile pass today |
+| `Swimlane` | `7` | `5` | `1` | `0` | official Remote India source, but current role rejected by 0-4/profile today |
+| `Bugcrowd` | `1` | `1` | `0` | `0` | official Remote India source, but not fresh today |
+| `CertifyOS` | `8` | `5` | `2` | `0` | official India remote source, but current fresh roles rejected today |
+
+Final visible jobs now include new direct official remote rows from:
+
+- `Vitraga`
+- `Xendworks`
+
+Brutal read:
+
+- The 120 target is now reached without adding random companies.
+- Fetch health stayed clean: `0` errors/timeouts.
+- The immediate visible direct remote count improved from `10` to `12`.
+- Telegram remains viable for the current launch floor: `5/5` sendable jobs are direct remote.
+- Five of the seven promoted sources are monitor sources, not immediate visible junior supply. That is acceptable because they have official Remote India/open-level proof and did not weaken gates.
+- The next constraint is not ranking. It is finding more fresh junior/open-level Remote India official roles with real posted dates.
+
+Next target:
+
+1. Keep `120` approved fetchable sources stable for multiple daily runs.
+2. Move direct remote ATS target jobs from `12 -> 15`.
+3. Continue proof-first Wellfound/Cutshort/manual backtrace:
+   - good platform role
+   - official company careers/ATS proof
+   - existing gate pass
+   - promote only if clean
+4. Replace static `firstSeen` official sources with real ATS pages whenever possible, because real posted dates are stronger than first-seen dates.
+5. Do not split public Backend/Frontend/Full Stack lanes until unique exact-lane supply is strong enough across repeated runs.
+
+Validation:
+
+- `node --check frontend/lib/sources/productCompanyRadar.js` passed.
+- `node --check test/productCompanyRadar.test.js` passed.
+- `node --test test/productCompanyRadar.test.js` passed.
+- `npm.cmd run quality:daily` completed successfully.
+
+## 2026-08-13 - Preview Uncapped Work-Mode Sections
+
+User direction:
+
+- Preview page should not cap visible jobs at 15 anymore.
+- If a job passes the strict freshness, India eligibility, role/profile, experience, source, and score gates, it should be visible in preview.
+- Keep remote-first ordering, but show hybrid and onsite too instead of hiding them behind the old cap.
+- Add a preview location/work-mode dropdown:
+  - `All India modes`
+  - `Remote India`
+  - `Hybrid India`
+  - `Onsite India`
+- Do not change Telegram delivery. Telegram remains the tight daily shortlist, not a job-board dump.
+
+Code changes:
+
+1. `frontend/pages/api/preview-jobs.js`
+   - Removed the hard `PREVIEW_TOTAL_JOB_LIMIT` display slice.
+   - Preview now returns all strict queue-approved fresh jobs.
+   - Older 8-14 day valid jobs are also no longer display-capped in the preview response.
+   - Added explicit preview work-mode filtering from `location`.
+   - Guarded the old default `India / Remote` so it still means all India modes, not remote-only.
+   - Kept `PREVIEW_BACKGROUND_FILL_TARGET = 15` only as a background top-up trigger.
+   - Kept company flood control with `PREVIEW_MAX_PER_COMPANY`, default `3`.
+
+2. `frontend/pages/index.js`
+   - Replaced locked `India / Remote` preview location text with a dropdown.
+   - Renders fresh preview matches as separate sections:
+     - `Remote India`
+     - `Hybrid India`
+     - `Onsite India`
+     - `Other India-Eligible`
+   - Remote section renders first, then hybrid, then onsite.
+   - Updated landing copy from `preview up to 15` to all gated preview matches.
+
+3. `scripts/build-daily-quality-gate-report.js`
+   - Aligned daily quality preview reporting with uncapped preview behavior.
+   - Default `DAILY_QUALITY_PREVIEW_TOTAL_JOB_LIMIT` is now `0`, meaning unlimited.
+   - Added `DAILY_QUALITY_PREVIEW_MAX_PER_COMPANY`, default `3`.
+   - The report can still be capped manually by setting `DAILY_QUALITY_PREVIEW_TOTAL_JOB_LIMIT` above `0`.
+
+4. `test/dailyQualityGateReport.test.js`
+   - Updated regression coverage so post-profile audit expects no hidden jobs when preview is uncapped.
+
+Product boundary:
+
+- Preview can behave like transparent inspection: show every job that passed the gates.
+- Telegram delivery should stay curated: top strong matches only.
+- This avoids the user thinking supply is tiny when strict good jobs exist in hybrid/onsite tiers after remote fills the old preview cap.
+
+Validation:
+
+- `node --check frontend/pages/api/preview-jobs.js` passed.
+- `node --check frontend/pages/index.js` passed.
+- `node --check scripts/build-daily-quality-gate-report.js` passed.
+- `node --check test/dailyQualityGateReport.test.js` passed.
+- `node --test test/dailyQualityGateReport.test.js` passed.
+- `git -c safe.directory="D:/job hunting agent" diff --check` passed.
+
+## 2026-08-13 - Rotating Source Health + Live Supply Measurement
+
+Goal:
+
+Make the supply-chain diagnostics fast and truthful without changing delivery gates. The product should stay a curated agent shortlist, not a crowded job board.
+
+Problem found:
+
+- `npm.cmd run source:health` originally used the full ProductCompanyRadar fetch path.
+- With real network access this could run too long and leave Node work alive after the shell timeout.
+- That made source-health noisy and slow, even though the actual product/daily quality pipeline was working.
+
+Code change:
+
+1. `frontend/lib/jobSources.js`
+   - Added a separate `healthFetcher` path for `ProductCompanyRadar`.
+   - Source health now samples a bounded radar slice instead of scanning the full approved radar.
+   - Defaults:
+     - `SOURCE_HEALTH_RADAR_COMPANY_LIMIT=30`
+     - `SOURCE_HEALTH_RADAR_CONCURRENCY=2`
+     - `SOURCE_HEALTH_RADAR_COMPANY_TIMEOUT_MS=15000`
+     - `SOURCE_HEALTH_RADAR_TIMEOUT_MS=120000`
+   - Added rotating radar offset:
+     - default offset rotates daily across the 120 approved companies.
+     - manual override still possible with `SOURCE_HEALTH_RADAR_COMPANY_OFFSET`.
+   - Important: normal preview, Telegram, cache warm, and full `quality:daily` ProductCompanyRadar fetch behavior are unchanged.
+
+2. `scripts/build-source-health-report.js`
+   - Added source-health config to the report header so future agents can see which radar slice was sampled.
+
+Live source-health validation after the change:
+
+- Command: `npm.cmd run source:health`
+- ProductCompanyRadar sample:
+  - offset: `60`
+  - limit: `30`
+  - jobs returned: `544`
+  - active companies: `28/30`
+- Overall source health:
+  - sources configured: `7`
+  - sources with jobs: `5`
+  - sources with zero jobs: `2`
+  - raw jobs: `803`
+  - unique jobs: `680`
+  - India + freshness passed: `231`
+  - 0-4/profile passed: `70`
+  - work modes:
+    - remote: `9`
+    - hybrid: `5`
+    - onsite: `56`
+
+Source-health read:
+
+- `ProductCompanyRadar` is healthy but this sampled slice is onsite-heavy:
+  - profile passed: `8`
+  - remote: `0`
+  - hybrid: `1`
+  - onsite: `7`
+- `WellfoundVerifiedResearch` is carrying remote startup supply:
+  - profile passed: `8`
+  - remote: `8`
+- `TheMuseIndia` is enabled but produced no 0-4/profile pass.
+- `AdzunaIndia` produced many profile-passed jobs but mostly onsite, not remote.
+- `CutshortVerifiedIndia` still has ingestion/quality issues:
+  - current diagnostic rejected one row because company name parsing was bad.
+
+Full daily quality measurement after uncapped preview:
+
+- Command: `npm.cmd run quality:daily`
+- Companies scanned: `120`
+- Fetch errors/timeouts: `0`
+- Direct jobs scanned: `3355`
+- India + freshness passed: `329`
+- 0-4 profile passed: `44`
+- Final visible preview jobs: `25`
+- Preview work modes:
+  - remote: `19`
+  - hybrid: `0`
+  - onsite: `6`
+- Direct ATS target jobs: `19`
+- Direct ATS work modes:
+  - remote: `13`
+  - hybrid: `0`
+  - onsite: `6`
+- Daily sendable jobs: `5`
+- Delivery work modes:
+  - remote: `5`
+  - hybrid: `0`
+  - onsite: `0`
+- Verified source jobs used for delivery floor: `0`
+
+Brutal product read:
+
+- Current foundation is healthy enough for the promise:
+  - daily Telegram shortlist can send 5 strong remote direct ATS jobs.
+  - preview can show 25 strict matches without filler.
+- The remaining weakness is not ranking or UI.
+- The weakness is source mix:
+  - direct radar has good jobs, but many approved companies are onsite-heavy or senior-heavy.
+  - verified startup platforms produce remote junior roles, but many are platform-native and do not expose a direct ATS.
+
+Wellfound backtrace run:
+
+- Command: `WELLFOUND_BATCH_BACKTRACE_LIMIT=20 npm.cmd run wellfound:batch-backtrace`
+- Role leads inspected: `11`
+- Direct ATS resolved: `0`
+- Gold direct producers found: `0`
+- Official backtrace queue: `11`
+- Decision:
+  - Keep these as transparent `Verified Startup Source` rows unless official careers/ATS proof appears.
+  - Do not promote board-only roles into `ProductCompanyRadar`.
+
+Current next move:
+
+1. Keep delivery strict and remote-first.
+2. Continue role-first discovery:
+   - Wellfound/Cutshort/YC/search/manual role lead
+   - official company/careers/ATS
+   - existing gates
+   - promote only if official source passes.
+3. Fix `CutshortVerifiedIndia` ingestion/company parsing next, because it is one of the few sources that can provide India remote startup roles.
+4. Add or promote only companies that prove current Remote India/global-India SWE-family jobs.
+5. Do not chase 500 random companies. Next healthy target:
+   - approved fetchable companies: `120 -> 150`
+   - direct remote ATS target jobs: `13 -> 15`
+   - daily sendable remote direct jobs: keep `5+` stable over multiple runs.
+
+Validation:
+
+- `node --check frontend/lib/jobSources.js` passed.
+- `node --check scripts/build-source-health-report.js` passed.
+- `npm.cmd run source:health` completed with real network access.
+- `npm.cmd run quality:daily` completed with real network access.
+- `npm.cmd run wellfound:startup-radar` completed.
+- `WELLFOUND_BATCH_BACKTRACE_LIMIT=20 npm.cmd run wellfound:batch-backtrace` completed.
+- `git -c safe.directory="D:/job hunting agent" diff --check` passed.
+
+## 2026-08-13 - Post-Profile Audit + Direct Candidate Pool Fix
+
+Goal:
+
+Understand the `41` jobs that passed the 0-4 profile gate and explain why only `15` show in preview. Then push direct remote supply only where the evidence is clean. No gate relaxation. No noisy job-board behavior.
+
+Code/report changes:
+
+1. Added `postProfileAudit` to `scripts/build-daily-quality-gate-report.js`.
+   - It now reports:
+     - 0-4 profile-passed jobs
+     - selected preview jobs
+     - profile-passed but not selected jobs
+     - work-mode mix
+     - source-tier mix
+     - direct remote profile-passed count
+     - per-job hidden reason
+2. Added a Markdown `Post-Profile Audit` section to `reports/daily-quality-gate-latest.md`.
+3. Added a narrow early-career signal for `internship`.
+   - Reason: `Software Engineer (Go - Internship)` is real junior/open proof, but the previous detector only caught patterns like `Software Engineer Intern`.
+   - This is narrow and does not relax senior/noisy gates.
+4. Increased the internal direct candidate pool before final preview sorting:
+   - `scripts/build-daily-quality-gate-report.js`: `goodBackupLimit 15 -> 30`
+   - `frontend/pages/api/preview-jobs.js`: `PREVIEW_GOOD_BACKUP_LIMIT 15 -> 30`
+   - Public preview cap stays `15`.
+   - Per-company cap stays `1`.
+   - This lets more direct ATS jobs compete before verified-source top-up, without showing more jobs or becoming a job board.
+
+Measured result after the changes:
+
+- Command: `npm.cmd run quality:daily`
+- Companies scanned: `120`
+- Fetch errors/timeouts: `0`
+- 0-4 profile passed: `41`
+- Final visible preview jobs: `15`
+- Direct ATS target jobs: `12`
+- Direct ATS work modes:
+  - remote: `12`
+  - hybrid: `0`
+  - onsite: `0`
+- Daily sendable jobs: `5`
+- Direct delivery jobs: `5`
+- Verified source jobs used for delivery floor: `0`
+
+Post-profile audit result:
+
+- 0-4 profile-passed jobs: `41`
+- Selected for preview: `15`
+- Not selected after profile pass: `26`
+- Profile-passed work modes:
+  - remote: `23`
+  - hybrid: `4`
+  - onsite: `14`
+- Direct remote profile-passed: `16`
+- Verified startup remote profile-passed: `7`
+
+Why direct remote target is still `12`, not `15`:
+
+The hidden direct remote jobs are not all clean fresh upgrades:
+
+1. `Nugen Intelligence - Software Engineer (Fullstack)`
+   - Direct remote, score `100`
+   - Hidden because it is open-level without enough junior-specific proof.
+   - Decision: keep hidden for 0-4 quality.
+2. `ByteSimplified - Frontend Developer (1+ YoE)`
+   - Direct remote, score `100`
+   - Hidden by `maxPerCompany: 1` because another ByteSimplified role is already selected.
+   - Decision: keep hidden to avoid same-company crowding.
+3. `Matrice AI - Software Engineer (Go - Internship)`
+   - Direct remote, score `100`
+   - Now correctly recognized as internship proof.
+   - Still not in the fresh direct target because it is aging out of the primary fresh lane.
+   - Decision: keep as older/backup, not fresh 7-day direct target.
+4. `Matrice AI - Software Engineer (Go - All Levels)`
+   - Direct remote, score `96`
+   - Hidden because open-level/all-levels is weaker for 0-4 than explicit intern/junior/1-3 proof.
+   - Decision: keep hidden for 0-4 quality.
+
+Brutal read:
+
+- The `41` pool is not fake. It is a real eligible pool.
+- The final `15` are the stronger public shortlist.
+- The product is not losing many obvious good direct remote jobs due to a simple ranking bug.
+- Today the clean fresh direct remote count is honestly `12`.
+- To move `12 -> 15`, we need new fresh official Remote India junior/open sources, not looser filters.
+
+Next source move:
+
+1. Continue role-first backtrace from Wellfound/Cutshort/YC/search.
+2. Only promote if official company/ATS proof shows:
+   - Remote India / India Remote / global remote with India allowed
+   - software/backend/frontend/full-stack/AI engineering role
+   - intern/junior/associate/SDE I/1-3/2-4/open-level without senior evidence
+   - fresh enough for the 7-day lane
+3. Avoid adding sources like:
+   - senior-only Remote India boards
+   - stale official pages
+   - unpaid/low-quality internship mills
+   - platform-only rows unless they remain transparent verified startup sources
+
+Validation:
+
+- `node --check scripts/build-daily-quality-gate-report.js` passed.
+- `node --check frontend/lib/jobEngine.js` passed.
+- `node --check frontend/pages/api/preview-jobs.js` passed.
+- `node --check test/dailyQualityGateReport.test.js` passed.
+- `node --check test/jobEngine.test.js` passed.
+- `node --test test/dailyQualityGateReport.test.js` passed.
+- `node --test test/jobEngine.test.js test/dailyQualityGateReport.test.js` passed.
+- `npm.cmd run quality:daily` completed successfully.
+
+## 2026-08-13 - Wellfound Startup Radar Daily Wiring
+
+Goal:
+
+Increase supply-chain pressure without turning NextOffer into another job board. Use founder-pasted Wellfound Discover/startup lists as a report-only radar seed queue, then backtrace only promising companies to official careers/ATS proof before any ProductCompanyRadar promotion.
+
+What was checked first:
+
+1. Current ProductCompanyRadar registry shape:
+   - Total companies: `205`
+   - Approved/fetchable `keep_watch`: `120`
+   - Not approved: `85`
+   - Waiting statuses:
+     - `candidate`: `44`
+     - `watch`: `40`
+     - `remove_mvp`: `1`
+2. Supported-ATS unapproved audit:
+   - Candidates checked: `69`
+   - Clean promotion candidates: `0`
+   - Decision mix:
+     - `watch_remote_india_history`: `10`
+     - `needs_board_reverification`: `28`
+     - `reject_no_remote_india_supply`: `22`
+     - `watch_empty_public_board`: `6`
+     - `needs_official_careers_proof`: `3`
+3. Unknown ATS discovery:
+   - Unknown company pages checked: `14`
+   - Supported public ATS found: `0`
+   - Example: CleverTap showed Darwinbox, which is not a clean current supported radar source.
+
+Manual official-source spot checks:
+
+1. `Wisdom AI`
+   - Official Ashby source fetched `18` jobs.
+   - India SWE roles existed, but they were old Bengaluru onsite roles.
+   - Fresh Remote India 0-4/direct promotion: `no`.
+2. `FurtherAI`
+   - Official Ashby source fetched `12` jobs.
+   - Remote India software role existed, but it was stale and senior.
+   - Fresh Remote India 0-4/direct promotion: `no`.
+3. `Infios`
+   - Guessed Workday source returned `0` jobs.
+   - Needs exact Workday/source repair before it can be trusted.
+4. `Acquia` / `PushOwl`
+   - Guessed official ATS sources returned `0`.
+   - Search snippets alone are not enough for promotion.
+5. `Aparsoft`
+   - Official careers page looked promising from search, but current `official_jsonld` fetch returned `0`.
+   - Do not promote unless parser/source proof is repaired and a fresh job is fetched.
+
+Code change:
+
+1. Updated `scripts/run-remote-first-daily-process.js`.
+2. Added a new non-required daily stage:
+   - `wellfound_startup_radar`
+   - Runs `scripts/build-wellfound-startup-radar-report.js`
+3. Added `wellfoundStartupRadar` to the daily process summary.
+4. Added a `Wellfound Startup Radar` section to `reports/remote-first-daily-process-latest.md`.
+5. No delivery, ranking, preview, Telegram, or gate logic was changed.
+
+Measured startup radar result:
+
+- Command: `npm.cmd run wellfound:startup-radar`
+- Parsed startup companies: `54`
+- Backtrace now: `21`
+- Check next: `15`
+- Check later: `0`
+- Low priority: `18`
+- Report: `reports/wellfound-startup-radar-latest.md`
+
+Top backtrace-now queue from the current Wellfound Discover seed:
+
+- `AE Studio`
+- `MailerLite`
+- `YipitData`
+- `AgentPress`
+- `Alpaca`
+- `Boost My School`
+- `BVNK`
+- `Contra`
+- `Countly`
+- `Develocity`
+- `Figment`
+- `Finite State`
+- `FlexPoint`
+- `Hospitable.com`
+- `Kard`
+- `LearnLux`
+- `Podium`
+- `Prismatic`
+- `Saeloun`
+- `TengriSys`
+- `XeroDefect`
+
+Brutal read:
+
+- The 85 unapproved companies are not a hidden goldmine by themselves.
+- Most do not currently prove fresh Remote India junior/open SWE roles.
+- The useful supply path is now:
+  - Wellfound/Cutshort/YC/search/manual lead
+  - official website/careers/ATS detection
+  - fetch official jobs
+  - pass India/freshness/profile gates
+  - promote to `keep_watch`
+  - daily scanner includes it
+- Adding company names without `keep_watch` plus daily scan inclusion does not increase user-visible jobs.
+
+Next move:
+
+1. Work the `21` Wellfound StartupRadar `BACKTRACE_NOW` rows in batches.
+2. For each company, find official careers/ATS.
+3. Promote only if current Remote India/global-India SWE-family 0-4/open proof exists.
+4. Keep verified startup platform rows transparent when official ATS does not exist.
+5. Do not relax gates and do not show raw startup-discovery rows to users.
+
+Validation:
+
+- `node --check scripts/run-remote-first-daily-process.js` passed.
+- `node --check scripts/build-wellfound-startup-radar-report.js` passed.
+- `npm.cmd run wellfound:startup-radar` completed successfully.
+- `git -c safe.directory="D:/job hunting agent" diff --check` passed.
+
+Operational note:
+
+- In this sandbox, Git needs `-c safe.directory="D:/job hunting agent"` because the repo is owned by the Windows user and commands run as `CodexSandboxOffline`.
+
+## 2026-08-13 - Greenhouse Hosted Board Fallback Repair
+
+Goal:
+
+Repair a real official-source blind spot without changing delivery quality. Some Greenhouse companies now expose public jobs through `job-boards.greenhouse.io/{board}` pages with a Remix JSON payload, while the older `boards-api.greenhouse.io/v1/boards/{board}/jobs` path can return empty or miss the public hosted listing. This can make a legitimate official company board look like `0` jobs.
+
+Code change:
+
+1. Updated `frontend/lib/sources/productCompanyRadar.js`.
+2. Added a narrow Greenhouse hosted-board fallback:
+   - Fetches `https://job-boards.greenhouse.io/{atsSlug}` only when the old Greenhouse API path returns empty/unavailable.
+   - Parses `window.__remixContext`.
+   - Extracts public job rows with:
+     - `id`
+     - `title`
+     - `location`
+     - `absolute_url`
+     - `published_at`
+     - `department`
+   - Maps `published_at` to existing `first_published` so freshness stays based on real posted date, not update date.
+   - Reuses existing `greenhouseDetailPriority`, `isRadarCandidate`, India, freshness, role, and experience gates.
+3. Updated `normalizeGreenhouseJob` so it also accepts hosted-board string locations and hosted-board `url` fields.
+4. Exported `parseGreenhouseHostedBoardJobs` for regression coverage.
+5. Added a test in `test/productCompanyRadar.test.js` proving hosted Greenhouse Remix payloads preserve published dates.
+
+Manual source checks from this repair:
+
+1. `Alpaca`
+   - Official hosted Greenhouse page exists and exposes current jobs.
+   - The new parser can read the hosted-board payload.
+   - It did not produce a fresh 0-4 Remote India SWE promotion in today's gate.
+   - Decision: do not promote for the junior lane.
+2. `Countly`
+   - Search/Wellfound shows remote jobs, but not India Remote junior/open SWE proof.
+   - Decision: keep as discovery/watch, not live promotion.
+3. `Troopr.ai` and `Wysa`
+   - Already present in the direct/verified supply path and showing strong remote 0-4 jobs today.
+
+Measured result after the repair:
+
+- Command: `npm.cmd run quality:daily`
+- Companies scanned: `120`
+- Fetch errors/timeouts: `0`
+- Direct jobs scanned: `3355`
+- India + freshness passed: `322`
+- 0-4 profile passed: `42`
+- Final visible preview jobs: `15`
+- Preview work modes:
+  - remote: `15`
+  - hybrid: `0`
+  - onsite: `0`
+- Direct ATS target jobs: `12`
+- Direct ATS work modes:
+  - remote: `12`
+  - hybrid: `0`
+  - onsite: `0`
+- Daily sendable jobs: `5`
+- Direct delivery jobs: `5`
+- Verified source jobs used for delivery floor: `0`
+
+Current direct ATS target jobs:
+
+1. `CodeVector - Junior Full-Stack Engineer`
+2. `Football Paradise - Associate Software Engineer - Intern-to-Hire`
+3. `Nugen Intelligence - Software Engineer (Intern)`
+4. `Veloria Tech - Junior Full-Stack Engineer`
+5. `Vitraga - Software Engineer Intern (Next.js, Supabase & AI)`
+6. `Xendworks - Software Engineer Intern`
+7. `ByteSimplified - Software Engineer - Backend (1+ YoE)`
+8. `StackBinary - Software Engineer Intern`
+9. `StepSecurity - Software Engineer`
+10. `Veloxio Technologies - Software Engineer Intern`
+11. `Troopr.ai - MERN Stack Software Product Developer (Remote)`
+12. `Wysa - Associate Full Stack Engineer`
+
+Brutal read:
+
+- This was a real source-fetch repair, not random source adding.
+- It did not immediately increase visible jobs, but it prevents official Greenhouse hosted boards from being invisible.
+- The live 0-4 remote lane is healthy today:
+  - `15` preview jobs
+  - `12` direct ATS remote jobs
+  - `5` daily sendable jobs
+  - `0` fetch errors
+- The next count increase still needs fresh official Remote India junior/open role proof from new companies, not gate relaxation.
+
+Next move:
+
+1. Continue Wellfound/Cutshort/YC role-first discovery.
+2. For Greenhouse leads, test both:
+   - `boards-api.greenhouse.io/v1/boards/{slug}/jobs`
+   - `job-boards.greenhouse.io/{slug}`
+3. Promote only if the official source produces a current Remote India/global-India SWE-family job that passes the existing 0-4 or senior lane gate.
+4. Keep platform-only roles transparent as `Verified Startup Source` when official ATS does not exist.
+
+Validation:
+
+- `node --check frontend/lib/sources/productCompanyRadar.js` passed.
+- `node --check test/productCompanyRadar.test.js` passed.
+- `node --test test/productCompanyRadar.test.js` passed.
+- `npm.cmd run quality:daily` completed successfully.

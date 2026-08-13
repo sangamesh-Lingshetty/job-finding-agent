@@ -1,6 +1,6 @@
 # Role-First Junior Gold Pipeline
 
-Generated: 2026-08-12T18:02:12.343Z
+Generated: 2026-08-13T11:33:55.009Z
 
 ## Rule
 
@@ -46,7 +46,7 @@ _No new role-first gold producers in this run._
 - Kyron Data Tech: Software Engineering Intern – MCP Server Development | 2026-08-08 | action=find_official_careers_url_or_supported_ats
 - WellMindAi: Android Developer Intern (Kotlin / React Native – Scratch Build) | 2026-08-08 | action=find_official_careers_url_or_supported_ats
 - Sygnius Digital: Junior Software Developer | 2026-08-07 | action=find_official_careers_url_or_supported_ats
-- Vitraga: Software Engineer Intern (Next.js, Supabase & AI) | 2026-08-06 | action=find_official_careers_url_or_supported_ats
+- Vitraga: Software Engineer Intern (Next.js, Supabase & AI) | 2026-08-06 | action=repair_or_recheck_existing_radar_company
 - Veloxio Technologies: Python Developer Intern (Web Scraping & Data Engineering) | 2026-08-05 | action=repair_or_recheck_existing_radar_company
 - YummyPerks: Software Development Engineer (SDE-1) Intern | 2026-08-05 | action=find_official_careers_url_or_supported_ats
 - Decentro: SDE Intern | 2026-08-10 | action=find_official_careers_url_or_supported_ats

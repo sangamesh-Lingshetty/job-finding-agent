@@ -31,6 +31,12 @@ const TARGET_USER = {
   location: process.env.SOURCE_HEALTH_LOCATION || "India / Remote",
   experience_level: process.env.SOURCE_HEALTH_EXPERIENCE || "0-4 years",
 };
+const SOURCE_HEALTH_CONFIG = {
+  radarCompanyLimit: Number(process.env.SOURCE_HEALTH_RADAR_COMPANY_LIMIT || 30),
+  radarCompanyOffset: process.env.SOURCE_HEALTH_RADAR_COMPANY_OFFSET || "rotating",
+  radarConcurrency: Number(process.env.SOURCE_HEALTH_RADAR_CONCURRENCY || 2),
+  radarCompanyTimeoutMs: Number(process.env.SOURCE_HEALTH_RADAR_COMPANY_TIMEOUT_MS || 15000),
+};
 
 function countBy(items = [], mapper) {
   const counts = {};
@@ -172,6 +178,7 @@ function buildMarkdown(report) {
     "",
     `Generated: ${report.generatedAt}`,
     `Target: ${report.targetUser.job_role}, ${report.targetUser.experience_level}, ${report.targetUser.location}`,
+    `Radar health sample: offset=${report.config.radarCompanyOffset}, limit=${report.config.radarCompanyLimit}, concurrency=${report.config.radarConcurrency}, company timeout=${report.config.radarCompanyTimeoutMs}ms`,
     "",
     "## Rule",
     "",
@@ -298,6 +305,7 @@ async function main() {
     generatedAt: new Date().toISOString(),
     durationMs: Date.now() - startedAt.getTime(),
     targetUser: TARGET_USER,
+    config: SOURCE_HEALTH_CONFIG,
     summary,
     sources,
   };

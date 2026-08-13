@@ -121,6 +121,40 @@ test("decision queue reports stale, wrong-role, and location rejects without fil
   assert.equal(queue.breakdown.location, 1);
 });
 
+test("decision queue accepts software engineer titles with internship in parentheses", () => {
+  const now = new Date().toISOString();
+  const queue = engine.buildUserDecisionQueue(
+    [
+      {
+        id: "matrice-go-internship",
+        title: "Software Engineer (Go - Internship)",
+        company: "Matrice AI",
+        location: "India (Remote)",
+        description: "Official remote India software engineering internship building Go product systems.",
+        source: "ProductCompanyRadar",
+        url: "https://matrice.ai/careers#software-engineer-go-internship",
+        posted: now,
+        first_seen: now,
+        last_seen: now,
+      },
+    ],
+    {
+      id: "software-junior",
+      job_role: "Software Engineer",
+      keywords: "software engineer, backend, go",
+      location: "India / Remote",
+      experience_level: "0-4 years",
+    },
+    {
+      applyTodayLimit: 5,
+      goodBackupLimit: 5,
+      freshnessWindow: "preview",
+    },
+  );
+
+  assert.equal(queue.goodBackup.length + queue.applyToday.length, 1);
+});
+
 test("rejects Dublin jobs for India remote users before scoring", () => {
   const job = {
     id: "stripe-dublin",

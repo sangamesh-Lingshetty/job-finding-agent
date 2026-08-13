@@ -44,9 +44,13 @@ function buildStages() {
     stage("quality_daily_first", ["scripts/build-daily-quality-gate-report.js"], {
       timeoutMs: numberEnv("REMOTE_DAILY_QUALITY_TIMEOUT_MS", 10 * 60 * 1000),
       env: {
-        DAILY_QUALITY_COMPANY_LIMIT: process.env.DAILY_QUALITY_COMPANY_LIMIT || "100",
-        DAILY_QUALITY_CONCURRENCY: process.env.DAILY_QUALITY_CONCURRENCY || "2",
+        DAILY_QUALITY_COMPANY_LIMIT: process.env.DAILY_QUALITY_COMPANY_LIMIT || "120",
+        DAILY_QUALITY_CONCURRENCY: process.env.DAILY_QUALITY_CONCURRENCY || "3",
       },
+    }),
+    stage("wellfound_startup_radar", ["scripts/build-wellfound-startup-radar-report.js"], {
+      timeoutMs: numberEnv("REMOTE_DAILY_WELLFOUND_RADAR_TIMEOUT_MS", 60 * 1000),
+      required: false,
     }),
     stage("wellfound_export_ingest", ["scripts/ingest-wellfound-remote-export.js"], {
       timeoutMs: numberEnv("REMOTE_DAILY_WELLFOUND_INGEST_TIMEOUT_MS", 60 * 1000),
@@ -241,9 +245,21 @@ function getWellfoundIngestSummary() {
   };
 }
 
+function getWellfoundStartupRadarSummary() {
+  const report = readJson(path.join(REPORTS_DIR, "wellfound-startup-radar-latest.json"));
+  return {
+    parsedCompanies: report.summary?.parsedCompanies || 0,
+    backtraceNow: report.summary?.backtraceNow || 0,
+    checkNext: report.summary?.checkNext || 0,
+    checkLater: report.summary?.checkLater || 0,
+    lowPriority: report.summary?.lowPriority || 0,
+  };
+}
+
 function buildSummary() {
   return {
     dailyQuality: getDailyQualitySummary(),
+    wellfoundStartupRadar: getWellfoundStartupRadarSummary(),
     wellfoundIngest: getWellfoundIngestSummary(),
     resolver: getResolverSummary(),
     candidateScout: getCandidateScoutSummary(),
@@ -253,6 +269,7 @@ function buildSummary() {
 
 function buildMarkdown(report) {
   const q = report.summary.dailyQuality;
+  const startupRadar = report.summary.wellfoundStartupRadar;
   const wellfound = report.summary.wellfoundIngest;
   const resolver = report.summary.resolver;
   const scout = report.summary.candidateScout;
@@ -270,13 +287,14 @@ function buildMarkdown(report) {
     "## Flow",
     "",
     "1. Measure current quality first.",
-    "2. Ingest a pasted Wellfound Remote export into strict verified startup source rows when present.",
-    "3. Normalize manual/API remote leads into official-source candidates.",
-    "4. Resolve verified winners into official-source candidates.",
-    "5. Scout a small official ATS candidate batch without remeasuring approved companies.",
-    "6. Build source priority so promotion work is evidence-led.",
-    "7. Warm direct ProductCompanyRadar cache with slow-safe chunk size 5.",
-    "8. Measure role release readiness from cache.",
+    "2. Convert pasted Wellfound Discover startups into a report-only StartupRadar backtrace queue.",
+    "3. Ingest a pasted Wellfound Remote export into strict verified startup source rows when present.",
+    "4. Normalize manual/API remote leads into official-source candidates.",
+    "5. Resolve verified winners into official-source candidates.",
+    "6. Scout a small official ATS candidate batch without remeasuring approved companies.",
+    "7. Build source priority so promotion work is evidence-led.",
+    "8. Warm direct ProductCompanyRadar cache with slow-safe chunk size 5.",
+    "9. Measure role release readiness from cache.",
     "",
     "## Stages",
     "",
@@ -307,6 +325,15 @@ function buildMarkdown(report) {
     `- Daily sendable jobs: ${q.dailySendable}`,
     `- Preview work modes: remote=${q.previewWorkModes.remote || 0}, hybrid=${q.previewWorkModes.hybrid || 0}, onsite=${q.previewWorkModes.onsite || 0}`,
     `- Delivery work modes: remote=${q.deliveryWorkModes.remote || 0}, hybrid=${q.deliveryWorkModes.hybrid || 0}, onsite=${q.deliveryWorkModes.onsite || 0}`,
+    "",
+    "## Wellfound Startup Radar",
+    "",
+    `- Parsed startup companies: ${startupRadar.parsedCompanies}`,
+    `- Backtrace now: ${startupRadar.backtraceNow}`,
+    `- Check next: ${startupRadar.checkNext}`,
+    `- Check later: ${startupRadar.checkLater}`,
+    `- Low priority: ${startupRadar.lowPriority}`,
+    "- Report-only seed queue. These companies are not shown to users and are not promoted until official source proof passes.",
     "",
     "## Wellfound Export Ingest",
     "",

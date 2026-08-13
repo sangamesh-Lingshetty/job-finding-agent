@@ -156,6 +156,19 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Oliv AI", priority: 1, atsType: "greenhouse", atsSlug: "olivai", careersUrl: "https://www.oliv.ai/careers", remoteIndiaConfidence: "high" },
   { name: "Particle41", priority: 2, atsType: "greenhouse", atsSlug: "particle41llc", careersUrl: "https://www.particle41.com/careers", remoteIndiaConfidence: "high" },
   { name: "Precision AQ", priority: 2, atsType: "greenhouse", atsSlug: "precisionaq", careersUrl: "https://www.precisionaq.com/careers", remoteIndiaConfidence: "high" },
+  { name: "InfoTrust", priority: 1, atsType: "greenhouse", atsSlug: "infotrust", careersUrl: "https://www.infotrust.com/careers/", remoteIndiaConfidence: "high" },
+  { name: "Sezzle", priority: 1, atsType: "greenhouse", atsSlug: "sezzle", careersUrl: "https://sezzle.com/careers", remoteIndiaConfidence: "high" },
+  { name: "Salary Finance", priority: 2, atsType: "greenhouse", atsSlug: "salaryfinance", careersUrl: "https://www.salaryfinance.com/us/careers/", remoteIndiaConfidence: "high" },
+  { name: "LivePerson", priority: 2, atsType: "greenhouse", atsSlug: "liveperson", careersUrl: "https://www.liveperson.com/company/careers/", remoteIndiaConfidence: "high" },
+  { name: "Tech Holding", priority: 2, atsType: "greenhouse", atsSlug: "techholding", careersUrl: "https://www.techholding.co/careers", remoteIndiaConfidence: "high" },
+  { name: "Sprinto", priority: 2, atsType: "lever", atsSlug: "Sprinto", careersUrl: "https://sprinto.com/careers/", remoteIndiaConfidence: "high" },
+  { name: "Yassir", priority: 3, atsType: "lever", atsSlug: "Yassir", careersUrl: "https://yassir.com/careers", remoteIndiaConfidence: "medium" },
+  { name: "Endpoint Clinical", priority: 3, atsType: "lever", atsSlug: "endpointclinical", careersUrl: "https://www.endpointclinical.com/careers/", remoteIndiaConfidence: "medium" },
+  { name: "AHEAD", priority: 2, atsType: "lever", atsSlug: "thinkahead", careersUrl: "https://www.ahead.com/careers/", remoteIndiaConfidence: "high" },
+  { name: "Symmetry AI", priority: 2, atsType: "ashby", atsSlug: "symmetry", careersUrl: "https://www.symmetry.dev/careers", remoteIndiaConfidence: "high" },
+  { name: "Joist AI", priority: 2, atsType: "ashby", atsSlug: "joist-ai", careersUrl: "https://www.joist.ai/careers", remoteIndiaConfidence: "high" },
+  { name: "Cyberhaven", priority: 2, atsType: "ashby", atsSlug: "cyberhaven", careersUrl: "https://www.cyberhaven.com/company/careers", remoteIndiaConfidence: "high" },
+  { name: "Granica", priority: 2, atsType: "ashby", atsSlug: "granica", careersUrl: "https://www.granica.ai/careers", remoteIndiaConfidence: "high" },
   {
     name: "Gravity AI",
     priority: 1,
@@ -546,6 +559,50 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
     ],
   },
   {
+    name: "Vitraga",
+    priority: 1,
+    atsType: "official_jsonld",
+    atsSlug: "https://www.vitraga.com/careers",
+    careersUrl: "https://www.vitraga.com/careers",
+    officialHosts: ["www.vitraga.com", "vitraga.com"],
+    remoteIndiaConfidence: "high",
+    officialStaticJobs: [
+      {
+        title: "Software Engineer Intern (Next.js, Supabase & AI)",
+        url: "https://www.vitraga.com/careers#software-engineer-intern-nextjs-supabase-ai",
+        location: "India (Remote)",
+        firstSeen: "2026-08-13",
+        employmentType: "Internship",
+        requiredEvidence: ["Software Engineer Intern", "Remote", "Internship"],
+        description: "Official Vitraga careers page lists Software Engineer Intern as a remote internship building product features with Next.js, Supabase, and AI workflows.",
+        freshnessEvidence: "First seen by NextOffer on the official Vitraga careers page on 2026-08-13; the official page does not expose a posted date.",
+        sourceEvidence: "Official Vitraga careers page lists Software Engineer Intern with remote internship proof.",
+      },
+    ],
+  },
+  {
+    name: "Xendworks",
+    priority: 1,
+    atsType: "official_jsonld",
+    atsSlug: "https://xendworks.jobspage.co/",
+    careersUrl: "https://xendworks.jobspage.co/",
+    officialHosts: ["xendworks.jobspage.co"],
+    remoteIndiaConfidence: "high",
+    officialStaticJobs: [
+      {
+        title: "Software Engineer Intern",
+        url: "https://xendworks.jobspage.co/#software-engineer-intern",
+        location: "Chennai, India / Remote friendly",
+        firstSeen: "2026-08-13",
+        employmentType: "Internship",
+        requiredEvidence: ["Software Engineer Intern", "Remote friendly", "Internship"],
+        description: "Official Xendworks Jobspage board lists Software Engineer Intern as an engineering internship in Chennai, India / Remote friendly.",
+        freshnessEvidence: "First seen by NextOffer on the official Xendworks Jobspage board on 2026-08-13; the official page does not expose a posted date.",
+        sourceEvidence: "Official Xendworks Jobspage board lists Software Engineer Intern with Remote friendly internship proof.",
+      },
+    ],
+  },
+  {
     name: "SaaS Labs",
     priority: 2,
     atsType: "kula",
@@ -688,7 +745,22 @@ const COMPANY_REGISTRY_DECISIONS = {
   "Oliv AI": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Particle41: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "Precision AQ": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  InfoTrust: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Sezzle: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "Salary Finance": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  LivePerson: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "Tech Holding": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Sprinto: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Yassir: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "Endpoint Clinical": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  AHEAD: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "Symmetry AI": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "Joist AI": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Cyberhaven: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Granica: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "Veloxio Technologies": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Vitraga: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  Xendworks: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "SaaS Labs": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Sophos: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Razorpay: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
@@ -733,16 +805,16 @@ const COMPANY_REGISTRY_DECISIONS = {
   Locus: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Ninjacart: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   "Attentive.ai": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
-  Coinbase: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Coinbase: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Sardine: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
-  BJAK: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  BJAK: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Reacher: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   FurtherAI: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   "Outmarket AI": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   "Emergence Software": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   OneOrigin: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   Esper: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
-  Swimlane: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Swimlane: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "Scrut Automation": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Signzy: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   "Loop Health": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
@@ -772,9 +844,9 @@ const COMPANY_REGISTRY_DECISIONS = {
   "Precision Medicine Group": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   MariaDB: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   AlphaSense: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
-  Bugcrowd: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  Bugcrowd: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Veza: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
-  CertifyOS: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
+  CertifyOS: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Harvey: { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
   NETGEAR: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "d-Matrix": { status: "watch", indiaHiring: "possible", remotePolicy: "india_only_until_verified" },
@@ -840,7 +912,9 @@ const STARTUP_RADAR_COMPANY_NAMES = new Set([
   "CodeVector",
   "Football Paradise",
   "Veloria Tech",
+  "Vitraga",
   "Nugen Intelligence",
+  "Xendworks",
   "Reo.Dev",
   "Regrello",
   "Render",
@@ -1076,6 +1150,7 @@ function isRadarCandidate(job) {
 
 function normalizeGreenhouseJob(company, job) {
   const location =
+    (typeof job.location === "string" ? job.location : "") ||
     job.location?.name ||
     job.offices?.map((office) => office.name).filter(Boolean).join(", ") ||
     "Remote";
@@ -1086,7 +1161,7 @@ function normalizeGreenhouseJob(company, job) {
     company: company.name,
     location: safeText(location),
     salary: "",
-    url: job.absolute_url || company.careersUrl,
+    url: job.absolute_url || job.url || company.careersUrl,
     source: "ProductCompanyRadar",
     company_registry_status: company.registryStatus,
     company_india_hiring: company.indiaHiring,
@@ -1173,12 +1248,88 @@ async function fetchGreenhouseJobDetail(company, job) {
   }
 }
 
+function extractGreenhouseRemixContext(html = "") {
+  const match = String(html).match(/window\.__remixContext\s*=\s*({[\s\S]*?});\s*<\/script>/i);
+  if (!match) return null;
+
+  try {
+    return JSON.parse(match[1]);
+  } catch (_) {
+    return null;
+  }
+}
+
+function collectGreenhouseHostedJobRows(value, output = []) {
+  if (!value || typeof value !== "object") return output;
+
+  if (Array.isArray(value)) {
+    for (const item of value) collectGreenhouseHostedJobRows(item, output);
+    return output;
+  }
+
+  if (
+    Array.isArray(value.data) &&
+    value.data.some((item) => item?.id && item?.title && item?.absolute_url)
+  ) {
+    output.push(...value.data);
+  }
+
+  for (const child of Object.values(value)) {
+    if (child && typeof child === "object") collectGreenhouseHostedJobRows(child, output);
+  }
+
+  return output;
+}
+
+function parseGreenhouseHostedBoardJobs(html = "") {
+  const context = extractGreenhouseRemixContext(html);
+  if (!context) return [];
+
+  const seen = new Set();
+  return collectGreenhouseHostedJobRows(context)
+    .filter((job) => job?.id && job?.title && job?.absolute_url)
+    .filter((job) => {
+      const key = String(job.id);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .map((job) => ({
+      id: job.id,
+      title: job.title,
+      location: typeof job.location === "string" ? job.location : job.location?.name,
+      absolute_url: job.absolute_url,
+      content: [
+        job.department?.name ? `Department: ${job.department.name}` : "",
+        job.location ? `Location: ${typeof job.location === "string" ? job.location : job.location.name}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n"),
+      first_published: job.published_at || job.first_published || "",
+      updated_at: job.updated_at || "",
+    }));
+}
+
+async function fetchGreenhouseHostedBoardJobs(company) {
+  const res = await fetchWithTimeout(`https://job-boards.greenhouse.io/${company.atsSlug}`);
+  if (!res.ok) return [];
+
+  const html = await res.text();
+  const jobs = parseGreenhouseHostedBoardJobs(html);
+  return jobs
+    .map((job) => ({ job, priority: greenhouseDetailPriority(company, job) }))
+    .filter((item) => item.priority !== null)
+    .sort((a, b) => a.priority - b.priority)
+    .slice(0, GREENHOUSE_DETAIL_LIMIT)
+    .map(({ job }) => normalizeGreenhouseJob(company, job));
+}
+
 async function fetchGreenhouseJobs(company) {
   const url =
     `https://boards-api.greenhouse.io/v1/boards/${company.atsSlug}/jobs` +
     (GREENHOUSE_LIST_WITH_CONTENT ? "?content=true" : "");
   const res = await fetchWithTimeout(url);
-  if (!res.ok) return [];
+  if (!res.ok) return fetchGreenhouseHostedBoardJobs(company);
 
   const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
   const selected = (data.jobs || [])
@@ -1195,10 +1346,11 @@ async function fetchGreenhouseJobs(company) {
 
   // Greenhouse list rows include `first_published`, so they are safe fallback
   // rows when slow detail endpoints time out. Never fall back to `updated_at`.
-  return details
+  const normalized = details
     .map((job, index) => job || selected[index]?.job)
     .filter((job) => job?.first_published)
     .map((job) => normalizeGreenhouseJob(company, job));
+  return normalized.length > 0 ? normalized : fetchGreenhouseHostedBoardJobs(company);
 }
 
 function normalizeAshbyJob(company, job) {
@@ -2951,6 +3103,7 @@ module.exports = {
   normalizeOracleCloudJob,
   normalizeKulaJob,
   normalizeRipplingJob,
+  parseGreenhouseHostedBoardJobs,
   parseKulaJobLinks,
   parseRipplingJobLinks,
   greenhouseDetailPriority,

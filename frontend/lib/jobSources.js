@@ -121,14 +121,31 @@ function buildIndiaFirstSourceDefinitions(users = []) {
   const hasAdzunaKeys = Boolean(CONFIG.ADZUNA_APP_ID && CONFIG.ADZUNA_APP_KEY);
   const indiaUser = hasIndiaUsers(users);
   const earlyCareerSoftwareUser = hasEarlyCareerSoftwareUser(users);
+  const sourceHealthRadarLimit = readNumberEnv("SOURCE_HEALTH_RADAR_COMPANY_LIMIT", 30);
+  const sourceHealthRadarOffset = readNumberEnv(
+    "SOURCE_HEALTH_RADAR_COMPANY_OFFSET",
+    (Math.floor(Date.now() / 86400000) * sourceHealthRadarLimit) % 120,
+  );
+  const sourceHealthRadarConcurrency = readNumberEnv("SOURCE_HEALTH_RADAR_CONCURRENCY", 2);
+  const sourceHealthRadarCompanyTimeoutMs = readNumberEnv(
+    "SOURCE_HEALTH_RADAR_COMPANY_TIMEOUT_MS",
+    15000,
+  );
 
   return [
     {
       name: "ProductCompanyRadar",
       enabled: true,
       disabledReason: "",
-      healthTimeoutMs: 180000,
+      healthTimeoutMs: readNumberEnv("SOURCE_HEALTH_RADAR_TIMEOUT_MS", 120000),
       fetcher: fetchProductCompanyJobs,
+      healthFetcher: () =>
+        fetchProductCompanyJobs({
+          companyOffset: sourceHealthRadarOffset,
+          companyLimit: sourceHealthRadarLimit,
+          concurrency: sourceHealthRadarConcurrency,
+          companyTimeoutMs: sourceHealthRadarCompanyTimeoutMs,
+        }),
     },
     {
       name: "RemotiveIndia",
@@ -210,7 +227,7 @@ async function runSourceWithHealth(source, options = {}) {
   let timeoutId;
   try {
     const jobs = await Promise.race([
-      source.fetcher(),
+      (source.healthFetcher || source.fetcher)(),
       new Promise((_, reject) => {
         timeoutId = setTimeout(() => {
           const error = new Error(`timed out after ${timeoutMs}ms`);

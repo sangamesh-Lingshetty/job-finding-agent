@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 
 const {
   buildFinalPreview,
+  buildPostProfileAudit,
   buildRepairQueue,
   companyMatchesTargets,
   getCompanyTimeoutMs,
@@ -139,7 +140,7 @@ test("repair queue separates fetch failures from working sources with no 0-4 fit
   assert.equal(queue.goodSourceNoProfile[0].company, "Senior Heavy");
 });
 
-test("daily quality final preview caps at 10 and reports 5-job delivery floor", () => {
+test("daily quality final preview is uncapped and reports 5-job delivery floor", () => {
   const directJobs = [
     makeDailyQualityJob("direct-one"),
     makeDailyQualityJob("direct-two", { company: "Company direct-two" }),
@@ -153,14 +154,14 @@ test("daily quality final preview caps at 10 and reports 5-job delivery floor", 
 
   const preview = buildFinalPreview([...directJobs, ...verifiedJobs]);
 
-  assert.equal(preview.count, 10);
+  assert.equal(preview.count, 14);
   assert.equal(preview.dailyDelivery.minimumTarget, 5);
   assert.equal(preview.dailyDelivery.meetsMinimum, true);
   assert.equal(preview.dailyDelivery.directCount, 2);
   assert.equal(preview.dailyDelivery.verifiedBackupTopUpCount, 3);
   assert.equal(preview.dailyDelivery.verifiedSourceTopUpCount, 3);
   assert.deepEqual(preview.workModeCounts, {
-    remote: 10,
+    remote: 14,
     hybrid: 0,
     onsite: 0,
     other: 0,
@@ -198,4 +199,23 @@ test("daily quality final preview ranks remote verified sources before onsite di
     onsite: 1,
     other: 0,
   });
+});
+
+test("post-profile audit keeps every profile-passed job when preview is uncapped", () => {
+  const jobs = Array.from({ length: 18 }, (_, index) =>
+    makeDailyQualityJob(`direct-${index}`, {
+      company: `Company ${index}`,
+      title: index % 2 === 0 ? "Software Engineer Intern" : "Junior Full Stack Engineer",
+      source: "ProductCompanyRadar",
+    }),
+  );
+
+  const preview = buildFinalPreview(jobs);
+  const audit = buildPostProfileAudit(jobs, preview);
+
+  assert.equal(audit.profilePassedCount, 18);
+  assert.equal(audit.selectedPreviewCount, preview.count);
+  assert.equal(audit.notSelectedCount, 0);
+  assert.equal(audit.statusCounts.selected_preview, 18);
+  assert.equal(audit.workModeCounts.remote, 18);
 });

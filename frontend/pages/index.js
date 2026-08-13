@@ -20,6 +20,36 @@ const DEFAULT_PREVIEW_FORM = {
   experience_level: "0-4 years",
 };
 
+const PREVIEW_LOCATION_OPTIONS = [
+  { value: "India / Remote", label: "All India modes" },
+  { value: "Remote India", label: "Remote India" },
+  { value: "Hybrid India", label: "Hybrid India" },
+  { value: "Onsite India", label: "Onsite India" },
+];
+
+const PREVIEW_WORK_MODE_SECTIONS = [
+  {
+    key: "remote",
+    title: "Remote India",
+    description: "Fresh remote-first matches that cleared every gate.",
+  },
+  {
+    key: "hybrid",
+    title: "Hybrid India",
+    description: "Fresh hybrid matches after the remote tier.",
+  },
+  {
+    key: "onsite",
+    title: "Onsite India",
+    description: "Fresh onsite matches kept visible after remote and hybrid.",
+  },
+  {
+    key: "other",
+    title: "Other India-Eligible",
+    description: "Fresh India-eligible matches with unclear work mode.",
+  },
+];
+
 const EMPTY_PREVIEW_LANES = {
   topMatches: [],
   applyToday: [],
@@ -108,6 +138,22 @@ function normalizePreviewLane(lane) {
   return Array.isArray(lane) ? lane.filter(Boolean).map(normalizePreviewJob) : [];
 }
 
+function groupPreviewJobsByWorkMode(jobs) {
+  const groups = {
+    remote: [],
+    hybrid: [],
+    onsite: [],
+    other: [],
+  };
+
+  for (const job of jobs || []) {
+    const key = groups[job.workMode] ? job.workMode : "other";
+    groups[key].push(job);
+  }
+
+  return groups;
+}
+
 function getPreviewJobLabel(job) {
   const tier = getPreviewTextValue(job.tier);
   const source = getPreviewTextValue(job.source);
@@ -155,7 +201,7 @@ const problemRows = [
   ["200+ applicants in first hour", "Direct from company ATS"],
   ["Stale reposts from weeks ago", "Freshness verified daily"],
   ["US-only jobs hiding as remote", "India eligibility confirmed"],
-  ["No India eligibility check", "Preview up to 15 fresh matches, never filler"],
+  ["No India eligibility check", "All gated preview matches, never filler"],
 ];
 
 const steps = [
@@ -178,7 +224,7 @@ const steps = [
 
 const freePlanFeatures = [
   "Fresh daily jobs with the top 3 matched first",
-  "Preview up to 15 strong 7-day jobs, never filler",
+  "Preview every strong 7-day match that clears the gate",
   "Delivery through Telegram",
   "A useful shortlist every 24 hours",
 ];
@@ -690,6 +736,14 @@ export default function Home() {
     );
   }
 
+  const previewFreshJobs = previewLanes.topMatches.length
+    ? previewLanes.topMatches
+    : [
+        ...previewLanes.applyToday,
+        ...previewLanes.goodBackup,
+        ...previewLanes.verifiedWeb,
+      ];
+  const previewFreshJobsByWorkMode = groupPreviewJobsByWorkMode(previewFreshJobs);
   const proWaitlistHasError =
     proWaitlistStatus.startsWith("Enter") || proWaitlistStatus.startsWith("Could");
 
@@ -699,7 +753,7 @@ export default function Home() {
         <title>NextOffer - Fresh India engineering jobs, remote first</title>
         <meta
           name="description"
-          content="Fresh India engineering jobs - remote first. Direct company sources plus verified startup platforms. Up to 10 strong daily matches and preview up to 15. Free forever, Pro coming soon."
+          content="Fresh India engineering jobs - remote first. Direct company sources plus verified startup platforms. Up to 10 strong daily matches and all gated preview matches. Free forever, Pro coming soon."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -726,8 +780,8 @@ export default function Home() {
               <p className="hero-copy">
                 Fresh India engineering jobs - remote first. Direct company
                 sources plus verified startup platforms. Up to 10 strong
-                daily matches and preview up to 15. Free forever, Pro coming
-                soon.
+                daily matches, with all gated preview matches visible. Free
+                forever, Pro coming soon.
               </p>
               <button className="primary-cta" type="button" onClick={scrollToPreview}>
                 Preview jobs <span aria-hidden="true">&rarr;</span>
@@ -748,7 +802,7 @@ export default function Home() {
               <span>companies monitored</span>
             </div>
             <div>
-              <strong>Up to 15</strong>
+              <strong>All gated</strong>
               <span>preview matches, never filler</span>
               <small>Older valid jobs stay separate.</small>
             </div>
@@ -791,10 +845,20 @@ export default function Home() {
                     ))}
                   </select>
                 </label>
-                <div className="preview-lock">
+                <label>
                   <span>Location</span>
-                  <strong>India / Remote</strong>
-                </div>
+                  <select
+                    name="location"
+                    value={previewForm.location}
+                    onChange={updatePreviewField}
+                  >
+                    {PREVIEW_LOCATION_OPTIONS.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
                 <button type="submit" disabled={previewLoading || previewFilling}>
                   {previewLoading
                     ? "Scanning..."
@@ -863,16 +927,12 @@ export default function Home() {
 
               {!previewLoading && previewDone && previewStats?.visibleCount ? (
                 <div className="preview-results">
-                  {renderPreviewLane(
-                    "Fresh Matches",
-                    "Remote-first matches. Newest jobs are ranked inside each work-mode tier.",
-                    previewLanes.topMatches.length
-                      ? previewLanes.topMatches
-                      : [
-                          ...previewLanes.applyToday,
-                          ...previewLanes.goodBackup,
-                          ...previewLanes.verifiedWeb,
-                        ],
+                  {PREVIEW_WORK_MODE_SECTIONS.map((section) =>
+                    renderPreviewLane(
+                      section.title,
+                      section.description,
+                      previewFreshJobsByWorkMode[section.key],
+                    ),
                   )}
                   {renderPreviewLane(
                     "More Valid Jobs",
@@ -1438,14 +1498,12 @@ export default function Home() {
           border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .preview-form label,
-        .preview-lock {
+        .preview-form label {
           display: grid;
           gap: 7px;
         }
 
-        .preview-form label span,
-        .preview-lock span {
+        .preview-form label span {
           color: #94a3b8;
           font-size: 0.78rem;
           font-weight: 850;
@@ -1453,8 +1511,7 @@ export default function Home() {
         }
 
         .preview-form input,
-        .preview-form select,
-        .preview-lock strong {
+        .preview-form select {
           width: 100%;
           min-height: 48px;
           border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1463,13 +1520,6 @@ export default function Home() {
           color: #ffffff;
           outline: none;
           padding: 0 12px;
-        }
-
-        .preview-lock strong {
-          display: flex;
-          align-items: center;
-          color: #e2e8f0;
-          font-size: 0.94rem;
         }
 
         .preview-form input:focus,

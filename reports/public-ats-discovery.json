@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-15T17:54:26.053Z",
+  "generatedAt": "2026-08-13T09:53:36.992Z",
   "purpose": "Discovery-only inspection of official careers pages. Discovered ATS details must be verified by the Remote India promotion audit before a source is added to the live Product Company Radar.",
   "candidatesChecked": 14,
   "summary": {
@@ -11,15 +11,15 @@
   "exactPublicAtsCandidates": [],
   "results": [
     {
-      "company": "Chargebee",
-      "careersUrl": "https://www.chargebee.com/careers/",
+      "company": "Groww",
+      "careersUrl": "https://groww.in/careers",
       "httpStatus": 200,
       "matches": [],
       "decision": "no_public_ats_exposed"
     },
     {
-      "company": "Atlan",
-      "careersUrl": "https://atlan.com/careers/",
+      "company": "Chargebee",
+      "careersUrl": "https://www.chargebee.com/careers/",
       "httpStatus": 200,
       "matches": [],
       "decision": "no_public_ats_exposed"
@@ -39,29 +39,15 @@
       "decision": "unsupported_ats_detected"
     },
     {
-      "company": "Hasura",
-      "careersUrl": "https://hasura.io/careers/",
-      "httpStatus": 200,
-      "matches": [],
-      "decision": "no_public_ats_exposed"
-    },
-    {
-      "company": "Yellow.ai",
-      "careersUrl": "https://yellow.ai/careers/",
-      "httpStatus": 404,
+      "company": "Meesho",
+      "careersUrl": "https://www.meesho.io/jobs",
+      "httpStatus": 403,
       "matches": [],
       "decision": "careers_page_unavailable"
     },
     {
-      "company": "Whatfix",
-      "careersUrl": "https://whatfix.com/careers/",
-      "httpStatus": 200,
-      "matches": [],
-      "decision": "no_public_ats_exposed"
-    },
-    {
-      "company": "Groww",
-      "careersUrl": "https://groww.in/careers",
+      "company": "Atlan",
+      "careersUrl": "https://atlan.com/careers/",
       "httpStatus": 200,
       "matches": [],
       "decision": "no_public_ats_exposed"
@@ -74,15 +60,36 @@
       "decision": "no_public_ats_exposed"
     },
     {
-      "company": "Meesho",
-      "careersUrl": "https://www.meesho.io/jobs",
-      "httpStatus": 403,
+      "company": "PhonePe",
+      "careersUrl": "https://www.phonepe.com/careers/",
+      "httpStatus": 200,
+      "matches": [],
+      "decision": "no_public_ats_exposed"
+    },
+    {
+      "company": "Yellow.ai",
+      "careersUrl": "https://yellow.ai/careers/",
+      "httpStatus": 404,
       "matches": [],
       "decision": "careers_page_unavailable"
     },
     {
-      "company": "PhonePe",
-      "careersUrl": "https://www.phonepe.com/careers/",
+      "company": "Smallcase",
+      "careersUrl": "https://www.smallcase.com/careers/",
+      "httpStatus": 404,
+      "matches": [],
+      "decision": "careers_page_unavailable"
+    },
+    {
+      "company": "Zoho",
+      "careersUrl": "https://www.zoho.com/careers/",
+      "httpStatus": 200,
+      "matches": [],
+      "decision": "no_public_ats_exposed"
+    },
+    {
+      "company": "Whatfix",
+      "careersUrl": "https://whatfix.com/careers/",
       "httpStatus": 200,
       "matches": [],
       "decision": "no_public_ats_exposed"
@@ -95,15 +102,8 @@
       "decision": "no_public_ats_exposed"
     },
     {
-      "company": "Smallcase",
-      "careersUrl": "https://www.smallcase.com/careers/",
-      "httpStatus": 404,
-      "matches": [],
-      "decision": "careers_page_unavailable"
-    },
-    {
-      "company": "Zoho",
-      "careersUrl": "https://www.zoho.com/careers/",
+      "company": "Hasura",
+      "careersUrl": "https://hasura.io/careers/",
       "httpStatus": 200,
       "matches": [],
       "decision": "no_public_ats_exposed"

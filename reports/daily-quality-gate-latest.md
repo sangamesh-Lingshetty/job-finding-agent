@@ -1,39 +1,39 @@
-# Daily Quality Gate Report - 2026-08-12
+# Daily Quality Gate Report - 2026-08-13
 
 Target: Software Engineer, 0-4 years, India / Remote
-Batch: offset 0, limit 100, concurrency 1, timeout 45000ms, slow ATS timeout 60000ms
-Preview cap: 15, delivery floor: 5
+Batch: offset 0, limit 120, concurrency 3, timeout 45000ms, slow ATS timeout 60000ms
+Preview cap: unlimited, delivery floor: 5
 Child fetch timeout: 30000ms, Greenhouse details: 10, SmartRecruiters details: 8
 
 ## Gate Counts
 
-- Companies scanned: 100
+- Companies scanned: 120
 - Fetch errors/timeouts: 0
-- Direct jobs scanned: 2811
-- Radar candidate jobs: 1470
-- India passed: 1179
-- Freshness passed: 970
-- India + freshness passed: 321
-- 0-4 profile passed: 49
-- Rejected senior/noisy: 271
-- Low score rejected: 1
-- Final visible preview jobs: 15
+- Direct jobs scanned: 3355
+- Radar candidate jobs: 1699
+- India passed: 1316
+- Freshness passed: 1029
+- India + freshness passed: 329
+- 0-4 profile passed: 44
+- Rejected senior/noisy: 281
+- Low score rejected: 4
+- Final visible preview jobs: 25
 - New arrivals in preview: 0
-- Still-fresh 7-day preview jobs: 15
-- Preview work modes: remote=15, hybrid=0, onsite=0, other=0
-- Primary fresh visible jobs: 10
-- Older/source visible jobs: 5
+- Still-fresh 7-day preview jobs: 25
+- Preview work modes: remote=19, hybrid=0, onsite=6, other=0
+- Primary fresh visible jobs: 19
+- Older/source visible jobs: 6
 - Apply Today lane: 5
-- Strong Match lane: 5
+- Strong Match lane: 14
 - Explore Older lane: 0
-- Verified Source lane: 5
+- Verified Source lane: 6
 - Daily sendable jobs: 5
 - Daily new arrivals: 0
 - Daily still-fresh backup jobs: 5
-- Direct ATS target jobs: 10
+- Direct ATS target jobs: 19
 - Meets 5-direct-ATS target: yes
 - Direct ATS new arrivals: 0
-- Direct ATS work modes: remote=10, hybrid=0, onsite=0, other=0
+- Direct ATS work modes: remote=13, hybrid=0, onsite=6, other=0
 - Meets 5-job delivery floor: yes
 - Direct delivery jobs: 5
 - Verified source jobs used for delivery floor: 0
@@ -44,8 +44,8 @@ Child fetch timeout: 30000ms, Greenhouse details: 10, SmartRecruiters details: 8
 - Enabled: yes
 - Fast trusted research mode: no
 - Timed out: no
-- Returned strict verified source jobs: 11
-- Source mix: WellfoundVerifiedResearch: 9, AdzunaVerifiedIndia: 2
+- Returned strict verified source jobs: 8
+- Source mix: WellfoundVerifiedResearch: 8
 - Note: Verified source jobs are already filtered before this count: fresh, India/no-restriction remote, junior proof, and strong profile fit.
 
 ## Final Visible Jobs
@@ -54,17 +54,58 @@ Child fetch timeout: 30000ms, Greenhouse details: 10, SmartRecruiters details: 8
 2. Associate Software Engineer - Intern-to-Hire - Football Paradise (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit)
 3. Software Engineer (Intern) - Nugen Intelligence (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit)
 4. Junior Full-Stack Engineer - Veloria Tech (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit)
-5. Software Engineer - Backend (1+ YoE) - ByteSimplified (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit)
-6. Software Engineer Intern - StackBinary (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit)
-7. Software Engineer - StepSecurity (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit)
-8. MERN Stack Software Product Developer (Remote) - Troopr.ai (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit)
-9. Software Engineer Intern - Veloxio Technologies (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit)
-10. Associate Full Stack Engineer - Wysa (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit)
-11. SDE Intern - Decentro (Verified Startup Source, 100/100, remote, india_remote_verified, 0-4 fit)
-12. Web Developer Intern (Full Stack) - TantrShell (Verified Startup Source, 98/100, remote, india_remote_verified, 0-4 fit)
-13. Software Engineering Intern - MCP Server Development - Kyron Data Tech (Verified Startup Source, 100/100, remote, india_remote_verified, 0-4 fit)
-14. Full Stack SDE Intern - Founding Team - TaskLabs (Verified Startup Source, 100/100, remote, india_remote_verified, 0-4 fit)
-15. Junior Software Developer - Sygnius Digital (Verified Startup Source, 90/100, remote, india_remote_verified, 0-4 fit)
+5. Software Engineer Intern (Next.js, Supabase & AI) - Vitraga (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit)
+6. Software Engineer Intern - Xendworks (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit)
+7. Software Engineer - Backend (1+ YoE) - ByteSimplified (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit)
+8. Frontend Developer (1+ YoE) - ByteSimplified (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit)
+9. Software Engineer Intern - StackBinary (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit)
+10. Software Engineer - StepSecurity (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit)
+11. Software Engineer Intern - Veloxio Technologies (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit)
+12. MERN Stack Software Product Developer (Remote) - Troopr.ai (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit)
+13. Associate Full Stack Engineer - Wysa (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit)
+14. SDE Intern - Decentro (Verified Startup Source, 100/100, remote, india_remote_verified, 0-4 fit)
+15. Web Developer Intern (Full Stack) - TantrShell (Verified Startup Source, 98/100, remote, india_remote_verified, 0-4 fit)
+16. Software Engineering Intern - MCP Server Development - Kyron Data Tech (Verified Startup Source, 100/100, remote, india_remote_verified, 0-4 fit)
+17. Full Stack SDE Intern - Founding Team - TaskLabs (Verified Startup Source, 100/100, remote, india_remote_verified, 0-4 fit)
+18. Junior Software Developer - Sygnius Digital (Verified Startup Source, 90/100, remote, india_remote_verified, 0-4 fit)
+19. Internship Full Stack Engineer – Next.js (Website Front-end + Backend) - Obrive Industries (Verified Startup Source, 100/100, remote, no_restriction_remote, open level)
+20. Associate Software Engineer - Light & Wonder (Strong Match, 100/100, onsite, india_onsite_verified, 0-4 fit)
+21. Software Engineer II, ITC - Nike (Strong Match, 100/100, onsite, india_onsite_verified, 0-4 fit)
+22. Associate Engineer - IT Helpdesk - Druva (Strong Match, 100/100, onsite, india_onsite_verified, 0-4 fit)
+23. Software Engineer - Java and Spring Boot - Maersk (Strong Match, 100/100, onsite, india_onsite_verified, 0-4 fit)
+24. Member of Technical Staff – Device & Embedded Systems - Teachmint (Strong Match, 98/100, onsite, india_onsite_verified, 0-4 fit)
+25. Associate Software Engineer - Maersk (Strong Match, 100/100, onsite, india_onsite_verified, 0-4 fit)
+
+## Post-Profile Audit
+
+- 0-4 profile-passed jobs: 44
+- Selected for preview: 25
+- Not selected after profile pass: 19
+- Profile-passed work modes: remote=23, hybrid=4, onsite=17, other=0
+- Direct remote profile-passed: 16
+- Verified startup remote profile-passed: 7
+- Post-profile statuses: selected_preview: 25, profile_passed_but_not_preview_lane: 15, hidden_by_lane_limit: 4
+
+Profile-passed jobs not selected:
+1. Software Engineer (Fullstack) - Nugen Intelligence (direct_ats, 100/100, remote, india_remote_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+2. Software Engineer (Go - Internship) - Matrice AI (direct_ats, 100/100, remote, india_remote_verified, open level) - hidden_by_lane_limit: qualified when lane limits are expanded, but lost apply-today/strong-match/verified-source lane limits
+3. Software Engineer (Go - All Levels) - Matrice AI (direct_ats, 96/100, remote, india_remote_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+4. Backend Engineer (Python/Django) - DafoTalk (verified_startup_source, 93/100, remote, india_remote_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+5. Engineer, Java & Spark - TransUnion (direct_ats, 88/100, hybrid, india_hybrid_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+6. DCS Engineer - Emerson (direct_ats, 72/100, hybrid, india_hybrid_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+7. Software Engineer, Infrastructure - Notion (direct_ats, 90/100, hybrid, india_hybrid_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+8. Advanced Software Engr - Honeywell Aerospace (direct_ats, 86/100, hybrid, india_hybrid_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+9. Software Engineer - NielsenIQ (direct_ats, 100/100, onsite, india_onsite_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+10. Application Engineer - Emerson (direct_ats, 70/100, onsite, india_onsite_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+11. Application Development & Support Specialist - Appsheet Developer - Vertiv Group (direct_ats, 70/100, onsite, india_onsite_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+12. Backend Engineer, Geo Team - GitLab (direct_ats, 84/100, onsite, india_onsite_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+13. Agent Engineer - Sarvam AI (direct_ats, 80/100, onsite, india_onsite_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+14. Software Developer - Network Automation - CrowdStrike (direct_ats, 80/100, onsite, india_onsite_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+15. SDE II - Frontend - Netomi (direct_ats, 96/100, onsite, india_onsite_verified, 0-4 fit) - hidden_by_lane_limit: qualified when lane limits are expanded, but lost apply-today/strong-match/verified-source lane limits
+16. Developer Relations Engineer - Developer Advocate - Sarvam AI (direct_ats, 80/100, onsite, india_onsite_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+17. MuleSoft Software Engineer - Ecolab (direct_ats, 92/100, onsite, india_onsite_verified, open level) - profile_passed_but_not_preview_lane: passed basic profile gate, but missed stricter preview lane rules like direct/verified source, early-career proof, role-match, apply-window, or verified remote label
+18. Research Engineer-I - Attentive.ai (direct_ats, 98/100, onsite, india_onsite_verified, 0-4 fit) - hidden_by_lane_limit: qualified when lane limits are expanded, but lost apply-today/strong-match/verified-source lane limits
+19. Associate Software Engineer - Finastra Technology (direct_ats, 100/100, onsite, india_onsite_verified, 0-4 fit) - hidden_by_lane_limit: qualified when lane limits are expanded, but lost apply-today/strong-match/verified-source lane limits
 
 ## Direct ATS Target Jobs
 
@@ -72,12 +113,21 @@ Child fetch timeout: 30000ms, Greenhouse details: 10, SmartRecruiters details: 8
 2. Associate Software Engineer - Intern-to-Hire - Football Paradise (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
 3. Software Engineer (Intern) - Nugen Intelligence (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
 4. Junior Full-Stack Engineer - Veloria Tech (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
-5. Software Engineer - Backend (1+ YoE) - ByteSimplified (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
-6. Software Engineer Intern - StackBinary (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
-7. Software Engineer - StepSecurity (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
-8. MERN Stack Software Product Developer (Remote) - Troopr.ai (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
-9. Software Engineer Intern - Veloxio Technologies (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
-10. Associate Full Stack Engineer - Wysa (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
+5. Software Engineer Intern (Next.js, Supabase & AI) - Vitraga (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
+6. Software Engineer Intern - Xendworks (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
+7. Software Engineer - Backend (1+ YoE) - ByteSimplified (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
+8. Frontend Developer (1+ YoE) - ByteSimplified (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
+9. Software Engineer Intern - StackBinary (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
+10. Software Engineer - StepSecurity (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
+11. Software Engineer Intern - Veloxio Technologies (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
+12. MERN Stack Software Product Developer (Remote) - Troopr.ai (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
+13. Associate Full Stack Engineer - Wysa (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
+14. Associate Software Engineer - Light & Wonder (Strong Match, 100/100, onsite, india_onsite_verified, 0-4 fit, still fresh)
+15. Software Engineer II, ITC - Nike (Strong Match, 100/100, onsite, india_onsite_verified, 0-4 fit, still fresh)
+16. Associate Engineer - IT Helpdesk - Druva (Strong Match, 100/100, onsite, india_onsite_verified, 0-4 fit, still fresh)
+17. Software Engineer - Java and Spring Boot - Maersk (Strong Match, 100/100, onsite, india_onsite_verified, 0-4 fit, still fresh)
+18. Member of Technical Staff – Device & Embedded Systems - Teachmint (Strong Match, 98/100, onsite, india_onsite_verified, 0-4 fit, still fresh)
+19. Associate Software Engineer - Maersk (Strong Match, 100/100, onsite, india_onsite_verified, 0-4 fit, still fresh)
 
 ## Daily Sendable Jobs
 
@@ -85,32 +135,32 @@ Child fetch timeout: 30000ms, Greenhouse details: 10, SmartRecruiters details: 8
 2. Associate Software Engineer - Intern-to-Hire - Football Paradise (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
 3. Software Engineer (Intern) - Nugen Intelligence (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
 4. Junior Full-Stack Engineer - Veloria Tech (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
-5. Software Engineer - Backend (1+ YoE) - ByteSimplified (Strong Match, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
+5. Software Engineer Intern (Next.js, Supabase & AI) - Vitraga (Apply Today, 100/100, remote, india_remote_verified, 0-4 fit, still fresh)
 
 ## Top Supplying Companies
 
-1. Nike (workday) - profile=3, india=22, fresh=37, direct=47
-2. Emerson (oracle_cloud) - profile=3, india=27, fresh=43, direct=78
-3. Vertiv Group (oracle_cloud) - profile=2, india=11, fresh=43, direct=64
-4. Sarvam AI (ashby) - profile=2, india=63, fresh=8, direct=63
-5. Maersk (workday) - profile=2, india=16, fresh=26, direct=43
-6. Matrice AI (official_jsonld) - profile=2, india=4, fresh=4, direct=4
-7. ByteSimplified (official_jsonld) - profile=2, india=3, fresh=3, direct=3
-8. Netomi (lever) - profile=2, india=15, fresh=4, direct=22
-9. Nugen Intelligence (official_jsonld) - profile=2, india=2, fresh=2, direct=2
-10. Teachmint (keka) - profile=1, india=22, fresh=24, direct=24
-11. CrowdStrike (workday) - profile=1, india=13, fresh=81, direct=85
-12. BrowserStack (workday) - profile=1, india=13, fresh=14, direct=14
-13. Finastra Technology (workday) - profile=1, india=21, fresh=27, direct=57
-14. Ecolab (workday) - profile=1, india=11, fresh=51, direct=79
-15. TransUnion (workday) - profile=1, india=13, fresh=31, direct=64
+1. Emerson (oracle_cloud) - profile=2, india=29, fresh=41, direct=77
+2. Sarvam AI (ashby) - profile=2, india=62, fresh=8, direct=62
+3. Maersk (workday) - profile=2, india=15, fresh=14, direct=44
+4. Matrice AI (official_jsonld) - profile=2, india=4, fresh=4, direct=4
+5. ByteSimplified (official_jsonld) - profile=2, india=3, fresh=3, direct=3
+6. Nugen Intelligence (official_jsonld) - profile=2, india=2, fresh=2, direct=2
+7. Teachmint (keka) - profile=1, india=23, fresh=25, direct=25
+8. NielsenIQ (smartrecruiters) - profile=1, india=16, fresh=89, direct=89
+9. CrowdStrike (workday) - profile=1, india=14, fresh=81, direct=89
+10. TransUnion (workday) - profile=1, india=19, fresh=36, direct=67
+11. Nike (workday) - profile=1, india=23, fresh=24, direct=46
+12. Finastra Technology (workday) - profile=1, india=23, fresh=21, direct=58
+13. Ecolab (workday) - profile=1, india=12, fresh=38, direct=79
+14. Vertiv Group (oracle_cloud) - profile=1, india=10, fresh=42, direct=65
+15. Attentive.ai (keka) - profile=1, india=20, fresh=5, direct=21
 
 ## Rejection Breakdown
 
-- role: 217
-- level: 52
-- blocked: 2
-- lowScore: 1
+- role: 235
+- level: 43
+- lowScore: 4
+- blocked: 3
 
 ## Repair Queue
 
@@ -120,22 +170,22 @@ Child fetch timeout: 30000ms, Greenhouse details: 10, SmartRecruiters details: 8
 - No fetch repair items in this run.
 
 Working sources with India/fresh supply but no 0-4 profile pass:
-1. Paytm (lever) - direct=229, india+fresh=27, rejected=27
-2. NielsenIQ (smartrecruiters) - direct=92, india+fresh=17, rejected=17
-3. Signzy (keka) - direct=33, india+fresh=12, rejected=12
-4. Honeywell (oracle_cloud) - direct=82, india+fresh=9, rejected=9
-5. American Express (oracle_cloud) - direct=80, india+fresh=8, rejected=8
-6. JPMorgan Chase (oracle_cloud) - direct=105, india+fresh=8, rejected=8
-7. Light & Wonder (workday) - direct=46, india+fresh=6, rejected=6
-8. GoKwik (keka) - direct=11, india+fresh=5, rejected=5
-9. Mindtickle (lever) - direct=23, india+fresh=4, rejected=4
-10. UiPath (ashby) - direct=104, india+fresh=3, rejected=3
+1. Paytm (lever) - direct=231, india+fresh=29, rejected=29
+2. Signzy (keka) - direct=34, india+fresh=13, rejected=13
+3. JPMorgan Chase (oracle_cloud) - direct=103, india+fresh=8, rejected=8
+4. American Express (oracle_cloud) - direct=77, india+fresh=8, rejected=8
+5. AHEAD (lever) - direct=126, india+fresh=8, rejected=6
+6. BrowserStack (workday) - direct=14, india+fresh=8, rejected=8
+7. Honeywell (oracle_cloud) - direct=79, india+fresh=6, rejected=6
+8. GoKwik (keka) - direct=12, india+fresh=6, rejected=6
+9. NETGEAR (ashby) - direct=43, india+fresh=5, rejected=5
+10. Mindtickle (lever) - direct=24, india+fresh=5, rejected=5
 
 ## Registry Gap
 
-- Total registry companies: 190
-- Approved fetchable companies: 100
-- Gap to 500 approved fetchable companies: 400
+- Total registry companies: 205
+- Approved fetchable companies: 120
+- Gap to 500 approved fetchable companies: 380
 
 Decision: show fewer jobs when the final visible count is low. Do not pad with filler.
 

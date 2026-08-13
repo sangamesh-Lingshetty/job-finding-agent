@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-12T18:02:12.343Z",
+  "generatedAt": "2026-08-13T11:33:55.009Z",
   "purpose": "Convert verified board winners into official company/ATS sources before ProductCompanyRadar promotion.",
   "rule": "No board-only promotion. Promote only after a supported official ATS/company source passes India, freshness, role, and 0-4 gates.",
   "targetUser": {
@@ -26,7 +26,7 @@
       "roleUrl": "https://wellfound.com/company/tantrshell/jobs",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 210,
+      "priorityScore": 190,
       "directAtsCandidates": [],
       "knownRadarCompany": null,
       "companyPages": [],
@@ -53,7 +53,7 @@
       "roleUrl": "https://wellfound.com/company/whatbytes/jobs",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 210,
+      "priorityScore": 190,
       "directAtsCandidates": [],
       "knownRadarCompany": null,
       "companyPages": [],
@@ -163,7 +163,15 @@
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
       "priorityScore": 190,
       "directAtsCandidates": [],
-      "knownRadarCompany": null,
+      "knownRadarCompany": {
+        "name": "Vitraga",
+        "atsType": "official_jsonld",
+        "atsSlug": "https://www.vitraga.com/careers",
+        "careersUrl": "https://www.vitraga.com/careers",
+        "registryStatus": "keep_watch",
+        "indiaHiring": "verified",
+        "remotePolicy": "india_only_until_verified"
+      },
       "companyPages": [],
       "officialDiscoveryUrls": [],
       "searchQueries": [
@@ -176,7 +184,7 @@
         "\"Vitraga\" Ashby jobs",
         "\"Vitraga\" Workable jobs"
       ],
-      "nextAction": "find_official_careers_url_or_supported_ats"
+      "nextAction": "repair_or_recheck_existing_radar_company"
     },
     {
       "company": "Veloxio Technologies",
@@ -188,7 +196,7 @@
       "roleUrl": "https://wellfound.com/company/veloxio-technologies/jobs",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 190,
+      "priorityScore": 160,
       "directAtsCandidates": [],
       "knownRadarCompany": {
         "name": "Veloxio Technologies",
@@ -223,7 +231,7 @@
       "roleUrl": "https://wellfound.com/company/yummyperks/jobs",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 190,
+      "priorityScore": 160,
       "directAtsCandidates": [],
       "knownRadarCompany": null,
       "companyPages": [],
@@ -250,7 +258,7 @@
       "roleUrl": "https://wellfound.com/company/decentro/jobs",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 110,
+      "priorityScore": 90,
       "directAtsCandidates": [],
       "knownRadarCompany": null,
       "companyPages": [],

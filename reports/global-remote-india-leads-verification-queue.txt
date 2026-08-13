@@ -1,9 +1,3 @@
 Junior Source Verification Queue
 Discovery-only. Do not send these jobs directly.
 
-1. Work Force Nexus | score=84 | fresh=1 | junior=1 | sources=RemoteOKGlobal
-   sample: Junior QA Tester
-   search: Work Force Nexus careers
-   search: Work Force Nexus jobs India
-   search: Work Force Nexus software engineer I India careers
-

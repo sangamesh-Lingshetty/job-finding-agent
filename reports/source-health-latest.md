@@ -1,6 +1,6 @@
 # Source Health Report
 
-Generated: 2026-08-13T11:32:51.526Z
+Generated: 2026-08-13T11:56:52.221Z
 Target: Software Engineer, 0-4 years, India / Remote
 Radar health sample: offset=rotating, limit=30, concurrency=2, company timeout=15000ms
 
@@ -15,11 +15,11 @@ This is report-only. No cache writes, no Telegram sends, no gate relaxation.
 - Sources with jobs: 5
 - Sources with 0 jobs: 2
 - Sources failed/timed out: 0
-- Raw jobs: 803
-- Unique jobs: 680
-- Passed India: 461
-- Passed freshness: 283
-- Passed India + freshness: 231
+- Raw jobs: 804
+- Unique jobs: 681
+- Passed India: 462
+- Passed freshness: 285
+- Passed India + freshness: 232
 - Passed 0-4/profile: 70
 - Passed work modes: remote=9, hybrid=5, onsite=56
 
@@ -27,13 +27,13 @@ This is report-only. No cache writes, no Telegram sends, no gate relaxation.
 
 | Source | Status | Raw | Unique | India | Fresh | India+Fresh | 0-4/Profile | Remote | Hybrid | Onsite | Top Rejects | Duration |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
-| ProductCompanyRadar | healthy | 544 | 443 | 266 | 94 | 59 | 8 | 0 | 1 | 7 | freshness=207, india=177, role=35, level=16 | 37287ms |
-| RemotiveIndia | healthy | 18 | 18 | 6 | 8 | 5 | 1 | 1 | 0 | 0 | india=12, role=3, blocked=1, freshness=1 | 3203ms |
-| TheMuseIndia | healthy | 43 | 42 | 16 | 12 | 3 | 0 | 0 | 0 | 0 | india=26, freshness=13, role=3 | 7554ms |
-| AdzunaIndia | healthy | 190 | 171 | 165 | 161 | 156 | 53 | 0 | 4 | 49 | level=81, role=22, freshness=9, india=6 | 8428ms |
-| AdzunaVerifiedIndia | zero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | 5611ms |
-| WellfoundVerifiedResearch | healthy | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 0 | 0 | - | 566ms |
-| CutshortVerifiedIndia | zero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | 5294ms |
+| ProductCompanyRadar | healthy | 545 | 444 | 267 | 96 | 60 | 8 | 0 | 1 | 7 | freshness=207, india=177, role=35, level=17 | 35294ms |
+| RemotiveIndia | healthy | 18 | 18 | 6 | 8 | 5 | 1 | 1 | 0 | 0 | india=12, role=3, blocked=1, freshness=1 | 3607ms |
+| TheMuseIndia | healthy | 43 | 42 | 16 | 12 | 3 | 0 | 0 | 0 | 0 | india=26, freshness=13, role=3 | 8416ms |
+| AdzunaIndia | healthy | 190 | 171 | 165 | 161 | 156 | 53 | 0 | 4 | 49 | level=81, role=22, freshness=9, india=6 | 7830ms |
+| AdzunaVerifiedIndia | zero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | 5615ms |
+| WellfoundVerifiedResearch | healthy | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 0 | 0 | - | 448ms |
+| CutshortVerifiedIndia | zero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | - | 7682ms |
 
 ## Passed Samples
 
@@ -70,11 +70,15 @@ This is report-only. No cache writes, no Telegram sends, no gate relaxation.
 ### CutshortVerifiedIndia
 
 - Parsed pass candidates: 0
-- Parsed rejected candidates: 1
+- Parsed rejected candidates: 201
 - Diagnostic errors: 0
-- Top candidate rejects: company_name=1
+- Top candidate rejects: raw_not_remote_only=76, raw_company_pattern=39, raw_hiring_for_client=38, raw_title_or_experience=36, raw_company_name=10
 
-- Rejected: AI/ML Engineer – Fresher - httpswwwicloudemscomvlog (Remote India, 2026-08-05) -> company_name
+- Rejected: Graphics Designer - Iitil (Remote India, 2026-08-13) -> raw_title_or_experience
+- Rejected: Node.js Developer - Gunpowder Innovations (Remote India, 2026-08-12) -> raw_title_or_experience
+- Rejected: Customer Success Manager - Ridy Inc (Remote India, 2026-08-12) -> raw_title_or_experience
+- Rejected: Talent Acquisition Intern - Incubyte (Remote India, 2026-08-12) -> raw_company_pattern
+- Rejected: AI/ML Consultant | Part Time - WINIT (Remote India, 2026-07-10) -> raw_company_pattern
 
 ## Brutal Read
 

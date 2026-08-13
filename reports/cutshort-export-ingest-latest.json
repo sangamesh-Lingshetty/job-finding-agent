@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-08-13T12:10:23.256Z",
+  "inputPath": "D:\\job hunting agent\\data\\company-seeds\\cutshort-remote-export.txt",
+  "outputLeadsPath": "D:\\job hunting agent\\data\\company-seeds\\cutshort-verified-role-leads.json",
+  "verifiedResearchPath": "D:\\job hunting agent\\data\\verified-junior-backup-research.json",
+  "skipped": true,
+  "reason": "input_text_not_found_or_empty",
+  "summary": {
+    "rawCandidates": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "appended": 0,
+    "duplicates": 0,
+    "maxAppend": 40
+  },
+  "rejectionMix": {},
+  "accepted": [],
+  "appended": [],
+  "rejected": []
+}

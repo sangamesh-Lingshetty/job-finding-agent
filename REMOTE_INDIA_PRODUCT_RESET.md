@@ -16338,6 +16338,137 @@ Validation:
 - `node --test test/productCompanyRadar.test.js` passed.
 - `npm.cmd run quality:daily` completed successfully.
 
+## 2026-08-13 - Cutshort Manual Winner Ingest
+
+Goal:
+
+Add a controlled `cutshort:ingest` flow like `wellfound:ingest`, so founder/manual Cutshort saved-search winners can enter the same verified-source gate without relying on broad noisy Cutshort category pages.
+
+Why this matters:
+
+- Broad `CutshortVerifiedIndia` parsing is structurally repaired, but the latest live source-health run accepted `0/201` current category rows because the strict gate rejected noisy/non-remote/non-junior/service/client-hiring rows.
+- That is the correct no-noise behavior.
+- The missing lane was a manual/export path for already-proven Cutshort winners:
+  - founder finds strong Cutshort Remote India SWE-family job
+  - paste/export into `data/company-seeds/cutshort-remote-export.txt`
+  - run `npm.cmd run cutshort:ingest`
+  - only rows passing the existing verified-source gate are appended
+
+Code changes:
+
+1. Added `scripts/ingest-cutshort-remote-export.js`
+   - Input:
+     - `data/company-seeds/cutshort-remote-export.txt`
+     - override with `CUTSHORT_EXPORT_TEXT_PATH`
+   - Output reports:
+     - `reports/cutshort-export-ingest-latest.json`
+     - `reports/cutshort-export-ingest-latest.md`
+   - Accepted role leads:
+     - `data/company-seeds/cutshort-verified-role-leads.json`
+   - Verified source rows:
+     - appends to `data/verified-junior-backup-research.json`
+   - Supports:
+     - JSON arrays/objects with `jobs`, `results`, or `data`
+     - pasted text blocks with title/company/location/posted/Cutshort URL
+   - Calls the existing gate:
+     - `getVerifiedBoardBackupRejectionReason`
+   - Does not promote anything to `ProductCompanyRadar`.
+   - Does not send Telegram messages.
+
+2. Added package script:
+   - `npm.cmd run cutshort:ingest`
+
+3. Updated `scripts/run-remote-first-daily-process.js`
+   - Added non-required stage:
+     - `cutshort_export_ingest`
+   - Added daily process summary:
+     - skipped
+     - raw candidates
+     - accepted
+     - rejected
+     - appended
+     - duplicates
+   - If no Cutshort paste exists, it writes a skipped report and continues safely.
+
+4. Added regression test:
+   - `test/cutshortIngest.test.js`
+   - Confirms a strict fresh Remote India junior software row can pass.
+   - Confirms a bad/senior row does not silently pass.
+
+How to use:
+
+1. Paste only strong Cutshort saved-search winners into:
+   - `data/company-seeds/cutshort-remote-export.txt`
+2. Use blocks like:
+
+```text
+SDE Intern
+Decentro
+Remote India
+0-1 years internship building APIs with Node, React, and TypeScript
+Posted today
+https://cutshort.io/job/sde-intern-decentro-abc123
+```
+
+3. Run:
+
+```text
+npm.cmd run cutshort:ingest
+```
+
+4. If rows pass:
+   - they become `CutshortVerifiedIndia` verified startup source rows
+   - they are eligible for the existing preview/Telegram verified-source lane
+   - they should still be backtraced to official company careers/ATS before ProductCompanyRadar promotion
+
+Product boundary:
+
+- Cutshort remains a verified startup source and discovery lane.
+- Cutshort is not treated as broad raw job-board supply.
+- No job is shown just because it appears on Cutshort.
+- It must still pass:
+  - clean company name
+  - verified source name
+  - fresh window
+  - Remote India / India-eligible remote
+  - junior/open software-family proof
+  - profile score threshold
+
+Onsite/category count note:
+
+- Latest full daily quality report showed:
+  - final preview jobs: `25`
+  - preview work modes: `remote=19`, `hybrid=0`, `onsite=6`
+- If deployed UI shows fewer onsite jobs, that does not automatically mean the report is wrong.
+- The report is a full live quality run.
+- The UI uses the deployed preview API/cache at request time, selected role/work-mode dropdown, and fresh/older split.
+- To compare apples-to-apples, run the same deployed preview request after cache warm and check the response `workModeCounts`.
+- Telegram remains tighter than preview and currently delivers top remote-first strong matches only.
+
+Validation:
+
+- `node --check scripts/ingest-cutshort-remote-export.js` passed.
+- `node --check scripts/run-remote-first-daily-process.js` passed.
+- `node --check test/cutshortIngest.test.js` passed.
+- `node --test test/cutshortIngest.test.js test/jobSources.test.js` passed.
+- `npm.cmd run cutshort:ingest` passed with empty input and wrote a skipped report.
+- `git -c safe.directory="D:/job hunting agent" diff --check` passed.
+
+Next move:
+
+1. Use Cutshort manually only for strong saved-search winners, not broad category pages.
+2. Keep expanding direct official Remote India producers through:
+   - Cutshort winner
+   - company website/careers
+   - ATS/source proof
+   - existing gates
+   - ProductCompanyRadar promotion only after proof
+3. Continue daily target:
+   - fresh strong preview supply
+   - remote first
+   - hybrid/onsite visible in preview after remote
+   - Telegram stays curated, not crowded
+
 ## 2026-08-13 - Preview Uncapped Work-Mode Sections
 
 User direction:
@@ -16532,6 +16663,110 @@ Validation:
 - `npm.cmd run quality:daily` completed with real network access.
 - `npm.cmd run wellfound:startup-radar` completed.
 - `WELLFOUND_BATCH_BACKTRACE_LIMIT=20 npm.cmd run wellfound:batch-backtrace` completed.
+- `git -c safe.directory="D:/job hunting agent" diff --check` passed.
+
+## 2026-08-13 - Cutshort Verified India Parser Repair
+
+Goal:
+
+Repair `CutshortVerifiedIndia` as a low-noise verified startup platform source. This source must not turn NextOffer into another crowded job board. Cutshort rows are allowed only when they pass the same strict verified-source gates:
+
+- Remote India / India-eligible remote.
+- Software-family role.
+- 0-4 / junior / open-level proof.
+- Clean company name.
+- No client-hiring/staffing/agency/recruiting rows.
+- Freshness and profile score gates.
+
+Problem found:
+
+- Live Cutshort pages currently expose jobs in `props.pageProps.pageData.jobs`.
+- The existing parser only read the old React Query path:
+  - `props.pageProps.dehydratedState.queries[0].state.data.data.pageData.jobs`
+- Source health therefore had weak visibility into current Cutshort rows.
+- Diagnostics only showed post-parser candidates, so it was unclear whether Cutshort had no good jobs or the parser was missing the live page shape.
+
+Code changes:
+
+1. `frontend/lib/jobSources.js`
+   - Added `extractCutshortJobRowsFromHtml`.
+   - Parser now supports both:
+     - current `pageProps.pageData.jobs`
+     - older `dehydratedState.queries[*].state.data.data.pageData.jobs`
+   - Added dedupe by Cutshort `_id`.
+   - Added `getCutshortCompanyName` fallback:
+     - `companyDetails.name`
+     - `companyId.name`
+     - `company.name`
+     - `companyName`
+   - Added exact Cutshort software pages:
+     - `https://cutshort.io/jobs/software-developer-jobs`
+     - `https://cutshort.io/jobs/software-engineer-jobs`
+   - Added raw diagnostics before strict filtering:
+     - `raw_missing_required_fields`
+     - `raw_company_name`
+     - `raw_hiring_for_client`
+     - `raw_company_type`
+     - `raw_company_pattern`
+     - `raw_not_remote_only`
+     - `raw_title_or_experience`
+   - Added narrow safe allowance for Cutshort companies labeled `Services` only when the company text has product/startup/AI/platform signals.
+   - Still rejects agency/staffing/recruiting/client-hiring/company-name garbage.
+
+2. `test/jobSources.test.js`
+   - Added regression coverage for current `pageProps.pageData.jobs`.
+   - Added coverage for fallback company name from `companyId.name`.
+   - Added coverage that product-like `Services` companies can parse only when other strict signals are present.
+
+Live validation:
+
+- Command: `npm.cmd run source:health`
+- Cutshort pages parsed: current live pages are visible now.
+- Cutshort accepted candidates: `0`
+- Cutshort raw rejected candidates: `201`
+- Diagnostic errors: `0`
+- Top raw rejection reasons:
+  - `raw_not_remote_only=76`
+  - `raw_company_pattern=39`
+  - `raw_hiring_for_client=38`
+  - `raw_title_or_experience=36`
+  - `raw_company_name=10`
+
+Important live examples:
+
+1. `Node.js Developer - Gunpowder Innovations`
+   - Remote India.
+   - Product-ish services company.
+   - Rejected correctly because experience is `3-5 years`, outside strict junior 0-4 gate.
+2. `AI/ML Engineer - Fresher - httpswwwicloudemscomvlog`
+   - Rejected correctly because the company name is malformed/garden-path spam.
+3. Multiple rows rejected because they are not remote-only, hiring for clients, agency/recruiting-like, or not software-family junior roles.
+
+Brutal read:
+
+- Cutshort integration is now structurally repaired.
+- It did not add jobs today because current live Cutshort rows are not clean enough for the strict NextOffer promise.
+- This is a good no-noise outcome: `201` rows were inspected and `0` were allowed through.
+- The parser is no longer the main blocker. The blocker is Cutshort supply quality for today's strict 0-4 remote software lane.
+
+Next move:
+
+1. Keep `CutshortVerifiedIndia` enabled as a monitored verified-source lane.
+2. Do not loosen it further unless we can prove the accepted rows are genuinely product/startup engineering roles.
+3. Add manual/export ingestion for specific Cutshort saved-search winners when users/founder can paste clean rows.
+4. Continue remote supply growth through:
+   - ProductCompanyRadar official ATS producers.
+   - Wellfound verified startup rows.
+   - Official backtrace from platform winners.
+5. Next high-leverage code task:
+   - Add a small `cutshort:ingest` path similar to Wellfound ingest, so manually collected Cutshort winners can enter the verified-source gate without depending on broad Cutshort category pages.
+
+Validation:
+
+- `node --check frontend/lib/jobSources.js` passed.
+- `node --check test/jobSources.test.js` passed.
+- `node --test test/jobSources.test.js` passed.
+- `npm.cmd run source:health` completed with real network access.
 - `git -c safe.directory="D:/job hunting agent" diff --check` passed.
 
 ## 2026-08-13 - Post-Profile Audit + Direct Candidate Pool Fix

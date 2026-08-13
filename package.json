@@ -49,6 +49,7 @@
     "wellfound:startup-radar": "node scripts/build-wellfound-startup-radar-report.js",
     "wellfound:ingest": "node scripts/ingest-wellfound-remote-export.js",
     "wellfound:batch-backtrace": "node scripts/run-wellfound-batch-backtrace.js",
+    "cutshort:ingest": "node scripts/ingest-cutshort-remote-export.js",
     "cutshort:batch-backtrace": "node scripts/run-cutshort-batch-backtrace.js",
     "cache:clear": "node scripts/clear-job-cache.js",
     "cache:warm": "node scripts/warm-strict-india-cache.js",

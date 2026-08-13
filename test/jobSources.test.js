@@ -39,6 +39,22 @@ function makeCutshortHtml(jobs) {
   )}</script></body></html>`;
 }
 
+function makeCutshortPageDataHtml(jobs) {
+  const data = {
+    props: {
+      pageProps: {
+        pageData: {
+          jobs,
+        },
+      },
+    },
+  };
+
+  return `<html><body><script id="__NEXT_DATA__" type="application/json">${JSON.stringify(
+    data,
+  )}</script></body></html>`;
+}
+
 test("Cutshort parser keeps only strict product/startup junior remote software rows", () => {
   const jobs = [
     {
@@ -92,6 +108,51 @@ test("Cutshort parser keeps only strict product/startup junior remote software r
   assert.equal(parsed[0].location, "Remote India");
   assert.match(parsed[0].description, /Experience: 0-0\.6 years/);
   assert.match(parsed[0].posted, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test("Cutshort parser supports current pageData jobs shape and company fallback", () => {
+  const parsed = parseCutshortVerifiedIndiaJobsFromHtml(
+    makeCutshortPageDataHtml([
+      {
+        _id: "6a7cb566d9f0ecab3009435e",
+        publicUrl: "https://cutshort.io/job/Node-js-Developer-Gunpowder-Innovations-YRNMqE8N",
+        headline: "Node.js Developer",
+        hiringForClient: false,
+        allSkills: ["NodeJS", "Javascript", "PostgreSQL"],
+        locations: [],
+        companyDetails: {
+          type: "Services",
+          description: "Developer tools product startup",
+        },
+        companyId: {
+          name: "Gunpowder Innovations",
+        },
+        expRange: { min: 1, max: 3 },
+        sanitizedComment: "<p>Build backend product APIs.</p>",
+        remoteType: "remote_only",
+        locationsText: "Remote only",
+      },
+      {
+        _id: "6a72dc5771fb1750ad6dd99e",
+        publicUrl: "https://cutshort.io/job/AI-ML-Engineer-Fresher-httpswwwicloudemscomvlog-rB8npqQg",
+        headline: "AI/ML Engineer - Fresher",
+        hiringForClient: false,
+        companyDetails: {
+          name: "httpswwwicloudemscomvlog",
+          type: "Product",
+        },
+        expRange: { min: 0, max: 1 },
+        sanitizedComment: "<p>AI internship.</p>",
+        remoteType: "remote_only",
+        locationsText: "Remote only",
+      },
+    ]),
+    "https://cutshort.io/jobs/remote-jobs",
+  );
+
+  assert.equal(parsed.length, 2);
+  assert.equal(parsed[0].company, "Gunpowder Innovations");
+  assert.equal(parsed[0].location, "Remote India");
 });
 
 test("Himalayas parser keeps current-schema full-time India or worldwide junior engineering rows", () => {

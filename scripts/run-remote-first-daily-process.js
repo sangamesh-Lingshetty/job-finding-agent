@@ -56,6 +56,10 @@ function buildStages() {
       timeoutMs: numberEnv("REMOTE_DAILY_WELLFOUND_INGEST_TIMEOUT_MS", 60 * 1000),
       required: false,
     }),
+    stage("cutshort_export_ingest", ["scripts/ingest-cutshort-remote-export.js"], {
+      timeoutMs: numberEnv("REMOTE_DAILY_CUTSHORT_INGEST_TIMEOUT_MS", 60 * 1000),
+      required: false,
+    }),
     stage("manual_remote_source_discovery", ["scripts/build-manual-remote-source-discovery.js"], {
       timeoutMs: numberEnv("REMOTE_DAILY_MANUAL_DISCOVERY_TIMEOUT_MS", 60 * 1000),
       required: false,
@@ -245,6 +249,18 @@ function getWellfoundIngestSummary() {
   };
 }
 
+function getCutshortIngestSummary() {
+  const report = readJson(path.join(REPORTS_DIR, "cutshort-export-ingest-latest.json"));
+  return {
+    skipped: Boolean(report.skipped),
+    rawCandidates: report.summary?.rawCandidates || 0,
+    accepted: report.summary?.accepted || 0,
+    appended: report.summary?.appended || 0,
+    duplicates: report.summary?.duplicates || 0,
+    rejected: report.summary?.rejected || 0,
+  };
+}
+
 function getWellfoundStartupRadarSummary() {
   const report = readJson(path.join(REPORTS_DIR, "wellfound-startup-radar-latest.json"));
   return {
@@ -261,6 +277,7 @@ function buildSummary() {
     dailyQuality: getDailyQualitySummary(),
     wellfoundStartupRadar: getWellfoundStartupRadarSummary(),
     wellfoundIngest: getWellfoundIngestSummary(),
+    cutshortIngest: getCutshortIngestSummary(),
     resolver: getResolverSummary(),
     candidateScout: getCandidateScoutSummary(),
     radarWarm: getRadarWarmSummary(),
@@ -271,6 +288,7 @@ function buildMarkdown(report) {
   const q = report.summary.dailyQuality;
   const startupRadar = report.summary.wellfoundStartupRadar;
   const wellfound = report.summary.wellfoundIngest;
+  const cutshort = report.summary.cutshortIngest;
   const resolver = report.summary.resolver;
   const scout = report.summary.candidateScout;
   const warm = report.summary.radarWarm;
@@ -289,12 +307,13 @@ function buildMarkdown(report) {
     "1. Measure current quality first.",
     "2. Convert pasted Wellfound Discover startups into a report-only StartupRadar backtrace queue.",
     "3. Ingest a pasted Wellfound Remote export into strict verified startup source rows when present.",
-    "4. Normalize manual/API remote leads into official-source candidates.",
-    "5. Resolve verified winners into official-source candidates.",
-    "6. Scout a small official ATS candidate batch without remeasuring approved companies.",
-    "7. Build source priority so promotion work is evidence-led.",
-    "8. Warm direct ProductCompanyRadar cache with slow-safe chunk size 5.",
-    "9. Measure role release readiness from cache.",
+    "4. Ingest pasted Cutshort saved-search winners into the same strict verified-source gate when present.",
+    "5. Normalize manual/API remote leads into official-source candidates.",
+    "6. Resolve verified winners into official-source candidates.",
+    "7. Scout a small official ATS candidate batch without remeasuring approved companies.",
+    "8. Build source priority so promotion work is evidence-led.",
+    "9. Warm direct ProductCompanyRadar cache with slow-safe chunk size 5.",
+    "10. Measure role release readiness from cache.",
     "",
     "## Stages",
     "",
@@ -343,6 +362,16 @@ function buildMarkdown(report) {
     `- Accepted fresh junior remote roles: ${wellfound.accepted}`,
     `- New verified source rows appended: ${wellfound.appended}`,
     `- Existing duplicates skipped: ${wellfound.duplicates}`,
+    "",
+    "## Cutshort Export Ingest",
+    "",
+    `- Skipped: ${cutshort.skipped ? "yes" : "no"}`,
+    `- Raw remote candidates: ${cutshort.rawCandidates}`,
+    `- Accepted fresh junior remote roles: ${cutshort.accepted}`,
+    `- Rejected candidates: ${cutshort.rejected}`,
+    `- New verified source rows appended: ${cutshort.appended}`,
+    `- Existing duplicates skipped: ${cutshort.duplicates}`,
+    "- Pasted Cutshort winners pass the same verified-source gate before they can feed preview/Telegram.",
     "",
     "## Resolver",
     "",

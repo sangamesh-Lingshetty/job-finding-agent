@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-08-13T11:32:51.526Z",
-  "durationMs": 122207,
+  "generatedAt": "2026-08-13T11:56:52.221Z",
+  "durationMs": 142178,
   "targetUser": {
     "id": "source-health-software-0-4",
     "job_role": "Software Engineer",
@@ -20,11 +20,11 @@
     "sourcesWithJobs": 5,
     "sourcesWithZeroJobs": 2,
     "sourcesFailed": 0,
-    "rawJobs": 803,
-    "uniqueJobs": 680,
-    "passedIndia": 461,
-    "passedFresh": 283,
-    "passedIndiaFresh": 231,
+    "rawJobs": 804,
+    "uniqueJobs": 681,
+    "passedIndia": 462,
+    "passedFresh": 285,
+    "passedIndiaFresh": 232,
     "passedProfile": 70,
     "remote": 9,
     "hybrid": 5,
@@ -35,20 +35,20 @@
       "source": "ProductCompanyRadar",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T11:30:49.325Z",
-      "durationMs": 37287,
+      "startedAt": "2026-08-13T11:54:30.047Z",
+      "durationMs": 35294,
       "timedOut": false,
       "error": "",
-      "rawCount": 544,
-      "uniqueCount": 443,
-      "passedIndiaCount": 266,
-      "passedFreshCount": 94,
-      "passedIndiaFreshCount": 59,
+      "rawCount": 545,
+      "uniqueCount": 444,
+      "passedIndiaCount": 267,
+      "passedFreshCount": 96,
+      "passedIndiaFreshCount": 60,
       "passedProfileCount": 8,
       "remoteCount": 0,
       "hybridCount": 1,
       "onsiteCount": 7,
-      "rejectedCount": 435,
+      "rejectedCount": 436,
       "topRejectReasons": [
         {
           "key": "freshness",
@@ -64,31 +64,31 @@
         },
         {
           "key": "level",
-          "count": 16
+          "count": 17
         }
       ],
       "locationStatusCounts": {
         "india_rejected": 177,
-        "india_onsite_verified": 169,
+        "india_onsite_verified": 170,
         "india_hybrid_verified": 41,
         "india_remote_verified": 56
       },
       "freshnessCounts": {
         "recent": 77,
         "archive": 240,
-        "older": 86,
+        "older": 85,
         "fresh": 9,
-        "hot": 8,
+        "hot": 10,
         "unknown": 23
       },
       "queueQualified": 7,
       "queueBreakdown": {
-        "freshness": 349,
-        "stale": 349,
-        "location": 35,
+        "freshness": 348,
+        "stale": 348,
+        "location": 36,
         "blocked": 0,
         "role": 35,
-        "level": 16,
+        "level": 17,
         "stack": 0,
         "lowScore": 1,
         "alreadySent": 0,
@@ -96,7 +96,7 @@
         "noRestrictionRemote": 0,
         "globalIndiaEligible": 0,
         "indiaHybrid": 11,
-        "indiaOnsite": 43
+        "indiaOnsite": 44
       },
       "diagnostics": null,
       "samplePassedJobs": [
@@ -161,8 +161,8 @@
       "source": "RemotiveIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T11:30:49.568Z",
-      "durationMs": 3203,
+      "startedAt": "2026-08-13T11:54:30.249Z",
+      "durationMs": 3607,
       "timedOut": false,
       "error": "",
       "rawCount": 18,
@@ -239,8 +239,8 @@
       "source": "TheMuseIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T11:30:49.571Z",
-      "durationMs": 7554,
+      "startedAt": "2026-08-13T11:54:30.254Z",
+      "durationMs": 8416,
       "timedOut": false,
       "error": "",
       "rawCount": 43,
@@ -303,8 +303,8 @@
       "source": "AdzunaIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T11:30:49.574Z",
-      "durationMs": 8428,
+      "startedAt": "2026-08-13T11:54:30.257Z",
+      "durationMs": 7830,
       "timedOut": false,
       "error": "",
       "rawCount": 190,
@@ -428,8 +428,8 @@
       "source": "AdzunaVerifiedIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T11:30:49.582Z",
-      "durationMs": 5611,
+      "startedAt": "2026-08-13T11:54:30.260Z",
+      "durationMs": 5615,
       "timedOut": false,
       "error": "",
       "rawCount": 0,
@@ -469,8 +469,8 @@
       "source": "WellfoundVerifiedResearch",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T11:30:49.586Z",
-      "durationMs": 566,
+      "startedAt": "2026-08-13T11:54:30.263Z",
+      "durationMs": 448,
       "timedOut": false,
       "error": "",
       "rawCount": 8,
@@ -571,8 +571,8 @@
       "source": "CutshortVerifiedIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T11:30:50.149Z",
-      "durationMs": 5294,
+      "startedAt": "2026-08-13T11:54:30.709Z",
+      "durationMs": 7682,
       "timedOut": false,
       "error": "",
       "rawCount": 0,
@@ -607,24 +607,80 @@
       },
       "diagnostics": {
         "candidateCount": 0,
-        "rejectedCandidateCount": 1,
+        "rejectedCandidateCount": 201,
         "errorCount": 0,
         "topCandidateRejectReasons": [
           {
-            "key": "company_name",
-            "count": 1
+            "key": "raw_not_remote_only",
+            "count": 76
+          },
+          {
+            "key": "raw_company_pattern",
+            "count": 39
+          },
+          {
+            "key": "raw_hiring_for_client",
+            "count": 38
+          },
+          {
+            "key": "raw_title_or_experience",
+            "count": 36
+          },
+          {
+            "key": "raw_company_name",
+            "count": 10
           }
         ],
         "sampleRejectedCandidates": [
           {
-            "id": "cutshort-verified-in-6a72dc5771fb1750ad6dd99e",
-            "title": "AI/ML Engineer – Fresher",
-            "company": "httpswwwicloudemscomvlog",
+            "id": "cutshort-raw-6a7d4c57db541150b2742647",
+            "title": "Graphics Designer",
+            "company": "Iitil",
             "location": "Remote India",
-            "posted": "2026-08-05",
-            "url": "https://cutshort.io/job/AI-ML-Engineer-Fresher-httpswwwicloudemscomvlog-rB8npqQg",
+            "posted": "2026-08-13",
+            "url": "https://cutshort.io/job/Graphics-Designer-Iitil-Pf1M7Rym",
             "pageUrl": "https://cutshort.io/jobs/remote-jobs",
-            "rejectReason": "company_name"
+            "rejectReason": "raw_title_or_experience"
+          },
+          {
+            "id": "cutshort-raw-6a7cb566d9f0ecab3009435e",
+            "title": "Node.js Developer",
+            "company": "Gunpowder Innovations",
+            "location": "Remote India",
+            "posted": "2026-08-12",
+            "url": "https://cutshort.io/job/Node-js-Developer-Gunpowder-Innovations-YRNMqE8N",
+            "pageUrl": "https://cutshort.io/jobs/remote-jobs",
+            "rejectReason": "raw_title_or_experience"
+          },
+          {
+            "id": "cutshort-raw-6a7c94c80f69bd3860f3029c",
+            "title": "Customer Success Manager",
+            "company": "Ridy Inc",
+            "location": "Remote India",
+            "posted": "2026-08-12",
+            "url": "https://cutshort.io/job/Customer-Success-Manager-Ridy-Inc-qQHkPTDt",
+            "pageUrl": "https://cutshort.io/jobs/remote-jobs",
+            "rejectReason": "raw_title_or_experience"
+          },
+          {
+            "id": "cutshort-raw-6a7c7a6d69faeffe6ab6674c",
+            "title": "Talent Acquisition Intern",
+            "company": "Incubyte",
+            "location": "Remote India",
+            "posted": "2026-08-12",
+            "url": "https://cutshort.io/job/Talent-Acquisition-Intern-Incubyte-Ep6SyY8G",
+            "pageUrl": "https://cutshort.io/jobs/remote-jobs",
+            "rejectReason": "raw_company_pattern"
+          },
+          {
+            "id": "cutshort-raw-6a50ee66cd9cafcd550c320c",
+            "title": "AI/ML Consultant | Part Time",
+            "company": "WINIT",
+            "location": "Remote India",
+            "posted": "2026-07-10",
+            "url": "https://cutshort.io/job/AI-ML-Consultant-Part-Time-WINIT-arkxw7jX",
+            "pageUrl": "https://cutshort.io/jobs/remote-jobs",
+            "rejectReason": "raw_company_pattern"
           }
         ],
         "sampleAcceptedCandidates": [],

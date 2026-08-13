@@ -392,6 +392,8 @@ const VERIFIED_JUNIOR_BACKUP_SEARCH_QUERIES = [
 
 const CUTSHORT_VERIFIED_INDIA_URLS = [
   "https://cutshort.io/jobs/remote-jobs",
+  "https://cutshort.io/jobs/software-developer-jobs",
+  "https://cutshort.io/jobs/software-engineer-jobs",
   "https://cutshort.io/jobs/backend-developer-jobs",
   "https://cutshort.io/jobs/fullstack-developer-jobs",
   "https://cutshort.io/jobs/frontend-developer-jobs",
@@ -448,6 +450,19 @@ const VERIFIED_JUNIOR_REJECT_TITLE_PATTERNS = [
 ];
 
 const CUTSHORT_ALLOWED_COMPANY_TYPES = new Set(["product", "products services"]);
+const CUTSHORT_SERVICE_PRODUCT_SIGNAL_PATTERNS = [
+  /\bproduct\b/i,
+  /\bsaas\b/i,
+  /\bplatform\b/i,
+  /\bdeveloper\s+tools?\b/i,
+  /\bfintech\b/i,
+  /\bhealth\s*tech\b/i,
+  /\bai\b/i,
+  /\bmachine\s+learning\b/i,
+  /\bengineering\s+team\b/i,
+  /\btechnology\s*-?\s*first\b/i,
+  /\bstartup\b/i,
+];
 
 const CUTSHORT_REJECT_COMPANY_PATTERNS = [
   /\bagency\b/i,
@@ -728,18 +743,38 @@ function getCutshortCompanyType(raw = {}) {
   return normalizeTerm(raw.companyDetails?.type || "");
 }
 
+function getCutshortCompanyName(raw = {}) {
+  return safeText(
+    raw.companyDetails?.name ||
+      raw.companyId?.name ||
+      raw.company?.name ||
+      raw.companyName ||
+      "",
+    160,
+  );
+}
+
 function getCutshortCompanyText(raw = {}) {
   return [
-    raw.companyDetails?.name,
+    getCutshortCompanyName(raw),
     raw.companyDetails?.type,
     raw.companyDetails?.description,
     raw.companyDetails?.sanitizedDescription,
-    raw.companyId?.name,
     raw.headline,
   ]
     .map((value) => safeText(value, 300))
     .filter(Boolean)
     .join(" ");
+}
+
+function isCutshortAllowedCompanyType(raw = {}) {
+  const companyType = getCutshortCompanyType(raw);
+  const companyText = getCutshortCompanyText(raw);
+
+  if (CUTSHORT_ALLOWED_COMPANY_TYPES.has(companyType)) return true;
+  if (companyType !== "services") return false;
+
+  return CUTSHORT_SERVICE_PRODUCT_SIGNAL_PATTERNS.some((pattern) => pattern.test(companyText));
 }
 
 function isCutshortVerifiedJuniorTitle(raw = {}) {
@@ -762,13 +797,12 @@ function isCutshortVerifiedJuniorTitle(raw = {}) {
 }
 
 function isCutshortVerifiedJuniorIndiaJob(raw = {}) {
-  const companyType = getCutshortCompanyType(raw);
   const companyText = getCutshortCompanyText(raw);
   const title = safeText(raw.headline, 240);
 
   if (!raw?._id || !title || !raw.publicUrl) return false;
   if (raw.hiringForClient) return false;
-  if (!CUTSHORT_ALLOWED_COMPANY_TYPES.has(companyType)) return false;
+  if (!isCutshortAllowedCompanyType(raw)) return false;
   if (CUTSHORT_REJECT_COMPANY_PATTERNS.some((pattern) => pattern.test(companyText))) return false;
   if (raw.remoteType !== "remote_only") return false;
   if (!isCutshortVerifiedJuniorTitle(raw)) return false;
@@ -804,7 +838,7 @@ function normalizeCutshortJob(raw = {}, pageUrl = "") {
   return {
     id: `cutshort-verified-in-${raw._id}`,
     title: safeText(raw.headline, 240),
-    company: safeText(raw.companyDetails?.name || raw.companyId?.name || ""),
+    company: getCutshortCompanyName(raw),
     location,
     salary: formatCutshortSalary(raw),
     url: raw.publicUrl,
@@ -825,14 +859,59 @@ function normalizeCutshortJob(raw = {}, pageUrl = "") {
   };
 }
 
-function parseCutshortVerifiedIndiaJobsFromHtml(html = "", pageUrl = "") {
+function extractCutshortJobRowsFromHtml(html = "") {
   const nextData = extractCutshortNextData(html);
-  const jobs =
-    nextData?.props?.pageProps?.dehydratedState?.queries?.[0]?.state?.data?.data?.pageData?.jobs;
+  const pageProps = nextData?.props?.pageProps || {};
+  const jobSets = [
+    pageProps.pageData?.jobs,
+    ...(Array.isArray(pageProps.dehydratedState?.queries)
+      ? pageProps.dehydratedState.queries.map(
+          (query) => query?.state?.data?.data?.pageData?.jobs,
+        )
+      : []),
+  ];
+  const seenIds = new Set();
+  const jobs = [];
 
-  if (!Array.isArray(jobs)) return [];
+  for (const jobSet of jobSets) {
+    if (!Array.isArray(jobSet)) continue;
 
-  return jobs.filter(isCutshortVerifiedJuniorIndiaJob).map((job) => normalizeCutshortJob(job, pageUrl));
+    for (const job of jobSet) {
+      if (!job?._id || seenIds.has(job._id)) continue;
+      seenIds.add(job._id);
+      jobs.push(job);
+    }
+  }
+
+  return jobs;
+}
+
+function getCutshortRawRejectReason(raw = {}) {
+  const companyText = getCutshortCompanyText(raw);
+
+  if (!raw?._id || !raw.publicUrl || !safeText(raw.headline, 240)) {
+    return "missing_required_fields";
+  }
+  if (!hasCleanVerifiedBackupCompanyName(getCutshortCompanyName(raw))) {
+    return "company_name";
+  }
+  if (raw.hiringForClient) return "hiring_for_client";
+  if (CUTSHORT_REJECT_COMPANY_PATTERNS.some((pattern) => pattern.test(companyText))) {
+    return "company_pattern";
+  }
+  if (raw.remoteType !== "remote_only") return "not_remote_only";
+  if (!isCutshortVerifiedJuniorTitle(raw)) return "title_or_experience";
+  if (!isCutshortAllowedCompanyType(raw)) return "company_type";
+
+  return "";
+}
+
+function parseCutshortVerifiedIndiaJobsFromHtml(html = "", pageUrl = "") {
+  const jobs = extractCutshortJobRowsFromHtml(html);
+
+  return jobs
+    .filter(isCutshortVerifiedJuniorIndiaJob)
+    .map((job) => normalizeCutshortJob(job, pageUrl));
 }
 
 function getCutshortVerifiedIndiaCandidateRejectReason(job = {}, users = []) {
@@ -872,7 +951,27 @@ async function inspectCutshortVerifiedIndia(users = []) {
         retryAttempts,
       );
       const html = await readTextResponse(res, `Cutshort Verified India diagnostics ${url}`);
+      const rawJobs = extractCutshortJobRowsFromHtml(html);
       const parsedJobs = parseCutshortVerifiedIndiaJobsFromHtml(html, url);
+
+      for (const rawJob of rawJobs) {
+        const rawRejectReason = getCutshortRawRejectReason(rawJob);
+        if (!rawRejectReason) continue;
+
+        rejected.push({
+          id: rawJob._id ? `cutshort-raw-${rawJob._id}` : "",
+          title: safeText(rawJob.headline, 240),
+          company: getCutshortCompanyName(rawJob),
+          location:
+            rawJob.remoteType === "remote_only"
+              ? "Remote India"
+              : safeText(rawJob.locationsText || "India"),
+          posted: getCutshortObjectIdDate(rawJob._id),
+          url: safeText(rawJob.publicUrl, 500),
+          pageUrl: url,
+          rejectReason: `raw_${rawRejectReason}`,
+        });
+      }
 
       for (const job of parsedJobs) {
         const rejectReason = getCutshortVerifiedIndiaCandidateRejectReason(job, users);

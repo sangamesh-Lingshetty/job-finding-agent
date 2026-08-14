@@ -1,0 +1,514 @@
+{
+  "generatedAt": "2026-08-14T20:21:24.014Z",
+  "startedAt": "2026-08-14T20:21:24.013Z",
+  "finishedAt": "2026-08-14T20:21:24.014Z",
+  "durationMs": 1,
+  "status": "report_only",
+  "reportOnly": true,
+  "targets": {
+    "freshQualifiedJobs": {
+      "current": 0,
+      "target": 10,
+      "met": false,
+      "gap": 10
+    },
+    "newlyFoundJobs": {
+      "current": 0,
+      "target": 5,
+      "met": false,
+      "gap": 5
+    },
+    "applyTodayJobs": {
+      "current": 0,
+      "target": 5,
+      "met": false,
+      "gap": 5
+    },
+    "directAtsJobs": {
+      "current": 0,
+      "target": 5,
+      "met": false,
+      "gap": 5
+    },
+    "visibleJobs": {
+      "current": 4,
+      "target": 25,
+      "met": false,
+      "gap": 21
+    }
+  },
+  "actions": [
+    {
+      "priority": 1,
+      "type": "increase_new_daily_supply",
+      "reason": "Only 0 newly found jobs; target is 5.",
+      "next": "Work Tavily/Wellfound/Cutshort leads through official-source resolver and scout before building more UI."
+    },
+    {
+      "priority": 1,
+      "type": "use_adzuna_for_company_discovery",
+      "reason": "Adzuna India produced 39 profile-fit rows and 29 verified-source candidates.",
+      "next": "Use Adzuna to backtrace companies to official ATS pages; do not deliver Adzuna board URLs directly."
+    },
+    {
+      "priority": 1,
+      "type": "verify_api_company_leads",
+      "reason": "Adzuna/Jooble junior discovery produced 43 company leads and 25 verification queue rows.",
+      "next": "Work the top queue through official careers/ATS backtrace, then scout before promotion."
+    },
+    {
+      "priority": 1,
+      "type": "continue_role_first_backtrace",
+      "reason": "Role-first found 2 gold producers and 4 companies needing official backtrace.",
+      "next": "Prioritize official-source resolution for the backtrace queue before broadening more queries."
+    },
+    {
+      "priority": 1,
+      "type": "resolve_wellfound_remote_company_sources",
+      "reason": "Wellfound remote-company paste produced 35 source leads and 35 company careers resolutions.",
+      "next": "Use Tavily/search only on the highest ranked companies to find official careers/ATS, then scout before promotion."
+    },
+    {
+      "priority": 2,
+      "type": "increase_direct_ats_supply",
+      "reason": "Only 0 direct ATS target jobs; target is 5.",
+      "next": "Promote only candidates with official careers/ATS proof and passing India/freshness/0-4 gates."
+    },
+    {
+      "priority": 2,
+      "type": "verify_official_ats_candidates",
+      "reason": "10 official ATS candidates are waiting in manual discovery.",
+      "next": "Run focused scout batches by ATS family and promote only proven producers."
+    },
+    {
+      "priority": 2,
+      "type": "tighten_jobspipe_query",
+      "reason": "JobsPipe smoke returned 1 raw jobs but no trusted fit or official-source candidates.",
+      "next": "Do not spend the full 10-credit run until the query shape improves."
+    },
+    {
+      "priority": 2,
+      "type": "pause_jobspipe_spend",
+      "reason": "JobsPipe probe spent 6 credits for 1 raw jobs and 0 promote candidates.",
+      "next": "Use JobsPipe only for targeted company/source verification until a new query shape proves better yield."
+    },
+    {
+      "priority": 2,
+      "type": "tighten_adzuna_verified_remote_gate",
+      "reason": "Adzuna verified India returned 1 raw rows but 0 visible verified-source rows.",
+      "next": "Keep the remote/hybrid label strict; use the company names as official-source leads."
+    },
+    {
+      "priority": 2,
+      "type": "use_jooble_for_company_discovery_only",
+      "reason": "Jooble yielded 66 discovery rows and is not trusted for direct delivery.",
+      "next": "Treat Jooble as a company-name signal; require official ATS proof before any promotion."
+    },
+    {
+      "priority": 2,
+      "type": "resolve_naukri_product_company_sources",
+      "reason": "Naukri product-company paste produced 0 backtrace-now and 22 check-next company seeds.",
+      "next": "Use it as India product-company radar only; search official careers/ATS for fresh remote/hybrid/India software roles before promotion."
+    },
+    {
+      "priority": 3,
+      "type": "increase_apply_today_lane",
+      "reason": "Only 0 Apply Today jobs; target is 5.",
+      "next": "Prioritize fresh direct ATS sources that published roles in the last 48 hours."
+    },
+    {
+      "priority": 3,
+      "type": "keep_findwork_low_priority",
+      "reason": "FindWork returned 313 raw rows but only 13 profile-fit rows.",
+      "next": "Use FindWork as occasional discovery fuel, not as a primary daily source."
+    },
+    {
+      "priority": 4,
+      "type": "increase_visible_quality_pool",
+      "reason": "Only 4 visible gated jobs; target is 25.",
+      "next": "Expand proven producers, not raw job boards."
+    }
+  ],
+  "summary": {
+    "dailyQuality": {
+      "generatedAt": "2026-08-14T20:06:09.712Z",
+      "companiesScanned": 1,
+      "fetchErrors": 0,
+      "jobsScanned": 14,
+      "indiaFreshnessPassed": 7,
+      "profilePassed": 7,
+      "visibleJobs": 4,
+      "freshQualifiedJobs": 0,
+      "newlyFoundJobs": 0,
+      "applyTodayJobs": 0,
+      "directAtsJobs": 0,
+      "directAtsNewArrivals": 0,
+      "dailySendableJobs": 4,
+      "dailyDirectJobs": 0,
+      "workModeCounts": {
+        "remote": 4,
+        "hybrid": 0,
+        "onsite": 0,
+        "other": 0
+      },
+      "deliveryWorkModeCounts": {
+        "remote": 4,
+        "hybrid": 0,
+        "onsite": 0,
+        "other": 0
+      }
+    },
+    "discovery": {
+      "jobsPipeSmoke": {
+        "mode": "live",
+        "skipped": false,
+        "creditsUsed": 1,
+        "rawJobs": 1,
+        "indiaValidJobs": 1,
+        "zeroToFourProfileFitJobs": 1,
+        "zeroToFourFitJobs": 0,
+        "trustedSupplyLeads": 0,
+        "officialSourceCandidates": 0,
+        "promoteCandidates": 0
+      },
+      "jobsPipeProbe": {
+        "mode": "live",
+        "skipped": false,
+        "creditsUsed": 6,
+        "rawJobs": 1,
+        "indiaValidJobs": 1,
+        "zeroToFourProfileFitJobs": 0,
+        "zeroToFourFitJobs": 0,
+        "trustedSupplyLeads": 0,
+        "officialSourceCandidates": 1,
+        "promoteCandidates": 0
+      },
+      "jobsPipeSupply": {
+        "mode": "live",
+        "skipped": false,
+        "creditsUsed": 2,
+        "rawJobs": 1,
+        "indiaValidJobs": 1,
+        "zeroToFourProfileFitJobs": 0,
+        "zeroToFourFitJobs": 0,
+        "trustedSupplyLeads": 0,
+        "officialSourceCandidates": 1,
+        "promoteCandidates": 0
+      },
+      "tavilyEnabled": true,
+      "tavilyQueriesRun": 3,
+      "tavilyOfficialAtsLeads": 2,
+      "tavilyCompanyCareerLeads": 1,
+      "tavilyVerifiedPlatformLeads": 0,
+      "tavilyPromoteCandidates": 0,
+      "handoffManualRows": 1,
+      "handoffAppendedManualRows": 0,
+      "handoffUpdatedManualRows": 1,
+      "handoffPlatformJobLeads": 0,
+      "tavilyPlatformAccepted": 8,
+      "wellfoundAccepted": 0,
+      "wellfoundAppended": 0,
+      "wellfoundStartup": {
+        "parsedCompanies": 71,
+        "backtraceNow": 20,
+        "checkNext": 15,
+        "sourceLeads": 35,
+        "officialAtsCandidates": 0,
+        "careersResolutions": 35
+      },
+      "naukriProduct": {
+        "parsedCompanies": 44,
+        "backtraceNow": 0,
+        "checkNext": 22,
+        "checkLater": 20,
+        "lowPriority": 2
+      },
+      "cutshortAccepted": 0,
+      "cutshortAppended": 0,
+      "manualOfficialAtsCandidates": 10,
+      "manualCareersToResolve": 2,
+      "mixedSourceGate": {
+        "generatedAt": "2026-08-14T19:29:04.096Z",
+        "networkRun": true,
+        "selectedSourceIds": [
+          "adzuna_verified_india",
+          "adzuna_india",
+          "jooble",
+          "findwork"
+        ],
+        "raw": 447,
+        "indiaPassed": 396,
+        "profilePassed": 53,
+        "verifiedBackupCandidates": 31,
+        "visibleDirect": 0,
+        "visibleVerifiedBackup": 0,
+        "sources": {
+          "adzunaVerifiedIndia": {
+            "label": "AdzunaVerifiedIndia",
+            "skipped": false,
+            "skipReason": "",
+            "decision": "live_verified_source_no_visible_rows_in_this_run",
+            "raw": 1,
+            "indiaPassed": 1,
+            "profilePassed": 1,
+            "verifiedBackupCandidates": 0,
+            "visibleDirect": 0,
+            "visibleVerifiedBackup": 0,
+            "missingEnv": [],
+            "error": ""
+          },
+          "adzunaIndia": {
+            "label": "AdzunaIndia",
+            "skipped": false,
+            "skipReason": "",
+            "decision": "candidate_for_verified_source_promotion",
+            "raw": 133,
+            "indiaPassed": 132,
+            "profilePassed": 39,
+            "verifiedBackupCandidates": 29,
+            "visibleDirect": 0,
+            "visibleVerifiedBackup": 0,
+            "missingEnv": [],
+            "error": ""
+          },
+          "findwork": {
+            "label": "FindWork",
+            "skipped": false,
+            "skipReason": "",
+            "decision": "keep_discovery_measure_again",
+            "raw": 313,
+            "indiaPassed": 263,
+            "profilePassed": 13,
+            "verifiedBackupCandidates": 2,
+            "visibleDirect": 0,
+            "visibleVerifiedBackup": 0,
+            "missingEnv": [],
+            "error": ""
+          },
+          "jooble": {
+            "label": "Jooble",
+            "skipped": true,
+            "skipReason": "unsupported_fetch_mode",
+            "decision": "keep_disabled",
+            "raw": 0,
+            "indiaPassed": 0,
+            "profilePassed": 0,
+            "verifiedBackupCandidates": 0,
+            "visibleDirect": 0,
+            "visibleVerifiedBackup": 0,
+            "missingEnv": [],
+            "error": ""
+          }
+        }
+      },
+      "juniorCompanyDiscovery": {
+        "generatedAt": "2026-08-14T19:28:28.028Z",
+        "channels": [
+          "adzunaIndia",
+          "jooble"
+        ],
+        "queryLimit": 4,
+        "rawJobs": 139,
+        "scoredJobs": 71,
+        "companyLeads": 43,
+        "verificationQueue": 25,
+        "channelSummary": {
+          "adzunaIndia": {
+            "skipped": false,
+            "reason": "",
+            "jobs": 73
+          },
+          "jooble": {
+            "skipped": false,
+            "reason": "",
+            "jobs": 66
+          }
+        },
+        "topCompanies": [
+          {
+            "company": "Mastercard",
+            "score": 620,
+            "jobs": 9,
+            "freshJobs": 4,
+            "juniorJobs": 8,
+            "sources": [
+              "Jooble"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          },
+          {
+            "company": "Amazon",
+            "score": 417,
+            "jobs": 5,
+            "freshJobs": 4,
+            "juniorJobs": 4,
+            "sources": [
+              "AdzunaIndia"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          },
+          {
+            "company": "Eaton Corporation",
+            "score": 194,
+            "jobs": 2,
+            "freshJobs": 2,
+            "juniorJobs": 2,
+            "sources": [
+              "AdzunaIndia"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          },
+          {
+            "company": "Cigna Group",
+            "score": 194,
+            "jobs": 2,
+            "freshJobs": 2,
+            "juniorJobs": 2,
+            "sources": [
+              "AdzunaIndia"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          },
+          {
+            "company": "CleanHarbors",
+            "score": 194,
+            "jobs": 2,
+            "freshJobs": 2,
+            "juniorJobs": 2,
+            "sources": [
+              "AdzunaIndia"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          },
+          {
+            "company": "Mrsool",
+            "score": 148,
+            "jobs": 2,
+            "freshJobs": 1,
+            "juniorJobs": 2,
+            "sources": [
+              "Jooble"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          },
+          {
+            "company": "Lyra Health",
+            "score": 148,
+            "jobs": 2,
+            "freshJobs": 1,
+            "juniorJobs": 2,
+            "sources": [
+              "Jooble"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          },
+          {
+            "company": "Cxg",
+            "score": 142,
+            "jobs": 3,
+            "freshJobs": 1,
+            "juniorJobs": 1,
+            "sources": [
+              "Jooble"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          },
+          {
+            "company": "Weekday",
+            "score": 113,
+            "jobs": 2,
+            "freshJobs": 1,
+            "juniorJobs": 1,
+            "sources": [
+              "Jooble"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          },
+          {
+            "company": "Pitney Bowes",
+            "score": 97,
+            "jobs": 1,
+            "freshJobs": 1,
+            "juniorJobs": 1,
+            "sources": [
+              "AdzunaIndia"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          }
+        ]
+      },
+      "roleFirst": {
+        "generatedAt": "2026-08-14T19:30:39.378Z",
+        "roleLeadsFound": 39,
+        "roleLeadsInspected": 20,
+        "directAtsResolved": 5,
+        "goldRoleProducers": 2,
+        "seedCandidatesAdded": 0,
+        "officialBacktraceQueue": 4,
+        "decisions": {
+          "gold_role_producer": 2,
+          "reject_no_0_4_profile_match": 1,
+          "watch_open_level_profile_match": 1,
+          "reject_no_direct_ats_from_role_url": 15,
+          "reject_stale_or_outside_preview_window": 1
+        },
+        "topGoldProducers": [
+          {
+            "company": "Maersk",
+            "atsType": "workday",
+            "trustedPreviewJunior": 1,
+            "producerScore": 292,
+            "nextAction": "keep_high_priority_junior_producer"
+          },
+          {
+            "company": "Teachmint",
+            "atsType": "keka",
+            "trustedPreviewJunior": 1,
+            "producerScore": 223,
+            "nextAction": "keep_high_priority_junior_producer"
+          }
+        ]
+      }
+    },
+    "resolver": {
+      "stagesOk": 4,
+      "stagesFailed": 0,
+      "verifiedWebRawJobs": 1,
+      "verifiedWebCompanyLeads": 1,
+      "verifiedWebVerifyNow": 1,
+      "platformCompanyLeads": 40,
+      "platformResolveOfficialNext": 1,
+      "platformExistingOfficialAudit": 1,
+      "platformRemoteFreshStrongLeads": 2,
+      "backtraceRows": 3,
+      "goldTargets": 3,
+      "scoutNowRows": 0,
+      "directAtsTargetJobs": 5,
+      "directAtsNewArrivals": 0
+    },
+    "scout": {
+      "checked": 0,
+      "passed": 0,
+      "failed": 0,
+      "failedByDecision": {},
+      "promotionCandidates": 0
+    },
+    "sourceHealth": {
+      "sourcesConfigured": 10,
+      "sourcesEnabled": 7,
+      "sourcesWithJobs": 1,
+      "sourcesWithZeroJobs": 6,
+      "sourcesFailed": 0,
+      "rawJobs": 8,
+      "uniqueJobs": 8,
+      "passedIndia": 8,
+      "passedFresh": 8,
+      "passedIndiaFresh": 8,
+      "passedProfile": 8,
+      "remote": 8,
+      "hybrid": 0,
+      "onsite": 0
+    }
+  },
+  "stages": []
+}

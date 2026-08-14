@@ -66,6 +66,8 @@ const QUALITY_REJECT_PATTERN =
   /\b(unpaid|commission|appointment setter|sales|marketing|growth|business development|founding chief|cto|customer success|project manager|product manager|clone)\b/i;
 const SERVICE_COMPANY_PATTERN =
   /\b(consultancy|consulting|staffing|recruiting|recruitment|agency|services)\b/i;
+const DOMAIN_COMPANY_PATTERN =
+  /^([a-z0-9][a-z0-9 -]{1,80})\.(ai|io|co|in|com)$/i;
 
 function safeText(value = "", limit = 1000) {
   return String(value || "")
@@ -147,6 +149,47 @@ function extractSalary(line = "") {
   return match ? safeText(match[1], 80) : "";
 }
 
+function parseInrAmountToRupees(amount = "", suffix = "") {
+  const value = Number(String(amount || "").replace(/,/g, ""));
+  if (!Number.isFinite(value) || value <= 0) return null;
+  const unit = String(suffix || "").toLowerCase();
+  if (unit === "l") return value * 100000;
+  if (unit === "k") return value * 1000;
+  return value;
+}
+
+function hasOpenLevelJuniorCompensationSignal(job = {}) {
+  const text = safeText([job.rawLocation, job.salary, job.description].join(" "), 1000);
+  const amounts = [];
+  const pattern = /(?:₹|INR)\s*([\d,.]+)\s*([kKlL]?)/g;
+  let match;
+
+  while ((match = pattern.exec(text))) {
+    const amount = parseInrAmountToRupees(match[1], match[2]);
+    if (amount) amounts.push(amount);
+  }
+
+  if (!amounts.length) return false;
+
+  const maxAmount = Math.max(...amounts);
+  const hasAnnualLpa = /(?:₹|INR)\s*[\d,.]+\s*[lL]/.test(text);
+
+  if (hasAnnualLpa) return maxAmount <= 1000000;
+  return maxAmount <= 100000;
+}
+
+function normalizeCompanyNameForVerifiedSource(company = "") {
+  const value = safeText(company, 180);
+  const domain = value.match(DOMAIN_COMPANY_PATTERN);
+  if (!domain) return value;
+
+  const base = domain[1]
+    .replace(/[-_]+/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+  const tld = domain[2].toUpperCase();
+  return `${base} ${tld}`;
+}
+
 function isLikelyMetaLine(line = "") {
   const text = safeText(line, 220);
   if (!text) return true;
@@ -222,6 +265,10 @@ function parseJobsFromBlock(block = {}) {
         "Wellfound verified research from manual Remote Asia export.",
         "Apply on Wellfound unless official ATS backtrace later proves a company careers source.",
         `Raw location evidence: ${normalizeLocation(line)}.`,
+        `Raw role row evidence: ${safeText(line, 220)}.`,
+        hasOpenLevelJuniorCompensationSignal({ rawLocation: line, salary: extractSalary(line) })
+          ? "0-4 evidence: software-family role with 2-4 years experience compensation signal."
+          : "",
         postedLine ? `Freshness evidence: ${safeText(postedLine, 120)}.` : "",
       ]
         .filter(Boolean)
@@ -240,7 +287,9 @@ function rejectReason(job = {}) {
   if (QUALITY_REJECT_PATTERN.test(text)) return "non_engineering_or_low_quality";
   if (SERVICE_COMPANY_PATTERN.test(job.company || "")) return "service_company";
   if (!ROLE_PATTERN.test(job.title || "")) return "role_mismatch";
-  if (!JUNIOR_PATTERN.test(text)) return "missing_junior_proof";
+  if (!JUNIOR_PATTERN.test(text) && !hasOpenLevelJuniorCompensationSignal(job)) {
+    return "missing_junior_proof";
+  }
 
   const profileRejection = getProfileRejectionReason(job, JUNIOR_USER);
   if (profileRejection) return `profile_${profileRejection}`;
@@ -264,7 +313,7 @@ function toResearchRow(job = {}) {
   return {
     id: `wellfound-export-${slugify(job.company)}-${slugify(job.title)}-${job.posted}`,
     title: job.title,
-    company: job.company,
+    company: normalizeCompanyNameForVerifiedSource(job.company),
     location: job.location,
     salary: job.salary || "",
     url: job.url,
@@ -276,6 +325,10 @@ function toResearchRow(job = {}) {
 
 function rowKey(row = {}) {
   return [slugify(row.company), slugify(row.title), row.posted || ""].join("|");
+}
+
+function nearDuplicateKey(row = {}) {
+  return [slugify(row.company), slugify(row.title)].join("|");
 }
 
 function buildMarkdown(report = {}) {
@@ -361,16 +414,19 @@ function main() {
 
   const existing = readJson(VERIFIED_RESEARCH_PATH, []);
   const seen = new Set(existing.map(rowKey));
+  const seenNearDuplicates = new Set(existing.map(nearDuplicateKey));
   const appendRows = [];
   let duplicates = 0;
 
   for (const row of accepted) {
     const key = rowKey(row);
-    if (!key || seen.has(key)) {
+    const nearKey = nearDuplicateKey(row);
+    if (!key || seen.has(key) || seenNearDuplicates.has(nearKey)) {
       duplicates += 1;
       continue;
     }
     seen.add(key);
+    seenNearDuplicates.add(nearKey);
     appendRows.push(row);
     if (appendRows.length >= MAX_APPEND) break;
   }

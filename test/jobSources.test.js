@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 
 const {
+  buildIndiaFirstSourceDefinitions,
   buildVerifiedJuniorBackupQueries,
   buildHimalayasSearchUrl,
   getVerifiedBoardBackupRejectionReason,
@@ -10,6 +11,37 @@ const {
   parseHimalayasJobsFromApi,
   parseRemotiveJobsFromApi,
 } = require("../frontend/lib/jobSources");
+
+test("India-first source definitions prefer strict verified sources over broad discovery by default", () => {
+  const original = process.env.INDIA_FIRST_INCLUDE_DISCOVERY_SOURCES;
+  delete process.env.INDIA_FIRST_INCLUDE_DISCOVERY_SOURCES;
+
+  const sources = buildIndiaFirstSourceDefinitions([
+    {
+      id: "source-routing-user",
+      job_role: "Software Engineer",
+      keywords: ["react", "node"],
+      location: "India / Remote",
+      experience_level: "0-4 years",
+    },
+  ]);
+  const byName = Object.fromEntries(sources.map((source) => [source.name, source]));
+
+  assert.equal(byName.HimalayasVerifiedIndia.enabled, true);
+  assert.equal(byName.JobicyVerifiedIndia.enabled, true);
+  assert.equal(byName.RemotiveVerifiedIndia.enabled, true);
+  assert.equal(byName.WellfoundVerifiedResearch.enabled, true);
+  assert.equal(byName.CutshortVerifiedIndia.enabled, true);
+  assert.equal(byName.RemotiveIndia.enabled, false);
+  assert.equal(byName.RemotiveIndia.disabledReason, "discovery_only_opt_in");
+  assert.equal(byName.TheMuseIndia.enabled, false);
+
+  if (original === undefined) {
+    delete process.env.INDIA_FIRST_INCLUDE_DISCOVERY_SOURCES;
+  } else {
+    process.env.INDIA_FIRST_INCLUDE_DISCOVERY_SOURCES = original;
+  }
+});
 
 function makeCutshortHtml(jobs) {
   const data = {

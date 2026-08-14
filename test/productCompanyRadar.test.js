@@ -39,6 +39,22 @@ test("Greenhouse uses first_published instead of updated_at for freshness", () =
   assert.equal(job.posted, "2026-07-02");
 });
 
+test("ProductCompanyRadar keeps Pitney Bowes as a verified India Workday producer", () => {
+  const pitney = PRODUCT_COMPANY_WATCHLIST.find((row) => row.name === "Pitney Bowes");
+
+  assert.ok(pitney);
+  assert.equal(pitney.atsType, "workday");
+  assert.equal(pitney.atsSlug, "pitneybowes.wd1.myworkdayjobs.com|pitneybowes|pbcareers");
+  assert.equal(pitney.registryStatus, "keep_watch");
+  assert.equal(pitney.indiaHiring, "verified");
+  assert.equal(pitney.remotePolicy, "india_only_until_verified");
+  assert.deepEqual(COMPANY_REGISTRY_DECISIONS["Pitney Bowes"], {
+    status: "keep_watch",
+    indiaHiring: "verified",
+    remotePolicy: "india_only_until_verified",
+  });
+});
+
 test("Greenhouse preserves late requirements text for junior experience signals", () => {
   const job = normalizeGreenhouseJob(company, {
     id: 43,
@@ -701,6 +717,89 @@ test("official company static jobs require exact official URL and page evidence"
     assert.equal(jobs[0].location, "Bengaluru, India / Work From Home");
     assert.equal(jobs[0].posted, today);
     assert.match(jobs[0].description, /Freshness evidence/);
+    assert.equal(isRadarCandidate(jobs[0]), true);
+  } finally {
+    global.fetch = originalFetch;
+  }
+});
+
+test("Workable fetch enriches backtraced role titles through official jobs markdown", async () => {
+  const originalFetch = global.fetch;
+  const urls = [];
+
+  global.fetch = async (url) => {
+    const value = String(url);
+    urls.push(value);
+
+    if (value === "https://apply.workable.com/api/v3/accounts/pavago/jobs") {
+      return {
+        ok: true,
+        text: async () => JSON.stringify({ results: [] }),
+      };
+    }
+
+    if (value.startsWith("https://apply.workable.com/pavago/jobs.md?")) {
+      return {
+        ok: true,
+        text: async () => `
+# Pavago - All Open Positions
+
+| Title | Department | Location | Type | Salary | Posted | Details |
+|-------|-----------|----------|------|--------|--------|---------|
+| Full Stack Engineer | Engineering | India (Remote) | full | \u2014 | 2026-08-13 | [View](https://apply.workable.com/pavago/jobs/view/1211997C46.md) |
+| LinkedIn Ads Specialist | Marketing | India (Remote) | full | \u2014 | 2026-08-13 | [View](https://apply.workable.com/pavago/jobs/view/401D66B6ED.md) |
+`,
+      };
+    }
+
+    if (value === "https://apply.workable.com/pavago/jobs/view/1211997C46.md") {
+      return {
+        ok: true,
+        text: async () => `
+# Full Stack Engineer
+
+> Pavago \u00b7 India (Remote) \u00b7 \u2014 \u00b7 Posted 2026-08-13
+
+**Workplace:** remote
+
+**Department:** Engineering
+
+## Description
+
+Build Next.js, React, and Python systems for remote India teams. 1-3 years of software engineering experience.
+
+## Apply
+
+[Apply at Pavago](https://apply.workable.com/pavago/j/1211997C46/apply)
+`,
+      };
+    }
+
+    throw new Error(`Unexpected URL ${value}`);
+  };
+
+  try {
+    const jobs = await fetchCompanyJobs({
+      name: "Pavago",
+      atsType: "workable",
+      atsSlug: "pavago",
+      careersUrl: "https://apply.workable.com/pavago/",
+      registryStatus: "watch",
+      indiaHiring: "possible",
+      remotePolicy: "india_only_until_verified",
+      workableSearchTerms: ["Full Stack Engineer"],
+    });
+
+    assert.equal(urls[0], "https://apply.workable.com/api/v3/accounts/pavago/jobs");
+    assert.equal(urls.some((url) => url.startsWith("https://apply.workable.com/pavago/jobs.md?")), true);
+    assert.equal(urls.includes("https://apply.workable.com/pavago/jobs/view/1211997C46.md"), true);
+    assert.equal(urls.includes("https://apply.workable.com/pavago/jobs/view/401D66B6ED.md"), false);
+    assert.equal(jobs.length, 1);
+    assert.equal(jobs[0].title, "Full Stack Engineer");
+    assert.equal(jobs[0].location, "India (Remote)");
+    assert.equal(jobs[0].posted, "2026-08-13");
+    assert.equal(jobs[0].url, "https://apply.workable.com/pavago/j/1211997C46/apply");
+    assert.match(jobs[0].description, /1-3 years/);
     assert.equal(isRadarCandidate(jobs[0]), true);
   } finally {
     global.fetch = originalFetch;

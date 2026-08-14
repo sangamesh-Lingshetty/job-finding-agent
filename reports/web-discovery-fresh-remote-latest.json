@@ -1,0 +1,279 @@
+{
+  "generatedAt": "2026-08-14T20:20:28.405Z",
+  "provider": "tavily",
+  "skipped": false,
+  "reason": "",
+  "queryLimit": 20,
+  "maxResults": 5,
+  "queries": [
+    "\"MoEngage\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+    "\"Advantage Club\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+    "\"Avataar\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday"
+  ],
+  "summary": {
+    "queriesRun": 3,
+    "rawResults": 13,
+    "uniqueUrls": 13,
+    "officialAtsLeads": 2,
+    "companyCareerLeads": 1,
+    "verifiedPlatformLeads": 0,
+    "rejectedLeads": 10,
+    "promoteCandidates": 0,
+    "errors": 0
+  },
+  "typeCounts": {
+    "official_ats": 2,
+    "company_careers": 1,
+    "spam": 8,
+    "aggregator": 2
+  },
+  "decisionCounts": {
+    "review": 3,
+    "reject": 10
+  },
+  "rejectReasons": {
+    "ats_vendor_marketing_or_own_careers_page": 3,
+    "senior_or_noisy_role": 4,
+    "broad_aggregator_or_noisy_board": 2,
+    "not_job_or_careers_url": 1
+  },
+  "officialAtsLeads": [
+    {
+      "query": "\"Advantage Club\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+      "title": "Workday is currently unavailable.",
+      "url": "https://firstadvantage.wd5.myworkdayjobs.com/FirstAdvantage",
+      "content": "Workday English English العربية 简体中文 繁體中文 Čeština Nederlands Suomi Français du Canada French Español German עברית Magyar Bahasa Indonesia Italiano Japanese 한국어 Norsk, bokmål Polski Português, Portugal Romnă Русский Svenska ภาษาไทย Türkçe Tiếng Việt ## Workday is currently unavailable. Workday is performing planned maintenance during the following period: - [...] - We apologize for the inconvenience. If you are a Workday customer and require additional assistance please contact the Workday Administrator within your organization. Otherwise, please check back later. Africa: Cairo [...] America: New York America: Noronha America: Phoenix America: Santiago America: Santo Domingo America: Sao Paulo America: St Johns America: Toronto America: Vancouver Asia: Almaty Asia: Baghdad Asia: Baku Asia: Bangkok Asia: Beirut Asia: Colombo Asia: Dhaka Asia: Dubai Asia: Hong Kong Asia: Jakarta Asia: Jerusalem Asia: Kabul Asia: Karachi Asia: Kathmandu Asia: Kolkata Asia: Qatar Asia: Rangoon Asia: Seoul Asia: Shanghai Asia: Tehran Asia: Tokyo Atlantic: Azores",
+      "score": 0.08103136,
+      "host": "firstadvantage.wd5.myworkdayjobs.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "workday",
+        "atsSlug": "firstadvantage.wd5.myworkdayjobs.com",
+        "reason": "official_workday_url",
+        "roleEvidence": false,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "\"Avataar\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+      "title": "Job Application for Software Engineer, Backend at DoorDash India",
+      "url": "http://job-boards.greenhouse.io/doordashindia/jobs/5856393",
+      "content": "You will work on systems such as: You will collaborate closely with product managers, data engineers, and analytics teams to deliver solutions that reduce friction and increase trust across the data ecosystem. # You’re excited about this opportunity because you will… # We’re excited about you because… Notice to Applicants for Jobs Located in NYC or Remote Jobs Associated With Office in NYC Only [...] # About the Role The Data User Platform and Programs team works at the intersection of data infrastructure, reliability, governance, developer tooling and AI systems, supporting thousands of internal data users including engineers, analysts, data scientists and business stakeholders. This role is part of a founding engineering team in India, offering high ownership, strong growth opportunities, and direct influence over the platform’s long-term architecture. [...] Powered by",
+      "score": 0.2783872,
+      "host": "job-boards.greenhouse.io",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "greenhouse",
+        "atsSlug": "doordashindia",
+        "reason": "official_greenhouse_url",
+        "roleEvidence": true,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    }
+  ],
+  "companyCareerLeads": [
+    {
+      "query": "\"Advantage Club\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+      "title": "Open Positions",
+      "url": "https://www.progress.com/company/careers/open-positions",
+      "content": "##### Currently we do not have any open positions matching the selected criteria. But do not give up! ###### Accounting ###### Content Development ###### DevOps ###### Enterprise Applications ###### Facilities ###### Finance ###### Human Resources ###### Information Technology ###### Legal ###### Marketing ###### Marketing Operations ###### Product Management ###### Professional Services ###### Sales ###### Sales Operations ###### Software Engineering ###### Technical Support [...] Our technologies empower organizations to turn complex data into strategic advantage. Uncover expert perspectives on all things Artificial Intelligence. Develop the responsible AI-powered applications and experiences you need, deploy them where and how you want and manage it all with Progress AI-driven products. Accelerate data, AI and analytics projects, manage costs and deliver enterprise growth with the Progress Data Platform.",
+      "score": 0.09342148,
+      "host": "progress.com",
+      "classification": {
+        "type": "company_careers",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "official_page",
+        "atsSlug": "progress.com",
+        "roleEvidence": true,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    }
+  ],
+  "verifiedPlatformLeads": [],
+  "promoteCandidates": [],
+  "rejectedLeads": [
+    {
+      "query": "\"MoEngage\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+      "title": "Careers",
+      "url": "https://www.ashbyhq.com/careers",
+      "content": "## Careers # Join a team that strives to do their best work every day. © 2026Ashby, Inc. G2 Logo SoC2 ## Product Ashby All-in-one • StartupsAshby All-in-one • GrowthAshby All-in-one • EnterpriseAshby Analytics Product UpdatesIntegrationsCustomersPricingSecurity ## Resources Migrating to AshbyAshby vs. GreenhouseAshby vs. LeverAshby vs. SmartRecruitersSupportBlogOffer Accepted PodcastTrends ReportTerms and PoliciesPrivacy PolicyStatusPartners ## Company Our StoryCareersTeam [...] ## Developers APIVulnerability Disclosure",
+      "score": 0.22530621,
+      "host": "ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "ats_vendor_marketing_or_own_careers_page",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": false,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "\"Advantage Club\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+      "title": "Workday Careers | Your work days are brighter here.",
+      "url": "https://www.workday.com/en-us/company/careers/overview.html",
+      "content": "## brighter work days Find your place to shine. Your unique skills and perspective matter here. Explore our teams to find where your talent can shine bright and have the biggest influence. Find your place to shine. Your unique skills and perspective matter here. Explore our teams to find where your talent can shine bright and have the biggest influence. Engineering and Technology Build with smart teammates to solve tough problems. Every line of code shapes how millions work and live. [...] AI and Machine Learning Push the boundaries of next-gen AI and ML and help create a future of work powered by curiosity and rooted in integrity. Cybersecurity Millions trust us with their data. Your skills protect over one trillion transactions and the people behind them. Product Management Become one of the first users of our products—improving tools for yourself and then sharing them at scale. Consulting and CX [...] High-performance fun that delivers. We move fast, back each other up, and keep things enjoyable while driving real value for our customers. ''",
+      "score": 0.23090285,
+      "host": "workday.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "ats_vendor_marketing_or_own_careers_page",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "\"Avataar\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+      "title": "Engineering and Technology Roles at Workday | Workday US",
+      "url": "https://www.workday.com/en-us/company/careers/engineering-and-technology.html",
+      "content": "Aislinn talks about making user experiences accessible and inclusive. That’s designing with AI and empathy. Building better solutions. See how Fatma channels her curiosity and innovative spirit to build smarter, brighter solutions. Come build the future of work with us. Come build the future of work with us. Software Engineer Design and scale systems, no matter the language or tool, and deliver high-quality Workday software that drives results. Software Engineer [...] Software Engineer Design and scale systems, no matter the language or tool, and deliver high-quality Workday software that drives results. Site Reliability Engineer (SRE) Solve scale challenges, set SLIs/SLOs, and help teams ship durable systems that keep services reliable. Site Reliability Engineer (SRE) Solve scale challenges, set SLIs/SLOs, and help teams ship durable systems that keep services reliable. Full Stack Engineer [...] Innovate with AI and one of the world’s largest datasets to expand your skills and transform work for 75+ million users. '' Cybersecurity Join a team of top developers and engineers, where security is a core principle, not an afterthought. Cybersecurity Join a team of top developers and en",
+      "score": 0.21955535,
+      "host": "workday.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "ats_vendor_marketing_or_own_careers_page",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "\"MoEngage\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+      "title": "Senior Solutions Engineer at MoEngage Inc",
+      "url": "https://startup.jobs/senior-solutions-engineer-moengage-inc-4494783",
+      "content": "Contact usPricingUpgrade to ProTwitter Post a job Existing customer? Log in RolesEngineeringSenior Solutions Engineer Image 5: MoEngage Inc MoEngage Inc # Senior Solutions Engineer Bengaluru, India Full-Time Remote [...] Bachelor's Degree in Computer Science, or equivalent Overall experience in customer facing role (Support/Integration Support) 2+ years as a Developer Support Engineer or a Technical Support Engineer in Cloud/SaaS companies or products 2+ years of API or SDK implementation and/or integration JavaScript, iOS or Android support experience Image 6: MoEngage IncMoEngage Inc [...] MoEngageis an insights-led customer engagement platform, trusted by 1,200+ global consumer brands.As a_Great Place to Work Company_we are a young, fast-paced and intelligent customer engagement platform that fosters a culture of innovation, ownership, freedom, and fun while building future-ready technology products. Sitting at a conflux of diverse technologies like _Artificial Intelligence, Big Data, Web & Mobile platforms_, MoEngage technology analyzes billions of data points generated by",
+      "score": 0.52173984,
+      "host": "startup.jobs",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "\"MoEngage\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+      "title": "Work with MoEngage - Careers & Job Openings",
+      "url": "https://www.moengage.com/careers",
+      "content": "### 1.4 Billion+ emails sent per month ### 1.2 Billion+ MAUs engaged per month ## Awards & Recognitions ### Progressive Place To Work The Economic Times recognizes MoEngage as a Progressive Place to Work for the year 2023-24 ### Great Place to Work – Certified™ MoEngage receives Great Place to Work® Certification in India and the USA for the year 2024-2025 ### Employee Excellence 2022 Acknowledged as a part of Employee Excellence 2022 by The Economic Times [...] quote What I love the most about my job at MoEngage is the freedom and flexibility I have to bring my ideas to life. I can try out new ideas, experiment, learn and measure traction. It feels awesome to develop products that can potentially reach millions of users. customer Nikhil Iyer Product Manager - Campaigns, India ## Life at MoEngage [...] Be part of an amazing work culture that encourages learning, innovation, and fun. Work with like-minded friends and colleagues. Hop on-board a company that takes care of your overall well-being ## Good Times at MoEngage ## Global Reach + Local Investment We have a strong global presence, with offices in nine countries and more than 250 team members who are passionate in driving custo",
+      "score": 0.47943115,
+      "host": "moengage.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": false,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "\"MoEngage\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+      "title": "MoEngage - Agentic customer engagement platform for the customer-obsessed marketers & product owners.",
+      "url": "https://www.linkedin.com/company/moengage/jobs",
+      "content": "(71,196 open jobs). Executive (690,514 open jobs). Consultant (760,907 open jobs). Engineering Manager (145,990 open jobs). Research Analyst (62,874 open jobs). Key Account Manager (41,260 open jobs). Software Engineer (300,699 open jobs) [...] Additional jobs info: Manager (1,880,925 open jobs). Engineer (555,845 open jobs). Analyst (694,057 open jobs). Developer (258,935 open jobs). Account Manager (121,519 open jobs). Marketing Manager (106,879 open jobs). Project Manager (253,048 open jobs). Associate (1,091,945 open jobs). Salesperson (172,678 open jobs). Implementation Manager (138,098 open jobs). Sales Manager (310,050 open jobs). Account Executive (71,457 open jobs). Specialist (768,666 open jobs). Intern (71,196 open jobs). [...] CleverTap (Technology, Information and Internet): (San Francisco, California); WebEngage (Technology, Information and Internet): (Mumbai, Maharashtra); Whatfix (Software Development): (San Jose, CA); Freshworks (Software Development): (San Mateo, California); Netcore (Technology, Information and Internet): (Mumbai, Maharashtra); Razorpay (Software Development): (Bangalore, Karnataka); BrowserStack (Software Development): (Dublin, Dublin); Yellow.a",
+      "score": 0.3936186,
+      "host": "linkedin.com",
+      "classification": {
+        "type": "aggregator",
+        "decision": "reject",
+        "rejectReason": "broad_aggregator_or_noisy_board",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "\"MoEngage\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+      "title": "Ubiminds",
+      "url": "https://jobs.lever.co/Ubiminds",
+      "content": "Lever logo [...] Ubiminds logo ##### Join our Talent Community ##### Sr. Technical Account Manager - Automation Test Engineer (556) ##### Sr. Technical Account Manager - Automation Test Engineer (557) ##### Tech Lead - Sr. Software Engineer - Python + React (521) ##### Senior Full Stack Engineer .NET / React (554) ##### Senior Software Engineer - .NET, Node.js, Python (531) ##### Staff Backend Engineer Rust (561) ##### Senior Software Engineer - React + .Net (522) [...] ##### Mid-Level Full Stack Engineer .NET + Angular (559) ##### Principal Full Stack - .NET / Angular 18 + AI-First Development (538) ##### Principal Full Stack Engineer - NET ecosystem (547) ##### Principal Full Stack Engineer : AI First Development (542) ##### Senior AI Software Architect (553) ##### Senior Full Stack Engineer - NET ecosystem (545) ##### Senior Full Stack Software Engineer - .NET 8 / Angular (551) ##### Senior Software Engineer – .NET / Angular (558) (6 months+)",
+      "score": 0.0487536,
+      "host": "jobs.lever.co",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "\"Advantage Club\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+      "title": "JumpCloud - Software Engineer, Auth & Access - India",
+      "url": "https://jobs.lever.co/jumpcloud/756b176a-817b-4088-8eda-af8fbb389f9a",
+      "content": "JumpCloud Home Page Lever logo [...] This role focuses heavily on implementing modern, secure web authentication protocols, integrating seamless identity workflows, and aggressively leveraging AI-assisted development tools (like GitHub Copilot and Cursor) to write high-quality code and accelerate feature velocity. ### What You Will Do: Backend Development: Develop, test, and deploy scalable, secure, and well-documented microservices using Go, Python, and/or Node.js. [...] Collaborative Engineering: Partner with product managers and senior engineers across multiple time zones to refine requirements, assess technical feasibility, and participate in thorough code reviews. ### What We’re Looking For: Experience: 3–5 years of professional experience in software development, with a strong emphasis on backend systems and API development. Core Technical Stack: Proficiency in Go, Node.js, and/or Python.",
+      "score": 0.3738078,
+      "host": "jobs.lever.co",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "\"Avataar\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+      "title": "Remote Jobs at Ashby",
+      "url": "https://www.remoterocketship.com/company/ashby",
+      "content": "Popular Jobs Remote data analyst jobsRemote customer support jobsRemote executive assistant jobsRemote marketing jobsRemote product designer jobsRemote product manager jobsRemote project manager jobsRemote recruiter jobsRemote sales jobsRemote software engineer jobs Jobs by Type [...] Ashby is a software development company that specializes in providing hiring solutions for high-growth companies. Their platform enables teams of all sizes to manage an efficient and effective hiring process, helping organizations achieve their ambitious growth targets. Notable clients include Opendoor, Figma, Notion, Deel, and Modern Treasury. 💼 Job Title 🌍 Your Location 💵 Minimum Salary ⚪️ Experience Image 7Is on LinkedIn? Show all filters [...] Search Search Jobs by countrySearch jobs by citySearch jobs by job titleSearch entry-level jobsSearch junior-level jobsSearch senior-level jobsSearch jobs by tech stackSearch jobs by contract typeSearch remote internshipsSearch remote part-time jobs Remote jobs Anywhere in the World Companies Hiring Anywhere in the WorldCompanies Hiring Sales People Anywhere in the WorldCompanies Hiring Software Engineers Anywhere in the World Resources",
+      "score": 0.37786257,
+      "host": "remoterocketship.com",
+      "classification": {
+        "type": "aggregator",
+        "decision": "reject",
+        "rejectReason": "broad_aggregator_or_noisy_board",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "\"Avataar\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
+      "title": "Skip LinkedIn and search jobs directly from ATS systems ...",
+      "url": "https://www.reddit.com/r/jobsearchhacks/comments/1e9kaux/skip_linkedin_and_search_jobs_directly_from_ats",
+      "content": "Skip to main contentSkip LinkedIn and search jobs directly from ATS systems like Workday, Greenhouse, Lever.co etc : r/jobsearchhacks Open menu Open navigation Sign Up capacitor.kurrent.io Image 5: Thumbnail image: We built the ultimate observability tool for coding sessions (and it's free) Image 6: u/ValuEdge avataru/ValuEdge•Promoted I built a screener that starts with estimated fair value, then checks quality, growth and financial safety. [...] Skip LinkedIn and search jobs directly from ATS systems like Workday, Greenhouse, Lever.co etcImage 37 r/recruitinghell•2y ago ### Skip LinkedIn and search jobs directly from ATS systems like Workday, Greenhouse, Lever.co etc Image 38: r/recruitinghell - Skip LinkedIn and search jobs directly from ATS systems like Workday, Greenhouse, Lever.co etc 122 upvotes ·22 comments [...] # Comments Section The intext:\"apply\" part is needed to only search for pages where you have an apply button. Then the OR part is used if you want to search for multiple jobs matching your role. And most importantly, configure Google to only show results from the last 24 hours. That way you can be sure you are amongst the first ones to apply for a job, maximising y",
+      "score": 0.29541332,
+      "host": "reddit.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "not_job_or_careers_url",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": false,
+        "remoteEvidence": false
+      }
+    }
+  ],
+  "errors": [],
+  "reclassifiedFromExisting": true
+}

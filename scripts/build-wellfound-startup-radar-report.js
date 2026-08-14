@@ -11,6 +11,9 @@ const OUTPUT_JSON =
 const OUTPUT_MD =
   process.env.WELLFOUND_STARTUP_RADAR_MD ||
   path.join(REPORTS_DIR, "wellfound-startup-radar-latest.md");
+const SOURCE_LEADS_JSON =
+  process.env.WELLFOUND_STARTUP_SOURCE_LEADS_JSON ||
+  path.join(process.cwd(), "data", "company-seeds", "wellfound-startup-source-leads.json");
 
 const PRIORITY_ONE = new Set([
   "yipitdata",
@@ -71,11 +74,15 @@ const TECH_SIGNALS = [
   "analytics",
   "api",
   "b2b",
+  "backend",
   "cloud",
   "data",
   "developer",
+  "devtools",
   "engineering",
+  "frontend",
   "fintech",
+  "full stack",
   "ml",
   "platform",
   "product",
@@ -83,6 +90,18 @@ const TECH_SIGNALS = [
   "security",
   "software",
   "startup",
+];
+
+const LOWER_CONTEXT_PATTERNS = [
+  /\bagency\b/i,
+  /\bconsultancy\b/i,
+  /\bconsulting\b/i,
+  /\bmarketing\b/i,
+  /\bfundraising\b/i,
+  /\bnonprofits?\b/i,
+  /\bdefense\b/i,
+  /\bimmigration\b/i,
+  /\bpet\b/i,
 ];
 
 function ensureDir(filePath) {
@@ -108,23 +127,72 @@ function compactKey(value = "") {
   return normalizeName(value).replace(/\s+/g, "");
 }
 
+function slugify(value = "") {
+  return normalizeName(value)
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 function readInputText() {
   if (!fs.existsSync(INPUT_PATH)) return "";
   return fs.readFileSync(INPUT_PATH, "utf8");
 }
 
+function splitCompanyBlocks(rawText = "") {
+  const lines = rawText
+    .split(/\r?\n/)
+    .map((line) => safeText(line, 500))
+    .filter(Boolean);
+  const blocks = [];
+  let current = null;
+
+  for (let index = 0; index < lines.length; index += 1) {
+    const logoMatch = lines[index].match(/^Avatar for Company logo for\s+(.+)$/i);
+    if (logoMatch) {
+      if (current) blocks.push(current);
+      const company = safeText(lines[index + 1] || logoMatch[1], 120);
+      current = {
+        company,
+        source: "wellfound_discover_export",
+        lines: [],
+      };
+      continue;
+    }
+
+    if (current) current.lines.push(lines[index]);
+  }
+
+  if (current) blocks.push(current);
+  return blocks;
+}
+
+function summarizeBlock(block = {}) {
+  const lines = (block.lines || [])
+    .map((line) => safeText(line, 300))
+    .filter(Boolean)
+    .filter((line, index) => index !== 0 || compactKey(line) !== compactKey(block.company));
+  const description = lines.find((line) => line.length > 10 && !/[â€¢•]/.test(line)) || "";
+  const detail = lines.find((line) => /[â€¢•]|\b(remote|india|saas|analytics|developer|platform|software|ai|data)\b/i.test(line)) || "";
+
+  return {
+    company: block.company,
+    source: block.source || "wellfound_discover_export",
+    description,
+    detail,
+    evidence: lines.slice(0, 5).join(" | "),
+  };
+}
+
 function extractCompaniesFromRawText(rawText = "") {
-  const companies = [];
+  const companies = splitCompanyBlocks(rawText).map(summarizeBlock);
   const seen = new Set();
 
-  const logoPattern = /Avatar for Company logo for\s+([^\r\n]+)/gi;
-  for (const match of rawText.matchAll(logoPattern)) {
-    const name = safeText(match[1], 120);
-    const key = compactKey(name);
-    if (!name || seen.has(key)) continue;
-    seen.add(key);
-    companies.push({ company: name, source: "wellfound_discover_export" });
+  for (const company of companies) {
+    seen.add(compactKey(company.company));
   }
+
+  if (companies.length) return companies;
 
   const lines = rawText
     .split(/\r?\n/)
@@ -141,16 +209,23 @@ function extractCompaniesFromRawText(rawText = "") {
     if (!key || seen.has(key)) continue;
     if (/^[a-z0-9 .&'-]+$/i.test(line)) {
       seen.add(key);
-      companies.push({ company: line, source: "wellfound_discover_export" });
+      companies.push({
+        company: line,
+        source: "wellfound_discover_export",
+        description: "",
+        detail: "",
+        evidence: line,
+      });
     }
   }
 
   return companies;
 }
 
-function scoreCompany(company = "") {
+function scoreCompany(company = "", context = "") {
   const normalized = normalizeName(company);
   const compact = compactKey(company);
+  const normalizedContext = normalizeName(`${company} ${context}`);
   let score = 0;
   const signals = [];
 
@@ -166,15 +241,38 @@ function scoreCompany(company = "") {
   }
 
   for (const signal of TECH_SIGNALS) {
-    if (normalized.includes(signal)) {
+    if (normalizedContext.includes(signal)) {
       score += 6;
       signals.push(`tech_signal:${signal}`);
     }
   }
 
-  if (/\b(ai|ml|data|api|saas|security|dev|tech|labs|studio)\b/i.test(company)) {
+  if (/\bremote\b/i.test(context)) {
+    score += 15;
+    signals.push("wellfound_remote_filter_evidence");
+  }
+
+  if (/\bindia\b/i.test(context)) {
+    score += 15;
+    signals.push("india_location_signal");
+  }
+
+  if (/\b(remote-first|remote first|distributed|globally|worldwide|across the globe)\b/i.test(context)) {
+    score += 10;
+    signals.push("remote_first_company_signal");
+  }
+
+  if (/\b(ai|ml|data|api|saas|security|dev|tech|labs|studio)\b/i.test(`${company} ${context}`)) {
     score += 10;
     signals.push("name_suggests_product_or_engineering");
+  }
+
+  for (const pattern of LOWER_CONTEXT_PATTERNS) {
+    if (pattern.test(`${company} ${context}`)) {
+      score -= 10;
+      signals.push("lower_priority_context");
+      break;
+    }
   }
 
   return {
@@ -199,11 +297,34 @@ function buildSearchQueries(company = "") {
   ];
 }
 
+function toManualSourceLead(company = {}) {
+  return {
+    company: company.company,
+    title: `${company.company} remote software careers`,
+    location: company.signals.includes("india_location_signal") ? "Remote India" : "Remote / Global India possible",
+    url: `https://wellfound.com/company/${slugify(company.company)}/jobs`,
+    source: "wellfound_startup_radar",
+    posted: "",
+    notes: [
+      "Wellfound Discover remote-company filter.",
+      `Radar status: ${company.status}.`,
+      `Score: ${company.score}.`,
+      company.description ? `Description: ${company.description}.` : "",
+      company.detail ? `Detail: ${company.detail}.` : "",
+      company.signals.length ? `Signals: ${company.signals.join(", ")}.` : "",
+      "Discovery-only: resolve official website/careers/ATS before ProductCompanyRadar promotion.",
+    ]
+      .filter(Boolean)
+      .join(" "),
+  };
+}
+
 function buildReport() {
   const rawText = readInputText();
   const companies = extractCompaniesFromRawText(rawText)
     .map((lead) => {
-      const score = scoreCompany(lead.company);
+      const context = [lead.description, lead.detail, lead.evidence].filter(Boolean).join(" ");
+      const score = scoreCompany(lead.company, context);
       return {
         ...lead,
         status: classifyStatus(score.score),
@@ -256,6 +377,7 @@ function buildMarkdown(report) {
     `- Check next: ${report.summary.checkNext}`,
     `- Check later: ${report.summary.checkLater}`,
     `- Low priority: ${report.summary.lowPriority}`,
+    `- Source leads output: ${path.relative(process.cwd(), SOURCE_LEADS_JSON)}`,
     "",
     "## Backtrace Now",
     "",
@@ -264,8 +386,10 @@ function buildMarkdown(report) {
   if (!report.backtraceNow.length) {
     lines.push("_No priority-one companies parsed yet._");
   } else {
-    for (const company of report.backtraceNow) {
-      lines.push(`- ${company.company} - score ${company.score} - ${company.signals.join(", ")}`);
+  for (const company of report.backtraceNow) {
+    lines.push(`- ${company.company} - score ${company.score} - ${company.signals.join(", ")}`);
+      if (company.description) lines.push(`  - About: ${company.description}`);
+      if (company.detail) lines.push(`  - Detail: ${company.detail}`);
       lines.push(`  - Search: ${company.searchQueries[0]}`);
       lines.push(`  - Search: ${company.searchQueries[1]}`);
     }
@@ -300,11 +424,15 @@ function buildMarkdown(report) {
 
 function main() {
   const report = buildReport();
+  const sourceLeads = [...report.backtraceNow, ...report.checkNext].map(toManualSourceLead);
   ensureDir(OUTPUT_JSON);
+  ensureDir(SOURCE_LEADS_JSON);
   fs.writeFileSync(OUTPUT_JSON, `${JSON.stringify(report, null, 2)}\n`);
   fs.writeFileSync(OUTPUT_MD, buildMarkdown(report));
+  fs.writeFileSync(SOURCE_LEADS_JSON, `${JSON.stringify(sourceLeads, null, 2)}\n`);
   console.log(`Wellfound startup companies parsed: ${report.summary.parsedCompanies}`);
   console.log(`Backtrace now: ${report.summary.backtraceNow}`);
+  console.log(`Source leads: ${path.relative(process.cwd(), SOURCE_LEADS_JSON)}`);
   console.log(`Report: ${path.relative(process.cwd(), OUTPUT_MD)}`);
 }
 
@@ -315,5 +443,7 @@ if (require.main === module) {
 module.exports = {
   buildReport,
   extractCompaniesFromRawText,
+  splitCompanyBlocks,
   scoreCompany,
+  toManualSourceLead,
 };

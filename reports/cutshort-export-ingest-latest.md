@@ -1,6 +1,6 @@
 # Cutshort Remote Export Ingest
 
-Generated: 2026-08-13T12:10:23.256Z
+Generated: 2026-08-14T17:39:19.698Z
 Input: D:\job hunting agent\data\company-seeds\cutshort-remote-export.txt
 
 ## Rule

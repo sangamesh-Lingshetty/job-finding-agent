@@ -1,23 +1,136 @@
 {
-  "generatedAt": "2026-08-13T11:33:14.317Z",
+  "generatedAt": "2026-08-14T20:03:08.802Z",
   "inputPath": "data\\company-seeds\\wellfound-discover-remote-startups.txt",
   "activeDeliveryChanged": false,
   "rule": "Wellfound Discover companies are StartupRadar seeds only. Do not show to users and do not promote until official careers/ATS plus existing gates pass.",
   "summary": {
-    "parsedCompanies": 54,
-    "backtraceNow": 21,
+    "parsedCompanies": 71,
+    "backtraceNow": 20,
     "checkNext": 15,
-    "checkLater": 0,
-    "lowPriority": 18
+    "checkLater": 3,
+    "lowPriority": 33
   },
   "backtraceNow": [
     {
-      "company": "AE Studio",
+      "company": "Prismatic",
       "source": "wellfound_discover_export",
+      "description": "The integration platform for B2B software companies",
+      "detail": "The integration platform for B2B software companies",
+      "evidence": "The integration platform for B2B software companies | B2B•Sioux Falls, Remote",
       "status": "BACKTRACE_NOW",
-      "score": 80,
+      "score": 100,
       "signals": [
         "priority_one_from_founder_review",
+        "tech_signal:b2b",
+        "tech_signal:platform",
+        "tech_signal:software",
+        "wellfound_remote_filter_evidence"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Prismatic\" careers",
+        "\"Prismatic\" jobs software engineer remote India",
+        "\"Prismatic\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "YipitData",
+      "source": "wellfound_discover_export",
+      "description": "A remote-first company with employees across the globe. Inc's Best Workplaces 2020~2022",
+      "detail": "A remote-first company with employees across the globe. Inc's Best Workplaces 2020~2022",
+      "evidence": "A remote-first company with employees across the globe. Inc's Best Workplaces 2020~2022 | Financial Services•New York City, New York+ 1",
+      "status": "BACKTRACE_NOW",
+      "score": 100,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:data",
+        "wellfound_remote_filter_evidence",
+        "remote_first_company_signal"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"YipitData\" careers",
+        "\"YipitData\" jobs software engineer remote India",
+        "\"YipitData\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Finite State",
+      "source": "wellfound_discover_export",
+      "description": "Product and supply chain security for connected devices and critical infrastructure",
+      "detail": "",
+      "evidence": "Product and supply chain security for connected devices and critical infrastructure",
+      "status": "BACKTRACE_NOW",
+      "score": 98,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "tech_signal:product",
+        "tech_signal:security",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Finite State\" careers",
+        "\"Finite State\" jobs software engineer remote India",
+        "\"Finite State\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "TengriSys",
+      "source": "wellfound_discover_export",
+      "description": "TengriSys is an AI compliance platform helping growing B2B companies prepare for audits",
+      "detail": "TengriSys is an AI compliance platform helping growing B2B companies prepare for audits",
+      "evidence": "TengriSys is an AI compliance platform helping growing B2B companies prepare for audits",
+      "status": "BACKTRACE_NOW",
+      "score": 98,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "tech_signal:b2b",
+        "tech_signal:platform",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"TengriSys\" careers",
+        "\"TengriSys\" jobs software engineer remote India",
+        "\"TengriSys\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Countly",
+      "source": "wellfound_discover_export",
+      "description": "Product Analytics and Innovation. Build better customer journeys",
+      "detail": "Product Analytics and Innovation. Build better customer journeys",
+      "evidence": "Product Analytics and Innovation. Build better customer journeys | Analytics•Remote",
+      "status": "BACKTRACE_NOW",
+      "score": 97,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:analytics",
+        "tech_signal:product",
+        "wellfound_remote_filter_evidence"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Countly\" careers",
+        "\"Countly\" jobs software engineer remote India",
+        "\"Countly\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "AE Studio",
+      "source": "wellfound_discover_export",
+      "description": "Let's Create Something Great. Development, Data Science, Design & Product Strategy",
+      "detail": "Let's Create Something Great. Development, Data Science, Design & Product Strategy",
+      "evidence": "Let's Create Something Great. Development, Data Science, Design & Product Strategy",
+      "status": "BACKTRACE_NOW",
+      "score": 92,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:data",
+        "tech_signal:product",
         "name_suggests_product_or_engineering"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
@@ -28,44 +141,18 @@
       ]
     },
     {
-      "company": "MailerLite",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 76,
-      "signals": [
-        "priority_one_from_founder_review",
-        "tech_signal:ai"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"MailerLite\" careers",
-        "\"MailerLite\" jobs software engineer remote India",
-        "\"MailerLite\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "YipitData",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 76,
-      "signals": [
-        "priority_one_from_founder_review",
-        "tech_signal:data"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"YipitData\" careers",
-        "\"YipitData\" jobs software engineer remote India",
-        "\"YipitData\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
       "company": "AgentPress",
       "source": "wellfound_discover_export",
+      "description": "AI agents that help B2B revenue teams win deals and drive expansion revenue",
+      "detail": "AI agents that help B2B revenue teams win deals and drive expansion revenue",
+      "evidence": "AI agents that help B2B revenue teams win deals and drive expansion revenue",
       "status": "BACKTRACE_NOW",
-      "score": 70,
+      "score": 92,
       "signals": [
-        "priority_one_from_founder_review"
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "tech_signal:b2b",
+        "name_suggests_product_or_engineering"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
@@ -77,10 +164,16 @@
     {
       "company": "Alpaca",
       "source": "wellfound_discover_export",
+      "description": "API-first Stock & Crypto Platform",
+      "detail": "API-first Stock & Crypto Platform",
+      "evidence": "API-first Stock & Crypto Platform",
       "status": "BACKTRACE_NOW",
-      "score": 70,
+      "score": 92,
       "signals": [
-        "priority_one_from_founder_review"
+        "priority_one_from_founder_review",
+        "tech_signal:api",
+        "tech_signal:platform",
+        "name_suggests_product_or_engineering"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
@@ -90,12 +183,158 @@
       ]
     },
     {
+      "company": "FlexPoint",
+      "source": "wellfound_discover_export",
+      "description": "AR Automation + AI platform purpose-built for Managed Service Providers",
+      "detail": "AR Automation + AI platform purpose-built for Managed Service Providers",
+      "evidence": "AR Automation + AI platform purpose-built for Managed Service Providers",
+      "status": "BACKTRACE_NOW",
+      "score": 92,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "tech_signal:platform",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"FlexPoint\" careers",
+        "\"FlexPoint\" jobs software engineer remote India",
+        "\"FlexPoint\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "LearnLux",
+      "source": "wellfound_discover_export",
+      "description": "Financial wellbeing for the workplace",
+      "detail": "Enterprise Software•Remote",
+      "evidence": "Financial wellbeing for the workplace | Enterprise Software•Remote",
+      "status": "BACKTRACE_NOW",
+      "score": 91,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:software",
+        "wellfound_remote_filter_evidence"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"LearnLux\" careers",
+        "\"LearnLux\" jobs software engineer remote India",
+        "\"LearnLux\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "XeroDefect",
+      "source": "wellfound_discover_export",
+      "description": "We help companies ship AI agents reliably , catching the failures before customers do",
+      "detail": "We help companies ship AI agents reliably , catching the failures before customers do",
+      "evidence": "We help companies ship AI agents reliably , catching the failures before customers do",
+      "status": "BACKTRACE_NOW",
+      "score": 86,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"XeroDefect\" careers",
+        "\"XeroDefect\" jobs software engineer remote India",
+        "\"XeroDefect\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Contra",
+      "source": "wellfound_discover_export",
+      "description": "A new professional community for the independent workforce",
+      "detail": "Professional Networking•San Francisco, Remote",
+      "evidence": "A new professional community for the independent workforce | Professional Networking•San Francisco, Remote",
+      "status": "BACKTRACE_NOW",
+      "score": 85,
+      "signals": [
+        "priority_one_from_founder_review",
+        "wellfound_remote_filter_evidence"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Contra\" careers",
+        "\"Contra\" jobs software engineer remote India",
+        "\"Contra\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Kard",
+      "source": "wellfound_discover_export",
+      "description": "The modern rewards network",
+      "detail": "Advertising•Remote",
+      "evidence": "The modern rewards network | Advertising•Remote",
+      "status": "BACKTRACE_NOW",
+      "score": 85,
+      "signals": [
+        "priority_one_from_founder_review",
+        "wellfound_remote_filter_evidence"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Kard\" careers",
+        "\"Kard\" jobs software engineer remote India",
+        "\"Kard\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "MailerLite",
+      "source": "wellfound_discover_export",
+      "description": "Leading email marketing platform, helping more than 1 million business worldwide",
+      "detail": "Leading email marketing platform, helping more than 1 million business worldwide",
+      "evidence": "Leading email marketing platform, helping more than 1 million business worldwide",
+      "status": "BACKTRACE_NOW",
+      "score": 82,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "tech_signal:platform",
+        "remote_first_company_signal",
+        "lower_priority_context"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"MailerLite\" careers",
+        "\"MailerLite\" jobs software engineer remote India",
+        "\"MailerLite\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Develocity",
+      "source": "wellfound_discover_export",
+      "description": "Develocity encodes a decade of build and test expertise into a context engineering layer",
+      "detail": "",
+      "evidence": "Develocity encodes a decade of build and test expertise into a context engineering layer",
+      "status": "BACKTRACE_NOW",
+      "score": 76,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Develocity\" careers",
+        "\"Develocity\" jobs software engineer remote India",
+        "\"Develocity\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
       "company": "Boost My School",
       "source": "wellfound_discover_export",
+      "description": "Only fundraising platform built for K-12 advancement",
+      "detail": "Only fundraising platform built for K-12 advancement",
+      "evidence": "Only fundraising platform built for K-12 advancement",
       "status": "BACKTRACE_NOW",
-      "score": 70,
+      "score": 72,
       "signals": [
-        "priority_one_from_founder_review"
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "tech_signal:platform",
+        "lower_priority_context"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
@@ -107,6 +346,9 @@
     {
       "company": "BVNK",
       "source": "wellfound_discover_export",
+      "description": "Banking and payments built on crypto, for the digital economy",
+      "detail": "",
+      "evidence": "Banking and payments built on crypto, for the digital economy",
       "status": "BACKTRACE_NOW",
       "score": 70,
       "signals": [
@@ -120,53 +362,11 @@
       ]
     },
     {
-      "company": "Contra",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Contra\" careers",
-        "\"Contra\" jobs software engineer remote India",
-        "\"Contra\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Countly",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Countly\" careers",
-        "\"Countly\" jobs software engineer remote India",
-        "\"Countly\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Develocity",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Develocity\" careers",
-        "\"Develocity\" jobs software engineer remote India",
-        "\"Develocity\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
       "company": "Figment",
       "source": "wellfound_discover_export",
+      "description": "Stake & Build Web3",
+      "detail": "",
+      "evidence": "Stake & Build Web3",
       "status": "BACKTRACE_NOW",
       "score": 70,
       "signals": [
@@ -180,38 +380,11 @@
       ]
     },
     {
-      "company": "Finite State",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Finite State\" careers",
-        "\"Finite State\" jobs software engineer remote India",
-        "\"Finite State\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "FlexPoint",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"FlexPoint\" careers",
-        "\"FlexPoint\" jobs software engineer remote India",
-        "\"FlexPoint\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
       "company": "Hospitable.com",
       "source": "wellfound_discover_export",
+      "description": "Gifting short-term rental hosts their time back",
+      "detail": "",
+      "evidence": "Gifting short-term rental hosts their time back",
       "status": "BACKTRACE_NOW",
       "score": 70,
       "signals": [
@@ -225,38 +398,11 @@
       ]
     },
     {
-      "company": "Kard",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Kard\" careers",
-        "\"Kard\" jobs software engineer remote India",
-        "\"Kard\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "LearnLux",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"LearnLux\" careers",
-        "\"LearnLux\" jobs software engineer remote India",
-        "\"LearnLux\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
       "company": "Podium",
       "source": "wellfound_discover_export",
+      "description": "Everything local businesses need to win",
+      "detail": "",
+      "evidence": "Everything local businesses need to win",
       "status": "BACKTRACE_NOW",
       "score": 70,
       "signals": [
@@ -267,73 +413,136 @@
         "\"Podium\" careers",
         "\"Podium\" jobs software engineer remote India",
         "\"Podium\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Prismatic",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Prismatic\" careers",
-        "\"Prismatic\" jobs software engineer remote India",
-        "\"Prismatic\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Saeloun",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Saeloun\" careers",
-        "\"Saeloun\" jobs software engineer remote India",
-        "\"Saeloun\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "TengriSys",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"TengriSys\" careers",
-        "\"TengriSys\" jobs software engineer remote India",
-        "\"TengriSys\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "XeroDefect",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"XeroDefect\" careers",
-        "\"XeroDefect\" jobs software engineer remote India",
-        "\"XeroDefect\" greenhouse OR lever OR ashby careers"
       ]
     }
   ],
   "checkNext": [
     {
+      "company": "Caimera",
+      "source": "wellfound_discover_export",
+      "description": "Caimera is an AI Tool that helps brands go from concept to campaign with powerful on-brand visuals",
+      "detail": "Caimera is an AI Tool that helps brands go from concept to campaign with powerful on-brand visuals",
+      "evidence": "Caimera is an AI Tool that helps brands go from concept to campaign with powerful on-brand visuals",
+      "status": "CHECK_NEXT",
+      "score": 66,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Caimera\" careers",
+        "\"Caimera\" jobs software engineer remote India",
+        "\"Caimera\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Decisionly",
+      "source": "wellfound_discover_export",
+      "description": "AI-powered dispute automation for issuers",
+      "detail": "AI-powered dispute automation for issuers",
+      "evidence": "AI-powered dispute automation for issuers",
+      "status": "CHECK_NEXT",
+      "score": 66,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Decisionly\" careers",
+        "\"Decisionly\" jobs software engineer remote India",
+        "\"Decisionly\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Edvo",
+      "source": "wellfound_discover_export",
+      "description": "Personal AI for everyone",
+      "detail": "Personal AI for everyone",
+      "evidence": "Personal AI for everyone",
+      "status": "CHECK_NEXT",
+      "score": 66,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Edvo\" careers",
+        "\"Edvo\" jobs software engineer remote India",
+        "\"Edvo\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Finley",
+      "source": "wellfound_discover_export",
+      "description": "The AI financial wellness app that lets you talk to your money",
+      "detail": "The AI financial wellness app that lets you talk to your money",
+      "evidence": "The AI financial wellness app that lets you talk to your money",
+      "status": "CHECK_NEXT",
+      "score": 66,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Finley\" careers",
+        "\"Finley\" jobs software engineer remote India",
+        "\"Finley\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "HelplineSoftware.com",
+      "source": "wellfound_discover_export",
+      "description": "Tech for crisis hotlines so anybody can get support",
+      "detail": "",
+      "evidence": "Tech for crisis hotlines so anybody can get support",
+      "status": "CHECK_NEXT",
+      "score": 66,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:software",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"HelplineSoftware.com\" careers",
+        "\"HelplineSoftware.com\" jobs software engineer remote India",
+        "\"HelplineSoftware.com\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Listen2It",
+      "source": "wellfound_discover_export",
+      "description": "Your all-in-one toolkit for AI voice-overs",
+      "detail": "Your all-in-one toolkit for AI voice-overs",
+      "evidence": "Your all-in-one toolkit for AI voice-overs",
+      "status": "CHECK_NEXT",
+      "score": 66,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Listen2It\" careers",
+        "\"Listen2It\" jobs software engineer remote India",
+        "\"Listen2It\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
       "company": "Metaworkers.ai",
       "source": "wellfound_discover_export",
+      "description": "Applied Reseach in Agentic AI",
+      "detail": "Applied Reseach in Agentic AI",
+      "evidence": "Applied Reseach in Agentic AI",
       "status": "CHECK_NEXT",
       "score": 66,
       "signals": [
@@ -349,8 +558,50 @@
       ]
     },
     {
+      "company": "Saeloun",
+      "source": "wellfound_discover_export",
+      "description": "Ruby on Rails and ReactJS Consultancy",
+      "detail": "",
+      "evidence": "Ruby on Rails and ReactJS Consultancy",
+      "status": "CHECK_NEXT",
+      "score": 66,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "lower_priority_context"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Saeloun\" careers",
+        "\"Saeloun\" jobs software engineer remote India",
+        "\"Saeloun\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Uniblox",
+      "source": "wellfound_discover_export",
+      "description": "eCommerce for Insurance",
+      "detail": "Insurance•India, Seattle+ 1",
+      "evidence": "eCommerce for Insurance | Insurance•India, Seattle+ 1",
+      "status": "CHECK_NEXT",
+      "score": 65,
+      "signals": [
+        "priority_two_from_founder_review",
+        "india_location_signal"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Uniblox\" careers",
+        "\"Uniblox\" jobs software engineer remote India",
+        "\"Uniblox\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
       "company": "SCARCE Labs",
       "source": "wellfound_discover_export",
+      "description": "You Are the Conductor Now. Conduct intelligence — with perfect harmony",
+      "detail": "",
+      "evidence": "You Are the Conductor Now. Conduct intelligence — with perfect harmony",
       "status": "CHECK_NEXT",
       "score": 60,
       "signals": [
@@ -365,55 +616,68 @@
       ]
     },
     {
-      "company": "Caimera",
+      "company": "Ensombl",
       "source": "wellfound_discover_export",
+      "description": "Ensombl is a platform company creating systems that verify, assess, and protect digital interactions",
+      "detail": "Ensombl is a platform company creating systems that verify, assess, and protect digital interactions",
+      "evidence": "Ensombl is a platform company creating systems that verify, assess, and protect digital interactions",
       "status": "CHECK_NEXT",
       "score": 56,
       "signals": [
         "priority_two_from_founder_review",
-        "tech_signal:ai"
+        "tech_signal:platform"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Caimera\" careers",
-        "\"Caimera\" jobs software engineer remote India",
-        "\"Caimera\" greenhouse OR lever OR ashby careers"
+        "\"Ensombl\" careers",
+        "\"Ensombl\" jobs software engineer remote India",
+        "\"Ensombl\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "HelplineSoftware.com",
+      "company": "Legato Audio",
       "source": "wellfound_discover_export",
+      "description": "Legato offers a line of innovative and revolutionary smart eyewear products",
+      "detail": "",
+      "evidence": "Legato offers a line of innovative and revolutionary smart eyewear products",
       "status": "CHECK_NEXT",
       "score": 56,
       "signals": [
         "priority_two_from_founder_review",
-        "tech_signal:software"
+        "tech_signal:product"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"HelplineSoftware.com\" careers",
-        "\"HelplineSoftware.com\" jobs software engineer remote India",
-        "\"HelplineSoftware.com\" greenhouse OR lever OR ashby careers"
+        "\"Legato Audio\" careers",
+        "\"Legato Audio\" jobs software engineer remote India",
+        "\"Legato Audio\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "Decisionly",
+      "company": "TenFore Golf",
       "source": "wellfound_discover_export",
+      "description": "Technology platform powering golf course bookings and operations",
+      "detail": "Technology platform powering golf course bookings and operations",
+      "evidence": "Technology platform powering golf course bookings and operations",
       "status": "CHECK_NEXT",
-      "score": 50,
+      "score": 56,
       "signals": [
-        "priority_two_from_founder_review"
+        "priority_two_from_founder_review",
+        "tech_signal:platform"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Decisionly\" careers",
-        "\"Decisionly\" jobs software engineer remote India",
-        "\"Decisionly\" greenhouse OR lever OR ashby careers"
+        "\"TenFore Golf\" careers",
+        "\"TenFore Golf\" jobs software engineer remote India",
+        "\"TenFore Golf\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
       "company": "DeepSigns",
       "source": "wellfound_discover_export",
+      "description": "Intelligent document processing for construction. Making complex documents simple",
+      "detail": "",
+      "evidence": "Intelligent document processing for construction. Making complex documents simple",
       "status": "CHECK_NEXT",
       "score": 50,
       "signals": [
@@ -427,98 +691,11 @@
       ]
     },
     {
-      "company": "Edvo",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Edvo\" careers",
-        "\"Edvo\" jobs software engineer remote India",
-        "\"Edvo\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Ensombl",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Ensombl\" careers",
-        "\"Ensombl\" jobs software engineer remote India",
-        "\"Ensombl\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Finley",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Finley\" careers",
-        "\"Finley\" jobs software engineer remote India",
-        "\"Finley\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Instrumentl",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Instrumentl\" careers",
-        "\"Instrumentl\" jobs software engineer remote India",
-        "\"Instrumentl\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Legato Audio",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Legato Audio\" careers",
-        "\"Legato Audio\" jobs software engineer remote India",
-        "\"Legato Audio\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Listen2It",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Listen2It\" careers",
-        "\"Listen2It\" jobs software engineer remote India",
-        "\"Listen2It\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
       "company": "Prokeep",
       "source": "wellfound_discover_export",
+      "description": "Empowering Distributors to Win",
+      "detail": "",
+      "evidence": "Empowering Distributors to Win",
       "status": "CHECK_NEXT",
       "score": 50,
       "signals": [
@@ -530,46 +707,129 @@
         "\"Prokeep\" jobs software engineer remote India",
         "\"Prokeep\" greenhouse OR lever OR ashby careers"
       ]
-    },
-    {
-      "company": "TenFore Golf",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"TenFore Golf\" careers",
-        "\"TenFore Golf\" jobs software engineer remote India",
-        "\"TenFore Golf\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Uniblox",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Uniblox\" careers",
-        "\"Uniblox\" jobs software engineer remote India",
-        "\"Uniblox\" greenhouse OR lever OR ashby careers"
-      ]
     }
   ],
   "companies": [
     {
-      "company": "AE Studio",
+      "company": "Prismatic",
       "source": "wellfound_discover_export",
+      "description": "The integration platform for B2B software companies",
+      "detail": "The integration platform for B2B software companies",
+      "evidence": "The integration platform for B2B software companies | B2B•Sioux Falls, Remote",
       "status": "BACKTRACE_NOW",
-      "score": 80,
+      "score": 100,
       "signals": [
         "priority_one_from_founder_review",
+        "tech_signal:b2b",
+        "tech_signal:platform",
+        "tech_signal:software",
+        "wellfound_remote_filter_evidence"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Prismatic\" careers",
+        "\"Prismatic\" jobs software engineer remote India",
+        "\"Prismatic\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "YipitData",
+      "source": "wellfound_discover_export",
+      "description": "A remote-first company with employees across the globe. Inc's Best Workplaces 2020~2022",
+      "detail": "A remote-first company with employees across the globe. Inc's Best Workplaces 2020~2022",
+      "evidence": "A remote-first company with employees across the globe. Inc's Best Workplaces 2020~2022 | Financial Services•New York City, New York+ 1",
+      "status": "BACKTRACE_NOW",
+      "score": 100,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:data",
+        "wellfound_remote_filter_evidence",
+        "remote_first_company_signal"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"YipitData\" careers",
+        "\"YipitData\" jobs software engineer remote India",
+        "\"YipitData\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Finite State",
+      "source": "wellfound_discover_export",
+      "description": "Product and supply chain security for connected devices and critical infrastructure",
+      "detail": "",
+      "evidence": "Product and supply chain security for connected devices and critical infrastructure",
+      "status": "BACKTRACE_NOW",
+      "score": 98,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "tech_signal:product",
+        "tech_signal:security",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Finite State\" careers",
+        "\"Finite State\" jobs software engineer remote India",
+        "\"Finite State\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "TengriSys",
+      "source": "wellfound_discover_export",
+      "description": "TengriSys is an AI compliance platform helping growing B2B companies prepare for audits",
+      "detail": "TengriSys is an AI compliance platform helping growing B2B companies prepare for audits",
+      "evidence": "TengriSys is an AI compliance platform helping growing B2B companies prepare for audits",
+      "status": "BACKTRACE_NOW",
+      "score": 98,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "tech_signal:b2b",
+        "tech_signal:platform",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"TengriSys\" careers",
+        "\"TengriSys\" jobs software engineer remote India",
+        "\"TengriSys\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Countly",
+      "source": "wellfound_discover_export",
+      "description": "Product Analytics and Innovation. Build better customer journeys",
+      "detail": "Product Analytics and Innovation. Build better customer journeys",
+      "evidence": "Product Analytics and Innovation. Build better customer journeys | Analytics•Remote",
+      "status": "BACKTRACE_NOW",
+      "score": 97,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:analytics",
+        "tech_signal:product",
+        "wellfound_remote_filter_evidence"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Countly\" careers",
+        "\"Countly\" jobs software engineer remote India",
+        "\"Countly\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "AE Studio",
+      "source": "wellfound_discover_export",
+      "description": "Let's Create Something Great. Development, Data Science, Design & Product Strategy",
+      "detail": "Let's Create Something Great. Development, Data Science, Design & Product Strategy",
+      "evidence": "Let's Create Something Great. Development, Data Science, Design & Product Strategy",
+      "status": "BACKTRACE_NOW",
+      "score": 92,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:data",
+        "tech_signal:product",
         "name_suggests_product_or_engineering"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
@@ -580,44 +840,18 @@
       ]
     },
     {
-      "company": "MailerLite",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 76,
-      "signals": [
-        "priority_one_from_founder_review",
-        "tech_signal:ai"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"MailerLite\" careers",
-        "\"MailerLite\" jobs software engineer remote India",
-        "\"MailerLite\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "YipitData",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 76,
-      "signals": [
-        "priority_one_from_founder_review",
-        "tech_signal:data"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"YipitData\" careers",
-        "\"YipitData\" jobs software engineer remote India",
-        "\"YipitData\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
       "company": "AgentPress",
       "source": "wellfound_discover_export",
+      "description": "AI agents that help B2B revenue teams win deals and drive expansion revenue",
+      "detail": "AI agents that help B2B revenue teams win deals and drive expansion revenue",
+      "evidence": "AI agents that help B2B revenue teams win deals and drive expansion revenue",
       "status": "BACKTRACE_NOW",
-      "score": 70,
+      "score": 92,
       "signals": [
-        "priority_one_from_founder_review"
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "tech_signal:b2b",
+        "name_suggests_product_or_engineering"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
@@ -629,10 +863,16 @@
     {
       "company": "Alpaca",
       "source": "wellfound_discover_export",
+      "description": "API-first Stock & Crypto Platform",
+      "detail": "API-first Stock & Crypto Platform",
+      "evidence": "API-first Stock & Crypto Platform",
       "status": "BACKTRACE_NOW",
-      "score": 70,
+      "score": 92,
       "signals": [
-        "priority_one_from_founder_review"
+        "priority_one_from_founder_review",
+        "tech_signal:api",
+        "tech_signal:platform",
+        "name_suggests_product_or_engineering"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
@@ -642,12 +882,158 @@
       ]
     },
     {
+      "company": "FlexPoint",
+      "source": "wellfound_discover_export",
+      "description": "AR Automation + AI platform purpose-built for Managed Service Providers",
+      "detail": "AR Automation + AI platform purpose-built for Managed Service Providers",
+      "evidence": "AR Automation + AI platform purpose-built for Managed Service Providers",
+      "status": "BACKTRACE_NOW",
+      "score": 92,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "tech_signal:platform",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"FlexPoint\" careers",
+        "\"FlexPoint\" jobs software engineer remote India",
+        "\"FlexPoint\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "LearnLux",
+      "source": "wellfound_discover_export",
+      "description": "Financial wellbeing for the workplace",
+      "detail": "Enterprise Software•Remote",
+      "evidence": "Financial wellbeing for the workplace | Enterprise Software•Remote",
+      "status": "BACKTRACE_NOW",
+      "score": 91,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:software",
+        "wellfound_remote_filter_evidence"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"LearnLux\" careers",
+        "\"LearnLux\" jobs software engineer remote India",
+        "\"LearnLux\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "XeroDefect",
+      "source": "wellfound_discover_export",
+      "description": "We help companies ship AI agents reliably , catching the failures before customers do",
+      "detail": "We help companies ship AI agents reliably , catching the failures before customers do",
+      "evidence": "We help companies ship AI agents reliably , catching the failures before customers do",
+      "status": "BACKTRACE_NOW",
+      "score": 86,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"XeroDefect\" careers",
+        "\"XeroDefect\" jobs software engineer remote India",
+        "\"XeroDefect\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Contra",
+      "source": "wellfound_discover_export",
+      "description": "A new professional community for the independent workforce",
+      "detail": "Professional Networking•San Francisco, Remote",
+      "evidence": "A new professional community for the independent workforce | Professional Networking•San Francisco, Remote",
+      "status": "BACKTRACE_NOW",
+      "score": 85,
+      "signals": [
+        "priority_one_from_founder_review",
+        "wellfound_remote_filter_evidence"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Contra\" careers",
+        "\"Contra\" jobs software engineer remote India",
+        "\"Contra\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Kard",
+      "source": "wellfound_discover_export",
+      "description": "The modern rewards network",
+      "detail": "Advertising•Remote",
+      "evidence": "The modern rewards network | Advertising•Remote",
+      "status": "BACKTRACE_NOW",
+      "score": 85,
+      "signals": [
+        "priority_one_from_founder_review",
+        "wellfound_remote_filter_evidence"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Kard\" careers",
+        "\"Kard\" jobs software engineer remote India",
+        "\"Kard\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "MailerLite",
+      "source": "wellfound_discover_export",
+      "description": "Leading email marketing platform, helping more than 1 million business worldwide",
+      "detail": "Leading email marketing platform, helping more than 1 million business worldwide",
+      "evidence": "Leading email marketing platform, helping more than 1 million business worldwide",
+      "status": "BACKTRACE_NOW",
+      "score": 82,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "tech_signal:platform",
+        "remote_first_company_signal",
+        "lower_priority_context"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"MailerLite\" careers",
+        "\"MailerLite\" jobs software engineer remote India",
+        "\"MailerLite\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Develocity",
+      "source": "wellfound_discover_export",
+      "description": "Develocity encodes a decade of build and test expertise into a context engineering layer",
+      "detail": "",
+      "evidence": "Develocity encodes a decade of build and test expertise into a context engineering layer",
+      "status": "BACKTRACE_NOW",
+      "score": 76,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Develocity\" careers",
+        "\"Develocity\" jobs software engineer remote India",
+        "\"Develocity\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
       "company": "Boost My School",
       "source": "wellfound_discover_export",
+      "description": "Only fundraising platform built for K-12 advancement",
+      "detail": "Only fundraising platform built for K-12 advancement",
+      "evidence": "Only fundraising platform built for K-12 advancement",
       "status": "BACKTRACE_NOW",
-      "score": 70,
+      "score": 72,
       "signals": [
-        "priority_one_from_founder_review"
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "tech_signal:platform",
+        "lower_priority_context"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
@@ -659,6 +1045,9 @@
     {
       "company": "BVNK",
       "source": "wellfound_discover_export",
+      "description": "Banking and payments built on crypto, for the digital economy",
+      "detail": "",
+      "evidence": "Banking and payments built on crypto, for the digital economy",
       "status": "BACKTRACE_NOW",
       "score": 70,
       "signals": [
@@ -672,53 +1061,11 @@
       ]
     },
     {
-      "company": "Contra",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Contra\" careers",
-        "\"Contra\" jobs software engineer remote India",
-        "\"Contra\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Countly",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Countly\" careers",
-        "\"Countly\" jobs software engineer remote India",
-        "\"Countly\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Develocity",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Develocity\" careers",
-        "\"Develocity\" jobs software engineer remote India",
-        "\"Develocity\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
       "company": "Figment",
       "source": "wellfound_discover_export",
+      "description": "Stake & Build Web3",
+      "detail": "",
+      "evidence": "Stake & Build Web3",
       "status": "BACKTRACE_NOW",
       "score": 70,
       "signals": [
@@ -732,38 +1079,11 @@
       ]
     },
     {
-      "company": "Finite State",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Finite State\" careers",
-        "\"Finite State\" jobs software engineer remote India",
-        "\"Finite State\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "FlexPoint",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"FlexPoint\" careers",
-        "\"FlexPoint\" jobs software engineer remote India",
-        "\"FlexPoint\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
       "company": "Hospitable.com",
       "source": "wellfound_discover_export",
+      "description": "Gifting short-term rental hosts their time back",
+      "detail": "",
+      "evidence": "Gifting short-term rental hosts their time back",
       "status": "BACKTRACE_NOW",
       "score": 70,
       "signals": [
@@ -777,38 +1097,11 @@
       ]
     },
     {
-      "company": "Kard",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Kard\" careers",
-        "\"Kard\" jobs software engineer remote India",
-        "\"Kard\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "LearnLux",
-      "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
-      "signals": [
-        "priority_one_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"LearnLux\" careers",
-        "\"LearnLux\" jobs software engineer remote India",
-        "\"LearnLux\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
       "company": "Podium",
       "source": "wellfound_discover_export",
+      "description": "Everything local businesses need to win",
+      "detail": "",
+      "evidence": "Everything local businesses need to win",
       "status": "BACKTRACE_NOW",
       "score": 70,
       "signals": [
@@ -822,68 +1115,131 @@
       ]
     },
     {
-      "company": "Prismatic",
+      "company": "Caimera",
       "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
+      "description": "Caimera is an AI Tool that helps brands go from concept to campaign with powerful on-brand visuals",
+      "detail": "Caimera is an AI Tool that helps brands go from concept to campaign with powerful on-brand visuals",
+      "evidence": "Caimera is an AI Tool that helps brands go from concept to campaign with powerful on-brand visuals",
+      "status": "CHECK_NEXT",
+      "score": 66,
       "signals": [
-        "priority_one_from_founder_review"
+        "priority_two_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Prismatic\" careers",
-        "\"Prismatic\" jobs software engineer remote India",
-        "\"Prismatic\" greenhouse OR lever OR ashby careers"
+        "\"Caimera\" careers",
+        "\"Caimera\" jobs software engineer remote India",
+        "\"Caimera\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "Saeloun",
+      "company": "Decisionly",
       "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
+      "description": "AI-powered dispute automation for issuers",
+      "detail": "AI-powered dispute automation for issuers",
+      "evidence": "AI-powered dispute automation for issuers",
+      "status": "CHECK_NEXT",
+      "score": 66,
       "signals": [
-        "priority_one_from_founder_review"
+        "priority_two_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Saeloun\" careers",
-        "\"Saeloun\" jobs software engineer remote India",
-        "\"Saeloun\" greenhouse OR lever OR ashby careers"
+        "\"Decisionly\" careers",
+        "\"Decisionly\" jobs software engineer remote India",
+        "\"Decisionly\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "TengriSys",
+      "company": "Edvo",
       "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
+      "description": "Personal AI for everyone",
+      "detail": "Personal AI for everyone",
+      "evidence": "Personal AI for everyone",
+      "status": "CHECK_NEXT",
+      "score": 66,
       "signals": [
-        "priority_one_from_founder_review"
+        "priority_two_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"TengriSys\" careers",
-        "\"TengriSys\" jobs software engineer remote India",
-        "\"TengriSys\" greenhouse OR lever OR ashby careers"
+        "\"Edvo\" careers",
+        "\"Edvo\" jobs software engineer remote India",
+        "\"Edvo\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "XeroDefect",
+      "company": "Finley",
       "source": "wellfound_discover_export",
-      "status": "BACKTRACE_NOW",
-      "score": 70,
+      "description": "The AI financial wellness app that lets you talk to your money",
+      "detail": "The AI financial wellness app that lets you talk to your money",
+      "evidence": "The AI financial wellness app that lets you talk to your money",
+      "status": "CHECK_NEXT",
+      "score": 66,
       "signals": [
-        "priority_one_from_founder_review"
+        "priority_two_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"XeroDefect\" careers",
-        "\"XeroDefect\" jobs software engineer remote India",
-        "\"XeroDefect\" greenhouse OR lever OR ashby careers"
+        "\"Finley\" careers",
+        "\"Finley\" jobs software engineer remote India",
+        "\"Finley\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "HelplineSoftware.com",
+      "source": "wellfound_discover_export",
+      "description": "Tech for crisis hotlines so anybody can get support",
+      "detail": "",
+      "evidence": "Tech for crisis hotlines so anybody can get support",
+      "status": "CHECK_NEXT",
+      "score": 66,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:software",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"HelplineSoftware.com\" careers",
+        "\"HelplineSoftware.com\" jobs software engineer remote India",
+        "\"HelplineSoftware.com\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Listen2It",
+      "source": "wellfound_discover_export",
+      "description": "Your all-in-one toolkit for AI voice-overs",
+      "detail": "Your all-in-one toolkit for AI voice-overs",
+      "evidence": "Your all-in-one toolkit for AI voice-overs",
+      "status": "CHECK_NEXT",
+      "score": 66,
+      "signals": [
+        "priority_two_from_founder_review",
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Listen2It\" careers",
+        "\"Listen2It\" jobs software engineer remote India",
+        "\"Listen2It\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
       "company": "Metaworkers.ai",
       "source": "wellfound_discover_export",
+      "description": "Applied Reseach in Agentic AI",
+      "detail": "Applied Reseach in Agentic AI",
+      "evidence": "Applied Reseach in Agentic AI",
       "status": "CHECK_NEXT",
       "score": 66,
       "signals": [
@@ -899,8 +1255,50 @@
       ]
     },
     {
+      "company": "Saeloun",
+      "source": "wellfound_discover_export",
+      "description": "Ruby on Rails and ReactJS Consultancy",
+      "detail": "",
+      "evidence": "Ruby on Rails and ReactJS Consultancy",
+      "status": "CHECK_NEXT",
+      "score": 66,
+      "signals": [
+        "priority_one_from_founder_review",
+        "tech_signal:ai",
+        "lower_priority_context"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Saeloun\" careers",
+        "\"Saeloun\" jobs software engineer remote India",
+        "\"Saeloun\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Uniblox",
+      "source": "wellfound_discover_export",
+      "description": "eCommerce for Insurance",
+      "detail": "Insurance•India, Seattle+ 1",
+      "evidence": "eCommerce for Insurance | Insurance•India, Seattle+ 1",
+      "status": "CHECK_NEXT",
+      "score": 65,
+      "signals": [
+        "priority_two_from_founder_review",
+        "india_location_signal"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Uniblox\" careers",
+        "\"Uniblox\" jobs software engineer remote India",
+        "\"Uniblox\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
       "company": "SCARCE Labs",
       "source": "wellfound_discover_export",
+      "description": "You Are the Conductor Now. Conduct intelligence — with perfect harmony",
+      "detail": "",
+      "evidence": "You Are the Conductor Now. Conduct intelligence — with perfect harmony",
       "status": "CHECK_NEXT",
       "score": 60,
       "signals": [
@@ -915,55 +1313,68 @@
       ]
     },
     {
-      "company": "Caimera",
+      "company": "Ensombl",
       "source": "wellfound_discover_export",
+      "description": "Ensombl is a platform company creating systems that verify, assess, and protect digital interactions",
+      "detail": "Ensombl is a platform company creating systems that verify, assess, and protect digital interactions",
+      "evidence": "Ensombl is a platform company creating systems that verify, assess, and protect digital interactions",
       "status": "CHECK_NEXT",
       "score": 56,
       "signals": [
         "priority_two_from_founder_review",
-        "tech_signal:ai"
+        "tech_signal:platform"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Caimera\" careers",
-        "\"Caimera\" jobs software engineer remote India",
-        "\"Caimera\" greenhouse OR lever OR ashby careers"
+        "\"Ensombl\" careers",
+        "\"Ensombl\" jobs software engineer remote India",
+        "\"Ensombl\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "HelplineSoftware.com",
+      "company": "Legato Audio",
       "source": "wellfound_discover_export",
+      "description": "Legato offers a line of innovative and revolutionary smart eyewear products",
+      "detail": "",
+      "evidence": "Legato offers a line of innovative and revolutionary smart eyewear products",
       "status": "CHECK_NEXT",
       "score": 56,
       "signals": [
         "priority_two_from_founder_review",
-        "tech_signal:software"
+        "tech_signal:product"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"HelplineSoftware.com\" careers",
-        "\"HelplineSoftware.com\" jobs software engineer remote India",
-        "\"HelplineSoftware.com\" greenhouse OR lever OR ashby careers"
+        "\"Legato Audio\" careers",
+        "\"Legato Audio\" jobs software engineer remote India",
+        "\"Legato Audio\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "Decisionly",
+      "company": "TenFore Golf",
       "source": "wellfound_discover_export",
+      "description": "Technology platform powering golf course bookings and operations",
+      "detail": "Technology platform powering golf course bookings and operations",
+      "evidence": "Technology platform powering golf course bookings and operations",
       "status": "CHECK_NEXT",
-      "score": 50,
+      "score": 56,
       "signals": [
-        "priority_two_from_founder_review"
+        "priority_two_from_founder_review",
+        "tech_signal:platform"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Decisionly\" careers",
-        "\"Decisionly\" jobs software engineer remote India",
-        "\"Decisionly\" greenhouse OR lever OR ashby careers"
+        "\"TenFore Golf\" careers",
+        "\"TenFore Golf\" jobs software engineer remote India",
+        "\"TenFore Golf\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
       "company": "DeepSigns",
       "source": "wellfound_discover_export",
+      "description": "Intelligent document processing for construction. Making complex documents simple",
+      "detail": "",
+      "evidence": "Intelligent document processing for construction. Making complex documents simple",
       "status": "CHECK_NEXT",
       "score": 50,
       "signals": [
@@ -977,98 +1388,11 @@
       ]
     },
     {
-      "company": "Edvo",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Edvo\" careers",
-        "\"Edvo\" jobs software engineer remote India",
-        "\"Edvo\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Ensombl",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Ensombl\" careers",
-        "\"Ensombl\" jobs software engineer remote India",
-        "\"Ensombl\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Finley",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Finley\" careers",
-        "\"Finley\" jobs software engineer remote India",
-        "\"Finley\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Instrumentl",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Instrumentl\" careers",
-        "\"Instrumentl\" jobs software engineer remote India",
-        "\"Instrumentl\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Legato Audio",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Legato Audio\" careers",
-        "\"Legato Audio\" jobs software engineer remote India",
-        "\"Legato Audio\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
-      "company": "Listen2It",
-      "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
-      "signals": [
-        "priority_two_from_founder_review"
-      ],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Listen2It\" careers",
-        "\"Listen2It\" jobs software engineer remote India",
-        "\"Listen2It\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
       "company": "Prokeep",
       "source": "wellfound_discover_export",
+      "description": "Empowering Distributors to Win",
+      "detail": "",
+      "evidence": "Empowering Distributors to Win",
       "status": "CHECK_NEXT",
       "score": 50,
       "signals": [
@@ -1082,38 +1406,172 @@
       ]
     },
     {
-      "company": "TenFore Golf",
+      "company": "Instrumentl",
       "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
+      "description": "The best platform for nonprofits looking to grow revenue (YC S16)",
+      "detail": "The best platform for nonprofits looking to grow revenue (YC S16)",
+      "evidence": "The best platform for nonprofits looking to grow revenue (YC S16)",
+      "status": "CHECK_LATER",
+      "score": 46,
       "signals": [
-        "priority_two_from_founder_review"
+        "priority_two_from_founder_review",
+        "tech_signal:platform",
+        "lower_priority_context"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"TenFore Golf\" careers",
-        "\"TenFore Golf\" jobs software engineer remote India",
-        "\"TenFore Golf\" greenhouse OR lever OR ashby careers"
+        "\"Instrumentl\" careers",
+        "\"Instrumentl\" jobs software engineer remote India",
+        "\"Instrumentl\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "Uniblox",
+      "company": "Symmetric Health Solutions",
       "source": "wellfound_discover_export",
-      "status": "CHECK_NEXT",
-      "score": 50,
+      "description": "Data discovery, cleansing, and insights for healthcare operations & supply chain",
+      "detail": "Data discovery, cleansing, and insights for healthcare operations & supply chain",
+      "evidence": "Data discovery, cleansing, and insights for healthcare operations & supply chain | Healthcare•United States, Remote",
+      "status": "CHECK_LATER",
+      "score": 37,
       "signals": [
-        "priority_two_from_founder_review"
+        "tech_signal:ai",
+        "tech_signal:data",
+        "wellfound_remote_filter_evidence",
+        "name_suggests_product_or_engineering"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Uniblox\" careers",
-        "\"Uniblox\" jobs software engineer remote India",
-        "\"Uniblox\" greenhouse OR lever OR ashby careers"
+        "\"Symmetric Health Solutions\" careers",
+        "\"Symmetric Health Solutions\" jobs software engineer remote India",
+        "\"Symmetric Health Solutions\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Cofiato",
+      "source": "wellfound_discover_export",
+      "description": "We help startups build technology driven products",
+      "detail": "Healthcare•Indore, Remote",
+      "evidence": "We help startups build technology driven products | Healthcare•Indore, Remote",
+      "status": "CHECK_LATER",
+      "score": 27,
+      "signals": [
+        "tech_signal:product",
+        "tech_signal:startup",
+        "wellfound_remote_filter_evidence"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Cofiato\" careers",
+        "\"Cofiato\" jobs software engineer remote India",
+        "\"Cofiato\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Farm Insights",
+      "source": "wellfound_discover_export",
+      "description": "An AI platform to empower farmers of any farm size",
+      "detail": "An AI platform to empower farmers of any farm size",
+      "evidence": "An AI platform to empower farmers of any farm size",
+      "status": "LOW_PRIORITY",
+      "score": 22,
+      "signals": [
+        "tech_signal:ai",
+        "tech_signal:platform",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Farm Insights\" careers",
+        "\"Farm Insights\" jobs software engineer remote India",
+        "\"Farm Insights\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Hive Collective",
+      "source": "wellfound_discover_export",
+      "description": "The peer-vetted AI engineering society for the agent-first economy",
+      "detail": "The peer-vetted AI engineering society for the agent-first economy",
+      "evidence": "The peer-vetted AI engineering society for the agent-first economy",
+      "status": "LOW_PRIORITY",
+      "score": 22,
+      "signals": [
+        "tech_signal:ai",
+        "tech_signal:engineering",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Hive Collective\" careers",
+        "\"Hive Collective\" jobs software engineer remote India",
+        "\"Hive Collective\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Nthira",
+      "source": "wellfound_discover_export",
+      "description": "CoFounder /CTO -Sovereign AI Europe #vLLM #Open Policy Agent#OPA policy#LangChain FastAPIr",
+      "detail": "CoFounder /CTO -Sovereign AI Europe #vLLM #Open Policy Agent#OPA policy#LangChain FastAPIr",
+      "evidence": "CoFounder /CTO -Sovereign AI Europe #vLLM #Open Policy Agent#OPA policy#LangChain FastAPIr",
+      "status": "LOW_PRIORITY",
+      "score": 22,
+      "signals": [
+        "tech_signal:ai",
+        "tech_signal:api",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Nthira\" careers",
+        "\"Nthira\" jobs software engineer remote India",
+        "\"Nthira\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Pepper",
+      "source": "wellfound_discover_export",
+      "description": "An AI-first platform for independent distributors",
+      "detail": "An AI-first platform for independent distributors",
+      "evidence": "An AI-first platform for independent distributors | B2B•New York City, Toronto",
+      "status": "LOW_PRIORITY",
+      "score": 22,
+      "signals": [
+        "tech_signal:ai",
+        "tech_signal:platform",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Pepper\" careers",
+        "\"Pepper\" jobs software engineer remote India",
+        "\"Pepper\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "S.P.O.N.S.O.R. (SCOP)",
+      "source": "wellfound_discover_export",
+      "description": "Collaborative AI-Powered Fintech Solving the USD 3.5 trillion p.a. Climate Funding Gap",
+      "detail": "Collaborative AI-Powered Fintech Solving the USD 3.5 trillion p.a. Climate Funding Gap",
+      "evidence": "Collaborative AI-Powered Fintech Solving the USD 3.5 trillion p.a. Climate Funding Gap",
+      "status": "LOW_PRIORITY",
+      "score": 22,
+      "signals": [
+        "tech_signal:ai",
+        "tech_signal:fintech",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"S.P.O.N.S.O.R. (SCOP)\" careers",
+        "\"S.P.O.N.S.O.R. (SCOP)\" jobs software engineer remote India",
+        "\"S.P.O.N.S.O.R. (SCOP)\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
       "company": "Collaboration.Ai",
       "source": "wellfound_discover_export",
+      "description": "",
+      "detail": "",
+      "evidence": "",
       "status": "LOW_PRIORITY",
       "score": 16,
       "signals": [
@@ -1128,23 +1586,106 @@
       ]
     },
     {
-      "company": "Vannevar Labs",
+      "company": "Invsto",
       "source": "wellfound_discover_export",
+      "description": "Investments and Trading SuperApp & Quant Sciences firm",
+      "detail": "SaaS•New York City, Philadelphia+ 1",
+      "evidence": "Investments and Trading SuperApp & Quant Sciences firm | SaaS•New York City, Philadelphia+ 1",
       "status": "LOW_PRIORITY",
-      "score": 10,
+      "score": 16,
       "signals": [
+        "tech_signal:saas",
         "name_suggests_product_or_engineering"
       ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Vannevar Labs\" careers",
-        "\"Vannevar Labs\" jobs software engineer remote India",
-        "\"Vannevar Labs\" greenhouse OR lever OR ashby careers"
+        "\"Invsto\" careers",
+        "\"Invsto\" jobs software engineer remote India",
+        "\"Invsto\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "kovix",
+      "source": "wellfound_discover_export",
+      "description": "Kovix AI captures and qualifies leads 24/7 for service businesses — automatically",
+      "detail": "Kovix AI captures and qualifies leads 24/7 for service businesses — automatically",
+      "evidence": "Kovix AI captures and qualifies leads 24/7 for service businesses — automatically",
+      "status": "LOW_PRIORITY",
+      "score": 16,
+      "signals": [
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"kovix\" careers",
+        "\"kovix\" jobs software engineer remote India",
+        "\"kovix\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "SENTRIQS",
+      "source": "wellfound_discover_export",
+      "description": "Security Without Compromise. Future Proof Collaboration Tools",
+      "detail": "",
+      "evidence": "Security Without Compromise. Future Proof Collaboration Tools",
+      "status": "LOW_PRIORITY",
+      "score": 16,
+      "signals": [
+        "tech_signal:security",
+        "name_suggests_product_or_engineering"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"SENTRIQS\" careers",
+        "\"SENTRIQS\" jobs software engineer remote India",
+        "\"SENTRIQS\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Aligned",
+      "source": "wellfound_discover_export",
+      "description": "We develop products for ambitious startups",
+      "detail": "",
+      "evidence": "We develop products for ambitious startups",
+      "status": "LOW_PRIORITY",
+      "score": 12,
+      "signals": [
+        "tech_signal:product",
+        "tech_signal:startup"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Aligned\" careers",
+        "\"Aligned\" jobs software engineer remote India",
+        "\"Aligned\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "UXHack",
+      "source": "wellfound_discover_export",
+      "description": "UXHack is a hackathon platform that helps companies engage Product & Design professionals",
+      "detail": "UXHack is a hackathon platform that helps companies engage Product & Design professionals",
+      "evidence": "UXHack is a hackathon platform that helps companies engage Product & Design professionals",
+      "status": "LOW_PRIORITY",
+      "score": 12,
+      "signals": [
+        "tech_signal:platform",
+        "tech_signal:product"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"UXHack\" careers",
+        "\"UXHack\" jobs software engineer remote India",
+        "\"UXHack\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
       "company": "AirPay",
       "source": "wellfound_discover_export",
+      "description": "Smarter checkout orchestration for dental patients & practices",
+      "detail": "",
+      "evidence": "Smarter checkout orchestration for dental patients & practices",
       "status": "LOW_PRIORITY",
       "score": 6,
       "signals": [
@@ -1160,6 +1701,9 @@
     {
       "company": "Brain.fm",
       "source": "wellfound_discover_export",
+      "description": "Neuroscience-backed functional music that enhances focus, relaxation, and sleep",
+      "detail": "",
+      "evidence": "Neuroscience-backed functional music that enhances focus, relaxation, and sleep",
       "status": "LOW_PRIORITY",
       "score": 6,
       "signals": [
@@ -1173,8 +1717,67 @@
       ]
     },
     {
+      "company": "quarro",
+      "source": "wellfound_discover_export",
+      "description": "join us on building a platform that empower everyone alongside the attorney on Law",
+      "detail": "join us on building a platform that empower everyone alongside the attorney on Law",
+      "evidence": "join us on building a platform that empower everyone alongside the attorney on Law",
+      "status": "LOW_PRIORITY",
+      "score": 6,
+      "signals": [
+        "tech_signal:platform"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"quarro\" careers",
+        "\"quarro\" jobs software engineer remote India",
+        "\"quarro\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Script Sense",
+      "source": "wellfound_discover_export",
+      "description": "Pharmacy management platform automating dispensing and patient safety",
+      "detail": "Pharmacy management platform automating dispensing and patient safety",
+      "evidence": "Pharmacy management platform automating dispensing and patient safety",
+      "status": "LOW_PRIORITY",
+      "score": 6,
+      "signals": [
+        "tech_signal:platform"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Script Sense\" careers",
+        "\"Script Sense\" jobs software engineer remote India",
+        "\"Script Sense\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Vannevar Labs",
+      "source": "wellfound_discover_export",
+      "description": "Defense for the digital domain",
+      "detail": "",
+      "evidence": "Defense for the digital domain",
+      "status": "LOW_PRIORITY",
+      "score": 6,
+      "signals": [
+        "tech_signal:ai",
+        "name_suggests_product_or_engineering",
+        "lower_priority_context"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Vannevar Labs\" careers",
+        "\"Vannevar Labs\" jobs software engineer remote India",
+        "\"Vannevar Labs\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
       "company": "Accelerator App",
       "source": "wellfound_discover_export",
+      "description": "The Innovation Network",
+      "detail": "",
+      "evidence": "The Innovation Network",
       "status": "LOW_PRIORITY",
       "score": 0,
       "signals": [],
@@ -1186,73 +1789,118 @@
       ]
     },
     {
-      "company": "Aligned",
+      "company": "ACT Cooperative Corporation AS",
       "source": "wellfound_discover_export",
+      "description": "Empowering consumers to change our planet’s future",
+      "detail": "",
+      "evidence": "Empowering consumers to change our planet’s future",
       "status": "LOW_PRIORITY",
       "score": 0,
       "signals": [],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Aligned\" careers",
-        "\"Aligned\" jobs software engineer remote India",
-        "\"Aligned\" greenhouse OR lever OR ashby careers"
+        "\"ACT Cooperative Corporation AS\" careers",
+        "\"ACT Cooperative Corporation AS\" jobs software engineer remote India",
+        "\"ACT Cooperative Corporation AS\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "Cofiato",
+      "company": "Amazon",
       "source": "wellfound_discover_export",
+      "description": "Earth's most customer-centric company",
+      "detail": "",
+      "evidence": "Earth's most customer-centric company",
       "status": "LOW_PRIORITY",
       "score": 0,
-      "signals": [],
+      "signals": [
+        "lower_priority_for_current_0_4_remote_goal"
+      ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Cofiato\" careers",
-        "\"Cofiato\" jobs software engineer remote India",
-        "\"Cofiato\" greenhouse OR lever OR ashby careers"
+        "\"Amazon\" careers",
+        "\"Amazon\" jobs software engineer remote India",
+        "\"Amazon\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "Farm Insights",
+      "company": "Beyond Border",
       "source": "wellfound_discover_export",
+      "description": "Streamlined U.S. Immigration For Technologists",
+      "detail": "",
+      "evidence": "Streamlined U.S. Immigration For Technologists",
       "status": "LOW_PRIORITY",
       "score": 0,
-      "signals": [],
+      "signals": [
+        "lower_priority_for_current_0_4_remote_goal",
+        "tech_signal:ml",
+        "lower_priority_context"
+      ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Farm Insights\" careers",
-        "\"Farm Insights\" jobs software engineer remote India",
-        "\"Farm Insights\" greenhouse OR lever OR ashby careers"
+        "\"Beyond Border\" careers",
+        "\"Beyond Border\" jobs software engineer remote India",
+        "\"Beyond Border\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "Hive Collective",
+      "company": "Huddle",
       "source": "wellfound_discover_export",
+      "description": "Trusted babysitting, made easy",
+      "detail": "",
+      "evidence": "Trusted babysitting, made easy",
       "status": "LOW_PRIORITY",
       "score": 0,
       "signals": [],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Hive Collective\" careers",
-        "\"Hive Collective\" jobs software engineer remote India",
-        "\"Hive Collective\" greenhouse OR lever OR ashby careers"
+        "\"Huddle\" careers",
+        "\"Huddle\" jobs software engineer remote India",
+        "\"Huddle\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "Invsto",
+      "company": "Ilant Health",
       "source": "wellfound_discover_export",
+      "description": "Ilant Health is an obesity treatment company which delivers end-to-end evidence based solutions",
+      "detail": "",
+      "evidence": "Ilant Health is an obesity treatment company which delivers end-to-end evidence based solutions",
       "status": "LOW_PRIORITY",
       "score": 0,
-      "signals": [],
+      "signals": [
+        "lower_priority_for_current_0_4_remote_goal"
+      ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Invsto\" careers",
-        "\"Invsto\" jobs software engineer remote India",
-        "\"Invsto\" greenhouse OR lever OR ashby careers"
+        "\"Ilant Health\" careers",
+        "\"Ilant Health\" jobs software engineer remote India",
+        "\"Ilant Health\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "IntelHouse Marketing",
+      "source": "wellfound_discover_export",
+      "description": "Lead generation agency specialized in home improvements and affiliate marketing",
+      "detail": "",
+      "evidence": "Lead generation agency specialized in home improvements and affiliate marketing",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [
+        "lower_priority_for_current_0_4_remote_goal",
+        "lower_priority_context"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"IntelHouse Marketing\" careers",
+        "\"IntelHouse Marketing\" jobs software engineer remote India",
+        "\"IntelHouse Marketing\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
       "company": "Nexweave",
       "source": "wellfound_discover_export",
+      "description": "Create hyper-personalized images, gifs and interactive videos that engage 3X better!",
+      "detail": "",
+      "evidence": "Create hyper-personalized images, gifs and interactive videos that engage 3X better!",
       "status": "LOW_PRIORITY",
       "score": 0,
       "signals": [],
@@ -1264,21 +1912,11 @@
       ]
     },
     {
-      "company": "Pepper",
-      "source": "wellfound_discover_export",
-      "status": "LOW_PRIORITY",
-      "score": 0,
-      "signals": [],
-      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
-      "searchQueries": [
-        "\"Pepper\" careers",
-        "\"Pepper\" jobs software engineer remote India",
-        "\"Pepper\" greenhouse OR lever OR ashby careers"
-      ]
-    },
-    {
       "company": "Pie Systems",
       "source": "wellfound_discover_export",
+      "description": "Digital VAT Refunds for Tax Free Shopping",
+      "detail": "",
+      "evidence": "Digital VAT Refunds for Tax Free Shopping",
       "status": "LOW_PRIORITY",
       "score": 0,
       "signals": [],
@@ -1290,60 +1928,119 @@
       ]
     },
     {
-      "company": "Script Sense",
+      "company": "Prepfully",
       "source": "wellfound_discover_export",
+      "description": "The go-to place for interview preparation",
+      "detail": "",
+      "evidence": "The go-to place for interview preparation",
       "status": "LOW_PRIORITY",
       "score": 0,
       "signals": [],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Script Sense\" careers",
-        "\"Script Sense\" jobs software engineer remote India",
-        "\"Script Sense\" greenhouse OR lever OR ashby careers"
+        "\"Prepfully\" careers",
+        "\"Prepfully\" jobs software engineer remote India",
+        "\"Prepfully\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "SENTRIQS",
+      "company": "Protect Democracy",
       "source": "wellfound_discover_export",
+      "description": "Our democracy is in danger",
+      "detail": "",
+      "evidence": "Our democracy is in danger",
       "status": "LOW_PRIORITY",
       "score": 0,
-      "signals": [],
+      "signals": [
+        "lower_priority_for_current_0_4_remote_goal"
+      ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"SENTRIQS\" careers",
-        "\"SENTRIQS\" jobs software engineer remote India",
-        "\"SENTRIQS\" greenhouse OR lever OR ashby careers"
+        "\"Protect Democracy\" careers",
+        "\"Protect Democracy\" jobs software engineer remote India",
+        "\"Protect Democracy\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "Symmetric Health Solutions",
+      "company": "School16",
       "source": "wellfound_discover_export",
+      "description": "Technology skills development education company",
+      "detail": "",
+      "evidence": "Technology skills development education company",
       "status": "LOW_PRIORITY",
       "score": 0,
-      "signals": [],
+      "signals": [
+        "lower_priority_for_current_0_4_remote_goal"
+      ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"Symmetric Health Solutions\" careers",
-        "\"Symmetric Health Solutions\" jobs software engineer remote India",
-        "\"Symmetric Health Solutions\" greenhouse OR lever OR ashby careers"
+        "\"School16\" careers",
+        "\"School16\" jobs software engineer remote India",
+        "\"School16\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
-      "company": "UXHack",
+      "company": "Snout",
       "source": "wellfound_discover_export",
+      "description": "Pet wellness plans that actually work",
+      "detail": "",
+      "evidence": "Pet wellness plans that actually work",
       "status": "LOW_PRIORITY",
       "score": 0,
-      "signals": [],
+      "signals": [
+        "lower_priority_for_current_0_4_remote_goal",
+        "lower_priority_context"
+      ],
       "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
       "searchQueries": [
-        "\"UXHack\" careers",
-        "\"UXHack\" jobs software engineer remote India",
-        "\"UXHack\" greenhouse OR lever OR ashby careers"
+        "\"Snout\" careers",
+        "\"Snout\" jobs software engineer remote India",
+        "\"Snout\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Spero Institute",
+      "source": "wellfound_discover_export",
+      "description": "Optimizing virtual intensive mental healthcare",
+      "detail": "",
+      "evidence": "Optimizing virtual intensive mental healthcare",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [
+        "lower_priority_for_current_0_4_remote_goal"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Spero Institute\" careers",
+        "\"Spero Institute\" jobs software engineer remote India",
+        "\"Spero Institute\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Twinkle Tales",
+      "source": "wellfound_discover_export",
+      "description": "Twinkle Tales - an app for parents to create personalized bedtime stories and fairytales for kids",
+      "detail": "",
+      "evidence": "Twinkle Tales - an app for parents to create personalized bedtime stories and fairytales for kids | We have a lot of exciting startup opport",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [
+        "lower_priority_for_current_0_4_remote_goal",
+        "tech_signal:ai"
+      ],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Twinkle Tales\" careers",
+        "\"Twinkle Tales\" jobs software engineer remote India",
+        "\"Twinkle Tales\" greenhouse OR lever OR ashby careers"
       ]
     },
     {
       "company": "Zipline",
       "source": "wellfound_discover_export",
+      "description": "Our mission is to create the global logistics system that serves all humans equally",
+      "detail": "Robotics•Salt Lake City, Nigeria+ 8",
+      "evidence": "Our mission is to create the global logistics system that serves all humans equally | Robotics•Salt Lake City, Nigeria+ 8",
       "status": "LOW_PRIORITY",
       "score": 0,
       "signals": [],
@@ -1352,6 +2049,22 @@
         "\"Zipline\" careers",
         "\"Zipline\" jobs software engineer remote India",
         "\"Zipline\" greenhouse OR lever OR ashby careers"
+      ]
+    },
+    {
+      "company": "Zorven",
+      "source": "wellfound_discover_export",
+      "description": "Zorven builds storefronts, automations, and dashboards for growing brands",
+      "detail": "",
+      "evidence": "Zorven builds storefronts, automations, and dashboards for growing brands",
+      "status": "LOW_PRIORITY",
+      "score": 0,
+      "signals": [],
+      "nextStep": "Find official website/careers/ATS, then promote only if Remote India software-family roles pass existing gates.",
+      "searchQueries": [
+        "\"Zorven\" careers",
+        "\"Zorven\" jobs software engineer remote India",
+        "\"Zorven\" greenhouse OR lever OR ashby careers"
       ]
     }
   ]

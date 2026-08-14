@@ -1,22 +1,874 @@
 {
-  "generatedAt": "2026-08-10T18:58:59.106Z",
+  "generatedAt": "2026-08-14T20:04:35.694Z",
   "inputPath": "data\\company-seeds\\manual-remote-source-leads.json",
   "activeDeliveryChanged": false,
   "rule": "Manual/API search leads are discovery only. They are not user-visible jobs and do not become Direct ATS until official source fetch plus existing gates pass.",
   "summary": {
-    "rawLeads": 1,
-    "activeRawLeads": 0,
+    "rawLeads": 18,
+    "activeRawLeads": 17,
     "disabledSkipped": 1,
-    "uniqueLeads": 0,
-    "officialAtsCandidates": 0,
-    "resolveCompanyCareers": 0,
-    "rejected": 0,
-    "remoteIndiaEvidence": 0,
-    "globalIndiaPossible": 0,
+    "uniqueLeads": 16,
+    "officialAtsCandidates": 10,
+    "resolveCompanyCareers": 2,
+    "rejected": 4,
+    "remoteIndiaEvidence": 12,
+    "globalIndiaPossible": 3,
     "apacPossible": 0
   },
-  "nextOfficialCandidates": [],
-  "nextCareersResolutions": [],
-  "rejected": [],
-  "leads": []
+  "nextOfficialCandidates": [
+    {
+      "company": "Pavago",
+      "title": "Full Stack Engineer",
+      "location": "Remote India",
+      "url": "https://apply.workable.com/pavago/j/3FCAD7CB45/",
+      "source": "jobspipe_backtrace",
+      "posted": "2026-08-13",
+      "notes": "JobsPipe live smoke found a fresh India remote profile-fit Pavago Full Stack Engineer row through Indeed. Web backtrace found the official Workable role. Discovery-only; do not promote until official fetch plus existing NextOffer gates pass. Source proof: https://www.pavago.co/jobs and https://apply.workable.com/pavago/j/3FCAD7CB45/",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "workable",
+        "atsSlug": "pavago",
+        "roleId": "3FCAD7CB45",
+        "reason": "official_workable_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_workable_job_url"
+      ]
+    },
+    {
+      "company": "Smart Working Solutions",
+      "title": "Smart Working Solutions jobs",
+      "location": "Remote India",
+      "url": "https://jobs.lever.co/smart-working-solutions",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.lever.co \"Remote India\" \"Software Engineer\" Classification: official_ats ATS: lever ATS slug: smart-working-solutions Lane hint: senior_or_mid_review Snippet: Apply ##### [Senior Full Stack Developer (Remote, Contractual) [HR187] Remote—Bangalore / Gurgaon / Mumbai / Hyderabad / Delhi NCR / Indore / Jaipur]( Apply ##### [Senior Full Stack Developer (Remote, Contractual) [HR187] PK Remote—Pakistan / Karachi / Lahore / Hyderabad, Pakistan / Abbottabad / Multan / Rawalpindi]( Apply ##### [Senior Game Mathematician (Remote, Full-Time) [AS302] Remote—Full-Time | Remote India / Delhi / Mumbai / Bangalore / Pune / Mohali / Hyderabad]( Apply ##### [Senior PHP & Symfony Software Engineer, (Remote, Full-Time) - [HR191] Remote—Full-Time | Remote India / Bangalore / Pune / Delhi NCR / Mumbai / Ahmedabad / Kolkata]( Marketing Apply [...] Apply ##### [Full Stack Developer (Remote, Full-Time) [HR199] (PK) Remote—Full-Time | Remote Pakistan / Hyderabad, Pakistan / Islamabad / Karachi / Lahore / Multan / Rawalpindi]( Apply ##### [Game Logic Server Developer (Remote, Full-Time) [AS303] Remote—Full-Time | Remote India / Bangalore / Mumbai / Hyderabad / Mohali / Jaipur / Pune /",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "lever",
+        "atsSlug": "smart-working-solutions",
+        "reason": "official_lever_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_lever_job_url"
+      ]
+    },
+    {
+      "company": "YipitData",
+      "title": "Job Application for Software Engineer at YipitData",
+      "location": "Remote India",
+      "url": "http://job-boards.greenhouse.io/yipitdata/jobs/3947930",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: \"YipitData\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby Classification: official_ats ATS: greenhouse ATS slug: yipitdata Lane hint: open_level_review Snippet: Back to jobs # Software Engineer India Remote About Us: YipitData is the leading market research and analytics firm for the disruptive economy and most recently raised $475M from The Carlyle Group at a valuation of over $1B. Every day, our proprietary technology analyzes billions of alternative data points to uncover actionable insights across sectors like software, AI, cloud, e-commerce, ridesharing, and payments. [...] Build excellent tools to support efficient development for internal teams. Work on tool backend API design, performance improvement, data storage and make tools highly available and good user experience. Be responsible for the QA platform infrastructure and continuous iterative upgrades. Understand business requirements and participate in discussions with the different stakeholders to design technical solutions. [...] Bachelor's degree in Computer Science, or related majors, 2+ yrs backend experience. Solid computer foundation and programming skills, familiar with c",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "greenhouse",
+        "atsSlug": "yipitdata",
+        "reason": "official_greenhouse_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_greenhouse_job_url"
+      ]
+    },
+    {
+      "company": "Outmarket",
+      "title": "Software Engineer @ Outmarket AI",
+      "location": "Remote India",
+      "url": "https://jobs.ashbyhq.com/outmarket/10a2487a-1594-4400-8404-9ad2e96eb253",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer\" Classification: official_ats ATS: ashby ATS slug: outmarket Lane hint: open_level_review Snippet: Remote India Employment Type Full time. We are hiring a Software Engineer to build AI-powered features. LOOKING FOR 1 to 3 years of software engineering Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "ashby",
+        "atsSlug": "outmarket",
+        "reason": "official_ashby_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_ashby_job_url"
+      ]
+    },
+    {
+      "company": "Clario",
+      "title": "Associate Software Engineer - Myworkdayjobs.com",
+      "location": "Remote India",
+      "url": "https://clarioclinical.wd1.myworkdayjobs.com/en-US/clarioclinical_careers/job/india-remote/software-engineer-i_r17733-1/apply/useMyLastApplication",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:myworkdayjobs.com \"India\" \"Associate Software Engineer\" \"Remote\" Classification: official_ats ATS: workday ATS slug: clarioclinical.wd1.myworkdayjobs.com Lane hint: junior_or_open_review Snippet: spaces and remote work flexibility What You'll Be Doing Analyze requirements and contribute to software design, development, testing, and debugging of Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "workday",
+        "atsSlug": "clarioclinical.wd1.myworkdayjobs.com|clarioclinical|clarioclinical_careers",
+        "roleId": "/job/india-remote/software-engineer-i_r17733-1/apply/useMyLastApplication",
+        "companyHint": "Clario",
+        "reason": "official_workday_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_workday_job_url"
+      ]
+    },
+    {
+      "company": "PeopleGrove",
+      "title": "PeopleGrove - Full-Stack NodeJS Software Engineer (Remote)",
+      "location": "India / Remote evidence from Tavily",
+      "url": "https://jobs.lever.co/peoplegrove/461060bb-e5f7-425e-a7a4-adb4e7b92465",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.lever.co \"Remote India\" \"Software Engineer I\" Classification: official_ats ATS: lever ATS slug: peoplegrove Lane hint: open_level_review Snippet: PeopleGrove logo ## Full-Stack NodeJS Software Engineer (Remote) Mumbai Metropolitan Region Engineering / Full Time (Remote) / Remote apply for this job This posting is for an India-based engineer. We are not looking for part-time contractors, so please only apply if you're looking for a full-time position. What does a Full-Stack Software Engineer do at PeopleGrove? [...] We're focused on enhancing our product for our clients and their users, as well as streamlining operations and improving our technical foundation. - Working with the product team to develop new features focused on improving the user experience - Improving existing features and working on streamlining client implementations through improved tools - Improving our technical architecture and building out a continuous integration pipeline - Modernizing our front-end in new frameworks [...] We may use artificial intelligence (AI) tools to support parts of the hiring process, such as reviewing applications, analyzing resumes, or assessing responses and i",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "lever",
+        "atsSlug": "peoplegrove",
+        "reason": "official_lever_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_lever_job_url"
+      ]
+    },
+    {
+      "company": "PeopleGrove",
+      "title": "PeopleGrove - Full-Stack PHP Software Engineer (Remote)",
+      "location": "India / Remote evidence from Tavily",
+      "url": "https://jobs.lever.co/peoplegrove/99d300f6-9ea9-4834-b127-ecac7ff48df1",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.lever.co \"Remote India\" \"Software Engineer I\" Classification: official_ats ATS: lever ATS slug: peoplegrove Lane hint: open_level_review Snippet: PeopleGrove logo ## Full-Stack PHP Software Engineer (Remote) Mumbai Metropolitan Region Engineering / Full Time (Remote) / Remote apply for this job This posting is for an India-based engineer. We are not looking for part-time contractors, so please only apply if you're looking for a full-time position. What does a Full-Stack Software Engineer do at PeopleGrove? [...] Backend Development • Develop and maintain web applications using Laravel or other PHP frameworks. • Build and consume RESTful APIs and integrate third-party services. • Write clean, reusable, and maintainable code following development best practices. • Debug, troubleshoot, and resolve application issues. • Participate in code reviews and contribute to improving code quality. Frontend Development Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "lever",
+        "atsSlug": "peoplegrove",
+        "reason": "official_lever_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_lever_job_url"
+      ]
+    },
+    {
+      "company": "Altera",
+      "title": "Associate Software Engineer - Myworkdayjobs.com",
+      "location": "India / Remote evidence from Tavily",
+      "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/Altera/job/Associate-Software-Engineer_R0043593",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:myworkdayjobs.com \"India\" \"Associate Software Engineer\" \"Remote\" Classification: official_ats ATS: workday ATS slug: harriscomputer.wd3.myworkdayjobs.com Lane hint: junior_or_open_review Snippet: Remote Bangalore-Baroda, India time type. Be a full stack web developer … educational qualification: 1 to 2 years. Bachelor's Degree Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "workday",
+        "atsSlug": "harriscomputer.wd3.myworkdayjobs.com|harriscomputer|Altera",
+        "roleId": "/job/Associate-Software-Engineer_R0043593",
+        "companyHint": "Altera",
+        "reason": "official_workday_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_workday_job_url"
+      ]
+    },
+    {
+      "company": "OPSWAT",
+      "title": "Full Stack Engineer - OPSWAT",
+      "location": "Worldwide / India eligible",
+      "url": "https://boards.greenhouse.io/opswat/jobs/4718788005",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:boards.greenhouse.io \"Remote\" \"India\" \"Full Stack Engineer\" Classification: official_ats ATS: greenhouse ATS slug: opswat Lane hint: senior_or_mid_review Snippet: procurement models and regulatory landscape. MBA or advanced business qualification preferred. Travel Willingness to travel extensively across India as required. What Success Looks Like In your first 6-12 months, you will: Establish OPSWAT as a recognized cybersecurity leader in India. Build a strong, scalable GTM organization with high-performing leadership. Create a robust and predictable pipeline across enterprise and public sector. Secure lighthouse customers and flagship wins, [...] OPSWAT as a leading cybersecurity partner across enterprise, government, and critical infrastructure sectors in India. As Country Manager, you will have full ownership of the India business, driving growth, building a high-performing organization, and strengthening our presence across key industries. You will operate at the intersection of strategy, execution, and leadership, working closely with global teams while leading with autonomy and accountability in-market. If you are a builder, a [...] our role in protecting t",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "greenhouse",
+        "atsSlug": "opswat",
+        "reason": "official_greenhouse_job_url"
+      },
+      "remoteEvidence": {
+        "status": "global_possible",
+        "reason": "global_remote_possible_needs_india_not_excluded_check"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 80,
+      "reasons": [
+        "official_greenhouse_job_url"
+      ]
+    },
+    {
+      "company": "Carelon Global Solutions",
+      "title": "Associate Software Engineer - Myworkdayjobs.com",
+      "location": "Worldwide / India eligible",
+      "url": "https://elevancehealth.wd1.myworkdayjobs.com/en-US/carelonglobal_in/job/Associate-Software-Engineer_JR180452",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:myworkdayjobs.com \"India\" \"Associate Software Engineer\" Classification: official_ats ATS: workday ATS slug: elevancehealth.wd1.myworkdayjobs.com Lane hint: junior_or_open_review Snippet: Explore Limitless Opportunities at Carelon Global Solutions India. Sign In ... Associate Software Engineer. Apply. locations: IND-KA-Bengaluru, Bagmane Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "workday",
+        "atsSlug": "elevancehealth.wd1.myworkdayjobs.com|elevancehealth|carelonglobal_in",
+        "roleId": "/job/Associate-Software-Engineer_JR180452",
+        "companyHint": "Carelon Global Solutions",
+        "reason": "official_workday_job_url"
+      },
+      "remoteEvidence": {
+        "status": "global_possible",
+        "reason": "global_remote_possible_needs_india_not_excluded_check"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 80,
+      "reasons": [
+        "official_workday_job_url"
+      ]
+    }
+  ],
+  "nextCareersResolutions": [
+    {
+      "company": "Writesonic",
+      "title": "Software Engineer | Writesonic | Jobs By Workable",
+      "location": "Remote India",
+      "url": "https://jobs.workable.com/view/2ZMu5YXCgpXP1u1z6hV4Ed/remote-software-engineer-in-india-at-writesonic",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.workable.com/view \"remote-software-engineer-in-india\" Classification: official_ats ATS: workable ATS slug: view Lane hint: open_level_review Snippet: # Software Engineer ## at Writesonic Remote India Posted 9 months ago ### Description ### About Writesonic Every day, millions turn to AI for answers—and if your brand isn't there, you're nowhere. Writesonic is leading the way with the world's most advanced AI SEO and Generative Engine Optimization (GEO) platform, helping brands monitor and improve visibility across AI search engines like ChatGPT, Claude, Perplexity, and Google AI Overviews. [...] Why You’ll Love Working With Us 💰 Competitive salary + performance-based opportunities. 🔁 Potential to earn up to 1.5x your monthly pay as overtime —we believe in rewarding hustle and commitment. ⚙️ Work alongside some of the best engineering minds—learn fast, grow faster. 🚀 We're a team that ships fast, and you'll gain hands-on exposure from day one. 🏝 \\\\ Flexible hours and remote-first culture.\\\\ 🎯 High-impact role with complete ownership and autonomy. [...] What We're Looking For 1–3 years of professional experience in full stack development (with a strong fro",
+      "decision": "resolve_company_careers",
+      "officialSource": {
+        "isOfficialCandidate": false,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "reason": "platform_or_general_url_needs_company_careers_resolution"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 55,
+      "reasons": [
+        "platform_or_general_url_needs_company_careers_resolution"
+      ]
+    },
+    {
+      "company": "Mindera",
+      "title": "Python Software Engineer | Mindera | Jobs By Workable",
+      "location": "Worldwide / India eligible",
+      "url": "https://jobs.workable.com/view/9SAPrpUtFxcaJB64WD8R2G/remote-python-software-engineer-in-blumenau-at-mindera",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.workable.com/view \"remote-software-engineer-in-india\" Classification: official_ats ATS: workable ATS slug: view Lane hint: open_level_review Snippet: Work Your Way: Flexibility to choose where you work from (Remote-first culture). Growth Mindset: Free English lessons and continuous training/learning opportunities. Well-being First: Access to counseling and psychotherapy services, and incentives in sports competitions, because your mind matters. Shared Success: Annual profit distribution (subject to company performance and board decision - only for CLT contracts). The Fun Stuff: [...] Mindera around the world: Porto, Portugal | Aveiro, Portugal | Coimbra, Portugal | Leicester, UK | Los Angeles, USA | San Francisco, USA | Chennai, India | Bengaluru, India | Blumenau, Brazil | Cluj-Napoca, Romania | Valencia, Spain | Casablanca, Morocco [...] ### Find Us Around the Globe 🌎 While you'll be part of our Blumenau hub in Brazil , you’re joining a global family with offices in Australia | India | Morocco | Portugal | Romania | Spain | UK | USA | Vietnam. Ready to be part of our journey? Check out our [Blog ] and our [Handbook ]! Let’s build something amazing togethe",
+      "decision": "resolve_company_careers",
+      "officialSource": {
+        "isOfficialCandidate": false,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "reason": "platform_or_general_url_needs_company_careers_resolution"
+      },
+      "remoteEvidence": {
+        "status": "global_possible",
+        "reason": "global_remote_possible_needs_india_not_excluded_check"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 45,
+      "reasons": [
+        "platform_or_general_url_needs_company_careers_resolution"
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "company": "Airbnb",
+      "title": "Senior Staff Software Engineer, Payments - Careers at Airbnb",
+      "location": "Remote India",
+      "url": "https://job-boards.greenhouse.io/airbnb/jobs/7525479",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:job-boards.greenhouse.io \"India\" \"Software Engineer\" \"Remote\" Classification: official_ats ATS: greenhouse ATS slug: airbnb Lane hint: senior_or_mid_review Snippet: A Typical Day: As a Senior Staff Software Engineer, Payments you will: Your Expertise : Your Location: This position is India - Remote (Eligible anywhere within India). The role may include occasional work at an Airbnb office or attendance at offsites, as agreed to with your manager. Our Commitment To Inclusion & Belonging: Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "reject_role_evidence",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "greenhouse",
+        "atsSlug": "airbnb",
+        "reason": "official_greenhouse_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": true,
+      "confidence": 30,
+      "reasons": [
+        "senior_or_noisy_role_evidence"
+      ]
+    },
+    {
+      "company": "ShipBob, Inc.",
+      "title": "Job Application for Software Development Engineer III at ShipBob, Inc.",
+      "location": "Remote India",
+      "url": "https://job-boards.greenhouse.io/shipbobinc/jobs/4703797005",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:job-boards.greenhouse.io \"India\" \"Software Engineer\" \"Remote\" Classification: official_ats ATS: greenhouse ATS slug: shipbobinc Lane hint: senior_or_mid_review Snippet: ShipBob, Inc. Logo.png?1648148991) # Software Development Engineer III As a member of the ShipBob Team, you will... Location:India - Remote Role Description: Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "reject_role_evidence",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "greenhouse",
+        "atsSlug": "shipbobinc",
+        "reason": "official_greenhouse_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": true,
+      "confidence": 30,
+      "reasons": [
+        "senior_or_noisy_role_evidence"
+      ]
+    },
+    {
+      "company": "KLDiscovery",
+      "title": "Sr. Software Engineer - KLDiscovery Careers - Cloud Sign In",
+      "location": "India / Remote evidence from Tavily",
+      "url": "https://ekug.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2032",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:oraclecloud.com \"India\" \"Software Engineer\" \"Remote\" Classification: official_ats ATS: oracle_cloud ATS slug: ekug.fa.us6.oraclecloud.com Lane hint: senior_or_mid_review Snippet: Software Engineer India (Remote) Remote, work from home opportunity. Responsibilities Design, develop, and maintain our internal billing workflow platform's Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "reject_role_evidence",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "oracle_cloud",
+        "atsSlug": "ekug.fa.us6.oraclecloud.com|CX_1",
+        "reason": "official_oracle_cloud_job_url_needs_registry_slug_check"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": true,
+      "confidence": 30,
+      "reasons": [
+        "senior_or_noisy_role_evidence"
+      ]
+    },
+    {
+      "company": "TurnitinLLC",
+      "title": "Turnitin, LLC Associate Product Usage Analyst (UK Remote) | SmartRecruiters",
+      "location": "Worldwide / India eligible",
+      "url": "https://jobs.smartrecruiters.com/TurnitinLLC/744000121801072-associate-product-usage-analyst-uk-remote-",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.smartrecruiters.com \"India\" \"Associate Software Engineer\" \"Remote\" Classification: official_ats ATS: smartrecruiters ATS slug: TurnitinLLC Lane hint: junior_or_open_review Snippet: Experience a remote-first culture that empowers you to work with purpose and accountability in a way that best suits you, supported by a comprehensive package that prioritizes your overall well-being. Our diverse community of colleagues are all unified by a shared desire to make a difference in education. Turnitin is a global organization with team members in over 35 countries including the United States, Mexico, United Kingdom, Australia, Japan, India, and the Philippines. [...] Google Chrome Microsoft Edge Apple Safari Mozilla Firefox # Associate Product Usage Analyst (UK Remote) Full-time ## Company Description [...] ## Qualifications Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "reject_remote_evidence",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "smartrecruiters",
+        "atsSlug": "TurnitinLLC",
+        "reason": "official_smartrecruiters_job_url"
+      },
+      "remoteEvidence": {
+        "status": "rejected_country_scoped_remote",
+        "reason": "remote_excludes_india_or_is_country_scoped_elsewhere"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": true,
+      "confidence": 30,
+      "reasons": [
+        "remote_excludes_india_or_is_country_scoped_elsewhere",
+        "senior_or_noisy_role_evidence"
+      ]
+    }
+  ],
+  "leads": [
+    {
+      "company": "Pavago",
+      "title": "Full Stack Engineer",
+      "location": "Remote India",
+      "url": "https://apply.workable.com/pavago/j/3FCAD7CB45/",
+      "source": "jobspipe_backtrace",
+      "posted": "2026-08-13",
+      "notes": "JobsPipe live smoke found a fresh India remote profile-fit Pavago Full Stack Engineer row through Indeed. Web backtrace found the official Workable role. Discovery-only; do not promote until official fetch plus existing NextOffer gates pass. Source proof: https://www.pavago.co/jobs and https://apply.workable.com/pavago/j/3FCAD7CB45/",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "workable",
+        "atsSlug": "pavago",
+        "roleId": "3FCAD7CB45",
+        "reason": "official_workable_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_workable_job_url"
+      ]
+    },
+    {
+      "company": "Smart Working Solutions",
+      "title": "Smart Working Solutions jobs",
+      "location": "Remote India",
+      "url": "https://jobs.lever.co/smart-working-solutions",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.lever.co \"Remote India\" \"Software Engineer\" Classification: official_ats ATS: lever ATS slug: smart-working-solutions Lane hint: senior_or_mid_review Snippet: Apply ##### [Senior Full Stack Developer (Remote, Contractual) [HR187] Remote—Bangalore / Gurgaon / Mumbai / Hyderabad / Delhi NCR / Indore / Jaipur]( Apply ##### [Senior Full Stack Developer (Remote, Contractual) [HR187] PK Remote—Pakistan / Karachi / Lahore / Hyderabad, Pakistan / Abbottabad / Multan / Rawalpindi]( Apply ##### [Senior Game Mathematician (Remote, Full-Time) [AS302] Remote—Full-Time | Remote India / Delhi / Mumbai / Bangalore / Pune / Mohali / Hyderabad]( Apply ##### [Senior PHP & Symfony Software Engineer, (Remote, Full-Time) - [HR191] Remote—Full-Time | Remote India / Bangalore / Pune / Delhi NCR / Mumbai / Ahmedabad / Kolkata]( Marketing Apply [...] Apply ##### [Full Stack Developer (Remote, Full-Time) [HR199] (PK) Remote—Full-Time | Remote Pakistan / Hyderabad, Pakistan / Islamabad / Karachi / Lahore / Multan / Rawalpindi]( Apply ##### [Game Logic Server Developer (Remote, Full-Time) [AS303] Remote—Full-Time | Remote India / Bangalore / Mumbai / Hyderabad / Mohali / Jaipur / Pune /",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "lever",
+        "atsSlug": "smart-working-solutions",
+        "reason": "official_lever_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_lever_job_url"
+      ]
+    },
+    {
+      "company": "YipitData",
+      "title": "Job Application for Software Engineer at YipitData",
+      "location": "Remote India",
+      "url": "http://job-boards.greenhouse.io/yipitdata/jobs/3947930",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: \"YipitData\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby Classification: official_ats ATS: greenhouse ATS slug: yipitdata Lane hint: open_level_review Snippet: Back to jobs # Software Engineer India Remote About Us: YipitData is the leading market research and analytics firm for the disruptive economy and most recently raised $475M from The Carlyle Group at a valuation of over $1B. Every day, our proprietary technology analyzes billions of alternative data points to uncover actionable insights across sectors like software, AI, cloud, e-commerce, ridesharing, and payments. [...] Build excellent tools to support efficient development for internal teams. Work on tool backend API design, performance improvement, data storage and make tools highly available and good user experience. Be responsible for the QA platform infrastructure and continuous iterative upgrades. Understand business requirements and participate in discussions with the different stakeholders to design technical solutions. [...] Bachelor's degree in Computer Science, or related majors, 2+ yrs backend experience. Solid computer foundation and programming skills, familiar with c",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "greenhouse",
+        "atsSlug": "yipitdata",
+        "reason": "official_greenhouse_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_greenhouse_job_url"
+      ]
+    },
+    {
+      "company": "Outmarket",
+      "title": "Software Engineer @ Outmarket AI",
+      "location": "Remote India",
+      "url": "https://jobs.ashbyhq.com/outmarket/10a2487a-1594-4400-8404-9ad2e96eb253",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer\" Classification: official_ats ATS: ashby ATS slug: outmarket Lane hint: open_level_review Snippet: Remote India Employment Type Full time. We are hiring a Software Engineer to build AI-powered features. LOOKING FOR 1 to 3 years of software engineering Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "ashby",
+        "atsSlug": "outmarket",
+        "reason": "official_ashby_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_ashby_job_url"
+      ]
+    },
+    {
+      "company": "Clario",
+      "title": "Associate Software Engineer - Myworkdayjobs.com",
+      "location": "Remote India",
+      "url": "https://clarioclinical.wd1.myworkdayjobs.com/en-US/clarioclinical_careers/job/india-remote/software-engineer-i_r17733-1/apply/useMyLastApplication",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:myworkdayjobs.com \"India\" \"Associate Software Engineer\" \"Remote\" Classification: official_ats ATS: workday ATS slug: clarioclinical.wd1.myworkdayjobs.com Lane hint: junior_or_open_review Snippet: spaces and remote work flexibility What You'll Be Doing Analyze requirements and contribute to software design, development, testing, and debugging of Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "workday",
+        "atsSlug": "clarioclinical.wd1.myworkdayjobs.com|clarioclinical|clarioclinical_careers",
+        "roleId": "/job/india-remote/software-engineer-i_r17733-1/apply/useMyLastApplication",
+        "companyHint": "Clario",
+        "reason": "official_workday_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_workday_job_url"
+      ]
+    },
+    {
+      "company": "PeopleGrove",
+      "title": "PeopleGrove - Full-Stack NodeJS Software Engineer (Remote)",
+      "location": "India / Remote evidence from Tavily",
+      "url": "https://jobs.lever.co/peoplegrove/461060bb-e5f7-425e-a7a4-adb4e7b92465",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.lever.co \"Remote India\" \"Software Engineer I\" Classification: official_ats ATS: lever ATS slug: peoplegrove Lane hint: open_level_review Snippet: PeopleGrove logo ## Full-Stack NodeJS Software Engineer (Remote) Mumbai Metropolitan Region Engineering / Full Time (Remote) / Remote apply for this job This posting is for an India-based engineer. We are not looking for part-time contractors, so please only apply if you're looking for a full-time position. What does a Full-Stack Software Engineer do at PeopleGrove? [...] We're focused on enhancing our product for our clients and their users, as well as streamlining operations and improving our technical foundation. - Working with the product team to develop new features focused on improving the user experience - Improving existing features and working on streamlining client implementations through improved tools - Improving our technical architecture and building out a continuous integration pipeline - Modernizing our front-end in new frameworks [...] We may use artificial intelligence (AI) tools to support parts of the hiring process, such as reviewing applications, analyzing resumes, or assessing responses and i",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "lever",
+        "atsSlug": "peoplegrove",
+        "reason": "official_lever_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_lever_job_url"
+      ]
+    },
+    {
+      "company": "PeopleGrove",
+      "title": "PeopleGrove - Full-Stack PHP Software Engineer (Remote)",
+      "location": "India / Remote evidence from Tavily",
+      "url": "https://jobs.lever.co/peoplegrove/99d300f6-9ea9-4834-b127-ecac7ff48df1",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.lever.co \"Remote India\" \"Software Engineer I\" Classification: official_ats ATS: lever ATS slug: peoplegrove Lane hint: open_level_review Snippet: PeopleGrove logo ## Full-Stack PHP Software Engineer (Remote) Mumbai Metropolitan Region Engineering / Full Time (Remote) / Remote apply for this job This posting is for an India-based engineer. We are not looking for part-time contractors, so please only apply if you're looking for a full-time position. What does a Full-Stack Software Engineer do at PeopleGrove? [...] Backend Development • Develop and maintain web applications using Laravel or other PHP frameworks. • Build and consume RESTful APIs and integrate third-party services. • Write clean, reusable, and maintainable code following development best practices. • Debug, troubleshoot, and resolve application issues. • Participate in code reviews and contribute to improving code quality. Frontend Development Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "lever",
+        "atsSlug": "peoplegrove",
+        "reason": "official_lever_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_lever_job_url"
+      ]
+    },
+    {
+      "company": "Altera",
+      "title": "Associate Software Engineer - Myworkdayjobs.com",
+      "location": "India / Remote evidence from Tavily",
+      "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/Altera/job/Associate-Software-Engineer_R0043593",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:myworkdayjobs.com \"India\" \"Associate Software Engineer\" \"Remote\" Classification: official_ats ATS: workday ATS slug: harriscomputer.wd3.myworkdayjobs.com Lane hint: junior_or_open_review Snippet: Remote Bangalore-Baroda, India time type. Be a full stack web developer … educational qualification: 1 to 2 years. Bachelor's Degree Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "workday",
+        "atsSlug": "harriscomputer.wd3.myworkdayjobs.com|harriscomputer|Altera",
+        "roleId": "/job/Associate-Software-Engineer_R0043593",
+        "companyHint": "Altera",
+        "reason": "official_workday_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 90,
+      "reasons": [
+        "official_workday_job_url"
+      ]
+    },
+    {
+      "company": "OPSWAT",
+      "title": "Full Stack Engineer - OPSWAT",
+      "location": "Worldwide / India eligible",
+      "url": "https://boards.greenhouse.io/opswat/jobs/4718788005",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:boards.greenhouse.io \"Remote\" \"India\" \"Full Stack Engineer\" Classification: official_ats ATS: greenhouse ATS slug: opswat Lane hint: senior_or_mid_review Snippet: procurement models and regulatory landscape. MBA or advanced business qualification preferred. Travel Willingness to travel extensively across India as required. What Success Looks Like In your first 6-12 months, you will: Establish OPSWAT as a recognized cybersecurity leader in India. Build a strong, scalable GTM organization with high-performing leadership. Create a robust and predictable pipeline across enterprise and public sector. Secure lighthouse customers and flagship wins, [...] OPSWAT as a leading cybersecurity partner across enterprise, government, and critical infrastructure sectors in India. As Country Manager, you will have full ownership of the India business, driving growth, building a high-performing organization, and strengthening our presence across key industries. You will operate at the intersection of strategy, execution, and leadership, working closely with global teams while leading with autonomy and accountability in-market. If you are a builder, a [...] our role in protecting t",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "greenhouse",
+        "atsSlug": "opswat",
+        "reason": "official_greenhouse_job_url"
+      },
+      "remoteEvidence": {
+        "status": "global_possible",
+        "reason": "global_remote_possible_needs_india_not_excluded_check"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 80,
+      "reasons": [
+        "official_greenhouse_job_url"
+      ]
+    },
+    {
+      "company": "Carelon Global Solutions",
+      "title": "Associate Software Engineer - Myworkdayjobs.com",
+      "location": "Worldwide / India eligible",
+      "url": "https://elevancehealth.wd1.myworkdayjobs.com/en-US/carelonglobal_in/job/Associate-Software-Engineer_JR180452",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:myworkdayjobs.com \"India\" \"Associate Software Engineer\" Classification: official_ats ATS: workday ATS slug: elevancehealth.wd1.myworkdayjobs.com Lane hint: junior_or_open_review Snippet: Explore Limitless Opportunities at Carelon Global Solutions India. Sign In ... Associate Software Engineer. Apply. locations: IND-KA-Bengaluru, Bagmane Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "official_ats_candidate",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "workday",
+        "atsSlug": "elevancehealth.wd1.myworkdayjobs.com|elevancehealth|carelonglobal_in",
+        "roleId": "/job/Associate-Software-Engineer_JR180452",
+        "companyHint": "Carelon Global Solutions",
+        "reason": "official_workday_job_url"
+      },
+      "remoteEvidence": {
+        "status": "global_possible",
+        "reason": "global_remote_possible_needs_india_not_excluded_check"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 80,
+      "reasons": [
+        "official_workday_job_url"
+      ]
+    },
+    {
+      "company": "Writesonic",
+      "title": "Software Engineer | Writesonic | Jobs By Workable",
+      "location": "Remote India",
+      "url": "https://jobs.workable.com/view/2ZMu5YXCgpXP1u1z6hV4Ed/remote-software-engineer-in-india-at-writesonic",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.workable.com/view \"remote-software-engineer-in-india\" Classification: official_ats ATS: workable ATS slug: view Lane hint: open_level_review Snippet: # Software Engineer ## at Writesonic Remote India Posted 9 months ago ### Description ### About Writesonic Every day, millions turn to AI for answers—and if your brand isn't there, you're nowhere. Writesonic is leading the way with the world's most advanced AI SEO and Generative Engine Optimization (GEO) platform, helping brands monitor and improve visibility across AI search engines like ChatGPT, Claude, Perplexity, and Google AI Overviews. [...] Why You’ll Love Working With Us 💰 Competitive salary + performance-based opportunities. 🔁 Potential to earn up to 1.5x your monthly pay as overtime —we believe in rewarding hustle and commitment. ⚙️ Work alongside some of the best engineering minds—learn fast, grow faster. 🚀 We're a team that ships fast, and you'll gain hands-on exposure from day one. 🏝 \\\\ Flexible hours and remote-first culture.\\\\ 🎯 High-impact role with complete ownership and autonomy. [...] What We're Looking For 1–3 years of professional experience in full stack development (with a strong fro",
+      "decision": "resolve_company_careers",
+      "officialSource": {
+        "isOfficialCandidate": false,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "reason": "platform_or_general_url_needs_company_careers_resolution"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 55,
+      "reasons": [
+        "platform_or_general_url_needs_company_careers_resolution"
+      ]
+    },
+    {
+      "company": "Mindera",
+      "title": "Python Software Engineer | Mindera | Jobs By Workable",
+      "location": "Worldwide / India eligible",
+      "url": "https://jobs.workable.com/view/9SAPrpUtFxcaJB64WD8R2G/remote-python-software-engineer-in-blumenau-at-mindera",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.workable.com/view \"remote-software-engineer-in-india\" Classification: official_ats ATS: workable ATS slug: view Lane hint: open_level_review Snippet: Work Your Way: Flexibility to choose where you work from (Remote-first culture). Growth Mindset: Free English lessons and continuous training/learning opportunities. Well-being First: Access to counseling and psychotherapy services, and incentives in sports competitions, because your mind matters. Shared Success: Annual profit distribution (subject to company performance and board decision - only for CLT contracts). The Fun Stuff: [...] Mindera around the world: Porto, Portugal | Aveiro, Portugal | Coimbra, Portugal | Leicester, UK | Los Angeles, USA | San Francisco, USA | Chennai, India | Bengaluru, India | Blumenau, Brazil | Cluj-Napoca, Romania | Valencia, Spain | Casablanca, Morocco [...] ### Find Us Around the Globe 🌎 While you'll be part of our Blumenau hub in Brazil , you’re joining a global family with offices in Australia | India | Morocco | Portugal | Romania | Spain | UK | USA | Vietnam. Ready to be part of our journey? Check out our [Blog ] and our [Handbook ]! Let’s build something amazing togethe",
+      "decision": "resolve_company_careers",
+      "officialSource": {
+        "isOfficialCandidate": false,
+        "atsType": "unknown",
+        "atsSlug": "",
+        "reason": "platform_or_general_url_needs_company_careers_resolution"
+      },
+      "remoteEvidence": {
+        "status": "global_possible",
+        "reason": "global_remote_possible_needs_india_not_excluded_check"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": false,
+      "confidence": 45,
+      "reasons": [
+        "platform_or_general_url_needs_company_careers_resolution"
+      ]
+    },
+    {
+      "company": "Airbnb",
+      "title": "Senior Staff Software Engineer, Payments - Careers at Airbnb",
+      "location": "Remote India",
+      "url": "https://job-boards.greenhouse.io/airbnb/jobs/7525479",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:job-boards.greenhouse.io \"India\" \"Software Engineer\" \"Remote\" Classification: official_ats ATS: greenhouse ATS slug: airbnb Lane hint: senior_or_mid_review Snippet: A Typical Day: As a Senior Staff Software Engineer, Payments you will: Your Expertise : Your Location: This position is India - Remote (Eligible anywhere within India). The role may include occasional work at an Airbnb office or attendance at offsites, as agreed to with your manager. Our Commitment To Inclusion & Belonging: Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "reject_role_evidence",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "greenhouse",
+        "atsSlug": "airbnb",
+        "reason": "official_greenhouse_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": true,
+      "confidence": 30,
+      "reasons": [
+        "senior_or_noisy_role_evidence"
+      ]
+    },
+    {
+      "company": "ShipBob, Inc.",
+      "title": "Job Application for Software Development Engineer III at ShipBob, Inc.",
+      "location": "Remote India",
+      "url": "https://job-boards.greenhouse.io/shipbobinc/jobs/4703797005",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:job-boards.greenhouse.io \"India\" \"Software Engineer\" \"Remote\" Classification: official_ats ATS: greenhouse ATS slug: shipbobinc Lane hint: senior_or_mid_review Snippet: ShipBob, Inc. Logo.png?1648148991) # Software Development Engineer III As a member of the ShipBob Team, you will... Location:India - Remote Role Description: Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "reject_role_evidence",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "greenhouse",
+        "atsSlug": "shipbobinc",
+        "reason": "official_greenhouse_job_url"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": true,
+      "confidence": 30,
+      "reasons": [
+        "senior_or_noisy_role_evidence"
+      ]
+    },
+    {
+      "company": "KLDiscovery",
+      "title": "Sr. Software Engineer - KLDiscovery Careers - Cloud Sign In",
+      "location": "India / Remote evidence from Tavily",
+      "url": "https://ekug.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2032",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:oraclecloud.com \"India\" \"Software Engineer\" \"Remote\" Classification: official_ats ATS: oracle_cloud ATS slug: ekug.fa.us6.oraclecloud.com Lane hint: senior_or_mid_review Snippet: Software Engineer India (Remote) Remote, work from home opportunity. Responsibilities Design, develop, and maintain our internal billing workflow platform's Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "reject_role_evidence",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "oracle_cloud",
+        "atsSlug": "ekug.fa.us6.oraclecloud.com|CX_1",
+        "reason": "official_oracle_cloud_job_url_needs_registry_slug_check"
+      },
+      "remoteEvidence": {
+        "status": "remote_india",
+        "reason": "explicit_remote_india"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": true,
+      "confidence": 30,
+      "reasons": [
+        "senior_or_noisy_role_evidence"
+      ]
+    },
+    {
+      "company": "TurnitinLLC",
+      "title": "Turnitin, LLC Associate Product Usage Analyst (UK Remote) | SmartRecruiters",
+      "location": "Worldwide / India eligible",
+      "url": "https://jobs.smartrecruiters.com/TurnitinLLC/744000121801072-associate-product-usage-analyst-uk-remote-",
+      "source": "tavily_web_discovery",
+      "posted": "",
+      "notes": "Tavily query: site:jobs.smartrecruiters.com \"India\" \"Associate Software Engineer\" \"Remote\" Classification: official_ats ATS: smartrecruiters ATS slug: TurnitinLLC Lane hint: junior_or_open_review Snippet: Experience a remote-first culture that empowers you to work with purpose and accountability in a way that best suits you, supported by a comprehensive package that prioritizes your overall well-being. Our diverse community of colleagues are all unified by a shared desire to make a difference in education. Turnitin is a global organization with team members in over 35 countries including the United States, Mexico, United Kingdom, Australia, Japan, India, and the Philippines. [...] Google Chrome Microsoft Edge Apple Safari Mozilla Firefox # Associate Product Usage Analyst (UK Remote) Full-time ## Company Description [...] ## Qualifications Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass.",
+      "decision": "reject_remote_evidence",
+      "officialSource": {
+        "isOfficialCandidate": true,
+        "atsType": "smartrecruiters",
+        "atsSlug": "TurnitinLLC",
+        "reason": "official_smartrecruiters_job_url"
+      },
+      "remoteEvidence": {
+        "status": "rejected_country_scoped_remote",
+        "reason": "remote_excludes_india_or_is_country_scoped_elsewhere"
+      },
+      "roleEvidence": true,
+      "rejectedRoleEvidence": true,
+      "confidence": 30,
+      "reasons": [
+        "remote_excludes_india_or_is_country_scoped_elsewhere",
+        "senior_or_noisy_role_evidence"
+      ]
+    }
+  ]
 }

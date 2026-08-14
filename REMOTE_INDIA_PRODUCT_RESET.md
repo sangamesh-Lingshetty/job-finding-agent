@@ -16338,6 +16338,901 @@ Validation:
 - `node --test test/productCompanyRadar.test.js` passed.
 - `npm.cmd run quality:daily` completed successfully.
 
+## 2026-08-13 - Saved Platform Leads: Clean Promotion Decisions
+
+Goal:
+
+Use the saved Tavily/Wellfound discovery output without spending more API credits, and increase visible high-quality supply only where proof is clean.
+
+What changed:
+
+1. Corrected the existing `yuktee.ai` verified startup source row in `data/verified-junior-backup-research.json`.
+2. Updated it from the older company-level Wellfound URL/date to the exact fresh role URL/date:
+   - `https://wellfound.com/jobs/4571306-software-engineer`
+   - posted `2026-08-12`
+3. Changed the display company from `yuktee.ai` to `Yuktee AI`.
+   - Reason: the verified-source company-name hygiene guard intentionally rejects raw domain-like company names such as `.ai`, `.io`, `.com`.
+   - This was silently blocking an otherwise strong row.
+4. Kept `Yuktee AI` as `WellfoundVerifiedResearch`, not `ProductCompanyRadar`.
+5. Reason: the official website exists, but no official careers/ATS page with the Software Engineer role was found. It is a valid transparent `Verified Startup Source`, not a Direct ATS source.
+
+Official backtrace decisions from the saved platform queue:
+
+1. `yuktee.ai`
+   - Platform proof: strong.
+   - Remote India proof: yes.
+   - 0-4 proof: yes, 1 year experience.
+   - Official source proof: website exists, but no careers/ATS role proof found.
+   - Product data fix: display as `Yuktee AI` so it passes company-name hygiene while retaining website evidence in the description.
+   - Decision: keep as `Verified Startup Source`; do not promote to direct radar.
+2. `StepSecurity`
+   - Official source proof: already in `ProductCompanyRadar`.
+   - Live fetch returns the official `Software Engineer` role for `India (Remote)`.
+   - Decision: already correctly handled as direct/product radar.
+3. `Vested Finance`
+   - Official source proof: official homepage links to a Notion careers page.
+   - Rendered page shows remote roles, but the plain fetch path used by the product source engine cannot verify the exact role text from the Notion page.
+   - Wellfound role is also around one month old, so it is not a fresh 7-day supply win.
+   - Decision: do not promote. Revisit only if we build a Notion careers parser or get fresher proof.
+4. `TaskLabs`
+   - Platform proof: useful as a startup platform row.
+   - Official source proof: checked public domains; no clean official careers/ATS page proof found.
+   - Decision: do not promote to direct radar.
+
+Brutal read:
+
+- This is the right split:
+  - official proof -> `ProductCompanyRadar`
+  - platform proof only -> transparent `Verified Startup Source`
+  - stale/no official proof -> do not promote
+- The saved discovery data is useful, but it should not bypass source trust labels.
+- Do not spend more Tavily credits until the current saved queue is fully processed.
+
+Next move:
+
+1. Continue from the saved platform queue and Wellfound/Cutshort exports.
+2. Backtrace only fresh Remote India SWE-family winners.
+3. Promote only official company/careers/ATS proof-backed sources.
+4. Keep platform-only winners visible as verified startup sources when they are fresh and strong.
+5. Target next source gain: direct remote ATS `12 -> 15`, while keeping daily sendable direct remote at least `5`.
+
+Local verification after the data fix:
+
+- `data/verified-junior-backup-research.json` parses successfully.
+- `fetchVerifiedJuniorResearchJobs` with `Software Engineer / 0-4 / India Remote` now returns `9` verified research rows and includes:
+  - `Yuktee AI - Software Engineer - Remote India - posted 2026-08-12`
+- `fetchVerifiedJuniorResearchJobs` with `Full Stack Engineer / 0-4 / India Remote` now returns `9` verified research rows and includes:
+  - `Yuktee AI - Software Engineer - Remote India - posted 2026-08-12`
+- `git diff --check` passed.
+- `node --test test/jobSources.test.js test/tavilyPlatformLeadsIngest.test.js` passed.
+
+## 2026-08-13 - Wellfound Batch 1: 282-Result Export Processed Without Tavily
+
+Goal:
+
+Stop using paid/API search for now and process the user-provided Wellfound Remote Asia job export in batches. The rule stays the same: Wellfound can feed `Verified Startup Source`; ProductCompanyRadar promotion still requires official company/careers/ATS proof.
+
+Input:
+
+- Attachment: `C:\Users\275129\.codex\attachments\8e7ca067-50cb-448b-80e9-1c66275cf608\pasted-text.txt`
+- Search context from the attachment:
+  - Software Engineer
+  - Backend Engineer
+  - Full-Stack Engineer
+  - Remote only
+  - Asia
+  - `282` Wellfound results
+- Import command:
+
+```text
+WELLFOUND_EXPORT_TEXT_PATH=C:\Users\275129\.codex\attachments\8e7ca067-50cb-448b-80e9-1c66275cf608\pasted-text.txt
+WELLFOUND_EXPORT_TODAY=2026-08-11
+WELLFOUND_EXPORT_MAX_APPEND=40
+npm.cmd run wellfound:ingest
+```
+
+Why `WELLFOUND_EXPORT_TODAY=2026-08-11`:
+
+- The attachment was captured on `2026-08-11`.
+- Relative labels like `Posted yesterday` must be resolved against the capture date, not today's run date.
+
+Measured import result:
+
+- Company blocks parsed: `279`
+- Raw remote role candidates: `337`
+- Accepted fresh junior/open remote roles: `10`
+- Rejected: `327`
+- Appended to verified research: `0` after final rerun
+- Duplicates skipped: `10`
+
+Accepted verified startup source rows:
+
+1. `DafoTalk - Backend Engineer (Python/Django)` - Remote Worldwide - `2026-08-08`
+2. `Obrive Industries - Internship Full Stack Engineer - Next.js (Website Front-end + Backend)` - Remote Worldwide - `2026-08-07`
+3. `Yuktee AI - Software Engineer` - Remote India - `2026-08-10`
+4. `TaskLabs - Full Stack SDE Intern - Founding Team` - Remote India - `2026-08-07`
+5. `Decentro - SDE Intern` - Remote India - `2026-08-10`
+6. `Sygnius Digital - Junior Software Developer` - Remote India - `2026-08-07`
+7. `Kyron Data Tech - Software Engineering Intern - MCP Server Development` - Remote Worldwide - `2026-08-08`
+8. `TantrShell - Web Developer Intern (Full Stack)` - Remote India - `2026-08-10`
+9. `WellMindAi - Android Developer Intern (Kotlin / React Native - Scratch Build)` - Remote Worldwide - `2026-08-08`
+10. `WhatBytes - Flutter Developer Intern (Remote)` - Remote Worldwide - `2026-08-10`
+
+Code/data fixes made during this batch:
+
+1. Updated `scripts/ingest-wellfound-remote-export.js`.
+2. Added safe open-level compensation proof:
+   - Non-senior SWE-family roles can pass if the Wellfound role row has junior/open compensation evidence.
+   - This recovered real low-salary/open roles without flooding the system.
+3. Preserved raw role-row evidence in generated descriptions:
+   - location/work-mode
+   - compensation
+   - freshness
+   - explicit `2-4 years experience` style evidence for role-first backtrace
+4. Normalized domain-like company names before writing verified research:
+   - Example: `yuktee.ai` -> `Yuktee AI`
+   - Example: `Nthread.io` -> `Nthread IO`
+   - Reason: verified-source company-name hygiene correctly rejects raw domain-looking company names.
+5. Added near-duplicate detection to the importer:
+   - company + title duplicates are skipped even when posted dates differ.
+   - This prevented the older `Yuktee AI` company-page row from duplicating the better exact job URL row.
+6. Removed the older duplicate `Yuktee AI - Software Engineer - 2026-08-10` row from verified research after the better exact URL row already existed.
+
+Rejection mix after the safe importer fix:
+
+- `missing_freshness`: `211`
+- `profile_stale`: `47`
+- `senior_or_lead`: `32`
+- `missing_junior_proof`: `28`
+- `non_engineering_or_low_quality`: `4`
+- `profile_role`: `3`
+- `service_company`: `1`
+- `profile_location`: `1`
+
+Brutal read:
+
+- The 282-result Wellfound export does not mean 282 usable jobs.
+- After strict freshness, role, location, senior/noise, and 0-4 proof gates, it produced `10` strong verified startup-source rows.
+- That is still much better ROI than broad Tavily search because all 10 are directly from a user-confirmed Wellfound search context.
+- It did not create a Direct ATS promotion by itself.
+- It did create the right official backtrace queue.
+
+Official backtrace run:
+
+Command:
+
+```text
+WELLFOUND_EXPORT_TEXT_PATH=C:\Users\275129\.codex\attachments\8e7ca067-50cb-448b-80e9-1c66275cf608\pasted-text.txt
+WELLFOUND_EXPORT_TODAY=2026-08-11
+WELLFOUND_BATCH_BACKTRACE_LIMIT=20
+npm.cmd run wellfound:batch-backtrace
+```
+
+Measured backtrace result:
+
+- Role leads found: `10`
+- Role leads inspected: `10`
+- Gold direct producers: `0`
+- New direct seed candidates added: `0`
+- Official backtrace queue: `10`
+
+Official backtrace queue:
+
+1. `Yuktee AI`
+2. `Decentro`
+3. `TantrShell`
+4. `WhatBytes`
+5. `DafoTalk`
+6. `Kyron Data Tech`
+7. `WellMindAi`
+8. `Obrive Industries`
+9. `TaskLabs`
+10. `Sygnius Digital`
+
+Spot official-source checks:
+
+- `Decentro`
+  - Official careers page exists.
+  - Current official public page does not cleanly expose the SDE Intern role through the existing official-source engine.
+  - Wellfound remains the truthful source for this role.
+- `Sygnius Digital`
+  - Official careers page exists, but current visible role evidence is sales/noisy, not the Wellfound junior software role.
+  - Do not promote to ProductCompanyRadar.
+- `Yuktee AI`
+  - Official site exists, but no official careers/ATS proof for the Software Engineer role.
+  - Keep as verified startup source only.
+
+Current measured verified-source local output after this batch:
+
+- `Software Engineer / 0-4 / India Remote`: `9` verified research rows
+- `Full Stack Engineer / 0-4 / India Remote`: `9` verified research rows
+- `Backend Engineer / 0-4 / India Remote`: `10` verified research rows
+- `Frontend Engineer / 0-4 / India Remote`: `9` verified research rows
+
+Brutal next move:
+
+1. Do not use Tavily for now.
+2. Ask for/collect the next Wellfound or Cutshort job-level export.
+3. Run the same ingest/backtrace batch.
+4. ProductCompanyRadar promotion only if official source proof exists.
+5. Otherwise keep good jobs as transparent `Verified Startup Source`.
+6. Best manual target for direct promotion from this queue:
+   - find official careers/ATS proof for `DafoTalk`, `TantrShell`, `WhatBytes`, `Kyron Data Tech`, `WellMindAi`, and `Obrive Industries`.
+
+Validation:
+
+- `npm.cmd run wellfound:ingest` completed.
+- `npm.cmd run wellfound:batch-backtrace` completed.
+- `data/verified-junior-backup-research.json` parses successfully.
+- `node --check scripts/ingest-wellfound-remote-export.js` passed.
+- `git -c safe.directory="D:/job hunting agent" diff --check` passed.
+
+---
+
+## 2026-08-13 - Tavily Credit Guard + Official-Source Handoff
+
+Context:
+
+- Tavily was tested as report-only discovery for fresh Remote India/global-India engineering leads.
+- The first live run consumed more credits than expected while false positives were being fixed.
+- Current rule: do not run Tavily casually. Use saved reports first. Fresh API discovery should be capped and intentional.
+
+What changed:
+
+1. Added a daily usage ledger for Tavily discovery:
+   - Ledger file: `reports/web-discovery-usage-ledger.json`
+   - Today is backfilled as `20` queries / `100` raw results / `1` run.
+   - `npm.cmd run web:discover:fresh-remote` will skip if the daily query limit would be exceeded.
+   - Override requires explicit `WEB_DISCOVERY_FORCE=1`.
+2. Added `npm.cmd run web:discover:handoff`.
+   - Reads `reports/web-discovery-fresh-remote-latest.json`.
+   - Does not call Tavily.
+   - Does not write cache, preview, Telegram, or ProductCompanyRadar.
+   - Converts official ATS promote candidates into `data/company-seeds/manual-remote-source-leads.json`.
+   - Converts Wellfound/Cutshort/YC job URLs into `data/company-seeds/tavily-verified-platform-leads.json` for review.
+3. Wired manual/API official ATS leads into `radar:scout`.
+   - `radar:scout` now reads `manual-remote-source-leads.json` as verification candidates.
+   - These rows are scout-only and still require official fetch plus the existing gates.
+   - Manual/API leads are prioritized before broad random seed lists.
+4. Fixed Tavily handoff company-name parsing.
+   - `Sr. Software Engineer - KLDiscovery Careers - Cloud Sign In` now becomes `KLDiscovery`.
+   - `Senior Staff Software Engineer, Payments - Careers at Airbnb` now becomes `Airbnb`.
+   - `Full Stack Engineer - OPSWAT` now becomes `OPSWAT`.
+5. Promoted exactly one new official source:
+   - `KLDiscovery`
+   - ATS: `oracle_cloud`
+   - Slug: `ekug.fa.us6.oraclecloud.com|CX_1`
+   - Careers URL: `https://ekug.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1`
+   - Reason: focused scout found a fresh Remote India `Software Engineer II` role passing the 0-4 preview gate.
+
+Measured Tavily handoff result:
+
+- Promote candidates read: `9`
+- Manual resolver rows prepared: `8`
+- Appended manual rows: `8` on first handoff, then `0` after rerun
+- Updated manual rows after parser fix: `8`
+- Rejected candidates: `1`
+- Platform job leads: `9`
+- Rejected: `Petronas / ats-test` because it was a suspicious test ATS slug
+
+Manual source discovery result after handoff:
+
+- Manual leads: `9`
+- Active manual leads: `8`
+- Official ATS candidates: `7`
+- Company careers resolutions needed: `1`
+- Remote India evidence: `6`
+- Global India possible: `2`
+
+Focused scout result on the new manual/API queue:
+
+- Candidates checked: `8`
+- Passed promotion candidates: `1`
+- Passed source: `KLDiscovery`
+- Fresh passing job:
+  - `KLDiscovery - Software Engineer II`
+  - Location: `India, Remote`
+  - Posted: `2026-08-10`
+  - Score: `100`
+- Failed examples:
+  - `Smart Working Solutions`: many strict India jobs, but no 0-4 profile match.
+  - `ShipBob`: strict India jobs, but not 0-4.
+  - `OPSWAT`: official source found, but stale/outside preview window.
+  - `Elevance/Carelon`: Workday fetch did not produce usable jobs in scout.
+
+Daily quality check after KLDiscovery promotion:
+
+- Command: `npm.cmd run quality:daily`
+- Result: degraded snapshot, not trusted as the latest source-health truth.
+- It wrote:
+  - `reports/daily-quality-gate-failed-latest.json`
+  - `reports/daily-quality-gate-failed-latest.md`
+- Companies scanned: `120`
+- Fetch errors/timeouts: `104`
+- Direct jobs scanned: `8`
+- Final visible preview jobs: `6`
+- Daily sendable jobs: `5`
+- Direct ATS target jobs: `0`
+- Verified source jobs used for delivery floor: `5`
+
+Brutal read:
+
+- The credit spend produced useful lead intelligence, but raw search is not magic.
+- The current saved search report produced one clean official Direct ATS promotion: `KLDiscovery`.
+- YipitData and Airbnb were already in ProductCompanyRadar before this run.
+- The daily broad quality runner is currently showing degraded fetch health; do not use that failed snapshot to make product promises.
+- The product can still deliver `5` remote jobs today through verified startup sources, but the Direct ATS daily target was not met in the failed broad run.
+
+Next move:
+
+1. Do not spend more Tavily credits today unless explicitly approved.
+2. Use `reports/tavily-discovery-handoff-latest.md` and `data/company-seeds/tavily-verified-platform-leads.json` first.
+3. Work the 9 platform leads manually:
+   - `Vested Finance`
+   - `yuktee.ai`
+   - `WealthKernel`
+   - `Sardine`
+   - `StepSecurity`
+   - `TaskLabs`
+   - `unmatched` Cutshort lead
+   - `shiryam` Cutshort lead
+   - YC remote SWE result
+4. For each platform winner:
+   - platform job -> company website -> careers/ATS -> official fetch -> existing gates -> promote only if it passes.
+5. Repair daily broad source fetch health separately so `quality:daily` stops producing degraded snapshots.
+
+Validation:
+
+- `node --check scripts/build-tavily-fresh-remote-discovery.js` passed.
+- `node --check scripts/handoff-tavily-discovery-leads.js` passed.
+- `node --check scripts/radar-scout.js` passed.
+- `node --check frontend/lib/sources/productCompanyRadar.js` passed.
+- `node --test test/radarScout.test.js test/tavilyDiscoveryHandoff.test.js test/tavilyFreshRemoteDiscovery.test.js` passed.
+
+---
+
+## 2026-08-13 - Saved Tavily Platform Leads -> Backtrace Queue
+
+Goal:
+
+Use the already-spent Tavily results without spending more credits. Convert saved Wellfound/Cutshort/YC leads into the existing role-first official-source backtrace path, not into user-visible jobs.
+
+Code change:
+
+1. Added `scripts/ingest-tavily-platform-leads.js`.
+2. Added npm command:
+   - `npm.cmd run web:platform-leads:ingest`
+3. Added `test/tavilyPlatformLeadsIngest.test.js`.
+4. The bridge reads:
+   - `data/company-seeds/tavily-verified-platform-leads.json`
+5. The bridge writes:
+   - `data/company-seeds/tavily-platform-role-leads.json`
+   - `reports/tavily-platform-leads-ingest-latest.json`
+   - `reports/tavily-platform-leads-ingest-latest.md`
+6. It does not call Tavily.
+7. It does not write cache, preview, Telegram, or ProductCompanyRadar.
+8. It normalizes Wellfound/Cutshort titles into role-first lead rows.
+9. It rejects senior-only 0-4 mismatches before backtrace.
+10. It normalizes `2 years of exp` into `2 years of experience` so the existing junior gate can understand the evidence without relaxing the gate.
+
+Measured bridge result:
+
+- Raw saved platform leads: `9`
+- Accepted role-first leads: `8`
+- Rejected: `1`
+- Rejected lead:
+  - `WealthKernel - Senior Software Engineer`
+  - Reason: `senior_lane_not_for_0_4`
+- Remote India leads: `8`
+
+Accepted role-first leads:
+
+1. `Vested Finance - Software Engineer`
+2. `yuktee.ai - Software Engineer`
+3. `Sardine - Software Backend Engineer`
+4. `StepSecurity - Software Engineer`
+5. `unmatched - Remote Backend engineer`
+6. `shiryam - Backend Developer (Python Intern)`
+7. `TaskLabs - Full Stack SDE Intern`
+8. `Y Combinator startups - Remote Software Engineer jobs`
+
+Role-first backtrace run:
+
+- Command:
+  - `ROLE_FIRST_JUNIOR_ROLE_LEADS=data/company-seeds/tavily-platform-role-leads.json`
+  - `ROLE_FIRST_JUNIOR_INCLUDE_REPORT_INPUTS=0`
+  - `ROLE_FIRST_JUNIOR_LIMIT=20`
+  - `npm.cmd run junior:role-first`
+- Role leads found: `4`
+- Role leads inspected: `4`
+- Direct ATS resolved: `0`
+- Gold role producers: `0`
+- New seed candidates added: `0`
+- Official backtrace queue: `4`
+
+Official backtrace queue:
+
+1. `yuktee.ai`
+   - Wellfound proof: `Software Engineer`, Remote India, `1 year of exp`, posted `2026-08-12`
+   - Next action: find official careers URL or supported ATS.
+2. `StepSecurity`
+   - Wellfound proof: `Software Engineer`, Remote India, `2 years of exp`, posted `2026-08-09`
+   - Existing radar source: `official_jsonld:https://www.stepsecurity.io/company`
+   - Next action: repair/recheck existing radar company.
+3. `Vested Finance`
+   - Wellfound proof: `Software Engineer`, Remote India, `2-4 years`, posted `2026-07-14`
+   - Next action: find official careers URL or supported ATS.
+4. `TaskLabs`
+   - Wellfound proof: `Full Stack SDE Intern`, Remote India
+   - Next action: find official careers URL or supported ATS.
+
+Focused official-source verification:
+
+- With real network, `StepSecurity` fetch returns `1` official static job:
+  - `Software Engineer`
+  - `India (Remote)`
+  - Posted/first seen: `2026-08-11`
+  - Official URL: `https://www.stepsecurity.io/company#careers`
+- With real network, `KLDiscovery` fetch returns `22` official Oracle jobs, including:
+  - `Software Engineer II`
+  - `India, Remote`
+  - Posted: `2026-08-10`
+  - Official URL: `https://ekug.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2033`
+
+Capped radar scout result:
+
+- Command:
+  - `RADAR_SCOUT_VERIFY_LIMIT=8`
+  - `RADAR_SCOUT_APPROVED_LIMIT=40`
+  - `RADAR_SCOUT_CONCURRENCY=3`
+  - `npm.cmd run radar:scout`
+- Approved measured: `40`
+- Candidate verification checked: `8`
+- New passed candidates from the saved platform queue: `0`
+- Current approved preview qualified: `14`
+- Potential preview qualified: `14`
+
+Approved sources producing current 0-4 preview supply in the capped run:
+
+- `ByteSimplified`
+- `CodeVector`
+- `Football Paradise`
+- `KLDiscovery`
+- `JPMorgan Chase`
+- `Matrice AI`
+- `Nugen Intelligence`
+- `StackBinary`
+- `StepSecurity`
+- `Veloria Tech`
+- `Veloxio Technologies`
+- `Vitraga`
+- `Troopr.ai`
+
+Brutal read:
+
+- The saved Tavily platform data is useful, but mostly as official-source backtrace fuel.
+- It did not magically add 8 Direct ATS companies.
+- It confirmed that StepSecurity is already correctly in the official source lane.
+- It added/validated KLDiscovery as a real official Remote India direct source.
+- The best next manual work is not more search calls; it is resolving official careers/ATS for:
+  - `yuktee.ai`
+  - `Vested Finance`
+  - `TaskLabs`
+- If they do not expose official ATS/company pages, keep them as transparent verified platform leads only.
+
+Daily runner note:
+
+- `npm.cmd run quality:daily` timed out in this session even with real network.
+- Do not treat the failed/degraded quality snapshot as the product truth.
+- The capped `radar:scout` is currently the safer measurement path for source promotion work.
+
+Validation:
+
+- `node --check scripts/ingest-tavily-platform-leads.js` passed.
+- `node --test test/tavilyPlatformLeadsIngest.test.js` passed.
+- `node --test test/tavilyPlatformLeadsIngest.test.js test/tavilyDiscoveryHandoff.test.js test/radarScout.test.js` passed earlier in this flow.
+
+## 2026-08-13 - Source Contribution Audit And Verified-First Routing
+
+User concern:
+
+- Are the extra sources like Himalayas, Adzuna, Jobicy, Remotive, TheMuse, Cutshort actually contributing to NextOffer?
+- Or are they just sitting in the repo as unused/noisy scrapers?
+- Fix existing source routing before adding more new sources.
+
+Brutal audit result before the routing fix:
+
+- `ProductCompanyRadar` and `WellfoundVerifiedResearch` were the only sources clearly contributing to final preview.
+- `AdzunaIndia` produced many profile-passed rows in source health, but mostly onsite/broad low-trust rows and did not appear in final preview source mix.
+- `TheMuseIndia` and `RemotiveIndia` were spending requests but not contributing meaningful visible supply.
+- `CutshortVerifiedIndia` parser was repaired earlier, but broad category pages still accepted `0` strict rows today.
+- `HimalayasVerifiedIndia`, `JobicyVerifiedIndia`, and `RemotiveVerifiedIndia` existed in code through `fetchVerifiedIndiaGrowthJobs`, but they were not visible in the central `fetchIndiaFirstJobsWithHealth` source-health list. That made them hard to measure and easy to overestimate.
+
+Code change:
+
+1. Updated `frontend/lib/jobSources.js`.
+2. Added `readBooleanEnv`.
+3. Added strict verified sources to `buildIndiaFirstSourceDefinitions`:
+   - `HimalayasVerifiedIndia`
+   - `JobicyVerifiedIndia`
+   - `RemotiveVerifiedIndia`
+4. Kept these gates unchanged:
+   - verified source name
+   - freshness
+   - Remote India / India-eligible remote
+   - junior/open software-family proof
+   - profile score
+5. Changed broad discovery sources to opt-in by default:
+   - `RemotiveIndia`
+   - `TheMuseIndia`
+   - `AdzunaIndia`
+6. Broad discovery sources can still be enabled with:
+
+```text
+INDIA_FIRST_INCLUDE_DISCOVERY_SOURCES=1
+```
+
+7. Exported `buildIndiaFirstSourceDefinitions` for regression coverage.
+8. Added test coverage in `test/jobSources.test.js` proving:
+   - strict verified sources are enabled for a 0-4 India software user
+   - broad discovery sources are disabled by default with `discovery_only_opt_in`
+
+Why this is the correct product move:
+
+- NextOffer should not be another job board.
+- Broad board/API rows are useful for discovery/backtrace, but not as default live supply.
+- Strict verified sources are allowed because they still pass the same source gate before preview/Telegram.
+- This should reduce cache noise and make source-health reports honest.
+
+Live source-health result after the routing fix:
+
+- Command:
+
+```text
+npm.cmd run source:health
+```
+
+- First sandbox run had network `fetch failed`, so it was not trusted.
+- Reran with real network access.
+- Result:
+  - sources configured: `10`
+  - sources enabled: `7`
+  - sources with jobs: `2`
+  - sources with zero jobs: `5`
+  - raw jobs: `554`
+  - unique jobs: `453`
+  - India + freshness passed: `70`
+  - 0-4/profile passed: `16`
+  - work modes: `remote=8`, `hybrid=1`, `onsite=7`
+
+Per-source contribution after the routing fix:
+
+| Source | Status | Raw | 0-4/Profile | Remote | Hybrid | Onsite | Honest read |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `ProductCompanyRadar` | healthy | `546` | `8` | `0` | `1` | `7` | Direct ATS is contributing, but this 30-company sample is onsite-heavy today. |
+| `WellfoundVerifiedResearch` | healthy | `8` | `8` | `8` | `0` | `0` | Small but high-signal remote source. Still strongest verified platform lane. |
+| `HimalayasVerifiedIndia` | zero | `0` | `0` | `0` | `0` | `0` | Now measured, but no strict rows today. |
+| `JobicyVerifiedIndia` | zero | `0` | `0` | `0` | `0` | `0` | Now measured, but no strict rows today. |
+| `RemotiveVerifiedIndia` | zero | `0` | `0` | `0` | `0` | `0` | Now measured, but no strict rows today. |
+| `AdzunaVerifiedIndia` | zero | `0` | `0` | `0` | `0` | `0` | API source is wired but returned no strict rows today. |
+| `CutshortVerifiedIndia` | zero | `0` | `0` | `0` | `0` | `0` | Broad Cutshort category pages still too noisy; use `cutshort:ingest` for manual winners. |
+| `RemotiveIndia` | disabled | `0` | `0` | `0` | `0` | `0` | Broad discovery only; opt-in if needed. |
+| `TheMuseIndia` | disabled | `0` | `0` | `0` | `0` | `0` | Broad discovery only; opt-in if needed. |
+| `AdzunaIndia` | disabled | `0` | `0` | `0` | `0` | `0` | Broad discovery only; opt-in if needed. |
+
+Important interpretation:
+
+- Himalayas/Jobicy/Remotive are not magic hidden supply today.
+- They are now properly wired and measurable, but returned `0` strict jobs in this run.
+- The only remote platform supply today is still `WellfoundVerifiedResearch`.
+- The only scalable direct supply path is still:
+  - role-first winner
+  - official careers/ATS backtrace
+  - gate pass
+  - promote to `ProductCompanyRadar`
+
+Validation:
+
+- `node --check frontend/lib/jobSources.js` passed.
+- `node --check test/jobSources.test.js` passed.
+- `node --test test/jobSources.test.js test/cutshortIngest.test.js` passed.
+- `npm.cmd run source:health` completed with real network access.
+- `git -c safe.directory="D:/job hunting agent" diff --check` passed.
+
+Next move:
+
+1. Do not chase broad job-board APIs for volume.
+2. Use broad sources only for discovery/backtrace.
+3. Use `wellfound:ingest` and `cutshort:ingest` for manually proven platform winners.
+4. Keep official-source promotion focused on companies already proving fresh Remote India/global-India SWE-family roles.
+5. Keep measuring source health daily so idle sources are visible instead of silently assumed useful.
+
+## 2026-08-13 - Tavily Report-Only Web Discovery Brain
+
+Goal:
+
+Add Tavily as a report-only internet discovery brain for fresh Remote India/global-India engineering leads. Tavily must not become a user-facing job source. It should find leads, classify URLs, and create a review report. Existing NextOffer gates remain the engine.
+
+Important boundary:
+
+- Tavily results are raw leads only.
+- Do not show Tavily results in preview.
+- Do not send Tavily results to Telegram.
+- Do not auto-promote Tavily results.
+- Do not relax India/freshness/profile/source gates.
+- Search API is fuel; ProductCompanyRadar/verified-source gates are the engine.
+
+Environment:
+
+```text
+TAVILY_API_KEY=tvly-dev-your-real-key
+WEB_DISCOVERY_PROVIDER=tavily
+WEB_DISCOVERY_DAILY_QUERY_LIMIT=20
+```
+
+Code changes:
+
+1. Added `scripts/build-tavily-fresh-remote-discovery.js`.
+2. Added package command:
+
+```text
+npm.cmd run web:discover:fresh-remote
+```
+
+3. Added regression tests:
+   - `test/tavilyFreshRemoteDiscovery.test.js`
+
+What the script does:
+
+1. Reads up to `WEB_DISCOVERY_DAILY_QUERY_LIMIT`, hard-capped at `20`.
+2. Calls Tavily basic search with:
+   - `search_depth=basic`
+   - `max_results=5` by default
+   - `include_answer=false`
+   - `include_images=false`
+   - `include_raw_content=false`
+3. Classifies every unique URL into:
+   - `official_ats`
+   - `company_careers`
+   - `wellfound`
+   - `cutshort`
+   - `yc`
+   - `jooble`
+   - `hirist`
+   - `instahyre`
+   - `aggregator`
+   - `spam`
+4. Official ATS detection includes:
+   - `jobs.lever.co`
+   - `jobs.ashbyhq.com`
+   - `boards.greenhouse.io`
+   - `job-boards.greenhouse.io`
+   - `jobs.workable.com`
+   - `jobs.smartrecruiters.com`
+   - `careers.kula.ai`
+   - `ats.rippling.com`
+   - `myworkdayjobs.com`
+   - `oraclecloud.com`
+   - `keka.com`
+5. Writes report files:
+   - `reports/web-discovery-fresh-remote-latest.json`
+   - `reports/web-discovery-fresh-remote-latest.md`
+
+Default query set:
+
+- `site:jobs.lever.co "Remote India" "Software Engineer"`
+- `site:jobs.ashbyhq.com "India" "Backend Engineer"`
+- `site:boards.greenhouse.io "Remote" "India" "Full Stack Engineer"`
+- `site:jobs.workable.com "Remote India" "Software Engineer"`
+- `site:wellfound.com/jobs "Remote India" "Software Engineer"`
+- `site:cutshort.io "Remote India" "Backend Developer"`
+- `"Remote India" "Associate Software Engineer"`
+- `"Remote India" "SDE Intern"`
+- `"Remote India" "Full Stack Developer" "1+ years"`
+- `"Worldwide" "India" "Software Engineer" "Remote"`
+- plus frontend/senior/Greenhouse/Kula/SmartRecruiters/Oracle/Workday/Hirist/Instahyre variants
+
+Output report summary includes:
+
+- queries run
+- raw results
+- unique URLs
+- official ATS leads
+- company career leads
+- verified platform leads
+- rejected leads
+- reject reasons
+- promote candidates
+- errors
+
+Validation:
+
+- `node --check scripts/build-tavily-fresh-remote-discovery.js` passed.
+- `node --check test/tavilyFreshRemoteDiscovery.test.js` passed.
+- `node --test test/tavilyFreshRemoteDiscovery.test.js` passed.
+- Missing key dry run passed:
+
+```text
+npm.cmd run web:discover:fresh-remote
+```
+
+- Result with missing key:
+  - skipped safely
+  - wrote `reports/web-discovery-fresh-remote-latest.md`
+  - no preview/Telegram/cache write
+
+Next run after adding key:
+
+```text
+npm.cmd run web:discover:fresh-remote
+```
+
+Then inspect:
+
+```text
+reports/web-discovery-fresh-remote-latest.md
+```
+
+Manual review rule:
+
+1. `official_ats` / `company_careers` with `promote_candidate`
+   - run official source resolver/scout
+   - promote only if official jobs pass gates
+2. `wellfound` / `cutshort` / `yc`
+   - ingest/backtrace through verified platform lane
+3. `jooble` / `hirist` / `instahyre`
+   - discovery only
+   - backtrace to official company page before anything user-visible
+4. `aggregator` / `spam`
+   - reject
+
+Brutal expected outcome:
+
+- If Tavily finds even `1-2` clean official Remote India producers/day, it is worth keeping.
+- If it only returns aggregators or stale platform pages, keep it report-only or disable it.
+
+Measured first real Tavily run after adding the API key:
+
+- Command:
+
+```text
+npm.cmd run web:discover:fresh-remote
+```
+
+- Network access was required in the sandbox.
+- First successful raw run:
+  - queries run: `20`
+  - raw results: `100`
+  - unique URLs: `93`
+  - official ATS leads: `44`
+  - company career leads: `15`
+  - verified platform leads: `16`
+  - promote candidates: `40`
+  - errors: `0`
+
+Important correction:
+
+- The first classifier was too optimistic.
+- It counted the query text itself as role/remote evidence.
+- That made generic search pages like Workable search pages and remote job-board category pages look like `promote_candidate`.
+- This was fixed immediately before trusting the report.
+
+Classifier tightening added:
+
+1. Role/remote evidence now comes only from:
+   - result title
+   - result snippet/content
+   - result URL
+2. Query text does not count as evidence.
+3. Broad remote/job-board pages are rejected:
+   - `remoterocketship.com`
+   - `weworkremotely.com`
+   - `workingnomads.com`
+   - `dailyremote.com`
+   - `turing.com`
+   - `crossover.com`
+4. `jobs.workable.com/search/...` is rejected as `search_results_page_not_job`.
+5. Country-scoped remote jobs are rejected:
+   - `USA Remote`
+   - `US only`
+   - `Canada only`
+   - `Europe only`
+   - `EMEA only`
+   - `UK only`
+
+Measured final Tavily run after classifier tightening:
+
+- queries run: `20`
+- raw results: `100`
+- unique URLs: `93`
+- official ATS leads: `39`
+- company career leads: `1`
+- verified platform leads: `16`
+- rejected leads: `27`
+- promote candidates: `9`
+- errors: `0`
+
+Reject reasons:
+
+- `search_results_page_not_job=4`
+- `broad_aggregator_or_noisy_board=22`
+- `remote_excludes_india=1`
+
+Current `promote_candidate` rows from the final run:
+
+1. `Smart Working Solutions jobs`
+   - ATS: `lever`
+   - slug: `smart-working-solutions`
+   - Decision: resolver target, not user-visible.
+2. `OPSWAT - Full Stack Engineer`
+   - ATS: `greenhouse`
+   - slug: `opswat`
+   - Decision: resolver target.
+3. `Writesonic - Software Engineer`
+   - ATS: `workable`
+   - Decision: resolver target.
+4. `YipitData - Software Engineer`
+   - ATS: `greenhouse`
+   - slug: `yipitdata`
+   - Decision: resolver target.
+5. `Airbnb - Senior Staff Software Engineer, Payments`
+   - ATS: `greenhouse`
+   - slug: `airbnb`
+   - Decision: likely senior lane only; not junior.
+6. `ShipBob - Software Development Engineer III`
+   - ATS: `greenhouse`
+   - slug: `shipbobinc`
+   - Decision: likely senior/mid lane only; not junior.
+7. `Petronas`
+   - ATS: `kula`
+   - slug: `ats-test`
+   - Decision: suspicious/test slug; verify before any action.
+8. `KLDiscovery - Sr. Software Engineer`
+   - ATS: `oracle_cloud`
+   - Decision: likely senior lane only; verify India eligibility.
+9. `Elevance Health - Associate Software Engineer`
+   - ATS: `workday`
+   - Decision: possible junior/open lane; verify India/work-mode/freshness.
+
+Verified platform leads worth manual review/backtrace:
+
+- `Vested Finance - Software Engineer`
+- `yuktee.ai - Software Engineer`
+- `WealthKernel - Senior Software Engineer`
+- `Sardine - Software Backend Engineer`
+- `StepSecurity - Software Engineer`
+- `TaskLabs - Full Stack SDE Intern`
+- Cutshort job URLs:
+  - `unmatched - Remote Backend engineer`
+  - `shiryam - Backend Developer Python Intern`
+- YC remote software engineer search result
+
+Brutal interpretation:
+
+- Tavily is useful.
+- It found real official ATS and platform leads fast.
+- But only `9/93` unique URLs survived strict first-pass classification as resolver targets.
+- None should go directly to users.
+- The next value is converting those `9` through existing source resolvers/scouts.
+
+Next code/process move:
+
+1. Add a small Tavily report-to-resolver handoff:
+   - read `reports/web-discovery-fresh-remote-latest.json`
+   - take `promoteCandidates`
+   - normalize into the existing manual remote source discovery input shape
+   - do not auto-promote
+2. Run existing resolver/scout on top candidates:
+   - Greenhouse/Lever/Ashby first
+   - Workable/Kula/Oracle/Workday after
+3. For platform leads:
+   - Wellfound rows go to `wellfound:ingest` or manual backtrace.
+   - Cutshort job URLs go to `cutshort:ingest`.
+4. Only after official fetch/gate:
+   - promote to `ProductCompanyRadar`
+   - warm cache
+   - run `quality:daily`
+
 ## 2026-08-13 - Cutshort Manual Winner Ingest
 
 Goal:

@@ -19,6 +19,8 @@ const OFFICIAL_JSONLD_DETAIL_LIMIT = Number(process.env.OFFICIAL_JSONLD_DETAIL_L
 const GREENHOUSE_DETAIL_LIMIT = Number(process.env.GREENHOUSE_DETAIL_LIMIT || 30);
 const GREENHOUSE_DETAIL_CONCURRENCY = Number(process.env.GREENHOUSE_DETAIL_CONCURRENCY || 4);
 const GREENHOUSE_LIST_WITH_CONTENT = process.env.GREENHOUSE_LIST_WITH_CONTENT === "1";
+const WORKABLE_MARKDOWN_DETAIL_LIMIT = Number(process.env.WORKABLE_MARKDOWN_DETAIL_LIMIT || 10);
+const WORKABLE_MARKDOWN_FALLBACK = process.env.WORKABLE_MARKDOWN_FALLBACK === "1";
 const KULA_DETAIL_LIMIT = Number(process.env.KULA_DETAIL_LIMIT || 25);
 const KULA_DETAIL_CONCURRENCY = Number(process.env.KULA_DETAIL_CONCURRENCY || 4);
 const RIPPLING_DETAIL_LIMIT = Number(process.env.RIPPLING_DETAIL_LIMIT || 25);
@@ -106,7 +108,9 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Ecolab", priority: 2, atsType: "workday", atsSlug: "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external", careersUrl: "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External", remoteIndiaConfidence: "medium" },
   { name: "LSEG", priority: 2, atsType: "workday", atsSlug: "lseg.wd3.myworkdayjobs.com|lseg|careers", careersUrl: "https://lseg.wd3.myworkdayjobs.com/Careers", remoteIndiaConfidence: "medium" },
   { name: "Finastra Technology", priority: 2, atsType: "workday", atsSlug: "finastra.wd3.myworkdayjobs.com|finastra|finc", careersUrl: "https://finastra.wd3.myworkdayjobs.com/FINC", remoteIndiaConfidence: "medium" },
+  { name: "Pitney Bowes", priority: 2, atsType: "workday", atsSlug: "pitneybowes.wd1.myworkdayjobs.com|pitneybowes|pbcareers", careersUrl: "https://pitneybowes.wd1.myworkdayjobs.com/PBCareers", remoteIndiaConfidence: "medium" },
   { name: "American Express", priority: 2, atsType: "oracle_cloud", atsSlug: "egug.fa.us2.oraclecloud.com|CX", careersUrl: "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX", remoteIndiaConfidence: "medium" },
+  { name: "KLDiscovery", priority: 1, atsType: "oracle_cloud", atsSlug: "ekug.fa.us6.oraclecloud.com|CX_1", careersUrl: "https://ekug.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", remoteIndiaConfidence: "high" },
   { name: "Nike", priority: 2, atsType: "workday", atsSlug: "nike.wd1.myworkdayjobs.com|nike|nke", careersUrl: "https://nike.wd1.myworkdayjobs.com/nke", remoteIndiaConfidence: "medium" },
   { name: "Salesforce", priority: 2, atsType: "greenhouse", atsSlug: "salesforce", careersUrl: "https://careers.salesforce.com/", remoteIndiaConfidence: "medium" },
   { name: "Nutanix", priority: 2, atsType: "greenhouse", atsSlug: "nutanix", careersUrl: "https://www.nutanix.com/company/careers", remoteIndiaConfidence: "medium" },
@@ -790,7 +794,9 @@ const COMPANY_REGISTRY_DECISIONS = {
   Ecolab: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   LSEG: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "Finastra Technology": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "Pitney Bowes": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "American Express": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  KLDiscovery: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Nike: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Notion: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   "Hevo Data": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
@@ -1447,6 +1453,207 @@ function normalizeWorkableJob(company, job) {
     description: safeText(job.description || "", 1800),
     posted: job.published_on ? job.published_on.slice(0, 10) : "",
   };
+}
+
+function cleanWorkableMarkdownCell(value = "") {
+  const text = safeText(value, 1000)
+    .replace(/\\\|/g, "|")
+    .replace(/<br\s*\/?>/gi, " ");
+  return text === "\u2014" ? "" : text;
+}
+
+function stripMarkdown(value = "", limit = 2400) {
+  return safeText(
+    String(value || "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/[*_`>#]/g, " ")
+      .replace(/^-+\s*/gm, "")
+      .replace(/\s+/g, " "),
+    limit,
+  );
+}
+
+function extractWorkableMarkdownLink(value = "") {
+  const match = String(value || "").match(/\[[^\]]+\]\((https?:\/\/apply\.workable\.com\/[^)]+)\)/i);
+  return match ? match[1] : "";
+}
+
+function extractWorkableJobId(value = "") {
+  const text = String(value || "");
+  try {
+    const url = new URL(text);
+    const match =
+      url.pathname.match(/\/jobs\/view\/([^/.?#]+)/i) ||
+      url.pathname.match(/\/j\/([^/.?#]+)/i);
+    return match ? match[1] : "";
+  } catch (_) {
+    const match = text.match(/\/(?:jobs\/view|j)\/([^/.?#\s]+)/i);
+    return match ? match[1] : "";
+  }
+}
+
+function parseWorkableMarkdownRows(markdown = "") {
+  const rows = [];
+
+  for (const line of String(markdown || "").split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("|") || !trimmed.includes("[View](")) continue;
+
+    const cells = trimmed
+      .replace(/^\|/, "")
+      .replace(/\|$/, "")
+      .split("|")
+      .map(cleanWorkableMarkdownCell);
+    if (cells.length < 7) continue;
+
+    const detailCell = cells.at(-1);
+    const detailUrl = extractWorkableMarkdownLink(detailCell);
+    if (!detailUrl) continue;
+
+    rows.push({
+      title: cleanWorkableMarkdownCell(cells.slice(0, -6).join("|")),
+      department: cells.at(-6),
+      location: cells.at(-5),
+      workType: cells.at(-4),
+      salary: cells.at(-3),
+      posted: cells.at(-2),
+      detailUrl,
+      shortcode: extractWorkableJobId(detailUrl),
+    });
+  }
+
+  return rows.filter((row) => row.title && row.detailUrl);
+}
+
+function normalizeWorkableMarkdownJob(company, row = {}) {
+  const shortcode = row.shortcode || extractWorkableJobId(row.detailUrl) || stableJobId(company, row);
+  const detailUrl = safeText(row.detailUrl, 600);
+  return {
+    id: `radar-workable-${company.atsSlug}-${shortcode}`,
+    title: safeText(row.title),
+    company: company.name,
+    location: safeText(row.location || "Remote"),
+    salary: safeText(row.salary),
+    url: safeText(row.applyUrl || detailUrl.replace(/\.md(?=$|[?#])/, "") || company.careersUrl),
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText(row.description || row.department || "", 2400),
+    posted: safeText(row.posted, 80).slice(0, 10),
+  };
+}
+
+function parseWorkableMarkdownDetail(company, markdown = "", detailUrl = "", fallback = {}) {
+  const title = String(markdown || "").match(/^#\s+(.+)$/m)?.[1] || fallback.title || "";
+  const meta = String(markdown || "").match(/^>\s+(.+)$/m)?.[1] || "";
+  const posted = String(markdown || "").match(/\bPosted\s+(\d{4}-\d{2}-\d{2})\b/i)?.[1] || fallback.posted || "";
+  const applyUrl = extractWorkableMarkdownLink(
+    String(markdown || "").match(/## Apply[\s\S]*?(\[[^\]]+\]\([^)]+\))/i)?.[1] || "",
+  );
+  const description =
+    String(markdown || "").match(/## Description\s+([\s\S]*?)(?:\n## |\n---|$)/i)?.[1] ||
+    fallback.description ||
+    "";
+  const metaParts = meta
+    .split(/\s+\u00b7\s+/)
+    .map((part) => safeText(part))
+    .filter(Boolean);
+  const location = fallback.location || metaParts[1] || "";
+
+  return normalizeWorkableMarkdownJob(company, {
+    ...fallback,
+    title,
+    location,
+    posted,
+    detailUrl,
+    applyUrl,
+    description: stripMarkdown(description, 2400),
+    shortcode: fallback.shortcode || extractWorkableJobId(detailUrl) || extractWorkableJobId(applyUrl),
+  });
+}
+
+function workableSearchTermsFor(company = {}) {
+  const configured = [
+    ...(Array.isArray(company.workableSearchTerms) ? company.workableSearchTerms : []),
+    ...(Array.isArray(company.exactRoleTitles) ? company.exactRoleTitles : []),
+    ...(Array.isArray(company.sourceRoleTitles) ? company.sourceRoleTitles : []),
+  ]
+    .map((term) => safeText(term, 120))
+    .filter(Boolean);
+
+  if (configured.length) return [...new Set(configured)];
+  if (!WORKABLE_MARKDOWN_FALLBACK) return [];
+
+  return [
+    "software engineer",
+    "backend engineer",
+    "frontend engineer",
+    "full stack engineer",
+    "sde",
+    "developer",
+  ];
+}
+
+function isWorkableMarkdownSearchCandidate(row = {}) {
+  const title = normalizeTerm(row.title || "");
+  const location = normalizeTerm(row.location || "");
+  return hasAny(title, ENGINEERING_TERMS) && hasAny(location, LOCATION_ALLOW_TERMS);
+}
+
+async function fetchWorkableMarkdownDetail(company, row) {
+  try {
+    const res = await fetchWithTimeout(row.detailUrl, {
+      headers: { Accept: "text/markdown,text/plain;q=0.9,*/*;q=0.8" },
+    });
+    if (!res.ok) return row.title ? normalizeWorkableMarkdownJob(company, row) : null;
+    return parseWorkableMarkdownDetail(company, await res.text(), row.detailUrl, row);
+  } catch (_) {
+    return row.title ? normalizeWorkableMarkdownJob(company, row) : null;
+  }
+}
+
+async function fetchWorkableMarkdownJobs(company) {
+  const slug = safeText(company.atsSlug, 120);
+  const terms = workableSearchTermsFor(company);
+  const exactIds = Array.isArray(company.workableJobIds)
+    ? company.workableJobIds.map((id) => safeText(id, 80)).filter(Boolean)
+    : [];
+  const rowsByUrl = new Map();
+
+  for (const term of terms) {
+    try {
+      const url = new URL(`https://apply.workable.com/${slug}/jobs.md`);
+      url.searchParams.set("query", term);
+      url.searchParams.set("location[0][country]", "India");
+      url.searchParams.set("workplace", "remote");
+      const res = await fetchWithTimeout(url.toString(), {
+        headers: { Accept: "text/markdown,text/plain;q=0.9,*/*;q=0.8" },
+      });
+      if (!res.ok) continue;
+      for (const row of parseWorkableMarkdownRows(await res.text())) {
+        if (isWorkableMarkdownSearchCandidate(row)) rowsByUrl.set(row.detailUrl, row);
+      }
+    } catch (_) {
+      continue;
+    }
+  }
+
+  for (const id of exactIds) {
+    const detailUrl = `https://apply.workable.com/${slug}/jobs/view/${id}.md`;
+    rowsByUrl.set(detailUrl, {
+      title: "",
+      location: "India (Remote)",
+      posted: "",
+      detailUrl,
+      shortcode: id,
+    });
+  }
+
+  const selectedRows = [...rowsByUrl.values()].slice(0, WORKABLE_MARKDOWN_DETAIL_LIMIT);
+  const jobs = await Promise.all(selectedRows.map((row) => fetchWorkableMarkdownDetail(company, row)));
+  return jobs.filter(Boolean);
 }
 
 function normalizeRecruiteeJob(company, job) {
@@ -2888,9 +3095,15 @@ async function fetchCompanyJobs(company) {
         department: [],
       }),
     });
-    if (!res.ok) return [];
-    const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
-    return (data.results || []).map((job) => normalizeWorkableJob(company, job));
+    const data = res.ok ? await readJson(res, `ProductCompanyRadar ${company.name}`) : null;
+    const accountJobs = (data?.results || []).map((job) => normalizeWorkableJob(company, job));
+    const markdownJobs = await fetchWorkableMarkdownJobs(company);
+    const byKey = new Map();
+    for (const job of [...accountJobs, ...markdownJobs]) {
+      const key = job.id || job.url || `${job.title}-${job.location}`;
+      if (key && !byKey.has(key)) byKey.set(key, job);
+    }
+    return [...byKey.values()];
   }
 
   if (company.atsType === "recruitee") {

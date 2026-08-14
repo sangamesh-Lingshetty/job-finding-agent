@@ -57,6 +57,12 @@ function readCsvEnv(name, fallback = []) {
   return items.length ? items : fallback;
 }
 
+function readBooleanEnv(name, defaultValue = false) {
+  const value = process.env[name];
+  if (value === undefined || value === "") return defaultValue;
+  return ["1", "true", "yes", "on"].includes(String(value).trim().toLowerCase());
+}
+
 async function fetchWithTimeout(url, options = {}) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), CONFIG.FETCH_TIMEOUT);
@@ -121,6 +127,7 @@ function buildIndiaFirstSourceDefinitions(users = []) {
   const hasAdzunaKeys = Boolean(CONFIG.ADZUNA_APP_ID && CONFIG.ADZUNA_APP_KEY);
   const indiaUser = hasIndiaUsers(users);
   const earlyCareerSoftwareUser = hasEarlyCareerSoftwareUser(users);
+  const includeDiscoverySources = readBooleanEnv("INDIA_FIRST_INCLUDE_DISCOVERY_SOURCES", false);
   const sourceHealthRadarLimit = readNumberEnv("SOURCE_HEALTH_RADAR_COMPANY_LIMIT", 30);
   const sourceHealthRadarOffset = readNumberEnv(
     "SOURCE_HEALTH_RADAR_COMPANY_OFFSET",
@@ -149,21 +156,25 @@ function buildIndiaFirstSourceDefinitions(users = []) {
     },
     {
       name: "RemotiveIndia",
-      enabled: true,
-      disabledReason: "",
+      enabled: includeDiscoverySources,
+      disabledReason: includeDiscoverySources ? "" : "discovery_only_opt_in",
       fetcher: () => fetchRemotiveIndia(indiaSearchQueries),
     },
     {
       name: "TheMuseIndia",
-      enabled: true,
-      disabledReason: "",
+      enabled: includeDiscoverySources,
+      disabledReason: includeDiscoverySources ? "" : "discovery_only_opt_in",
       healthTimeoutMs: 90000,
       fetcher: () => fetchTheMuseIndia(indiaSearchQueries),
     },
     {
       name: "AdzunaIndia",
-      enabled: hasAdzunaKeys,
-      disabledReason: hasAdzunaKeys ? "" : "missing_adzuna_api_keys",
+      enabled: includeDiscoverySources && hasAdzunaKeys,
+      disabledReason: !hasAdzunaKeys
+        ? "missing_adzuna_api_keys"
+        : includeDiscoverySources
+          ? ""
+          : "discovery_only_opt_in",
       fetcher: () => fetchAdzunaIndia(indiaSearchQueries),
     },
     {
@@ -185,6 +196,36 @@ function buildIndiaFirstSourceDefinitions(users = []) {
           ? ""
           : "requires_early_career_software_user",
       fetcher: () => fetchVerifiedJuniorResearchJobs(users),
+    },
+    {
+      name: "HimalayasVerifiedIndia",
+      enabled: indiaUser && earlyCareerSoftwareUser,
+      disabledReason: !indiaUser
+        ? "no_india_user"
+        : earlyCareerSoftwareUser
+          ? ""
+          : "requires_early_career_software_user",
+      fetcher: () => fetchHimalayasVerifiedIndia(indiaSearchQueries, users),
+    },
+    {
+      name: "JobicyVerifiedIndia",
+      enabled: indiaUser && earlyCareerSoftwareUser,
+      disabledReason: !indiaUser
+        ? "no_india_user"
+        : earlyCareerSoftwareUser
+          ? ""
+          : "requires_early_career_software_user",
+      fetcher: () => fetchJobicyVerifiedIndia(indiaSearchQueries, users),
+    },
+    {
+      name: "RemotiveVerifiedIndia",
+      enabled: indiaUser && earlyCareerSoftwareUser,
+      disabledReason: !indiaUser
+        ? "no_india_user"
+        : earlyCareerSoftwareUser
+          ? ""
+          : "requires_early_career_software_user",
+      fetcher: () => fetchRemotiveVerifiedIndia(indiaSearchQueries, users),
     },
     {
       name: "CutshortVerifiedIndia",
@@ -2294,6 +2335,7 @@ async function fetchIndiaFirstJobsWithHealth(users = [], options = {}) {
 }
 
 module.exports = {
+  buildIndiaFirstSourceDefinitions,
   fetchAllJobs,
   fetchAdzunaIndia,
   fetchAdzunaVerifiedIndia,

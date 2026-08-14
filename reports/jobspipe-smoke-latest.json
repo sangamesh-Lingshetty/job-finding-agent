@@ -1,0 +1,128 @@
+{
+  "generatedAt": "2026-08-14T18:32:42.228Z",
+  "startedAt": "2026-08-14T18:32:41.586Z",
+  "finishedAt": "2026-08-14T18:32:42.228Z",
+  "mode": "live",
+  "smoke": true,
+  "skipped": false,
+  "skipReason": "",
+  "error": "",
+  "endpoint": "https://api.jobspipe.dev/v1/jobs/search",
+  "noNoiseRules": [
+    "Report-only: no Telegram sends.",
+    "No raw JobsPipe jobs are written to job_cache.",
+    "No ProductCompanyRadar edits or auto-promotion.",
+    "JobsPipe rows must pass existing India, freshness, role, and experience gates before being treated as useful."
+  ],
+  "usage": {
+    "ledgerDate": "2026-08-14",
+    "dailyCreditLimit": 10,
+    "creditsUsed": 1,
+    "creditsUsedBefore": 2,
+    "creditsUsedAfter": 3,
+    "requestsRun": 1,
+    "potentialCreditsRequested": 1
+  },
+  "requests": [
+    {
+      "name": "smoke_remote_india_software",
+      "body": {
+        "occupation_code_or": [
+          "2512"
+        ],
+        "job_title_or": [
+          "software engineer",
+          "backend engineer",
+          "frontend engineer",
+          "full stack engineer",
+          "sde"
+        ],
+        "job_title_not": [
+          "senior",
+          "staff",
+          "principal",
+          "lead",
+          "manager",
+          "architect"
+        ],
+        "job_seniority_or": [
+          "entry",
+          "mid"
+        ],
+        "include_unlabeled_seniority": true,
+        "employment_type_or": [
+          "full-time",
+          "internship"
+        ],
+        "posted_at_max_age_days": 7,
+        "limit": 1,
+        "include_total_results": true,
+        "job_country_code_or": [
+          "IN"
+        ],
+        "work_arrangement_or": [
+          "remote"
+        ],
+        "remote": true,
+        "source_or": [
+          "lever"
+        ]
+      }
+    }
+  ],
+  "metadata": [
+    {
+      "name": "smoke_remote_india_software",
+      "status": 200,
+      "totalResults": 20,
+      "truncatedResults": 1,
+      "nextCursor": "eyJwIjoiMjAyNi0wOC0xMyAxNDozMzoyMCIsImkiOiJmNDgyNjY0NmI4ODIwYmQ0In0"
+    }
+  ],
+  "summary": {
+    "rawJobs": 1,
+    "uniqueJobs": 1,
+    "indiaValidJobs": 1,
+    "remoteJobs": 1,
+    "freshSevenDayJobs": 1,
+    "zeroToFourProfileFitJobs": 1,
+    "zeroToFourFitJobs": 0,
+    "trustedSupplyLeads": 0,
+    "seniorOnlyRejects": 0,
+    "nonIndiaRejects": 0,
+    "staleRejects": 0,
+    "untrustedSourceRejects": 1,
+    "officialSourceCandidates": 0,
+    "companyDomainsDiscovered": 0,
+    "backtraceCompanyDomains": 0,
+    "promoteCandidates": 0,
+    "rejectBuckets": {
+      "untrusted_jobs_pipe_source": 1
+    }
+  },
+  "accepted": [],
+  "officialSourceCandidates": [],
+  "promoteCandidates": [],
+  "rejected": [
+    {
+      "title": "Full Stack Engineer",
+      "company": "Pavago",
+      "location": "India",
+      "source": "jobspipe",
+      "tenant": "",
+      "companyDomain": "",
+      "countryCode": "IN",
+      "remote": true,
+      "seniority": "",
+      "workArrangement": "remote",
+      "posted": "2026-08-13T14:33:20.266000+00:00",
+      "url": "https://www.indeed.com/viewjob?jk=8a98fd7c1c5c3455",
+      "score": 91,
+      "locationStatus": "india_onsite_verified",
+      "freshnessBucket": "fresh",
+      "officialSourceCandidate": false,
+      "backtraceWorthyDomain": false,
+      "reason": "untrusted_jobs_pipe_source"
+    }
+  ]
+}

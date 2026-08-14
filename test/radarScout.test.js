@@ -105,9 +105,10 @@ test("radar scout prioritizes exact seed sources before broad watchlist slugs", 
 test("radar scout supports verification batch offsets", () => {
   const first = selectVerificationCandidates({ offset: 0, limit: 1 })[0];
   const second = selectVerificationCandidates({ offset: 1, limit: 1 })[0];
+  const identity = (candidate) => `${candidate.atsType}:${candidate.atsSlug}`;
 
-  assert.notEqual(first.name, second.name);
-  assert.equal(second.name, selectVerificationCandidates({ offset: 0, limit: 2 })[1].name);
+  assert.notEqual(identity(first), identity(second));
+  assert.equal(identity(second), identity(selectVerificationCandidates({ offset: 0, limit: 2 })[1]));
 });
 
 test("radar scout can continue into repo ATS discovery candidates", () => {
@@ -120,11 +121,10 @@ test("radar scout can continue into repo ATS discovery candidates", () => {
 });
 
 test("radar scout includes remote India product ATS seed candidates", () => {
-  const candidates = selectVerificationCandidates({ offset: 0, limit: 25 });
+  const candidates = selectVerificationCandidates({ offset: 0, limit: 80 });
 
-  assert.equal(candidates.some((candidate) => candidate.name === "Coinbase"), true);
   assert.equal(candidates.some((candidate) => candidate.name === "Sardine"), true);
-  assert.equal(candidates.some((candidate) => candidate.name === "Outmarket AI"), true);
+  assert.equal(candidates.some((candidate) => candidate.name === "Blueberry Digital Labs"), true);
 });
 
 test("radar scout can filter the verification queue by ATS family", () => {
@@ -137,4 +137,13 @@ test("radar scout can filter the verification queue by ATS family", () => {
     true,
   );
   assert.equal(candidates.some((candidate) => candidate.atsType === "workday"), false);
+});
+
+test("radar scout includes manual remote official ATS discovery leads", () => {
+  const candidates = selectVerificationCandidates({ offset: 0, limit: 20 });
+
+  assert.equal(
+    candidates.some((candidate) => candidate.scoutSource === "manual-remote-source-leads.json"),
+    true,
+  );
 });

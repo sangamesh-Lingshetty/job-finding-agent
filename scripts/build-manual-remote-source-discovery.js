@@ -32,6 +32,14 @@ const REMOTE_REJECT_PATTERNS = [
   /\beurope\s+only\b/i,
   /\bemea\s+only\b/i,
   /\buk\s+only\b/i,
+  /\buk\s+remote\b/i,
+  /\bremote\s+uk\b/i,
+  /\bunited\s+kingdom\s+remote\b/i,
+  /\bremote\s+united\s+kingdom\b/i,
+  /\busa?\s+remote\b/i,
+  /\bremote\s+usa?\b/i,
+  /\bcanada\s+remote\b/i,
+  /\bremote\s+canada\b/i,
   /\bmust\s+be\s+based\s+in\s+(us|usa|united states|canada|europe|emea|uk)\b/i,
 ];
 
@@ -57,6 +65,28 @@ const ROLE_PATTERNS = [
   /\bandroid\b/i,
   /\bios\b/i,
 ];
+
+const ROLE_REJECT_PATTERNS = [
+  /\bsenior\b/i,
+  /\bsr\.?\b/i,
+  /\bstaff\b/i,
+  /\bprincipal\b/i,
+  /\blead\b/i,
+  /\bmanager\b/i,
+  /\barchitect\b/i,
+  /\bsde\s*(iii|3)\b/i,
+  /\bsoftware\s+development\s+engineer\s*(iii|3)\b/i,
+  /\blmts\b/i,
+  /\bsmts\b/i,
+  /\bproduct\s+usage\s+analyst\b/i,
+];
+
+const WORKDAY_COMPANY_HINTS = {
+  carelonglobal_in: "Carelon Global Solutions",
+  clarioclinical: "Clario",
+  clarioclinical_careers: "Clario",
+  elevancehealth: "Carelon Global Solutions",
+};
 
 function readJson(filePath, fallback = []) {
   if (!fs.existsSync(filePath)) return fallback;
@@ -86,6 +116,19 @@ function normalizeKey(value = "") {
     .trim();
 }
 
+function toTitleCaseName(value = "") {
+  return safeText(value, 120)
+    .replace(/[_-]+/g, " ")
+    .replace(/\b(in|external|careers?|career)\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+}
+
+function isGenericCompanyName(value = "") {
+  return /^(myworkdayjobs\.com|workday|jobs|careers|apply)$/i.test(safeText(value));
+}
+
 function combinedText(lead = {}) {
   return [
     lead.company,
@@ -107,6 +150,48 @@ function parseUrl(value = "") {
   } catch {
     return null;
   }
+}
+
+function isWorkdayLocalePathPart(value = "") {
+  return /^[a-z]{2}-[a-z]{2}$/i.test(value);
+}
+
+function inferWorkdaySource(url) {
+  const host = url.hostname.toLowerCase();
+  const parts = url.pathname.split("/").filter(Boolean);
+
+  if (parts[0]?.toLowerCase() === "wday" && parts[1]?.toLowerCase() === "cxs") {
+    const tenant = parts[2] || "";
+    const site = parts[3] || "";
+    return tenant && site
+      ? {
+          atsSlug: `${host}|${tenant}|${site}`,
+          jobPath: `/${parts.slice(4).join("/")}`,
+          companyHint:
+            WORKDAY_COMPANY_HINTS[site.toLowerCase()] ||
+            WORKDAY_COMPANY_HINTS[tenant.toLowerCase()] ||
+            toTitleCaseName(site || tenant),
+        }
+      : null;
+  }
+
+  const tenant = host.split(".")[0] || "";
+  const jobIndex = parts.findIndex((part) => part.toLowerCase() === "job");
+  const site =
+    jobIndex > 0 && !isWorkdayLocalePathPart(parts[jobIndex - 1])
+      ? parts[jobIndex - 1]
+      : parts.find((part) => !isWorkdayLocalePathPart(part) && part.toLowerCase() !== "job") || "";
+
+  if (!tenant || !site) return null;
+
+  return {
+    atsSlug: `${host}|${tenant}|${site}`,
+    jobPath: jobIndex >= 0 ? `/${parts.slice(jobIndex).join("/")}` : "",
+    companyHint:
+      WORKDAY_COMPANY_HINTS[site.toLowerCase()] ||
+      WORKDAY_COMPANY_HINTS[tenant.toLowerCase()] ||
+      toTitleCaseName(site || tenant),
+  };
 }
 
 function detectOfficialSource(urlValue = "") {
@@ -151,11 +236,16 @@ function detectOfficialSource(urlValue = "") {
   }
 
   if (host.includes("myworkdayjobs.com")) {
+    const workdaySource = inferWorkdaySource(url);
     return {
       isOfficialCandidate: true,
       atsType: "workday",
-      atsSlug: host,
-      reason: "official_workday_job_url_needs_registry_slug_check",
+      atsSlug: workdaySource?.atsSlug || host,
+      roleId: workdaySource?.jobPath || "",
+      companyHint: workdaySource?.companyHint || "",
+      reason: workdaySource?.atsSlug
+        ? "official_workday_job_url"
+        : "official_workday_job_url_needs_registry_slug_check",
     };
   }
 
@@ -179,6 +269,22 @@ function detectOfficialSource(urlValue = "") {
     };
   }
 
+  if (host === "apply.workable.com" && parts[0]) {
+    const roleId =
+      parts[1] === "j" && parts[2]
+        ? parts[2].replace(/\.md$/i, "")
+        : parts[1] === "jobs" && parts[2] === "view" && parts[3]
+          ? parts[3].replace(/\.md$/i, "")
+          : "";
+    return {
+      isOfficialCandidate: true,
+      atsType: "workable",
+      atsSlug: parts[0],
+      roleId,
+      reason: "official_workable_job_url",
+    };
+  }
+
   if (host === "ats.rippling.com" && parts[0]) {
     return {
       isOfficialCandidate: true,
@@ -194,6 +300,15 @@ function detectOfficialSource(urlValue = "") {
       atsType: "keka",
       atsSlug: host,
       reason: "official_keka_candidate_needs_registry_slug_check",
+    };
+  }
+
+  if (/(^|\.)wellfound\.com$/i.test(host) || /(^|\.)cutshort\.io$/i.test(host)) {
+    return {
+      isOfficialCandidate: false,
+      atsType: "platform",
+      atsSlug: host,
+      reason: "platform_url_needs_official_company_careers_resolution",
     };
   }
 
@@ -250,6 +365,13 @@ function hasRoleEvidence(lead = {}) {
   return ROLE_PATTERNS.some((pattern) => pattern.test(combinedText(lead)));
 }
 
+function hasRejectedRoleEvidence(lead = {}) {
+  const text = [lead.title, lead.location, lead.url]
+    .map((value) => safeText(value, 1000))
+    .join(" ");
+  return ROLE_REJECT_PATTERNS.some((pattern) => pattern.test(text));
+}
+
 function buildLeadKey(lead = {}) {
   const official = detectOfficialSource(lead.url || "");
   return [
@@ -273,14 +395,19 @@ function classifyLead(rawLead = {}) {
     notes: safeText(rawLead.notes || rawLead.description, 1200),
   };
   const officialSource = detectOfficialSource(lead.url);
+  if (isGenericCompanyName(lead.company) && officialSource.companyHint) {
+    lead.company = officialSource.companyHint;
+  }
   const remoteEvidence = getRemoteEvidence(lead);
   const roleEvidence = hasRoleEvidence(lead);
+  const rejectedRoleEvidence = hasRejectedRoleEvidence(lead);
   const reasons = [];
 
   if (!lead.company) reasons.push("missing_company");
   if (!lead.url) reasons.push("missing_url");
   if (remoteEvidence.status === "missing") reasons.push(remoteEvidence.reason);
   if (remoteEvidence.status === "rejected_country_scoped_remote") reasons.push(remoteEvidence.reason);
+  if (rejectedRoleEvidence) reasons.push("senior_or_noisy_role_evidence");
   if (!roleEvidence) reasons.push("missing_engineering_role_evidence");
 
   let decision = "resolve_company_careers";
@@ -288,7 +415,7 @@ function classifyLead(rawLead = {}) {
     decision = "reject_incomplete";
   } else if (remoteEvidence.status === "missing" || remoteEvidence.status === "rejected_country_scoped_remote") {
     decision = "reject_remote_evidence";
-  } else if (!roleEvidence) {
+  } else if (rejectedRoleEvidence || !roleEvidence) {
     decision = "reject_role_evidence";
   } else if (officialSource.isOfficialCandidate) {
     decision = "official_ats_candidate";
@@ -303,6 +430,7 @@ function classifyLead(rawLead = {}) {
     officialSource,
     remoteEvidence,
     roleEvidence,
+    rejectedRoleEvidence,
     confidence: scoreConfidence({ decision, officialSource, remoteEvidence, roleEvidence }),
     reasons,
   };

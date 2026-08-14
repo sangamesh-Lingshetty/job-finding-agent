@@ -1,0 +1,1763 @@
+{
+  "generatedAt": "2026-08-14T20:17:11.421Z",
+  "inputPath": "data\\company-seeds\\naukri-product-company-list.txt",
+  "activeDeliveryChanged": false,
+  "rule": "Naukri company-list rows are discovery-only India product-company signals. Do not show Naukri jobs to users; backtrace official careers/ATS and scout before promotion.",
+  "summary": {
+    "parsedCompanies": 44,
+    "backtraceNow": 0,
+    "checkNext": 22,
+    "checkLater": 20,
+    "lowPriority": 2
+  },
+  "backtraceNow": [],
+  "checkNext": [
+    {
+      "company": "Advantage Club",
+      "rating": 4.1,
+      "reviews": 99,
+      "details": "StartupSoftware ProductFounded: 2016201-500 emp.B2BSaaS",
+      "founded": "2016",
+      "employees": "2016201-500",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "high_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Advantage Club\" careers software engineer India remote",
+        "\"Advantage Club\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Advantage Club\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Avataar",
+      "rating": 4.1,
+      "reviews": 63,
+      "details": "StartupSoftware ProductMinicornFounded: 201451-200 emp.B2BSaaS",
+      "founded": "2014",
+      "employees": "201451-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "Minicorn"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "high_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Avataar\" careers software engineer India remote",
+        "\"Avataar\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Avataar\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Gameskraft",
+      "rating": 4.2,
+      "reviews": 191,
+      "details": "StartupSoftware ProductFounded: 2017501-1000 emp.B2C",
+      "founded": "2017",
+      "employees": "2017501-1000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2C"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "high_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Gameskraft\" careers software engineer India remote",
+        "\"Gameskraft\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Gameskraft\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Gnani Innovations",
+      "rating": 4.2,
+      "reviews": 71,
+      "details": "StartupSoftware ProductMinicornFounded: 2016201-500 emp.B2BSaaS",
+      "founded": "2016",
+      "employees": "2016201-500",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "Minicorn"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "high_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Gnani Innovations\" careers software engineer India remote",
+        "\"Gnani Innovations\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Gnani Innovations\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "MoEngage",
+      "rating": 3.4,
+      "reviews": 144,
+      "details": "StartupSoftware ProductFounded: 2014501-1000 emp.B2B",
+      "founded": "2014",
+      "employees": "2014501-1000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"MoEngage\" careers software engineer India remote",
+        "\"MoEngage\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"MoEngage\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Onetrust",
+      "rating": 2.9,
+      "reviews": 145,
+      "details": "StartupSoftware ProductFounded: 20161001-5000 emp.B2B",
+      "founded": "2016",
+      "employees": "20161001-5000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Onetrust\" careers software engineer India remote",
+        "\"Onetrust\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Onetrust\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Pratiti Technologies",
+      "rating": 3.4,
+      "reviews": 137,
+      "details": "StartupSoftware ProductFounded: 2015201-500 emp.B2B",
+      "founded": "2015",
+      "employees": "2015201-500",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Pratiti Technologies\" careers software engineer India remote",
+        "\"Pratiti Technologies\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Pratiti Technologies\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Sivaltech",
+      "rating": 4.5,
+      "reviews": 4,
+      "details": "StartupSoftware ProductFounded: 201651-200 emp.B2B",
+      "founded": "2016",
+      "employees": "201651-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "high_employee_rating",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Sivaltech\" careers software engineer India remote",
+        "\"Sivaltech\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Sivaltech\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Celigo",
+      "rating": 3.6,
+      "reviews": 39,
+      "details": "StartupSoftware ProductFounded: 201151-200 emp.B2B",
+      "founded": "2011",
+      "employees": "201151-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Celigo\" careers software engineer India remote",
+        "\"Celigo\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Celigo\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Centilytics",
+      "rating": 1.9,
+      "reviews": 97,
+      "details": "StartupSoftware ProductFounded: 201651-200 emp.B2B",
+      "founded": "2016",
+      "employees": "201651-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "low_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Centilytics\" careers software engineer India remote",
+        "\"Centilytics\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Centilytics\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Finastra",
+      "rating": 3.6,
+      "reviews": 643,
+      "details": "StartupSoftware ProductFounded: 201710001-50000 emp.B2B",
+      "founded": "2017",
+      "employees": "201710001-50000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Finastra\" careers software engineer India remote",
+        "\"Finastra\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Finastra\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Keka Technologies",
+      "rating": 3.1,
+      "reviews": 291,
+      "details": "StartupSoftware ProductFounded: 2015501-1000 emp.B2BSaaS",
+      "founded": "2015",
+      "employees": "2015501-1000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Keka Technologies\" careers software engineer India remote",
+        "\"Keka Technologies\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Keka Technologies\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Lambdatest",
+      "rating": 3.9,
+      "reviews": 104,
+      "details": "StartupSoftware ProductMinicornFounded: 2017201-500 emp.B2BSaaS",
+      "founded": "2017",
+      "employees": "2017201-500",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "Minicorn"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Lambdatest\" careers software engineer India remote",
+        "\"Lambdatest\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Lambdatest\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Leena Ai",
+      "rating": 3.8,
+      "reviews": 172,
+      "details": "StartupSoftware ProductSoonicornFounded: 2018201-500 emp.B2BSaaS",
+      "founded": "2018",
+      "employees": "2018201-500",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "Soonicorn"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Leena Ai\" careers software engineer India remote",
+        "\"Leena Ai\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Leena Ai\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Pagarbook",
+      "rating": 3.5,
+      "reviews": 214,
+      "details": "StartupSoftware ProductMinicornFounded: 2019501-1000 emp.B2CSaaS",
+      "founded": "2019",
+      "employees": "2019501-1000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2C",
+        "SaaS",
+        "Minicorn"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Pagarbook\" careers software engineer India remote",
+        "\"Pagarbook\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Pagarbook\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Quick Ride",
+      "rating": 2.6,
+      "reviews": 64,
+      "details": "StartupSoftware ProductMinicornFounded: 201451-200 emp.B2B",
+      "founded": "2014",
+      "employees": "201451-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "Minicorn"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "low_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Quick Ride\" careers software engineer India remote",
+        "\"Quick Ride\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Quick Ride\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Rubrik",
+      "rating": 2.7,
+      "reviews": 87,
+      "details": "StartupSoftware ProductFounded: 20141001-5000 emp.B2CSaaS",
+      "founded": "2014",
+      "employees": "20141001-5000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2C",
+        "SaaS"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Rubrik\" careers software engineer India remote",
+        "\"Rubrik\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Rubrik\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Simply Vyapar Apps",
+      "rating": 3.6,
+      "reviews": 660,
+      "details": "StartupSoftware ProductMinicornFounded: 20171001-5000 emp.B2BSaaS",
+      "founded": "2017",
+      "employees": "20171001-5000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "Minicorn"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Simply Vyapar Apps\" careers software engineer India remote",
+        "\"Simply Vyapar Apps\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Simply Vyapar Apps\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Tata Nexarc",
+      "rating": 3,
+      "reviews": 283,
+      "details": "StartupSoftware ProductFounded: 2020201-500 emp.",
+      "founded": "2020",
+      "employees": "2020201-500",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Tata Nexarc\" careers software engineer India remote",
+        "\"Tata Nexarc\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Tata Nexarc\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Tekion",
+      "rating": 3.8,
+      "reviews": 514,
+      "details": "StartupSoftware ProductFounded: 20161001-5000 emp.B2BSaaS",
+      "founded": "2016",
+      "employees": "20161001-5000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Tekion\" careers software engineer India remote",
+        "\"Tekion\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Tekion\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Vunet Systems",
+      "rating": 2.8,
+      "reviews": 66,
+      "details": "StartupSoftware ProductFounded: 201711-50 emp.B2B",
+      "founded": "2017",
+      "employees": "201711-50",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Vunet Systems\" careers software engineer India remote",
+        "\"Vunet Systems\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Vunet Systems\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Xoxoday",
+      "rating": 3.8,
+      "reviews": 139,
+      "details": "StartupSoftware ProductFounded: 201251-200 emp.B2BSaaS",
+      "founded": "2012",
+      "employees": "201251-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Xoxoday\" careers software engineer India remote",
+        "\"Xoxoday\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Xoxoday\" careers backend frontend full stack India"
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "company": "Advantage Club",
+      "rating": 4.1,
+      "reviews": 99,
+      "details": "StartupSoftware ProductFounded: 2016201-500 emp.B2BSaaS",
+      "founded": "2016",
+      "employees": "2016201-500",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "high_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Advantage Club\" careers software engineer India remote",
+        "\"Advantage Club\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Advantage Club\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Avataar",
+      "rating": 4.1,
+      "reviews": 63,
+      "details": "StartupSoftware ProductMinicornFounded: 201451-200 emp.B2BSaaS",
+      "founded": "2014",
+      "employees": "201451-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "Minicorn"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "high_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Avataar\" careers software engineer India remote",
+        "\"Avataar\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Avataar\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Gameskraft",
+      "rating": 4.2,
+      "reviews": 191,
+      "details": "StartupSoftware ProductFounded: 2017501-1000 emp.B2C",
+      "founded": "2017",
+      "employees": "2017501-1000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2C"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "high_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Gameskraft\" careers software engineer India remote",
+        "\"Gameskraft\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Gameskraft\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Gnani Innovations",
+      "rating": 4.2,
+      "reviews": 71,
+      "details": "StartupSoftware ProductMinicornFounded: 2016201-500 emp.B2BSaaS",
+      "founded": "2016",
+      "employees": "2016201-500",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "Minicorn"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "high_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Gnani Innovations\" careers software engineer India remote",
+        "\"Gnani Innovations\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Gnani Innovations\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "MoEngage",
+      "rating": 3.4,
+      "reviews": 144,
+      "details": "StartupSoftware ProductFounded: 2014501-1000 emp.B2B",
+      "founded": "2014",
+      "employees": "2014501-1000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"MoEngage\" careers software engineer India remote",
+        "\"MoEngage\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"MoEngage\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Onetrust",
+      "rating": 2.9,
+      "reviews": 145,
+      "details": "StartupSoftware ProductFounded: 20161001-5000 emp.B2B",
+      "founded": "2016",
+      "employees": "20161001-5000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Onetrust\" careers software engineer India remote",
+        "\"Onetrust\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Onetrust\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Pratiti Technologies",
+      "rating": 3.4,
+      "reviews": 137,
+      "details": "StartupSoftware ProductFounded: 2015201-500 emp.B2B",
+      "founded": "2015",
+      "employees": "2015201-500",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Pratiti Technologies\" careers software engineer India remote",
+        "\"Pratiti Technologies\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Pratiti Technologies\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Sivaltech",
+      "rating": 4.5,
+      "reviews": 4,
+      "details": "StartupSoftware ProductFounded: 201651-200 emp.B2B",
+      "founded": "2016",
+      "employees": "201651-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 74,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "high_employee_rating",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Sivaltech\" careers software engineer India remote",
+        "\"Sivaltech\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Sivaltech\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Celigo",
+      "rating": 3.6,
+      "reviews": 39,
+      "details": "StartupSoftware ProductFounded: 201151-200 emp.B2B",
+      "founded": "2011",
+      "employees": "201151-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Celigo\" careers software engineer India remote",
+        "\"Celigo\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Celigo\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Centilytics",
+      "rating": 1.9,
+      "reviews": 97,
+      "details": "StartupSoftware ProductFounded: 201651-200 emp.B2B",
+      "founded": "2016",
+      "employees": "201651-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "low_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Centilytics\" careers software engineer India remote",
+        "\"Centilytics\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Centilytics\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Finastra",
+      "rating": 3.6,
+      "reviews": 643,
+      "details": "StartupSoftware ProductFounded: 201710001-50000 emp.B2B",
+      "founded": "2017",
+      "employees": "201710001-50000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Finastra\" careers software engineer India remote",
+        "\"Finastra\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Finastra\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Keka Technologies",
+      "rating": 3.1,
+      "reviews": 291,
+      "details": "StartupSoftware ProductFounded: 2015501-1000 emp.B2BSaaS",
+      "founded": "2015",
+      "employees": "2015501-1000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Keka Technologies\" careers software engineer India remote",
+        "\"Keka Technologies\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Keka Technologies\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Lambdatest",
+      "rating": 3.9,
+      "reviews": 104,
+      "details": "StartupSoftware ProductMinicornFounded: 2017201-500 emp.B2BSaaS",
+      "founded": "2017",
+      "employees": "2017201-500",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "Minicorn"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Lambdatest\" careers software engineer India remote",
+        "\"Lambdatest\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Lambdatest\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Leena Ai",
+      "rating": 3.8,
+      "reviews": 172,
+      "details": "StartupSoftware ProductSoonicornFounded: 2018201-500 emp.B2BSaaS",
+      "founded": "2018",
+      "employees": "2018201-500",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "Soonicorn"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Leena Ai\" careers software engineer India remote",
+        "\"Leena Ai\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Leena Ai\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Pagarbook",
+      "rating": 3.5,
+      "reviews": 214,
+      "details": "StartupSoftware ProductMinicornFounded: 2019501-1000 emp.B2CSaaS",
+      "founded": "2019",
+      "employees": "2019501-1000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2C",
+        "SaaS",
+        "Minicorn"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Pagarbook\" careers software engineer India remote",
+        "\"Pagarbook\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Pagarbook\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Quick Ride",
+      "rating": 2.6,
+      "reviews": 64,
+      "details": "StartupSoftware ProductMinicornFounded: 201451-200 emp.B2B",
+      "founded": "2014",
+      "employees": "201451-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "Minicorn"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "low_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Quick Ride\" careers software engineer India remote",
+        "\"Quick Ride\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Quick Ride\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Rubrik",
+      "rating": 2.7,
+      "reviews": 87,
+      "details": "StartupSoftware ProductFounded: 20141001-5000 emp.B2CSaaS",
+      "founded": "2014",
+      "employees": "20141001-5000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2C",
+        "SaaS"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Rubrik\" careers software engineer India remote",
+        "\"Rubrik\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Rubrik\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Simply Vyapar Apps",
+      "rating": 3.6,
+      "reviews": 660,
+      "details": "StartupSoftware ProductMinicornFounded: 20171001-5000 emp.B2BSaaS",
+      "founded": "2017",
+      "employees": "20171001-5000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "Minicorn"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Simply Vyapar Apps\" careers software engineer India remote",
+        "\"Simply Vyapar Apps\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Simply Vyapar Apps\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Tata Nexarc",
+      "rating": 3,
+      "reviews": 283,
+      "details": "StartupSoftware ProductFounded: 2020201-500 emp.",
+      "founded": "2020",
+      "employees": "2020201-500",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Tata Nexarc\" careers software engineer India remote",
+        "\"Tata Nexarc\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Tata Nexarc\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Tekion",
+      "rating": 3.8,
+      "reviews": 514,
+      "details": "StartupSoftware ProductFounded: 20161001-5000 emp.B2BSaaS",
+      "founded": "2016",
+      "employees": "20161001-5000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Tekion\" careers software engineer India remote",
+        "\"Tekion\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Tekion\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Vunet Systems",
+      "rating": 2.8,
+      "reviews": 66,
+      "details": "StartupSoftware ProductFounded: 201711-50 emp.B2B",
+      "founded": "2017",
+      "employees": "201711-50",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Vunet Systems\" careers software engineer India remote",
+        "\"Vunet Systems\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Vunet Systems\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Xoxoday",
+      "rating": 3.8,
+      "reviews": 139,
+      "details": "StartupSoftware ProductFounded: 201251-200 emp.B2BSaaS",
+      "founded": "2012",
+      "employees": "201251-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS"
+      ],
+      "score": 66,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_NEXT",
+      "searchQueries": [
+        "\"Xoxoday\" careers software engineer India remote",
+        "\"Xoxoday\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Xoxoday\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "5C Network",
+      "rating": 3.7,
+      "reviews": 71,
+      "details": "StartupSoftware ProductFounded: 201411-50 emp.B2BSaaS",
+      "founded": "2014",
+      "employees": "201411-50",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS"
+      ],
+      "score": 58,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"5C Network\" careers software engineer India remote",
+        "\"5C Network\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"5C Network\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Exathought",
+      "rating": 3.5,
+      "reviews": 14,
+      "details": "StartupSoftware ProductFounded: 201851-200 emp.",
+      "founded": "2018",
+      "employees": "201851-200",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 58,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Exathought\" careers software engineer India remote",
+        "\"Exathought\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Exathought\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "First Due",
+      "rating": 3.4,
+      "reviews": 8,
+      "details": "StartupSoftware ProductFounded: 2016201-500 emp.",
+      "founded": "2016",
+      "employees": "2016201-500",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 58,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"First Due\" careers software engineer India remote",
+        "\"First Due\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"First Due\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Fynd",
+      "rating": 2.8,
+      "reviews": 497,
+      "details": "StartupSoftware ProductE-commerceFounded: 20121-10 emp.B2BSaaS",
+      "founded": "2012",
+      "employees": "20121-10",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "E-commerce"
+      ],
+      "score": 58,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Fynd\" careers software engineer India remote",
+        "\"Fynd\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Fynd\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Itilite",
+      "rating": 2.5,
+      "reviews": 101,
+      "details": "StartupSoftware ProductMinicornFounded: 201751-200 emp.B2BSaaS",
+      "founded": "2017",
+      "employees": "201751-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "Minicorn"
+      ],
+      "score": 58,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "low_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Itilite\" careers software engineer India remote",
+        "\"Itilite\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Itilite\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Locus",
+      "rating": 2.6,
+      "reviews": 53,
+      "details": "StartupSoftware ProductSoonicornFounded: 201451-200 emp.B2BSaaS",
+      "founded": "2014",
+      "employees": "201451-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "Soonicorn"
+      ],
+      "score": 58,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "low_employee_rating",
+        "enough_review_volume",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Locus\" careers software engineer India remote",
+        "\"Locus\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Locus\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Lyric",
+      "rating": 2.9,
+      "reviews": 3,
+      "details": "StartupSoftware ProductFounded: 198951-200 emp.",
+      "founded": "1989",
+      "employees": "198951-200",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 58,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Lyric\" careers software engineer India remote",
+        "\"Lyric\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Lyric\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Mewurk Technologies",
+      "rating": 4,
+      "reviews": 15,
+      "details": "StartupSoftware Product",
+      "founded": "",
+      "employees": "",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 58,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "high_employee_rating"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Mewurk Technologies\" careers software engineer India remote",
+        "\"Mewurk Technologies\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Mewurk Technologies\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Observe.AI",
+      "rating": 1.5,
+      "reviews": 20,
+      "details": "StartupSoftware ProductFounded: 201751-200 emp.B2B",
+      "founded": "2017",
+      "employees": "201751-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B"
+      ],
+      "score": 58,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "low_employee_rating",
+        "startup_scale_suitable"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Observe.AI\" careers software engineer India remote",
+        "\"Observe.AI\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Observe.AI\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Simplify3x Software",
+      "rating": 3.9,
+      "reviews": 189,
+      "details": "StartupSoftware ProductFounded: 2016",
+      "founded": "2016",
+      "employees": "",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 58,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Simplify3x Software\" careers software engineer India remote",
+        "\"Simplify3x Software\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Simplify3x Software\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Workato",
+      "rating": 4.4,
+      "reviews": 10,
+      "details": "StartupSoftware ProductForeign UnicornFounded: 2013B2BPaaSSaaS",
+      "founded": "2013",
+      "employees": "",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "PaaS",
+        "Unicorn",
+        "Foreign Unicorn"
+      ],
+      "score": 58,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "high_employee_rating"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Workato\" careers software engineer India remote",
+        "\"Workato\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Workato\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Veerwal Getwork Services",
+      "rating": 3.1,
+      "reviews": 51,
+      "details": "StartupSoftware ProductFounded: 201851-200 emp.B2CB2B",
+      "founded": "2018",
+      "employees": "201851-200",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "B2C"
+      ],
+      "score": 54,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "startup_scale_suitable",
+        "lower_priority_service_or_non_core_signal"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Veerwal Getwork Services\" careers software engineer India remote",
+        "\"Veerwal Getwork Services\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Veerwal Getwork Services\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "BlueBinaries",
+      "rating": 2.6,
+      "reviews": 162,
+      "details": "StartupSoftware ProductFounded: 20175001-10000 emp.B2CB2B",
+      "founded": "2017",
+      "employees": "20175001-10000",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "B2C"
+      ],
+      "score": 50,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "low_employee_rating",
+        "enough_review_volume"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"BlueBinaries\" careers software engineer India remote",
+        "\"BlueBinaries\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"BlueBinaries\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Commure",
+      "rating": 2.5,
+      "reviews": 68,
+      "details": "StartupSoftware Product",
+      "founded": "",
+      "employees": "",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 50,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "low_employee_rating",
+        "enough_review_volume"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Commure\" careers software engineer India remote",
+        "\"Commure\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Commure\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Hasura",
+      "rating": 3.6,
+      "reviews": 5,
+      "details": "StartupSoftware ProductUnicornFounded: 201711-50 emp.B2BSaaS",
+      "founded": "2017",
+      "employees": "201711-50",
+      "tags": [
+        "Startup",
+        "Software Product",
+        "B2B",
+        "SaaS",
+        "Unicorn"
+      ],
+      "score": 50,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Hasura\" careers software engineer India remote",
+        "\"Hasura\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Hasura\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Insentapp",
+      "rating": 3.6,
+      "reviews": 2,
+      "details": "StartupSoftware Product",
+      "founded": "",
+      "employees": "",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 50,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Insentapp\" careers software engineer India remote",
+        "\"Insentapp\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Insentapp\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Paloaltosoft",
+      "rating": 3.6,
+      "reviews": 15,
+      "details": "StartupSoftware Product",
+      "founded": "",
+      "employees": "",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 50,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Paloaltosoft\" careers software engineer India remote",
+        "\"Paloaltosoft\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Paloaltosoft\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Conexxia It Services",
+      "rating": 5,
+      "reviews": 2,
+      "details": "StartupSoftware Product",
+      "founded": "",
+      "employees": "",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 46,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "high_employee_rating",
+        "lower_priority_service_or_non_core_signal"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Conexxia It Services\" careers software engineer India remote",
+        "\"Conexxia It Services\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Conexxia It Services\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Regami Solutions",
+      "rating": 3.6,
+      "reviews": 84,
+      "details": "StartupSoftware Product",
+      "founded": "",
+      "employees": "",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 46,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "enough_review_volume",
+        "lower_priority_service_or_non_core_signal"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Regami Solutions\" careers software engineer India remote",
+        "\"Regami Solutions\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Regami Solutions\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Storable",
+      "rating": 2.5,
+      "reviews": 17,
+      "details": "StartupSoftware Product",
+      "founded": "",
+      "employees": "",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 42,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "low_employee_rating"
+      ],
+      "status": "CHECK_LATER",
+      "searchQueries": [
+        "\"Storable\" careers software engineer India remote",
+        "\"Storable\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Storable\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Techverito Software Solutions",
+      "rating": 3.7,
+      "reviews": 13,
+      "details": "StartupSoftware ProductFounded: 2016",
+      "founded": "2016",
+      "employees": "",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 38,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "lower_priority_service_or_non_core_signal"
+      ],
+      "status": "LOW_PRIORITY",
+      "searchQueries": [
+        "\"Techverito Software Solutions\" careers software engineer India remote",
+        "\"Techverito Software Solutions\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Techverito Software Solutions\" careers backend frontend full stack India"
+      ]
+    },
+    {
+      "company": "Yooli Australia",
+      "rating": 2,
+      "reviews": 1,
+      "details": "StartupSoftware Product",
+      "founded": "",
+      "employees": "",
+      "tags": [
+        "Startup",
+        "Software Product"
+      ],
+      "score": 30,
+      "signals": [
+        "naukri_india_product_company",
+        "software_product",
+        "low_employee_rating",
+        "lower_priority_service_or_non_core_signal"
+      ],
+      "status": "LOW_PRIORITY",
+      "searchQueries": [
+        "\"Yooli Australia\" careers software engineer India remote",
+        "\"Yooli Australia\" jobs software engineer India greenhouse OR lever OR ashby OR workday",
+        "\"Yooli Australia\" careers backend frontend full stack India"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-08-14T19:01:00.287Z",
+  "inputPath": "data\\company-seeds\\tavily-verified-platform-leads.json",
+  "outputPath": "data\\company-seeds\\tavily-platform-role-leads.json",
+  "userVisible": false,
+  "summary": {
+    "rawLeads": 9,
+    "accepted": 8,
+    "rejected": 1,
+    "missingPostedDate": 5,
+    "remoteIndiaLeads": 8
+  },
+  "accepted": [
+    {
+      "id": "wellfoundplatformdiscovery-vested-finance-software-engineer-2026-07-15",
+      "title": "Software Engineer",
+      "company": "Vested Finance",
+      "location": "Remote India",
+      "salary": "",
+      "url": "https://wellfound.com/jobs/4417465-software-engineer",
+      "source": "WellfoundPlatformDiscovery",
+      "posted": "2026-07-15",
+      "description": "WellfoundPlatformDiscovery candidate from saved Tavily report. Discovery-only role candidate. Do not show to users unless it separately enters a verified source lane. Use this to backtrace official company careers/ATS proof before ProductCompanyRadar promotion. Experience evidence: 2 years of experience. Original title: Software Engineer at Vested Finance • India • Berkeley • Ahmedabad • Remote (Work from Home) | Wellfound. Evidence: Avatar for Vested Finance Vested Finance Actively Hiring US stock investing for global investors Growth Stage Expanding market presence B2C Growth Stage Expanding market presence # Software Engineer ₹20L – ₹24L |Remote ( India ) |2 years of exp |Full Time Posted: 1 month ago• Recruiter recently active Hires remotely in India Remote Work Policy Remote only Company Location India • Berkeley • Ahmedabad • Mumbai • Bangalore Urban Visa Sponsorship Not Available [...] The Role We are looking for a high-ownership Software Engineer with 2 to 4 years of experience to join our core engineering team. In this role, you will help build, scale, and maintain the backbone of our cross-border wealth management platform. You will have the unique opportunity to work on complex financial systems, expand our product ecosystem, and contribute to a platform that handles millions of dollars in cross-border transactions. What You’ll Do [...] What We’re Looking For Required Skills & Experience: Experience: 2–4."
+    },
+    {
+      "id": "wellfoundplatformdiscovery-yuktee-ai-software-engineer-2026-08-13",
+      "title": "Software Engineer",
+      "company": "yuktee.ai",
+      "location": "Remote India",
+      "salary": "",
+      "url": "https://wellfound.com/jobs/4571306-software-engineer",
+      "source": "WellfoundPlatformDiscovery",
+      "posted": "2026-08-13",
+      "description": "WellfoundPlatformDiscovery candidate from saved Tavily report. Discovery-only role candidate. Do not show to users unless it separately enters a verified source lane. Use this to backtrace official company careers/ATS proof before ProductCompanyRadar promotion. Experience evidence: 1 years of experience. Original title: Software Engineer at yuktee.ai • Bengaluru • Remote (Work from Home) | Wellfound. Evidence: Avatar for yuktee.ai yuktee.ai Actively Hiring Conversation Revenue System # Software Engineer ₹2L – ₹3L |Remote ( India ) |1 year of exp |Full Time Posted: 1 day ago• Recruiter recently active Hires remotely in India Remote Work Policy Remote only Company Location Bengaluru Visa Sponsorship Not Available Preferred Timezones Maldives Time RelocationNot Allowed Skills Go (Golang) ## About the job What You'll Work On."
+    },
+    {
+      "id": "wellfoundplatformdiscovery-sardine-software-backend-engineer-date-unknown",
+      "title": "Software Backend Engineer",
+      "company": "Sardine",
+      "location": "Remote India",
+      "salary": "",
+      "url": "https://wellfound.com/jobs/4201792-software-backend-engineer",
+      "source": "WellfoundPlatformDiscovery",
+      "posted": "",
+      "description": "WellfoundPlatformDiscovery candidate from saved Tavily report. Discovery-only role candidate. Do not show to users unless it separately enters a verified source lane. Use this to backtrace official company careers/ATS proof before ProductCompanyRadar promotion. Original title: Software Backend Engineer at Sardine • India • Remote (Work from Home) | Wellfound. Evidence: As a backend-focused Software Engineer, you will play a pivotal role in designing, constructing, and maintaining APIs, services, and systems across our engineering team. This multifaceted position involves developing new features on a large scale, refining internal tooling and processes, contributing to product and technical roadmaps, and assuming diverse responsibilities within the organization. The ideal candidate for the backend role will have a proven track record in building highly [...] Our culture: Location: Remote - India; To be considered for this position, you must reside in one of the following cities: From Home / Beach / Mountain / Cafe / Anywhere! We are a remote-first company with a globally distributed team. You can find your productive zone and work from there. About the Role: [...] What you'll be doing: What you’ll need: Technologies we use: Benefits we offer: Join a fast-growing company with world-class professionals from around the world. If you are seeking a meaning."
+    },
+    {
+      "id": "wellfoundplatformdiscovery-stepsecurity-software-engineer-2026-08-10",
+      "title": "Software Engineer",
+      "company": "StepSecurity",
+      "location": "Remote India",
+      "salary": "",
+      "url": "https://wellfound.com/jobs/4566107-software-engineer",
+      "source": "WellfoundPlatformDiscovery",
+      "posted": "2026-08-10",
+      "description": "WellfoundPlatformDiscovery candidate from saved Tavily report. Discovery-only role candidate. Do not show to users unless it separately enters a verified source lane. Use this to backtrace official company careers/ATS proof before ProductCompanyRadar promotion. Experience evidence: 2 years of experience. Original title: Software Engineer at StepSecurity • Hyderabad • Remote (Work from Home) | Wellfound. Evidence: Avatar for StepSecurity StepSecurity Actively Hiring We are on a mission to build the best software supply chain security platform Early Stage Startup in initial stages Growing fast Showed strong hiring growth in the past month B2B Early Stage Startup in initial stages Growing fast Showed strong hiring growth in the past month # Software Engineer Remote ( India ) |2 years of exp |Full Time Posted: 4 days ago• Recruiter recently active Hires remotely in India [...] India Remote Work Policy Remote only Company Location India • United States Visa Sponsorship Not Available Preferred Timezones Maldives Time, Astana Time RelocationAllowed Skills Go (Golang) AWS ## About the job About StepSecurity."
+    },
+    {
+      "id": "cutshortplatformdiscovery-unmatched-remote-backend-engineer-full-stack-able-for-a-us-startup-date-unknown",
+      "title": "Remote Backend engineer (full stack able) for a US startup",
+      "company": "unmatched",
+      "location": "Remote India",
+      "salary": "",
+      "url": "https://cutshort.io/job/Remote-Backend-engineer-full-stack-able-for-a-US-startup-Chennai-remote-Bengaluru-Bangalore-Hyderabad-unmatched-Em7PL7eX",
+      "source": "CutshortPlatformDiscovery",
+      "posted": "",
+      "description": "CutshortPlatformDiscovery candidate from saved Tavily report. Discovery-only role candidate. Do not show to users unless it separately enters a verified source lane. Use this to backtrace official company careers/ATS proof before ProductCompanyRadar promotion. Original title: unmatched is hiring Remote Backend engineer (full stack able) for a US startup job (Remote only) | Cutshort. Evidence: We are looking to hire a Full-time, Remote (India) Backend engineer with a flair for writing full stack code to help create a SAAS product from the ground up in a niche industry. This will be the v2.0 of an existing legacy platform with paying customers. This position is within the first few hires in the founding team of the revamped company. We are on a mission to build a truly world class product and deliver at high speeds with high quality.."
+    },
+    {
+      "id": "cutshortplatformdiscovery-shiryam-backend-developer-python-intern-date-unknown",
+      "title": "Backend Developer (Python Intern)",
+      "company": "shiryam",
+      "location": "Remote India",
+      "salary": "",
+      "url": "https://cutshort.io/job/Backend-Developer-Python-Intern-shiryam-eAI8hIQx",
+      "source": "CutshortPlatformDiscovery",
+      "posted": "",
+      "description": "CutshortPlatformDiscovery candidate from saved Tavily report. Discovery-only role candidate. Do not show to users unless it separately enters a verified source lane. Use this to backtrace official company careers/ATS proof before ProductCompanyRadar promotion. Original title: shiryam is hiring Backend Developer (Python Intern) job (Remote only) | Cutshort. Evidence: Artificial Learning Systems India Pvt. Ltd. is looking for an exceptional Python Developer who will have a good background in, and understanding of, software systems, and one who has the ability to work closely with the rest of the Engineering team from the early stages of design all the way through identifying and resolving production issues. Candidate Profile: The ideal candidate will be passionate about this role which involves deep knowledge of both the application and the product, and [...] +2 more We are an IIT Bombay incubated, early stage healthcare start up developing a mobile based Ai technology to help reduce health risks for women during their pregnancy. Our Founders are Harvard and Columbia University alums with extensive experience in digital health in the US and India. Role: Back end developer ( Python + Flask/Django, Location Mumbai, Marol): Must have: [...] Our vision at Mentor To Go is to provide career mentorship to young people anywhere, anytime across the length an."
+    },
+    {
+      "id": "wellfoundplatformdiscovery-tasklabs-full-stack-sde-intern-founding-team-date-unknown",
+      "title": "Full Stack SDE Intern- Founding Team",
+      "company": "TaskLabs",
+      "location": "Remote India",
+      "salary": "",
+      "url": "https://wellfound.com/jobs/2707627-full-stack-sde-intern-founding-team",
+      "source": "WellfoundPlatformDiscovery",
+      "posted": "",
+      "description": "WellfoundPlatformDiscovery candidate from saved Tavily report. Discovery-only role candidate. Do not show to users unless it separately enters a verified source lane. Use this to backtrace official company careers/ATS proof before ProductCompanyRadar promotion. Original title: Full Stack SDE Intern- Founding Team at TaskLabs • India • Remote (Work from Home) | Wellfound. Evidence: Avatar for TaskLabs # Full Stack SDE Intern- Founding Team Remote only Not Available ## About the job We are seeking a highly motivated individual to join our early-stage startup team. As a founding member of our team, you will have the exciting opportunity to work from the ground up and gain valuable experience throughout the process. You will play a crucial role in our growth and development, with ample opportunities for personal and professional growth within the company. [...] Please fill out this form: Responsibilities Collaborate with cross-functional teams to understand project requirements and objectives Write clean, efficient, and well-documented code Designing, developing, and testing backend logic (TS/Javascript) Build reusable code and libraries for future use Accurately translate user and business needs into functional code Rest API integration Build APIs using Lambda, API Gateway and related services [...] We are looking for hobbyists. Please add a link to your portfolio."
+    },
+    {
+      "id": "ycplatformdiscovery-y-combinator-startups-remote-software-engineer-jobs-date-unknown",
+      "title": "Remote Software Engineer jobs",
+      "company": "Y Combinator startups",
+      "location": "Remote India",
+      "salary": "",
+      "url": "https://www.ycombinator.com/jobs/role/software-engineer/remote",
+      "source": "YCPlatformDiscovery",
+      "posted": "",
+      "description": "YCPlatformDiscovery candidate from saved Tavily report. Discovery-only role candidate. Do not show to users unless it separately enters a verified source lane. Use this to backtrace official company careers/ATS proof before ProductCompanyRadar promotion. Original title: Remote Software Engineer jobs at Y Combinator startups. Evidence: ₹3M - ₹8M INR • India / Remote (India) Apply Ohm (W23)Ohm helps engineering teams accelerate hardware development & testing. Ohm (W23)•Ohm helps engineering teams accelerate hardware development & testing.(about 18 hours ago)Forward Deployed Engineer, Test & Validation Full-time • Engineering • Full stack • San Francisco, CA / Remote (US) Apply BlueCargo (S18)The automated solution for complex freight transactions. [...] Minerva (P25)AI native accounting firm Minerva (P25)•AI native accounting firm(11 days ago)Full-Stack Engineer - Forward-Deployed (Remote) • Full stack • $2K - $4K / monthly • WarpBuild (S21)Accelerate software development with WarpBuild's 10x faster CI infra. WarpBuild (S21)•Accelerate software development with WarpBuild's 10x faster CI infra.(9 days ago)Senior/Staff Fullstack Engineer Full-time • Engineering • Full stack • ₹3M - ₹8M INR [...] Noora Health (W14)•Training patients and their families with health skills(3 days ago)Chief Technology Officer Full-time • Eng."
+    }
+  ],
+  "rejected": [
+    {
+      "title": "Senior Software Engineer- (Remote) at WealthKernel • India • Remote (Work from Home) | Wellfound",
+      "url": "https://wellfound.com/jobs/2855567-senior-software-engineer-remote",
+      "reason": "senior_lane_not_for_0_4"
+    }
+  ]
+}

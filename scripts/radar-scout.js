@@ -9,6 +9,7 @@ const {
   isApprovedRegistryCompany,
   isRadarCandidate,
 } = require("../frontend/lib/sources/productCompanyRadar");
+const { classifyLead } = require("./build-manual-remote-source-discovery");
 const {
   buildUserDecisionQueue,
   classifyExperienceLevel,
@@ -49,6 +50,7 @@ const APPROVED_LIMIT = Number(process.env.RADAR_SCOUT_APPROVED_LIMIT || 80);
 const CONCURRENCY = Number(process.env.RADAR_SCOUT_CONCURRENCY || 4);
 const COMPANY_TIMEOUT_MS = Number(process.env.RADAR_SCOUT_COMPANY_TIMEOUT_MS || 30000);
 const INCLUDE_REPO_ATS_CANDIDATES = process.env.RADAR_SCOUT_INCLUDE_REPO_ATS !== "0";
+const INCLUDE_MANUAL_REMOTE_LEADS = process.env.RADAR_SCOUT_INCLUDE_MANUAL_REMOTE !== "0";
 const TARGETS = new Set(
   String(process.env.RADAR_SCOUT_TARGETS || "")
     .split(",")
@@ -127,6 +129,7 @@ const EXACT_SEED_FILES = [
   "verified-web-direct-ats-candidates.json",
   "yc-startup-radar-candidates.json",
 ];
+const MANUAL_REMOTE_SOURCE_LEADS_FILE = "manual-remote-source-leads.json";
 
 function uniqueBy(items, keyFor) {
   const seen = new Set();
@@ -202,6 +205,52 @@ function loadExactSeedCompanies() {
   return companies;
 }
 
+function loadManualRemoteSourceCompanies() {
+  const fullPath = path.join(process.cwd(), "data", "company-seeds", MANUAL_REMOTE_SOURCE_LEADS_FILE);
+  const rows = readJson(fullPath);
+  if (!Array.isArray(rows)) return [];
+
+  return rows
+    .filter((row) => row && !row.disabled)
+    .map(classifyLead)
+    .filter((lead) => lead.decision === "official_ats_candidate")
+    .filter((lead) => lead.officialSource?.isOfficialCandidate)
+    .map((lead) =>
+      asCandidateCompany(
+        {
+          name: lead.company,
+          atsType: lead.officialSource.atsType,
+          atsSlug: lead.officialSource.atsSlug,
+          careersUrl: lead.url || "",
+          workableJobIds:
+            lead.officialSource.atsType === "workable" && lead.officialSource.roleId
+              ? [lead.officialSource.roleId]
+              : [],
+          workableSearchTerms:
+            lead.officialSource.atsType === "workable" && lead.title ? [lead.title] : [],
+          priority: 1,
+          remoteIndiaConfidence:
+            lead.remoteEvidence?.status === "remote_india" ? "verified" : "possible",
+          registryStatus: "candidate",
+          indiaHiring: lead.remoteEvidence?.status === "remote_india" ? "verified" : "unverified",
+          remotePolicy:
+            lead.remoteEvidence?.status === "remote_india"
+              ? "remote_india_verified"
+              : "india_only_until_verified",
+          discoveryEvidence: [
+            lead.title,
+            lead.location,
+            lead.remoteEvidence?.reason,
+            "Manual/API discovery lead. Scout-only until official fetch plus gates pass.",
+          ]
+            .filter(Boolean)
+            .join(" | "),
+        },
+        MANUAL_REMOTE_SOURCE_LEADS_FILE,
+      ),
+    );
+}
+
 function companyMatchesTargets(company) {
   if (TARGETS.size === 0) return true;
   const keys = [
@@ -239,6 +288,9 @@ function atsRank(atsType = "") {
 }
 
 function scoutSourceRank(company) {
+  if (company.scoutSource === MANUAL_REMOTE_SOURCE_LEADS_FILE) {
+    return -1;
+  }
   if (
     company.scoutSource === "startup-priority-ats-candidates.json" ||
     company.scoutSource === "yc-startup-radar-candidates.json"
@@ -310,9 +362,17 @@ function selectVerificationCandidates(options = {}) {
           asCandidateCompany(company, company.seedSource || "repo-company-registry"),
         )
     : [];
+  const manualRemoteCandidates = INCLUDE_MANUAL_REMOTE_LEADS
+    ? loadManualRemoteSourceCompanies().filter(hasSupportedAts)
+    : [];
 
   const candidates = uniqueBy(
-    [...configuredWatch, ...loadExactSeedCompanies(), ...repoAtsCandidates].sort(
+    [
+      ...manualRemoteCandidates,
+      ...configuredWatch,
+      ...loadExactSeedCompanies(),
+      ...repoAtsCandidates,
+    ].sort(
       compareVerificationCandidates,
     ),
     (company) => companyKey(company) || slugify(company.name),
@@ -663,6 +723,7 @@ async function main() {
       verifyLimit: VERIFY_LIMIT,
       verifyOffset: VERIFY_OFFSET,
       includeRepoAtsCandidates: INCLUDE_REPO_ATS_CANDIDATES,
+      includeManualRemoteLeads: INCLUDE_MANUAL_REMOTE_LEADS,
       approvedLimit: APPROVED_LIMIT,
       concurrency: CONCURRENCY,
       companyTimeoutMs: COMPANY_TIMEOUT_MS,

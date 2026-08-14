@@ -1,4 +1,4 @@
-# Mixed Source Gate Report - 2026-08-02
+# Mixed Source Gate Report - 2026-08-14
 
 Report-only. This does not write to preview, Telegram, job_cache, or ProductCompanyRadar.
 
@@ -20,11 +20,11 @@ Report-only. This does not write to preview, Telegram, job_cache, or ProductComp
 
 ## Totals
 
-- Network run: no
-- Raw jobs scanned: 0
-- India passed: 0
-- 0-4 profile passed: 0
-- Verified source candidates: 0
+- Network run: yes
+- Raw jobs scanned: 447
+- India passed: 396
+- 0-4 profile passed: 53
+- Verified source candidates: 31
 - Visible direct ATS if queued alone: 0
 - Visible verified source if queued alone: 0
 
@@ -34,21 +34,21 @@ Report-only. This does not write to preview, Telegram, job_cache, or ProductComp
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | ProductCompanyRadar | live_direct_ats | keep_primary_direct_ats | 0 | 0 | 0 | 0 | 0 | 0 |
 | WellfoundVerifiedResearch | live_verified_source | live_verified_source_no_visible_rows_in_this_run | 0 | 0 | 0 | 0 | 0 | 0 |
-| AdzunaVerifiedIndia | live_verified_source | live_verified_source_no_visible_rows_in_this_run | 0 | 0 | 0 | 0 | 0 | 0 |
+| AdzunaVerifiedIndia | live_verified_source | live_verified_source_no_visible_rows_in_this_run | 1 | 1 | 1 | 0 | 0 | 0 |
 | CutshortVerifiedIndia | live_verified_source | live_verified_source_no_visible_rows_in_this_run | 0 | 0 | 0 | 0 | 0 | 0 |
 | JobicyVerifiedIndia | live_verified_source | live_verified_source_no_visible_rows_in_this_run | 0 | 0 | 0 | 0 | 0 | 0 |
 | RemotiveVerifiedIndia | live_verified_source | live_verified_source_no_visible_rows_in_this_run | 0 | 0 | 0 | 0 | 0 | 0 |
 | HimalayasVerifiedIndia | live_verified_source | live_verified_source_no_visible_rows_in_this_run | 0 | 0 | 0 | 0 | 0 | 0 |
 | RemotiveIndia | discovery_only | keep_discovery_only | 0 | 0 | 0 | 0 | 0 | 0 |
 | TheMuseIndia | discovery_only | keep_discovery_only | 0 | 0 | 0 | 0 | 0 | 0 |
-| AdzunaIndia | discovery_only | keep_discovery_only | 0 | 0 | 0 | 0 | 0 | 0 |
+| AdzunaIndia | discovery_only | candidate_for_verified_source_promotion | 133 | 132 | 39 | 29 | 0 | 0 |
 | HimalayasIndia | discovery_only | keep_discovery_only | 0 | 0 | 0 | 0 | 0 | 0 |
 | Jobicy | discovery_only | keep_discovery_only | 0 | 0 | 0 | 0 | 0 | 0 |
 | Remotive | discovery_only | keep_discovery_only | 0 | 0 | 0 | 0 | 0 | 0 |
 | Himalayas | discovery_only | keep_discovery_only | 0 | 0 | 0 | 0 | 0 | 0 |
 | RemoteOK | discovery_only | keep_discovery_only | 0 | 0 | 0 | 0 | 0 | 0 |
 | Arbeitnow | discovery_only | keep_discovery_only | 0 | 0 | 0 | 0 | 0 | 0 |
-| FindWork | discovery_only | keep_discovery_only | 0 | 0 | 0 | 0 | 0 | 0 |
+| FindWork | discovery_only | keep_discovery_measure_again | 313 | 263 | 13 | 2 | 0 | 0 |
 | WeWorkRemotely | discovery_only | keep_discovery_only | 0 | 0 | 0 | 0 | 0 | 0 |
 | JobsCollider | discovery_only | keep_discovery_only | 0 | 0 | 0 | 0 | 0 | 0 |
 | TheMuse | discovery_only | keep_discovery_only | 0 | 0 | 0 | 0 | 0 | 0 |

@@ -6,9 +6,12 @@ const {
   buildDiscoveryReport,
   classifySearchResult,
   collectTavilyResults,
+  rotateQueries,
   rowsFromExistingReport,
   selectQueries,
 } = require("../scripts/build-tavily-fresh-remote-discovery");
+const { classifyLead } = require("../scripts/build-manual-remote-source-discovery");
+const { toManualLead } = require("../scripts/handoff-tavily-discovery-leads");
 
 test("web discovery daily query limit is respected", () => {
   const queries = ["one", "two", "three", "four"];
@@ -22,6 +25,18 @@ test("default Tavily queries stay official-source-first and avoid senior/platfor
   assert.equal(/senior|staff|principal/.test(text), false);
   assert.equal(/wellfound|cutshort|hirist|instahyre/.test(text), false);
   assert.equal(DEFAULT_QUERIES.every((query) => query.startsWith("site:")), true);
+  assert.equal(DEFAULT_QUERIES.length >= 30, true);
+  assert.equal(DEFAULT_QUERIES.some((query) => query.includes("jobs.ashbyhq.com") && query.includes('"Founding Engineer"')), true);
+  assert.equal(DEFAULT_QUERIES.some((query) => query.includes("jobs.ashbyhq.com") && query.includes('"AI Engineer"')), true);
+  assert.equal(DEFAULT_QUERIES.some((query) => query.includes("jobs.lever.co") && query.includes('"Backend Engineer"')), true);
+  assert.equal(DEFAULT_QUERIES.some((query) => query.includes("jobs.workable.com/view") && query.includes('"Remote India"')), true);
+});
+
+test("open web radar can rotate default query batches without losing coverage", () => {
+  const queries = ["q1", "q2", "q3", "q4", "q5"];
+
+  assert.deepEqual(rotateQueries(queries, 2), ["q3", "q4", "q5", "q1", "q2"]);
+  assert.deepEqual(selectQueries(queries, 2, { rotate: true, offset: 3 }), ["q4", "q5"]);
 });
 
 test("official ATS URLs are classified as promote candidates only with role and remote evidence", () => {
@@ -178,6 +193,39 @@ test("discovery report keeps raw search results report-only", () => {
   assert.equal(report.promoteCandidates[0].classification.type, "official_ats");
   assert.equal(report.skipped, false);
   assert.equal(report.summary.errors, 0);
+});
+
+test("Tavily handoff does not store role titles as Rippling company names", () => {
+  const row = {
+    query: 'site:ats.rippling.com "Remote India" "Software Engineer"',
+    title: "Junior Software Engineer - Backend and Optimisation",
+    url: "https://ats.rippling.com/benchmark-construction-technology/jobs/3bdf1ad9-5dfb-4156-8873-2682ea823138",
+    content:
+      "Engineering Remote (India). About Benchmark Construction Technology [...] Junior Software Engineer - Backend and Optimisation.",
+    classification: {
+      type: "official_ats",
+      atsType: "rippling",
+      atsSlug: "benchmark-construction-technology",
+    },
+  };
+
+  const lead = toManualLead(row);
+
+  assert.equal(lead.company, "Benchmark Construction Technology");
+});
+
+test("manual remote resolver repairs existing role-as-company Rippling leads", () => {
+  const lead = classifyLead({
+    company: "Junior Software Engineer",
+    title: "Junior Software Engineer - Backend and Optimisation",
+    location: "India / Remote evidence from Tavily",
+    url: "https://ats.rippling.com/benchmark-construction-technology/jobs/3bdf1ad9-5dfb-4156-8873-2682ea823138",
+    notes:
+      "Engineering Remote (India). About Benchmark Construction Technology [...] early-career role for someone with strong programming fundamentals.",
+  });
+
+  assert.equal(lead.company, "Benchmark Construction Technology");
+  assert.equal(lead.decision, "official_ats_candidate");
 });
 
 test("discovery report can reclassify saved categorized rows without refetching", () => {

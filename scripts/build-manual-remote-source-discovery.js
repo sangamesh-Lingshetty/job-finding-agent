@@ -129,6 +129,31 @@ function isGenericCompanyName(value = "") {
   return /^(myworkdayjobs\.com|workday|jobs|careers|apply)$/i.test(safeText(value));
 }
 
+function looksLikeRoleCompanyName(value = "") {
+  return /^(junior\s+|associate\s+|senior\s+|staff\s+|principal\s+|lead\s+|sr\.?\s+)?(software|full\s*stack|backend|frontend|sde|developer|engineer|ai|ml|data)\b/i.test(
+    safeText(value, 160),
+  );
+}
+
+function extractCompanyHintFromEvidence(lead = {}, officialSource = {}) {
+  const text = combinedText(lead);
+  const patterns = [
+    /\bAbout\s+([A-Z][A-Za-z0-9&.' -]{2,90}?)(?:\s+\[|\s+##|\s+#|\s+Careers\b|$)/,
+    /\bJoin us at\s+([A-Z][A-Za-z0-9&.' -]{2,90}?)(?:\.|\s+Apply\b|$)/i,
+  ];
+
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (match?.[1]) return safeText(match[1], 120);
+  }
+
+  if (officialSource?.atsType === "rippling" && officialSource.atsSlug) {
+    return toTitleCaseName(officialSource.atsSlug);
+  }
+
+  return "";
+}
+
 function combinedText(lead = {}) {
   return [
     lead.company,
@@ -397,6 +422,8 @@ function classifyLead(rawLead = {}) {
   const officialSource = detectOfficialSource(lead.url);
   if (isGenericCompanyName(lead.company) && officialSource.companyHint) {
     lead.company = officialSource.companyHint;
+  } else if (looksLikeRoleCompanyName(lead.company)) {
+    lead.company = extractCompanyHintFromEvidence(lead, officialSource) || lead.company;
   }
   const remoteEvidence = getRemoteEvidence(lead);
   const roleEvidence = hasRoleEvidence(lead);

@@ -4314,8 +4314,25 @@ function isStrictEarlyCareerSoftwareSearch(user = {}) {
   return isEarlyCareerUser(user) && normalizeTerm(user.job_role || "") === "software engineer";
 }
 
-function hasDecisionQueueEarlyCareerProof(item, user) {
+function isProfessionalOpenLevelStrongMatch(item = {}) {
+  return (
+    item.directAts &&
+    item.experienceFit?.status === "open_level" &&
+    ["exact", "adjacent"].includes(item.roleMatch) &&
+    ["india_remote_verified", "india_verified", "global_india_eligible"].includes(
+      item.locationFit?.status,
+    ) &&
+    Number(item.score || 0) >= 90 &&
+    Number(item.applyWindow?.score || 0) >= 75
+  );
+}
+
+function hasDecisionQueueEarlyCareerProof(item, user, options = {}) {
   if (!isStrictEarlyCareerSoftwareSearch(user)) return true;
+
+  if (options.allowProfessionalOpenLevel && isProfessionalOpenLevelStrongMatch(item)) {
+    return true;
+  }
 
   return item.experienceFit.status === "experience_verified" || item.earlyCareerFit.matched;
 }
@@ -4606,7 +4623,7 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
     (item) =>
       item.directAts &&
       !applyTodayIds.has(item.job.id) &&
-      hasDecisionQueueEarlyCareerProof(item, user) &&
+      hasDecisionQueueEarlyCareerProof(item, user, { allowProfessionalOpenLevel: true }) &&
       item.roleMatch !== "other" &&
       (freshnessWindow !== "preview" || isPreviewGoodBackupFreshnessEligible(item.job)),
   );
@@ -4626,7 +4643,7 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
           (item) =>
             item.directAts &&
             !primaryPreviewIds.has(item.job.id) &&
-            hasDecisionQueueEarlyCareerProof(item, user) &&
+            hasDecisionQueueEarlyCareerProof(item, user, { allowProfessionalOpenLevel: true }) &&
             item.roleMatch !== "other" &&
             item.score >= CONFIG.MIN_SCORE &&
             item.applyWindow.score >= 55 &&
@@ -4656,7 +4673,7 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
             !item.directAts &&
             isVerifiedWebSourceJob(item.job) &&
             !queueIds.has(item.job.id) &&
-            hasDecisionQueueEarlyCareerProof(item, user) &&
+            hasDecisionQueueEarlyCareerProof(item, user, { allowProfessionalOpenLevel: true }) &&
             item.roleMatch !== "other" &&
             verifiedWebFreshnessEligible(item.job) &&
             hasVerifiedWebRemoteLocationLabel(item.job) &&
@@ -4887,6 +4904,7 @@ module.exports = {
   getDecisionRoleMatch,
   getDecisionLocationPriority,
   hasDecisionQueueEarlyCareerProof,
+  isProfessionalOpenLevelStrongMatch,
   compareDecisionQueueItems,
   takeDecisionQueueItems,
   buildUserDecisionQueue,

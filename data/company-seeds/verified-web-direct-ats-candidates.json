@@ -10,5 +10,65 @@
     "indiaHiring": "possible",
     "remotePolicy": "india_only_until_verified",
     "discoveryEvidence": "Verified web lead from AdzunaVerifiedIndia. Direct ATS smartrecruiters:blueberrydigitallabs returned 10 jobs. Latest verification stats: strictIndia=3, freshStrictIndia=0, zeroToFour=1. Radar Scout must re-check current freshness, India eligibility, and 0-4 fit before promotion."
+  },
+  {
+    "name": "Fresh Prints",
+    "priority": 3,
+    "atsType": "greenhouse",
+    "atsSlug": "freshprints",
+    "careersUrl": "",
+    "remoteIndiaConfidence": "medium",
+    "registryStatus": "candidate",
+    "indiaHiring": "possible",
+    "remotePolicy": "india_only_until_verified",
+    "discoveryEvidence": "Verified web lead from Jooble. Direct ATS greenhouse:freshprints returned 6 jobs. Latest verification stats: strictIndia=6, freshStrictIndia=0, zeroToFour=0. Radar Scout must re-check current freshness, India eligibility, and 0-4 fit before promotion."
+  },
+  {
+    "name": "Lyra Health",
+    "priority": 3,
+    "atsType": "lever",
+    "atsSlug": "lyrahealth",
+    "careersUrl": "",
+    "remoteIndiaConfidence": "medium",
+    "registryStatus": "candidate",
+    "indiaHiring": "possible",
+    "remotePolicy": "india_only_until_verified",
+    "discoveryEvidence": "Verified web lead from Jooble. Direct ATS lever:lyrahealth returned 534 jobs. Latest verification stats: strictIndia=7, freshStrictIndia=0, zeroToFour=0. Radar Scout must re-check current freshness, India eligibility, and 0-4 fit before promotion."
+  },
+  {
+    "name": "Merkle Science",
+    "priority": 3,
+    "atsType": "lever",
+    "atsSlug": "merklescience",
+    "careersUrl": "",
+    "remoteIndiaConfidence": "medium",
+    "registryStatus": "candidate",
+    "indiaHiring": "possible",
+    "remotePolicy": "india_only_until_verified",
+    "discoveryEvidence": "Verified web lead from Jooble. Direct ATS lever:merklescience returned 25 jobs. Latest verification stats: strictIndia=2, freshStrictIndia=0, zeroToFour=1. Radar Scout must re-check current freshness, India eligibility, and 0-4 fit before promotion."
+  },
+  {
+    "name": "Ping Identity",
+    "priority": 3,
+    "atsType": "greenhouse",
+    "atsSlug": "pingidentity",
+    "careersUrl": "",
+    "remoteIndiaConfidence": "medium",
+    "registryStatus": "candidate",
+    "indiaHiring": "possible",
+    "remotePolicy": "india_only_until_verified",
+    "discoveryEvidence": "Verified web lead from Jooble. Direct ATS greenhouse:pingidentity returned 3 jobs. Latest verification stats: strictIndia=3, freshStrictIndia=0, zeroToFour=0. Radar Scout must re-check current freshness, India eligibility, and 0-4 fit before promotion."
+  },
+  {
+    "name": "Weekday",
+    "priority": 3,
+    "atsType": "recruitee",
+    "atsSlug": "weekday",
+    "careersUrl": "",
+    "remoteIndiaConfidence": "medium",
+    "registryStatus": "candidate",
+    "indiaHiring": "possible",
+    "remotePolicy": "india_only_until_verified",
+    "discoveryEvidence": "Verified web lead from Jooble. Direct ATS recruitee:weekday returned 1 jobs. Latest verification stats: strictIndia=1, freshStrictIndia=0, zeroToFour=0. Radar Scout must re-check current freshness, India eligibility, and 0-4 fit before promotion."
   }
 ]

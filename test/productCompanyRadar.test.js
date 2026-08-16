@@ -55,6 +55,73 @@ test("ProductCompanyRadar keeps Pitney Bowes as a verified India Workday produce
   });
 });
 
+test("ProductCompanyRadar promotes Everis from Open Web Radar only as an India-verified Ashby source", () => {
+  const everis = PRODUCT_COMPANY_WATCHLIST.find((row) => row.name === "Everis");
+
+  assert.ok(everis);
+  assert.equal(everis.atsType, "ashby");
+  assert.equal(everis.atsSlug, "everis");
+  assert.equal(everis.registryStatus, "keep_watch");
+  assert.equal(everis.indiaHiring, "verified");
+  assert.equal(everis.remotePolicy, "india_only_until_verified");
+  assert.deepEqual(COMPANY_REGISTRY_DECISIONS.Everis, {
+    status: "keep_watch",
+    indiaHiring: "verified",
+    remotePolicy: "india_only_until_verified",
+  });
+});
+
+test("ProductCompanyRadar promotes Pavago from official Workable proof with strict India policy", () => {
+  const pavago = PRODUCT_COMPANY_WATCHLIST.find((row) => row.name === "Pavago");
+
+  assert.ok(pavago);
+  assert.equal(pavago.atsType, "workable");
+  assert.equal(pavago.atsSlug, "pavago");
+  assert.deepEqual(pavago.workableSearchTerms, ["Full Stack Engineer", "Software Engineer"]);
+  assert.equal(pavago.registryStatus, "keep_watch");
+  assert.equal(pavago.indiaHiring, "verified");
+  assert.equal(pavago.remotePolicy, "india_only_until_verified");
+  assert.deepEqual(COMPANY_REGISTRY_DECISIONS.Pavago, {
+    status: "keep_watch",
+    indiaHiring: "verified",
+    remotePolicy: "india_only_until_verified",
+  });
+});
+
+test("ProductCompanyRadar promotes Benchmark Construction Technology from official Rippling proof", () => {
+  const benchmark = PRODUCT_COMPANY_WATCHLIST.find((row) => row.name === "Benchmark Construction Technology");
+
+  assert.ok(benchmark);
+  assert.equal(benchmark.atsType, "rippling");
+  assert.equal(benchmark.atsSlug, "benchmark-construction-technology");
+  assert.equal(benchmark.careersUrl, "https://ats.rippling.com/benchmark-construction-technology/jobs");
+  assert.equal(benchmark.registryStatus, "keep_watch");
+  assert.equal(benchmark.indiaHiring, "verified");
+  assert.equal(benchmark.remotePolicy, "india_only_until_verified");
+  assert.deepEqual(COMPANY_REGISTRY_DECISIONS["Benchmark Construction Technology"], {
+    status: "keep_watch",
+    indiaHiring: "verified",
+    remotePolicy: "india_only_until_verified",
+  });
+});
+
+test("ProductCompanyRadar promotes Merkle Science from API company backtrace only as India-verified Lever watch", () => {
+  const merkle = PRODUCT_COMPANY_WATCHLIST.find((row) => row.name === "Merkle Science");
+
+  assert.ok(merkle);
+  assert.equal(merkle.atsType, "lever");
+  assert.equal(merkle.atsSlug, "merklescience");
+  assert.equal(merkle.careersUrl, "https://jobs.lever.co/merklescience");
+  assert.equal(merkle.registryStatus, "keep_watch");
+  assert.equal(merkle.indiaHiring, "verified");
+  assert.equal(merkle.remotePolicy, "india_only_until_verified");
+  assert.deepEqual(COMPANY_REGISTRY_DECISIONS["Merkle Science"], {
+    status: "keep_watch",
+    indiaHiring: "verified",
+    remotePolicy: "india_only_until_verified",
+  });
+});
+
 test("Greenhouse preserves late requirements text for junior experience signals", () => {
   const job = normalizeGreenhouseJob(company, {
     id: 43,

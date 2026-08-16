@@ -27,7 +27,7 @@ const DAILY_QUERY_LIMIT = Math.max(
       process.env.WEB_DISCOVERY_DAILY_QUERY_LIMIT ||
         process.env.TAVILY_DAILY_QUERY_LIMIT ||
         process.env.SUPPLY_AGENT_TAVILY_QUERY_LIMIT ||
-        8,
+        20,
     ),
   ),
 );
@@ -41,14 +41,41 @@ const FETCH_TIMEOUT_MS = Math.max(
 );
 
 const DEFAULT_QUERIES = [
-  'site:job-boards.greenhouse.io "Remote India" "Software Engineer"',
-  'site:boards.greenhouse.io "Remote India" "Software Engineer"',
   'site:jobs.ashbyhq.com "Remote India" "Software Engineer"',
-  'site:jobs.lever.co "Remote India" "Software Engineer"',
+  'site:jobs.ashbyhq.com "Remote India" "Full Stack Engineer"',
+  'site:jobs.ashbyhq.com "Remote India" "Backend Engineer"',
+  'site:jobs.ashbyhq.com "Remote India" "Product Engineer"',
+  'site:jobs.ashbyhq.com "Remote India" "Founding Engineer"',
+  'site:jobs.ashbyhq.com "Remote India" "AI Engineer"',
+  'site:jobs.ashbyhq.com "Remote India" "Applied AI Engineer"',
+  'site:jobs.ashbyhq.com "India (Remote)" "Software Engineer"',
+  'site:jobs.ashbyhq.com "India (Remote)" "Full Stack Engineer"',
+  'site:jobs.ashbyhq.com "Remote US; Remote India" "Software Engineer"',
+  'site:jobs.ashbyhq.com "Remote India" "RAG"',
+  'site:jobs.ashbyhq.com "Remote India" "LLM"',
+  'site:jobs.ashbyhq.com "Remote India" "agent"',
+  'site:jobs.ashbyhq.com "Remote India" "MCP"',
+  'site:jobs.ashbyhq.com "Remote India" "Python React"',
+  'site:jobs.ashbyhq.com "Remote India" "TypeScript AI"',
+  'site:jobs.lever.co "India" "Remote" "Software Engineer"',
+  'site:jobs.lever.co "India" "Remote" "Full Stack Engineer"',
+  'site:jobs.lever.co "India" "Remote" "Backend Engineer"',
+  'site:jobs.lever.co "India" "Remote" "AI Engineer"',
+  'site:jobs.lever.co "India (Remote)" engineer',
+  'site:job-boards.greenhouse.io "India" "Remote" "Software Engineer"',
+  'site:job-boards.greenhouse.io "India" "Remote" "Full Stack Engineer"',
+  'site:job-boards.greenhouse.io "India" "Remote" "Backend Engineer"',
+  'site:job-boards.greenhouse.io "India" "Remote" "AI Engineer"',
+  'site:boards.greenhouse.io "India" "Remote" "Software Engineer"',
   'site:jobs.workable.com/view "remote-software-engineer-in-india"',
-  'site:jobs.smartrecruiters.com "India" "Associate Software Engineer" "Remote"',
-  'site:myworkdayjobs.com "India" "Associate Software Engineer" "Remote"',
-  'site:oraclecloud.com "India" "Associate Software Engineer" "Remote"',
+  'site:jobs.workable.com/view "Remote India" "Software Engineer"',
+  'site:jobs.workable.com/view "Remote India" "Full Stack"',
+  'site:jobs.workable.com/view "Remote India" "AI"',
+  'site:jobs.smartrecruiters.com "India" "Remote" "Software Engineer"',
+  'site:jobs.smartrecruiters.com "India" "Remote" "Associate Software Engineer"',
+  'site:myworkdayjobs.com "India" "Remote" "Software Engineer"',
+  'site:myworkdayjobs.com "India" "Remote" "Associate Software Engineer"',
+  'site:oraclecloud.com "India" "Remote" "Software Engineer"',
   'site:careers.kula.ai "Remote India" "Software Engineer" -"ats-test"',
   'site:ats.rippling.com "Remote India" "Software Engineer"',
 ];
@@ -209,8 +236,33 @@ function readQueryList() {
   return custom.length ? custom : DEFAULT_QUERIES;
 }
 
-function selectQueries(queries = readQueryList(), limit = DAILY_QUERY_LIMIT) {
-  return queries.slice(0, Math.max(0, Number(limit || 0)));
+function dayOfYear(date = new Date()) {
+  const start = Date.UTC(date.getUTCFullYear(), 0, 0);
+  const current = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+  return Math.floor((current - start) / 86400000);
+}
+
+function rotateQueries(queries = [], offset = 0) {
+  if (!queries.length) return [];
+  const normalizedOffset = ((Number(offset || 0) % queries.length) + queries.length) % queries.length;
+  return [...queries.slice(normalizedOffset), ...queries.slice(0, normalizedOffset)];
+}
+
+function shouldRotateDefaultQueries() {
+  if (process.env.WEB_DISCOVERY_QUERIES) return false;
+  return !["0", "false", "no", "off"].includes(
+    String(process.env.WEB_DISCOVERY_ROTATE_DEFAULTS || "1").trim().toLowerCase(),
+  );
+}
+
+function selectQueries(queries = readQueryList(), limit = DAILY_QUERY_LIMIT, options = {}) {
+  const cappedLimit = Math.max(0, Number(limit || 0));
+  const offset =
+    options.offset !== undefined
+      ? Number(options.offset || 0)
+      : dayOfYear() * Math.max(1, cappedLimit);
+  const selected = options.rotate ? rotateQueries(queries, offset) : queries;
+  return selected.slice(0, cappedLimit);
 }
 
 function parseUrl(value = "") {
@@ -624,14 +676,14 @@ function rowsFromExistingReport(report = {}) {
 
 function buildMarkdown(report = {}) {
   const lines = [
-    "# Web Discovery Fresh Remote",
+    "# Open Web Radar Fresh Remote",
     "",
     `Generated: ${report.generatedAt}`,
     `Provider: ${report.provider}`,
     "",
     "## Rule",
     "",
-    "Report-only. Tavily results are raw discovery leads only. They are not shown to users, not sent to Telegram, and not auto-promoted.",
+    "Report-only. Open-web search results are raw discovery leads only. They are not shown to users, not sent to Telegram, and not auto-promoted.",
     "",
     "## Summary",
     "",
@@ -686,6 +738,7 @@ function buildMarkdown(report = {}) {
   lines.push("- Review `promote_candidate` rows manually.");
   lines.push("- For official ATS leads, run the existing official source resolver/scout.");
   lines.push("- For Wellfound/Cutshort/YC leads, ingest/backtrace through the existing verified platform lane.");
+  lines.push("- Save proven unknown ATS boards as monitored company sources only after direct-source verification passes.");
   lines.push("- Do not connect this report directly to preview or Telegram.");
 
   return `${lines.join("\n")}\n`;
@@ -695,6 +748,12 @@ function writeReport(report) {
   fs.mkdirSync(path.dirname(OUTPUT_JSON), { recursive: true });
   fs.writeFileSync(OUTPUT_JSON, `${JSON.stringify(report, null, 2)}\n`);
   fs.writeFileSync(OUTPUT_MD, buildMarkdown(report));
+}
+
+function selectRunQueries() {
+  return selectQueries(readQueryList(), DAILY_QUERY_LIMIT, {
+    rotate: shouldRotateDefaultQueries(),
+  });
 }
 
 async function main() {
@@ -732,7 +791,7 @@ async function main() {
   }
 
   if (!API_KEY) {
-    const queries = selectQueries();
+    const queries = selectRunQueries();
     const report = buildDiscoveryReport({
       provider: PROVIDER,
       skipped: true,
@@ -747,7 +806,7 @@ async function main() {
     return;
   }
 
-  const queries = selectQueries();
+  const queries = selectRunQueries();
   const runGuard = canRunDiscovery(queries.length);
   if (!runGuard.ok) {
     const report = buildDiscoveryReport({
@@ -795,7 +854,7 @@ if (require.main === module) {
       provider: PROVIDER,
       skipped: true,
       reason: error?.message || String(error),
-      queries: selectQueries(),
+      queries: selectRunQueries(),
       rawResults: [],
       errors: [{ query: "main", error: error?.message || String(error) }],
     });
@@ -811,7 +870,11 @@ module.exports = {
   classifySearchResult,
   canRunDiscovery,
   collectTavilyResults,
+  dayOfYear,
   getTodayUsage,
+  rotateQueries,
   rowsFromExistingReport,
   selectQueries,
+  selectRunQueries,
+  shouldRotateDefaultQueries,
 };

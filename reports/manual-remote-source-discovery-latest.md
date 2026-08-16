@@ -1,6 +1,6 @@
 # Manual Remote Source Discovery
 
-Generated: 2026-08-14T20:04:35.694Z
+Generated: 2026-08-16T15:55:05.065Z
 
 This is report-only supply discovery. It does not change preview, Telegram, cache, or ProductCompanyRadar.
 
@@ -10,14 +10,14 @@ Manual/API search leads are discovery only. They are not user-visible jobs and d
 
 ## Summary
 
-- Raw leads: 18
-- Active raw leads: 17
+- Raw leads: 27
+- Active raw leads: 26
 - Disabled/example rows skipped: 1
-- Unique leads: 16
-- Official ATS candidates: 10
+- Unique leads: 25
+- Official ATS candidates: 19
 - Company careers resolutions needed: 2
 - Rejected: 4
-- Remote India evidence: 12
+- Remote India evidence: 21
 - Global India possible: 3
 - APAC/Asia possible: 0
 
@@ -31,8 +31,8 @@ Manual/API search leads are discovery only. They are not user-visible jobs and d
 - [lever] PeopleGrove - PeopleGrove - Full-Stack NodeJS Software Engineer (Remote) - India / Remote evidence from Tavily - remote_india - https://jobs.lever.co/peoplegrove/461060bb-e5f7-425e-a7a4-adb4e7b92465
 - [lever] PeopleGrove - PeopleGrove - Full-Stack PHP Software Engineer (Remote) - India / Remote evidence from Tavily - remote_india - https://jobs.lever.co/peoplegrove/99d300f6-9ea9-4834-b127-ecac7ff48df1
 - [workday] Altera - Associate Software Engineer - Myworkdayjobs.com - India / Remote evidence from Tavily - remote_india - https://harriscomputer.wd3.myworkdayjobs.com/en-US/Altera/job/Associate-Software-Engineer_R0043593
-- [greenhouse] OPSWAT - Full Stack Engineer - OPSWAT - Worldwide / India eligible - global_possible - https://boards.greenhouse.io/opswat/jobs/4718788005
-- [workday] Carelon Global Solutions - Associate Software Engineer - Myworkdayjobs.com - Worldwide / India eligible - global_possible - https://elevancehealth.wd1.myworkdayjobs.com/en-US/carelonglobal_in/job/Associate-Software-Engineer_JR180452
+- [rippling] Benchmark Construction Technology - Junior Software Engineer - Backend and Optimisation - India / Remote evidence from Tavily - remote_india - https://ats.rippling.com/benchmark-construction-technology/jobs/3bdf1ad9-5dfb-4156-8873-2682ea823138
+- [rippling] Aubrant Digitial - Careers at Aubrant Digitial | Aubrant Digital - Remote India - remote_india - https://ats.rippling.com/epic-software/jobs
 
 ## Next Company Careers Resolutions
 

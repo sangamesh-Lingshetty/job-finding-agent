@@ -45,6 +45,37 @@ function normalizeKey(value = "") {
     .replace(/\/$/, "");
 }
 
+function slugToCompanyName(value = "") {
+  return safeText(value, 120)
+    .split(/[-_]/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
+function looksLikeRoleTitle(value = "") {
+  return /^(junior\s+|associate\s+|senior\s+|staff\s+|principal\s+|lead\s+|sr\.?\s+)?(software|full\s*stack|backend|frontend|sde|developer|engineer|ai|ml|data)\b/i.test(
+    safeText(value, 160),
+  );
+}
+
+function extractCompanyFromEvidence(row = {}) {
+  const text = [row.content, row.title]
+    .map((value) => safeText(value, 1200))
+    .join(" ");
+  const patterns = [
+    /\bAbout\s+([A-Z][A-Za-z0-9&.' -]{2,90}?)(?:\s+\[|\s+##|\s+#|\s+Careers\b|$)/,
+    /\bJoin us at\s+([A-Z][A-Za-z0-9&.' -]{2,90}?)(?:\.|\s+Apply\b|$)/i,
+  ];
+
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (match?.[1]) return safeText(match[1], 120);
+  }
+
+  return "";
+}
+
 function parseCompany(row = {}) {
   const title = safeText(row.title, 200);
   const slug = safeText(row.classification?.atsSlug, 120);
@@ -72,16 +103,14 @@ function parseCompany(row = {}) {
     ) &&
     /^.+?\s+-\s+(.+)$/.test(title)
   ) {
-    return cleanCompany(title.match(/^.+?\s+-\s+(.+)$/)?.[1]);
+    const parsed = cleanCompany(title.match(/^.+?\s+-\s+(.+)$/)?.[1]);
+    if (parsed && !looksLikeRoleTitle(parsed)) return parsed;
   }
   if (/^(.+?)\s+-\s+/.test(title)) {
-    return cleanCompany(title.match(/^(.+?)\s+-\s+/)?.[1]);
+    const parsed = cleanCompany(title.match(/^(.+?)\s+-\s+/)?.[1]);
+    if (parsed && !looksLikeRoleTitle(parsed)) return parsed;
   }
-  return slug
-    .split(/[-_]/)
-    .filter(Boolean)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
+  return extractCompanyFromEvidence(row) || slugToCompanyName(slug);
 }
 
 function parseLocation(row = {}) {
@@ -304,5 +333,6 @@ if (require.main === module) {
 module.exports = {
   buildHandoff,
   isSuspiciousCandidate,
+  parseCompany,
   toManualLead,
 };

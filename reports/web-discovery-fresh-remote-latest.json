@@ -1,57 +1,163 @@
 {
-  "generatedAt": "2026-08-14T20:20:28.405Z",
+  "generatedAt": "2026-08-16T15:37:31.546Z",
   "provider": "tavily",
   "skipped": false,
   "reason": "",
-  "queryLimit": 20,
+  "queryLimit": 12,
   "maxResults": 5,
   "queries": [
-    "\"MoEngage\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-    "\"Advantage Club\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-    "\"Avataar\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday"
+    "site:careers.kula.ai \"Remote India\" \"Software Engineer\" -\"ats-test\"",
+    "site:ats.rippling.com \"Remote India\" \"Software Engineer\"",
+    "site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer\"",
+    "site:jobs.ashbyhq.com \"Remote India\" \"Full Stack Engineer\"",
+    "site:jobs.ashbyhq.com \"Remote India\" \"Backend Engineer\"",
+    "site:jobs.ashbyhq.com \"Remote India\" \"Product Engineer\"",
+    "site:jobs.ashbyhq.com \"Remote India\" \"Founding Engineer\"",
+    "site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\"",
+    "site:jobs.ashbyhq.com \"Remote India\" \"Applied AI Engineer\"",
+    "site:jobs.ashbyhq.com \"India (Remote)\" \"Software Engineer\"",
+    "site:jobs.ashbyhq.com \"India (Remote)\" \"Full Stack Engineer\"",
+    "site:jobs.ashbyhq.com \"Remote US; Remote India\" \"Software Engineer\""
   ],
   "summary": {
-    "queriesRun": 3,
-    "rawResults": 13,
-    "uniqueUrls": 13,
-    "officialAtsLeads": 2,
-    "companyCareerLeads": 1,
+    "queriesRun": 12,
+    "rawResults": 60,
+    "uniqueUrls": 42,
+    "officialAtsLeads": 22,
+    "companyCareerLeads": 0,
     "verifiedPlatformLeads": 0,
-    "rejectedLeads": 10,
-    "promoteCandidates": 0,
+    "rejectedLeads": 20,
+    "promoteCandidates": 9,
     "errors": 0
   },
   "typeCounts": {
-    "official_ats": 2,
-    "company_careers": 1,
-    "spam": 8,
-    "aggregator": 2
+    "spam": 20,
+    "official_ats": 22
   },
   "decisionCounts": {
-    "review": 3,
-    "reject": 10
+    "reject": 20,
+    "review": 13,
+    "promote_candidate": 9
   },
   "rejectReasons": {
-    "ats_vendor_marketing_or_own_careers_page": 3,
-    "senior_or_noisy_role": 4,
-    "broad_aggregator_or_noisy_board": 2,
-    "not_job_or_careers_url": 1
+    "senior_or_noisy_role": 18,
+    "remote_excludes_india": 2
   },
   "officialAtsLeads": [
     {
-      "query": "\"Advantage Club\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-      "title": "Workday is currently unavailable.",
-      "url": "https://firstadvantage.wd5.myworkdayjobs.com/FirstAdvantage",
-      "content": "Workday English English العربية 简体中文 繁體中文 Čeština Nederlands Suomi Français du Canada French Español German עברית Magyar Bahasa Indonesia Italiano Japanese 한국어 Norsk, bokmål Polski Português, Portugal Romnă Русский Svenska ภาษาไทย Türkçe Tiếng Việt ## Workday is currently unavailable. Workday is performing planned maintenance during the following period: - [...] - We apologize for the inconvenience. If you are a Workday customer and require additional assistance please contact the Workday Administrator within your organization. Otherwise, please check back later. Africa: Cairo [...] America: New York America: Noronha America: Phoenix America: Santiago America: Santo Domingo America: Sao Paulo America: St Johns America: Toronto America: Vancouver Asia: Almaty Asia: Baghdad Asia: Baku Asia: Bangkok Asia: Beirut Asia: Colombo Asia: Dhaka Asia: Dubai Asia: Hong Kong Asia: Jakarta Asia: Jerusalem Asia: Kabul Asia: Karachi Asia: Kathmandu Asia: Kolkata Asia: Qatar Asia: Rangoon Asia: Seoul Asia: Shanghai Asia: Tehran Asia: Tokyo Atlantic: Azores",
-      "score": 0.08103136,
-      "host": "firstadvantage.wd5.myworkdayjobs.com",
+      "query": "site:careers.kula.ai \"Remote India\" \"Software Engineer\" -\"ats-test\"",
+      "title": "Copy of Software Engineer SDE - 1 - null",
+      "url": "https://careers.kula.ai/rippling-demo5/19958",
+      "content": "Job Details Logo Copy of Software Engineer SDE - 1 Job type: Full Time · Department: Engineering (R&D) · Work type: On-Site · INR 100,000-10,000,002 / year Chennai, Tamil Nadu, India (Remote) ### About Job [...] As a Front End Engineering candidate, you will have the opportunity to work on projects that impact millions of users, collaborate with a diverse team, and continuously learn and grow in your career. We value creativity, collaboration, and a positive attitude. If you are passionate about building great user experiences and want to be part of an innovative team, we'd love to hear from you. Autofill from resume Save time by uploading your resume. (Only PDF or DOCX format supported) Made with [...] ### Skills & Qualification Proficient in React and its ecosystem (Redux, React Router, etc.) Strong understanding of HTML5, CSS3, and JavaScript, including ES6 and ES7 features Experience with modern front-end build pipelines and tools (Webpack, Babel, etc.) Familiarity with RESTful APIs and versioning Understanding of front-end performance optimization techniques Strong problem-solving skills and ability to learn new technologies quickly ### Responsibilities",
+      "score": 0.35662642,
+      "host": "careers.kula.ai",
       "classification": {
         "type": "official_ats",
         "decision": "review",
         "rejectReason": "",
-        "atsType": "workday",
-        "atsSlug": "firstadvantage.wd5.myworkdayjobs.com",
-        "reason": "official_workday_url",
+        "atsType": "kula",
+        "atsSlug": "rippling-demo5",
+        "reason": "official_kula_url",
+        "roleEvidence": true,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:careers.kula.ai \"Remote India\" \"Software Engineer\" -\"ats-test\"",
+      "title": "E2E Automation - null",
+      "url": "https://careers.kula.ai/ats-e2e/5867",
+      "content": "Ats-e2e, you will have the opportunity to work on a wide range of projects, from developing new features and fixing bugs to collaborating with other teams to ensure seamless integration of our software products. You will be expected to stay up-to-date with the latest technology trends and best practices, and to continuously improve your skills and knowledge to meet the evolving needs of our customers and our company. [...] At QA vv-hiringM, we are seeking a highly skilled and motivated Software Engineer 2 to join our team. In this role, you will be responsible for designing, developing, and testing software applications to meet the needs of our customers. As a Software Engineer 2, you will work closely with cross-functional teams to identify and prioritize project requirements, develop technical solutions, and ensure timely delivery of high-quality software products.As a Software Engineer 2 at Ats-e2e, you will [...] Job Details Logo E2E Automation Job type: Full Time · Department: Department VV · Work type: On-Site Calangute, Goa, India; San Francisco, California, United States (Remote); Greater London, England, United Kingdom ### About Job",
+      "score": 0.33770624,
+      "host": "careers.kula.ai",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "kula",
+        "atsSlug": "ats-e2e",
+        "reason": "official_kula_url",
+        "roleEvidence": true,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:ats.rippling.com \"Remote India\" \"Software Engineer\"",
+      "title": "Junior Software Engineer - Backend and Optimisation",
+      "url": "https://ats.rippling.com/benchmark-construction-technology/jobs/3bdf1ad9-5dfb-4156-8873-2682ea823138",
+      "content": "Our systems translate architectural drawings into detailed digital representations of homes — including framing systems, materials, and structural components — that can drive downstream automation, analysis, and construction workflows. Engineering Remote (India) Share on: [...] This is an early-career role for someone with strong programming and mathematical fundamentals who wants to grow through hands-on work on real engineering systems. ## What You’ll Do ## Who We’re Looking For ## What Makes You a Great Fit ## Bonus Points ## What We Offer About Benchmark Construction Technology [...] Benchmark Construction Technology ## Junior Software Engineer - Backend and Optimisation ## About the Role You’ll work alongside experienced engineers to build and improve the backend APIs and mathematical systems behind our design engine. You’ll contribute to optimization models, geometric algorithms, and simulation systems that translate plan information into physically valid 3D building structures.",
+      "score": 0.6044228,
+      "host": "ats.rippling.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "rippling",
+        "atsSlug": "benchmark-construction-technology",
+        "reason": "official_rippling_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:ats.rippling.com \"Remote India\" \"Software Engineer\"",
+      "title": "CData Software | CData Software, Inc.",
+      "url": "https://ats.rippling.com/cdata-software/jobs",
+      "content": "CData Software ### CData Software ###### ### Engineering Engineering Bangalore, India ### General & Admin General & Admin Hybrid (Chapel Hill, North Carolina, US) General & Admin Remote (United States) General & Admin Chapel Hill, NC ### Product Management Product Management Remote, U.S. (East Coast Preferred) Product Management Remote, U.S. (EST or West Coast Preferred) Product Management Remote, U.S. (West Coast Preferred) Product Management [...] Product Management Remote, U.S. (East Coast Preferred) ### Sales Sales Sendai, Japan Sales Remote (United States) Sales Chapel Hill, NC ### Support Support Sendai, Japan Support Tirana, Albania",
+      "score": 0.37751824,
+      "host": "ats.rippling.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "rippling",
+        "atsSlug": "cdata-software",
+        "reason": "official_rippling_url",
+        "roleEvidence": true,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:ats.rippling.com \"Remote India\" \"Software Engineer\"",
+      "title": "Careers at Aubrant Digitial | Aubrant Digital",
+      "url": "https://ats.rippling.com/epic-software/jobs",
+      "content": "Delivery Escazu, Costa Rica Delivery LATAM, Remote Delivery Remote - india, India Delivery Remote - india, India Delivery Hyderabad, India Delivery LATAM, Remote [...] Careers at Aubrant Digitial ### Careers at Aubrant Digitial ###### Join us at Aubrant Digital. Apply Today! ### Delivery Delivery Remote (Costa Rica) Delivery Hybrid (Hyderabad, Telangana, IN) Delivery India Delivery Remote (Costa Rica) Delivery Hybrid (Hyderabad, Telangana, IN) Delivery Escazu, Costa Rica Delivery Hybrid (Hyderabad, Telangana, IN) Delivery LATAM, Remote Delivery Costa Rica Delivery Escazu, Costa Rica Delivery Escazu, Costa Rica Delivery",
+      "score": 0.084681965,
+      "host": "ats.rippling.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "rippling",
+        "atsSlug": "epic-software",
+        "reason": "official_rippling_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:ats.rippling.com \"Remote India\" \"Software Engineer\"",
+      "title": "Smart Financial Decisions Made Simple | Forbes Advisor",
+      "url": "https://ats.rippling.com/fr-FR/forbes-advisor/jobs/9ab58117-0205-4448-b378-f37394d6239a",
+      "content": "Smart Financial Decisions Made Simple ### Smart Financial Decisions Made Simple ###### ### Business Development Business Development Remote (Wilmington, Delaware, US) Business Development Wilmington, DE Business Development Wilmington, DE Business Development London, United Kingdom ### Editorial Editorial Wilmington, DE ### Human Resources Human Resources Mumbai, India ### Marketing Marketing Wilmington, DE Marketing Wilmington, DE Marketing Mumbai, India Marketing [...] Marketing Tel Aviv-Yafo Marketing London, United Kingdom Marketing Tel Aviv-Yafo Marketing London, United Kingdom Marketing London, United Kingdom Marketing Tel Aviv-Yafo Marketing London, United Kingdom Marketing Remote (Tel Aviv-Yafo, Tel Aviv District, IL) Marketing Wilmington, DE ### Product Product London, United Kingdom Product Wilmington, DE ###### 1 ###### 2 ###### 3",
+      "score": 0.065419644,
+      "host": "ats.rippling.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "rippling",
+        "atsSlug": "fr-FR",
+        "reason": "official_rippling_url",
         "roleEvidence": false,
         "remoteEvidence": false,
         "remoteIndiaEvidence": false,
@@ -59,40 +165,319 @@
       }
     },
     {
-      "query": "\"Avataar\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-      "title": "Job Application for Software Engineer, Backend at DoorDash India",
-      "url": "http://job-boards.greenhouse.io/doordashindia/jobs/5856393",
-      "content": "You will work on systems such as: You will collaborate closely with product managers, data engineers, and analytics teams to deliver solutions that reduce friction and increase trust across the data ecosystem. # You’re excited about this opportunity because you will… # We’re excited about you because… Notice to Applicants for Jobs Located in NYC or Remote Jobs Associated With Office in NYC Only [...] # About the Role The Data User Platform and Programs team works at the intersection of data infrastructure, reliability, governance, developer tooling and AI systems, supporting thousands of internal data users including engineers, analysts, data scientists and business stakeholders. This role is part of a founding engineering team in India, offering high ownership, strong growth opportunities, and direct influence over the platform’s long-term architecture. [...] Powered by",
-      "score": 0.2783872,
-      "host": "job-boards.greenhouse.io",
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer\"",
+      "title": "Software Engineer (Remote) @ Careway Health",
+      "url": "https://jobs.ashbyhq.com/careway/f7bc5fce-abe3-490e-ab6b-d3eb1e7be423",
+      "content": "Careway Health Software Engineer (Remote) Location India Employment Type Full time … 30+ years of experience. We're building an AI-native EHR. You can model",
+      "score": 0.73755574,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "careway",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer\"",
+      "title": "Full-Stack Software Engineer, Growth @ Everis",
+      "url": "https://jobs.ashbyhq.com/everis/11609271-e3db-4894-a003-2f3cbd067878",
+      "content": "Everis # Full-Stack Software Engineer, Growth ## Location Remote; Egypt; India; Pakistan; Philippines; Poland; Turkey; Ukraine ## Employment Type Full time ## Location Type Remote ## Department Engineering ## Compensation $80K – $120K Location: 100% remote Salary: $80,000-$120,000 USD annually, depending on experience Experience required: 2+ years building and shipping production software Education: No degree required; a relevant degree is preferred. [...] ## What You'll Bring [...] Strong foundations in APIs, data modelling, testing, debugging, release practices, and production monitoring. Direct mobile-app growth is strongly preferred; experience with our stack or a close equivalent, plus App Store or Google Play subscriptions, is a strong advantage.",
+      "score": 0.7279179,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "everis",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Full Stack Engineer\"",
+      "title": "Full-Stack Engineer (Remote) @ Tempo",
+      "url": "https://jobs.ashbyhq.com/tempo/374cb123-0dde-427f-a907-e59b66d14624",
+      "content": "Tempo # Full-Stack Engineer (Remote) ## Location Brazil (Remote); Argentina (Remote); India (Remote); Philippines - Remote ## Employment Type Full time ## Location Type Remote ## Department EngineeringEngineering (Agent+) ## Job Overview [...] ## Job Overview As a full-stack engineer at Tempo, you will play a pivotal role. Your focus will be on developing intuitive, high-performance web applications within our AI-powered visual IDE. You'll collaborate with a cross-functional team, contributing your technical expertise to create seamless experiences for designers and developers. ## Key Responsibilities [...] Bachelor’s degree in Computer Science, Engineering, or related field — or equivalent practical experience. 2+ years experience as a full-stack developer (startup/product experience preferred). Strong proficiency in TypeScript and modern React development (HTML/CSS/JS fundamentals). Experience with Tailwind CSS and building responsive, adaptive interfaces. Working experience with Sadupabase (Postgres/Auth/Storage) and Supabase Edge Functions.",
+      "score": 0.7711725,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "tempo",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Full Stack Engineer\"",
+      "title": "Full Stack Engineer @ Infisical",
+      "url": "https://jobs.ashbyhq.com/infisical/782b9da8-20e1-48b2-919e-6c5430c58628",
+      "content": "Infisical # Full Stack Engineer ## Location United States & Canada; Brazil; European Union; India; United Kingdom ## Employment Type Full time ## Location Type Remote ## Department Engineering ## Compensation $100K – $180K • Offers Equity [...] Requirements Deep technical mastery of the JavaScript ecosystem, particularly React.js, Node.js, and TypeScript. Exceptional attention to detail and eager to learn. A bias toward action—able to make decisions with incomplete information, iterate quickly, and take calculated risks. Based in the Americas (US or Canada), Brazil, India, UK, or EU. Must work US hours. Nice to have [...] Our team brings experience from companies like Databricks, AWS, Red Hat, and more. We operate primarily as a remote team, but maintain a strong presence in San Francisco, where we have an office. We also get together in person throughout the year for off-sites, conferences, and team gatherings.",
+      "score": 0.7418428,
+      "host": "jobs.ashbyhq.com",
       "classification": {
         "type": "official_ats",
         "decision": "review",
         "rejectReason": "",
-        "atsType": "greenhouse",
-        "atsSlug": "doordashindia",
-        "reason": "official_greenhouse_url",
+        "atsType": "ashby",
+        "atsSlug": "infisical",
+        "reason": "official_ashby_url",
         "roleEvidence": true,
         "remoteEvidence": false,
         "remoteIndiaEvidence": false,
         "globalIndiaEvidence": false
       }
-    }
-  ],
-  "companyCareerLeads": [
+    },
     {
-      "query": "\"Advantage Club\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-      "title": "Open Positions",
-      "url": "https://www.progress.com/company/careers/open-positions",
-      "content": "##### Currently we do not have any open positions matching the selected criteria. But do not give up! ###### Accounting ###### Content Development ###### DevOps ###### Enterprise Applications ###### Facilities ###### Finance ###### Human Resources ###### Information Technology ###### Legal ###### Marketing ###### Marketing Operations ###### Product Management ###### Professional Services ###### Sales ###### Sales Operations ###### Software Engineering ###### Technical Support [...] Our technologies empower organizations to turn complex data into strategic advantage. Uncover expert perspectives on all things Artificial Intelligence. Develop the responsible AI-powered applications and experiences you need, deploy them where and how you want and manage it all with Progress AI-driven products. Accelerate data, AI and analytics projects, manage costs and deliver enterprise growth with the Progress Data Platform.",
-      "score": 0.09342148,
-      "host": "progress.com",
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Full Stack Engineer\"",
+      "title": "Full-Stack Engineer @ Darkroom",
+      "url": "https://jobs.ashbyhq.com/darkroom/48a1fe52-8784-4a9f-bee0-4c0d1756411e",
+      "content": "Darkroom # Full-Stack Engineer ## Location India; Brazil; Pakistan ## Employment Type Full time ## Location Type Remote ## Department Shadow # What we're building [...] Shadow is built alongside Darkroom — a performance marketing agency that's been operating for 10 years, employs 100+ people, runs 100+ clients at a time, and has worked with over 1,000 consumer brands. The agency is both our proving ground and our first user, which means the data you build with is real marketing data at real volume from day one — not a synthetic demo. This is a fully remote role supporting a team in the EST time zone (9 AM–5 PM EST). # The role [...] Unlimited PTO + Local holidays (Relevant to your hub): Rebooting is part of the work. Take the time you need to stay sharp. Remote-First Culture: Many roles are fully remote. Employees based in or near our New York or Lisbon HQs are expected to work hybrid with weekly in-office time. Hub locations include Brazil and Spain. Parental Leave: Flexible parental leave to support new parents during this important transition.",
+      "score": 0.67347145,
+      "host": "jobs.ashbyhq.com",
       "classification": {
-        "type": "company_careers",
+        "type": "official_ats",
         "decision": "review",
         "rejectReason": "",
-        "atsType": "official_page",
-        "atsSlug": "progress.com",
+        "atsType": "ashby",
+        "atsSlug": "darkroom",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Backend Engineer\"",
+      "title": "Backend Engineer India/US @ Freehand",
+      "url": "https://jobs.ashbyhq.com/freehand/99739dc4-cbbf-4584-a100-1747e5fc3418",
+      "content": "As a Backend Engineer at Freehand, you will build the distributed systems, APIs, and AI agent infrastructure that power AI-driven enterprise execution.",
+      "score": 0.6175132,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "freehand",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Product Engineer\"",
+      "title": "Frontend Engineer (India/Remote) @ Soulside AI",
+      "url": "https://jobs.ashbyhq.com/Soulside%20AI/7cdf48ca-e4f7-40f2-9521-0368cf9d0cba",
+      "content": "Title: Frontend Engineer (India/Remote) @ Soulside AI ## Location. This is your chance to join an early-stage team and play a critical role in shaping a platform that every behavioral health organization will depend on. You will own the technical logic and high-fidelity data structures that ensure our platform remains reliable as we scale from ten clinics to ten thousand. * Foundation for Growth: As an early hire, you aren't just fixing bugs; you are building the internal systems and workflows that will define how Soulside scales. Your ability to solve complex mapping puzzles and maintain platform stability is what allows our core team to innovate at speed. * Direct Impact on Care: Every optimization you make and every technical challenge you solve directly reduces administrative burnout for clinicians, meaning more patients get the high-quality mental health care they need. We are seeking a Frontend Engineer to join our early team to help build and scale a platform that thousands of clinicians will rely on. You will be responsible for developing high-performance user interfaces, maintaining the core product, and ensuring our systems are perfectly configured for a diverse range of ",
+      "score": 0.60245985,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "Soulside AI",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Product Engineer\"",
+      "title": "Backend Engineer (India/Remote) @ Soulside AI",
+      "url": "https://jobs.ashbyhq.com/Soulside%20AI/041401b5-bd04-4c78-aff4-4b713c3627ae",
+      "content": "Title: Backend Engineer (India/Remote) @ Soulside AI ## Location. We're scaling fast and building the infrastructure that will power mental healthcare for decades. This is your chance to join as a founding engineer and shape a platform that every behavioral health organization will depend on. * Work directly with founders on architecture decisions that will scale with our growth. * Build distributed systems handling clinical healthcare data using Spring Boot & Kafka. We're seeking a Backend Engineer to join our core team as we build technology that transforms behavioral health care. As one of our early engineering hires, you'll have outsized impact on our technical architecture, product direction, and company culture. You'll be responsible for designing and implementing scalable backend systems that process sensitive healthcare data, working with distributed architectures that support real-time patient interactions, and contributing to AI-driven clinical tools that directly impact patient outcomes. This is a unique opportunity to shape the technical foundation of a company that's revolutionizing mental health care, with significant equity upside and the autonomy to make architectur",
+      "score": 0.57894874,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "Soulside AI",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Founding Engineer\"",
+      "title": "Product Engineer (US)",
+      "url": "https://jobs.ashbyhq.com/supa/25eb348f-9e6d-427e-acf9-0ebe284345be",
+      "content": "Small team, $5M from Peak XV (formerly Sequoia India), shipping fast. Looking for our founding product engineer. ## What you'll work on The honest answer is: whatever moves the product furthest. We have surface area in every direction and we'd rather you pick the one that fits you than wedge you into a slot. That could mean: [...] In-person in the Bay Area is the default — founding teams move faster in a room together. We'll consider remote or hybrid setups for exceptional candidates. Commuter benefits for those in office. Meals. Lunch, dinner, and snacks on the company. ## How we hire We borrowed our process from Linear because we think they got it right. 1. Intro call with the CTO. ~30 minutes. We talk about you, the company, and whether the role fits. We'll discuss comp on this call. [...] If you want a 9-to-5, that's a legitimate and healthy choice, and it isn't this job. We don't expect crunch, but we expect founding-team intensity. If you're allergic to talking to users, this won't work. Operators and clinic owners are part of your job, not someone else's. If you want to manage, also not this. Founding engineers here build. People-management roles will exist later; this isn't",
+      "score": 0.20572707,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "supa",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\"",
+      "title": "Full Stack AI Engineer @ Outmarket AI",
+      "url": "https://jobs.ashbyhq.com/outmarket/716e3319-1d72-4f8d-b5d9-efb9de1cf72f",
+      "content": "Remote (US/India). We are hiring a Full Stack AI Engineer to work across the product and technical stack, from AI workflows and backend systems to frontend",
+      "score": 0.8232293,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "outmarket",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\"",
+      "title": "AI Deployment Engineer @ OpenAI",
+      "url": "https://jobs.ashbyhq.com/openai/bf036b23-cd23-46d0-a02f-4b1483f4698a",
+      "content": "The AI Deployment Engineering team is responsible for ensuring the safe and effective deployment of Generative AI applications for developers and enterprises.",
+      "score": 0.107596986,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "openai",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Applied AI Engineer\"",
+      "title": "Applied AI Engineer @ Bjak",
+      "url": "https://jobs.ashbyhq.com/bjakcareer/416c3505-bc04-4b6e-8c60-fae0ea8b947e",
+      "content": "This role is remote, but candidates must be based in India. We are hiring specifically for this market, so applicants should already be based in India.",
+      "score": 0.7969415,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "bjakcareer",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Applied AI Engineer\"",
+      "title": "Applied AI Engineer - India @ Pulsora, Inc.",
+      "url": "https://jobs.ashbyhq.com/pulsora%20inc/9ca9c174-6b07-4373-b255-ee526d27a986",
+      "content": "Bachelor’s degree in Computer Science, Engineering, or related field preferred (or equivalent hands on experience) 1-2 years of experience building AI-powered applications (AI agents or AI-assisted coding) and building and deploying LLM-powered applications or agents in production Experience integrating major LLM APIs (e.g., OpenAI, Anthropic, Gemini, open-source) Working knowledge of prompt design, context management (RAG, memory, tool use), and multi-step/agentic workflows [...] ## About the job We are seeking a highly skilled and experienced engineer who can independently build and scale full-stack products while designing and deploying reliable LLM-powered systems and agent workflows in production. ## What you will do Build & Ship AI-Powered Products [...] Pulsora, Inc. # Applied AI Engineer - India ## Location ## Employment Type Full time ## Department",
+      "score": 0.6257817,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "pulsora inc",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote US; Remote India\" \"Software Engineer\"",
+      "title": "Remote Software Engineer (US Startup) @ Lavendo",
+      "url": "https://jobs.ashbyhq.com/lavendo/b76a2442-151e-4072-a9a2-04ed14ec1072/application",
+      "content": "Title: Remote Software Engineer (US Startup) @ Lavendo # Remote Software Engineer (US Startup). ## Location. Belgrade; Almaty; Baku; Bratislava; Budapest; Chișinău; Istanbul; Limassol; Lisbon; Podgorica; Prague; Riga; Sofia; Tallinn; Tbilisi; Yerevan. ## Employment Type. ## Location Type. ## Department. ## Compensation. * $3.5K – $4K per month • Offers Bonus. ### Autofill from resume. Upload your resume here to autofill key application fields. or drag and drop here. Please provide your country/city of tax residency. This information is required for proper tax withholding and compliance. **U.S. EQUAL EMPLOYMENT OPPORTUNITY INFORMATION** (Completion is voluntary and will not subject you to adverse treatment). Lavendo, Inc. provides equal employment opportunities to applicants and employees without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, protected veteran status, or disability. We invite all applicants to voluntarily self-identify their race, ethnicity, and gender. Submission of the information on this form is strictly voluntary and refusal to provide it will not subject you to any adverse treatment. Information obtained will be reta",
+      "score": 0.49143207,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "lavendo",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote US; Remote India\" \"Software Engineer\"",
+      "title": "Software Engineer - Frontend (Remote)",
+      "url": "https://jobs.ashbyhq.com/flaglerhealth/9124eab7-4e98-428e-a89a-3ea3bdc1ee3a/application",
+      "content": "Title: Software Engineer - Frontend (Remote) Software Engineer - Frontend (Remote) @ Flagler Health. * USA Base median, commensurate on location & experience $120K – $150K • Offers Equity. ### Autofill from resume. Upload your resume here to autofill key application fields. preferred name to be called by. email to contact you by. or drag and drop here. Please specify your primary residence for legal employment. We are remote first with option for hybrid if you are near NYC or Vancouver. What interests you in working at Flagler? In five sentences or less, tell us about a recent achievement that you're most proud of! Are you currently authorized to work in the United States or Canada? Do you now or in the future require a visa to continue working in the United States or Canada? This site is protected by reCAPTCHA and the GooglePrivacy Policy andTerms of Service apply.",
+      "score": 0.3553503,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "flaglerhealth",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote US; Remote India\" \"Software Engineer\"",
+      "title": "Full Stack Software Engineer - Remote (Canada / Latam)",
+      "url": "https://jobs.ashbyhq.com/reacher/c37fff15-4ae7-454b-9125-e68bf099446f/application",
+      "content": "Title: Full Stack Software Engineer - Remote (Canada / Latam) Full Stack Software Engineer - Remote (Canada / Latam) @ Reacher. Full Stack Software Engineer - Remote (Canada / Latam). ### Autofill from resume. Upload your resume here to autofill key application fields. or drag and drop here. We are hiring this position to work from our San Francisco office. Where are you currently based? USA - open to remote only. Outside USA - open to relocation. Are you authorized to work in the US? Yes, I'm a citizen/permanent resident. Yes, but I require on-going visa sponsorship (H1B, OPT etc). No, I require visa sponsorship. Please include any additional links or additional information here, including previous work/products built etc. This site is protected by reCAPTCHA and the GooglePrivacy Policy andTerms of Service apply.",
+      "score": 0.34627652,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "reacher",
+        "reason": "official_ashby_url",
         "roleEvidence": true,
         "remoteEvidence": false,
         "remoteIndiaEvidence": false,
@@ -100,67 +485,198 @@
       }
     }
   ],
+  "companyCareerLeads": [],
   "verifiedPlatformLeads": [],
-  "promoteCandidates": [],
+  "promoteCandidates": [
+    {
+      "query": "site:ats.rippling.com \"Remote India\" \"Software Engineer\"",
+      "title": "Junior Software Engineer - Backend and Optimisation",
+      "url": "https://ats.rippling.com/benchmark-construction-technology/jobs/3bdf1ad9-5dfb-4156-8873-2682ea823138",
+      "content": "Our systems translate architectural drawings into detailed digital representations of homes — including framing systems, materials, and structural components — that can drive downstream automation, analysis, and construction workflows. Engineering Remote (India) Share on: [...] This is an early-career role for someone with strong programming and mathematical fundamentals who wants to grow through hands-on work on real engineering systems. ## What You’ll Do ## Who We’re Looking For ## What Makes You a Great Fit ## Bonus Points ## What We Offer About Benchmark Construction Technology [...] Benchmark Construction Technology ## Junior Software Engineer - Backend and Optimisation ## About the Role You’ll work alongside experienced engineers to build and improve the backend APIs and mathematical systems behind our design engine. You’ll contribute to optimization models, geometric algorithms, and simulation systems that translate plan information into physically valid 3D building structures.",
+      "score": 0.6044228,
+      "host": "ats.rippling.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "rippling",
+        "atsSlug": "benchmark-construction-technology",
+        "reason": "official_rippling_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:ats.rippling.com \"Remote India\" \"Software Engineer\"",
+      "title": "Careers at Aubrant Digitial | Aubrant Digital",
+      "url": "https://ats.rippling.com/epic-software/jobs",
+      "content": "Delivery Escazu, Costa Rica Delivery LATAM, Remote Delivery Remote - india, India Delivery Remote - india, India Delivery Hyderabad, India Delivery LATAM, Remote [...] Careers at Aubrant Digitial ### Careers at Aubrant Digitial ###### Join us at Aubrant Digital. Apply Today! ### Delivery Delivery Remote (Costa Rica) Delivery Hybrid (Hyderabad, Telangana, IN) Delivery India Delivery Remote (Costa Rica) Delivery Hybrid (Hyderabad, Telangana, IN) Delivery Escazu, Costa Rica Delivery Hybrid (Hyderabad, Telangana, IN) Delivery LATAM, Remote Delivery Costa Rica Delivery Escazu, Costa Rica Delivery Escazu, Costa Rica Delivery",
+      "score": 0.084681965,
+      "host": "ats.rippling.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "rippling",
+        "atsSlug": "epic-software",
+        "reason": "official_rippling_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer\"",
+      "title": "Software Engineer (Remote) @ Careway Health",
+      "url": "https://jobs.ashbyhq.com/careway/f7bc5fce-abe3-490e-ab6b-d3eb1e7be423",
+      "content": "Careway Health Software Engineer (Remote) Location India Employment Type Full time … 30+ years of experience. We're building an AI-native EHR. You can model",
+      "score": 0.73755574,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "careway",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer\"",
+      "title": "Full-Stack Software Engineer, Growth @ Everis",
+      "url": "https://jobs.ashbyhq.com/everis/11609271-e3db-4894-a003-2f3cbd067878",
+      "content": "Everis # Full-Stack Software Engineer, Growth ## Location Remote; Egypt; India; Pakistan; Philippines; Poland; Turkey; Ukraine ## Employment Type Full time ## Location Type Remote ## Department Engineering ## Compensation $80K – $120K Location: 100% remote Salary: $80,000-$120,000 USD annually, depending on experience Experience required: 2+ years building and shipping production software Education: No degree required; a relevant degree is preferred. [...] ## What You'll Bring [...] Strong foundations in APIs, data modelling, testing, debugging, release practices, and production monitoring. Direct mobile-app growth is strongly preferred; experience with our stack or a close equivalent, plus App Store or Google Play subscriptions, is a strong advantage.",
+      "score": 0.7279179,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "everis",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Full Stack Engineer\"",
+      "title": "Full-Stack Engineer (Remote) @ Tempo",
+      "url": "https://jobs.ashbyhq.com/tempo/374cb123-0dde-427f-a907-e59b66d14624",
+      "content": "Tempo # Full-Stack Engineer (Remote) ## Location Brazil (Remote); Argentina (Remote); India (Remote); Philippines - Remote ## Employment Type Full time ## Location Type Remote ## Department EngineeringEngineering (Agent+) ## Job Overview [...] ## Job Overview As a full-stack engineer at Tempo, you will play a pivotal role. Your focus will be on developing intuitive, high-performance web applications within our AI-powered visual IDE. You'll collaborate with a cross-functional team, contributing your technical expertise to create seamless experiences for designers and developers. ## Key Responsibilities [...] Bachelor’s degree in Computer Science, Engineering, or related field — or equivalent practical experience. 2+ years experience as a full-stack developer (startup/product experience preferred). Strong proficiency in TypeScript and modern React development (HTML/CSS/JS fundamentals). Experience with Tailwind CSS and building responsive, adaptive interfaces. Working experience with Sadupabase (Postgres/Auth/Storage) and Supabase Edge Functions.",
+      "score": 0.7711725,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "tempo",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Product Engineer\"",
+      "title": "Frontend Engineer (India/Remote) @ Soulside AI",
+      "url": "https://jobs.ashbyhq.com/Soulside%20AI/7cdf48ca-e4f7-40f2-9521-0368cf9d0cba",
+      "content": "Title: Frontend Engineer (India/Remote) @ Soulside AI ## Location. This is your chance to join an early-stage team and play a critical role in shaping a platform that every behavioral health organization will depend on. You will own the technical logic and high-fidelity data structures that ensure our platform remains reliable as we scale from ten clinics to ten thousand. * Foundation for Growth: As an early hire, you aren't just fixing bugs; you are building the internal systems and workflows that will define how Soulside scales. Your ability to solve complex mapping puzzles and maintain platform stability is what allows our core team to innovate at speed. * Direct Impact on Care: Every optimization you make and every technical challenge you solve directly reduces administrative burnout for clinicians, meaning more patients get the high-quality mental health care they need. We are seeking a Frontend Engineer to join our early team to help build and scale a platform that thousands of clinicians will rely on. You will be responsible for developing high-performance user interfaces, maintaining the core product, and ensuring our systems are perfectly configured for a diverse range of ",
+      "score": 0.60245985,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "Soulside AI",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Product Engineer\"",
+      "title": "Backend Engineer (India/Remote) @ Soulside AI",
+      "url": "https://jobs.ashbyhq.com/Soulside%20AI/041401b5-bd04-4c78-aff4-4b713c3627ae",
+      "content": "Title: Backend Engineer (India/Remote) @ Soulside AI ## Location. We're scaling fast and building the infrastructure that will power mental healthcare for decades. This is your chance to join as a founding engineer and shape a platform that every behavioral health organization will depend on. * Work directly with founders on architecture decisions that will scale with our growth. * Build distributed systems handling clinical healthcare data using Spring Boot & Kafka. We're seeking a Backend Engineer to join our core team as we build technology that transforms behavioral health care. As one of our early engineering hires, you'll have outsized impact on our technical architecture, product direction, and company culture. You'll be responsible for designing and implementing scalable backend systems that process sensitive healthcare data, working with distributed architectures that support real-time patient interactions, and contributing to AI-driven clinical tools that directly impact patient outcomes. This is a unique opportunity to shape the technical foundation of a company that's revolutionizing mental health care, with significant equity upside and the autonomy to make architectur",
+      "score": 0.57894874,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "Soulside AI",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\"",
+      "title": "Full Stack AI Engineer @ Outmarket AI",
+      "url": "https://jobs.ashbyhq.com/outmarket/716e3319-1d72-4f8d-b5d9-efb9de1cf72f",
+      "content": "Remote (US/India). We are hiring a Full Stack AI Engineer to work across the product and technical stack, from AI workflows and backend systems to frontend",
+      "score": 0.8232293,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "outmarket",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Applied AI Engineer\"",
+      "title": "Applied AI Engineer @ Bjak",
+      "url": "https://jobs.ashbyhq.com/bjakcareer/416c3505-bc04-4b6e-8c60-fae0ea8b947e",
+      "content": "This role is remote, but candidates must be based in India. We are hiring specifically for this market, so applicants should already be based in India.",
+      "score": 0.7969415,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "ashby",
+        "atsSlug": "bjakcareer",
+        "reason": "official_ashby_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    }
+  ],
   "rejectedLeads": [
     {
-      "query": "\"MoEngage\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-      "title": "Careers",
-      "url": "https://www.ashbyhq.com/careers",
-      "content": "## Careers # Join a team that strives to do their best work every day. © 2026Ashby, Inc. G2 Logo SoC2 ## Product Ashby All-in-one • StartupsAshby All-in-one • GrowthAshby All-in-one • EnterpriseAshby Analytics Product UpdatesIntegrationsCustomersPricingSecurity ## Resources Migrating to AshbyAshby vs. GreenhouseAshby vs. LeverAshby vs. SmartRecruitersSupportBlogOffer Accepted PodcastTrends ReportTerms and PoliciesPrivacy PolicyStatusPartners ## Company Our StoryCareersTeam [...] ## Developers APIVulnerability Disclosure",
-      "score": 0.22530621,
-      "host": "ashbyhq.com",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "ats_vendor_marketing_or_own_careers_page",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": false,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "\"Advantage Club\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-      "title": "Workday Careers | Your work days are brighter here.",
-      "url": "https://www.workday.com/en-us/company/careers/overview.html",
-      "content": "## brighter work days Find your place to shine. Your unique skills and perspective matter here. Explore our teams to find where your talent can shine bright and have the biggest influence. Find your place to shine. Your unique skills and perspective matter here. Explore our teams to find where your talent can shine bright and have the biggest influence. Engineering and Technology Build with smart teammates to solve tough problems. Every line of code shapes how millions work and live. [...] AI and Machine Learning Push the boundaries of next-gen AI and ML and help create a future of work powered by curiosity and rooted in integrity. Cybersecurity Millions trust us with their data. Your skills protect over one trillion transactions and the people behind them. Product Management Become one of the first users of our products—improving tools for yourself and then sharing them at scale. Consulting and CX [...] High-performance fun that delivers. We move fast, back each other up, and keep things enjoyable while driving real value for our customers. ''",
-      "score": 0.23090285,
-      "host": "workday.com",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "ats_vendor_marketing_or_own_careers_page",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "\"Avataar\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-      "title": "Engineering and Technology Roles at Workday | Workday US",
-      "url": "https://www.workday.com/en-us/company/careers/engineering-and-technology.html",
-      "content": "Aislinn talks about making user experiences accessible and inclusive. That’s designing with AI and empathy. Building better solutions. See how Fatma channels her curiosity and innovative spirit to build smarter, brighter solutions. Come build the future of work with us. Come build the future of work with us. Software Engineer Design and scale systems, no matter the language or tool, and deliver high-quality Workday software that drives results. Software Engineer [...] Software Engineer Design and scale systems, no matter the language or tool, and deliver high-quality Workday software that drives results. Site Reliability Engineer (SRE) Solve scale challenges, set SLIs/SLOs, and help teams ship durable systems that keep services reliable. Site Reliability Engineer (SRE) Solve scale challenges, set SLIs/SLOs, and help teams ship durable systems that keep services reliable. Full Stack Engineer [...] Innovate with AI and one of the world’s largest datasets to expand your skills and transform work for 75+ million users. '' Cybersecurity Join a team of top developers and engineers, where security is a core principle, not an afterthought. Cybersecurity Join a team of top developers and en",
-      "score": 0.21955535,
-      "host": "workday.com",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "ats_vendor_marketing_or_own_careers_page",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "\"MoEngage\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-      "title": "Senior Solutions Engineer at MoEngage Inc",
-      "url": "https://startup.jobs/senior-solutions-engineer-moengage-inc-4494783",
-      "content": "Contact usPricingUpgrade to ProTwitter Post a job Existing customer? Log in RolesEngineeringSenior Solutions Engineer Image 5: MoEngage Inc MoEngage Inc # Senior Solutions Engineer Bengaluru, India Full-Time Remote [...] Bachelor's Degree in Computer Science, or equivalent Overall experience in customer facing role (Support/Integration Support) 2+ years as a Developer Support Engineer or a Technical Support Engineer in Cloud/SaaS companies or products 2+ years of API or SDK implementation and/or integration JavaScript, iOS or Android support experience Image 6: MoEngage IncMoEngage Inc [...] MoEngageis an insights-led customer engagement platform, trusted by 1,200+ global consumer brands.As a_Great Place to Work Company_we are a young, fast-paced and intelligent customer engagement platform that fosters a culture of innovation, ownership, freedom, and fun while building future-ready technology products. Sitting at a conflux of diverse technologies like _Artificial Intelligence, Big Data, Web & Mobile platforms_, MoEngage technology analyzes billions of data points generated by",
-      "score": 0.52173984,
-      "host": "startup.jobs",
+      "query": "site:careers.kula.ai \"Remote India\" \"Software Engineer\" -\"ats-test\"",
+      "title": "Lead Software Engineer in Test (SDET) - Multiplier Technologies Private Limited",
+      "url": "https://careers.kula.ai/usemultiplier/25734",
+      "content": "Job Details Logo Lead Software Engineer in Test (SDET) Job type: Full Time · Department: Quality · Work type: Remote Bengaluru, Karnataka, India ### About us: The global hiring revolution is shaping a future where talent can thrive everywhere, driving innovation and progress on a global scale. [...] 7+ years of industry experience, with at least 2 years in a lead position within a SaaS. Deep understanding of testing methodologies, techniques, and tools, with experience leading test efforts for large-scale, customer-facing applications and APIs. Strong experience in test automation frameworks, CI/CD pipelines, and scripting languages for automation. Ability to lead by example, mentor a diverse team, and influence cross-functional teams in a remote-first environment. [...] Spearhead efforts to integrate automation at every opportunity. Lead the creation of automated test suites and frameworks to boost efficiency and accelerate delivery cycles. Work alongside engineers to enhance integration and performance testing, and ensure the reliability of our product across various environments. Dive into technical details, analyse logs, troubleshoot complex issues, and refine quality processes",
+      "score": 0.46657884,
+      "host": "careers.kula.ai",
       "classification": {
         "type": "spam",
         "decision": "reject",
@@ -172,46 +688,12 @@
       }
     },
     {
-      "query": "\"MoEngage\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-      "title": "Work with MoEngage - Careers & Job Openings",
-      "url": "https://www.moengage.com/careers",
-      "content": "### 1.4 Billion+ emails sent per month ### 1.2 Billion+ MAUs engaged per month ## Awards & Recognitions ### Progressive Place To Work The Economic Times recognizes MoEngage as a Progressive Place to Work for the year 2023-24 ### Great Place to Work – Certified™ MoEngage receives Great Place to Work® Certification in India and the USA for the year 2024-2025 ### Employee Excellence 2022 Acknowledged as a part of Employee Excellence 2022 by The Economic Times [...] quote What I love the most about my job at MoEngage is the freedom and flexibility I have to bring my ideas to life. I can try out new ideas, experiment, learn and measure traction. It feels awesome to develop products that can potentially reach millions of users. customer Nikhil Iyer Product Manager - Campaigns, India ## Life at MoEngage [...] Be part of an amazing work culture that encourages learning, innovation, and fun. Work with like-minded friends and colleagues. Hop on-board a company that takes care of your overall well-being ## Good Times at MoEngage ## Global Reach + Local Investment We have a strong global presence, with offices in nine countries and more than 250 team members who are passionate in driving custo",
-      "score": 0.47943115,
-      "host": "moengage.com",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": false,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "\"MoEngage\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-      "title": "MoEngage - Agentic customer engagement platform for the customer-obsessed marketers & product owners.",
-      "url": "https://www.linkedin.com/company/moengage/jobs",
-      "content": "(71,196 open jobs). Executive (690,514 open jobs). Consultant (760,907 open jobs). Engineering Manager (145,990 open jobs). Research Analyst (62,874 open jobs). Key Account Manager (41,260 open jobs). Software Engineer (300,699 open jobs) [...] Additional jobs info: Manager (1,880,925 open jobs). Engineer (555,845 open jobs). Analyst (694,057 open jobs). Developer (258,935 open jobs). Account Manager (121,519 open jobs). Marketing Manager (106,879 open jobs). Project Manager (253,048 open jobs). Associate (1,091,945 open jobs). Salesperson (172,678 open jobs). Implementation Manager (138,098 open jobs). Sales Manager (310,050 open jobs). Account Executive (71,457 open jobs). Specialist (768,666 open jobs). Intern (71,196 open jobs). [...] CleverTap (Technology, Information and Internet): (San Francisco, California); WebEngage (Technology, Information and Internet): (Mumbai, Maharashtra); Whatfix (Software Development): (San Jose, CA); Freshworks (Software Development): (San Mateo, California); Netcore (Technology, Information and Internet): (Mumbai, Maharashtra); Razorpay (Software Development): (Bangalore, Karnataka); BrowserStack (Software Development): (Dublin, Dublin); Yellow.a",
-      "score": 0.3936186,
-      "host": "linkedin.com",
-      "classification": {
-        "type": "aggregator",
-        "decision": "reject",
-        "rejectReason": "broad_aggregator_or_noisy_board",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "\"MoEngage\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-      "title": "Ubiminds",
-      "url": "https://jobs.lever.co/Ubiminds",
-      "content": "Lever logo [...] Ubiminds logo ##### Join our Talent Community ##### Sr. Technical Account Manager - Automation Test Engineer (556) ##### Sr. Technical Account Manager - Automation Test Engineer (557) ##### Tech Lead - Sr. Software Engineer - Python + React (521) ##### Senior Full Stack Engineer .NET / React (554) ##### Senior Software Engineer - .NET, Node.js, Python (531) ##### Staff Backend Engineer Rust (561) ##### Senior Software Engineer - React + .Net (522) [...] ##### Mid-Level Full Stack Engineer .NET + Angular (559) ##### Principal Full Stack - .NET / Angular 18 + AI-First Development (538) ##### Principal Full Stack Engineer - NET ecosystem (547) ##### Principal Full Stack Engineer : AI First Development (542) ##### Senior AI Software Architect (553) ##### Senior Full Stack Engineer - NET ecosystem (545) ##### Senior Full Stack Software Engineer - .NET 8 / Angular (551) ##### Senior Software Engineer – .NET / Angular (558) (6 months+)",
-      "score": 0.0487536,
-      "host": "jobs.lever.co",
+      "query": "site:careers.kula.ai \"Remote India\" \"Software Engineer\" -\"ats-test\"",
+      "title": "Multiplier Technologies Private Limited",
+      "url": "https://careers.kula.ai/usemultiplier",
+      "content": "Full Time• On-Site Apply Now GTM Analytics Senior Salesforce Architect Bengaluru, Karnataka, India; London, England, United Kingdom (Remote); Dublin, County Dublin, Ireland (Remote)+ 2 locations Full Time• Hybrid Apply Now Quality Lead Software Engineer in Test (SDET) Bengaluru, Karnataka, India Full Time• Remote Apply Now Business Development Business Development Representative New York, New York, United States Full Time• On-Site Apply Now Business Development [...] Full Time• On-Site Apply Now Revenue Marketing Manager/Senior Manager - Partner Marketing United States Full Time• Remote Apply Now Legal and Compliance Associate Counsel Offboarding & Litigation (NAMER) Full Time• Remote Apply Now TechOps Senior Manager IT & Security Bengaluru, Karnataka, India Full Time• Remote Apply Now Software Development Lead Software Engineer - Full Stack Ho Chi Minh City, Ho Chi Minh City, Vietnam; Bengaluru, Karnataka, India Full Time• Remote [...] Singapore (Remote); Sydney, New South Wales, Australia (Remote) Full Time• Hybrid Apply Now Value Added Services Benefits Solutions Specialist/Sr Specialist - EMEA Bengaluru, Karnataka, India; Pune, Maharashtra, India Full Time• On-Site Apply Now So",
+      "score": 0.4513029,
+      "host": "careers.kula.ai",
       "classification": {
         "type": "spam",
         "decision": "reject",
@@ -219,16 +701,50 @@
         "atsType": "",
         "atsSlug": "",
         "roleEvidence": true,
-        "remoteEvidence": false
+        "remoteEvidence": true
       }
     },
     {
-      "query": "\"Advantage Club\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-      "title": "JumpCloud - Software Engineer, Auth & Access - India",
-      "url": "https://jobs.lever.co/jumpcloud/756b176a-817b-4088-8eda-af8fbb389f9a",
-      "content": "JumpCloud Home Page Lever logo [...] This role focuses heavily on implementing modern, secure web authentication protocols, integrating seamless identity workflows, and aggressively leveraging AI-assisted development tools (like GitHub Copilot and Cursor) to write high-quality code and accelerate feature velocity. ### What You Will Do: Backend Development: Develop, test, and deploy scalable, secure, and well-documented microservices using Go, Python, and/or Node.js. [...] Collaborative Engineering: Partner with product managers and senior engineers across multiple time zones to refine requirements, assess technical feasibility, and participate in thorough code reviews. ### What We’re Looking For: Experience: 3–5 years of professional experience in software development, with a strong emphasis on backend systems and API development. Core Technical Stack: Proficiency in Go, Node.js, and/or Python.",
-      "score": 0.3738078,
-      "host": "jobs.lever.co",
+      "query": "site:ats.rippling.com \"Remote India\" \"Software Engineer\"",
+      "title": "AI/ML Engineer",
+      "url": "https://ats.rippling.com/luma-financial-technologies/jobs/c2831480-00cb-4f8a-b2fa-a649d1b3568c",
+      "content": "What you'll do o Collaborate with cross-functional teams to integrate AI/ML functionalities into our multi-product, multi-issuer platform. Qualifications #LI-Remote Engineering Remote (India) Share on: [...] We are seeking a talented AI/ML Engineer with a minimum of 3 years of hands-on experience in the AI/ML domain. This exciting opportunity, based in India and reporting to the Software Development Manager, is your chance to build AI solutions from the ground up, working alongside the largest global clients in our industry.The ideal candidate will have a robust background in developing and deploying advanced machine learning models and generative AI (GenAI) solutions. You will play a pivotal role [...] play a pivotal role in integrating cutting-edge AI/ML capabilities—ranging from GenAI, Agents, ML Models, and Prompting Techniques to OCR, Vector Databases, and Retrieval Augmented Generation (RAG)—into our platform. Experience with AWS infrastructure, including AWS SageMaker and Bedrock, is considered a plus. More importantly, we’re looking for some who is eager to experiment, innovate, and delivery impactful AI-driven solutions.",
+      "score": 0.52524763,
+      "host": "ats.rippling.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer\"",
+      "title": "Software Development Engineer III @ Emergence ...",
+      "url": "https://jobs.ashbyhq.com/emergence/c72a7952-5d8a-4b2e-b0b2-0e349152fefd",
+      "content": "Remote - India/MENA. Fully remote with flexible work hours Professional development budget for courses, conferences, and certifications",
+      "score": 0.6729558,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer\"",
+      "title": "Wisdom AI",
+      "url": "https://jobs.ashbyhq.com/Wisdom-AI",
+      "content": "Wisdom AI # Open Positions (18) Filters: No filters applied ## Design ### Senior Product Designer - UI/UX Design • San Mateo • Full time • On-site ## Engineering ### Research Engineer/ Applied Scientist Engineering • San Mateo • Full time • On-site### Software Engineer, Backend Engineering • Bengaluru • Full time • On-site### Software Engineer, Backend Engineering • San Mateo • Full time • On-site### Software Engineer, Frontend/Fullstack [...] Engineering • Bengaluru • Full time • On-site### Software Engineer, Frontend/Fullstack Engineering • San Mateo • Full time • On-site### Software Engineer, NLP/Machine Learning Engineering • Bengaluru • Full time • On-site### Software Engineer, NLP/Machine Learning Engineering • San Mateo • Full time • On-site### Software Engineer, Platforms Engineering • San Mateo • Full time • On-site### Software Engineer, Platforms [...] Engineering • Bengaluru • Full time • On-site### Technical Lead & Manager Engineering • Bengaluru • Full time • On-site ## Field Engineering ### Agentic Context Engineer - Bengaluru, India Field Engineering • Bengaluru • Full time • On-site### Technical Support Engineer (Bengaluru) Field Engineering • Bengaluru • Full time ",
+      "score": 0.27902034,
+      "host": "jobs.ashbyhq.com",
       "classification": {
         "type": "spam",
         "decision": "reject",
@@ -240,16 +756,16 @@
       }
     },
     {
-      "query": "\"Avataar\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-      "title": "Remote Jobs at Ashby",
-      "url": "https://www.remoterocketship.com/company/ashby",
-      "content": "Popular Jobs Remote data analyst jobsRemote customer support jobsRemote executive assistant jobsRemote marketing jobsRemote product designer jobsRemote product manager jobsRemote project manager jobsRemote recruiter jobsRemote sales jobsRemote software engineer jobs Jobs by Type [...] Ashby is a software development company that specializes in providing hiring solutions for high-growth companies. Their platform enables teams of all sizes to manage an efficient and effective hiring process, helping organizations achieve their ambitious growth targets. Notable clients include Opendoor, Figma, Notion, Deel, and Modern Treasury. 💼 Job Title 🌍 Your Location 💵 Minimum Salary ⚪️ Experience Image 7Is on LinkedIn? Show all filters [...] Search Search Jobs by countrySearch jobs by citySearch jobs by job titleSearch entry-level jobsSearch junior-level jobsSearch senior-level jobsSearch jobs by tech stackSearch jobs by contract typeSearch remote internshipsSearch remote part-time jobs Remote jobs Anywhere in the World Companies Hiring Anywhere in the WorldCompanies Hiring Sales People Anywhere in the WorldCompanies Hiring Software Engineers Anywhere in the World Resources",
-      "score": 0.37786257,
-      "host": "remoterocketship.com",
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer\"",
+      "title": "Senior Software Engineer - Frontend @ SigNoz",
+      "url": "https://jobs.ashbyhq.com/signoz/bb540719-7344-4e98-88b9-92446d58f437",
+      "content": "SigNoz # Senior Software Engineer - Frontend ## Location ## Employment Type Full time ## Location Type Remote ## Department Engineering We’re looking for frontend engineers who are excited about: Building data-intensive products that developers use for hours every day Making complex, multi-module workflows feel simple and intuitive Pushing React performance so the UI never gets in the way—especially during a production incident ## About SigNoz [...] ## How we work We are remote-first and have no offices. Work from wherever you do your best work. We are a small, experienced team, so individual contributions have visible impact. Engineers have meaningful ownership over both technical decisions and the product experience. We move quickly, talk directly with users, and continuously improve what we ship. Observability is a large and growing market, but more importantly, it is a space full of difficult product and engineering problems. [...] ## What we’re looking for You may be a good fit if:",
+      "score": 0.19475074,
+      "host": "jobs.ashbyhq.com",
       "classification": {
-        "type": "aggregator",
+        "type": "spam",
         "decision": "reject",
-        "rejectReason": "broad_aggregator_or_noisy_board",
+        "rejectReason": "senior_or_noisy_role",
         "atsType": "",
         "atsSlug": "",
         "roleEvidence": true,
@@ -257,23 +773,243 @@
       }
     },
     {
-      "query": "\"Avataar\" careers \"Software Engineer\" \"India\" \"Remote\" greenhouse OR lever OR ashby OR workday",
-      "title": "Skip LinkedIn and search jobs directly from ATS systems ...",
-      "url": "https://www.reddit.com/r/jobsearchhacks/comments/1e9kaux/skip_linkedin_and_search_jobs_directly_from_ats",
-      "content": "Skip to main contentSkip LinkedIn and search jobs directly from ATS systems like Workday, Greenhouse, Lever.co etc : r/jobsearchhacks Open menu Open navigation Sign Up capacitor.kurrent.io Image 5: Thumbnail image: We built the ultimate observability tool for coding sessions (and it's free) Image 6: u/ValuEdge avataru/ValuEdge•Promoted I built a screener that starts with estimated fair value, then checks quality, growth and financial safety. [...] Skip LinkedIn and search jobs directly from ATS systems like Workday, Greenhouse, Lever.co etcImage 37 r/recruitinghell•2y ago ### Skip LinkedIn and search jobs directly from ATS systems like Workday, Greenhouse, Lever.co etc Image 38: r/recruitinghell - Skip LinkedIn and search jobs directly from ATS systems like Workday, Greenhouse, Lever.co etc 122 upvotes ·22 comments [...] # Comments Section The intext:\"apply\" part is needed to only search for pages where you have an apply button. Then the OR part is used if you want to search for multiple jobs matching your role. And most importantly, configure Google to only show results from the last 24 hours. That way you can be sure you are amongst the first ones to apply for a job, maximising y",
-      "score": 0.29541332,
-      "host": "reddit.com",
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Full Stack Engineer\"",
+      "title": "Senior Software Engineer - Backend/Fullstack [India] @ FurtherAI",
+      "url": "https://jobs.ashbyhq.com/furtherai/fdbf6b32-97e5-49a7-9296-d7f38f265b1a?embed=js",
+      "content": "# Senior Software Engineer - Backend/Fullstack [India] ## Location India ## Employment Type Full time ## Location Type Remote ## Department Engineering ## Compensation ₹50 – ₹100 • Offers Equity ### Role Details Location: India. ### About Us At FurtherAI, we’re building the next generation of AI agents for the insurance industry - a trillion-dollar market ready for transformation. [...] ### What You’ll Do Build and scale the core product, ensuring performance, reliability, and continuous improvement. Own significant portions of the backend stack in Python. Collaborate directly with founders to set the technical direction. Operate with extreme ownership in a fast-paced, high-output environment. ### What We’re Looking For [...] 5+ years building products. Strong experience with backend systems (Python preferred). Clear communicator - both in person and in writing. Bonus: background in B2B SaaS and 0 - 1 experience Above all: drive, grit, and ownership. If you excel here, other requirements are secondary",
+      "score": 0.7407191,
+      "host": "jobs.ashbyhq.com",
       "classification": {
         "type": "spam",
         "decision": "reject",
-        "rejectReason": "not_job_or_careers_url",
+        "rejectReason": "senior_or_noisy_role",
         "atsType": "",
         "atsSlug": "",
-        "roleEvidence": false,
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Backend Engineer\"",
+      "title": "Senior Backend Engineer @ Made Card",
+      "url": "https://jobs.ashbyhq.com/madecard/d4c8ba21-ded6-4d43-8f5d-76a22d20e1de",
+      "content": "Remote ... You'll be an early senior backend engineer on our growing teams in India or Brazil, shaping how our core systems are built and scaled.",
+      "score": 0.7293082,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Backend Engineer\"",
+      "title": "Silver.dev",
+      "url": "https://jobs.ashbyhq.com/silver",
+      "content": "$120K – $180K • $40K – $60K Equity### DualEntry - Senior Staff Backend Engineer Engineering • Remote; Argentina; Brazil; Uruguay • Full time $140K – $250K • $50K – $80K Equity### Fullstack Engineers who want to move to SF Engineering • Remote • Full time### Fullstack Product Engineer (Python/Angular) Engineering • Argentina • Full time • Remote $60K – $90K### Fundable - Backend Engineer (TypeScript/Node.js or Python) Engineering • Argentina; Argentina • Full time • Remote [...] Engineering • Argentina • Full time • Remote $72K – $78K • Offers Equity### Serie B - Fintech Company - Lead Engineering Engineering • Remote; Argentina; Uruguay • Full time $67K – $78K • 100usd in app benefits, Insurance Policy, 15 PTO### Serie B - Fintech Company - Software Engineer Engineering • Remote; Argentina; Uruguay • Full time • Remote $54K – $63K • 100usd in app benefits, Insurance Policy, 15 PTO### ShareCare - Backend Engineer (Python) [...] Engineering • Argentina; Uruguay • Full time • Remote $60K – $80K • Learning Budget### Siena - Fullstack Engineer Engineering • Remote; Argentina • Full time $80K – $120K • Offers Equity • PTO, Company Equipment, Equity### Siena - Platform Experience Engineer",
+      "score": 0.2506976,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Product Engineer\"",
+      "title": "Full Stack Engineer, India - Remote @ Joist AI",
+      "url": "https://jobs.ashbyhq.com/joist-ai/57fa7964-9f17-4f9a-8be0-fcfb454afdf9",
+      "content": "Title: Full Stack Engineer, India - Remote @ Joist AI # Full Stack Engineer, India - Remote. ## Location. ## Department. Joist AI is the premier content enablement and revenue operations platform built specifically for the Architecture, Engineering, and Construction (AEC) industry. We work with top-tier architectural and engineering firms, ENR-ranked contractors, and global engineering consultancies to help their teams deliver winning proposals with greater speed, precision, and consistency at an enterprise scale. Founded in 2021 and backed by SignalFire and Building Ventures, Joist AI has achieved strong year-over-year revenue growth. We are hiring to expand our Enterprise team as we modernize how the AEC industry operates. ## **About the role**. We are seeking a Senior Full-Stack Engineer to join our engineering team. In this role, you will work closely with the product team to design, develop, and maintain web applications. You will be responsible for ensuring the performance, scalability, and security of the product. * Design and develop web applications using React, Python, and FastAPI within an AWS environment (Lambda, RDS, Step Functions, S3). * Architect scalable, secure so",
+      "score": 0.6320719,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Product Engineer\"",
+      "title": "Atlan Jobs",
+      "url": "https://jobs.ashbyhq.com/atlan",
+      "content": "Image 1: Atlan # Open Positions (5) Filters: Reset filters No filters applied ## Engineering ### Senior Engineering Manager - Data Platform Engineering • India • Full time • Remote ## IT & Security ### Field Security Engineer IT & Security • India; Ireland; United Kingdom • Full time • Remote### Security Engineer (Automation & AI) IT & Security • India • Full time • Remote### Senior Security Engineer - Corporate Security IT & Security • India • Full time • Remote ## Marketing [...] ## Marketing ### Business Development Representative Marketing • India • Full time • Remote Powered by Privacy PolicySecurityVulnerability Disclosure",
+      "score": 0.29931557,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Founding Engineer\"",
+      "title": "Pear VC Jobs",
+      "url": "https://jobs.ashbyhq.com/Pear-VC",
+      "content": "## Oodle ### Founding Engineer - Frontend - Oodle (Bangalore, India) Oodle • Bangalore • Full time### Founding Engineer (Distributed Systems) - Oodle - Bangalore, India Oodle • Remote • Full time • Remote### Founding SDR - SF Bay Area (Onsite only) Oodle • San Francisco Bay Area • Full time • On-site ## Paxos ### General Application Paxos • New York City; Remote; San Francisco • Full time ## Pay-i ### Senior DevOps Engineer - Pay-i [...] Pear VC Explore job opportunities at Pear's portfolio companies! Use the \"Department\" filter to browse openings by specific companies. If you're interested in roles at Pear VC itself, simply select \"Pear\" under the \"Department\" filter. # Open Positions (86) No filters applied ## Abacus ### Founding Engineer - Abacus Abacus • San Francisco • Full time • Remote ## AI Frontdesk ### Founding Sales Development Representative AI Frontdesk • New York City • Full time ## Andera [...] ## Matter ### Chief of Staff/Business Operations - Matter Intelligence Matter • San Francisco Bay Area; Remote • Full time### Subject Matter Expert (SME) - Matter Intelligence Matter • Remote • Part time • Remote ## Modo ### Founding Engineer Modo • San Francisco Bay Area • Fu",
+      "score": 0.6882385,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Founding Engineer\"",
+      "title": "Cartesia",
+      "url": "https://jobs.ashbyhq.com/cartesia",
+      "content": "Engineering • Bangalore • Full time • Remote ## GTM ### GTM Strategist GTM • \\HQ - San Francisco, CA • Full time • On-site### Scaled Customer Success Manager GTM • \\HQ - San Francisco, CA • Full time • On-site### Strategic Partnerships Manager GTM • \\HQ - San Francisco, CA • Full time • On-site### Technical Account Manager GTM • \\HQ - San Francisco, CA • Full time • On-site ## People ### Business Recruiter [...] Product • Remote • Contract • Remote### Language Lead - French (Contract) Product • Remote • Contract • Remote### Language Lead - Hindi (Contract) Product • Remote • Contract • Remote### Language Lead - Japanese (Contract) Product • Remote • Contract • Remote### Product & Research Operations Manager, Human Data Product • \\HQ - San Francisco, CA • Full time • On-site### Product Manager, Infrastructure Product • \\HQ - San Francisco, CA • Full time • On-site### Product Support Engineer [...] People • \\HQ - San Francisco, CA • Full time • On-site### Founding Recruiter, India People • Bangalore • Full time### Technical Recruiter, Research People • \\HQ - San Francisco, CA • Full time • On-site### Technical Sourcer People • \\HQ - San Francisco, CA • Full time • On-site### Workplac",
+      "score": 0.062749125,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\"",
+      "title": "Senior AI Engineer, AI Systems (India) @ Credo.AI",
+      "url": "https://jobs.ashbyhq.com/credo.ai/73f15a77-9b84-46de-bd9e-bf76f70b6d84",
+      "content": "Senior AI Engineer, AI Systems (India) India Remote Employment Type. This is a senior technical at scale. You will write code, ship systems, and own technical",
+      "score": 0.79369855,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\"",
+      "title": "interface.ai",
+      "url": "https://jobs.ashbyhq.com/interface-ai",
+      "content": "### Applied AI Engineer - Hiring Automation (CEO's Office) Engineering • Remote • Full time • Remote $220K – $260K### Chief Engineer (Principal Engineer) Engineering • Remote • Full time • Remote $330K – $375K • Offers Equity### Chief Engineer (Staff Engineer) Engineering • Remote • Full time • Remote $330K – $375K • Offers Equity### Head of Security & Privacy Engineering Engineering • Remote • Full time • Remote $260K – $350K • Offers Equity### Senior Software Engineer Engineering • Remote • [...] • Remote • Full time • Remote $350K – $500K • 1% – 2%### VP of Product Engineering Engineering • Remote • Full time • Remote $350K – $500K • Equity: 1% - 2% [...] • Remote • Full time • Remote $230K – $250K • Offers Equity### Software Engineer Engineering • San Francisco • Full time • On-site $135K – $175K### Software Engineer II Engineering • San Francisco • Full time • On-site $170K – $215K### Staff Engineer, Security & Compliance Engineering • Remote • Full time • Remote $275K – $315K • Offers Equity### Staff Software Engineer Engineering • Remote • Full time • Remote $260K – $310K • Offers Equity### VP of Platform Engineering Engineering • Remote •",
+      "score": 0.4009141,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\"",
+      "title": "Full Stack AI Engineer @ Infinity",
+      "url": "https://jobs.ashbyhq.com/infinity-constellation/30fac65e-bcd7-4ecc-9477-fc7c8c8a9f52",
+      "content": "Image 1: Infinity Location: Remote (Global, EST working hours) Start Date: Rolling Please apply using the provided form, candidates who directly email will not be considered. ### About The Project We're building AI-native engineering team within Infinity, a holding company building full-stack AI businesses. We support portfolio companies by: Rapidly prototyping new product ideas to validate markets Providing flex capacity during high-growth phases [...] ### How We Work Asynchronous by default, with tight feedback loops and clear ownership High-trust, high-autonomy culture that values shipping, learning, and iterating Small, elite team of senior builders with experience across AI, product, and infrastructure ### How to Apply Send us: A short note in the application form on why this role fits you Links to past work, projects, or GitHub. Availability to start the contract phase [...] Occasionally embed with portfolio companies to support launches or unblock execution ### What We’re Looking For Required: Fluency in Python and experience using AI toolkits and APIs Experience rapidly building and iterating on proof-of-concept or MVPs Comfort using a blend of commercial APIs, open source,",
+      "score": 0.25326535,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Applied AI Engineer\"",
+      "title": "Senior Software Engineer, Applied AI",
+      "url": "https://jobs.ashbyhq.com/hackerone/f527a7f4-fb5d-45d8-9b79-ff360beed2c4",
+      "content": "Leaves of absence (including caregiver leave and leave under CO's Healthy Families and Workplaces Act) Employee Assistance Program Eligibility may differ by country We're committed to building a global team! For certain roles outside the United States, India, the U.K., and the Netherlands, we partner with Remote.com as our Employer of Record (EOR). Visa/work permit sponsorship is not available. _Employment at HackerOne is contingent on a background check._ [...] that enrich our culture – while still preserving the benefits of remote work. Must be able and willing to come to the office once per week (typically Thursdays). [...] ## What You Will Do Success in this role will be accomplished by delivering the responsibilities below in alignment with HackerOne’s Talent Principles: AI-First, Change Agility, Data-Driven Decision Making, and First Principles Problem Solving. Contribute to evolving our AI security agent Hai, implementing features that enable natural language security insights, improved reasoning, and secure action workflows.",
+      "score": 0.52773094,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Applied AI Engineer\"",
+      "title": "Articul8 Jobs",
+      "url": "https://jobs.ashbyhq.com/articul8",
+      "content": "Applied Research • Brazil/Remote • Full time • Hybrid### Principal Applied AI Researcher - Domain- Specific Models (Dublin, CA) Applied Research • Dublin, CA (HQ) • Full time • On-site### Principal Applied AI Researcher - Domain- Specific Models (India) Applied Research • India/Bengaluru • Full time • Hybrid### Senior Applied AI Researcher (Brazil) Applied Research • Brazil/Remote • Full time • Hybrid### Senior Applied AI Researcher (Dublin, CA) [...] Articul8 # Open Positions (20) No filters applied ## Applied Research ### Applied AI Researcher (Brazil) Applied Research • Brazil/Remote • Full time • Hybrid### Applied AI Researcher (Dublin, CA) Applied Research • Dublin, CA (HQ) • Full time### Applied AI Researcher (India) Applied Research • India/Bengaluru • Full time • Hybrid### Principal Applied AI Researcher - Domain- Specific Models (Brazil) [...] Applied Research • Dublin, CA (HQ) • Full time • On-site### Senior Applied AI Researcher (India) Applied Research • India/Bengaluru • Full time • Hybrid### Staff Applied AI Researcher - Agentic Reasoning Systems (Brazil) Applied Research • Dublin, CA (HQ) • Full time### Staff Applied AI Researcher - Agentic Reasoning Systems (Dublin,",
+      "score": 0.46060488,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote US; Remote India\" \"Software Engineer\"",
+      "title": "Software Engineer, US Remote",
+      "url": "https://jobs.ashbyhq.com/flipturn/aa3b37ae-15a6-4108-a81f-906282316b32/application",
+      "content": "Software Engineer, US Remote @ Flipturn. Remote (US), New York City. ### Autofill from resume. Upload your resume here to autofill key application fields. Please submit either a LinkedIn profile or resume. Please submit either a LinkedIn profile or resume. or drag and drop here. This site is protected by reCAPTCHA and the GooglePrivacy Policy andTerms of Service apply.",
+      "score": 0.5176446,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "remote_excludes_india",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.ashbyhq.com \"Remote US; Remote India\" \"Software Engineer\"",
+      "title": "Software Engineer, US Remote @ Flipturn",
+      "url": "https://jobs.ashbyhq.com/flipturn/aa3b37ae-15a6-4108-a81f-906282316b32",
+      "content": "# Software Engineer, US Remote. ## Location. ## Location Type. The rapid transition to electric vehicles (EVs) is the biggest change in transportation since the Model T. Flipturn is building the EV charging and energy platform for the next generation of sustainable transportation. We're already working with public EV charging sites and the largest forward-thinking Fortune 500 EV fleets. The rapid growth in electrification means growing our team! * Build a climate/sustainability-focused product, working on projects that directly impact real-life EV infrastructure. **Impact in the EV and energy industry**. By 2030, EVs will represent more than 60% of vehicles sold globally, with many millions of chargers being deployed every year, representing an enormous market opportunity. Flipturn is rapidly becoming the top choice for charging infrastructure in the US, Canada, and beyond. * Private EV charging for multiple Fortune 500 national fleets. * Public paid charging on highways and parking lots. * Semi-private workplace and multi-family charging. Over the next 10 years, EV adoption, building and industrial electrification, and increased AI data center load will require significant new tec",
+      "score": 0.49904844,
+      "host": "jobs.ashbyhq.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "remote_excludes_india",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
         "remoteEvidence": false
       }
     }
   ],
-  "errors": [],
-  "reclassifiedFromExisting": true
+  "errors": []
 }

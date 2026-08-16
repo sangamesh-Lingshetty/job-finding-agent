@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-14T20:04:48.001Z",
+  "generatedAt": "2026-08-16T17:26:14.055Z",
   "purpose": "Scout -> Verify -> Promote -> Measure for the 0-4 India Software Engineer lane. Report-only; no registry edits, cache writes, or Telegram sends.",
   "targetUser": {
     "id": "radar-scout-software-0-4",
@@ -9,24 +9,31 @@
     "experience_level": "0-4 years"
   },
   "config": {
-    "verifyLimit": 5,
+    "verifyLimit": 20,
     "verifyOffset": 0,
     "includeRepoAtsCandidates": true,
     "includeManualRemoteLeads": true,
-    "approvedLimit": 0,
-    "concurrency": 1,
-    "companyTimeoutMs": 30000,
+    "approvedLimit": 20,
+    "concurrency": 3,
+    "companyTimeoutMs": 60000,
     "targets": [
-      "yipitdata"
+      "outmarket ai",
+      "kantiv",
+      "playpower labs",
+      "livekit",
+      "confluent",
+      "drivetrain"
     ],
     "atsTypes": []
   },
   "summary": {
-    "approvedCompaniesMeasured": 0,
-    "verificationCandidatesChecked": 0,
+    "approvedCompaniesMeasured": 5,
+    "verificationCandidatesChecked": 1,
     "passed": 0,
-    "failed": 0,
-    "failedByDecision": {}
+    "failed": 1,
+    "failedByDecision": {
+      "fail_stale_or_outside_preview_window": 1
+    }
   },
   "currentApprovedPreview": {
     "totalQualified": 0,
@@ -46,6 +53,194 @@
   },
   "promotionCandidates": [],
   "passed": [],
-  "failed": [],
-  "approvedResults": []
+  "failed": [
+    {
+      "company": "Confluent",
+      "scoutSource": "global-india-exact-ats-candidates.json",
+      "registryStatus": "candidate",
+      "atsType": "ashby",
+      "atsSlug": "confluent",
+      "careersUrl": "https://www.confluent.io/careers/",
+      "indiaHiring": "unverified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "Official Confluent careers evidence and public Ashby roles explicitly labelled Remote, India. Only fresh direct roles may pass the live radar gate.",
+      "stats": {
+        "directJobs": 30,
+        "radarJobs": 14,
+        "strictIndia": 5,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_stale_or_outside_preview_window",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    }
+  ],
+  "approvedResults": [
+    {
+      "company": "Drivetrain",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "keep_watch",
+      "atsType": "lever",
+      "atsSlug": "drivetrain",
+      "careersUrl": "https://www.drivetrain.ai/careers",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 35,
+        "radarJobs": 34,
+        "strictIndia": 23,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_stale_or_outside_preview_window",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Outmarket AI",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "keep_watch",
+      "atsType": "ashby",
+      "atsSlug": "outmarket",
+      "careersUrl": "https://outmarket.ai/careers",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_or_global_ok",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 23,
+        "radarJobs": 12,
+        "strictIndia": 12,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_stale_or_outside_preview_window",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "Kantiv",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "keep_watch",
+      "atsType": "ashby",
+      "atsSlug": "kantiv",
+      "careersUrl": "https://www.kantiv.com/careers",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 3,
+        "radarJobs": 3,
+        "strictIndia": 3,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_stale_or_outside_preview_window",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "PlayPower Labs",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "keep_watch",
+      "atsType": "ashby",
+      "atsSlug": "playpowerlabs",
+      "careersUrl": "https://jobs.ashbyhq.com/playpowerlabs",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 2,
+        "radarJobs": 2,
+        "strictIndia": 2,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_stale_or_outside_preview_window",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    },
+    {
+      "company": "LiveKit",
+      "scoutSource": "productCompanyRadar",
+      "registryStatus": "keep_watch",
+      "atsType": "ashby",
+      "atsSlug": "livekit",
+      "careersUrl": "https://livekit.com/careers",
+      "indiaHiring": "verified",
+      "remotePolicy": "india_only_until_verified",
+      "discoveryEvidence": "",
+      "stats": {
+        "directJobs": 36,
+        "radarJobs": 29,
+        "strictIndia": 1,
+        "previewActiveStrictIndia": 0,
+        "previewQualified": 0,
+        "previewVisible": 0
+      },
+      "decision": "fail_stale_or_outside_preview_window",
+      "queue": {
+        "totalQualified": 0,
+        "visibleQualified": 0,
+        "applyToday": [],
+        "goodBackup": [],
+        "exploreOlder": [],
+        "verifiedWeb": [],
+        "rejects": {}
+      },
+      "sampleQualifiedJobs": [],
+      "samplePreviewActiveStrictIndiaJobs": []
+    }
+  ]
 }

@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-08-14T20:21:24.014Z",
-  "startedAt": "2026-08-14T20:21:24.013Z",
-  "finishedAt": "2026-08-14T20:21:24.014Z",
+  "generatedAt": "2026-08-16T16:06:04.431Z",
+  "startedAt": "2026-08-16T16:06:04.430Z",
+  "finishedAt": "2026-08-16T16:06:04.431Z",
   "durationMs": 1,
   "status": "report_only",
   "reportOnly": true,
   "targets": {
     "freshQualifiedJobs": {
-      "current": 0,
+      "current": 3,
       "target": 10,
       "met": false,
-      "gap": 10
+      "gap": 7
     },
     "newlyFoundJobs": {
       "current": 0,
@@ -25,16 +25,16 @@
       "gap": 5
     },
     "directAtsJobs": {
-      "current": 0,
+      "current": 3,
       "target": 5,
       "met": false,
-      "gap": 5
+      "gap": 2
     },
     "visibleJobs": {
-      "current": 4,
+      "current": 6,
       "target": 25,
       "met": false,
-      "gap": 21
+      "gap": 19
     }
   },
   "actions": [
@@ -43,6 +43,12 @@
       "type": "increase_new_daily_supply",
       "reason": "Only 0 newly found jobs; target is 5.",
       "next": "Work Tavily/Wellfound/Cutshort leads through official-source resolver and scout before building more UI."
+    },
+    {
+      "priority": 1,
+      "type": "review_promotion_candidates",
+      "reason": "1 scout candidates passed strict preview gates.",
+      "next": "Manually review reports/radar-scout/promotion-candidates.json before ProductCompanyRadar edits."
     },
     {
       "priority": 1,
@@ -71,13 +77,13 @@
     {
       "priority": 2,
       "type": "increase_direct_ats_supply",
-      "reason": "Only 0 direct ATS target jobs; target is 5.",
+      "reason": "Only 3 direct ATS target jobs; target is 5.",
       "next": "Promote only candidates with official careers/ATS proof and passing India/freshness/0-4 gates."
     },
     {
       "priority": 2,
       "type": "verify_official_ats_candidates",
-      "reason": "10 official ATS candidates are waiting in manual discovery.",
+      "reason": "19 official ATS candidates are waiting in manual discovery.",
       "next": "Run focused scout batches by ATS family and promote only proven producers."
     },
     {
@@ -125,34 +131,34 @@
     {
       "priority": 4,
       "type": "increase_visible_quality_pool",
-      "reason": "Only 4 visible gated jobs; target is 25.",
+      "reason": "Only 6 visible gated jobs; target is 25.",
       "next": "Expand proven producers, not raw job boards."
     }
   ],
   "summary": {
     "dailyQuality": {
-      "generatedAt": "2026-08-14T20:06:09.712Z",
-      "companiesScanned": 1,
+      "generatedAt": "2026-08-16T16:05:48.828Z",
+      "companiesScanned": 4,
       "fetchErrors": 0,
-      "jobsScanned": 14,
-      "indiaFreshnessPassed": 7,
-      "profilePassed": 7,
-      "visibleJobs": 4,
-      "freshQualifiedJobs": 0,
+      "jobsScanned": 46,
+      "indiaFreshnessPassed": 9,
+      "profilePassed": 8,
+      "visibleJobs": 6,
+      "freshQualifiedJobs": 3,
       "newlyFoundJobs": 0,
       "applyTodayJobs": 0,
-      "directAtsJobs": 0,
+      "directAtsJobs": 3,
       "directAtsNewArrivals": 0,
-      "dailySendableJobs": 4,
-      "dailyDirectJobs": 0,
+      "dailySendableJobs": 5,
+      "dailyDirectJobs": 3,
       "workModeCounts": {
-        "remote": 4,
+        "remote": 6,
         "hybrid": 0,
         "onsite": 0,
         "other": 0
       },
       "deliveryWorkModeCounts": {
-        "remote": 4,
+        "remote": 5,
         "hybrid": 0,
         "onsite": 0,
         "other": 0
@@ -196,14 +202,14 @@
         "promoteCandidates": 0
       },
       "tavilyEnabled": true,
-      "tavilyQueriesRun": 3,
-      "tavilyOfficialAtsLeads": 2,
-      "tavilyCompanyCareerLeads": 1,
+      "tavilyQueriesRun": 12,
+      "tavilyOfficialAtsLeads": 22,
+      "tavilyCompanyCareerLeads": 0,
       "tavilyVerifiedPlatformLeads": 0,
-      "tavilyPromoteCandidates": 0,
-      "handoffManualRows": 1,
-      "handoffAppendedManualRows": 0,
-      "handoffUpdatedManualRows": 1,
+      "tavilyPromoteCandidates": 9,
+      "handoffManualRows": 9,
+      "handoffAppendedManualRows": 9,
+      "handoffUpdatedManualRows": 0,
       "handoffPlatformJobLeads": 0,
       "tavilyPlatformAccepted": 8,
       "wellfoundAccepted": 0,
@@ -225,7 +231,7 @@
       },
       "cutshortAccepted": 0,
       "cutshortAppended": 0,
-      "manualOfficialAtsCandidates": 10,
+      "manualOfficialAtsCandidates": 19,
       "manualCareersToResolve": 2,
       "mixedSourceGate": {
         "generatedAt": "2026-08-14T19:29:04.096Z",
@@ -487,11 +493,14 @@
       "directAtsNewArrivals": 0
     },
     "scout": {
-      "checked": 0,
-      "passed": 0,
-      "failed": 0,
-      "failedByDecision": {},
-      "promotionCandidates": 0
+      "checked": 6,
+      "passed": 1,
+      "failed": 5,
+      "failedByDecision": {
+        "fail_no_0_4_profile_match": 2,
+        "fail_stale_or_outside_preview_window": 3
+      },
+      "promotionCandidates": 1
     },
     "sourceHealth": {
       "sourcesConfigured": 10,

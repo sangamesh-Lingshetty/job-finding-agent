@@ -2133,6 +2133,86 @@ test("0-4 software engineer queue fills ten strong direct early-career roles", (
   assert.ok(shown.filter((item) => item.earlyCareerFit.matched).length >= 8);
 });
 
+test("0-4 software engineer preview can show strong professional open-level direct roles as backup", () => {
+  const earlyCareerUser = {
+    id: "u1-professional-open-level",
+    job_role: "Software Engineer",
+    keywords: "full stack, react, node, python, api",
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const now = new Date().toISOString();
+  const job = {
+    id: "professional-open-level-direct",
+    title: "Full Stack Engineer",
+    company: "Strong Product Co",
+    location: "India (Remote)",
+    description:
+      "Full-time remote product engineering role building production APIs, React applications, internal tools, AI workflows, testing, debugging, and release systems.",
+    source: "Ashby",
+    url: "https://jobs.ashbyhq.com/strong-product/123",
+    posted: now,
+    first_seen: now,
+    last_seen: now,
+  };
+
+  const queue = engine.buildUserDecisionQueue([job], earlyCareerUser, {
+    freshnessWindow: "preview",
+    applyTodayLimit: 5,
+    goodBackupLimit: 5,
+    maxPerCompany: 2,
+  });
+
+  assert.equal(queue.totalQualified, 1);
+  assert.equal(queue.applyToday.length, 0);
+  assert.equal(queue.goodBackup.length, 1);
+  assert.equal(queue.goodBackup[0].experienceFit.status, "open_level");
+  assert.equal(
+    engine.hasDecisionQueueEarlyCareerProof(queue.goodBackup[0], earlyCareerUser),
+    false,
+  );
+  assert.equal(
+    engine.hasDecisionQueueEarlyCareerProof(queue.goodBackup[0], earlyCareerUser, {
+      allowProfessionalOpenLevel: true,
+    }),
+    true,
+  );
+});
+
+test("0-4 software engineer preview does not show weak open-level non-direct roles", () => {
+  const earlyCareerUser = {
+    id: "u1-weak-open-level",
+    job_role: "Software Engineer",
+    keywords: "react",
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const now = new Date().toISOString();
+  const job = {
+    id: "weak-open-level-board",
+    title: "Full Stack Engineer",
+    company: "Board Co",
+    location: "Remote India",
+    description: "Build product features.",
+    source: "Adzuna",
+    url: "https://example.com/board/full-stack",
+    posted: now,
+    first_seen: now,
+    last_seen: now,
+  };
+
+  const queue = engine.buildUserDecisionQueue([job], earlyCareerUser, {
+    freshnessWindow: "preview",
+    applyTodayLimit: 5,
+    goodBackupLimit: 5,
+    maxPerCompany: 2,
+  });
+
+  assert.equal(queue.totalQualified, 1);
+  assert.equal(queue.applyToday.length, 0);
+  assert.equal(queue.goodBackup.length, 0);
+});
+
 test("fresher associate lane accepts associate software engineer roles", () => {
   const fresherIndiaUser = {
     id: "u1-fresher-associate",

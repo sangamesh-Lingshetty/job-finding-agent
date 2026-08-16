@@ -1,1 +1,33 @@
-[]
+[
+  {
+    "company": "Confluent",
+    "scoutSource": "global-india-exact-ats-candidates.json",
+    "registryStatus": "candidate",
+    "atsType": "ashby",
+    "atsSlug": "confluent",
+    "careersUrl": "https://www.confluent.io/careers/",
+    "indiaHiring": "unverified",
+    "remotePolicy": "india_only_until_verified",
+    "discoveryEvidence": "Official Confluent careers evidence and public Ashby roles explicitly labelled Remote, India. Only fresh direct roles may pass the live radar gate.",
+    "stats": {
+      "directJobs": 30,
+      "radarJobs": 14,
+      "strictIndia": 5,
+      "previewActiveStrictIndia": 0,
+      "previewQualified": 0,
+      "previewVisible": 0
+    },
+    "decision": "fail_stale_or_outside_preview_window",
+    "queue": {
+      "totalQualified": 0,
+      "visibleQualified": 0,
+      "applyToday": [],
+      "goodBackup": [],
+      "exploreOlder": [],
+      "verifiedWeb": [],
+      "rejects": {}
+    },
+    "sampleQualifiedJobs": [],
+    "samplePreviewActiveStrictIndiaJobs": []
+  }
+]

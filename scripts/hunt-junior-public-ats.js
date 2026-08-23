@@ -53,6 +53,7 @@ const ATS_HOSTS = {
   keka: "keka.com",
   kula: "careers.kula.ai",
   lever: "lever.co",
+  pyjamahr: "jobs.pyjamahr.com",
   rippling: "ats.rippling.com",
   smartrecruiters: "smartrecruiters.com",
   workable: "workable.com",

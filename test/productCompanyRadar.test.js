@@ -12,6 +12,7 @@ const {
   normalizeGreenhouseJob,
   normalizeKulaJob,
   normalizeOracleCloudJob,
+  normalizePyjamaHrJob,
   normalizeRipplingJob,
   parseGreenhouseHostedBoardJobs,
   parseKulaJobLinks,
@@ -88,6 +89,25 @@ test("ProductCompanyRadar promotes Pavago from official Workable proof with stri
   });
 });
 
+test("ProductCompanyRadar promotes Crop.photo from exact public Workable JSON-LD proof", () => {
+  const cropPhoto = PRODUCT_COMPANY_WATCHLIST.find((row) => row.name === "Crop.photo");
+
+  assert.ok(cropPhoto);
+  assert.equal(cropPhoto.atsType, "official_jsonld");
+  assert.equal(
+    cropPhoto.atsSlug,
+    "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo",
+  );
+  assert.equal(cropPhoto.registryStatus, "keep_watch");
+  assert.equal(cropPhoto.indiaHiring, "verified");
+  assert.equal(cropPhoto.remotePolicy, "india_only_until_verified");
+  assert.deepEqual(COMPANY_REGISTRY_DECISIONS["Crop.photo"], {
+    status: "keep_watch",
+    indiaHiring: "verified",
+    remotePolicy: "india_only_until_verified",
+  });
+});
+
 test("ProductCompanyRadar promotes Benchmark Construction Technology from official Rippling proof", () => {
   const benchmark = PRODUCT_COMPANY_WATCHLIST.find((row) => row.name === "Benchmark Construction Technology");
 
@@ -120,6 +140,93 @@ test("ProductCompanyRadar promotes Merkle Science from API company backtrace onl
     indiaHiring: "verified",
     remotePolicy: "india_only_until_verified",
   });
+});
+
+test("PyjamaHR jobs normalize official India remote detail data", () => {
+  const job = normalizePyjamaHrJob(
+    { name: "DwellFi", atsSlug: "dwell", registryStatus: "candidate", indiaHiring: "verified" },
+    {
+      id: 350829,
+      slug: "ai-platform-engineer",
+      title: "AI Platform Engineer (India - Remote)",
+      description: "<p>Build FastAPI systems with 1+ years backend experience.</p>",
+      workplace_type: "REMOTE",
+      country: "India",
+      location: "India",
+      department_name: "Engineering",
+      min_experience: 1,
+      max_experience: 8,
+      skill: ["fastapi", "python", "llm"],
+      created_at: "2026-04-28T08:51:55.712058+05:30",
+      job_type: "FULLTIME",
+    },
+  );
+
+  assert.equal(job.id, "radar-pyjamahr-dwell-350829");
+  assert.equal(job.title, "AI Platform Engineer (India - Remote)");
+  assert.equal(job.location, "REMOTE, India, India");
+  assert.equal(job.url, "https://jobs.pyjamahr.com/dwell/ai-platform-engineer");
+  assert.equal(job.posted, "2026-04-28");
+  assert.match(job.description, /1\+ years backend experience/);
+  assert.match(job.description, /fastapi, python, llm/);
+});
+
+test("ProductCompanyRadar fetches PyjamaHR company jobs from official API rows", async () => {
+  const originalFetch = global.fetch;
+  const urls = [];
+
+  global.fetch = async (url) => {
+    urls.push(String(url));
+
+    if (String(url).includes("/api/career/jobs/")) {
+      return {
+        ok: true,
+        text: async () =>
+          JSON.stringify({
+            results: [
+              {
+                id: 1,
+                slug: "python-developer",
+                title: "Python Developer",
+                description: "<p>Remote India backend role for 0 - 5 years.</p>",
+                workplace_type: "REMOTE",
+                country: "India",
+                location: "Bengaluru",
+                min_experience: 0,
+                max_experience: 5,
+                created_at: "2026-08-18T10:00:00+05:30",
+              },
+            ],
+            next: null,
+          }),
+      };
+    }
+
+    return {
+      ok: true,
+      text: async () => "<html></html>",
+    };
+  };
+
+  try {
+    const jobs = await fetchCompanyJobs({
+      name: "HeadRun Technologies",
+      atsType: "pyjamahr",
+      atsSlug: "headrun-technologies",
+      careersUrl: "https://jobs.pyjamahr.com/headrun-technologies",
+      registryStatus: "candidate",
+      indiaHiring: "verified",
+    });
+
+    assert.equal(urls[0], "https://jobs.pyjamahr.com/api/career/jobs/?company_slug=headrun-technologies&page=1");
+    assert.equal(jobs.length, 1);
+    assert.equal(jobs[0].source, "ProductCompanyRadar");
+    assert.equal(jobs[0].company, "HeadRun Technologies");
+    assert.equal(jobs[0].posted, "2026-08-18");
+    assert.equal(jobs[0].url, "https://jobs.pyjamahr.com/headrun-technologies/python-developer");
+  } finally {
+    global.fetch = originalFetch;
+  }
 });
 
 test("Greenhouse preserves late requirements text for junior experience signals", () => {
@@ -784,6 +891,60 @@ test("official company static jobs require exact official URL and page evidence"
     assert.equal(jobs[0].location, "Bengaluru, India / Work From Home");
     assert.equal(jobs[0].posted, today);
     assert.match(jobs[0].description, /Freshness evidence/);
+    assert.equal(isRadarCandidate(jobs[0]), true);
+  } finally {
+    global.fetch = originalFetch;
+  }
+});
+
+test("official JSON-LD fetch reads exact public Workable job pages", async () => {
+  const originalFetch = global.fetch;
+  const today = new Date().toISOString().slice(0, 10);
+  const url =
+    "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo";
+
+  global.fetch = async (requestedUrl) => {
+    assert.equal(String(requestedUrl), url);
+    return {
+      ok: true,
+      url,
+      text: async () => `
+<!doctype html>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "JobPosting",
+  "title": "Software Developer",
+  "description": "Build product features with React and Node. 1-3 years experience.",
+  "identifier": {"@type": "PropertyValue", "name": "id", "value": "job-1"},
+  "datePosted": "${today}T08:00:00.000Z",
+  "employmentType": "FULL_TIME",
+  "hiringOrganization": {"@type": "Organization", "name": "Crop.photo"},
+  "jobLocationType": "TELECOMMUTE",
+  "applicantLocationRequirements": {"@type": "Country", "name": "India"},
+  "url": "${url}"
+}
+</script>`,
+    };
+  };
+
+  try {
+    const jobs = await fetchCompanyJobs({
+      name: "Crop.photo",
+      atsType: "official_jsonld",
+      atsSlug: url,
+      careersUrl: url,
+      registryStatus: "watch",
+      indiaHiring: "possible",
+      remotePolicy: "india_only_until_verified",
+    });
+
+    assert.equal(jobs.length, 1);
+    assert.equal(jobs[0].title, "Software Developer");
+    assert.equal(jobs[0].company, "Crop.photo");
+    assert.equal(jobs[0].location, "Remote / India");
+    assert.equal(jobs[0].posted, today);
+    assert.equal(jobs[0].url, url);
     assert.equal(isRadarCandidate(jobs[0]), true);
   } finally {
     global.fetch = originalFetch;

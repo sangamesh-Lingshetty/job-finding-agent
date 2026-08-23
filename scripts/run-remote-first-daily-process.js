@@ -84,7 +84,7 @@ function buildStages() {
         RADAR_SCOUT_COMPANY_TIMEOUT_MS:
           process.env.RADAR_SCOUT_COMPANY_TIMEOUT_MS || "45000",
         RADAR_SCOUT_ATS_TYPES:
-          process.env.RADAR_SCOUT_ATS_TYPES || "ashby,lever,greenhouse,keka,kula,rippling",
+          process.env.RADAR_SCOUT_ATS_TYPES || "ashby,lever,greenhouse,keka,kula,rippling,pyjamahr",
       },
     }),
     stage("radar_source_priority", ["scripts/build-radar-source-priority.js"], {

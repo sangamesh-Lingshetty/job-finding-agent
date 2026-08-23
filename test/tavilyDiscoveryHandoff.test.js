@@ -97,6 +97,24 @@ test("Tavily handoff manual row contains resolver-only safety note", () => {
   assert.match(row.notes, /Discovery-only/);
 });
 
+test("Tavily handoff parses company names from pipe-separated public Workable titles", () => {
+  assert.equal(
+    toManualLead({
+      title: "Software Developer | Crop.photo",
+      url: "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo",
+      query: "q",
+      content: "Remote India software role.",
+      classification: {
+        type: "official_ats",
+        atsType: "official_jsonld",
+        atsSlug:
+          "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo",
+      },
+    }).company,
+    "Crop.photo",
+  );
+});
+
 test("Tavily handoff parses company names from official job result titles", () => {
   assert.equal(
     toManualLead({

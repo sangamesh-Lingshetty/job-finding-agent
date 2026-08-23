@@ -66,6 +66,36 @@ test("official ATS classifier accepts India-based remote snippets from Tavily", 
   assert.equal(classified.remoteIndiaEvidence, true);
 });
 
+test("official ATS classifier promotes PyjamaHR remote India job pages", () => {
+  const classified = classifySearchResult({
+    title: "AI Platform Engineer (India - Remote)",
+    url: "https://jobs.pyjamahr.com/dwell/ai-platform-engineer",
+    content: "Engineering Remote India 1 - 8 years Python backend AI platform role.",
+  });
+
+  assert.equal(classified.type, "official_ats");
+  assert.equal(classified.decision, "promote_candidate");
+  assert.equal(classified.atsType, "pyjamahr");
+  assert.equal(classified.atsSlug, "dwell");
+  assert.equal(classified.remoteIndiaEvidence, true);
+});
+
+test("official ATS classifier treats public Workable view pages as exact JSON-LD leads", () => {
+  const url =
+    "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo";
+  const classified = classifySearchResult({
+    title: "Software Developer | Crop.photo",
+    url,
+    content: "Remote Software Developer in India. React and Node role for 1-3 years.",
+  });
+
+  assert.equal(classified.type, "official_ats");
+  assert.equal(classified.decision, "promote_candidate");
+  assert.equal(classified.atsType, "official_jsonld");
+  assert.equal(classified.atsSlug, url);
+  assert.equal(classified.remoteIndiaEvidence, true);
+});
+
 test("official ATS classifier keeps Workday remote type onsite rows out of promotion", () => {
   const classified = classifySearchResult({
     title: "ASSOCIATE SOFTWARE ENGINEER - Myworkdayjobs.com",

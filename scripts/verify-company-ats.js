@@ -142,6 +142,7 @@ function detectAtsSignals(text = "") {
     { atsType: "workable", regex: /workable\.com/i },
     { atsType: "recruitee", regex: /recruitee\.com/i },
     { atsType: "smartrecruiters", regex: /smartrecruiters\.com/i },
+    { atsType: "pyjamahr", regex: /jobs\.pyjamahr\.com/i },
   ];
 
   for (const pattern of patterns) {
@@ -207,6 +208,10 @@ function detectAtsFromHtml(html = "") {
     {
       atsType: "smartrecruiters",
       regex: /jobs\.smartrecruiters\.com\/([^/\s"'?&]+)/gi,
+    },
+    {
+      atsType: "pyjamahr",
+      regex: /jobs\.pyjamahr\.com\/([^/\s"'?&]+)/gi,
     },
     {
       atsType: "workday",
@@ -428,6 +433,16 @@ async function validateCandidate(candidate, company = {}) {
       const data = await res.json();
       const postings = Array.isArray(data) ? data : data.content || data.postings || [];
       return { ...candidate, works: true, jobs: postings.length };
+    }
+
+    if (candidate.atsType === "pyjamahr") {
+      const jobs = await fetchCompanyJobs({
+        name: company.name || candidate.atsSlug,
+        atsType: "pyjamahr",
+        atsSlug: candidate.atsSlug,
+        careersUrl: `https://jobs.pyjamahr.com/${candidate.atsSlug}`,
+      });
+      return { ...candidate, works: jobs.length > 0, jobs: jobs.length };
     }
 
     if (candidate.atsType === "keka") {

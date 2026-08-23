@@ -45,6 +45,7 @@ const SUPPORTED_ATS_TYPES = new Set([
   "freshteam",
   "workday",
   "rippling",
+  "pyjamahr",
 ]);
 const STRICT_REMOTE_INDIA_STATUSES = new Set([
   "india_remote_verified",
@@ -57,6 +58,7 @@ const ATS_HOSTS = {
   keka: "keka.com",
   kula: "careers.kula.ai",
   lever: "lever.co",
+  pyjamahr: "jobs.pyjamahr.com",
   rippling: "ats.rippling.com",
   workable: "workable.com",
   workday: "myworkdayjobs.com",

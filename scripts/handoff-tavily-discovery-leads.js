@@ -88,6 +88,16 @@ function parseCompany(row = {}) {
   if (/\|\s*([^|]+)\s*\|?\s*Jobs By Workable/i.test(title)) {
     return cleanCompany(title.match(/\|\s*([^|]+)\s*\|?\s*Jobs By Workable/i)?.[1]);
   }
+  if (title.includes("|")) {
+    const parts = title
+      .split("|")
+      .map((part) => cleanCompany(part))
+      .filter(Boolean);
+    const parsed = /jobs\s+by\s+workable/i.test(parts.at(-1) || "")
+      ? parts.at(-2)
+      : parts.at(-1);
+    if (parsed && !looksLikeRoleTitle(parsed)) return parsed;
+  }
   if (/^Job Application for .+ at (.+)$/i.test(title)) {
     return cleanCompany(title.match(/^Job Application for .+ at (.+)$/i)?.[1]);
   }

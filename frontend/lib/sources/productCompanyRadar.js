@@ -25,6 +25,7 @@ const KULA_DETAIL_LIMIT = Number(process.env.KULA_DETAIL_LIMIT || 25);
 const KULA_DETAIL_CONCURRENCY = Number(process.env.KULA_DETAIL_CONCURRENCY || 4);
 const RIPPLING_DETAIL_LIMIT = Number(process.env.RIPPLING_DETAIL_LIMIT || 25);
 const RIPPLING_DETAIL_CONCURRENCY = Number(process.env.RIPPLING_DETAIL_CONCURRENCY || 4);
+const PYJAMAHR_DETAIL_LIMIT = Number(process.env.PYJAMAHR_DETAIL_LIMIT || 25);
 const RADAR_COMPANY_CONCURRENCY = Number(process.env.RADAR_COMPANY_CONCURRENCY || 4);
 const RADAR_COMPANY_TIMEOUT_MS = Number(process.env.RADAR_COMPANY_TIMEOUT_MS || 45000);
 const SLOW_ATS_FETCH_TIMEOUT = Number(
@@ -154,6 +155,15 @@ const RAW_PRODUCT_COMPANY_WATCHLIST = [
   { name: "Outmarket AI", priority: 1, atsType: "ashby", atsSlug: "outmarket", careersUrl: "https://outmarket.ai/careers", remoteIndiaConfidence: "high" },
   { name: "Everis", priority: 1, atsType: "ashby", atsSlug: "everis", careersUrl: "https://jobs.ashbyhq.com/everis", remoteIndiaConfidence: "high" },
   { name: "Pavago", priority: 1, atsType: "workable", atsSlug: "pavago", careersUrl: "https://apply.workable.com/pavago/", remoteIndiaConfidence: "high", workableSearchTerms: ["Full Stack Engineer", "Software Engineer"] },
+  {
+    name: "Crop.photo",
+    priority: 1,
+    atsType: "official_jsonld",
+    atsSlug: "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo",
+    careersUrl: "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo",
+    officialHosts: ["jobs.workable.com"],
+    remoteIndiaConfidence: "high",
+  },
   { name: "Benchmark Construction Technology", priority: 1, atsType: "rippling", atsSlug: "benchmark-construction-technology", careersUrl: "https://ats.rippling.com/benchmark-construction-technology/jobs", remoteIndiaConfidence: "high" },
   { name: "Merkle Science", priority: 2, atsType: "lever", atsSlug: "merklescience", careersUrl: "https://jobs.lever.co/merklescience", remoteIndiaConfidence: "medium" },
   { name: "Emergence Software", priority: 1, atsType: "ashby", atsSlug: "emergence", careersUrl: "https://jobs.ashbyhq.com/emergence", remoteIndiaConfidence: "high" },
@@ -823,6 +833,7 @@ const COMPANY_REGISTRY_DECISIONS = {
   "Outmarket AI": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
   Everis: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   Pavago: { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
+  "Crop.photo": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "Benchmark Construction Technology": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "Merkle Science": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_only_until_verified" },
   "Emergence Software": { status: "keep_watch", indiaHiring: "verified", remotePolicy: "india_or_global_ok" },
@@ -1708,6 +1719,172 @@ function normalizeSmartRecruitersJob(company, job) {
     description: safeText(job.jobAd?.sections?.jobDescription?.text || job.department?.label || "", 1800),
     posted: (job.releasedDate || job.createdOn || "").slice(0, 10),
   };
+}
+
+function parsePyjamaHrBoard(company = {}) {
+  const slug = safeText(company.atsSlug || "", 120).replace(/^\/+|\/+$/g, "");
+  if (!slug) return null;
+  return {
+    slug,
+    boardUrl: `https://jobs.pyjamahr.com/${slug}`,
+  };
+}
+
+function pyjamaHrJobUrl(company = {}, job = {}) {
+  const board = parsePyjamaHrBoard(company);
+  const slug = safeText(job.slug || job.jobSlug || "", 200).replace(/^\/+|\/+$/g, "");
+  if (!board || !slug) return company.careersUrl || board?.boardUrl || "";
+  return `https://jobs.pyjamahr.com/${board.slug}/${slug}`;
+}
+
+function normalizePyjamaHrJob(company, job) {
+  const otherLocations = Array.isArray(job.other_locations)
+    ? job.other_locations
+        .map((location) =>
+          typeof location === "string"
+            ? location
+            : [location.city, location.state, location.country, location.name]
+                .filter(Boolean)
+                .join(", "),
+        )
+        .filter(Boolean)
+    : [];
+  const workplace = safeText(job.workplace_type || (job.remote ? "REMOTE" : ""), 80);
+  const location = [
+    workplace,
+    job.location,
+    ...otherLocations,
+    job.country,
+  ]
+    .map((value) => safeText(value, 160))
+    .filter(Boolean)
+    .join(", ");
+  const experience =
+    job.min_experience !== undefined || job.max_experience !== undefined
+      ? `Experience: ${job.min_experience ?? ""} - ${job.max_experience ?? ""} years.`
+      : "";
+  const skills = Array.isArray(job.skill) && job.skill.length
+    ? `Skills: ${job.skill.join(", ")}.`
+    : "";
+  const employmentType = job.job_type || job.employmentType || "";
+
+  return {
+    id: `radar-pyjamahr-${company.atsSlug}-${job.id || job.uuid || job.slug || stableJobId(company, job)}`,
+    title: safeText(job.title),
+    company: company.name,
+    location: safeText(location || "India"),
+    salary:
+      job.min_salary || job.max_salary
+        ? [job.currency, job.min_salary, job.max_salary].filter(Boolean).join(" ")
+        : "",
+    url: pyjamaHrJobUrl(company, job),
+    source: "ProductCompanyRadar",
+    company_registry_status: company.registryStatus,
+    company_india_hiring: company.indiaHiring,
+    company_remote_policy: company.remotePolicy,
+    india_hiring_verified: company.indiaHiring === "verified",
+    description: safeText(
+      [
+        stripHtml(job.description || ""),
+        job.department_name,
+        employmentType,
+        experience,
+        skills,
+      ]
+        .filter(Boolean)
+        .join(" "),
+      8000,
+    ),
+    posted: safeText(job.created_at || job.datePosted || "", 40).slice(0, 10),
+  };
+}
+
+function extractPyjamaHrNextData(html = "") {
+  const match = String(html || "").match(
+    /<script\b[^>]*id=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i,
+  );
+  if (!match?.[1]) return null;
+  try {
+    return JSON.parse(decodeHtmlEntities(match[1]));
+  } catch (_error) {
+    return null;
+  }
+}
+
+function parsePyjamaHrJobSlugsFromHtml(company = {}, html = "") {
+  const board = parsePyjamaHrBoard(company);
+  if (!board) return [];
+  const slugs = new Set();
+  const pattern = new RegExp(
+    `href=["']/+${board.slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/([^"'/?#]+)`,
+    "gi",
+  );
+  for (const match of String(html || "").matchAll(pattern)) {
+    const slug = safeText(decodeURIComponent(match[1] || ""), 200);
+    if (slug && !["apply", "careers"].includes(slug.toLowerCase())) slugs.add(slug);
+  }
+  for (const slug of Array.isArray(company.pyjamaHrJobSlugs) ? company.pyjamaHrJobSlugs : []) {
+    const normalized = safeText(slug, 200).replace(/^\/+|\/+$/g, "");
+    if (normalized) slugs.add(normalized);
+  }
+  return [...slugs].slice(0, PYJAMAHR_DETAIL_LIMIT);
+}
+
+async function fetchPyjamaHrJobDetail(company, slug) {
+  const board = parsePyjamaHrBoard(company);
+  if (!board || !slug) return null;
+  const url = `https://jobs.pyjamahr.com/${board.slug}/${slug}`;
+  const res = await fetchWithTimeout(url, {
+    headers: { Accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8" },
+  });
+  if (!res.ok) return null;
+  const html = await res.text();
+  const data = extractPyjamaHrNextData(html);
+  const job = data?.props?.pageProps?.jobDetails || null;
+  return job ? { ...job, slug } : null;
+}
+
+async function fetchPyjamaHrJobs(company) {
+  const board = parsePyjamaHrBoard(company);
+  if (!board) return [];
+  const apiUrl = `${board.boardUrl.replace(/\/$/, "")}/../api/career/jobs/?company_slug=${encodeURIComponent(board.slug)}&page=1`;
+  const jobs = [];
+
+  try {
+    const res = await fetchWithTimeout(new URL(apiUrl).toString(), {
+      headers: {
+        Accept: "application/json",
+        Referer: board.boardUrl,
+      },
+    });
+    if (res.ok) {
+      const data = await readJson(res, `ProductCompanyRadar ${company.name}`);
+      jobs.push(...(Array.isArray(data?.results) ? data.results : []));
+    }
+  } catch (_error) {
+    // PyjamaHR's public API can redirect differently by runtime. The official
+    // job detail pages remain the trustworthy fallback.
+  }
+
+  const boardRes = await fetchWithTimeout(board.boardUrl, {
+    headers: { Accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8" },
+  });
+  const boardHtml = boardRes.ok ? await boardRes.text() : "";
+  const detailSlugs = parsePyjamaHrJobSlugsFromHtml(company, boardHtml);
+  const details = await Promise.all(detailSlugs.map((slug) => fetchPyjamaHrJobDetail(company, slug)));
+  jobs.push(...details.filter(Boolean));
+
+  const byId = new Map();
+  for (const job of jobs) {
+    const key = String(job.id || job.uuid || job.slug || job.title || "");
+    if (!key) continue;
+    const existing = byId.get(key);
+    if (!existing || (!existing.slug && job.slug) || (!existing.description && job.description)) {
+      byId.set(key, { ...existing, ...job });
+    }
+  }
+
+  return [...byId.values()].map((job) => normalizePyjamaHrJob(company, job));
 }
 
 function isSmartRecruitersDetailCandidate(job = {}) {
@@ -3145,6 +3322,10 @@ async function fetchCompanyJobs(company) {
     return enrichedPostings.map((job) => normalizeSmartRecruitersJob(company, job));
   }
 
+  if (company.atsType === "pyjamahr") {
+    return fetchPyjamaHrJobs(company);
+  }
+
   if (company.atsType === "personio") {
     const board = parsePersonioSlug(company.atsSlug);
     if (!board) return [];
@@ -3323,6 +3504,7 @@ module.exports = {
   normalizeAshbyJob,
   normalizeOracleCloudJob,
   normalizeKulaJob,
+  normalizePyjamaHrJob,
   normalizeRipplingJob,
   parseGreenhouseHostedBoardJobs,
   parseKulaJobLinks,

@@ -17,5 +17,11 @@
     "rawResults": 60,
     "runs": 1,
     "lastRunAt": "2026-08-16T15:37:31.546Z"
+  },
+  "2026-08-20": {
+    "queriesRun": 42,
+    "rawResults": 171,
+    "runs": 2,
+    "lastRunAt": "2026-08-20T14:37:56.011Z"
   }
 }

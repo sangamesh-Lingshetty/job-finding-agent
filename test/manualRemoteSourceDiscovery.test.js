@@ -25,6 +25,28 @@ test("manual remote discovery detects Workable jobs markdown view ids", () => {
   assert.equal(official.roleId, "1211997C46");
 });
 
+test("manual remote discovery detects public Workable job pages as exact official JSON-LD leads", () => {
+  const url =
+    "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo";
+  const official = detectOfficialSource(url);
+
+  assert.equal(official.isOfficialCandidate, true);
+  assert.equal(official.atsType, "official_jsonld");
+  assert.equal(official.atsSlug, url);
+  assert.equal(official.roleId, "8FzS4a98SSwnRumnrqap9j");
+  assert.equal(official.reason, "official_workable_public_job_url");
+});
+
+test("manual remote discovery detects PyjamaHR official job pages", () => {
+  const official = detectOfficialSource("https://jobs.pyjamahr.com/dwell/ai-platform-engineer");
+
+  assert.equal(official.isOfficialCandidate, true);
+  assert.equal(official.atsType, "pyjamahr");
+  assert.equal(official.atsSlug, "dwell");
+  assert.equal(official.roleId, "ai-platform-engineer");
+  assert.equal(official.reason, "official_pyjamahr_job_url");
+});
+
 test("manual remote discovery expands Workday exact job URLs into tenant and site slugs", () => {
   const official = detectOfficialSource(
     "https://clarioclinical.wd1.myworkdayjobs.com/en-US/clarioclinical_careers/job/india-remote/software-engineer-i_r17733-1/apply/useMyLastApplication",

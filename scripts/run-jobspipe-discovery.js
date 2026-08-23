@@ -34,6 +34,7 @@ const OFFICIAL_SOURCE_HOSTS = [
   "jobs.workable.com",
   "jobs.smartrecruiters.com",
   "ats.rippling.com",
+  "jobs.pyjamahr.com",
 ];
 
 const OFFICIAL_SOURCES = new Set([
@@ -43,6 +44,7 @@ const OFFICIAL_SOURCES = new Set([
   "workday",
   "workable",
   "smartrecruiters",
+  "pyjamahr",
   "ycombinator",
   "paylocity",
 ]);
@@ -192,7 +194,7 @@ function buildSearchRequests({ smoke = false, probe = false, remainingCredits = 
   const officialSourceFilter = readCsvEnv("JOBSPIPE_SOURCE_OR");
   const defaultOfficialSources = officialSourceFilter.length
     ? officialSourceFilter
-    : ["greenhouse", "lever", "ashby", "workday", "workable", "smartrecruiters"];
+    : ["greenhouse", "lever", "ashby", "workday", "workable", "smartrecruiters", "pyjamahr"];
 
   if (smoke) {
     return [
@@ -213,7 +215,7 @@ function buildSearchRequests({ smoke = false, probe = false, remainingCredits = 
     const probeSources = readCsvEnv("JOBSPIPE_PROBE_SOURCE_OR");
     const sources = probeSources.length
       ? probeSources
-      : ["greenhouse", "lever", "ashby", "workable", "smartrecruiters", "workday"];
+      : ["greenhouse", "lever", "ashby", "workable", "smartrecruiters", "workday", "pyjamahr"];
     const requestBudget = Math.max(0, Math.min(sources.length, Number(remainingCredits || 0)));
     return sources.slice(0, requestBudget).map((source) => ({
       name: `probe_${source}_remote_india_software`,

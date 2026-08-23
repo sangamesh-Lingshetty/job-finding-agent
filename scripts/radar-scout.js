@@ -69,6 +69,7 @@ const SUPPORTED_ATS_TYPES = new Set([
   "official_jsonld",
   "oracle_cloud",
   "personio",
+  "pyjamahr",
   "recruitee",
   "rippling",
   "smartrecruiters",
@@ -88,6 +89,7 @@ const TARGET_ATS_ORDER = [
   "workable",
   "recruitee",
   "personio",
+  "pyjamahr",
   "rippling",
   "official_jsonld",
   "freshteam",
@@ -228,6 +230,10 @@ function loadManualRemoteSourceCompanies() {
               : [],
           workableSearchTerms:
             lead.officialSource.atsType === "workable" && lead.title ? [lead.title] : [],
+          pyjamaHrJobSlugs:
+            lead.officialSource.atsType === "pyjamahr" && lead.officialSource.roleId
+              ? [lead.officialSource.roleId]
+              : [],
           priority: 1,
           remoteIndiaConfidence:
             lead.remoteEvidence?.status === "remote_india" ? "verified" : "possible",

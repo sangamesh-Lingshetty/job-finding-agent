@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-16T17:26:14.055Z",
+  "generatedAt": "2026-08-20T14:46:21.639Z",
   "purpose": "Scout -> Verify -> Promote -> Measure for the 0-4 India Software Engineer lane. Report-only; no registry edits, cache writes, or Telegram sends.",
   "targetUser": {
     "id": "radar-scout-software-0-4",
@@ -9,43 +9,56 @@
     "experience_level": "0-4 years"
   },
   "config": {
-    "verifyLimit": 20,
+    "verifyLimit": 0,
     "verifyOffset": 0,
-    "includeRepoAtsCandidates": true,
-    "includeManualRemoteLeads": true,
-    "approvedLimit": 20,
-    "concurrency": 3,
-    "companyTimeoutMs": 60000,
+    "includeRepoAtsCandidates": false,
+    "includeManualRemoteLeads": false,
+    "approvedLimit": 80,
+    "concurrency": 2,
+    "companyTimeoutMs": 45000,
     "targets": [
-      "outmarket ai",
-      "kantiv",
-      "playpower labs",
-      "livekit",
-      "confluent",
-      "drivetrain"
+      "crop.photo"
     ],
     "atsTypes": []
   },
   "summary": {
-    "approvedCompaniesMeasured": 5,
-    "verificationCandidatesChecked": 1,
+    "approvedCompaniesMeasured": 1,
+    "verificationCandidatesChecked": 0,
     "passed": 0,
-    "failed": 1,
-    "failedByDecision": {
-      "fail_stale_or_outside_preview_window": 1
-    }
+    "failed": 0,
+    "failedByDecision": {}
   },
   "currentApprovedPreview": {
-    "totalQualified": 0,
-    "applyToday": [],
+    "totalQualified": 1,
+    "applyToday": [
+      {
+        "title": "Software Developer",
+        "company": "Crop.photo",
+        "location": "Remote / India",
+        "posted": "2026-08-20",
+        "score": 100,
+        "roleMatch": "exact",
+        "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
+      }
+    ],
     "goodBackup": [],
     "exploreOlder": [],
     "verifiedWeb": [],
     "rejects": {}
   },
   "potentialPreviewWithPassed": {
-    "totalQualified": 0,
-    "applyToday": [],
+    "totalQualified": 1,
+    "applyToday": [
+      {
+        "title": "Software Developer",
+        "company": "Crop.photo",
+        "location": "Remote / India",
+        "posted": "2026-08-20",
+        "score": 100,
+        "roleMatch": "exact",
+        "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
+      }
+    ],
     "goodBackup": [],
     "exploreOlder": [],
     "verifiedWeb": [],
@@ -53,194 +66,78 @@
   },
   "promotionCandidates": [],
   "passed": [],
-  "failed": [
-    {
-      "company": "Confluent",
-      "scoutSource": "global-india-exact-ats-candidates.json",
-      "registryStatus": "candidate",
-      "atsType": "ashby",
-      "atsSlug": "confluent",
-      "careersUrl": "https://www.confluent.io/careers/",
-      "indiaHiring": "unverified",
-      "remotePolicy": "india_only_until_verified",
-      "discoveryEvidence": "Official Confluent careers evidence and public Ashby roles explicitly labelled Remote, India. Only fresh direct roles may pass the live radar gate.",
-      "stats": {
-        "directJobs": 30,
-        "radarJobs": 14,
-        "strictIndia": 5,
-        "previewActiveStrictIndia": 0,
-        "previewQualified": 0,
-        "previewVisible": 0
-      },
-      "decision": "fail_stale_or_outside_preview_window",
-      "queue": {
-        "totalQualified": 0,
-        "visibleQualified": 0,
-        "applyToday": [],
-        "goodBackup": [],
-        "exploreOlder": [],
-        "verifiedWeb": [],
-        "rejects": {}
-      },
-      "sampleQualifiedJobs": [],
-      "samplePreviewActiveStrictIndiaJobs": []
-    }
-  ],
+  "failed": [],
   "approvedResults": [
     {
-      "company": "Drivetrain",
+      "company": "Crop.photo",
       "scoutSource": "productCompanyRadar",
       "registryStatus": "keep_watch",
-      "atsType": "lever",
-      "atsSlug": "drivetrain",
-      "careersUrl": "https://www.drivetrain.ai/careers",
+      "atsType": "official_jsonld",
+      "atsSlug": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo",
+      "careersUrl": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo",
       "indiaHiring": "verified",
       "remotePolicy": "india_only_until_verified",
       "discoveryEvidence": "",
       "stats": {
-        "directJobs": 35,
-        "radarJobs": 34,
-        "strictIndia": 23,
-        "previewActiveStrictIndia": 0,
-        "previewQualified": 0,
-        "previewVisible": 0
-      },
-      "decision": "fail_stale_or_outside_preview_window",
-      "queue": {
-        "totalQualified": 0,
-        "visibleQualified": 0,
-        "applyToday": [],
-        "goodBackup": [],
-        "exploreOlder": [],
-        "verifiedWeb": [],
-        "rejects": {}
-      },
-      "sampleQualifiedJobs": [],
-      "samplePreviewActiveStrictIndiaJobs": []
-    },
-    {
-      "company": "Outmarket AI",
-      "scoutSource": "productCompanyRadar",
-      "registryStatus": "keep_watch",
-      "atsType": "ashby",
-      "atsSlug": "outmarket",
-      "careersUrl": "https://outmarket.ai/careers",
-      "indiaHiring": "verified",
-      "remotePolicy": "india_or_global_ok",
-      "discoveryEvidence": "",
-      "stats": {
-        "directJobs": 23,
-        "radarJobs": 12,
-        "strictIndia": 12,
-        "previewActiveStrictIndia": 0,
-        "previewQualified": 0,
-        "previewVisible": 0
-      },
-      "decision": "fail_stale_or_outside_preview_window",
-      "queue": {
-        "totalQualified": 0,
-        "visibleQualified": 0,
-        "applyToday": [],
-        "goodBackup": [],
-        "exploreOlder": [],
-        "verifiedWeb": [],
-        "rejects": {}
-      },
-      "sampleQualifiedJobs": [],
-      "samplePreviewActiveStrictIndiaJobs": []
-    },
-    {
-      "company": "Kantiv",
-      "scoutSource": "productCompanyRadar",
-      "registryStatus": "keep_watch",
-      "atsType": "ashby",
-      "atsSlug": "kantiv",
-      "careersUrl": "https://www.kantiv.com/careers",
-      "indiaHiring": "verified",
-      "remotePolicy": "india_only_until_verified",
-      "discoveryEvidence": "",
-      "stats": {
-        "directJobs": 3,
-        "radarJobs": 3,
-        "strictIndia": 3,
-        "previewActiveStrictIndia": 0,
-        "previewQualified": 0,
-        "previewVisible": 0
-      },
-      "decision": "fail_stale_or_outside_preview_window",
-      "queue": {
-        "totalQualified": 0,
-        "visibleQualified": 0,
-        "applyToday": [],
-        "goodBackup": [],
-        "exploreOlder": [],
-        "verifiedWeb": [],
-        "rejects": {}
-      },
-      "sampleQualifiedJobs": [],
-      "samplePreviewActiveStrictIndiaJobs": []
-    },
-    {
-      "company": "PlayPower Labs",
-      "scoutSource": "productCompanyRadar",
-      "registryStatus": "keep_watch",
-      "atsType": "ashby",
-      "atsSlug": "playpowerlabs",
-      "careersUrl": "https://jobs.ashbyhq.com/playpowerlabs",
-      "indiaHiring": "verified",
-      "remotePolicy": "india_only_until_verified",
-      "discoveryEvidence": "",
-      "stats": {
-        "directJobs": 2,
-        "radarJobs": 2,
-        "strictIndia": 2,
-        "previewActiveStrictIndia": 0,
-        "previewQualified": 0,
-        "previewVisible": 0
-      },
-      "decision": "fail_stale_or_outside_preview_window",
-      "queue": {
-        "totalQualified": 0,
-        "visibleQualified": 0,
-        "applyToday": [],
-        "goodBackup": [],
-        "exploreOlder": [],
-        "verifiedWeb": [],
-        "rejects": {}
-      },
-      "sampleQualifiedJobs": [],
-      "samplePreviewActiveStrictIndiaJobs": []
-    },
-    {
-      "company": "LiveKit",
-      "scoutSource": "productCompanyRadar",
-      "registryStatus": "keep_watch",
-      "atsType": "ashby",
-      "atsSlug": "livekit",
-      "careersUrl": "https://livekit.com/careers",
-      "indiaHiring": "verified",
-      "remotePolicy": "india_only_until_verified",
-      "discoveryEvidence": "",
-      "stats": {
-        "directJobs": 36,
-        "radarJobs": 29,
+        "directJobs": 1,
+        "radarJobs": 1,
         "strictIndia": 1,
-        "previewActiveStrictIndia": 0,
-        "previewQualified": 0,
-        "previewVisible": 0
+        "previewActiveStrictIndia": 1,
+        "previewQualified": 1,
+        "previewVisible": 1
       },
-      "decision": "fail_stale_or_outside_preview_window",
+      "decision": "approved_current_0_4_supply",
       "queue": {
-        "totalQualified": 0,
-        "visibleQualified": 0,
-        "applyToday": [],
+        "totalQualified": 1,
+        "visibleQualified": 1,
+        "applyToday": [
+          {
+            "title": "Software Developer",
+            "company": "Crop.photo",
+            "location": "Remote / India",
+            "posted": "2026-08-20",
+            "score": 100,
+            "roleMatch": "exact",
+            "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
+          }
+        ],
         "goodBackup": [],
         "exploreOlder": [],
         "verifiedWeb": [],
         "rejects": {}
       },
-      "sampleQualifiedJobs": [],
-      "samplePreviewActiveStrictIndiaJobs": []
+      "sampleQualifiedJobs": [
+        {
+          "title": "Software Developer",
+          "company": "Crop.photo",
+          "location": "Remote / India",
+          "posted": "2026-08-20",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 14h ago",
+          "locationStatus": "india_remote_verified",
+          "experience": "mid",
+          "previewScore": 100,
+          "previewTier": "Strong",
+          "rejectionReason": "",
+          "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
+        }
+      ],
+      "samplePreviewActiveStrictIndiaJobs": [
+        {
+          "title": "Software Developer",
+          "company": "Crop.photo",
+          "location": "Remote / India",
+          "posted": "2026-08-20",
+          "freshness": "hot",
+          "freshnessLabel": "Posted 14h ago",
+          "locationStatus": "india_remote_verified",
+          "experience": "mid",
+          "previewScore": 100,
+          "previewTier": "Strong",
+          "rejectionReason": "",
+          "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
+        }
+      ]
     }
   ]
 }

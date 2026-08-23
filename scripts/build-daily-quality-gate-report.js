@@ -97,6 +97,7 @@ const TARGET_ATS_ORDER = [
   "ashby",
   "lever",
   "freshteam",
+  "pyjamahr",
   "rippling",
   "official_jsonld",
 ];

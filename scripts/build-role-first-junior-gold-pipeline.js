@@ -96,6 +96,7 @@ const SUPPORTED_ATS_TYPES = new Set([
   "lever",
   "oracle_cloud",
   "personio",
+  "pyjamahr",
   "recruitee",
   "rippling",
   "smartrecruiters",

@@ -32,6 +32,10 @@ const DAILY_QUERY_LIMIT = Math.max(
   ),
 );
 const MAX_RESULTS = Math.max(1, Math.min(10, Number(process.env.WEB_DISCOVERY_MAX_RESULTS || 5)));
+const TIME_RANGE = safeText(process.env.WEB_DISCOVERY_TIME_RANGE || "", 20);
+const START_DATE = safeText(process.env.WEB_DISCOVERY_START_DATE || "", 20);
+const END_DATE = safeText(process.env.WEB_DISCOVERY_END_DATE || "", 20);
+const COUNTRY = safeText(process.env.WEB_DISCOVERY_COUNTRY || "", 80);
 const FORCE_RUN = ["1", "true", "yes"].includes(
   String(process.env.WEB_DISCOVERY_FORCE || "").trim().toLowerCase(),
 );
@@ -71,6 +75,10 @@ const DEFAULT_QUERIES = [
   'site:jobs.workable.com/view "Remote India" "Software Engineer"',
   'site:jobs.workable.com/view "Remote India" "Full Stack"',
   'site:jobs.workable.com/view "Remote India" "AI"',
+  'site:jobs.pyjamahr.com "Remote" "India" "Software Engineer"',
+  'site:jobs.pyjamahr.com "Remote" "India" "Backend Engineer"',
+  'site:jobs.pyjamahr.com "Remote" "India" "Frontend Engineer"',
+  'site:jobs.pyjamahr.com "Remote" "India" "AI Engineer"',
   'site:jobs.smartrecruiters.com "India" "Remote" "Software Engineer"',
   'site:jobs.smartrecruiters.com "India" "Remote" "Associate Software Engineer"',
   'site:myworkdayjobs.com "India" "Remote" "Software Engineer"',
@@ -89,6 +97,7 @@ const OFFICIAL_ATS_HOSTS = [
   "jobs.smartrecruiters.com",
   "careers.kula.ai",
   "ats.rippling.com",
+  "jobs.pyjamahr.com",
 ];
 
 const PLATFORM_HOST_TYPES = [
@@ -135,6 +144,7 @@ const ATS_VENDOR_MARKETING_HOSTS = [
   "smartrecruiters.com",
   "workable.com",
   "oracle.com",
+  "pyjamahr.com",
 ];
 
 const REMOTE_EXCLUDES_INDIA_PATTERNS = [
@@ -346,6 +356,13 @@ function getOfficialAtsInfo(url = "") {
   }
   if (host === "jobs.workable.com" && parts[0]) {
     if (parts[0] === "search") return null;
+    if (parts[0] === "view" && parts[1]) {
+      return {
+        atsType: "official_jsonld",
+        atsSlug: url,
+        reason: "official_workable_public_job_url",
+      };
+    }
     return { atsType: "workable", atsSlug: parts[0], reason: "official_workable_url" };
   }
   if (host === "jobs.smartrecruiters.com" && parts[0]) {
@@ -356,6 +373,9 @@ function getOfficialAtsInfo(url = "") {
   }
   if (host === "ats.rippling.com" && parts[0]) {
     return { atsType: "rippling", atsSlug: parts[0], reason: "official_rippling_url" };
+  }
+  if (host === "jobs.pyjamahr.com" && parts[0]) {
+    return { atsType: "pyjamahr", atsSlug: parts[0], reason: "official_pyjamahr_url" };
   }
   if (/myworkdayjobs\.com$/i.test(host)) {
     return { atsType: "workday", atsSlug: host, reason: "official_workday_url" };
@@ -548,6 +568,10 @@ async function tavilySearch(query, options = {}) {
         query,
         search_depth: "basic",
         max_results: options.maxResults || MAX_RESULTS,
+        ...(TIME_RANGE ? { time_range: TIME_RANGE } : {}),
+        ...(START_DATE ? { start_date: START_DATE } : {}),
+        ...(END_DATE ? { end_date: END_DATE } : {}),
+        ...(COUNTRY ? { country: COUNTRY } : {}),
         include_answer: false,
         include_images: false,
         include_raw_content: false,

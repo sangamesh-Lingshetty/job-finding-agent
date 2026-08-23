@@ -44,6 +44,7 @@ const SUPPORTED_ATS_TYPES = new Set([
   "kula",
   "lever",
   "personio",
+  "pyjamahr",
   "recruitee",
   "rippling",
   "smartrecruiters",

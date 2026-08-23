@@ -310,12 +310,32 @@ function detectOfficialSource(urlValue = "") {
     };
   }
 
+  if (host === "jobs.workable.com" && parts[0] === "view" && parts[1]) {
+    return {
+      isOfficialCandidate: true,
+      atsType: "official_jsonld",
+      atsSlug: url.toString(),
+      roleId: parts[1].replace(/\.md$/i, ""),
+      reason: "official_workable_public_job_url",
+    };
+  }
+
   if (host === "ats.rippling.com" && parts[0]) {
     return {
       isOfficialCandidate: true,
       atsType: "rippling",
       atsSlug: parts[0],
       reason: "official_rippling_job_url",
+    };
+  }
+
+  if (host === "jobs.pyjamahr.com" && parts[0]) {
+    return {
+      isOfficialCandidate: true,
+      atsType: "pyjamahr",
+      atsSlug: parts[0],
+      roleId: parts[1] || "",
+      reason: "official_pyjamahr_job_url",
     };
   }
 

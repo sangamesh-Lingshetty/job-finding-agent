@@ -93,6 +93,7 @@ const SUPPORTED_ATS_TYPES = new Set([
   "official_jsonld",
   "oracle_cloud",
   "personio",
+  "pyjamahr",
   "recruitee",
   "rippling",
   "smartrecruiters",

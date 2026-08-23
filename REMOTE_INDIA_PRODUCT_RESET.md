@@ -12,6 +12,94 @@ Current live lane:
 - Direct/company/ATS-first sources
 - Backup India APIs only after deterministic India eligibility filtering
 
+## 2026-08-23 - Closed Loop Supply Memory
+
+Brutal diagnosis:
+
+- The repo had a strong scanner and a separate delivery system.
+- Open Web Radar, JobsPipe, Wellfound, Adzuna, Jooble, and Naukri-style seeds
+  could create reports and lead queues, but the product only shows what reaches
+  Supabase `job_cache`.
+- A discovery report with good leads is not product supply until the lead is
+  resolved to an official source, crawled, gated, fingerprinted, and written to
+  `job_cache`.
+
+Closed-loop rule:
+
+```text
+wide web/API discovery
+  -> supply memory ingest
+  -> official-source diff crawl
+  -> strict India/freshness/role-family cache gate
+  -> job_cache
+  -> preview
+  -> Telegram
+```
+
+Implementation:
+
+- `npm run supply:daily` now starts with the Fresh Signal Engine.
+- Fresh Signal Engine runs:
+  - Tavily Open Web Radar
+  - optional JobsPipe probe only when explicitly enabled
+  - supply memory ingest
+  - official-source diff crawl
+  - cache upsert for approved official-source jobs
+- `scripts/run-supply-diff-crawler.js` is no longer only report-only when run
+  from the daily path. With `SUPPLY_DIFF_WRITE_CACHE=1`, it writes only jobs
+  that pass:
+  - official source fetch
+  - radar role-family candidate gate
+  - strict India/remote/hybrid/onsite eligibility
+  - posted freshness, or first-seen freshness only when the ATS has no explicit
+    posted date
+  - existing cache freshness gate
+- Raw Tavily, JobsPipe, Wellfound, Adzuna, Jooble, or Naukri rows still never
+  bypass official-source verification.
+
+Daily production command:
+
+```powershell
+npm run supply:daily
+```
+
+Key reports:
+
+- `reports/fresh-job-signal-engine-latest.md`
+- `reports/fresh-diff-latest.md`
+- `reports/supply-memory-latest.md`
+- `reports/web-discovery-fresh-remote-latest.md`
+- `reports/daily-supply-pipeline-latest.md`
+- `reports/daily-quality-gate-latest.md`
+
+Operational truth:
+
+- GitHub Actions runners are temporary, so the durable delivery surface is
+  Supabase `job_cache`.
+- Supply memory and reports are useful for diagnosis and source promotion, but
+  preview and Telegram must read the same warmed cache.
+- The daily cache workflow must have `TAVILY_API_KEY`, `SUPABASE_URL`, and
+  `SUPABASE_KEY` configured for the full loop to run.
+- JobsPipe remains optional and credit-controlled. Enable it only with
+  `FRESH_SIGNAL_RUN_JOBSPIPE=1` after Tavily and official-source crawling are
+  healthy.
+
+KPI:
+
+- Do not measure success by raw jobs or raw companies.
+- Measure:
+  - web radar ran today
+  - official surfaces crawled today
+  - new fingerprints today
+  - cache jobs saved today
+  - preview new arrivals today
+  - Telegram sendable new arrivals today
+
+If `cache jobs saved` is zero, discovery did not reach product.
+If `preview new arrivals` is zero, the product is showing backup supply.
+If `Telegram sendable new arrivals` is zero for two consecutive days, increase
+verified official-source surfaces before adding random job boards.
+
 ## Removed From Active Product Path
 
 - Global remote user support

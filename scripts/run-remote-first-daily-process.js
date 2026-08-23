@@ -41,6 +41,20 @@ function stage(name, args, options = {}) {
 
 function buildStages() {
   return [
+    stage("fresh_job_signal_engine", ["scripts/run-fresh-job-signal-engine.js"], {
+      timeoutMs: numberEnv("REMOTE_DAILY_FRESH_SIGNAL_TIMEOUT_MS", 25 * 60 * 1000),
+      required: false,
+      env: {
+        FRESH_SIGNAL_TAVILY_QUERY_LIMIT:
+          process.env.FRESH_SIGNAL_TAVILY_QUERY_LIMIT || "12",
+        FRESH_SIGNAL_DIFF_SURFACE_LIMIT:
+          process.env.FRESH_SIGNAL_DIFF_SURFACE_LIMIT || "30",
+        FRESH_SIGNAL_DIFF_CONCURRENCY:
+          process.env.FRESH_SIGNAL_DIFF_CONCURRENCY || "3",
+        FRESH_SIGNAL_WRITE_CACHE:
+          process.env.FRESH_SIGNAL_WRITE_CACHE || "1",
+      },
+    }),
     stage("quality_daily_first", ["scripts/build-daily-quality-gate-report.js"], {
       timeoutMs: numberEnv("REMOTE_DAILY_QUALITY_TIMEOUT_MS", 10 * 60 * 1000),
       env: {
@@ -272,8 +286,30 @@ function getWellfoundStartupRadarSummary() {
   };
 }
 
+function getFreshSignalSummary() {
+  const report = readJson(path.join(REPORTS_DIR, "fresh-job-signal-engine-latest.json"));
+  return {
+    status: report.status || "missing",
+    webQueriesRun: Number(report.summary?.webRadar?.queriesRun || 0),
+    webOfficialAtsLeads: Number(report.summary?.webRadar?.officialAtsLeads || 0),
+    webPromoteCandidates: Number(report.summary?.webRadar?.promoteCandidates || 0),
+    memoryCompanies: Number(report.summary?.memory?.companies || 0),
+    memorySurfaces: Number(report.summary?.memory?.surfaces || 0),
+    memoryVerifiedSurfaces: Number(report.summary?.memory?.verifiedSurfaces || 0),
+    memoryRawSignals: Number(report.summary?.memory?.rawJobSignals || 0),
+    diffSurfacesChecked: Number(report.summary?.diff?.surfacesChecked || 0),
+    diffNewFingerprints: Number(report.summary?.diff?.newFingerprints || 0),
+    diffStrongMatches: Number(report.summary?.diff?.strongMatches || 0),
+    diffRemoteStrongMatches: Number(report.summary?.diff?.remoteStrongMatches || 0),
+    diffCacheSavedJobs: Number(report.summary?.diff?.cacheSavedJobs || 0),
+    diffCacheSkipped: Boolean(report.summary?.diff?.cacheWriteSkipped),
+    diffCacheSkipReason: report.summary?.diff?.cacheWriteSkippedReason || "",
+  };
+}
+
 function buildSummary() {
   return {
+    freshSignalEngine: getFreshSignalSummary(),
     dailyQuality: getDailyQualitySummary(),
     wellfoundStartupRadar: getWellfoundStartupRadarSummary(),
     wellfoundIngest: getWellfoundIngestSummary(),
@@ -285,6 +321,7 @@ function buildSummary() {
 }
 
 function buildMarkdown(report) {
+  const freshSignal = report.summary.freshSignalEngine;
   const q = report.summary.dailyQuality;
   const startupRadar = report.summary.wellfoundStartupRadar;
   const wellfound = report.summary.wellfoundIngest;
@@ -304,16 +341,17 @@ function buildMarkdown(report) {
     "",
     "## Flow",
     "",
-    "1. Measure current quality first.",
-    "2. Convert pasted Wellfound Discover startups into a report-only StartupRadar backtrace queue.",
-    "3. Ingest a pasted Wellfound Remote export into strict verified startup source rows when present.",
-    "4. Ingest pasted Cutshort saved-search winners into the same strict verified-source gate when present.",
-    "5. Normalize manual/API remote leads into official-source candidates.",
-    "6. Resolve verified winners into official-source candidates.",
-    "7. Scout a small official ATS candidate batch without remeasuring approved companies.",
-    "8. Build source priority so promotion work is evidence-led.",
-    "9. Warm direct ProductCompanyRadar cache with slow-safe chunk size 5.",
-    "10. Measure role release readiness from cache.",
+    "1. Run the Fresh Job Signal Engine: wide web radar, supply memory ingest, and diff-based official-source crawl.",
+    "2. Measure current quality after discovery has refreshed the known universe.",
+    "3. Convert pasted Wellfound Discover startups into a report-only StartupRadar backtrace queue.",
+    "4. Ingest a pasted Wellfound Remote export into strict verified startup source rows when present.",
+    "5. Ingest pasted Cutshort saved-search winners into the same strict verified-source gate when present.",
+    "6. Normalize manual/API remote leads into official-source candidates.",
+    "7. Resolve verified winners into official-source candidates.",
+    "8. Scout a small official ATS candidate batch without remeasuring approved companies.",
+    "9. Build source priority so promotion work is evidence-led.",
+    "10. Warm direct ProductCompanyRadar cache with slow-safe chunk size 5.",
+    "11. Measure role release readiness from cache.",
     "",
     "## Stages",
     "",
@@ -330,6 +368,22 @@ function buildMarkdown(report) {
   }
 
   lines.push(
+    "",
+    "## Fresh Signal Engine",
+    "",
+    `- Status: ${freshSignal.status}`,
+    `- Web queries run: ${freshSignal.webQueriesRun}`,
+    `- Web official ATS leads: ${freshSignal.webOfficialAtsLeads}`,
+    `- Web promote candidates: ${freshSignal.webPromoteCandidates}`,
+    `- Memory companies/surfaces: ${freshSignal.memoryCompanies}/${freshSignal.memorySurfaces}`,
+    `- Verified memory surfaces: ${freshSignal.memoryVerifiedSurfaces}`,
+    `- Raw job signals remembered: ${freshSignal.memoryRawSignals}`,
+    `- Diff surfaces checked: ${freshSignal.diffSurfacesChecked}`,
+    `- Diff new fingerprints: ${freshSignal.diffNewFingerprints}`,
+    `- Diff strong/remote strong matches: ${freshSignal.diffStrongMatches}/${freshSignal.diffRemoteStrongMatches}`,
+    `- Diff cache jobs saved: ${freshSignal.diffCacheSavedJobs}`,
+    `- Diff cache skipped: ${freshSignal.diffCacheSkipped ? "yes" : "no"}`,
+    `- Diff cache skip reason: ${freshSignal.diffCacheSkipReason || "none"}`,
     "",
     "## Daily Quality",
     "",

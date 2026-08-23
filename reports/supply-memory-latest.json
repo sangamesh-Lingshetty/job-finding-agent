@@ -1,0 +1,625 @@
+{
+  "generatedAt": "2026-08-23T10:26:25.411Z",
+  "memoryPath": "data\\supply-memory\\state.json",
+  "rule": "Report-only supply memory. It persists discovery state, hiring surfaces, signals, and fingerprints; it does not edit ProductCompanyRadar, write job_cache, or send Telegram.",
+  "before": {
+    "companies": 425,
+    "surfaces": 290,
+    "verifiedSurfaces": 129,
+    "candidateSurfaces": 121,
+    "pendingResolutionCompanies": 258,
+    "rawJobSignals": 257,
+    "jobFingerprints": 2355,
+    "activeJobFingerprints": 2355,
+    "lastCrawlRuns": 3
+  },
+  "after": {
+    "companies": 425,
+    "surfaces": 290,
+    "verifiedSurfaces": 129,
+    "candidateSurfaces": 121,
+    "pendingResolutionCompanies": 258,
+    "rawJobSignals": 257,
+    "jobFingerprints": 2355,
+    "activeJobFingerprints": 2355,
+    "lastCrawlRuns": 3
+  },
+  "delta": {
+    "companies": {
+      "before": 425,
+      "after": 425,
+      "added": 0
+    },
+    "surfaces": {
+      "before": 290,
+      "after": 290,
+      "added": 0
+    },
+    "rawJobSignals": {
+      "before": 257,
+      "after": 257,
+      "added": 0
+    },
+    "jobFingerprints": {
+      "before": 2355,
+      "after": 2355,
+      "added": 0
+    }
+  },
+  "ingestStats": {
+    "registryCompanies": 212,
+    "registrySurfaces": 198,
+    "rawSignals": 0,
+    "officialSurfaces": 0,
+    "pendingResolution": 0,
+    "files": {
+      "global-india-exact-ats-candidates.json": {
+        "rows": 14,
+        "officialSurfaces": 14,
+        "rawSignals": 0
+      },
+      "india-exact-ats-candidates-batch-2.json": {
+        "rows": 5,
+        "officialSurfaces": 5,
+        "rawSignals": 0
+      },
+      "india-exact-ats-candidates-batch-3.json": {
+        "rows": 6,
+        "officialSurfaces": 6,
+        "rawSignals": 0
+      },
+      "junior-producer-direct-ats-candidates.json": {
+        "rows": 3,
+        "officialSurfaces": 3,
+        "rawSignals": 0
+      },
+      "official-jsonld-candidates.json": {
+        "rows": 11,
+        "officialSurfaces": 0,
+        "rawSignals": 0
+      },
+      "oracle-cloud-exact-ats-candidates.json": {
+        "rows": 2,
+        "officialSurfaces": 2,
+        "rawSignals": 0
+      },
+      "remote-india-product-ats-candidates.json": {
+        "rows": 13,
+        "officialSurfaces": 13,
+        "rawSignals": 0
+      },
+      "role-first-junior-direct-ats-candidates.json": {
+        "rows": 1,
+        "officialSurfaces": 1,
+        "rawSignals": 0
+      },
+      "startup-priority-ats-candidates.json": {
+        "rows": 17,
+        "officialSurfaces": 17,
+        "rawSignals": 0
+      },
+      "verified-web-direct-ats-candidates.json": {
+        "rows": 6,
+        "officialSurfaces": 6,
+        "rawSignals": 0
+      },
+      "yc-startup-radar-candidates.json": {
+        "rows": 19,
+        "officialSurfaces": 19,
+        "rawSignals": 0
+      },
+      "manual-remote-source-leads.json": {
+        "rows": 52,
+        "active": 51,
+        "officialSurfaces": 51,
+        "rawSignals": 51,
+        "pendingResolution": 0
+      },
+      "wellfound-startup-source-leads.json": {
+        "rows": 35,
+        "active": 35,
+        "officialSurfaces": 0,
+        "rawSignals": 35,
+        "pendingResolution": 35
+      },
+      "wellfound-remote-export-leads.json": {
+        "rows": 10,
+        "active": 10,
+        "officialSurfaces": 0,
+        "rawSignals": 10,
+        "pendingResolution": 10
+      },
+      "naukri-product-source-leads.json": {
+        "rows": 22,
+        "active": 22,
+        "officialSurfaces": 0,
+        "rawSignals": 22,
+        "pendingResolution": 22
+      },
+      "verified-platform-company-inbox.json": {
+        "rows": 40,
+        "active": 40,
+        "officialSurfaces": 1,
+        "rawSignals": 63,
+        "pendingResolution": 62
+      },
+      "tavily-verified-platform-leads.json": {
+        "rows": 0,
+        "active": 0,
+        "officialSurfaces": 0,
+        "rawSignals": 0,
+        "pendingResolution": 0
+      },
+      "tavily-platform-role-leads.json": {
+        "rows": 8,
+        "active": 8,
+        "officialSurfaces": 1,
+        "rawSignals": 8,
+        "pendingResolution": 7
+      },
+      "cutshort-verified-role-leads.json": {
+        "rows": 0,
+        "active": 0,
+        "officialSurfaces": 0,
+        "rawSignals": 0,
+        "pendingResolution": 0
+      },
+      "jobspipe-smoke-latest.json": {
+        "generatedAt": "2026-08-14T18:32:42.228Z",
+        "rows": 1,
+        "rawSignals": 1,
+        "officialSurfaces": 0
+      },
+      "jobspipe-probe-latest.json": {
+        "generatedAt": "2026-08-14T18:59:57.922Z",
+        "rows": 2,
+        "rawSignals": 2,
+        "officialSurfaces": 2
+      },
+      "jobspipe-supply-latest.json": {
+        "generatedAt": "2026-08-14T19:29:40.458Z",
+        "rows": 2,
+        "rawSignals": 2,
+        "officialSurfaces": 2
+      }
+    },
+    "tavily": {
+      "generatedAt": "2026-08-23T10:23:38.411Z",
+      "rows": 42,
+      "officialSurfaces": 16,
+      "rawSignals": 42,
+      "promoteCandidates": 4
+    },
+    "prunedSyntheticCompanies": 0
+  },
+  "nextDueSurfaces": [
+    {
+      "company": "CertifyOS",
+      "atsType": "ashby",
+      "atsSlug": "certifyos",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.certifyos.com/company/careers"
+    },
+    {
+      "company": "ClickHouse",
+      "atsType": "greenhouse",
+      "atsSlug": "clickhouse",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://clickhouse.com/company/careers"
+    },
+    {
+      "company": "Cloudflare",
+      "atsType": "greenhouse",
+      "atsSlug": "cloudflare",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.cloudflare.com/careers/jobs"
+    },
+    {
+      "company": "CloudSEK",
+      "atsType": "greenhouse",
+      "atsSlug": "cloudsek",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.cloudsek.com/careers"
+    },
+    {
+      "company": "CodeVector",
+      "atsType": "official_jsonld",
+      "atsSlug": "https://www.codevector.in/careers",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.codevector.in/careers"
+    },
+    {
+      "company": "Coinbase",
+      "atsType": "greenhouse",
+      "atsSlug": "coinbase",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.coinbase.com/careers/positions"
+    },
+    {
+      "company": "Comprinno",
+      "atsType": "keka",
+      "atsSlug": "comprinno.keka.com",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://comprinno.net/careers"
+    },
+    {
+      "company": "CrowdStrike",
+      "atsType": "workday",
+      "atsSlug": "crowdstrike.wd5.myworkdayjobs.com|crowdstrike|crowdstrikecareers",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers"
+    },
+    {
+      "company": "Cyberhaven",
+      "atsType": "ashby",
+      "atsSlug": "cyberhaven",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.cyberhaven.com/company/careers"
+    },
+    {
+      "company": "Datadog",
+      "atsType": "greenhouse",
+      "atsSlug": "datadog",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://careers.datadoghq.com/"
+    },
+    {
+      "company": "Drivetrain",
+      "atsType": "lever",
+      "atsSlug": "drivetrain",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.drivetrain.ai/careers"
+    },
+    {
+      "company": "Druva",
+      "atsType": "greenhouse",
+      "atsSlug": "druva",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.druva.com/about/careers"
+    },
+    {
+      "company": "Ecolab.Wd1.Myworkdayjobs.Com",
+      "atsType": "workday",
+      "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://ecolab.wd1.myworkdayjobs.com"
+    },
+    {
+      "company": "Elastic",
+      "atsType": "greenhouse",
+      "atsSlug": "elastic",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.elastic.co/careers"
+    },
+    {
+      "company": "Emergence Software",
+      "atsType": "ashby",
+      "atsSlug": "emergence",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://jobs.ashbyhq.com/emergence"
+    },
+    {
+      "company": "Emerson",
+      "atsType": "oracle_cloud",
+      "atsSlug": "hdjq.fa.us2.oraclecloud.com|CX_1",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+    },
+    {
+      "company": "Endpoint Clinical",
+      "atsType": "lever",
+      "atsSlug": "endpointclinical",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.endpointclinical.com/careers"
+    },
+    {
+      "company": "Everis",
+      "atsType": "ashby",
+      "atsSlug": "everis",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://jobs.ashbyhq.com/everis/11609271-e3db-4894-a003-2f3cbd067878"
+    },
+    {
+      "company": "Finastra Technology",
+      "atsType": "workday",
+      "atsSlug": "finastra.wd3.myworkdayjobs.com|finastra|finc",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://finastra.wd3.myworkdayjobs.com"
+    },
+    {
+      "company": "Five9",
+      "atsType": "greenhouse",
+      "atsSlug": "five9",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.five9.com/about/careers"
+    },
+    {
+      "company": "Football Paradise",
+      "atsType": "official_jsonld",
+      "atsSlug": "https://www.footballparadise.com/career/associate-software-engineer",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.footballparadise.com/career/associate-software-engineer"
+    },
+    {
+      "company": "G-P",
+      "atsType": "greenhouse",
+      "atsSlug": "globalizationpartners",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.globalization-partners.com/about-us/careers"
+    },
+    {
+      "company": "GitLab",
+      "atsType": "greenhouse",
+      "atsSlug": "gitlab",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://about.gitlab.com/jobs/all-jobs"
+    },
+    {
+      "company": "Glance",
+      "atsType": "greenhouse",
+      "atsSlug": "glance",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://glance.com/careers"
+    },
+    {
+      "company": "GoKwik",
+      "atsType": "keka",
+      "atsSlug": "gokwik.keka.com|19d678f6-8b79-4532-a5f0-d57b593a822e|default",
+      "status": "verified",
+      "lastCheckedAt": "",
+      "url": "https://www.gokwik.co/careers"
+    }
+  ],
+  "pendingResolutionCompanies": [
+    {
+      "name": "Atlassian",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Automattic",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Couchbase",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Freshworks",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "HashiCorp",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "ServiceNow",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Zapier",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Akamai",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Avalara",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Dropbox",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Egnyte",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "HubSpot",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Indeed",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Nutanix",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Palo Alto Networks",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry",
+        "verified-platform-company-inbox.json"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": "Platform sample job from Palo Alto Networks: watch_verified_platform_company"
+    },
+    {
+      "name": "Rapid7",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Salesforce",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "SentinelOne",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Shopify",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Snowflake",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Zoom",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Atlan",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Baseten",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Chargebee",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    },
+    {
+      "name": "Cimpress",
+      "status": "candidate",
+      "sourceTypes": [
+        "product_company_radar_registry"
+      ],
+      "lastSeenAt": "2026-08-23T10:26:25.411Z",
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-08-23T10:24:10.345Z",
+  "startedAt": "2026-08-23T10:23:04.876Z",
+  "finishedAt": "2026-08-23T10:24:10.345Z",
+  "durationMs": 65469,
+  "status": "ok",
+  "stages": [
+    {
+      "name": "wide_open_web_radar",
+      "required": false,
+      "skipped": false,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-tavily-fresh-remote-discovery.js",
+      "startedAt": "2026-08-23T10:23:04.876Z",
+      "finishedAt": "2026-08-23T10:23:38.434Z",
+      "durationMs": 33558,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]\nWeb Discovery Fresh Remote\nQueries run: 12\nRaw results: 60\nUnique URLs: 38\nOfficial ATS leads: 12\nCompany career leads: 0\nVerified platform leads: 0\nPromote candidates: 4\nReport: D:\\job hunting agent\\reports\\web-discovery-fresh-remote-latest.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "jobspipe_probe_optional",
+      "required": false,
+      "skipped": true,
+      "skipReason": "FRESH_SIGNAL_RUN_JOBSPIPE is not enabled",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/run-jobspipe-discovery.js --probe",
+      "startedAt": "2026-08-23T10:23:38.436Z",
+      "finishedAt": "2026-08-23T10:23:38.436Z",
+      "durationMs": 0,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "supply_memory_ingest",
+      "required": true,
+      "skipped": false,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-supply-memory-ingest.js",
+      "startedAt": "2026-08-23T10:23:38.436Z",
+      "finishedAt": "2026-08-23T10:23:38.817Z",
+      "durationMs": 381,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]\n◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\nSupply memory ingest ok.\nCompanies: 425\nSurfaces: 290\nRaw signals: 257\nReport: reports\\supply-memory-latest.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "supply_memory_diff_crawl",
+      "required": false,
+      "skipped": false,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/run-supply-diff-crawler.js",
+      "startedAt": "2026-08-23T10:23:38.817Z",
+      "finishedAt": "2026-08-23T10:24:10.345Z",
+      "durationMs": 31528,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }\nSupply diff crawler: surfaces=15, limit=15, concurrency=3\n3/15 Airbnb: jobs=5 new=5 strong=0 ok\n4/15 Almabase: jobs=6 new=6 strong=0 ok\n5/15 AlphaSense: jobs=23 new=23 strong=0 ok\n1/15 66degrees: jobs=8 new=8 strong=0 ok\n2/15 AHEAD: jobs=147 new=147 strong=0 ok\n6/15 American Express: jobs=79 new=79 strong=2 ok\n7/15 Apollo.io: jobs=1 new=1 strong=0 ok\n8/15 Attentive.ai: jobs=22 new=22 strong=0 ok\n11/15 BJAK: jobs=1713 new=1713 strong=0 ok\n9/15 Benchmark Construction Technology: jobs=0 new=0 strong=0 error\n13/15 Bugcrowd: jobs=0 new=0 strong=0 ok\n14/15 ByteSimplified: jobs=0 new=0 strong=0 ok\n15/15 Canonical: jobs=1 new=1 strong=0 ok\n10/15 Binance: jobs=276 new=276 strong=0 ok\n12/15 BrowserStack: jobs=29 new=29 strong=0 ok\nSupply diff crawler ok.\nStrong matches: 2\nNew fingerprints: 2310\nReport: reports\\fresh-diff-latest.md\n",
+      "stderr": ""
+    }
+  ],
+  "summary": {
+    "webRadar": {
+      "generatedAt": "2026-08-23T10:23:38.411Z",
+      "skipped": false,
+      "queriesRun": 12,
+      "rawResults": 60,
+      "officialAtsLeads": 12,
+      "companyCareerLeads": 0,
+      "promoteCandidates": 4,
+      "errors": 0
+    },
+    "jobsPipeProbe": {
+      "generatedAt": "2026-08-14T18:59:57.922Z",
+      "skipped": false,
+      "creditsUsed": 6,
+      "rawJobs": 1,
+      "officialSourceCandidates": 1,
+      "trustedSupplyLeads": 0
+    },
+    "memory": {
+      "companies": 425,
+      "surfaces": 290,
+      "verifiedSurfaces": 129,
+      "candidateSurfaces": 121,
+      "rawJobSignals": 257,
+      "addedSignals": 36
+    },
+    "diff": {
+      "surfacesChecked": 15,
+      "jobsFetched": 2310,
+      "newFingerprints": 2310,
+      "indiaValidJobs": 200,
+      "profileFitJobs": 12,
+      "strongMatches": 2,
+      "remoteStrongMatches": 0
+    }
+  }
+}

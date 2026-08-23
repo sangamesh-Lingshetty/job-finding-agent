@@ -1,347 +1,62 @@
 {
-  "generatedAt": "2026-08-20T14:43:28.626Z",
+  "generatedAt": "2026-08-23T10:23:38.411Z",
   "provider": "tavily",
   "skipped": false,
   "reason": "",
-  "queryLimit": 20,
+  "queryLimit": 12,
   "maxResults": 5,
   "queries": [
-    "site:jobs.ashbyhq.com \"Remote India\" \"Backend Engineer\"",
-    "site:jobs.ashbyhq.com \"Remote India\" \"Frontend Engineer\"",
-    "site:jobs.ashbyhq.com \"Remote India\" \"Full Stack Engineer\"",
-    "site:jobs.ashbyhq.com \"India (Remote)\" \"Software Engineer\"",
-    "site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\"",
-    "site:jobs.lever.co \"India\" \"Remote\" \"Backend Engineer\"",
-    "site:jobs.lever.co \"India\" \"Remote\" \"Frontend Engineer\"",
-    "site:jobs.lever.co \"India\" \"Remote\" \"Full Stack Engineer\"",
-    "site:jobs.lever.co \"India\" \"Remote\" \"Software Engineer I\"",
-    "site:jobs.lever.co \"India\" \"Remote\" \"Associate Software Engineer\"",
-    "site:job-boards.greenhouse.io \"India\" \"Remote\" \"Backend Engineer\"",
-    "site:job-boards.greenhouse.io \"India\" \"Remote\" \"Frontend Engineer\"",
-    "site:job-boards.greenhouse.io \"India\" \"Remote\" \"Full Stack Engineer\"",
-    "site:jobs.pyjamahr.com \"Remote\" \"India\" \"0 - 2 years\"",
-    "site:jobs.pyjamahr.com \"Remote\" \"India\" \"1 - 3 years\"",
-    "site:jobs.workable.com/view \"Remote India\" \"Backend Engineer\"",
-    "site:ats.rippling.com \"Remote India\" \"Software Engineer\"",
-    "site:careers.kula.ai \"Remote India\" \"Software Engineer\" -\"ats-test\""
+    "site:boards.greenhouse.io \"India\" \"Remote\" \"Associate Software Engineer\"",
+    "site:boards.greenhouse.io \"Remote India\" \"Software Engineer\"",
+    "site:boards.greenhouse.io \"Remote India\" \"Backend Engineer\"",
+    "site:boards.greenhouse.io \"Remote India\" \"Frontend Engineer\"",
+    "site:boards.greenhouse.io \"Remote India\" \"Full Stack Engineer\"",
+    "site:boards.greenhouse.io \"Remote India\" \"Associate Software Engineer\"",
+    "site:boards.greenhouse.io \"India - Remote\" \"Software Engineer\"",
+    "site:boards.greenhouse.io \"India - Remote\" \"Backend Engineer\"",
+    "site:boards.greenhouse.io \"India - Remote\" \"Frontend Engineer\"",
+    "site:boards.greenhouse.io \"India - Remote\" \"Full Stack Engineer\"",
+    "site:boards.greenhouse.io \"India - Remote\" \"Associate Software Engineer\"",
+    "site:jobs.workable.com/view \"Remote India\" \"Software Engineer\""
   ],
   "summary": {
-    "queriesRun": 18,
-    "rawResults": 42,
+    "queriesRun": 12,
+    "rawResults": 60,
     "uniqueUrls": 38,
-    "officialAtsLeads": 20,
+    "officialAtsLeads": 12,
     "companyCareerLeads": 0,
     "verifiedPlatformLeads": 0,
-    "rejectedLeads": 18,
+    "rejectedLeads": 26,
     "promoteCandidates": 4,
     "errors": 0
   },
   "typeCounts": {
-    "official_ats": 20,
-    "spam": 18
+    "official_ats": 12,
+    "spam": 26
   },
   "decisionCounts": {
-    "promote_candidate": 4,
-    "review": 16,
-    "reject": 18
+    "review": 8,
+    "reject": 26,
+    "promote_candidate": 4
   },
   "rejectReasons": {
-    "senior_or_noisy_role": 18
+    "senior_or_noisy_role": 23,
+    "remote_excludes_india": 3
   },
   "officialAtsLeads": [
     {
-      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Backend Engineer\"",
-      "title": "Full-Stack Engineer (Pacific Hours, Remote – India)",
-      "url": "https://jobs.ashbyhq.com/bare/f8bf717f-53a3-447a-8dc3-15431bef7ee6",
-      "content": "Design, build, and maintain full-stack features across both frontend and backend systems. Salary: $5,000 – $9,000 USD per month",
-      "score": 0.7178241,
-      "host": "jobs.ashbyhq.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "promote_candidate",
-        "rejectReason": "",
-        "atsType": "ashby",
-        "atsSlug": "bare",
-        "reason": "official_ashby_url",
-        "roleEvidence": true,
-        "remoteEvidence": true,
-        "remoteIndiaEvidence": true,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Backend Engineer\"",
-      "title": "Agent Infrastructure Engineer — Core Harness (Superagent)",
-      "url": "https://jobs.ashbyhq.com/imagineart/8c508ce3-ef15-473e-8a55-42e2f23432d7",
-      "content": "4+ years of experience in software engineering, backend engineering, or systems infrastructure. Strong proficiency in Python and/or TypeScript.",
-      "score": 0.09933926,
-      "host": "jobs.ashbyhq.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "review",
-        "rejectReason": "",
-        "atsType": "ashby",
-        "atsSlug": "imagineart",
-        "reason": "official_ashby_url",
-        "roleEvidence": true,
-        "remoteEvidence": false,
-        "remoteIndiaEvidence": false,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Backend Engineer\"",
-      "title": "Kong",
-      "url": "https://jobs.ashbyhq.com/kong?workplaceType=OnSite",
-      "content": "Kong Open Positions (44) Pune, India • Full time • On-site. Bangalore, India • Full time. Technical Certification Developer Education • Bangalore, India • Full",
-      "score": 0.052410122,
-      "host": "jobs.ashbyhq.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "review",
-        "rejectReason": "",
-        "atsType": "ashby",
-        "atsSlug": "kong",
-        "reason": "official_ashby_url",
-        "roleEvidence": true,
-        "remoteEvidence": false,
-        "remoteIndiaEvidence": false,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Backend Engineer\"",
-      "title": "Vultr - Software Engineer, Storage",
-      "url": "https://jobs.ashbyhq.com/vultr/bd6e53e0-00d1-4fb0-a9f3-7a8a3deb07c4",
-      "content": "Join Vultr Vultr is seeking a skilled Software Engineer to develop and on years of experience, background/skill set, location, and applicable laws.",
-      "score": 0.049465004,
-      "host": "jobs.ashbyhq.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "review",
-        "rejectReason": "",
-        "atsType": "ashby",
-        "atsSlug": "vultr",
-        "reason": "official_ashby_url",
-        "roleEvidence": true,
-        "remoteEvidence": false,
-        "remoteIndiaEvidence": false,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Frontend Engineer\"",
-      "title": "Full-Stack Engineer @ Aonics",
-      "url": "https://jobs.ashbyhq.com/aonics/56b9d5a2-ec20-4892-9d7d-6aceb1667561",
-      "content": "Responsibilities · Own the customer portal end to end, across the Django API and the React frontend · Build multi-tenant features with per-customer data isolation.",
-      "score": 0.06849401,
-      "host": "jobs.ashbyhq.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "review",
-        "rejectReason": "",
-        "atsType": "ashby",
-        "atsSlug": "aonics",
-        "reason": "official_ashby_url",
-        "roleEvidence": true,
-        "remoteEvidence": false,
-        "remoteIndiaEvidence": false,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\"",
-      "title": "Knowledge Engineer @ APAS.AI",
-      "url": "https://jobs.ashbyhq.com/apas/8a84ce8e-a270-4c57-a070-6afb3b1ca1a1",
-      "content": "Knowledge Engineer ; Location. India ; Employment Type. Full time ; Location Type. Remote ; Department. Product ; Compensation. $1.5K – $2.5K.",
-      "score": 0.74363416,
-      "host": "jobs.ashbyhq.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "review",
-        "rejectReason": "",
-        "atsType": "ashby",
-        "atsSlug": "apas",
-        "reason": "official_ashby_url",
-        "roleEvidence": true,
-        "remoteEvidence": false,
-        "remoteIndiaEvidence": false,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\"",
-      "title": "Enterprise Platform Engineer @ bareinsights",
-      "url": "https://jobs.ashbyhq.com/bare/20b71555-41e4-4ef1-9c7f-14c517034838",
-      "content": "ABOUT THE ROLE This is a founding Enterprise Platform Engineer role at a fast-growing AI developer ... India. Remote work is not available for this role.",
-      "score": 0.5820878,
-      "host": "jobs.ashbyhq.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "review",
-        "rejectReason": "",
-        "atsType": "ashby",
-        "atsSlug": "bare",
-        "reason": "official_ashby_url",
-        "roleEvidence": true,
-        "remoteEvidence": false,
-        "remoteIndiaEvidence": false,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\"",
-      "title": "SRE Engineer, Remote @ Kantiv (formerly Joist AI)",
-      "url": "https://jobs.ashbyhq.com/kantiv/9601a97a-0bbc-44d0-b046-81e4e6d1f1a8",
-      "content": "We're looking for a skilled Junior SRE Engineer to help build and scale our cloud infrastructure. You'll work on automating deployments, managing AWS",
-      "score": 0.30822197,
-      "host": "jobs.ashbyhq.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "review",
-        "rejectReason": "",
-        "atsType": "ashby",
-        "atsSlug": "kantiv",
-        "reason": "official_ashby_url",
-        "roleEvidence": true,
-        "remoteEvidence": false,
-        "remoteIndiaEvidence": false,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\"",
-      "title": "Customer Success Engineer (Contract) @ Retell AI",
-      "url": "https://jobs.ashbyhq.com/retell-ai/6ae071ab-8b07-4e8f-871a-04df97484f67",
-      "content": "Employment Type: Full-Time 1099 Contractor · Location: Remote · Compensation: $6000–$7500 USD/Month, based on experience · Hours: Must be open to working some",
-      "score": 0.2667151,
-      "host": "jobs.ashbyhq.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "review",
-        "rejectReason": "",
-        "atsType": "ashby",
-        "atsSlug": "retell-ai",
-        "reason": "official_ashby_url",
-        "roleEvidence": true,
-        "remoteEvidence": false,
-        "remoteIndiaEvidence": false,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\"",
-      "title": "AI Engineer @ Meraki-Labs",
-      "url": "https://jobs.ashbyhq.com/Meraki-Labs/958edd0a-edca-4da9-b65e-2aac4c6564fe",
-      "content": "We're hiring an AI Engineer who is a problem-solver first: someone who can ship, debug, and iterate fast. You'll help build the core AI workflows. You want",
-      "score": 0.1670151,
-      "host": "jobs.ashbyhq.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "review",
-        "rejectReason": "",
-        "atsType": "ashby",
-        "atsSlug": "Meraki-Labs",
-        "reason": "official_ashby_url",
-        "roleEvidence": true,
-        "remoteEvidence": false,
-        "remoteIndiaEvidence": false,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.lever.co \"India\" \"Remote\" \"Frontend Engineer\"",
-      "title": "Jobgether - Full Stack Software Engineer, Front-End Focus",
-      "url": "https://jobs.lever.co/jobgether/013976e7-5ca2-44b0-b0ce-13db58ba40fd",
-      "content": "Jobgether logo ## Full Stack Software Engineer, Front-End Focus This position is listed on behalf of a partner company, who manages all applications and next steps. Our partner is looking for a Full Stack Software Engineer, Front-End Focus based in India. [...] You will help transform complex identity and IT-management capabilities into accessible, high-performance user experiences. The role is highly collaborative, partnering with UX designers, product managers, and engineers to take sophisticated features from concept through production. You will work in a remote-first, autonomous environment where experimentation, technical ownership, and continuous improvement are encouraged. [...] This role offers the opportunity to build intuitive, secure, and scalable experiences for a modern SaaS platform serving organizations around the world. You will work primarily on front-end engineering while contributing to back-end services and distributed systems when needed. The position combines modern JavaScript and TypeScript development with Vue.js, AI-assisted engineering workflows, APIs, cloud infrastructure, and advanced testing practices.",
-      "score": 0.53692055,
-      "host": "jobs.lever.co",
-      "classification": {
-        "type": "official_ats",
-        "decision": "review",
-        "rejectReason": "",
-        "atsType": "lever",
-        "atsSlug": "jobgether",
-        "reason": "official_lever_url",
-        "roleEvidence": true,
-        "remoteEvidence": false,
-        "remoteIndiaEvidence": false,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.lever.co \"India\" \"Remote\" \"Frontend Engineer\"",
-      "title": "JumpCloud - Full Stack Software Engineer, Front-End Focus",
-      "url": "https://jobs.lever.co/jumpcloud/4ebbdea9-39c2-465d-bbdf-bf379a8e4a06",
-      "content": "JumpCloud logo ## Full Stack Software Engineer, Front-End Focus - India ### About JumpCloud® ### JumpCloud is Intelligent, Secure IT. ### Employee Value Proposition (EVP): Purpose: Build the security backbone for the next industrial cycle by integrating cutting-edge AI and LLM architectures into enterprise identity and access management. [...] Develop and maintain distributed systems and microservices using Golang and RESTful/gRPC APIs (Protocol Buffers). Utilize automated CI/CD pipelines (GitHub Actions) and K8s to consistently build, Playwright to test, and deploy features. Participate in rigorous code reviews to ensure modern security, architecture, and development best practices are upheld. [...] Motivators: Ideal for a builder who loves designing and solving complex UI/UX problems , thrives in a fast-paced autonomous environment, and is passionate about embedding \"AI thinking\" into everyday developer workflows. ### Major Performance Objectives (KPOs) : Design and Deploy Scalable AI-Integrated UI Components: Within the first 6 months, design and deploy modular, reusable Vue.js UI components to enhance the end-user experience.",
-      "score": 0.49392182,
-      "host": "jobs.lever.co",
-      "classification": {
-        "type": "official_ats",
-        "decision": "review",
-        "rejectReason": "",
-        "atsType": "lever",
-        "atsSlug": "jumpcloud",
-        "reason": "official_lever_url",
-        "roleEvidence": true,
-        "remoteEvidence": false,
-        "remoteIndiaEvidence": false,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.lever.co \"India\" \"Remote\" \"Full Stack Engineer\"",
-      "title": "Jobgether - Full Stack Developer (React, Node.js, Python plus)",
-      "url": "https://jobs.lever.co/jobgether/17b1a87f-46bd-4ec8-90ba-78a6deb30d2c",
-      "content": "Jobgether logo ## Full Stack Developer (React, Node.js, Python plus) This position is listed on behalf of a partner company, who manages all applications and next steps. Our partner is looking for a Full Stack Developer (React, Node.js, Python plus) based in India. [...] You will collaborate closely with designers, analysts, and fellow engineers to translate business requirements into reliable technical solutions. A strong focus on testing, performance, security, and scalability will be central to your work. You will operate within an Agile/Scrum environment, participating in code reviews and continuous delivery practices.",
-      "score": 0.50344294,
-      "host": "jobs.lever.co",
-      "classification": {
-        "type": "official_ats",
-        "decision": "review",
-        "rejectReason": "",
-        "atsType": "lever",
-        "atsSlug": "jobgether",
-        "reason": "official_lever_url",
-        "roleEvidence": true,
-        "remoteEvidence": false,
-        "remoteIndiaEvidence": false,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.lever.co \"India\" \"Remote\" \"Software Engineer I\"",
-      "title": "Lingaro - DevOps Engineer, India",
-      "url": "https://jobs.lever.co/lingarogroup/2f83b9ea-e0fe-4fdb-89a4-e2dd8f286405",
-      "content": "Lingaro logo ## DevOps Engineer, India Growth through diversity, equity, and inclusion. As an ethical business, we do what is right — including ensuring equal opportunities and fostering a safe, respectful workplace for each of us. We believe diversity fuels both personal and business growth. We're committed to building an inclusive community where all our people thrive regardless of their backgrounds, identities, or other personal characteristics. [...] Missing one or two of these qualifications? We still want to hear from you! If you bring a positive mindset, we'll provide an environment where you feel valued and empowered to learn and grow. We offer: Lingaro Home Page Lever logo",
-      "score": 0.24167319,
-      "host": "jobs.lever.co",
-      "classification": {
-        "type": "official_ats",
-        "decision": "review",
-        "rejectReason": "",
-        "atsType": "lever",
-        "atsSlug": "lingarogroup",
-        "reason": "official_lever_url",
-        "roleEvidence": true,
-        "remoteEvidence": false,
-        "remoteIndiaEvidence": false,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:job-boards.greenhouse.io \"India\" \"Remote\" \"Frontend Engineer\"",
-      "title": "Cloudflare Careers",
-      "url": "https://job-boards.greenhouse.io/cloudflare/jobs/7241874?gh_jid=7241874",
-      "content": "Cloudflare provides reasonable accommodations to qualified individuals with disabilities. Please tell us if you require a reasonable accommodation to apply for a job. Examples of reasonable accommodations include, but are not limited to, changing the application process, providing documents in an alternate format, using a sign language interpreter, or using specialized equipment. If you require a reasonable accommodation to apply for a job, please contact us via e-mail at hr@cloudflare.com or [...] Cloudflare is proud to be an equal opportunity employer. We are committed to providing equal employment opportunity for all people and place great value in both diversity and inclusiveness. All qualified applicants will be considered for employment without regard to their, or any other person's, perceived or actual race, color, religion, sex, gender, gender identity, gender expression, sexual orientation, national origin, ancestry, citizenship, age, physical or mental disability, medical [...] ## Apply for this job \\ indicates a required field Accepted file types: pdf, doc, docx, txt, rtf Accepted file types: pdf, doc, docx, txt, rtf Candidate Privacy Policy Powered by",
-      "score": 0.15066533,
-      "host": "job-boards.greenhouse.io",
+      "query": "site:boards.greenhouse.io \"India\" \"Remote\" \"Associate Software Engineer\"",
+      "title": "Hunter Douglas Group Careers",
+      "url": "https://boards.greenhouse.io/hunterdouglas/jobs/7685168003",
+      "content": "### Filters #### Divisions #### States #### Cities #### Country #### Job Category ### Filters #### Divisions #### States #### Cities #### Country #### Job Category Don't see what you're looking for? Submit your resume now for future consideration. [...] # A Window of Opportunities",
+      "score": 0.12945801,
+      "host": "boards.greenhouse.io",
       "classification": {
         "type": "official_ats",
         "decision": "review",
         "rejectReason": "",
         "atsType": "greenhouse",
-        "atsSlug": "cloudflare",
+        "atsSlug": "hunterdouglas",
         "reason": "official_greenhouse_url",
         "roleEvidence": false,
         "remoteEvidence": false,
@@ -350,18 +65,18 @@
       }
     },
     {
-      "query": "site:job-boards.greenhouse.io \"India\" \"Remote\" \"Full Stack Engineer\"",
-      "title": "Job Application for Software Engineer II at GoGuardian",
-      "url": "https://job-boards.greenhouse.io/goguardian/jobs/4705757006",
-      "content": "The Role We’re looking for a Software Engineer II, Fullstack to design and implement solid architectural solutions with the rest of the engineering team, supporting our Pear Assessment product - a platform that provides real-time, interactive formative assessments, enabling teachers to capture diverse student responses, gain instant insights, and adapt instruction across live and self-paced learning environments. [...] With a passion for solving problems quickly and delivering high-quality code, you will build features that enable real-time formative assessments and actionable learning insights for educators. You’ll work across the full stack—from crafting intuitive React-based classroom experiences and interactive assessment workflows to designing scalable backend services and optimizing data pipelines that power instant feedback and analytics. You will also contribute to OpenSearch-powered semantic search [...] We are an outcomes-focused learning company with a steadfast focus on improving learning environments, one classroom at a time. Working with us means joining a remote team of diverse, committed, mission-driven employees who are inspired by our vision, dedicated to our cust",
-      "score": 0.120677195,
-      "host": "job-boards.greenhouse.io",
+      "query": "site:boards.greenhouse.io \"India\" \"Remote\" \"Associate Software Engineer\"",
+      "title": "Jobs at IMC",
+      "url": "https://boards.greenhouse.io/imc/jobs/4918252101",
+      "content": "| Core Developer - Digital Assets Zug, Switzerland | | C++ Software Engineer Chicago, United States; New York, United States | | C++ Software Engineer Mumbai, India | | C++ Software Engineer Amsterdam, Netherlands | | C++ Software Engineer Sydney, Australia | | C++ Software Engineer Aarhus, Central Denmark Region, Denmark | | C++ Software Engineer, Early Careers Amsterdam, Netherlands | | Data Platform Operations Engineer – Performance Chicago, United States | [...] Job Core Developer - Digital Assets Zug, Switzerland C++ Software Engineer Chicago, United States; New York, United States C++ Software Engineer Mumbai, India C++ Software Engineer Amsterdam, Netherlands C++ Software Engineer Sydney, Australia C++ Software Engineer Aarhus, Central Denmark Region, Denmark C++ Software Engineer, Early Careers Amsterdam, Netherlands Data Platform Operations Engineer – Performance Chicago, United States Graduate Hardware Engineer [...] Chicago, United States Graduate Software Engineer Chicago, United States Graduate Software Engineer Aarhus, Central Denmark Region, Denmark Graduate Software Engineer (2026) Amsterdam, Netherlands Graduate Software Engineer (2026) Aarhus, Central Denmark Regi",
+      "score": 0.12192625,
+      "host": "boards.greenhouse.io",
       "classification": {
         "type": "official_ats",
         "decision": "review",
         "rejectReason": "",
         "atsType": "greenhouse",
-        "atsSlug": "goguardian",
+        "atsSlug": "imc",
         "reason": "official_greenhouse_url",
         "roleEvidence": true,
         "remoteEvidence": false,
@@ -370,82 +85,202 @@
       }
     },
     {
-      "query": "site:jobs.workable.com/view \"Remote India\" \"Backend Engineer\"",
-      "title": "Platform Engineer | Weekday AI | Jobs By Workable",
-      "url": "https://jobs.workable.com/view/c9HManTu1d6mArT4epVAeb/remote-platform-engineer-in-india-at-weekday-ai",
-      "content": "# Platform Engineer ## at Weekday AI Remote India Weekday's Client via platform Full-time Posted today ### Description This role is for one of the Weekday's clients Salary range: Rs 2500000 - Rs 5000000 (ie INR 25 - 50 LPA) Min Experience: 5+ years Location: India, Remote (India) JobType: full-time [...] ## Visit website At Weekday (backed by YC; also Product Hunt #1 product of the day), we are building the next frontier in hiring. We have built the largest database of white collar talent in India and have built outreach tools on top of it to generate highest response rates. [...] Must-Haves • Years of experience building and operating backend and platform systems at real scale — the person your team turned to for the hardest problems. • Deep expertise in Python, distributed/platform systems, API design, and SQL data stores; comfortable owning systems end to end, from design through production.",
-      "score": 0.61140573,
-      "host": "jobs.workable.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "promote_candidate",
-        "rejectReason": "",
-        "atsType": "official_jsonld",
-        "atsSlug": "https://jobs.workable.com/view/c9HManTu1d6mArT4epVAeb/remote-platform-engineer-in-india-at-weekday-ai",
-        "reason": "official_workable_public_job_url",
-        "roleEvidence": true,
-        "remoteEvidence": true,
-        "remoteIndiaEvidence": true,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.workable.com/view \"Remote India\" \"Backend Engineer\"",
-      "title": "Software Developer | Crop.photo",
-      "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo",
-      "content": "photo RemoteIndiaR&DFull-time. We are looking for a skilled Software Developer with 4 - 6 years of experience. The ideal candidate has strong backend",
-      "score": 0.49377534,
-      "host": "jobs.workable.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "promote_candidate",
-        "rejectReason": "",
-        "atsType": "official_jsonld",
-        "atsSlug": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo",
-        "reason": "official_workable_public_job_url",
-        "roleEvidence": true,
-        "remoteEvidence": true,
-        "remoteIndiaEvidence": true,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.workable.com/view \"Remote India\" \"Backend Engineer\"",
-      "title": "AI Engineer ( Freelancer/Consultant) | Weekday AI | Jobs By Workable",
-      "url": "https://jobs.workable.com/view/2Q83SuPvn6zLgYPiEpQ6hj/remote-ai-engineer-(-freelancer%2Fconsultant)-in-india-at-weekday-ai",
-      "content": "# AI Engineer ( Freelancer/Consultant) ## at Weekday AI Remote India Weekday's Client via platform Full-time Posted 3 days ago ### Description This role is for one of Weekday’s clients Min Experience: 5+ years Location: Remote JobType: full-time What You'll Do [...] ## Visit website At Weekday (backed by YC; also Product Hunt #1 product of the day), we are building the next frontier in hiring. We have built the largest database of white collar talent in India and have built outreach tools on top of it to generate highest response rates. [...] Strong, demonstrable experience in GenAI / LLM-based systems Solid backend expertise in Python, with FastAPI or Django Hands-on experience with RAG, embeddings, and vector databases Exposure to ML, MLOps, and model evaluation practices Comfortable working independently, with strong ownership and minimal oversight ### Must-have skills Python, RAG, Generative AI ### Good-to-have skills Artificial Intelligence, LLM, LangChain More about Weekday AI ## Visit website",
-      "score": 0.47139415,
-      "host": "jobs.workable.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "promote_candidate",
-        "rejectReason": "",
-        "atsType": "official_jsonld",
-        "atsSlug": "https://jobs.workable.com/view/2Q83SuPvn6zLgYPiEpQ6hj/remote-ai-engineer-(-freelancer%2Fconsultant)-in-india-at-weekday-ai",
-        "reason": "official_workable_public_job_url",
-        "roleEvidence": true,
-        "remoteEvidence": true,
-        "remoteIndiaEvidence": true,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.workable.com/view \"Remote India\" \"Backend Engineer\"",
-      "title": "Back-end Developer | Teamified",
-      "url": "https://jobs.workable.com/view/k4pXEz75QGE5yHor9tPGdi/remote-back-end-developer-in-pune-at-teamified",
-      "content": "7+ years of professional backend development experience. · Expertise in . · Strong experience with cloud platforms, preferably Azure (alternatively AWS).",
-      "score": 0.11931599,
-      "host": "jobs.workable.com",
+      "query": "site:boards.greenhouse.io \"India\" \"Remote\" \"Associate Software Engineer\"",
+      "title": "Careers with Inovalon - View Openings",
+      "url": "https://boards.greenhouse.io/inovalon/jobs/7602139003",
+      "content": "\"Inovalon offers me opportunities to work on industry-leading business and technological products — aspects that align nicely with my career aspirations. Add to that open access to mentors and a leadership team that clearly values associates and supports them, opportunities to build and work with great teams, and recognition and opportunities for advancements, and you have a professional work environment that delivers a refreshing experience that keeps me committed to my team and the company.\" [...] Our company believes in and practices the principles of equal employment opportunity. It is our policy not to discriminate in personnel actions or employment-related decisions on the basis of race, color, religion, marital status, parental status, political status, national origin, ancestry, gender, gender identity, sexual orientation, pregnancy (including child birth and medical conditions related to pregnancy or child birth), disability, age, citizenship, genetic information, family status, [...] Inovalon is an Equal Opportunity Employer",
+      "score": 0.11543139,
+      "host": "boards.greenhouse.io",
       "classification": {
         "type": "official_ats",
         "decision": "review",
         "rejectReason": "",
-        "atsType": "official_jsonld",
-        "atsSlug": "https://jobs.workable.com/view/k4pXEz75QGE5yHor9tPGdi/remote-back-end-developer-in-pune-at-teamified",
-        "reason": "official_workable_public_job_url",
+        "atsType": "greenhouse",
+        "atsSlug": "inovalon",
+        "reason": "official_greenhouse_url",
+        "roleEvidence": false,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"India\" \"Remote\" \"Associate Software Engineer\"",
+      "title": "Explore Our Open Positions",
+      "url": "https://boards.greenhouse.io/coreweave/jobs/4412087006",
+      "content": "## Open roles Come build the future with us. Our diverse, expanding team is always looking for new talent. See our open in-office, hybrid, and remote tech jobs—and apply to your perfect fit today. Explore CoreWeave culture → Notice on recruitment fraud → ## {{ department.name }} ### {{ job.title }} ### Products ### Solutions ### AI Infrastructure ### Why CoreWeave ### Resources ### About CoreWeave [...] Real-time platform availability and system updates CoreWeave ARENA%20(1).avif) Run real AI workloads on purpose-built infrastructure to validate performance, scaling, and cost before committing to production. Leave with clear, evidence-backed recommendations. Learn about our mission, leadership, and values Explore open roles and life at CoreWeave Latest announcements, press releases, and company news Financial reports, filings, and investor information Search Close Close ## Open roles",
+      "score": 0.10113599,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "greenhouse",
+        "atsSlug": "coreweave",
+        "reason": "official_greenhouse_url",
         "roleEvidence": true,
         "remoteEvidence": false,
         "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"India\" \"Remote\" \"Associate Software Engineer\"",
+      "title": "Open Positions - Netskope",
+      "url": "https://boards.greenhouse.io/netskope/jobs/7457535",
+      "content": "# Netskope Career Opportunities Careers at Netskope Netskope logo Subscribe to Netskope twitter icon twitter icon twitter icon twitter icon instagram icon instagram icon",
+      "score": 0.086980596,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "greenhouse",
+        "atsSlug": "netskope",
+        "reason": "official_greenhouse_url",
+        "roleEvidence": false,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Software Engineer\"",
+      "title": "Robinhood Careers - Transform the Future of Finance",
+      "url": "https://boards.greenhouse.io/robinhood/jobs/7770009?gh_src=NaN&gh_jid=7770009",
+      "content": "Expectations are high; excellence is rewarded. Our talent programs are designed to recognize and motivate high performance. The exceptionally talented people who thrive here are chasing impact, not status. They're here to build, deliver and consistently raise the bar. Hear from our team Hear from our team “We’re not dragging outdated legacy systems into the future — we’re built on a modern stack, using the best technology.” [...] ###### Robinhood takes pride in being an equal opportunity employer in the regions where we operate. Robinhood Markets, Inc. and our global business entities are proud to be equal opportunity employers. We do not discriminate based on race, color, religion, national origin, age, sex, marital status, ancestry, neurotype, disability, veteran status, gender identity, sexual orientation or any other category protected by local law. If you need additional assistance throughout the hiring process [...] Don’t see the role that you’re looking for? ###### Stay up to date on the latest happenings at Robinhood and get notified when we post new job opportunities that match your interests. ###### Follow us on Facebook logo LinkedIn Logo X Twitter Logo Instagram Logo",
+      "score": 0.054909036,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "greenhouse",
+        "atsSlug": "robinhood",
+        "reason": "official_greenhouse_url",
+        "roleEvidence": false,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Full Stack Engineer\"",
+      "title": "Careers",
+      "url": "https://boards.greenhouse.io/monks/jobs/6128673004",
+      "content": "Choose your language Choose your language The website has been translated to English with the help of Humans and AI Dismiss Menu AI Automation Engineer (Remote - India) • India ## AI Automation Engineer (Remote - India) India [...] Country Which AI orchestration frameworks or SDKs have you used hands-on? (Select all that apply)\\ Which of the following have you hands-on experience with in production? (Select all that apply)\\ Resume / CV\\ Supported Files: pdf, doc, docx, txt and rtf Gender\\ DisabilityStatus VeteranStatus Race Gender ## Thank you! We have received your application. We will be in touch via email. ## Keep Exploring... Copyright 2026 Choose your language Choose your language [...] The website has been translated to English with the help of Humans and AI Dismiss",
+      "score": 0.47051823,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "greenhouse",
+        "atsSlug": "monks",
+        "reason": "official_greenhouse_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"India - Remote\" \"Software Engineer\"",
+      "title": "Software Engineer II in Pune, India at Kaseya - (Job ID #6146543004)",
+      "url": "https://boards.greenhouse.io/kaseya/jobs/6146543004",
+      "content": "Remote # Software Engineer II About Kaseya Kaseya is the leading provider of AI-powered IT management and cybersecurity software, serving Managed Service Providers (MSPs) and internal IT organizations worldwide. Our comprehensive platform helps organizations efficiently manage, secure, and automate their IT environments, driving operational efficiency and long-term business success. [...] Kaseya is seeking a Software Engineer II to design, build, and maintain key capabilities across enterprise software platforms. This role will contribute to secure, scalable, and reliable software solutions that support customers operating complex business and technology environments. The ideal candidate is a hands-on engineer who can own significant technical work, collaborate across teams, and help improve engineering quality and delivery. Key Responsibilities Required Qualifications [...] Backed by Insight Partners, a leading global software investor, Kaseya has experienced sustained double-digit growth and continues to expand its global footprint. Today, Kaseya supports customers in more than 20 countries and manages over 15 million endpoints worldwide.",
+      "score": 0.7715858,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "greenhouse",
+        "atsSlug": "kaseya",
+        "reason": "official_greenhouse_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": true
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"India - Remote\" \"Software Engineer\"",
+      "title": "Current Opportunities - Careers",
+      "url": "https://boards.greenhouse.io/questdefensesystemssolutionsinc/jobs/5148376007",
+      "content": "As a trusted thinking partner to its customers, Quest has been taking decisive and proactive measures to address the challenges faced by its customers to continue their operations without any impact. The company has been closely working with its customers and stakeholders to understand their needs and take necessary actions to ensure business continuity. This includes getting swift approvals to provide remote high-end computing power to its employees working from home without compromising on",
+      "score": 0.13428725,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "greenhouse",
+        "atsSlug": "questdefensesystemssolutionsinc",
+        "reason": "official_greenhouse_url",
+        "roleEvidence": false,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"India - Remote\" \"Frontend Engineer\"",
+      "title": "Careers | About Udemy",
+      "url": "https://boards.greenhouse.io/udemy/jobs/640973",
+      "content": "Udemy is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, pregnancy, sexual orientation, gender identity, national origin, age, protected veteran status, or disability status. If you require a reasonable accommodation to apply for a Udemy position, please email (/cdn-cgi/l/email-protection#92e0f7f1e0e7fbe6fbfcf5f3f1f1fdfffffdf6f3e6fbfdfce1d2e7f6f7ffebbcf1fdff). [...] ## Didn't find the right fit? Let's stay connected. ## Featured Blogs Fraudulent Job Inquiries Notice! Udemy recruiters will always contact you using an email in the format (/cdn-cgi/l/email-protection). You can learn more about job-related fraud, including the signs and recommended steps to take when subjected to it, here. [...] We have a global parental leave policy that applies to all new parents, inclusive of gender, family structure, or path to parenthood. Additionally, we provide extended bereavement leave, including support for pregnancy loss. ## Our Awards Builtin 2025 Best Places to Work Award Builtin 2025 Best Places to Work Award TIME - World's Top EdTech Companies 2024 TIME - World's Top EdTech Companies 2024 ## O",
+      "score": 0.117663585,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "official_ats",
+        "decision": "review",
+        "rejectReason": "",
+        "atsType": "greenhouse",
+        "atsSlug": "udemy",
+        "reason": "official_greenhouse_url",
+        "roleEvidence": false,
+        "remoteEvidence": false,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.workable.com/view \"Remote India\" \"Software Engineer\"",
+      "title": "Software Engineer | Writesonic | Jobs By Workable",
+      "url": "https://jobs.workable.com/view/2ZMu5YXCgpXP1u1z6hV4Ed/remote-software-engineer-in-india-at-writesonic",
+      "content": "# Software Engineer ## at Writesonic Remote India Posted 9 months ago ### Description ### About Writesonic Every day, millions turn to AI for answers—and if your brand isn't there, you're nowhere. Writesonic is leading the way with the world's most advanced AI SEO and Generative Engine Optimization (GEO) platform, helping brands monitor and improve visibility across AI search engines like ChatGPT, Claude, Perplexity, and Google AI Overviews. [...] Why You’ll Love Working With Us 💰 Competitive salary + performance-based opportunities. 🔁 Potential to earn up to 1.5x your monthly pay as overtime —we believe in rewarding hustle and commitment. ⚙️ Work alongside some of the best engineering minds—learn fast, grow faster. 🚀 We're a team that ships fast, and you'll gain hands-on exposure from day one. 🏝 \\\\ Flexible hours and remote-first culture.\\\\ 🎯 High-impact role with complete ownership and autonomy. [...] We're looking for a sharp, motivated Full Stack Developer who enjoys solving real-world problems with code and is excited to build products that scale. If you're someone with a strong frontend focus, but confident across the full stack—and you care deeply about clean code and g",
+      "score": 0.76888984,
+      "host": "jobs.workable.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "official_jsonld",
+        "atsSlug": "https://jobs.workable.com/view/2ZMu5YXCgpXP1u1z6hV4Ed/remote-software-engineer-in-india-at-writesonic",
+        "reason": "official_workable_public_job_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
+        "globalIndiaEvidence": false
+      }
+    },
+    {
+      "query": "site:jobs.workable.com/view \"Remote India\" \"Software Engineer\"",
+      "title": "Java Backend Developer - Remote Work | Two95 International Inc. | Jobs By Workable",
+      "url": "https://jobs.workable.com/view/7EmgphqjHcUkYiCHpzCabS/java-backend-developer---remote-work-in-ottawa-at-two95-international-inc.",
+      "content": "New Jersey, Canada and India. [...] Skills: Familiar with Java Spring and SpringBoot technology. Familiarity building microservices. KEY DUTIES, RESPONSIBILITIES AND ACTIVITIES Design, develop, and extend high performance, test-driven code that meets requirements and is scalable and maintainable Participate in all stages of the software development cycle, including designing and developing new system architecture and improvements Developing, deploying and managing software across the full Continuous Delivery life-cycle. [...] ### Our Specialties Direct Hire, Contingent Staffing, Managed Outsourced Services..",
+      "score": 0.20051105,
+      "host": "jobs.workable.com",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "official_jsonld",
+        "atsSlug": "https://jobs.workable.com/view/7EmgphqjHcUkYiCHpzCabS/java-backend-developer---remote-work-in-ottawa-at-two95-international-inc.",
+        "reason": "official_workable_public_job_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": true,
         "globalIndiaEvidence": false
       }
     }
@@ -454,19 +289,19 @@
   "verifiedPlatformLeads": [],
   "promoteCandidates": [
     {
-      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Backend Engineer\"",
-      "title": "Full-Stack Engineer (Pacific Hours, Remote – India)",
-      "url": "https://jobs.ashbyhq.com/bare/f8bf717f-53a3-447a-8dc3-15431bef7ee6",
-      "content": "Design, build, and maintain full-stack features across both frontend and backend systems. Salary: $5,000 – $9,000 USD per month",
-      "score": 0.7178241,
-      "host": "jobs.ashbyhq.com",
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Full Stack Engineer\"",
+      "title": "Careers",
+      "url": "https://boards.greenhouse.io/monks/jobs/6128673004",
+      "content": "Choose your language Choose your language The website has been translated to English with the help of Humans and AI Dismiss Menu AI Automation Engineer (Remote - India) • India ## AI Automation Engineer (Remote - India) India [...] Country Which AI orchestration frameworks or SDKs have you used hands-on? (Select all that apply)\\ Which of the following have you hands-on experience with in production? (Select all that apply)\\ Resume / CV\\ Supported Files: pdf, doc, docx, txt and rtf Gender\\ DisabilityStatus VeteranStatus Race Gender ## Thank you! We have received your application. We will be in touch via email. ## Keep Exploring... Copyright 2026 Choose your language Choose your language [...] The website has been translated to English with the help of Humans and AI Dismiss",
+      "score": 0.47051823,
+      "host": "boards.greenhouse.io",
       "classification": {
         "type": "official_ats",
         "decision": "promote_candidate",
         "rejectReason": "",
-        "atsType": "ashby",
-        "atsSlug": "bare",
-        "reason": "official_ashby_url",
+        "atsType": "greenhouse",
+        "atsSlug": "monks",
+        "reason": "official_greenhouse_url",
         "roleEvidence": true,
         "remoteEvidence": true,
         "remoteIndiaEvidence": true,
@@ -474,18 +309,38 @@
       }
     },
     {
-      "query": "site:jobs.workable.com/view \"Remote India\" \"Backend Engineer\"",
-      "title": "Platform Engineer | Weekday AI | Jobs By Workable",
-      "url": "https://jobs.workable.com/view/c9HManTu1d6mArT4epVAeb/remote-platform-engineer-in-india-at-weekday-ai",
-      "content": "# Platform Engineer ## at Weekday AI Remote India Weekday's Client via platform Full-time Posted today ### Description This role is for one of the Weekday's clients Salary range: Rs 2500000 - Rs 5000000 (ie INR 25 - 50 LPA) Min Experience: 5+ years Location: India, Remote (India) JobType: full-time [...] ## Visit website At Weekday (backed by YC; also Product Hunt #1 product of the day), we are building the next frontier in hiring. We have built the largest database of white collar talent in India and have built outreach tools on top of it to generate highest response rates. [...] Must-Haves • Years of experience building and operating backend and platform systems at real scale — the person your team turned to for the hardest problems. • Deep expertise in Python, distributed/platform systems, API design, and SQL data stores; comfortable owning systems end to end, from design through production.",
-      "score": 0.61140573,
+      "query": "site:boards.greenhouse.io \"India - Remote\" \"Software Engineer\"",
+      "title": "Software Engineer II in Pune, India at Kaseya - (Job ID #6146543004)",
+      "url": "https://boards.greenhouse.io/kaseya/jobs/6146543004",
+      "content": "Remote # Software Engineer II About Kaseya Kaseya is the leading provider of AI-powered IT management and cybersecurity software, serving Managed Service Providers (MSPs) and internal IT organizations worldwide. Our comprehensive platform helps organizations efficiently manage, secure, and automate their IT environments, driving operational efficiency and long-term business success. [...] Kaseya is seeking a Software Engineer II to design, build, and maintain key capabilities across enterprise software platforms. This role will contribute to secure, scalable, and reliable software solutions that support customers operating complex business and technology environments. The ideal candidate is a hands-on engineer who can own significant technical work, collaborate across teams, and help improve engineering quality and delivery. Key Responsibilities Required Qualifications [...] Backed by Insight Partners, a leading global software investor, Kaseya has experienced sustained double-digit growth and continues to expand its global footprint. Today, Kaseya supports customers in more than 20 countries and manages over 15 million endpoints worldwide.",
+      "score": 0.7715858,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "official_ats",
+        "decision": "promote_candidate",
+        "rejectReason": "",
+        "atsType": "greenhouse",
+        "atsSlug": "kaseya",
+        "reason": "official_greenhouse_url",
+        "roleEvidence": true,
+        "remoteEvidence": true,
+        "remoteIndiaEvidence": false,
+        "globalIndiaEvidence": true
+      }
+    },
+    {
+      "query": "site:jobs.workable.com/view \"Remote India\" \"Software Engineer\"",
+      "title": "Software Engineer | Writesonic | Jobs By Workable",
+      "url": "https://jobs.workable.com/view/2ZMu5YXCgpXP1u1z6hV4Ed/remote-software-engineer-in-india-at-writesonic",
+      "content": "# Software Engineer ## at Writesonic Remote India Posted 9 months ago ### Description ### About Writesonic Every day, millions turn to AI for answers—and if your brand isn't there, you're nowhere. Writesonic is leading the way with the world's most advanced AI SEO and Generative Engine Optimization (GEO) platform, helping brands monitor and improve visibility across AI search engines like ChatGPT, Claude, Perplexity, and Google AI Overviews. [...] Why You’ll Love Working With Us 💰 Competitive salary + performance-based opportunities. 🔁 Potential to earn up to 1.5x your monthly pay as overtime —we believe in rewarding hustle and commitment. ⚙️ Work alongside some of the best engineering minds—learn fast, grow faster. 🚀 We're a team that ships fast, and you'll gain hands-on exposure from day one. 🏝 \\\\ Flexible hours and remote-first culture.\\\\ 🎯 High-impact role with complete ownership and autonomy. [...] We're looking for a sharp, motivated Full Stack Developer who enjoys solving real-world problems with code and is excited to build products that scale. If you're someone with a strong frontend focus, but confident across the full stack—and you care deeply about clean code and g",
+      "score": 0.76888984,
       "host": "jobs.workable.com",
       "classification": {
         "type": "official_ats",
         "decision": "promote_candidate",
         "rejectReason": "",
         "atsType": "official_jsonld",
-        "atsSlug": "https://jobs.workable.com/view/c9HManTu1d6mArT4epVAeb/remote-platform-engineer-in-india-at-weekday-ai",
+        "atsSlug": "https://jobs.workable.com/view/2ZMu5YXCgpXP1u1z6hV4Ed/remote-software-engineer-in-india-at-writesonic",
         "reason": "official_workable_public_job_url",
         "roleEvidence": true,
         "remoteEvidence": true,
@@ -494,38 +349,18 @@
       }
     },
     {
-      "query": "site:jobs.workable.com/view \"Remote India\" \"Backend Engineer\"",
-      "title": "Software Developer | Crop.photo",
-      "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo",
-      "content": "photo RemoteIndiaR&DFull-time. We are looking for a skilled Software Developer with 4 - 6 years of experience. The ideal candidate has strong backend",
-      "score": 0.49377534,
+      "query": "site:jobs.workable.com/view \"Remote India\" \"Software Engineer\"",
+      "title": "Java Backend Developer - Remote Work | Two95 International Inc. | Jobs By Workable",
+      "url": "https://jobs.workable.com/view/7EmgphqjHcUkYiCHpzCabS/java-backend-developer---remote-work-in-ottawa-at-two95-international-inc.",
+      "content": "New Jersey, Canada and India. [...] Skills: Familiar with Java Spring and SpringBoot technology. Familiarity building microservices. KEY DUTIES, RESPONSIBILITIES AND ACTIVITIES Design, develop, and extend high performance, test-driven code that meets requirements and is scalable and maintainable Participate in all stages of the software development cycle, including designing and developing new system architecture and improvements Developing, deploying and managing software across the full Continuous Delivery life-cycle. [...] ### Our Specialties Direct Hire, Contingent Staffing, Managed Outsourced Services..",
+      "score": 0.20051105,
       "host": "jobs.workable.com",
       "classification": {
         "type": "official_ats",
         "decision": "promote_candidate",
         "rejectReason": "",
         "atsType": "official_jsonld",
-        "atsSlug": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo",
-        "reason": "official_workable_public_job_url",
-        "roleEvidence": true,
-        "remoteEvidence": true,
-        "remoteIndiaEvidence": true,
-        "globalIndiaEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.workable.com/view \"Remote India\" \"Backend Engineer\"",
-      "title": "AI Engineer ( Freelancer/Consultant) | Weekday AI | Jobs By Workable",
-      "url": "https://jobs.workable.com/view/2Q83SuPvn6zLgYPiEpQ6hj/remote-ai-engineer-(-freelancer%2Fconsultant)-in-india-at-weekday-ai",
-      "content": "# AI Engineer ( Freelancer/Consultant) ## at Weekday AI Remote India Weekday's Client via platform Full-time Posted 3 days ago ### Description This role is for one of Weekday’s clients Min Experience: 5+ years Location: Remote JobType: full-time What You'll Do [...] ## Visit website At Weekday (backed by YC; also Product Hunt #1 product of the day), we are building the next frontier in hiring. We have built the largest database of white collar talent in India and have built outreach tools on top of it to generate highest response rates. [...] Strong, demonstrable experience in GenAI / LLM-based systems Solid backend expertise in Python, with FastAPI or Django Hands-on experience with RAG, embeddings, and vector databases Exposure to ML, MLOps, and model evaluation practices Comfortable working independently, with strong ownership and minimal oversight ### Must-have skills Python, RAG, Generative AI ### Good-to-have skills Artificial Intelligence, LLM, LangChain More about Weekday AI ## Visit website",
-      "score": 0.47139415,
-      "host": "jobs.workable.com",
-      "classification": {
-        "type": "official_ats",
-        "decision": "promote_candidate",
-        "rejectReason": "",
-        "atsType": "official_jsonld",
-        "atsSlug": "https://jobs.workable.com/view/2Q83SuPvn6zLgYPiEpQ6hj/remote-ai-engineer-(-freelancer%2Fconsultant)-in-india-at-weekday-ai",
+        "atsSlug": "https://jobs.workable.com/view/7EmgphqjHcUkYiCHpzCabS/java-backend-developer---remote-work-in-ottawa-at-two95-international-inc.",
         "reason": "official_workable_public_job_url",
         "roleEvidence": true,
         "remoteEvidence": true,
@@ -536,29 +371,12 @@
   ],
   "rejectedLeads": [
     {
-      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Backend Engineer\"",
-      "title": "Senior Backend Engineer- Users Infrastructure @ Weave",
-      "url": "https://jobs.ashbyhq.com/weave/4df6135c-b948-4858-a905-613103010227",
-      "content": "This position will be remote Reports. India Team Trajectory: 5+ years of backend engineering with significant time spent building distributed systems in Go.",
-      "score": 0.6917478,
-      "host": "jobs.ashbyhq.com",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": true
-      }
-    },
-    {
-      "query": "site:jobs.ashbyhq.com \"Remote India\" \"Frontend Engineer\"",
-      "title": "Senior Frontend Developer @ Whiskey Library",
-      "url": "https://jobs.ashbyhq.com/whiskeylibrary/9d32bf12-4d81-4c8b-bfa8-862da9443b2a",
-      "content": "4+ years of professional frontend development experience · Strong experience with React. · Excellent knowledge of TypeScript, JavaScript (ES6+), HTML5, and CSS3.",
-      "score": 0.06520502,
-      "host": "jobs.ashbyhq.com",
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Software Engineer\"",
+      "title": "Jobs",
+      "url": "https://boards.greenhouse.io/coupang/jobs/6967150",
+      "content": "## Staff Machine Learning Engineer - Ads ## Senior Software Engineer ## [[쿠팡] 로켓배송 직매입MD/브랜드매니저 채용 (Baby Convenience)](/en/jobs/8127263/쿠팡-로켓배송-직매입md브랜드매니저-채용-baby-convenience/?gh_jid=8127263) ## 쿠팡 파트너스 프로덕트 그로스 매니저 ## Staff Mobile Engineer (TW Android) ## [[쿠팡] Senior Principal, Compliance (공정거래 컴플라이언스 사내변호사 / Contract)](/en/jobs/8048023/쿠팡-senior-principal-compliance-공정거래-컴플라이언스-사내변호사-contract/?gh_jid=8048023) ## Director, Category Growth Marketing [...] ## [[쿠팡] 로켓배송 CS 고객지원 담당자 (정규직,신입가능)](/en/jobs/8113721/쿠팡-로켓배송-cs-고객지원-담당자-정규직-신입가능/?gh_jid=8113721) ## [[쿠팡] CS Specialist (데이터 분석 & AI)](/en/jobs/8102535/쿠팡-cs-specialist-데이터-분석-ai/?gh_jid=8102535) ## Senior Product Manager (Advertiser Acquisition Product) ## [[쿠팡] Key Account Manager (이츠, 전략 영업)](/en/jobs/8104924/쿠팡-key-account-manager-이츠-전략-영업/?gh_jid=8104924) ## [[CPLB] 사내변호사](/en/jobs/8014806/cplb-사내변호사/?gh_jid=8014806) ## 리테일 의료기기 및 공산품 컴플라이언스 담당자 [...] Coupang Careers # Jobs ### Recently viewed Showing 1 to 20 of 648 matching jobs ## [[쿠팡] 카탈로그 품질 검수 및 운영 프로세스 개선 담당자 (인스펙터)](/en/jobs/8011844/쿠팡-카탈로그-품질-검수-및-운영-프로세스-개선-담당자-인스펙터/?gh_jid=8011844) ## [[쿠팡] 시니어 운영 프로세스 개선 분석가 (Catalog Ops Improvement)](/en/jobs/8011846/쿠팡-시니어",
+      "score": 0.059324715,
+      "host": "boards.greenhouse.io",
       "classification": {
         "type": "spam",
         "decision": "reject",
@@ -570,250 +388,12 @@
       }
     },
     {
-      "query": "site:jobs.lever.co \"India\" \"Remote\" \"Frontend Engineer\"",
-      "title": "Jobgether - Senior Software Developer, Frontend",
-      "url": "https://jobs.lever.co/jobgether/87f03f08-377a-4bd0-a1c4-be3a60e3382c",
-      "content": "Jobgether logo ## Senior Software Developer, Frontend This position is listed on behalf of a partner company, who manages all applications and next steps. Our partner is looking for a Senior Software Developer, Frontend based in India. [...] This is an opportunity for an experienced frontend engineer to make a meaningful impact on products designed around secure digital identity and trusted transactions. [...] The role also offers opportunities to collaborate across the stack, including Java-based backend services, RESTful APIs, and relational databases. You will contribute to architecture and design discussions, code reviews, and engineering practices that support maintainable and scalable software. Cloud-native technologies such as Docker and Kubernetes will be part of the environment, alongside AI-assisted development tools.",
-      "score": 0.42691937,
-      "host": "jobs.lever.co",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.lever.co \"India\" \"Remote\" \"Frontend Engineer\"",
-      "title": "3Pillar - Senior Software Engineer -Java( AI+Telecom)",
-      "url": "https://jobs.lever.co/3pillarglobal/53e4bb5e-b281-42b8-b006-8fcbde201e25",
-      "content": "3Pillar logo ## Senior Software Engineer -Java( AI+Telecom) India Product Development – Product Development / Full-time / Remote apply for this job 3PILLAR GLOBAL Company",
-      "score": 0.3014242,
-      "host": "jobs.lever.co",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": true
-      }
-    },
-    {
-      "query": "site:jobs.lever.co \"India\" \"Remote\" \"Frontend Engineer\"",
-      "title": "Jobgether - Sr. Frontend Developer-React UI",
-      "url": "https://jobs.lever.co/jobgether/001bd73a-13b6-4bf0-862f-4e32788464d6",
-      "content": "Jobgether logo ## Sr. Frontend Developer-React UI This position is listed on behalf of a partner company, who manages all applications and next steps. Our partner is looking for a Sr. Frontend Developer-React UI based in India. [...] This role is an opportunity for an experienced frontend engineer to build polished, responsive, and high-performing web interfaces using React. You will contribute across the full frontend development lifecycle, from interpreting requirements and designs to implementation, testing, troubleshooting, and optimization. The position involves developing reusable UI components and scalable frontend architecture that can support evolving product needs. You will work closely with other developers to [...] other developers to turn interface concepts into reliable, production-ready experiences. Performance, browser compatibility, code quality, and usability will be central to your work. The environment suits a self-motivated engineer who enjoys solving technical challenges and delivering high-quality products within fast-moving development cycles.",
-      "score": 0.28336525,
-      "host": "jobs.lever.co",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.lever.co \"India\" \"Remote\" \"Full Stack Engineer\"",
-      "title": "Jobgether - Full-Stack Web Engineer",
-      "url": "https://jobs.lever.co/jobgether/dd0adbb7-d6ed-4c24-a173-9111ae62266b",
-      "content": "Jobgether logo ## Full-Stack Web Engineer This position is listed on behalf of a partner company, who manages all applications and next steps. Our partner is looking for a Full-Stack Web Engineer based in India. [...] You will solve challenging UI and performance problems involving large-scale browser visualisation and streaming AI responses. The role offers the opportunity to influence both technical implementation and practical product decisions. You will collaborate closely with an AI-focused engineer in a remote, product-oriented environment. Strong engineering fundamentals, product judgment, and ownership will be key to delivering measurable results from the start. [...] This is a senior engineering opportunity to help build a new map-centric, data-intensive digital product from the ground up. You will take primary ownership of the frontend experience while contributing meaningfully to backend architecture and development. The product combines interactive maps, large datasets, spatial query results, file uploads, and an AI-powered conversational interface.",
-      "score": 0.6824261,
-      "host": "jobs.lever.co",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.lever.co \"India\" \"Remote\" \"Full Stack Engineer\"",
-      "title": "Jobgether - Senior Full-stack Engineer",
-      "url": "https://jobs.lever.co/jobgether/8baf88ad-9b46-42e0-9038-4e71454a0c1a",
-      "content": "Jobgether logo ## Senior Full-stack Engineer This position is listed on behalf of a partner company, who manages all applications and next steps. Our partner is looking for a Senior Full-stack Engineer based in India. [...] This is a senior engineering opportunity focused on the long-term stability, scalability, and evolution of production web applications. You will take ownership of features beyond their initial launch, improving established systems across both frontend and backend technologies. The role combines hands-on development with production troubleshooting, performance optimization, code quality, and technical stewardship. [...] This role is ideal for an experienced full-stack engineer who enjoys solving complex production challenges and ensuring systems remain reliable as they scale.",
-      "score": 0.6141863,
-      "host": "jobs.lever.co",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "site:job-boards.greenhouse.io \"India\" \"Remote\" \"Backend Engineer\"",
-      "title": "Frontend Engineer (Remote) India",
-      "url": "https://job-boards.greenhouse.io/monks/jobs/6128669004",
-      "content": "Build interfaces people actually enjoy using. ## About the Role We build production web interfaces for clients, and we care about how they feel, not just whether they work. As a Senior Frontend Engineer, you build the React / Next.js interfaces that people rely on every day, with a real eye for detail, accessibility, and performance. You'll work inside a Monks delivery team, alongside design, product, and backend engineers, owning the experience end users actually touch. [...] your application process. [...] Choose your language Choose your language The website has been translated to English with the help of Humans and AI Dismiss Menu Frontend Engineer (Remote) • India ## Frontend Engineer (Remote) India",
-      "score": 0.6654328,
-      "host": "job-boards.greenhouse.io",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": true
-      }
-    },
-    {
-      "query": "site:job-boards.greenhouse.io \"India\" \"Remote\" \"Backend Engineer\"",
-      "title": "Senior Software Engineer, Full-Stack",
-      "url": "https://job-boards.greenhouse.io/epickids/jobs/7866414003",
-      "content": "## About the Role The Senior Software Engineer, Full-Stack owns features end-to-end across Epic's web application -- Angular front-end, PHP/Symfony and Go services, MySQL -- and helps raise the engineering bar for the team. We hire for engineering strength over experience with any specific stack; strong engineers ramp quickly on ours. This is a fully remote, India-based role, requiring close collaboration with a global engineering team that has members in the US, India and China.",
-      "score": 0.45246392,
-      "host": "job-boards.greenhouse.io",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": true
-      }
-    },
-    {
-      "query": "site:job-boards.greenhouse.io \"India\" \"Remote\" \"Backend Engineer\"",
-      "title": "Job Application for Senior Backend Engineer (Ruby on Rails), Plan: Planning Views at GitLab",
-      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8695815002",
-      "content": "Country Hiring Guidelines: GitLab hires new team members in countries around the world. All of our roles are remote, however some roles may carry specific location-based eligibility requirements. Our Talent Acquisition team can help answer any questions about location after starting the recruiting process. Privacy Policy: Please review our Recruitment Privacy Policy. Your privacy is important to us. [...] We're a team of four engineers: one backend, two frontend, and one full stack. We're located in Australia, India, and Europe and work with a dedicated product manager and an engineering manager. We're asynchronous-first, working in two-week iterations with retrospectives and a weekly sync. #### How GitLab Supports Full-Time Employees [...] GitLab Logo # Senior Backend Engineer (Ruby on Rails), Plan: Planning Views GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100\\ trust GitLab to ship better, more secure software faster.",
-      "score": 0.35716435,
-      "host": "job-boards.greenhouse.io",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "site:job-boards.greenhouse.io \"India\" \"Remote\" \"Backend Engineer\"",
-      "title": "Job Application for Staff Backend Engineer - Monitoring and Anomaly Detection (Monetization) at GitLab",
-      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8615268002",
-      "content": "Country Hiring Guidelines: GitLab hires new team members in countries around the world. All of our roles are remote, however some roles may carry specific location-based eligibility requirements. Our Talent Acquisition team can help answer any questions about location after starting the recruiting process. Privacy Policy: Please review our Recruitment Privacy Policy. Your privacy is important to us. [...] GitLab Logo # Staff Backend Engineer - Monitoring and Anomaly Detection (Monetization) GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100\\ trust GitLab to ship better, more secure software faster. [...] GitLab is proud to be an equal opportunity workplace and is an affirmative action employer. GitLab’s policies and practices relating to recruitment, employment, career development and advancement, promotion, and retirement are based solely on merit, regardless of race, color, religion, ancestry, sex (including pregnancy, lact",
-      "score": 0.3431661,
-      "host": "job-boards.greenhouse.io",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "site:job-boards.greenhouse.io \"India\" \"Remote\" \"Backend Engineer\"",
-      "title": "Job Application for Senior Backend Engineer at GitLab",
-      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8716143002",
-      "content": "Country Hiring Guidelines: GitLab hires new team members in countries around the world. All of our roles are remote, however some roles may carry specific location-based eligibility requirements. Our Talent Acquisition team can help answer any questions about location after starting the recruiting process. Privacy Policy: Please review our Recruitment Privacy Policy. Your privacy is important to us. [...] As a Senior Backend Engineer, you will design, implement, and evolve product capabilities while solving high-scope backend problems and influencing the technical and product direction of our teams. You will move beyond \"assigned work\" to actively improve the quality, reliability, and performance of our systems. You will work across product, frontend, infrastructure, data, and security boundaries, making sound architectural trade-offs, communicating complex ideas clearly in an asynchronous [...] GitLab Logo # Senior Backend Engineer GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 mil",
-      "score": 0.3339163,
-      "host": "job-boards.greenhouse.io",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "site:job-boards.greenhouse.io \"India\" \"Remote\" \"Full Stack Engineer\"",
-      "title": "Job Application for Fullstack Team Lead (m/f/d) at Kayzen",
-      "url": "https://job-boards.greenhouse.io/kayzen/jobs/4828075101",
-      "content": "Kayzen Logo # Fullstack Team Lead (m/f/d) ### Fullstack Team Lead (m/f/d) India, Remote Hello 👋 I am Servesh, Co- founder and CTO at Kayzen, and I am now looking for a Fullstack Team Lead to lead our Fullstack team. 🙌 But wait, you have not heard of Kayzen before? 😃 [...] and deliver a competitive advantage. With an unprecedented scale of 160B+ daily ad requests from 1.6B+ unique users worldwide, we serve up to 1B+ ads per day in 180 countries. Kayzen is accessible through our APIs and user interface. [...] The Team The Fullstack team owns the user-facing applications and interfaces that power the Kayzen platform — from our self-serve campaign management dashboard and real-time reporting suite to internal tooling used by our managed service teams. We work closely with product managers, designers, backend engineers, and data teams to deliver seamless, high-performance experiences. We are responsible for some of the most impactful work at Kayzen, including: Sounds interesting. Isn’t it?",
-      "score": 0.5631623,
-      "host": "job-boards.greenhouse.io",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": true
-      }
-    },
-    {
-      "query": "site:job-boards.greenhouse.io \"India\" \"Remote\" \"Full Stack Engineer\"",
-      "title": "Job Application for Senior Software Engineer at YipitData",
-      "url": "https://job-boards.greenhouse.io/yipitdata/jobs/8131030",
-      "content": "This role may be performed fully remotely within the United States. Please note that for this position, we are not able to consider candidates who currently or in the future will require visa sponsorship. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, marital status, disability, gender, gender identity or expression, or veteran status. We are proud to be an equal opportunity employer. [...] You'll be responsible for production-grade systems that our customers and internal teams depend on daily. That means being responsive, reliable, and an excellent communicator — both when things are going well and especially when they're not. The ideal candidate treats AI coding tools as core infrastructure for how they work — not a novelty. You've shipped full-stack applications, you're comfortable navigating ambiguity, and you have a bias toward action that compounds across a small team. [...] We operate globally with offices in the US (NYC, Austin, Miami, Mountain View), APAC (Hong Kong, Shanghai, Beijing, Guangzhou, Singapore), and India. Our award-winning, people-centric culture — recognized by In",
-      "score": 0.10301562,
-      "host": "job-boards.greenhouse.io",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "site:jobs.workable.com/view \"Remote India\" \"Backend Engineer\"",
-      "title": "Senior Software Engineer, Full Stack (Python, Java, Rust, C#, C++) | Weekday AI | Jobs By Workable",
-      "url": "https://jobs.workable.com/view/mQ1SUPi8U53TVeyUK15tHW/remote-senior-software-engineer%2C-full-stack-(python%2C-java%2C-rust%2C-c%23%2C-c%2B%2B)-in-united-states-at-weekday-ai",
-      "content": "Backend services and API development Modern frontend frameworks such as React or equivalent Database and data-model design Cloud infrastructure and deployment Production operations and system reliability [...] ## Visit website At Weekday (backed by YC; also Product Hunt #1 product of the day), we are building the next frontier in hiring. We have built the largest database of white collar talent in India and have built outreach tools on top of it to generate highest response rates. Workable uses cookies to improve user's experience, personalise ads and analyse traffic. You can accept all cookies, decline all optional cookies, or manage your cookie settings. To learn more, view our cookies policy. [...] ### 5. Equal Opportunity We are committed to providing equal employment opportunities to all qualified applicants. We do not discriminate based on legally protected characteristics and provide reasonable accommodations to qualified individuals throughout the application and engagement process. ### 6. Role Details",
-      "score": 0.0899092,
-      "host": "jobs.workable.com",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "site:ats.rippling.com \"Remote India\" \"Software Engineer\"",
-      "title": "Lead QA Engineer",
-      "url": "https://ats.rippling.com/tech9/jobs/962d5b5c-0984-4966-b5b7-4a4b81088ed2",
-      "content": "Tech9 experts collaborate across the United States, Latin America, and India. We offer a remote working environment with a collaborative and supportive culture,",
-      "score": 0.32572478,
-      "host": "ats.rippling.com",
-      "classification": {
-        "type": "spam",
-        "decision": "reject",
-        "rejectReason": "senior_or_noisy_role",
-        "atsType": "",
-        "atsSlug": "",
-        "roleEvidence": true,
-        "remoteEvidence": false
-      }
-    },
-    {
-      "query": "site:ats.rippling.com \"Remote India\" \"Software Engineer\"",
-      "title": "Design Verification Lead",
-      "url": "https://ats.rippling.com/tylsemi/jobs/20671965-a788-4b19-8e86-5c5ee8421a02",
-      "content": "Bachelor's/Master's degree in Electrical Engineering, Computer Engineering, or related field 10+ years of experience in Design Verification, Remote-Friendly,",
-      "score": 0.07990414,
-      "host": "ats.rippling.com",
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Software Engineer\"",
+      "title": "Careers at DigiCert",
+      "url": "https://boards.greenhouse.io/digicert/jobs/8440384002",
+      "content": "At DigiCert, you experience cutting-edge vanguard technology use, holistic compensation and benefits, opportunities to both grow and lead, and a focus on environmental, social and governance. CARE is more than a value, it is our employer identity. We live and breathe Customer Obsession, Amazing Innovation, Relentless Execution and Exceptional Collaboration. Together we create exceptional products, delight our customers, and achieve extraordinary results.",
+      "score": 0.044187542,
+      "host": "boards.greenhouse.io",
       "classification": {
         "type": "spam",
         "decision": "reject",
@@ -825,12 +405,97 @@
       }
     },
     {
-      "query": "site:ats.rippling.com \"Remote India\" \"Software Engineer\"",
-      "title": "Senior Solutions Architect",
-      "url": "https://ats.rippling.com/sibros-technologies/jobs/70eb9a79-73ee-47bd-8cd5-99095e8cbe97",
-      "content": "Domain & Systems Expertise: 15+ years of experience across specific technology domain areas, including software development, cloud computing, systems",
-      "score": 0.07201439,
-      "host": "ats.rippling.com",
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Backend Engineer\"",
+      "title": "Jobs at GitLab",
+      "url": "https://boards.greenhouse.io/gitlab/jobs/8330376002",
+      "content": "Job Engineering Manager, Data Foundations Remote, US Engineering Manager, Growth Remote, Canada; Remote, US Intermediate Fullstack Engineer - Data Products Bangalore, India Senior Backend Engineer, Analytics Instrumentation (Golang) Remote, Canada; Remote, US Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization) Remote, Bangalore Senior Backend Engineer - Platform Insights Bangalore, India Senior Backend Engineer - Platform Integrations (Monetization) [...] | Engineering Manager, Data Foundations Remote, US | | Engineering Manager, Growth Remote, Canada; Remote, US | | Intermediate Fullstack Engineer - Data Products Bangalore, India | | Senior Backend Engineer, Analytics Instrumentation (Golang) Remote, Canada; Remote, US | | Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization) Remote, Bangalore | | Senior Backend Engineer - Platform Insights Bangalore, India | [...] | Job | | Senior Backend EngineerNew Bangalore, India | | Senior Backend EngineerNew Remote, Canada; Remote, United States | | Senior Backend EngineerNew Remote, Poland; Remote, United Kingdom | Job Senior Backend EngineerNew Bangalore, India Senior Backend EngineerNew Remote, C",
+      "score": 0.7036111,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Backend Engineer\"",
+      "title": "Jobs at GitLab",
+      "url": "https://boards.greenhouse.io/gitlab/jobs/8364482002",
+      "content": "Job Engineering Manager, Data Foundations Remote, US Engineering Manager, Growth Remote, Canada; Remote, US Intermediate Fullstack Engineer - Data Products Bangalore, India Senior Backend Engineer, Analytics Instrumentation (Golang) Remote, Canada; Remote, US Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization) Remote, Bangalore Senior Backend Engineer - Platform Insights Bangalore, India Senior Backend Engineer - Platform Integrations (Monetization) [...] | Engineering Manager, Data Foundations Remote, US | | Engineering Manager, Growth Remote, Canada; Remote, US | | Intermediate Fullstack Engineer - Data Products Bangalore, India | | Senior Backend Engineer, Analytics Instrumentation (Golang) Remote, Canada; Remote, US | | Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization) Remote, Bangalore | | Senior Backend Engineer - Platform Insights Bangalore, India | [...] | Job | | Senior Backend EngineerNew Bangalore, India | | Senior Backend EngineerNew Remote, Canada; Remote, United States | | Senior Backend EngineerNew Remote, Poland; Remote, United Kingdom | Job Senior Backend EngineerNew Bangalore, India Senior Backend EngineerNew Remote, C",
+      "score": 0.7036111,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Backend Engineer\"",
+      "title": "Jobs at GitLab",
+      "url": "https://boards.greenhouse.io/gitlab/jobs/7496795002",
+      "content": "Job Engineering Manager, Data Foundations Remote, US Engineering Manager, Growth Remote, Canada; Remote, US Intermediate Fullstack Engineer - Data Products Bangalore, India Senior Backend Engineer, Analytics Instrumentation (Golang) Remote, Canada; Remote, US Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization) Remote, Bangalore Senior Backend Engineer - Platform Insights Bangalore, India Senior Backend Engineer - Platform Integrations (Monetization) [...] | Engineering Manager, Data Foundations Remote, US | | Engineering Manager, Growth Remote, Canada; Remote, US | | Intermediate Fullstack Engineer - Data Products Bangalore, India | | Senior Backend Engineer, Analytics Instrumentation (Golang) Remote, Canada; Remote, US | | Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization) Remote, Bangalore | | Senior Backend Engineer - Platform Insights Bangalore, India | [...] | Job | | Senior Backend EngineerNew Bangalore, India | | Senior Backend EngineerNew Remote, Canada; Remote, United States | | Senior Backend EngineerNew Remote, Poland; Remote, United Kingdom | Job Senior Backend EngineerNew Bangalore, India Senior Backend EngineerNew Remote, C",
+      "score": 0.7036111,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Backend Engineer\"",
+      "title": "Jobs at GitLab",
+      "url": "https://boards.greenhouse.io/gitlab/jobs/8302944002",
+      "content": "Job Engineering Manager, Data Foundations Remote, US Engineering Manager, Growth Remote, Canada; Remote, US Intermediate Fullstack Engineer - Data Products Bangalore, India Senior Backend Engineer, Analytics Instrumentation (Golang) Remote, Canada; Remote, US Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization) Remote, Bangalore Senior Backend Engineer - Platform Insights Bangalore, India Senior Backend Engineer - Platform Integrations (Monetization) [...] | Engineering Manager, Data Foundations Remote, US | | Engineering Manager, Growth Remote, Canada; Remote, US | | Intermediate Fullstack Engineer - Data Products Bangalore, India | | Senior Backend Engineer, Analytics Instrumentation (Golang) Remote, Canada; Remote, US | | Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization) Remote, Bangalore | | Senior Backend Engineer - Platform Insights Bangalore, India | [...] | Job | | Senior Backend EngineerNew Bangalore, India | | Senior Backend EngineerNew Remote, Canada; Remote, United States | | Senior Backend EngineerNew Remote, Poland; Remote, United Kingdom | Job Senior Backend EngineerNew Bangalore, India Senior Backend EngineerNew Remote, C",
+      "score": 0.7036111,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Backend Engineer\"",
+      "title": "Jobs at GitLab",
+      "url": "https://boards.greenhouse.io/gitlab/jobs/8282465002",
+      "content": "Job Engineering Manager, Data Foundations Remote, US Engineering Manager, Growth Remote, Canada; Remote, US Intermediate Fullstack Engineer - Data Products Bangalore, India Senior Backend Engineer, Analytics Instrumentation (Golang) Remote, Canada; Remote, US Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization) Remote, Bangalore Senior Backend Engineer - Platform Insights Bangalore, India Senior Backend Engineer - Platform Integrations (Monetization) [...] | Engineering Manager, Data Foundations Remote, US | | Engineering Manager, Growth Remote, Canada; Remote, US | | Intermediate Fullstack Engineer - Data Products Bangalore, India | | Senior Backend Engineer, Analytics Instrumentation (Golang) Remote, Canada; Remote, US | | Senior Backend Engineer - Monitoring and Anomaly Detection (Monetization) Remote, Bangalore | | Senior Backend Engineer - Platform Insights Bangalore, India |",
+      "score": 0.7036111,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Frontend Engineer\"",
+      "title": "page_title",
+      "url": "https://boards.greenhouse.io/avride/jobs/4240133009",
+      "content": "## About the role We’re looking for a Senior Frontend Engineer to help us push the boundaries of what real-time web interfaces can do. You’ll be responsible for developing the operator-facing frontend of our Remote Control stack - the live command center that humans use to assist cars and robots in the wild. This is a hands-on, high-impact role where your work directly shapes how autonomy operates at scale. ## What you'll do ## What you'll need ## Nice to have [...] # Senior Frontend Engineer ## About the team [...] ## About the team We’re a fast-moving team of engineers building the Remote Control system that powers teleoperation and fleet management for autonomous cars and delivery robots. Our tools enable operators to assist vehicles in complex urban environments via real-time video, map-based navigation, and custom interfaces optimized for low-latency decision-making. We care about performance, reliability, and thoughtful UX design — all in service of safe and scalable autonomy operations.",
+      "score": 0.5674818,
+      "host": "boards.greenhouse.io",
       "classification": {
         "type": "spam",
         "decision": "reject",
@@ -840,8 +505,313 @@
         "roleEvidence": true,
         "remoteEvidence": false
       }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Frontend Engineer\"",
+      "title": "Jobs at DevRev",
+      "url": "https://boards.greenhouse.io/devrev/jobs/5812440004",
+      "content": "Job Forward Deployed Architect Austin, Texas, United States Forward Deployed Engineer Austin, Texas, United States Forward Deployed Engineer Bangalore, India; Chennai, India Forward Deployed Engineer - Applied AI Japan Remote Forward Deployed Engineer (Customer) Austin, Texas, United States Forward Deploy Engineer (AI Platform) Buenos Aires, Argentina Junior Forward Deployed Engineer Ljubljana, Ljubljana, Slovenia Member of Applied AI - Architect Bangalore, India [...] Singapore Remote Growth / Sales ### Sales Engineering | Job | | Enterprise Sales Engineer - East USA Remote | | Founding Sales Engineer - Public Sector USA Remote | | Solution Engineer : Delhi India Remote | Job Enterprise Sales Engineer - East USA Remote Founding Sales Engineer - Public Sector USA Remote Solution Engineer : Delhi India Remote R&D / Design ### Design Team | Job | [...] Bangalore, India Member of Applied AI - Engineering Leader Bangalore, India Member of Applied AI - Strategist Bangalore, India Senior Forward Deployed Engineer Ljubljana, Ljubljana, Slovenia Software Engineer - Applied AI Philippines Remote R&D / Engineering ### Engineering - Infrastructure | Job | | Product Security Engineer Bangalore",
+      "score": 0.32216385,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "remote_excludes_india",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Frontend Engineer\"",
+      "title": "Jobs at DevRev",
+      "url": "https://boards.greenhouse.io/devrev/jobs/5663299004",
+      "content": "Job Forward Deployed Architect Austin, Texas, United States Forward Deployed Engineer Austin, Texas, United States Forward Deployed Engineer Bangalore, India; Chennai, India Forward Deployed Engineer - Applied AI Japan Remote Forward Deployed Engineer (Customer) Austin, Texas, United States Forward Deploy Engineer (AI Platform) Buenos Aires, Argentina Junior Forward Deployed Engineer Ljubljana, Ljubljana, Slovenia Member of Applied AI - Architect Bangalore, India [...] Bangalore, India Member of Applied AI - Engineering Leader Bangalore, India Member of Applied AI - Strategist Bangalore, India Senior Forward Deployed Engineer Ljubljana, Ljubljana, Slovenia Software Engineer - Applied AI Philippines Remote R&D / Engineering ### Engineering - Infrastructure | Job | | Product Security Engineer Bangalore, India | Job Product Security Engineer Bangalore, India Powered by [...] | Forward Deployed Architect Austin, Texas, United States | | Forward Deployed Engineer Austin, Texas, United States | | Forward Deployed Engineer Bangalore, India; Chennai, India | | Forward Deployed Engineer - Applied AI Japan Remote | | Forward Deployed Engineer (Customer) Austin, Texas, United States | | Forwa",
+      "score": 0.32216385,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Frontend Engineer\"",
+      "title": "Jobs at Tech Holding",
+      "url": "https://boards.greenhouse.io/techholding/jobs/4434674005",
+      "content": "Job Full Stack Engineer (Contract) - Remote Mexico Full Stack Engineer (Contract) - Remote United States Lead Site Reliability Engineer (Performance & Scalability) | Contract | Remote USNew USA, Remote Lead Software Engineer (On-Site) Ahmedabad, Gujarat, India Manager, E-commerce Operations (Contract - Onsite) Los Angeles, California, United States Senior Data Analyst | Contract | Los Angeles Los Angeles, California, United States Senior DevOps Engineer Ahmedabad, Gujarat, India [...] | Full Stack Engineer (Contract) - Remote Mexico | | Full Stack Engineer (Contract) - Remote United States | | Lead Site Reliability Engineer (Performance & Scalability) | Contract | Remote USNew USA, Remote | | Lead Software Engineer (On-Site) Ahmedabad, Gujarat, India | | Manager, E-commerce Operations (Contract - Onsite) Los Angeles, California, United States | | Senior Data Analyst | Contract | Los Angeles Los Angeles, California, United States | [...] Senior DevOps Engineer New Pune, Maharashtra, India Senior FullStack Engineer Ahmedabad, Gujarat, India Senior GCP DevOps Engineer | Remote in Hawaii Hawaii, USA Senior Product Designer / UX (Contract) USA, Remote Senior SDET - Test Automation & Per",
+      "score": 0.27730706,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "remote_excludes_india",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Frontend Engineer\"",
+      "title": "Jobs at Lumimeds",
+      "url": "https://boards.greenhouse.io/lumimeds/jobs/4205821009",
+      "content": "| Job | | Frontend Engineer (Next.js & React, AI-Native) – Remote LATAM | | Senior Front-end Engineer Puerto Rico | | Senior Full-Stack Engineer (Node.js & Next.js, AI-Native) - Remote Mexico, Brazil, South America, Europe | Job Frontend Engineer (Next.js & React, AI-Native) – Remote LATAM Senior Front-end Engineer Puerto Rico Senior Full-Stack Engineer (Node.js & Next.js, AI-Native) - Remote Mexico, Brazil, South America, Europe Powered by [...] Job Patient Success Representative — Retention & Subscription Remote - LATAM Patient Success Representative — Retention & Subscription Remote - LATAM Sales Manager B2C - Remote South America Sales Manager - India Remote Sales Manager - Remote South America Sales Representative – Telehealth (Patient Conversion) Remote - LATAM Sales Representative – Telehealth (Patient Conversion) Remote - India ### Technology / Software Engineering | Job |",
+      "score": 0.24148536,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Full Stack Engineer\"",
+      "title": "Job Application for Senior Engineer (Full Stack) at Donorbox",
+      "url": "https://boards.greenhouse.io/donorbox/jobs/4722116005",
+      "content": "a flat hierarchy, a fully remote team, and a deliberate choice to keep our tech stack simple, reliable, and powerful. [...] ## The Application Process We have 6 stages: If this sounds like the right role for you, please apply today and let us know why. We look forward to hearing from you! ## Apply for this job \\ indicates a required field Accepted file types: pdf, doc, docx, txt, rtf Accepted file types: pdf, doc, docx, txt, rtf Powered by [...] Team-First Instincts: Willingness to pause your own work to unblock a peer, and to optimize for team throughput over personal output. ## Our Tech Stack Backend: Ruby, Ruby on Rails Frontend: Vanilla JavaScript, Hotwire (Turbo/Stimulus), Semantic HTML, CSS (Design Tokens) Database: PostgreSQL, Relational Databases, SQL Integration: REST APIs, Webhooks, OAuth Testing: Minitest, Fixtures Mindset: \"Omakase\" Rails, MVC, Object-Oriented Programming ## Details ## Benefits & Perks",
+      "score": 0.38401142,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Full Stack Engineer\"",
+      "title": "Jobs at BitGo",
+      "url": "https://boards.greenhouse.io/bitgo?gh_src=web3.career",
+      "content": "| Job | | Backend Engineer E2 - Ecosystem India | | Senior Full Stack Engineer - BitGo LabsNew Palo Alto, California, United States | Job Backend Engineer E2 - Ecosystem India Senior Full Stack Engineer - BitGo LabsNew Palo Alto, California, United States ### Finance | Job | | Financial Operations Manager Palo Alto, California, United States | | Senior Accountant (Contract to Hire) Palo Alto, California, United States | Job Financial Operations Manager [...] Job Solutions Engineer New York, United States Solutions Engineer São Paulo, Brazil Solutions Engineer Singapore, North West, Singapore ### Security | Job | | Application Security Engineer India | | Senior Security Application Engineer Palo Alto, California, United States | | Senior Security Application Engineer San Francisco, California, United States | | SOC Analyst India | Job Application Security Engineer India Senior Security Application Engineer",
+      "score": 0.35702986,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Full Stack Engineer\"",
+      "title": "Job Application for Senior Full Stack Engineer at SonicWall",
+      "url": "https://boards.greenhouse.io/sonicwall/jobs/8027661",
+      "content": "remote, mobile and cloud-enabled users. With its own threat research center, SonicWall can quickly and economically provide purpose-built security solutions to enable any organization—enterprise, government agencies and SMBs—around the world. For more information, visit www.sonicwall.com or follow us on Twitter, LinkedIn, Facebook and Instagram. [...] SonicWall is a cybersecurity forerunner with more than 30 years of expertise and is recognized as a leading partner-first company, ensuring our partners and their customers are never alone in the fight against cybercrime. With the ability to build, scale and manage security across the cloud, hybrid and traditional environments in real-time, SonicWall provides relentless security against the most evasive cyberattacks across endless exposure points for increasingly remote, mobile and [...] ## #LI-KB7 #LI-Hybrid #Python #Redis #Flask SonicWall is an equal opportunity employer.",
+      "score": 0.26923323,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"Remote India\" \"Full Stack Engineer\"",
+      "title": "Open Job Positions | Empower Pharmacy Careers",
+      "url": "https://boards.greenhouse.io/empowerpharmacy/jobs/4247883009",
+      "content": "Culture Culture Benefits Benefits Growth & Development Growth & Development Operations Operations Manufacturing & Quality Manufacturing & Quality Business Professionals Business Professionals Sales & Marketing Sales & Marketing # Senior Software Engineer – Full Stack",
+      "score": 0.10692371,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"India - Remote\" \"Software Engineer\"",
+      "title": "AI jobs | Solve the world’s most important problems",
+      "url": "https://boards.greenhouse.io/dominodatalab/jobs/2385331",
+      "content": "Location: Remote India Department: General & Administrative #### Senior Director, Solutions Engineering Location: Remote US (East Coast) Department: Solutions Engineering #### Senior Software Engineer, Patch Engineering & Vulnerability Remediation Location: Remote Argentina Department: Engineering #### Solutions Engineer, Public Sector Location: Remote US Department: Sales #### Staff Product Manager, AI Factory Location: Remote US Department: Product [...] #### Staff Site Reliability Engineer Location: Remote US Department: Customer Operations #### Staff Site Reliability Engineer Location: Remote Argentina Department: Customer Operations #### Staff Software Engineer, Governance Location: Remote US Department: Engineering #### Vulnerability Engineer Location: Remote India Department: General & Administrative © 2026 Domino Data Lab, Inc. Made in San Francisco. [...] Remote India Remote Argentina #### Engagement Manager, Life Sciences Location: Remote US, New York City preferred Department: Solutions Engineering #### Enterprise Account Executive, Life Sciences Location: Remote US Department: Sales #### Enterprise Customer Success Manager Location: Remote US (East Coast) Department: Cu",
+      "score": 0.52670854,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "remote_excludes_india",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"India - Remote\" \"Software Engineer\"",
+      "title": "Senior Kotlin Software Engineer (#4508528101) - Office/Remote | N-iX",
+      "url": "https://boards.greenhouse.io/nix/jobs/4944615101",
+      "content": "The company is building an AI-native engineering environment where developers leverage cutting-edge AI tools throughout the software development lifecycle. You'll work within cross-functional product squads, contributing to both existing platforms and new product initiatives while helping shape scalable, data-driven backend services. ## Responsibilities: ## Requirements: ## Nice to have: We offer\\: \\not applicable for freelancers ## You may also be interested in: ### Easy apply [...] | cookielawinfo-checkbox-necessary | 11 months | This cookie is set by GDPR Cookie Consent plugin. The cookies is used to store the user consent for the cookies in the category \"Necessary\". | | cookielawinfo-checkbox-others | 11 months | This cookie is set by GDPR Cookie Consent plugin. The cookie is used to store the user consent for the cookies in the category \"Other. | [...] N-iX # Senior Kotlin Software Engineer (#5644) N-iX is looking for a Senior Kotlin Software Engineer to join a new engagement with a leading European fintech company. This is an exciting opportunity to become part of a modern engineering organization that is redefining how businesses manage corporate spending through innovative ",
+      "score": 0.28945753,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"India - Remote\" \"Software Engineer\"",
+      "title": "Senior Staff Network Software Engineer in Toronto, Ontario at Kaseya - (Job ID #6147604004)",
+      "url": "https://boards.greenhouse.io/kaseya/jobs/6147604004",
+      "content": "#IND525 Additional information Kaseya provides equal employment opportunity to all employees and applicants without regard to race, religion, age, ancestry, gender, sex, sexual orientation, national origin, citizenship status, physical or mental disability, veteran status, marital status, or any other characteristic protected by applicable law. ## Apply for this job [...] Remote # Senior Staff Network Software Engineer About Kaseya Kaseya is the leading provider of AI-powered IT management and cybersecurity software, serving Managed Service Providers (MSPs) and internal IT organizations worldwide. Our comprehensive platform helps organizations efficiently manage, secure, and automate their IT environments, driving operational efficiency and long-term business success. [...] This is a hands‑on role: you’ll define the design, write and review code, and guide teams through delivering production systems. Key Responsibilities Required Qualifications Preferred Qualifications #IND525",
+      "score": 0.20534436,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"India - Remote\" \"Backend Engineer\"",
+      "title": "Backend Engineer - Python (Remote) - boards.greenhouse.io",
+      "url": "https://boards.greenhouse.io/hackerrank/jobs/5802144?gh_jid=5802144%3Fref%3Demploybl",
+      "content": "Job Applied AI Engineer Hybrid in Bangalore, India Director of Information Security Hybrid in Bangalore, India Engineering Manager Hybrid in Bangalore, India Engineering Manager - Data Hybrid in Bangalore, India Lead Data Engineer Hybrid in Bangalore, India Machine Learning Engineer, Chakra Hybrid in Bangalore, India Machine Learning Engineer, Evaluation Hybrid in Bangalore, India Senior Backend Engineer Hybrid in Bangalore, India Senior Backend Engineer [...] | Applied AI Engineer Hybrid in Bangalore, India | | Director of Information Security Hybrid in Bangalore, India | | Engineering Manager Hybrid in Bangalore, India | | Engineering Manager - Data Hybrid in Bangalore, India | | Lead Data Engineer Hybrid in Bangalore, India | | Machine Learning Engineer, Chakra Hybrid in Bangalore, India | | Machine Learning Engineer, Evaluation Hybrid in Bangalore, India | | Senior Backend Engineer Hybrid in Bangalore, India | [...] Job AI Data Operations Manager Hybrid in Bangalore, India AI Researcher Hybrid in Bangalore, India DevRel Engineer II Hybrid in Bangalore, India Senior DevRel Engineer Hybrid in Bangalore, India Senior Product Manager Hybrid in Bangalore, India Product ### Design | ",
+      "score": 0.7318455,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"India - Remote\" \"Frontend Engineer\"",
+      "title": "Job Application for Senior Software Engineer (Contentful) at MFSG Technologies (India) Private Limited",
+      "url": "https://boards.greenhouse.io/mfsgtechnologiesindia/jobs/5382986008",
+      "content": "DUTIES/RESPONSIBILITIES Required Skills & Qualifications Contentful CMS Front-End Development Additional Qualifications EXPERIENCE & EDUCATION Nice to have: EMPLOYER’S RIGHTS This job description does not list all the duties of the job. You may be asked by supervisors or managers to perform other duties. You will be evaluated in part based upon your performance of the tasks listed in this job description. [...] GENERAL FUNCTION We are seeking an experienced Senior Software Engineer with strong expertise in Contentful CMS and modern front-end technologies. The ideal candidate will be responsible for designing and implementing scalable content architectures, developing content-driven web applications, and collaborating with cross-functional teams to deliver high-quality digital experiences. Experience with cloud platforms, CI/CD pipelines, and modern JavaScript frameworks is essential. [...] We Have a Passion for Our Purpose: We act with integrity and continually seek ways to grow and innovate. With the largest breadth of products in our industry and new offerings in development, we challenge the status quo to better serve our customers. We Win as a Team: We believe in the power of t",
+      "score": 0.22558756,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"India - Remote\" \"Frontend Engineer\"",
+      "title": "Senior Gen AI/Agentic AI Engineer (#4512535101) - Office/Remote | N-iX",
+      "url": "https://boards.greenhouse.io/nix/jobs/4953255101",
+      "content": "N-iX # Senior Gen AI/Agentic AI Engineer (#5698) We're looking for an engineer with hands-on experience building and evaluating GenAI services - from RAG and agentic reasoning systems to production-grade LLM deployments. You'll work closely with Frontend and Backend teams to bring AI agents into real products, with a strong focus on reliability, safety, and shipping working prototypes fast. Hard Skills: Soft Skills: ## You may also be interested in: ### Easy apply [...] | cookielawinfo-checkbox-necessary | 11 months | This cookie is set by GDPR Cookie Consent plugin. The cookies is used to store the user consent for the cookies in the category \"Necessary\". | | cookielawinfo-checkbox-others | 11 months | This cookie is set by GDPR Cookie Consent plugin. The cookie is used to store the user consent for the cookies in the category \"Other. | [...] ### Easy apply ## Subscribe to your search result We’ll drop you a note when there are new jobs that match your search. N-iX Delivery Centers and Hubs ##### POLAND ##### UKRAINE ##### BULGARIA ##### COLOMBIA ##### ROMANIA dou badge forbes badge ##### We value your privacy #### Privacy Overview",
+      "score": 0.117541954,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": false
+      }
+    },
+    {
+      "query": "site:boards.greenhouse.io \"India - Remote\" \"Full Stack Engineer\"",
+      "title": "Job Application for Fullstack Team Lead (m/f/d) at Kayzen",
+      "url": "https://boards.greenhouse.io/kayzen/jobs/4828075101",
+      "content": "Kayzen Logo # Fullstack Team Lead (m/f/d) ### Fullstack Team Lead (m/f/d) India, Remote Hello 👋 I am Servesh, Co- founder and CTO at Kayzen, and I am now looking for a Fullstack Team Lead to lead our Fullstack team. 🙌 But wait, you have not heard of Kayzen before? 😃 [...] and deliver a competitive advantage. With an unprecedented scale of 160B+ daily ad requests from 1.6B+ unique users worldwide, we serve up to 1B+ ads per day in 180 countries. Kayzen is accessible through our APIs and user interface. [...] The Team The Fullstack team owns the user-facing applications and interfaces that power the Kayzen platform — from our self-serve campaign management dashboard and real-time reporting suite to internal tooling used by our managed service teams. We work closely with product managers, designers, backend engineers, and data teams to deliver seamless, high-performance experiences. We are responsible for some of the most impactful work at Kayzen, including: Sounds interesting. Isn’t it?",
+      "score": 0.5513086,
+      "host": "boards.greenhouse.io",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:jobs.workable.com/view \"Remote India\" \"Software Engineer\"",
+      "title": "This job is not available anymore | Jobs By Workable",
+      "url": "https://jobs.workable.com/view/ffPMnc8rbw3x1eNgfjVNnt/remote-senior-software-engineer%2C-web-in-india-at-weatherbug",
+      "content": "# This job is not available anymore ## Software Engineer, Web at WeatherBug Remote India Engineering - WB Full-time ## Visit website [...] Learn more: www.weatherbug.com At GroundTruth, we believe that innovative technology starts with the best talent and we have been ranked one of Ad Age’s Best Places to Work for three years in a row (2021, 2022 & 2023). Learn more about the perks of joining our team here . [...] WeatherBug, a division of GroundTruth, empowers people to plan their day thanks to hyperlocal weather forecasts. With 10+ million monthly users, our app and website are favorites on the App Store and Google Play Store. We use a vast network of weather observations and innovative technology to give you real-time forecasts, alerts, and insights. Our team is passionate about enhancing user experiences and always looks for new ways to use weather data to make a difference. Join us at WeatherBug and",
+      "score": 0.6882385,
+      "host": "jobs.workable.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:jobs.workable.com/view \"Remote India\" \"Software Engineer\"",
+      "title": "Senior Software Engineer ( Frontend) | Writesonic | Jobs By Workable",
+      "url": "https://jobs.workable.com/view/vkTUY2ArmfYXDGad7UUumc/remote-senior-software-engineer-(-frontend)-in-india-at-writesonic",
+      "content": "Image 1: Jobs by Workable Search for jobs Log in / Sign up # Senior Software Engineer ( Frontend) ## at Writesonic RemoteIndia Full-time Posted about 2 months ago Share job Apply now ### Description ### About Writesonic [...] Competitive salary with performance-based growth opportunities. Potential to earn up to 1.5x your monthly salary through overtime. We believe in rewarding commitment and exceptional execution. Work alongside some of the best engineering talent and accelerate your learning. Ship meaningful features at high velocity with real ownership from day one. Flexible working hours and a remote-first culture. [...] This role is ideal for someone who has worked in a high-growth B2B SaaS environment, thrives in fast-moving teams, and enjoys owning products from concept to production. While this is a frontend-heavy role, backend experience is a strong advantage. We're especially interested in candidates from Tier 1 engineering institutes (IITs, BITS, IIITs, NITs) or those who have built products at Y Combinator-backed startups. ### What You'll Be Doing",
+      "score": 0.6651719,
+      "host": "jobs.workable.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
+    },
+    {
+      "query": "site:jobs.workable.com/view \"Remote India\" \"Software Engineer\"",
+      "title": "This job is not available anymore | Jobs By Workable",
+      "url": "https://jobs.workable.com/view/r4Ueq44bif8cmpmfaGj6AC/sr-.net-software-engineer---100%25-remote-work-in-malvern-at-two95-international-inc.",
+      "content": "# This job is not available anymore ## Sr .Net Software Engineer - 100% Remote WOrk at Two95 International Inc. Remote Malvern, Pennsylvania, United States information Technology Other ## Visit website Two95 International Inc., is a global technology firm specializing in enterprise solutions that evolves over BPM, Mobility, Cloud, Analytics, E-commerce & Social Business. Our client base includes several Fortune 500 and mid-market companies across industries and varying geographies. [...] New Jersey, Canada and India. [...] ### Our Specialties Direct Hire, Contingent Staffing, Managed Outsourced Services..",
+      "score": 0.18898202,
+      "host": "jobs.workable.com",
+      "classification": {
+        "type": "spam",
+        "decision": "reject",
+        "rejectReason": "senior_or_noisy_role",
+        "atsType": "",
+        "atsSlug": "",
+        "roleEvidence": true,
+        "remoteEvidence": true
+      }
     }
   ],
-  "errors": [],
-  "reclassifiedFromExisting": true
+  "errors": []
 }

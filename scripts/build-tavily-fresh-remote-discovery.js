@@ -44,49 +44,179 @@ const FETCH_TIMEOUT_MS = Math.max(
   Number(process.env.WEB_DISCOVERY_FETCH_TIMEOUT_MS || 30000),
 );
 
-const DEFAULT_QUERIES = [
-  'site:jobs.ashbyhq.com "Remote India" "Software Engineer"',
-  'site:jobs.ashbyhq.com "Remote India" "Full Stack Engineer"',
-  'site:jobs.ashbyhq.com "Remote India" "Backend Engineer"',
-  'site:jobs.ashbyhq.com "Remote India" "Product Engineer"',
-  'site:jobs.ashbyhq.com "Remote India" "Founding Engineer"',
-  'site:jobs.ashbyhq.com "Remote India" "AI Engineer"',
-  'site:jobs.ashbyhq.com "Remote India" "Applied AI Engineer"',
-  'site:jobs.ashbyhq.com "India (Remote)" "Software Engineer"',
-  'site:jobs.ashbyhq.com "India (Remote)" "Full Stack Engineer"',
-  'site:jobs.ashbyhq.com "Remote US; Remote India" "Software Engineer"',
+const ATS_QUERY_FAMILIES = [
+  {
+    site: "site:jobs.ashbyhq.com",
+    locations: ['"Remote India"', '"India (Remote)"', '"Remote - India"', '"Remote US; Remote India"'],
+    roles: [
+      '"Software Engineer"',
+      '"Backend Engineer"',
+      '"Frontend Engineer"',
+      '"Full Stack Engineer"',
+      '"Product Engineer"',
+      '"Founding Engineer"',
+      '"AI Engineer"',
+      '"Applied AI Engineer"',
+      '"Platform Engineer"',
+      '"SDE 1"',
+      '"Associate Software Engineer"',
+    ],
+  },
+  {
+    site: "site:jobs.lever.co",
+    locations: ['"India" "Remote"', '"India (Remote)"', '"Remote India"', '"Bangalore" "Remote"'],
+    roles: [
+      '"Software Engineer"',
+      '"Backend Engineer"',
+      '"Frontend Engineer"',
+      '"Full Stack Engineer"',
+      '"Software Engineer I"',
+      '"Associate Software Engineer"',
+      '"AI Software Engineer"',
+      '"Platform Engineer"',
+      '"SDE I"',
+    ],
+  },
+  {
+    site: "site:job-boards.greenhouse.io",
+    locations: ['"India" "Remote"', '"India - Remote"', '"Remote India"', '"Bengaluru" "Remote"'],
+    roles: [
+      '"Software Engineer"',
+      '"Backend Engineer"',
+      '"Frontend Engineer"',
+      '"Full Stack Engineer"',
+      '"Software Engineer I"',
+      '"Associate Software Engineer"',
+      '"AI Engineer"',
+      '"Data Engineer"',
+      '"SDE I"',
+    ],
+  },
+  {
+    site: "site:boards.greenhouse.io",
+    locations: ['"India" "Remote"', '"Remote India"', '"India - Remote"'],
+    roles: [
+      '"Software Engineer"',
+      '"Backend Engineer"',
+      '"Frontend Engineer"',
+      '"Full Stack Engineer"',
+      '"Associate Software Engineer"',
+    ],
+  },
+  {
+    site: "site:jobs.workable.com/view",
+    locations: ['"Remote India"', '"remote-software-engineer-in-india"', '"India" "Remote"'],
+    roles: [
+      '"Software Engineer"',
+      '"Software Developer"',
+      '"Backend Engineer"',
+      '"Frontend Developer"',
+      '"Full Stack"',
+      '"AI Engineer"',
+      '"SDE"',
+    ],
+  },
+  {
+    site: "site:jobs.pyjamahr.com",
+    locations: ['"Remote" "India"', '"India - Remote"', '"Remote India"'],
+    roles: [
+      '"Software Engineer"',
+      '"Backend Engineer"',
+      '"Frontend Engineer"',
+      '"Full Stack Engineer"',
+      '"AI Engineer"',
+      '"0 - 2 years"',
+      '"1 - 3 years"',
+    ],
+  },
+  {
+    site: "site:jobs.smartrecruiters.com",
+    locations: ['"India" "Remote"', '"Remote India"', '"Bangalore" "Remote"'],
+    roles: [
+      '"Software Engineer"',
+      '"Associate Software Engineer"',
+      '"Backend Engineer"',
+      '"Frontend Engineer"',
+      '"Full Stack Engineer"',
+    ],
+  },
+  {
+    site: "site:myworkdayjobs.com",
+    locations: ['"India" "Remote"', '"India Remote"', '"Bangalore" "Remote"', '"Hyderabad" "Remote"'],
+    roles: [
+      '"Software Engineer"',
+      '"Associate Software Engineer"',
+      '"Software Engineer I"',
+      '"Backend Engineer"',
+      '"Full Stack Engineer"',
+    ],
+  },
+  {
+    site: "site:oraclecloud.com",
+    locations: ['"India" "Remote"', '"India Remote"', '"Bengaluru" "Remote"', '"Hyderabad" "Remote"'],
+    roles: [
+      '"Software Engineer"',
+      '"Associate Software Engineer"',
+      '"Software Engineer I"',
+      '"Backend Engineer"',
+      '"Full Stack Engineer"',
+    ],
+  },
+  {
+    site: "site:careers.kula.ai",
+    locations: ['"Remote India"', '"India" "Remote"'],
+    roles: ['"Software Engineer"', '"Backend Engineer"', '"AI Engineer"', '"Full Stack Engineer"'],
+    suffix: '-"ats-test"',
+  },
+  {
+    site: "site:ats.rippling.com",
+    locations: ['"Remote India"', '"India" "Remote"', '"Remote (India)"'],
+    roles: ['"Software Engineer"', '"Backend Engineer"', '"Full Stack Engineer"', '"Junior Software Engineer"'],
+  },
+  {
+    site: "site:keka.com",
+    locations: ['"India" "Remote"', '"Bangalore" "Remote"', '"Hyderabad" "Remote"'],
+    roles: ['"Software Engineer"', '"Associate Software Engineer"', '"Backend Engineer"', '"Frontend Engineer"'],
+  },
+];
+
+const OPEN_WEB_EXACT_QUERIES = [
   'site:jobs.ashbyhq.com "Remote India" "RAG"',
   'site:jobs.ashbyhq.com "Remote India" "LLM"',
   'site:jobs.ashbyhq.com "Remote India" "agent"',
   'site:jobs.ashbyhq.com "Remote India" "MCP"',
   'site:jobs.ashbyhq.com "Remote India" "Python React"',
   'site:jobs.ashbyhq.com "Remote India" "TypeScript AI"',
-  'site:jobs.lever.co "India" "Remote" "Software Engineer"',
-  'site:jobs.lever.co "India" "Remote" "Full Stack Engineer"',
-  'site:jobs.lever.co "India" "Remote" "Backend Engineer"',
-  'site:jobs.lever.co "India" "Remote" "AI Engineer"',
-  'site:jobs.lever.co "India (Remote)" engineer',
-  'site:job-boards.greenhouse.io "India" "Remote" "Software Engineer"',
-  'site:job-boards.greenhouse.io "India" "Remote" "Full Stack Engineer"',
-  'site:job-boards.greenhouse.io "India" "Remote" "Backend Engineer"',
-  'site:job-boards.greenhouse.io "India" "Remote" "AI Engineer"',
-  'site:boards.greenhouse.io "India" "Remote" "Software Engineer"',
-  'site:jobs.workable.com/view "remote-software-engineer-in-india"',
-  'site:jobs.workable.com/view "Remote India" "Software Engineer"',
-  'site:jobs.workable.com/view "Remote India" "Full Stack"',
-  'site:jobs.workable.com/view "Remote India" "AI"',
-  'site:jobs.pyjamahr.com "Remote" "India" "Software Engineer"',
-  'site:jobs.pyjamahr.com "Remote" "India" "Backend Engineer"',
-  'site:jobs.pyjamahr.com "Remote" "India" "Frontend Engineer"',
-  'site:jobs.pyjamahr.com "Remote" "India" "AI Engineer"',
-  'site:jobs.smartrecruiters.com "India" "Remote" "Software Engineer"',
-  'site:jobs.smartrecruiters.com "India" "Remote" "Associate Software Engineer"',
-  'site:myworkdayjobs.com "India" "Remote" "Software Engineer"',
-  'site:myworkdayjobs.com "India" "Remote" "Associate Software Engineer"',
-  'site:oraclecloud.com "India" "Remote" "Software Engineer"',
-  'site:careers.kula.ai "Remote India" "Software Engineer" -"ats-test"',
-  'site:ats.rippling.com "Remote India" "Software Engineer"',
+  'site:jobs.lever.co "Remote India" "Node"',
+  'site:job-boards.greenhouse.io "Remote India" "React"',
+  'site:jobs.pyjamahr.com "Remote India" "Python"',
+  'site:jobs.workable.com/view "Remote India" "Node"',
 ];
+
+function buildDefaultQueries() {
+  const familyQueries = ATS_QUERY_FAMILIES.map((family) => {
+    const queries = [];
+    for (const location of family.locations) {
+      for (const role of family.roles) {
+        queries.push([family.site, location, role, family.suffix || ""].filter(Boolean).join(" "));
+      }
+    }
+    return queries;
+  });
+  familyQueries.push(OPEN_WEB_EXACT_QUERIES);
+
+  const queries = [];
+  const maxFamilyLength = Math.max(...familyQueries.map((rows) => rows.length));
+  for (let index = 0; index < maxFamilyLength; index += 1) {
+    for (const rows of familyQueries) {
+      if (rows[index]) queries.push(rows[index]);
+    }
+  }
+
+  return [...new Set(queries)];
+}
+
+const DEFAULT_QUERIES = buildDefaultQueries();
 
 const OFFICIAL_ATS_HOSTS = [
   "jobs.lever.co",
@@ -890,6 +1020,7 @@ if (require.main === module) {
 
 module.exports = {
   DEFAULT_QUERIES,
+  buildDefaultQueries,
   buildDiscoveryReport,
   classifySearchResult,
   canRunDiscovery,

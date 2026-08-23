@@ -3,6 +3,7 @@ const test = require("node:test");
 
 const {
   DEFAULT_QUERIES,
+  buildDefaultQueries,
   buildDiscoveryReport,
   classifySearchResult,
   collectTavilyResults,
@@ -25,11 +26,16 @@ test("default Tavily queries stay official-source-first and avoid senior/platfor
   assert.equal(/senior|staff|principal/.test(text), false);
   assert.equal(/wellfound|cutshort|hirist|instahyre/.test(text), false);
   assert.equal(DEFAULT_QUERIES.every((query) => query.startsWith("site:")), true);
-  assert.equal(DEFAULT_QUERIES.length >= 30, true);
+  assert.equal(DEFAULT_QUERIES.length >= 200, true);
   assert.equal(DEFAULT_QUERIES.some((query) => query.includes("jobs.ashbyhq.com") && query.includes('"Founding Engineer"')), true);
   assert.equal(DEFAULT_QUERIES.some((query) => query.includes("jobs.ashbyhq.com") && query.includes('"AI Engineer"')), true);
   assert.equal(DEFAULT_QUERIES.some((query) => query.includes("jobs.lever.co") && query.includes('"Backend Engineer"')), true);
   assert.equal(DEFAULT_QUERIES.some((query) => query.includes("jobs.workable.com/view") && query.includes('"Remote India"')), true);
+  assert.equal(DEFAULT_QUERIES.some((query) => query.includes("jobs.pyjamahr.com") && query.includes('"0 - 2 years"')), true);
+  assert.equal(DEFAULT_QUERIES.some((query) => query.includes("myworkdayjobs.com") && query.includes('"Associate Software Engineer"')), true);
+  assert.equal(DEFAULT_QUERIES.some((query) => query.includes("oraclecloud.com") && query.includes('"Software Engineer I"')), true);
+  assert.equal(DEFAULT_QUERIES.some((query) => query.includes("keka.com") && query.includes('"Frontend Engineer"')), true);
+  assert.equal(buildDefaultQueries().length, DEFAULT_QUERIES.length);
 });
 
 test("open web radar can rotate default query batches without losing coverage", () => {
@@ -37,6 +43,21 @@ test("open web radar can rotate default query batches without losing coverage", 
 
   assert.deepEqual(rotateQueries(queries, 2), ["q3", "q4", "q5", "q1", "q2"]);
   assert.deepEqual(selectQueries(queries, 2, { rotate: true, offset: 3 }), ["q4", "q5"]);
+});
+
+test("default Tavily query order interleaves ATS families for small credit budgets", () => {
+  const batch = selectQueries(DEFAULT_QUERIES, 12, { rotate: false });
+  const hosts = new Set(
+    batch
+      .map((query) => query.match(/^site:([^\s]+)/)?.[1] || "")
+      .filter(Boolean),
+  );
+
+  assert.equal(hosts.size >= 8, true);
+  assert.equal(hosts.has("jobs.ashbyhq.com"), true);
+  assert.equal(hosts.has("jobs.lever.co"), true);
+  assert.equal(hosts.has("jobs.pyjamahr.com"), true);
+  assert.equal(hosts.has("jobs.workable.com/view"), true);
 });
 
 test("official ATS URLs are classified as promote candidates only with role and remote evidence", () => {

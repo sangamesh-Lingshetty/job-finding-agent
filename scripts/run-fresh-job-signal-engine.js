@@ -1,0 +1,381 @@
+require("dotenv").config();
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawn } = require("node:child_process");
+
+const { readJson, writeJson } = require("./lib/supplyMemory");
+
+const REPORTS_DIR = path.join(process.cwd(), "reports");
+const OUTPUT_JSON =
+  process.env.FRESH_SIGNAL_ENGINE_REPORT_JSON ||
+  path.join(REPORTS_DIR, "fresh-job-signal-engine-latest.json");
+const OUTPUT_MD =
+  process.env.FRESH_SIGNAL_ENGINE_REPORT_MD ||
+  path.join(REPORTS_DIR, "fresh-job-signal-engine-latest.md");
+
+function numberEnv(name, fallback) {
+  const parsed = Number(process.env[name]);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function truthyValue(value, fallback = false) {
+  if (value == null || value === "") return fallback;
+  return ["1", "true", "yes", "on"].includes(String(value).trim().toLowerCase());
+}
+
+function stage(name, args, options = {}) {
+  return {
+    name,
+    command: process.execPath,
+    args,
+    timeoutMs: Number(options.timeoutMs || numberEnv("FRESH_SIGNAL_STAGE_TIMEOUT_MS", 10 * 60 * 1000)),
+    required: options.required !== false,
+    skip: Boolean(options.skip),
+    skipReason: options.skipReason || "",
+    env: options.env || {},
+  };
+}
+
+function buildStages(env = process.env) {
+  const runTavily = env.FRESH_SIGNAL_RUN_TAVILY !== "0";
+  const runJobsPipe = truthyValue(env.FRESH_SIGNAL_RUN_JOBSPIPE, false);
+  const writeCache =
+    env.FRESH_SIGNAL_WRITE_CACHE ||
+    env.SUPPLY_DIFF_WRITE_CACHE ||
+    "1";
+
+  return [
+    stage("wide_open_web_radar", ["scripts/build-tavily-fresh-remote-discovery.js"], {
+      required: false,
+      skip: !runTavily,
+      skipReason: "FRESH_SIGNAL_RUN_TAVILY=0",
+      timeoutMs: numberEnv("FRESH_SIGNAL_TAVILY_TIMEOUT_MS", 8 * 60 * 1000),
+      env: {
+        WEB_DISCOVERY_DAILY_QUERY_LIMIT:
+          env.FRESH_SIGNAL_TAVILY_QUERY_LIMIT ||
+          env.WEB_DISCOVERY_DAILY_QUERY_LIMIT ||
+          "12",
+        WEB_DISCOVERY_MAX_RESULTS:
+          env.FRESH_SIGNAL_TAVILY_MAX_RESULTS ||
+          env.WEB_DISCOVERY_MAX_RESULTS ||
+          "5",
+      },
+    }),
+    stage("jobspipe_probe_optional", ["scripts/run-jobspipe-discovery.js", "--probe"], {
+      required: false,
+      skip: !runJobsPipe,
+      skipReason: "FRESH_SIGNAL_RUN_JOBSPIPE is not enabled",
+      timeoutMs: numberEnv("FRESH_SIGNAL_JOBSPIPE_TIMEOUT_MS", 5 * 60 * 1000),
+      env: {
+        JOBSPIPE_DAILY_CREDIT_LIMIT:
+          env.FRESH_SIGNAL_JOBSPIPE_DAILY_CREDIT_LIMIT ||
+          env.JOBSPIPE_DAILY_CREDIT_LIMIT ||
+          "10",
+        JOBSPIPE_PROBE_RESULT_LIMIT:
+          env.FRESH_SIGNAL_JOBSPIPE_RESULT_LIMIT ||
+          env.JOBSPIPE_PROBE_RESULT_LIMIT ||
+          "10",
+      },
+    }),
+    stage("supply_memory_ingest", ["scripts/build-supply-memory-ingest.js"], {
+      timeoutMs: numberEnv("FRESH_SIGNAL_MEMORY_TIMEOUT_MS", 90 * 1000),
+    }),
+    stage("supply_memory_diff_crawl", ["scripts/run-supply-diff-crawler.js"], {
+      required: false,
+      timeoutMs: numberEnv("FRESH_SIGNAL_DIFF_TIMEOUT_MS", 15 * 60 * 1000),
+      env: {
+        SUPPLY_DIFF_WRITE_CACHE: writeCache,
+        SUPPLY_DIFF_CACHE_REPORT_ONLY:
+          env.FRESH_SIGNAL_CACHE_REPORT_ONLY ||
+          env.SUPPLY_DIFF_CACHE_REPORT_ONLY ||
+          "0",
+        SUPPLY_DIFF_SURFACE_LIMIT:
+          env.FRESH_SIGNAL_DIFF_SURFACE_LIMIT ||
+          env.SUPPLY_DIFF_SURFACE_LIMIT ||
+          "30",
+        SUPPLY_DIFF_CONCURRENCY:
+          env.FRESH_SIGNAL_DIFF_CONCURRENCY ||
+          env.SUPPLY_DIFF_CONCURRENCY ||
+          "3",
+      },
+    }),
+  ];
+}
+
+function truncate(value = "", maxLength = 3500) {
+  const text = String(value || "");
+  if (text.length <= maxLength) return text;
+  return `${text.slice(0, maxLength)}\n... truncated ${text.length - maxLength} chars`;
+}
+
+function runStage(stageConfig) {
+  if (stageConfig.skip) {
+    return Promise.resolve({
+      name: stageConfig.name,
+      required: stageConfig.required,
+      skipped: true,
+      skipReason: stageConfig.skipReason,
+      command: [stageConfig.command, ...stageConfig.args].join(" "),
+      startedAt: new Date().toISOString(),
+      finishedAt: new Date().toISOString(),
+      durationMs: 0,
+      exitCode: 0,
+      signal: null,
+      timedOut: false,
+      ok: true,
+      stdout: "",
+      stderr: "",
+    });
+  }
+
+  return new Promise((resolve) => {
+    const startedAt = new Date();
+    const child = spawn(stageConfig.command, stageConfig.args, {
+      cwd: process.cwd(),
+      env: {
+        ...process.env,
+        ...stageConfig.env,
+      },
+      windowsHide: true,
+    });
+
+    let stdout = "";
+    let stderr = "";
+    let timedOut = false;
+
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      child.kill("SIGTERM");
+      setTimeout(() => {
+        if (!child.killed) child.kill("SIGKILL");
+      }, 5000);
+    }, stageConfig.timeoutMs);
+
+    child.stdout.on("data", (chunk) => {
+      const text = chunk.toString();
+      stdout += text;
+      process.stdout.write(text);
+    });
+
+    child.stderr.on("data", (chunk) => {
+      const text = chunk.toString();
+      stderr += text;
+      process.stderr.write(text);
+    });
+
+    child.on("close", (code, signal) => {
+      clearTimeout(timeout);
+      const finishedAt = new Date();
+      resolve({
+        name: stageConfig.name,
+        required: stageConfig.required,
+        skipped: false,
+        command: [stageConfig.command, ...stageConfig.args].join(" "),
+        startedAt: startedAt.toISOString(),
+        finishedAt: finishedAt.toISOString(),
+        durationMs: finishedAt.getTime() - startedAt.getTime(),
+        exitCode: code,
+        signal,
+        timedOut,
+        ok: code === 0 && !timedOut,
+        stdout: truncate(stdout),
+        stderr: truncate(stderr),
+      });
+    });
+  });
+}
+
+function buildSummary(stages = []) {
+  const webStage = stages.find((stage) => stage.name === "wide_open_web_radar");
+  const memoryStage = stages.find((stage) => stage.name === "supply_memory_ingest");
+  const diffStage = stages.find((stage) => stage.name === "supply_memory_diff_crawl");
+  const jobspipeStage = stages.find((stage) => stage.name === "jobspipe_probe_optional");
+  const webRan = Boolean(webStage && !webStage.skipped && webStage.ok);
+  const memoryRan = Boolean(memoryStage && !memoryStage.skipped && memoryStage.ok);
+  const diffRan = Boolean(diffStage && !diffStage.skipped && diffStage.ok);
+  const jobspipeRan = Boolean(jobspipeStage && !jobspipeStage.skipped && jobspipeStage.ok);
+  const web = webRan
+    ? readJson(path.join(REPORTS_DIR, "web-discovery-fresh-remote-latest.json"), {})
+    : {};
+  const jobspipeProbe = jobspipeRan
+    ? readJson(path.join(REPORTS_DIR, "jobspipe-probe-latest.json"), {})
+    : {};
+  const memory = memoryRan
+    ? readJson(path.join(REPORTS_DIR, "supply-memory-latest.json"), {})
+    : {};
+  const diff = diffRan
+    ? readJson(path.join(REPORTS_DIR, "fresh-diff-latest.json"), {})
+    : {};
+
+  return {
+    webRadar: {
+      generatedAt: web.generatedAt || "",
+      skipped: !webRan || Boolean(web.skipped),
+      queriesRun: Number(web.summary?.queriesRun || 0),
+      rawResults: Number(web.summary?.rawResults || 0),
+      officialAtsLeads: Number(web.summary?.officialAtsLeads || 0),
+      companyCareerLeads: Number(web.summary?.companyCareerLeads || 0),
+      promoteCandidates: Number(web.summary?.promoteCandidates || 0),
+      errors: Number(web.summary?.errors || 0),
+    },
+    jobsPipeProbe: {
+      generatedAt: jobspipeProbe.generatedAt || "",
+      skipped: !jobspipeRan || Boolean(jobspipeProbe.skipped),
+      creditsUsed: Number(jobspipeProbe.usage?.creditsUsed || 0),
+      rawJobs: Number(jobspipeProbe.summary?.rawJobs || 0),
+      officialSourceCandidates: Number(jobspipeProbe.summary?.officialSourceCandidates || 0),
+      trustedSupplyLeads: Number(jobspipeProbe.summary?.trustedSupplyLeads || 0),
+    },
+    memory: {
+      companies: Number(memory.after?.companies || 0),
+      surfaces: Number(memory.after?.surfaces || 0),
+      verifiedSurfaces: Number(memory.after?.verifiedSurfaces || 0),
+      candidateSurfaces: Number(memory.after?.candidateSurfaces || 0),
+      rawJobSignals: Number(memory.after?.rawJobSignals || 0),
+      addedSignals: Number(memory.delta?.rawJobSignals?.added || 0),
+    },
+    diff: {
+      surfacesChecked: Number(diff.summary?.surfacesChecked || 0),
+      jobsFetched: Number(diff.summary?.jobsFetched || 0),
+      newFingerprints: Number(diff.summary?.newFingerprints || 0),
+      indiaValidJobs: Number(diff.summary?.indiaValidJobs || 0),
+      profileFitJobs: Number(diff.summary?.profileFitJobs || 0),
+      strongMatches: Number(diff.summary?.strongMatches || 0),
+      remoteStrongMatches: Number(diff.summary?.remoteStrongMatches || 0),
+      cacheWriteEligibleJobs: Number(diff.summary?.cacheWriteEligibleJobs || 0),
+      cacheSavedJobs: Number(diff.summary?.cacheSavedJobs || 0),
+      cacheWriteSkipped: Boolean(diff.cacheWrite?.skipped),
+      cacheWriteSkippedReason: diff.cacheWrite?.skippedReason || "",
+    },
+  };
+}
+
+function buildMarkdown(report = {}) {
+  const s = report.summary || {};
+  const lines = [
+    "# Fresh Job Signal Engine",
+    "",
+    `Generated: ${report.generatedAt}`,
+    `Status: ${report.status}`,
+    "",
+    "## Rule",
+    "",
+    "Agent supply engine, not a job board. Discovery APIs/search are fuel only; official source verification, diff freshness, and existing NextOffer gates decide what can later become user-visible.",
+    "",
+    "## Stages",
+    "",
+    "| Stage | Status | Duration |",
+    "| --- | --- | ---: |",
+  ];
+
+  for (const item of report.stages || []) {
+    lines.push(
+      `| ${item.name} | ${item.skipped ? `skipped: ${item.skipReason}` : item.ok ? "ok" : item.timedOut ? "timeout" : "failed"} | ${Math.round(
+        item.durationMs / 1000,
+      )}s |`,
+    );
+  }
+
+  lines.push(
+    "",
+    "## Web Radar",
+    "",
+    `- Queries run: ${s.webRadar?.queriesRun || 0}`,
+    `- Raw results: ${s.webRadar?.rawResults || 0}`,
+    `- Official ATS leads: ${s.webRadar?.officialAtsLeads || 0}`,
+    `- Company career leads: ${s.webRadar?.companyCareerLeads || 0}`,
+    `- Promote candidates: ${s.webRadar?.promoteCandidates || 0}`,
+    "",
+    "## Supply Memory",
+    "",
+    `- Companies remembered: ${s.memory?.companies || 0}`,
+    `- Hiring surfaces remembered: ${s.memory?.surfaces || 0}`,
+    `- Verified surfaces: ${s.memory?.verifiedSurfaces || 0}`,
+    `- Candidate surfaces: ${s.memory?.candidateSurfaces || 0}`,
+    `- Raw job signals remembered: ${s.memory?.rawJobSignals || 0}`,
+    `- New signals this ingest: ${s.memory?.addedSignals || 0}`,
+    "",
+    "## Diff Freshness",
+    "",
+    `- Surfaces checked: ${s.diff?.surfacesChecked || 0}`,
+    `- Jobs fetched: ${s.diff?.jobsFetched || 0}`,
+    `- New fingerprints: ${s.diff?.newFingerprints || 0}`,
+    `- India-valid jobs: ${s.diff?.indiaValidJobs || 0}`,
+    `- 0-4 profile-fit jobs: ${s.diff?.profileFitJobs || 0}`,
+    `- Strong matches: ${s.diff?.strongMatches || 0}`,
+    `- Remote strong matches: ${s.diff?.remoteStrongMatches || 0}`,
+    `- Cache-write eligible jobs: ${s.diff?.cacheWriteEligibleJobs || 0}`,
+    `- Cache jobs saved: ${s.diff?.cacheSavedJobs || 0}`,
+    `- Cache write skipped: ${s.diff?.cacheWriteSkipped ? "yes" : "no"}`,
+    `- Cache skip reason: ${s.diff?.cacheWriteSkippedReason || "none"}`,
+    "",
+    "## Next Move",
+    "",
+    "- If strong matches are low, widen Tavily query budget before adding random company lists.",
+    "- If raw signals are high but strong matches are low, work official-source resolution and reject memory instead of re-searching the same leads.",
+    "- If remote strong matches appear, promote only the producing surfaces after reviewing `reports/fresh-diff-latest.md`.",
+  );
+
+  return `${lines.join("\n")}\n`;
+}
+
+async function main() {
+  const startedAt = new Date();
+  const stages = buildStages(process.env);
+  const results = [];
+
+  console.log("Fresh job signal engine started.");
+
+  for (const stageConfig of stages) {
+    console.log(`\n=== ${stageConfig.name} ===`);
+    const result = await runStage(stageConfig);
+    results.push(result);
+    if (!result.ok && result.required) {
+      console.error(`Required stage failed: ${stageConfig.name}`);
+      break;
+    }
+  }
+
+  const finishedAt = new Date();
+  const requiredFailed = results.some((item) => item.required && !item.ok);
+  const report = {
+    generatedAt: finishedAt.toISOString(),
+    startedAt: startedAt.toISOString(),
+    finishedAt: finishedAt.toISOString(),
+    durationMs: finishedAt.getTime() - startedAt.getTime(),
+    status: requiredFailed ? "failed" : "ok",
+    stages: results,
+    summary: buildSummary(results),
+  };
+
+  writeJson(OUTPUT_JSON, report);
+  fs.writeFileSync(OUTPUT_MD, buildMarkdown(report));
+
+  console.log(`Fresh job signal engine ${report.status}.`);
+  console.log(`Report: ${path.relative(process.cwd(), OUTPUT_MD)}`);
+  if (requiredFailed) process.exitCode = 1;
+}
+
+if (require.main === module) {
+  main().catch((error) => {
+    const report = {
+      generatedAt: new Date().toISOString(),
+      status: "failed",
+      error: error.message,
+      stages: [],
+      summary: buildSummary([]),
+    };
+    writeJson(OUTPUT_JSON, report);
+    fs.writeFileSync(OUTPUT_MD, buildMarkdown(report));
+    console.error(`Fresh job signal engine failed: ${error.message}`);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = {
+  buildMarkdown,
+  buildStages,
+  buildSummary,
+  runStage,
+};

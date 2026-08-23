@@ -42,6 +42,32 @@ function buildStages() {
   );
 
   return [
+    stage("fresh_signal_engine", ["scripts/run-fresh-job-signal-engine.js"], {
+      timeoutMs: numberEnv("DAILY_SUPPLY_FRESH_SIGNAL_TIMEOUT_MS", 25 * 60 * 1000),
+      required: false,
+      env: {
+        FRESH_SIGNAL_TAVILY_QUERY_LIMIT:
+          process.env.FRESH_SIGNAL_TAVILY_QUERY_LIMIT ||
+          process.env.DAILY_SUPPLY_TAVILY_QUERY_LIMIT ||
+          "12",
+        FRESH_SIGNAL_DIFF_SURFACE_LIMIT:
+          process.env.FRESH_SIGNAL_DIFF_SURFACE_LIMIT ||
+          process.env.DAILY_SUPPLY_DIFF_SURFACE_LIMIT ||
+          "60",
+        FRESH_SIGNAL_DIFF_CONCURRENCY:
+          process.env.FRESH_SIGNAL_DIFF_CONCURRENCY ||
+          process.env.DAILY_SUPPLY_DIFF_CONCURRENCY ||
+          "3",
+        FRESH_SIGNAL_WRITE_CACHE:
+          process.env.FRESH_SIGNAL_WRITE_CACHE ||
+          process.env.DAILY_SUPPLY_FRESH_SIGNAL_WRITE_CACHE ||
+          "1",
+        FRESH_SIGNAL_RUN_JOBSPIPE:
+          process.env.FRESH_SIGNAL_RUN_JOBSPIPE ||
+          process.env.DAILY_SUPPLY_RUN_JOBSPIPE ||
+          "0",
+      },
+    }),
     stage("warm_verified_growth", ["scripts/warm-strict-india-cache.js", "verified-growth"], {
       env: {
         REMOTIVE_VERIFIED_QUERY_LIMIT: process.env.REMOTIVE_VERIFIED_QUERY_LIMIT || "5",
@@ -177,7 +203,55 @@ function writeReport(report) {
   fs.writeFileSync(OUTPUT_MD, buildMarkdown(report));
 }
 
+function readJson(filePath, fallback = {}) {
+  if (!fs.existsSync(filePath)) return fallback;
+  try {
+    return JSON.parse(fs.readFileSync(filePath, "utf8"));
+  } catch (error) {
+    return { error: error.message };
+  }
+}
+
+function buildSummary() {
+  const fresh = readJson(path.join(REPORTS_DIR, "fresh-job-signal-engine-latest.json"));
+  const diff = readJson(path.join(REPORTS_DIR, "fresh-diff-latest.json"));
+  const quality = readJson(path.join(REPORTS_DIR, "daily-quality-gate-latest.json"));
+  const delivery = quality.finalPreview?.dailyDelivery || {};
+
+  return {
+    freshSignal: {
+      status: fresh.status || "missing",
+      webQueriesRun: Number(fresh.summary?.webRadar?.queriesRun || 0),
+      webOfficialAtsLeads: Number(fresh.summary?.webRadar?.officialAtsLeads || 0),
+      webPromoteCandidates: Number(fresh.summary?.webRadar?.promoteCandidates || 0),
+      memoryCompanies: Number(fresh.summary?.memory?.companies || 0),
+      memorySurfaces: Number(fresh.summary?.memory?.surfaces || 0),
+      diffSurfacesChecked: Number(fresh.summary?.diff?.surfacesChecked || 0),
+      diffNewFingerprints: Number(fresh.summary?.diff?.newFingerprints || 0),
+      diffStrongMatches: Number(fresh.summary?.diff?.strongMatches || 0),
+      diffCacheSavedJobs: Number(fresh.summary?.diff?.cacheSavedJobs || 0),
+      diffCacheSkipped: Boolean(fresh.summary?.diff?.cacheWriteSkipped),
+      diffCacheSkipReason: fresh.summary?.diff?.cacheWriteSkippedReason || "",
+    },
+    dailyQuality: {
+      generatedAt: quality.generatedAt || "",
+      companiesScanned: Number(quality.registry?.companiesScanned || 0),
+      directJobsScanned: Number(quality.gates?.scanned || 0),
+      profilePassed: Number(quality.gates?.zeroToFourPassed || 0),
+      finalVisible: Number(quality.finalPreview?.count || 0),
+      previewNewArrivals: Number(quality.finalPreview?.newArrivalCount || 0),
+      dailySendable: Number(delivery.count || 0),
+      dailyNewArrivals: Number(delivery.newArrivalCount || 0),
+      dailyStillFresh: Number(delivery.stillFreshCount || 0),
+    },
+    diffCacheWrite: diff.cacheWrite || {},
+  };
+}
+
 function buildMarkdown(report) {
+  const summary = report.summary || {};
+  const fresh = summary.freshSignal || {};
+  const quality = summary.dailyQuality || {};
   const lines = [
     "# Daily Supply Pipeline",
     "",
@@ -186,13 +260,14 @@ function buildMarkdown(report) {
     "",
     "## Flow",
     "",
-    "1. Warm verified startup/remote sources.",
-    "2. Warm India web sources already supported by the repo.",
-    "3. Warm direct ProductCompanyRadar/StartupRadar sources.",
-    "4. Build lane health for 0-4 and 4+ software-family roles.",
-    "5. Build daily quality report with the 5-direct-ATS target.",
-    "6. Build visible-winner backtrace leads.",
-    "7. Convert only the top 5 verified-platform winners into official ATS resolver targets.",
+    "1. Run Fresh Signal Engine: wide web radar, supply memory ingest, official-source diff crawl, and cache upsert.",
+    "2. Warm verified startup/remote sources.",
+    "3. Warm India web sources already supported by the repo.",
+    "4. Warm direct ProductCompanyRadar/StartupRadar sources.",
+    "5. Build lane health for 0-4 and 4+ software-family roles.",
+    "6. Build daily quality report with the 5-direct-ATS target.",
+    "7. Build visible-winner backtrace leads.",
+    "8. Convert only the top 5 verified-platform winners into official ATS resolver targets.",
     "",
     "## Stages",
     "",
@@ -210,8 +285,31 @@ function buildMarkdown(report) {
 
   lines.push(
     "",
+    "## Closed Loop Health",
+    "",
+    `- Fresh signal status: ${fresh.status || "missing"}`,
+    `- Web queries run: ${fresh.webQueriesRun || 0}`,
+    `- Web official ATS leads: ${fresh.webOfficialAtsLeads || 0}`,
+    `- Web promote candidates: ${fresh.webPromoteCandidates || 0}`,
+    `- Memory companies/surfaces: ${fresh.memoryCompanies || 0}/${fresh.memorySurfaces || 0}`,
+    `- Diff surfaces checked: ${fresh.diffSurfacesChecked || 0}`,
+    `- Diff new fingerprints: ${fresh.diffNewFingerprints || 0}`,
+    `- Diff strong matches: ${fresh.diffStrongMatches || 0}`,
+    `- Diff cache jobs saved: ${fresh.diffCacheSavedJobs || 0}`,
+    `- Diff cache skipped: ${fresh.diffCacheSkipped ? "yes" : "no"}`,
+    `- Diff cache skip reason: ${fresh.diffCacheSkipReason || "none"}`,
+    `- Daily quality generated: ${quality.generatedAt || "missing"}`,
+    `- Quality companies/direct jobs scanned: ${quality.companiesScanned || 0}/${quality.directJobsScanned || 0}`,
+    `- Quality profile-passed jobs: ${quality.profilePassed || 0}`,
+    `- Preview visible/new arrivals: ${quality.finalVisible || 0}/${quality.previewNewArrivals || 0}`,
+    `- Telegram daily sendable/new arrivals/still fresh: ${quality.dailySendable || 0}/${quality.dailyNewArrivals || 0}/${quality.dailyStillFresh || 0}`,
+    "",
     "## Reports",
     "",
+    "- `reports/fresh-job-signal-engine-latest.md`",
+    "- `reports/fresh-diff-latest.md`",
+    "- `reports/supply-memory-latest.md`",
+    "- `reports/web-discovery-fresh-remote-latest.md`",
     "- `reports/role-release-readiness-latest.md`",
     "- `reports/daily-quality-gate-latest.md`",
     "- `reports/source-health-latest.md`",
@@ -224,6 +322,7 @@ function buildMarkdown(report) {
     "## Notes",
     "",
     "- This command does not clear cache.",
+    "- Fresh Signal Engine writes only cache-eligible official-source jobs into `job_cache`; raw web/API leads remain discovery-only.",
     "- Normal production warm upserts fresh jobs and lets cache freshness gates hide stale rows.",
     "- The core launch KPI is 5 fresh strong direct-company ATS jobs/day.",
     "- Verified startup sources can help preview, but they must not hide a direct ATS supply gap.",
@@ -261,6 +360,7 @@ async function main() {
     durationMs: finishedAt.getTime() - startedAt.getTime(),
     status: requiredFailed ? "failed" : "ok",
     stages: results,
+    summary: buildSummary(),
   };
 
   writeReport(report);

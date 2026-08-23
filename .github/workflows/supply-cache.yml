@@ -28,6 +28,16 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
+      - name: Restore Supply Memory
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/supply-memory/state.json
+            reports/web-discovery-usage-ledger.json
+          key: nextoffer-supply-memory-${{ github.run_id }}
+          restore-keys: |
+            nextoffer-supply-memory-
+
       - name: Run Daily Supply Pipeline
         run: npm run supply:daily
         env:
@@ -54,8 +64,10 @@ jobs:
             reports/web-discovery-usage-ledger.json
             reports/role-release-readiness-latest.*
             reports/daily-quality-gate-latest.*
+            reports/delivery-gate-audit-latest.*
             reports/source-health-latest.*
             reports/visible-winner-backtrace-leads-latest.*
             reports/warm-strict-india-cache-radar-latest.json
+            data/supply-memory/state.json
           if-no-files-found: ignore
           retention-days: 30

@@ -53,11 +53,27 @@ function buildStages() {
         FRESH_SIGNAL_DIFF_SURFACE_LIMIT:
           process.env.FRESH_SIGNAL_DIFF_SURFACE_LIMIT ||
           process.env.DAILY_SUPPLY_DIFF_SURFACE_LIMIT ||
-          "60",
+          "120",
         FRESH_SIGNAL_DIFF_CONCURRENCY:
           process.env.FRESH_SIGNAL_DIFF_CONCURRENCY ||
           process.env.DAILY_SUPPLY_DIFF_CONCURRENCY ||
-          "3",
+          "4",
+        FRESH_SIGNAL_DIFF_TIERED:
+          process.env.FRESH_SIGNAL_DIFF_TIERED ||
+          process.env.DAILY_SUPPLY_DIFF_TIERED ||
+          "1",
+        FRESH_SIGNAL_DIFF_TIER_A_INTERVAL_HOURS:
+          process.env.FRESH_SIGNAL_DIFF_TIER_A_INTERVAL_HOURS ||
+          process.env.DAILY_SUPPLY_DIFF_TIER_A_INTERVAL_HOURS ||
+          "4",
+        FRESH_SIGNAL_DIFF_TIER_B_INTERVAL_HOURS:
+          process.env.FRESH_SIGNAL_DIFF_TIER_B_INTERVAL_HOURS ||
+          process.env.DAILY_SUPPLY_DIFF_TIER_B_INTERVAL_HOURS ||
+          "24",
+        FRESH_SIGNAL_DIFF_TIER_C_INTERVAL_HOURS:
+          process.env.FRESH_SIGNAL_DIFF_TIER_C_INTERVAL_HOURS ||
+          process.env.DAILY_SUPPLY_DIFF_TIER_C_INTERVAL_HOURS ||
+          "72",
         FRESH_SIGNAL_WRITE_CACHE:
           process.env.FRESH_SIGNAL_WRITE_CACHE ||
           process.env.DAILY_SUPPLY_FRESH_SIGNAL_WRITE_CACHE ||
@@ -112,6 +128,16 @@ function buildStages() {
     stage("source_health", ["scripts/build-source-health-report.js"], {
       timeoutMs: numberEnv("DAILY_SUPPLY_SOURCE_HEALTH_TIMEOUT_MS", 6 * 60 * 1000),
       required: false,
+    }),
+    stage("delivery_gate_audit", ["scripts/audit-delivery-gate.js"], {
+      timeoutMs: numberEnv("DAILY_SUPPLY_DELIVERY_GATE_TIMEOUT_MS", 5 * 60 * 1000),
+      required: false,
+      env: {
+        DELIVERY_GATE_CACHE_WINDOW_DAYS:
+          process.env.DELIVERY_GATE_CACHE_WINDOW_DAYS ||
+          process.env.TELEGRAM_CACHE_WINDOW_DAYS ||
+          "7",
+      },
     }),
     stage("role_family_supply_health", ["scripts/build-role-family-supply-health.js"], {
       timeoutMs: numberEnv("DAILY_SUPPLY_ROLE_FAMILY_TIMEOUT_MS", 60 * 1000),
@@ -216,6 +242,7 @@ function buildSummary() {
   const fresh = readJson(path.join(REPORTS_DIR, "fresh-job-signal-engine-latest.json"));
   const diff = readJson(path.join(REPORTS_DIR, "fresh-diff-latest.json"));
   const quality = readJson(path.join(REPORTS_DIR, "daily-quality-gate-latest.json"));
+  const deliveryGate = readJson(path.join(REPORTS_DIR, "delivery-gate-audit-latest.json"));
   const delivery = quality.finalPreview?.dailyDelivery || {};
 
   return {
@@ -226,10 +253,21 @@ function buildSummary() {
       webPromoteCandidates: Number(fresh.summary?.webRadar?.promoteCandidates || 0),
       memoryCompanies: Number(fresh.summary?.memory?.companies || 0),
       memorySurfaces: Number(fresh.summary?.memory?.surfaces || 0),
+      memoryCheckedSurfaces: Number(fresh.summary?.memory?.checkedSurfaces || 0),
+      memoryNeverCheckedSurfaces: Number(fresh.summary?.memory?.neverCheckedSurfaces || 0),
+      memoryTierA: Number(fresh.summary?.memory?.tierA || 0),
+      memoryTierB: Number(fresh.summary?.memory?.tierB || 0),
+      memoryTierC: Number(fresh.summary?.memory?.tierC || 0),
+      memoryProducingSurfaces: Number(fresh.summary?.memory?.producingSurfaces || 0),
       diffSurfacesChecked: Number(fresh.summary?.diff?.surfacesChecked || 0),
       diffNewFingerprints: Number(fresh.summary?.diff?.newFingerprints || 0),
       diffStrongMatches: Number(fresh.summary?.diff?.strongMatches || 0),
       diffCacheSavedJobs: Number(fresh.summary?.diff?.cacheSavedJobs || 0),
+      diffSelectedNeverChecked: Number(fresh.summary?.diff?.selectedNeverChecked || 0),
+      diffSelectedKnownProducers: Number(fresh.summary?.diff?.selectedKnownProducers || 0),
+      diffSelectedTierA: Number(fresh.summary?.diff?.selectedTierA || 0),
+      diffSelectedTierB: Number(fresh.summary?.diff?.selectedTierB || 0),
+      diffSelectedTierC: Number(fresh.summary?.diff?.selectedTierC || 0),
       diffCacheSkipped: Boolean(fresh.summary?.diff?.cacheWriteSkipped),
       diffCacheSkipReason: fresh.summary?.diff?.cacheWriteSkippedReason || "",
     },
@@ -244,6 +282,24 @@ function buildSummary() {
       dailyNewArrivals: Number(delivery.newArrivalCount || 0),
       dailyStillFresh: Number(delivery.stillFreshCount || 0),
     },
+    deliveryGate: {
+      generatedAt: deliveryGate.generatedAt || "",
+      activeTelegramUsers: Number(deliveryGate.delivery?.activeTelegramUsers || 0),
+      indiaTelegramUsers: Number(deliveryGate.delivery?.indiaTelegramUsers || 0),
+      usersWithCandidatesBeforeSent: Number(
+        deliveryGate.delivery?.usersWithCandidatesBeforeSent || 0,
+      ),
+      usersWithSendableNow: Number(deliveryGate.delivery?.usersWithSendableNow || 0),
+      totalCandidatesBeforeSent: Number(deliveryGate.delivery?.totalCandidatesBeforeSent || 0),
+      totalSendableNow: Number(deliveryGate.delivery?.totalSendableNow || 0),
+      usersBlockedOnlyBySentHistory: Number(
+        deliveryGate.delivery?.usersBlockedOnlyBySentHistory || 0,
+      ),
+      totalAlreadySentRejected: Number(deliveryGate.delivery?.totalAlreadySentRejected || 0),
+      deliveryCandidateRows: Number(deliveryGate.cache?.deliveryCandidateRows || 0),
+      cacheActivePreview: Number(deliveryGate.cache?.activePreview || 0),
+      cacheActiveFreshDelivery: Number(deliveryGate.cache?.activeFreshDelivery || 0),
+    },
     diffCacheWrite: diff.cacheWrite || {},
   };
 }
@@ -252,6 +308,7 @@ function buildMarkdown(report) {
   const summary = report.summary || {};
   const fresh = summary.freshSignal || {};
   const quality = summary.dailyQuality || {};
+  const deliveryGate = summary.deliveryGate || {};
   const lines = [
     "# Daily Supply Pipeline",
     "",
@@ -292,7 +349,13 @@ function buildMarkdown(report) {
     `- Web official ATS leads: ${fresh.webOfficialAtsLeads || 0}`,
     `- Web promote candidates: ${fresh.webPromoteCandidates || 0}`,
     `- Memory companies/surfaces: ${fresh.memoryCompanies || 0}/${fresh.memorySurfaces || 0}`,
+    `- Memory checked/never-checked surfaces: ${fresh.memoryCheckedSurfaces || 0}/${fresh.memoryNeverCheckedSurfaces || 0}`,
+    `- Memory tiers A/B/C: ${fresh.memoryTierA || 0}/${fresh.memoryTierB || 0}/${fresh.memoryTierC || 0}`,
+    `- Memory producing surfaces: ${fresh.memoryProducingSurfaces || 0}`,
     `- Diff surfaces checked: ${fresh.diffSurfacesChecked || 0}`,
+    `- Diff selected tiers A/B/C: ${fresh.diffSelectedTierA || 0}/${fresh.diffSelectedTierB || 0}/${fresh.diffSelectedTierC || 0}`,
+    `- Diff selected never checked: ${fresh.diffSelectedNeverChecked || 0}`,
+    `- Diff selected known producers: ${fresh.diffSelectedKnownProducers || 0}`,
     `- Diff new fingerprints: ${fresh.diffNewFingerprints || 0}`,
     `- Diff strong matches: ${fresh.diffStrongMatches || 0}`,
     `- Diff cache jobs saved: ${fresh.diffCacheSavedJobs || 0}`,
@@ -303,6 +366,10 @@ function buildMarkdown(report) {
     `- Quality profile-passed jobs: ${quality.profilePassed || 0}`,
     `- Preview visible/new arrivals: ${quality.finalVisible || 0}/${quality.previewNewArrivals || 0}`,
     `- Telegram daily sendable/new arrivals/still fresh: ${quality.dailySendable || 0}/${quality.dailyNewArrivals || 0}/${quality.dailyStillFresh || 0}`,
+    `- Delivery gate users sendable now: ${deliveryGate.usersWithSendableNow || 0}/${deliveryGate.indiaTelegramUsers || 0}`,
+    `- Delivery gate sendable/candidates before sent: ${deliveryGate.totalSendableNow || 0}/${deliveryGate.totalCandidatesBeforeSent || 0}`,
+    `- Delivery gate blocked by sent history: ${deliveryGate.usersBlockedOnlyBySentHistory || 0} users, ${deliveryGate.totalAlreadySentRejected || 0} rejects`,
+    `- Delivery gate active preview/fresh rows: ${deliveryGate.cacheActivePreview || 0}/${deliveryGate.cacheActiveFreshDelivery || 0}`,
     "",
     "## Reports",
     "",
@@ -312,6 +379,7 @@ function buildMarkdown(report) {
     "- `reports/web-discovery-fresh-remote-latest.md`",
     "- `reports/role-release-readiness-latest.md`",
     "- `reports/daily-quality-gate-latest.md`",
+    "- `reports/delivery-gate-audit-latest.md`",
     "- `reports/source-health-latest.md`",
     "- `reports/role-family-supply-health-latest.md`",
     "- `reports/visible-winner-backtrace-leads-latest.md`",

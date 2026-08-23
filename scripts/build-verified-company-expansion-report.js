@@ -10,6 +10,15 @@ const {
   loadRepoAtsCandidates,
   slugify,
 } = require("./lib/companySeeds");
+const {
+  DEFAULT_MEMORY_PATH,
+  computeSurfaceProducerScore,
+  getSurfaceTier,
+  loadMemory,
+  surfaceIdFor,
+  surfaceToCompany,
+  summarizeMemory,
+} = require("./lib/supplyMemory");
 
 const REPORTS_DIR = path.join(process.cwd(), "reports");
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -95,6 +104,10 @@ const REQUIRED_PROMOTION_GATES = [
   "not already duplicated by an approved live source",
 ];
 
+const MEMORY_PROMOTION_BLOCKED_COMPANY_KEYS = new Set([
+  "smart-working-solutions",
+]);
+
 function ensureReportsDir() {
   fs.mkdirSync(REPORTS_DIR, { recursive: true });
 }
@@ -158,6 +171,17 @@ function hasSupportedAts(company) {
   const atsType = normalizeAtsType(company.atsType);
   if (!SUPPORTED_ATS_TYPES.has(atsType)) return false;
   return Boolean(company.atsSlug || atsType === "official_jsonld");
+}
+
+function candidateSupplyMemorySurfaceId(candidate = {}) {
+  const atsType = normalizeAtsType(candidate.atsType);
+  const atsSlug =
+    candidate.atsSlug || (atsType === "official_jsonld" ? candidate.careersUrl || "" : "");
+  return surfaceIdFor({
+    atsType,
+    atsSlug,
+    url: candidate.careersUrl || "",
+  });
 }
 
 function asCandidate(row, source, sourceKind = "seed") {
@@ -338,12 +362,83 @@ function candidateSummary(candidate, status, reason) {
     sourceAction: candidate.sourceAction,
     discoveryEvidence: candidate.discoveryEvidence || "",
     producerScore: candidate.producerScore,
+    surfaceTier: candidate.surfaceTier || "",
+    checkCount: Number(candidate.checkCount || 0),
+    jobsSeen30d: Number(candidate.jobsSeen30d || 0),
+    qualifiedJobs30d: Number(candidate.qualifiedJobs30d || 0),
+    remoteIndiaJobs30d: Number(candidate.remoteIndiaJobs30d || 0),
+    newJobs30d: Number(candidate.newJobs30d || 0),
     juniorJobs: candidate.juniorJobs,
     freshJobs: candidate.freshJobs,
     status,
     reason,
     sampleJobs: candidate.sampleJobs.slice(0, 3),
   };
+}
+
+function jobSamplesForSurface(memory, surfaceId, limit = 3) {
+  return Object.values(memory.jobFingerprints || {})
+    .filter((job) => job.surfaceId === surfaceId)
+    .sort((left, right) => {
+      const leftStrong = left.lastVerdict?.strongMatch ? 1 : 0;
+      const rightStrong = right.lastVerdict?.strongMatch ? 1 : 0;
+      if (leftStrong !== rightStrong) return rightStrong - leftStrong;
+      return String(right.lastSeenAt || "").localeCompare(String(left.lastSeenAt || ""));
+    })
+    .slice(0, limit)
+    .map((job) => ({
+      title: job.title || "",
+      location: job.location || "",
+      url: job.url || "",
+      posted: job.posted || "",
+      firstSeenAt: job.firstSeenAt || "",
+      score: job.lastVerdict?.score || 0,
+      strongMatch: Boolean(job.lastVerdict?.strongMatch),
+    }));
+}
+
+function supplyMemoryRowsToCandidates(memory) {
+  if (!memory || !memory.hiringSurfaces) return [];
+  const now = new Date().toISOString();
+
+  return Object.values(memory.hiringSurfaces)
+    .filter((surface) => ["approved", "verified", "watch"].includes(surface.status))
+    .filter(hasSupportedAts)
+    .map((surface) => {
+      const company = memory.companyEntities?.[surface.companyId] || {};
+      const base = surfaceToCompany(surface, company);
+      const producerScore = computeSurfaceProducerScore(surface, now);
+      const surfaceTier = getSurfaceTier(surface, now);
+      const qualifiedJobs30d = Number(surface.qualifiedJobs30d || 0);
+      const remoteIndiaJobs30d = Number(surface.remoteIndiaJobs30d || 0);
+      const cacheEligible = Number(surface.lastCacheEligibleCount || 0);
+      const sourceAction =
+        qualifiedJobs30d > 0 || remoteIndiaJobs30d > 0 || cacheEligible > 0
+          ? "supply_memory_verified_producer"
+          : "supply_memory_verified_source";
+
+      return asCandidate(
+        {
+          ...base,
+          remoteIndiaConfidence: remoteIndiaJobs30d > 0 ? "high" : "medium",
+          registryStatus: surface.status === "verified" ? "keep_watch" : "candidate",
+          indiaHiring: surface.status === "verified" ? "verified" : "unverified",
+          remotePolicy: remoteIndiaJobs30d > 0 ? "india_or_global_ok" : "india_only_until_verified",
+          nextAction: sourceAction,
+          producerScore,
+          juniorJobs: qualifiedJobs30d,
+          freshJobs: Number(surface.newJobs30d || 0),
+          sampleJobs: jobSamplesForSurface(memory, surface.id),
+          discoveryEvidence:
+            `Supply memory ${surface.status} ${surface.atsType} surface; ` +
+            `tier ${surfaceTier}, score ${producerScore}, checks ${Number(surface.checkCount || 0)}, ` +
+            `jobs30d ${Number(surface.jobsSeen30d || 0)}, strong30d ${qualifiedJobs30d}, ` +
+            `remoteStrong30d ${remoteIndiaJobs30d}.`,
+        },
+        "supplyMemory",
+        "supply_memory",
+      );
+    });
 }
 
 function buildApprovedSets(approvedLive) {
@@ -381,6 +476,17 @@ function classifyCandidate(candidate, approvedSets) {
     };
   }
 
+  if (
+    candidate.source === "supplyMemory" &&
+    MEMORY_PROMOTION_BLOCKED_COMPANY_KEYS.has(companyNameKey(candidate))
+  ) {
+    return {
+      status: "blocked_removed_or_rejected",
+      reason:
+        "supply memory found jobs, but this source is staffing/client-delivery style and not a clean ProductCompanyRadar producer",
+    };
+  }
+
   if (!hasSupportedAts(candidate)) {
     return {
       status: "needs_ats_resolution",
@@ -405,6 +511,22 @@ function classifyCandidate(candidate, approvedSets) {
     return {
       status: "ready_for_manual_promotion_review",
       reason: "prior network report found junior producer proof; rerun before live promotion",
+    };
+  }
+
+  if (candidate.sourceAction === "supply_memory_verified_producer") {
+    return {
+      status: "ready_for_manual_promotion_review",
+      reason:
+        "supply memory already verified this official surface and found strong profile-fit jobs",
+    };
+  }
+
+  if (candidate.sourceAction === "supply_memory_verified_source") {
+    return {
+      status: "needs_network_verification",
+      reason:
+        "official source is verified in supply memory, but needs repeat strong-job proof before ProductCompanyRadar promotion",
     };
   }
 
@@ -448,6 +570,14 @@ function buildExpansionReport(options = {}) {
     options.earlyCareerRows === undefined
       ? earlyCareerRowsToCandidates(readJson(EARLY_CAREER_REPORT))
       : options.earlyCareerRows;
+  const supplyMemory =
+    options.includeSupplyMemory === false
+      ? null
+      : options.supplyMemory === undefined
+        ? loadMemory(options.supplyMemoryPath || DEFAULT_MEMORY_PATH)
+        : options.supplyMemory;
+  const memorySummary = supplyMemory ? summarizeMemory(supplyMemory) : null;
+  const supplyMemoryCandidates = supplyMemoryRowsToCandidates(supplyMemory);
 
   const rawCandidates = [
     ...productWatchCandidates,
@@ -457,6 +587,7 @@ function buildExpansionReport(options = {}) {
     ...seedCandidates,
     ...roleFirstCandidates,
     ...earlyCareerCandidates,
+    ...supplyMemoryCandidates,
   ].filter((candidate) => candidate.name);
 
   const unique = uniqueCandidates(rawCandidates);
@@ -488,6 +619,22 @@ function buildExpansionReport(options = {}) {
     ...queueByStatus.readyForManualPromotionReview,
     ...queueByStatus.needsNetworkVerification,
   ];
+  const memorySurfaceIds = new Set(Object.keys(supplyMemory?.hiringSurfaces || {}));
+  const supportedQueueMemoryState = supportedOpenQueue.reduce(
+    (counts, candidate) => {
+      const surfaceId = candidateSupplyMemorySurfaceId(candidate);
+      if (surfaceId && memorySurfaceIds.has(surfaceId)) counts.alreadyRemembered += 1;
+      else counts.missingFromMemory += 1;
+      return counts;
+    },
+    { alreadyRemembered: 0, missingFromMemory: 0 },
+  );
+  const memoryVerifiedNotLive = supplyMemoryCandidates.filter(
+    (candidate) => !isAlreadyLive(candidate, approvedSets),
+  );
+  const memoryPromotionCandidates = queueByStatus.readyForManualPromotionReview.filter(
+    (candidate) => candidate.source === "supplyMemory",
+  );
 
   return {
     generatedAt: new Date().toISOString(),
@@ -503,9 +650,21 @@ function buildExpansionReport(options = {}) {
       liveRegistryEntries: watchlist.length,
       approvedFetchableCompanies: approvedLive.length,
       gapToTarget: Math.max(0, targetApprovedFetchable - approvedLive.length),
+      memoryVerifiedSurfaces: memorySummary?.verifiedSurfaces || 0,
+      memoryProducingSurfaces: memorySummary?.producingSurfaces || 0,
+      memoryVerifiedNotLive: memoryVerifiedNotLive.length,
+      memoryPromotionCandidates: memoryPromotionCandidates.length,
+      combinedApprovedOrMemoryVerifiedSources:
+        approvedLive.length + memoryVerifiedNotLive.length,
+      gapToTargetAfterMemoryPromotion: Math.max(
+        0,
+        targetApprovedFetchable - (approvedLive.length + memoryVerifiedNotLive.length),
+      ),
       rawDiscoveryRows: rawCandidates.length,
       uniqueDiscoveryCandidates: unique.length,
       supportedCandidatesAwaitingVerification: supportedOpenQueue.length,
+      supportedCandidatesAlreadyInMemory: supportedQueueMemoryState.alreadyRemembered,
+      supportedCandidatesMissingFromMemory: supportedQueueMemoryState.missingFromMemory,
       promotionReviewCandidates: queueByStatus.readyForManualPromotionReview.length,
       needsNetworkVerification: queueByStatus.needsNetworkVerification.length,
       needsAtsResolution: queueByStatus.needsAtsResolution.length,
@@ -513,6 +672,25 @@ function buildExpansionReport(options = {}) {
       holdForManualRepair: queueByStatus.holdForManualRepair.length,
       alreadyLiveDuplicates: queueByStatus.alreadyLive.length,
     },
+    supplyMemory: memorySummary
+      ? {
+          memoryPath: options.supplyMemoryPath || DEFAULT_MEMORY_PATH,
+          summary: memorySummary,
+          candidatesByAction: countBy(supplyMemoryCandidates, (candidate) => candidate.sourceAction),
+          verifiedNotLive: memoryVerifiedNotLive.length,
+          supportedQueueAlreadyRemembered: supportedQueueMemoryState.alreadyRemembered,
+          supportedQueueMissingFromMemory: supportedQueueMemoryState.missingFromMemory,
+          promotionCandidates: memoryPromotionCandidates,
+        }
+      : {
+          memoryPath: "",
+          summary: null,
+          candidatesByAction: {},
+          verifiedNotLive: 0,
+          supportedQueueAlreadyRemembered: 0,
+          supportedQueueMissingFromMemory: supportedQueueMemoryState.missingFromMemory,
+          promotionCandidates: [],
+        },
     approved: {
       byAts: countBy(approvedLive, (company) => company.atsType),
       companies: approvedLive,
@@ -581,9 +759,17 @@ function buildMarkdown(report) {
     `- Target approved fetchable companies: ${report.target.approvedFetchableCompanies}`,
     `- Current approved fetchable companies: ${report.summary.approvedFetchableCompanies}`,
     `- Gap to 500: ${report.summary.gapToTarget}`,
+    `- Supply-memory verified surfaces: ${report.summary.memoryVerifiedSurfaces}`,
+    `- Supply-memory producing surfaces: ${report.summary.memoryProducingSurfaces}`,
+    `- Supply-memory verified not yet live: ${report.summary.memoryVerifiedNotLive}`,
+    `- Supply-memory promotion candidates: ${report.summary.memoryPromotionCandidates}`,
+    `- Combined approved or memory-verified sources: ${report.summary.combinedApprovedOrMemoryVerifiedSources}`,
+    `- Gap after promoting memory-verified sources: ${report.summary.gapToTargetAfterMemoryPromotion}`,
     `- Raw discovery rows available offline: ${report.summary.rawDiscoveryRows}`,
     `- Unique discovery candidates: ${report.summary.uniqueDiscoveryCandidates}`,
     `- Supported candidates awaiting verification: ${report.summary.supportedCandidatesAwaitingVerification}`,
+    `- Supported candidates already in supply memory: ${report.summary.supportedCandidatesAlreadyInMemory}`,
+    `- Supported candidates missing from supply memory: ${report.summary.supportedCandidatesMissingFromMemory}`,
     `- Promotion-review candidates from prior network proof: ${report.summary.promotionReviewCandidates}`,
     `- Needs ATS resolution: ${report.summary.needsAtsResolution}`,
     `- Blocked/rejected sources kept out: ${report.summary.blockedOrRejected}`,
@@ -600,6 +786,10 @@ function buildMarkdown(report) {
       ["ATS", "Approved sources"],
       Object.entries(report.approved.byAts).map(([ats, count]) => [ats, count]),
     ),
+    "",
+    "## Supply Memory Promotion Candidates",
+    "",
+    candidateTable(report.supplyMemory.promotionCandidates, 50),
     "",
     "## Ready For Manual Promotion Review",
     "",
@@ -624,6 +814,8 @@ function buildMarkdown(report) {
     "## Brutal Decision",
     "",
     "- This report does not claim 500 verified companies exist today.",
+    "- Supply memory is the live compounding layer; ProductCompanyRadar is still the explicit delivery registry.",
+    "- Memory-verified producers are the first promotion batch because they already produced strong jobs from official surfaces.",
     "- It creates the controlled queue needed to reach 500 without breaking trust.",
     "- New companies stay out of the live preview until a network-backed scout proves India eligibility, freshness, and 0-4 fit.",
     "- The next move is to run `npm run radar:scout` with network access, promote only `pass_promotion_candidate_0_4`, then rerun `npm run quality:daily`.",

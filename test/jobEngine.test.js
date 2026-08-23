@@ -67,6 +67,30 @@ test("decision queue keeps Apply Today exact, direct, remote, and company-capped
   assert.ok(queue.goodBackup.some((item) => item.job.id === "onsite-backup"));
 });
 
+test("blocked staffing-style companies cannot leak from cache into delivery", () => {
+  const now = new Date().toISOString();
+  const job = {
+    id: "blocked-smart-working",
+    title: "Full-Stack Web Engineer (Remote, Full-Time)",
+    company: "Smart Working Solutions",
+    location: "India",
+    description: "Build Node.js and TypeScript software for remote product work.",
+    source: "ProductCompanyRadar",
+    url: "https://jobs.lever.co/smart-working-solutions/blocked-smart-working",
+    posted: now,
+    first_seen: now,
+    last_seen: now,
+  };
+
+  const queue = engine.buildUserDecisionQueue([job], juniorIndiaUser);
+
+  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser, { skipFresh: true }), "blocked");
+  assert.equal(engine.scoreOpportunityForUser(job, juniorIndiaUser, { skipFresh: true }), 0);
+  assert.equal(queue.applyToday.length, 0);
+  assert.equal(queue.goodBackup.length, 0);
+  assert.equal(queue.breakdown.blocked, 1);
+});
+
 test("decision queue reports stale, wrong-role, and location rejects without filling the queue", () => {
   const now = new Date();
   const fresh = now.toISOString();

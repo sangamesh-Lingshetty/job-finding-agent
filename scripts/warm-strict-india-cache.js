@@ -13,7 +13,6 @@ process.env.WORKDAY_DETAIL_LIMIT ||= "4";
 const {
   CONFIG,
   dedupeJobs,
-  enrichJobForCache,
   getIndiaEligibility,
   getProfileRejectionReason,
   isLocationEligibleForUser,
@@ -21,6 +20,7 @@ const {
   isStrictIndiaCacheJob,
   scoreOpportunityForUser,
 } = require("../frontend/lib/jobEngine");
+const { saveJobsToCache } = require("./lib/jobCacheWriter");
 const {
   fetchAdzunaIndia,
   fetchHimalayasIndia,
@@ -201,45 +201,14 @@ function strictCacheJobs(jobs) {
 }
 
 async function saveStrictJobs(jobs) {
-  const now = new Date().toISOString();
-  const strict = strictCacheJobs(jobs);
-  const existingRows = await getCachedJobs(strict.map((job) => job.id));
-  const existingById = new Map(existingRows.map((row) => [row.id, row]));
-  const rows = strict.map((job) => {
-    const enriched = enrichJobForCache(job, now, existingById.get(job.id));
+  const report = await saveJobsToCache(jobs, { reportOnly: REPORT_ONLY });
 
-    return {
-      id: enriched.id,
-      title: enriched.title || "",
-      company: enriched.company || "",
-      location: enriched.location || "",
-      salary: enriched.salary || "",
-      url: enriched.url,
-      source: enriched.source || "",
-      description: enriched.description || "",
-      posted: enriched.posted || "",
-      cached_at: now,
-      first_seen: enriched.first_seen,
-      last_seen: enriched.last_seen,
-      status: enriched.status,
-      role: enriched.role,
-      level: enriched.level,
-      skills: enriched.skills,
-      remote_scope: enriched.remote_scope,
-      confidence: enriched.confidence,
-      classification_version: enriched.classification_version,
-    };
-  });
-
-  for (let i = 0; i < rows.length; i += 200) {
-    await supabaseRequest("job_cache", {
-      method: "POST",
-      prefer: "resolution=merge-duplicates,return=minimal",
-      body: JSON.stringify(rows.slice(i, i + 200)),
-    });
-  }
-
-  return { strictCount: strict.length, savedCount: rows.length };
+  return {
+    strictCount: report.strictIndiaJobs || 0,
+    freshnessEligibleCount: report.freshnessEligibleJobs || 0,
+    savedCount: report.savedJobs || 0,
+    rejected: report.rejected || {},
+  };
 }
 
 function emptySourceStats(source) {
@@ -486,7 +455,7 @@ async function warmRadarInChunks() {
         console.log(
           `Radar chunk ${chunkIndex}/${totalChunks} saved: ` +
             `raw=${chunkJobs.length}, unique=${uniqueChunk.length}, ` +
-            `sendable=${saved.strictCount}, saved=${saved.savedCount}`,
+            `strict=${saved.strictCount}, fresh=${saved.freshnessEligibleCount}, saved=${saved.savedCount}`,
         );
       }
 
@@ -497,6 +466,7 @@ async function warmRadarInChunks() {
         rawJobs: chunkJobs.length,
         uniqueJobs: uniqueChunk.length,
         strictCount: saved.strictCount,
+        freshnessEligibleCount: saved.freshnessEligibleCount || 0,
         savedCount: saved.savedCount,
         durationMs: Date.now() - startedAt,
         error: "",
@@ -608,7 +578,7 @@ async function main() {
   const saved = await saveStrictJobs(unique);
 
   console.log(
-    `Remote India cache warmed: raw=${jobs.length}, unique=${unique.length}, sendable=${saved.strictCount}, saved=${saved.savedCount}, maxPerUser=${CONFIG.MAX_JOBS_PER_USER}`,
+    `Remote India cache warmed: raw=${jobs.length}, unique=${unique.length}, strict=${saved.strictCount}, fresh=${saved.freshnessEligibleCount}, saved=${saved.savedCount}, maxPerUser=${CONFIG.MAX_JOBS_PER_USER}`,
   );
 }
 

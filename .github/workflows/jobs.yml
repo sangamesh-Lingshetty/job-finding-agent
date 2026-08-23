@@ -53,6 +53,13 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
 
+      - name: Audit delivery gate
+        run: timeout 180s npm run delivery:gate
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+
       - name: Preserve Product Radar scorecard
         if: always()
         uses: actions/upload-artifact@v4
@@ -67,6 +74,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: delivery-quality-report
-          path: reports/delivery-quality-latest.json
+          path: |
+            reports/delivery-quality-latest.json
+            reports/delivery-gate-audit-latest.*
           if-no-files-found: ignore
           retention-days: 30

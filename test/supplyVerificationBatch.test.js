@@ -1,0 +1,157 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const test = require("node:test");
+
+const {
+  buildCandidatePool,
+  buildVerificationBatch,
+  candidateSurfaceId,
+  prioritizeCandidatePool,
+} = require("../scripts/run-supply-verification-batch");
+const {
+  createEmptyMemory,
+  loadMemory,
+  upsertHiringSurface,
+} = require("../scripts/lib/supplyMemory");
+
+function fixtureExpansionReport() {
+  return {
+    queues: {
+      needsNetworkVerification: [
+        {
+          name: "New Ashby Producer",
+          atsType: "ashby",
+          atsSlug: "new-ashby-producer",
+          priority: 1,
+          source: "fixture",
+          sourceKind: "exact_seed",
+          sourceAction: "verify_official_direct_ats_before_promotion",
+          reason: "needs live official fetch",
+          discoveryEvidence: "Remote India engineering evidence.",
+        },
+        {
+          name: "Memory Verified Not Live",
+          atsType: "lever",
+          atsSlug: "memory-verified-not-live",
+          priority: 1,
+          source: "supplyMemory",
+          sourceKind: "supply_memory",
+          status: "verified",
+          reason: "verified in memory but not static radar",
+        },
+        {
+          name: "Unsupported Lead",
+          atsType: "unknown",
+          atsSlug: "",
+          priority: 3,
+          source: "fixture",
+        },
+      ],
+    },
+  };
+}
+
+function tempMemoryPath() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nextoffer-supply-batch-"));
+  return path.join(dir, "state.json");
+}
+
+test("verification batch builds separate pools for queue and memory rows", () => {
+  const report = fixtureExpansionReport();
+
+  const queuePool = buildCandidatePool(report, { scope: "queue" });
+  const memoryPool = buildCandidatePool(report, { scope: "memory" });
+  const allPool = buildCandidatePool(report, { scope: "all" });
+
+  assert.deepEqual(
+    queuePool.map((row) => row.name),
+    ["New Ashby Producer"],
+  );
+  assert.deepEqual(
+    memoryPool.map((row) => row.name),
+    ["Memory Verified Not Live"],
+  );
+  assert.deepEqual(
+    allPool.map((row) => row.name),
+    ["New Ashby Producer", "Memory Verified Not Live"],
+  );
+});
+
+test("verification batch remembers selected official surfaces without crawling by default", () => {
+  const memoryPath = tempMemoryPath();
+  const report = buildVerificationBatch({
+    expansionReport: fixtureExpansionReport(),
+    memoryPath,
+    limit: 1,
+    scope: "queue",
+    crawl: false,
+  });
+  const memory = loadMemory(memoryPath);
+  const selected = fixtureExpansionReport().queues.needsNetworkVerification[0];
+  const surfaceId = candidateSurfaceId(selected);
+
+  assert.equal(report.summary.candidatePool, 1);
+  assert.equal(report.summary.selected, 1);
+  assert.equal(report.summary.surfacesAdded, 1);
+  assert.equal(report.summary.companiesAdded, 1);
+  assert.equal(report.summary.newlyRemembered, 1);
+  assert.equal(report.diff.attempted, false);
+  assert.equal(report.selected[0].target, surfaceId);
+  assert.equal(report.selected[0].sourceTarget, "new-ashby-producer");
+  assert.ok(memory.hiringSurfaces[surfaceId]);
+  assert.equal(memory.hiringSurfaces[surfaceId].status, "watch");
+});
+
+test("verification batch prioritizes missing queue surfaces before already remembered ones", () => {
+  const memory = createEmptyMemory("2026-08-23T00:00:00.000Z");
+  upsertHiringSurface(
+    memory,
+    {
+      company: "Known Queue Producer",
+      atsType: "ashby",
+      atsSlug: "known-queue-producer",
+      status: "verified",
+    },
+    { now: "2026-08-23T00:00:00.000Z", sourceType: "test" },
+  );
+  const candidates = [
+    {
+      name: "Known Queue Producer",
+      atsType: "ashby",
+      atsSlug: "known-queue-producer",
+      source: "fixture",
+    },
+    {
+      name: "Missing Queue Producer",
+      atsType: "lever",
+      atsSlug: "missing-queue-producer",
+      source: "fixture",
+    },
+  ];
+
+  const prioritized = prioritizeCandidatePool(memory, candidates, "missing_first");
+
+  assert.deepEqual(
+    prioritized.map((candidate) => candidate.name),
+    ["Missing Queue Producer", "Known Queue Producer"],
+  );
+});
+
+test("verification batch can target memory-verified-not-live rows only", () => {
+  const memoryPath = tempMemoryPath();
+  const report = buildVerificationBatch({
+    expansionReport: fixtureExpansionReport(),
+    memoryPath,
+    limit: 5,
+    scope: "memory",
+    crawl: false,
+  });
+  const memory = loadMemory(memoryPath);
+
+  assert.equal(report.summary.candidatePool, 1);
+  assert.equal(report.selected[0].name, "Memory Verified Not Live");
+  assert.equal(report.selected[0].status, "verified");
+  assert.equal(Object.values(memory.hiringSurfaces)[0].status, "verified");
+});

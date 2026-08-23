@@ -1,0 +1,67 @@
+name: NextOffer Intraday Official Diff
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+on:
+  schedule:
+    # No-credit official-source recrawl for fresh India/remote jobs.
+    # 06:30/10:30/14:30 UTC = 12:00/16:00/20:00 IST.
+    - cron: '30 6,10,14 * * *'
+
+  workflow_dispatch:
+
+jobs:
+  official-diff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Restore Supply Memory
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/supply-memory/state.json
+            reports/web-discovery-usage-ledger.json
+          key: nextoffer-supply-memory-${{ github.run_id }}
+          restore-keys: |
+            nextoffer-supply-memory-
+
+      - name: Ingest Latest Seed Surfaces
+        run: npm run supply:memory:ingest
+
+      - name: Run Official Diff Crawl
+        run: npm run supply:fresh:diff
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          SUPPLY_DIFF_WRITE_CACHE: "1"
+          SUPPLY_DIFF_SURFACE_LIMIT: "120"
+          SUPPLY_DIFF_CONCURRENCY: "4"
+          SUPPLY_DIFF_TIERED: "1"
+          SUPPLY_DIFF_TIER_A_INTERVAL_HOURS: "3"
+          SUPPLY_DIFF_TIER_B_INTERVAL_HOURS: "24"
+          SUPPLY_DIFF_TIER_C_INTERVAL_HOURS: "72"
+
+      - name: Preserve Intraday Supply Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: intraday-official-diff-reports
+          path: |
+            reports/supply-memory-latest.*
+            reports/fresh-diff-latest.*
+            data/supply-memory/state.json
+          if-no-files-found: ignore
+          retention-days: 30

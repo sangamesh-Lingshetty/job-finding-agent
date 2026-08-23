@@ -12,6 +12,75 @@ Current live lane:
 - Direct/company/ATS-first sources
 - Backup India APIs only after deterministic India eligibility filtering
 
+## 2026-08-23 - Delivery Gate Truth
+
+Brutal diagnosis after the admin dashboard showed many fresh/active rows while
+some users still saw zero:
+
+- `Fresh active jobs` in the admin dashboard is not the same as sendable jobs.
+- The real delivery gate is per user:
+  cache row -> active/fresh -> verified India location -> role -> experience ->
+  score -> per-company cap -> not already sent.
+- A broad cache can look healthy while Telegram has nothing new for a user
+  because their matching jobs were already sent in previous days.
+- `warm-strict-india-cache.js` was too broad: it used a local cache writer that
+  checked strict India location but did not use the shared cache freshness gate.
+  That could revive old/archive ProductCompanyRadar rows as active before the
+  delivery run loaded cache.
+
+Live no-send delivery audit on 2026-08-23:
+
+```text
+Active Telegram users: 26
+India Telegram users: 26
+Cache rows loaded: 1408
+Preview-active delivery-candidate rows: 319
+Fresh-active Telegram rows: 191
+Users with candidates before sent-history gate: 26
+Users with sendable jobs now: 13
+Total candidates before sent-history gate: 260
+Total sendable jobs now: 50
+Users blocked only by sent history: 13
+Already-sent rejects: 929
+```
+
+Correct interpretation:
+
+- This is not global zero.
+- Half the active Telegram users had sendable jobs now.
+- The users with zero were blocked by sent history, not by total supply being
+  empty.
+- The cache is still too broad: ProductCompanyRadar dominates, onsite dominates,
+  and sales/marketing/unknown rows make admin totals look stronger than the
+  software delivery lane really is.
+
+Implementation:
+
+- Added `npm run delivery:gate`.
+- Report:
+  - `reports/delivery-gate-audit-latest.md`
+  - `reports/delivery-gate-audit-latest.json`
+- Daily supply now runs the delivery gate audit as a non-blocking stage.
+- Supply and delivery workflows preserve the delivery gate audit artifact.
+- `warm-strict-india-cache.js` now writes through `scripts/lib/jobCacheWriter.js`
+  so cache writes share the same strict India and freshness eligibility rules.
+
+New operating rule:
+
+- Never use raw cache count as proof of product health.
+- The daily truth metric is:
+
+```text
+users_with_sendable_now / india_telegram_users
+total_sendable_now
+users_blocked_only_by_sent_history
+fresh official-source jobs saved today
+```
+
+If `users_blocked_only_by_sent_history` is high, the next move is not relaxing
+filters. The next move is feeding genuinely new official-source jobs into the
+cache so already-sent users get fresh replacements.
+
 ## 2026-08-23 - Closed Loop Supply Memory
 
 Brutal diagnosis:
@@ -99,6 +168,284 @@ If `cache jobs saved` is zero, discovery did not reach product.
 If `preview new arrivals` is zero, the product is showing backup supply.
 If `Telegram sendable new arrivals` is zero for two consecutive days, increase
 verified official-source surfaces before adding random job boards.
+
+## 2026-08-23 - Producer-Tier Crawl And Durable Memory
+
+Brutal diagnosis after the latest low/zero fresh-job week:
+
+- The system had remembered hundreds of company/source leads, but most official
+  surfaces were not being crawled often enough.
+- Local state showed:
+
+```text
+Companies remembered: 425
+Hiring surfaces remembered: 290
+Verified surfaces: 129
+Checked surfaces: 35
+Never-checked surfaces: 255
+```
+
+- That means the bottleneck was not another API key. It was crawl throughput,
+  source prioritization, and durable memory across scheduled runs.
+- A GitHub Actions runner is temporary. If `data/supply-memory/state.json` is
+  only updated inside the runner and never restored on the next run, discovery
+  and fingerprint history do not compound.
+
+Implementation:
+
+- `scripts/lib/supplyMemory.js` now tracks producer health on every surface:
+  - recent crawl history
+  - jobs seen in 30 days
+  - new jobs in 30 days
+  - strong matches
+  - remote strong matches
+  - cache-eligible jobs
+  - consecutive empty checks
+  - producer score
+  - surface tier
+- Surface tiers:
+  - Tier A: proven producer, checked every 4 hours by default
+  - Tier B: verified/watch/has jobs, checked every 24 hours by default
+  - Tier C: unproven or empty candidate, checked every 72 hours by default
+- `scripts/run-supply-diff-crawler.js` now defaults to `120` surfaces per direct
+  run and writes producer metrics back to memory.
+- Diff cache writes are strong-match-only for the configured target lane. Broad
+  fresh India official rows remain in supply memory for producer scoring and
+  future role support; they do not automatically enter `job_cache`.
+- Fresh Signal Engine and Daily Supply Pipeline now default to `120` diff
+  surfaces with tiered selection and concurrency `4`.
+- GitHub daily supply cache workflow now restores and saves supply memory with
+  `actions/cache`, so memory can compound across scheduled runs.
+- Added `NextOffer Intraday Official Diff` workflow:
+  - 12:00 IST
+  - 16:00 IST
+  - 20:00 IST
+  - no Tavily spend
+  - no JobsPipe spend
+  - official-source diff only
+  - cache writes only after existing gates
+
+Exact official-source seeds added from open-web evidence:
+
+- `H1` - Lever `h1`, India Remote engineering evidence
+- `JumpCloud` - Lever `jumpcloud`, India Remote engineering evidence
+- `dbt Labs` - Greenhouse `dbtlabsinc`, India Remote engineering evidence
+
+New operating rule:
+
+- Tavily, JobsPipe, Wellfound, Adzuna, Jooble, and Naukri-style lists are fuel.
+- The product supply engine is:
+
+```text
+discover exact official surface
+  -> remember it permanently
+  -> crawl by producer tier
+  -> diff fingerprints
+  -> write only cache-eligible strict India jobs
+  -> preview/Telegram delivery gate
+```
+
+- To move from 244/290 known surfaces toward 500 useful monitored companies,
+  do not add random lists first. Add exact official surfaces, crawl the
+  never-checked backlog, and let producer tiers decide what deserves frequent
+  monitoring.
+
+## 2026-08-23 - Verified Supply Expansion Bridge
+
+Brutal diagnosis:
+
+- `npm run supply:500` was only counting static `ProductCompanyRadar`
+  approved fetchable entries.
+- The new supply-memory layer had already verified more official surfaces, but
+  those proven surfaces were trapped in memory/reports and were not visible in
+  the 500-company control report.
+- This made the system look stuck at `127/500` even after the full official
+  diff crawler proved more monitored source capacity.
+
+Live full official-source diff on 2026-08-23:
+
+```text
+Surfaces selected: 292
+Surfaces checked: 292
+Surfaces ok/failed: 281/11
+Jobs fetched: 9573
+New fingerprints: 4251
+Strong matches: 43
+Remote strong matches: 8
+Cache jobs saved: 38
+```
+
+Live supply memory after the run:
+
+```text
+Hiring surfaces: 292
+Verified surfaces: 229
+Checked/never-checked: 292/0
+Surface tiers A/B/C: 208/31/53
+Producing surfaces: 175
+Job fingerprints: 9621
+```
+
+Implementation:
+
+- `scripts/build-verified-company-expansion-report.js` now reads supply memory.
+- `npm run supply:500` now reports:
+  - static approved fetchable companies
+  - supply-memory verified surfaces
+  - memory verified surfaces not yet live
+  - memory producer promotion candidates
+  - combined approved-or-memory-verified source count
+  - remaining gap after promoting memory-verified sources
+- Memory producer candidates enter `Ready For Manual Promotion Review` only
+  when prior crawls found strong profile-fit official-source jobs.
+- Memory verified non-producers stay in the verification queue; they do not
+  become live ProductCompanyRadar sources automatically.
+
+Measured expansion truth before promotion:
+
+```text
+Static approved fetchable: 127/500
+Supply-memory verified surfaces: 229
+Supply-memory producing surfaces: 175
+Supply-memory verified not yet live: 112
+Supply-memory promotion candidates: 7
+Combined approved or memory-verified sources: 239
+Gap after promoting memory-verified sources: 261
+```
+
+First safe memory-producer promotion batch:
+
+- Salesforce
+- Mem0
+- Meraki-Labs
+- Kaseya
+- GoGuardian
+- Tazapay
+
+Smart Working Solutions was intentionally not promoted. It has matching roles,
+but the source is staffing/client-delivery style, not a clean product-company
+producer.
+
+State after promotion:
+
+```text
+Static approved fetchable: 133/500
+Supply-memory verified surfaces: 229
+Supply-memory verified not yet live: 106
+Supply-memory promotion candidates: 0
+Combined approved or memory-verified sources: 239
+Gap after promoting memory-verified sources: 261
+```
+
+Operating rule:
+
+- Do not bulk-edit `ProductCompanyRadar` to fake 500.
+- Promote memory producers first because they already passed official crawl,
+  diff, India/freshness/profile, and cache-write proof.
+- Then process the remaining supported verification queue in batches until
+  memory-verified monitored sources reach 500.
+
+## 2026-08-23 - Verification Batch Processor
+
+Brutal diagnosis:
+
+- `supply:500` said `635` supported candidates awaited verification, but that
+  number mixed two different states:
+  - candidates already remembered in supply memory
+  - candidates still missing from supply memory
+- A batch runner that starts at row 1 forever can waste time replaying already
+  remembered surfaces and make the system look busy without growing supply.
+- Loose target matching can overmatch a company like `Remote` and accidentally
+  crawl unrelated remote-source rows.
+
+Implementation:
+
+- Added `npm run supply:verify:batch`.
+- The batch processor:
+  - reads `reports/verified-company-expansion-latest.json`
+  - defaults to the non-memory supported queue
+  - prefers candidates missing from supply memory first
+  - writes selected official surfaces into `data/supply-memory/state.json`
+  - optionally crawls the selected batch
+  - targets diff crawls by exact supply-memory `surfaceId`
+  - never sends Telegram
+- `supply:500` now reports:
+  - supported candidates already in supply memory
+  - supported candidates missing from supply memory
+- Delivery and preview gates now block exact rejected company names such as
+  `Smart Working Solutions`, so old cache rows from a rejected staffing/client
+  source cannot leak into user delivery.
+
+Useful commands:
+
+```powershell
+npm.cmd run supply:500
+npm.cmd run supply:verify:batch
+
+$env:SUPPLY_VERIFY_BATCH_CRAWL='1'
+$env:SUPPLY_VERIFY_BATCH_WRITE_CACHE='1'
+$env:SUPPLY_VERIFY_BATCH_LIMIT='30'
+npm.cmd run supply:verify:batch
+
+$env:SUPPLY_VERIFY_BATCH_SCOPE='memory'
+$env:SUPPLY_VERIFY_BATCH_EXISTING_MODE='existing_only'
+$env:SUPPLY_VERIFY_BATCH_CRAWL='1'
+$env:SUPPLY_VERIFY_BATCH_WRITE_CACHE='1'
+$env:SUPPLY_VERIFY_BATCH_LIMIT='30'
+npm.cmd run supply:verify:batch
+```
+
+Live result on 2026-08-23:
+
+```text
+Supply memory after batch work:
+Companies: 451
+Hiring surfaces: 322
+Verified surfaces: 239
+Producing surfaces: 192
+Job fingerprints: 9975
+
+supply:500:
+Static approved fetchable: 133/500
+Combined approved or memory-verified sources: 249
+Supported candidates awaiting verification: 635
+Already in supply memory: 164
+Missing from supply memory: 471
+
+New supported-queue batch:
+Selected: 30
+New surfaces added: 30
+Companies added: 24
+Exact crawl jobs fetched: 354
+New fingerprints: 180
+Strong matches: 0
+
+Memory-verified-not-live batch:
+Selected: 30
+Jobs fetched: 529
+India-valid jobs: 79
+Posted-fresh jobs: 112
+0-4 profile-fit jobs: 8
+Strong matches: 0
+
+Delivery gate after blocked-company cleanup:
+India Telegram users: 26
+Users with sendable jobs now: 26
+Total sendable jobs now: 153
+Smart Working sendable samples: 0
+```
+
+Correct interpretation:
+
+- The system is no longer at true zero; delivery has sendable jobs.
+- The missing problem is still fresh Remote India 0-4 supply, not filters.
+- Broad global/companyRegistry batches can add fingerprints but often produce
+  senior, US/EU, sales, or non-India jobs.
+- Do not promote a source because it has jobs. Promote only when repeat crawls
+  produce strong India/fresh/0-4 official-source matches.
+- Continue draining `supportedCandidatesMissingFromMemory` in 30-50 source
+  batches, but prioritize India-office, Remote India, Workday/Keka/Freshteam,
+  and exact open-web ATS evidence before generic global company lists.
 
 ## Removed From Active Product Path
 

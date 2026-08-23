@@ -1,6 +1,6 @@
 # Supply Memory
 
-Generated: 2026-08-23T10:26:25.411Z
+Generated: 2026-08-23T15:38:51.054Z
 Memory: data\supply-memory\state.json
 
 ## Rule
@@ -9,13 +9,16 @@ Report-only supply memory. It persists discovery state, hiring surfaces, signals
 
 ## Summary
 
-- Companies: 425 (+0)
-- Hiring surfaces: 290 (+0)
-- Verified surfaces: 129
-- Candidate surfaces: 121
-- Pending-resolution companies: 258
+- Companies: 427 (+0)
+- Hiring surfaces: 292 (+0)
+- Verified surfaces: 229
+- Candidate surfaces: 53
+- Checked/never-checked surfaces: 292/0
+- Surface tiers A/B/C: 208/31/53
+- Producing surfaces: 175
+- Pending-resolution companies: 251
 - Raw job signals: 257 (+0)
-- Job fingerprints: 2355
+- Job fingerprints: 9621
 
 ## Ingested
 
@@ -26,26 +29,26 @@ Report-only supply memory. It persists discovery state, hiring surfaces, signals
 
 ## Next Due Surfaces
 
-- CertifyOS | ashby | verified | last=never | https://www.certifyos.com/company/careers
-- ClickHouse | greenhouse | verified | last=never | https://clickhouse.com/company/careers
-- Cloudflare | greenhouse | verified | last=never | https://www.cloudflare.com/careers/jobs
-- CloudSEK | greenhouse | verified | last=never | https://www.cloudsek.com/careers
-- CodeVector | official_jsonld | verified | last=never | https://www.codevector.in/careers
-- Coinbase | greenhouse | verified | last=never | https://www.coinbase.com/careers/positions
-- Comprinno | keka | verified | last=never | https://comprinno.net/careers
-- CrowdStrike | workday | verified | last=never | https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers
-- Cyberhaven | ashby | verified | last=never | https://www.cyberhaven.com/company/careers
-- Datadog | greenhouse | verified | last=never | https://careers.datadoghq.com/
-- Drivetrain | lever | verified | last=never | https://www.drivetrain.ai/careers
-- Druva | greenhouse | verified | last=never | https://www.druva.com/about/careers
-- Ecolab.Wd1.Myworkdayjobs.Com | workday | verified | last=never | https://ecolab.wd1.myworkdayjobs.com
-- Elastic | greenhouse | verified | last=never | https://www.elastic.co/careers
-- Emergence Software | ashby | verified | last=never | https://jobs.ashbyhq.com/emergence
-- Emerson | oracle_cloud | verified | last=never | https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1
-- Endpoint Clinical | lever | verified | last=never | https://www.endpointclinical.com/careers
-- Everis | ashby | verified | last=never | https://jobs.ashbyhq.com/everis/11609271-e3db-4894-a003-2f3cbd067878
-- Finastra Technology | workday | verified | last=never | https://finastra.wd3.myworkdayjobs.com
-- Five9 | greenhouse | verified | last=never | https://www.five9.com/about/careers
+- Honeywell | oracle_cloud | verified | tier=A score=662 | last=2026-08-23T15:32:46.812Z | https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell
+- Nike | workday | verified | tier=A score=556 | last=2026-08-23T15:32:46.966Z | https://nike.wd1.myworkdayjobs.com/nke
+- SaaS Labs | kula | verified | tier=A score=479 | last=2026-08-23T15:32:46.976Z | https://careers.kula.ai/saas-labs
+- Emerson | oracle_cloud | verified | tier=A score=432 | last=2026-08-23T15:32:46.977Z | https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1
+- Sarvam AI | ashby | verified | tier=A score=406 | last=2026-08-23T15:32:51.123Z | https://www.sarvam.ai/careers
+- BrowserStack | workday | verified | tier=A score=378 | last=2026-08-23T15:32:46.982Z | https://www.browserstack.com/careers
+- Pitney Bowes | workday | verified | tier=A score=354 | last=2026-08-23T15:33:06.112Z | https://pitneybowes.wd1.myworkdayjobs.com
+- American Express | oracle_cloud | verified | tier=A score=338 | last=2026-08-23T15:33:08.943Z | https://egug.fa.us2.oraclecloud.com
+- GitLab | greenhouse | verified | tier=A score=324 | last=2026-08-23T15:33:04.297Z | https://about.gitlab.com/jobs/all-jobs
+- Paytm | lever | verified | tier=A score=320 | last=2026-08-23T15:32:53.240Z | https://paytm.com/careers
+- JPMorgan Chase | oracle_cloud | verified | tier=A score=314 | last=2026-08-23T15:32:56.476Z | https://careers.jpmorgan.com/global/en/home
+- Vertiv Group | oracle_cloud | verified | tier=A score=314 | last=2026-08-23T15:32:57.898Z | https://www.vertiv.com/en-in/about/career-center
+- NielsenIQ | smartrecruiters | verified | tier=A score=296 | last=2026-08-23T15:33:02.211Z | https://nielseniq.com/global/en/careers/careers-in-india
+- Finastra Technology | workday | verified | tier=A score=288 | last=2026-08-23T15:33:10.931Z | https://finastra.wd3.myworkdayjobs.com
+- Light & Wonder | workday | verified | tier=A score=270 | last=2026-08-23T15:33:24.333Z | https://lnw.wd5.myworkdayjobs.com/LightWonderExternalCareers
+- Maersk | workday | verified | tier=A score=250 | last=2026-08-23T15:33:38.325Z | https://maersk.wd3.myworkdayjobs.com/Maersk_Manual
+- Skylo | ashby | verified | tier=A score=242 | last=2026-08-23T15:33:23.132Z | https://www.skylo.tech/careers
+- GoKwik | keka | verified | tier=A score=237 | last=2026-08-23T15:33:25.913Z | https://www.gokwik.co/careers
+- TransUnion | workday | verified | tier=A score=236 | last=2026-08-23T15:33:25.917Z | https://transunion.wd5.myworkdayjobs.com/TransUnion
+- Five9 | greenhouse | verified | tier=A score=228 | last=2026-08-23T15:33:27.940Z | https://www.five9.com/about/careers
 
 ## Pending Company Resolution
 

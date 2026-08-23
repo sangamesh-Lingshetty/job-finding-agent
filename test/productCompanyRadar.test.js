@@ -6,6 +6,7 @@ const {
   PRODUCT_COMPANY_WATCHLIST,
   fetchCompanyJobs,
   greenhouseDetailPriority,
+  isApprovedRegistryCompany,
   isRadarCandidate,
   isStartupRadarCompany,
   normalizeAshbyJob,
@@ -140,6 +141,34 @@ test("ProductCompanyRadar promotes Merkle Science from API company backtrace onl
     indiaHiring: "verified",
     remotePolicy: "india_only_until_verified",
   });
+});
+
+test("ProductCompanyRadar promotes only safe supply-memory producers from the first bridge batch", () => {
+  const expected = new Map([
+    ["Salesforce", ["workday", "salesforce.wd12.myworkdayjobs.com|salesforce|External_Career_Site"]],
+    ["Mem0", ["ashby", "mem0"]],
+    ["Meraki-Labs", ["ashby", "Meraki-Labs"]],
+    ["Kaseya", ["greenhouse", "kaseya"]],
+    ["GoGuardian", ["greenhouse", "goguardian"]],
+    ["Tazapay", ["freshteam", "tazapay.freshteam.com"]],
+  ]);
+
+  for (const [name, [atsType, atsSlug]] of expected) {
+    const row = PRODUCT_COMPANY_WATCHLIST.find((company) => company.name === name);
+
+    assert.ok(row, `${name} should exist`);
+    assert.equal(row.atsType, atsType);
+    assert.equal(row.atsSlug, atsSlug);
+    assert.equal(row.registryStatus, "keep_watch");
+    assert.equal(row.indiaHiring, "verified");
+    assert.equal(row.remotePolicy, "india_only_until_verified");
+    assert.equal(isApprovedRegistryCompany(row), true);
+  }
+
+  assert.equal(
+    PRODUCT_COMPANY_WATCHLIST.some((company) => company.name === "Smart Working Solutions"),
+    false,
+  );
 });
 
 test("PyjamaHR jobs normalize official India remote detail data", () => {

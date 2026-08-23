@@ -3,7 +3,9 @@ const test = require("node:test");
 
 const {
   createEmptyMemory,
+  getSurfaceTier,
   jobFingerprint,
+  markSurfaceCrawl,
   selectDueSurfaces,
   summarizeMemory,
   upsertCompany,
@@ -95,6 +97,78 @@ test("job fingerprint diff preserves first seen while updating last seen", () =>
   assert.equal(memory.jobFingerprints[jobFingerprint(job)].timesSeen, 2);
 });
 
+test("surface producer health promotes useful official sources into tier A", () => {
+  const memory = createEmptyMemory("2026-08-23T00:00:00.000Z");
+  const producer = upsertHiringSurface(
+    memory,
+    {
+      company: "JumpCloud",
+      atsType: "lever",
+      atsSlug: "jumpcloud",
+      status: "verified",
+    },
+    { now: "2026-08-23T00:00:00.000Z", sourceType: "test" },
+  );
+  const neverChecked = upsertHiringSurface(
+    memory,
+    {
+      company: "H1",
+      atsType: "lever",
+      atsSlug: "h1",
+      status: "verified",
+    },
+    { now: "2026-08-23T00:00:00.000Z", sourceType: "test" },
+  );
+  const empty = upsertHiringSurface(
+    memory,
+    {
+      company: "EmptyCo",
+      atsType: "greenhouse",
+      atsSlug: "emptyco",
+      status: "candidate",
+    },
+    { now: "2026-08-23T00:00:00.000Z", sourceType: "test" },
+  );
+
+  markSurfaceCrawl(memory, producer.id, {
+    now: "2026-08-23T04:00:00.000Z",
+    status: "verified",
+    jobCount: 8,
+    newJobCount: 3,
+    strongMatchCount: 2,
+    remoteStrongMatchCount: 1,
+    cacheEligibleCount: 1,
+  });
+  markSurfaceCrawl(memory, empty.id, {
+    now: "2026-08-23T04:00:00.000Z",
+    status: "candidate",
+    failReason: "empty_or_no_fetchable_jobs",
+    jobCount: 0,
+  });
+
+  assert.equal(getSurfaceTier(memory.hiringSurfaces[producer.id], "2026-08-23T05:00:00.000Z"), "A");
+  assert.equal(getSurfaceTier(memory.hiringSurfaces[neverChecked.id], "2026-08-23T05:00:00.000Z"), "B");
+  assert.equal(getSurfaceTier(memory.hiringSurfaces[empty.id], "2026-08-23T05:00:00.000Z"), "C");
+
+  const due = selectDueSurfaces(memory, {
+    limit: 3,
+    now: "2026-08-23T09:00:00.000Z",
+    tiered: true,
+    tierIntervals: { A: 4, B: 24, C: 72 },
+  });
+
+  assert.equal(due[0].companyName, "JumpCloud");
+  assert.equal(due[0].tier, "A");
+  assert.equal(due[1].companyName, "H1");
+  assert.equal(due[1].tier, "B");
+
+  const summary = summarizeMemory(memory);
+  assert.equal(summary.tierA, 1);
+  assert.equal(summary.tierB, 1);
+  assert.equal(summary.tierC, 1);
+  assert.equal(summary.neverCheckedSurfaces, 1);
+});
+
 test("fresh signal engine runs web radar before memory ingest and diff crawl", () => {
   const stages = buildStages({
     FRESH_SIGNAL_RUN_JOBSPIPE: "0",
@@ -111,23 +185,31 @@ test("fresh signal engine runs web radar before memory ingest and diff crawl", (
   assert.equal(stages[1].skip, true);
   assert.equal(stages[0].env.WEB_DISCOVERY_DAILY_QUERY_LIMIT, "12");
   assert.equal(stages[3].env.SUPPLY_DIFF_WRITE_CACHE, "1");
+  assert.equal(stages[3].env.SUPPLY_DIFF_SURFACE_LIMIT, "120");
+  assert.equal(stages[3].env.SUPPLY_DIFF_CONCURRENCY, "4");
+  assert.equal(stages[3].env.SUPPLY_DIFF_TIERED, "1");
 });
 
 test("daily supply pipeline starts with fresh signal cache bridge", () => {
   const original = {
     FRESH_SIGNAL_TAVILY_QUERY_LIMIT: process.env.FRESH_SIGNAL_TAVILY_QUERY_LIMIT,
     DAILY_SUPPLY_DIFF_SURFACE_LIMIT: process.env.DAILY_SUPPLY_DIFF_SURFACE_LIMIT,
+    DAILY_SUPPLY_DIFF_TIER_A_INTERVAL_HOURS: process.env.DAILY_SUPPLY_DIFF_TIER_A_INTERVAL_HOURS,
   };
 
   try {
     delete process.env.FRESH_SIGNAL_TAVILY_QUERY_LIMIT;
     process.env.DAILY_SUPPLY_DIFF_SURFACE_LIMIT = "75";
+    process.env.DAILY_SUPPLY_DIFF_TIER_A_INTERVAL_HOURS = "3";
     const stages = buildDailySupplyStages();
 
     assert.equal(stages[0].name, "fresh_signal_engine");
     assert.equal(stages[0].env.FRESH_SIGNAL_WRITE_CACHE, "1");
     assert.equal(stages[0].env.FRESH_SIGNAL_TAVILY_QUERY_LIMIT, "12");
     assert.equal(stages[0].env.FRESH_SIGNAL_DIFF_SURFACE_LIMIT, "75");
+    assert.equal(stages[0].env.FRESH_SIGNAL_DIFF_CONCURRENCY, "4");
+    assert.equal(stages[0].env.FRESH_SIGNAL_DIFF_TIERED, "1");
+    assert.equal(stages[0].env.FRESH_SIGNAL_DIFF_TIER_A_INTERVAL_HOURS, "3");
   } finally {
     if (original.FRESH_SIGNAL_TAVILY_QUERY_LIMIT === undefined) {
       delete process.env.FRESH_SIGNAL_TAVILY_QUERY_LIMIT;
@@ -138,6 +220,12 @@ test("daily supply pipeline starts with fresh signal cache bridge", () => {
       delete process.env.DAILY_SUPPLY_DIFF_SURFACE_LIMIT;
     } else {
       process.env.DAILY_SUPPLY_DIFF_SURFACE_LIMIT = original.DAILY_SUPPLY_DIFF_SURFACE_LIMIT;
+    }
+    if (original.DAILY_SUPPLY_DIFF_TIER_A_INTERVAL_HOURS === undefined) {
+      delete process.env.DAILY_SUPPLY_DIFF_TIER_A_INTERVAL_HOURS;
+    } else {
+      process.env.DAILY_SUPPLY_DIFF_TIER_A_INTERVAL_HOURS =
+        original.DAILY_SUPPLY_DIFF_TIER_A_INTERVAL_HOURS;
     }
   }
 });

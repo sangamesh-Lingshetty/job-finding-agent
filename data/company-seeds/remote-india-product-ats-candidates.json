@@ -102,5 +102,29 @@
     "atsSlug": "surveymonkey",
     "careersUrl": "https://job-boards.greenhouse.io/surveymonkey",
     "discoveryEvidence": "Official Greenhouse board evidence found for Bengaluru engineering roles. Radar Scout must verify current freshness and profile fit before live promotion."
+  },
+  {
+    "name": "H1",
+    "priority": 1,
+    "atsType": "lever",
+    "atsSlug": "h1",
+    "careersUrl": "https://jobs.lever.co/h1?location=India+Remote",
+    "discoveryEvidence": "Official Lever board evidence found on 2026-08-23 for India Remote engineering roles including Software Engineer II and Product/API engineering. Diff crawler must verify current freshness and 0-4 fit before cache write."
+  },
+  {
+    "name": "JumpCloud",
+    "priority": 1,
+    "atsType": "lever",
+    "atsSlug": "jumpcloud",
+    "careersUrl": "https://jobs.lever.co/jumpcloud/?department=Engineering",
+    "discoveryEvidence": "Official Lever board evidence found on 2026-08-23 for India Remote engineering roles including Software Engineer Auth & Access and Full Stack Software Engineer India with 2-4 year evidence. Diff crawler must verify current freshness before cache write."
+  },
+  {
+    "name": "dbt Labs",
+    "priority": 2,
+    "atsType": "greenhouse",
+    "atsSlug": "dbtlabsinc",
+    "careersUrl": "https://job-boards.greenhouse.io/dbtlabsinc?offices%5B%5D=4053581005",
+    "discoveryEvidence": "Official Greenhouse board evidence found on 2026-08-23 for India - Remote engineering openings. Likely senior-heavy; keep as monitored source and let level gates decide."
   }
 ]

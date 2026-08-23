@@ -93,11 +93,27 @@ function buildStages(env = process.env) {
         SUPPLY_DIFF_SURFACE_LIMIT:
           env.FRESH_SIGNAL_DIFF_SURFACE_LIMIT ||
           env.SUPPLY_DIFF_SURFACE_LIMIT ||
-          "30",
+          "120",
         SUPPLY_DIFF_CONCURRENCY:
           env.FRESH_SIGNAL_DIFF_CONCURRENCY ||
           env.SUPPLY_DIFF_CONCURRENCY ||
-          "3",
+          "4",
+        SUPPLY_DIFF_TIERED:
+          env.FRESH_SIGNAL_DIFF_TIERED ||
+          env.SUPPLY_DIFF_TIERED ||
+          "1",
+        SUPPLY_DIFF_TIER_A_INTERVAL_HOURS:
+          env.FRESH_SIGNAL_DIFF_TIER_A_INTERVAL_HOURS ||
+          env.SUPPLY_DIFF_TIER_A_INTERVAL_HOURS ||
+          "4",
+        SUPPLY_DIFF_TIER_B_INTERVAL_HOURS:
+          env.FRESH_SIGNAL_DIFF_TIER_B_INTERVAL_HOURS ||
+          env.SUPPLY_DIFF_TIER_B_INTERVAL_HOURS ||
+          "24",
+        SUPPLY_DIFF_TIER_C_INTERVAL_HOURS:
+          env.FRESH_SIGNAL_DIFF_TIER_C_INTERVAL_HOURS ||
+          env.SUPPLY_DIFF_TIER_C_INTERVAL_HOURS ||
+          "72",
       },
     }),
   ];
@@ -232,6 +248,12 @@ function buildSummary(stages = []) {
       surfaces: Number(memory.after?.surfaces || 0),
       verifiedSurfaces: Number(memory.after?.verifiedSurfaces || 0),
       candidateSurfaces: Number(memory.after?.candidateSurfaces || 0),
+      checkedSurfaces: Number(memory.after?.checkedSurfaces || 0),
+      neverCheckedSurfaces: Number(memory.after?.neverCheckedSurfaces || 0),
+      tierA: Number(memory.after?.tierA || 0),
+      tierB: Number(memory.after?.tierB || 0),
+      tierC: Number(memory.after?.tierC || 0),
+      producingSurfaces: Number(memory.after?.producingSurfaces || 0),
       rawJobSignals: Number(memory.after?.rawJobSignals || 0),
       addedSignals: Number(memory.delta?.rawJobSignals?.added || 0),
     },
@@ -245,6 +267,11 @@ function buildSummary(stages = []) {
       remoteStrongMatches: Number(diff.summary?.remoteStrongMatches || 0),
       cacheWriteEligibleJobs: Number(diff.summary?.cacheWriteEligibleJobs || 0),
       cacheSavedJobs: Number(diff.summary?.cacheSavedJobs || 0),
+      selectedNeverChecked: Number(diff.summary?.selectedNeverChecked || 0),
+      selectedKnownProducers: Number(diff.summary?.selectedKnownProducers || 0),
+      selectedTierA: Number(diff.summary?.bySelectedTier?.A || 0),
+      selectedTierB: Number(diff.summary?.bySelectedTier?.B || 0),
+      selectedTierC: Number(diff.summary?.bySelectedTier?.C || 0),
       cacheWriteSkipped: Boolean(diff.cacheWrite?.skipped),
       cacheWriteSkippedReason: diff.cacheWrite?.skippedReason || "",
     },
@@ -293,12 +320,18 @@ function buildMarkdown(report = {}) {
     `- Hiring surfaces remembered: ${s.memory?.surfaces || 0}`,
     `- Verified surfaces: ${s.memory?.verifiedSurfaces || 0}`,
     `- Candidate surfaces: ${s.memory?.candidateSurfaces || 0}`,
+    `- Checked/never-checked surfaces: ${s.memory?.checkedSurfaces || 0}/${s.memory?.neverCheckedSurfaces || 0}`,
+    `- Surface tiers A/B/C: ${s.memory?.tierA || 0}/${s.memory?.tierB || 0}/${s.memory?.tierC || 0}`,
+    `- Producing surfaces: ${s.memory?.producingSurfaces || 0}`,
     `- Raw job signals remembered: ${s.memory?.rawJobSignals || 0}`,
     `- New signals this ingest: ${s.memory?.addedSignals || 0}`,
     "",
     "## Diff Freshness",
     "",
     `- Surfaces checked: ${s.diff?.surfacesChecked || 0}`,
+    `- Selected tiers A/B/C: ${s.diff?.selectedTierA || 0}/${s.diff?.selectedTierB || 0}/${s.diff?.selectedTierC || 0}`,
+    `- Selected never checked: ${s.diff?.selectedNeverChecked || 0}`,
+    `- Selected known producers: ${s.diff?.selectedKnownProducers || 0}`,
     `- Jobs fetched: ${s.diff?.jobsFetched || 0}`,
     `- New fingerprints: ${s.diff?.newFingerprints || 0}`,
     `- India-valid jobs: ${s.diff?.indiaValidJobs || 0}`,
@@ -315,6 +348,7 @@ function buildMarkdown(report = {}) {
     "- If strong matches are low, widen Tavily query budget before adding random company lists.",
     "- If raw signals are high but strong matches are low, work official-source resolution and reject memory instead of re-searching the same leads.",
     "- If remote strong matches appear, promote only the producing surfaces after reviewing `reports/fresh-diff-latest.md`.",
+    "- Diff cache writes are intentionally strong-match-only for the configured target lane; broad fresh India rows stay as memory, not product cache.",
   );
 
   return `${lines.join("\n")}\n`;

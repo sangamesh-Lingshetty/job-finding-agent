@@ -55,7 +55,20 @@ const TARGET_USER = {
   experience_level: process.env.SUPPLY_DIFF_EXPERIENCE || "0-4 years",
 };
 
-const SURFACE_LIMIT = Math.max(0, Number(process.env.SUPPLY_DIFF_SURFACE_LIMIT || 40));
+function numberEnv(name, fallback) {
+  const parsed = Number(process.env[name]);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function buildTierIntervals() {
+  return {
+    A: Math.max(0, numberEnv("SUPPLY_DIFF_TIER_A_INTERVAL_HOURS", 4)),
+    B: Math.max(0, numberEnv("SUPPLY_DIFF_TIER_B_INTERVAL_HOURS", 24)),
+    C: Math.max(0, numberEnv("SUPPLY_DIFF_TIER_C_INTERVAL_HOURS", 72)),
+  };
+}
+
+const SURFACE_LIMIT = Math.max(0, Number(process.env.SUPPLY_DIFF_SURFACE_LIMIT || 120));
 const SURFACE_OFFSET = Math.max(0, Number(process.env.SUPPLY_DIFF_SURFACE_OFFSET || 0));
 const CONCURRENCY = Math.max(1, Number(process.env.SUPPLY_DIFF_CONCURRENCY || 3));
 const COMPANY_TIMEOUT_MS = Math.max(5000, Number(process.env.SUPPLY_DIFF_COMPANY_TIMEOUT_MS || 45000));
@@ -69,6 +82,10 @@ const WRITE_CACHE = ["1", "true", "yes", "on"].includes(
 const CACHE_REPORT_ONLY = ["1", "true", "yes", "on"].includes(
   String(process.env.SUPPLY_DIFF_CACHE_REPORT_ONLY || "").trim().toLowerCase(),
 );
+const TIERED_SURFACE_SELECTION = !["0", "false", "no", "off"].includes(
+  String(process.env.SUPPLY_DIFF_TIERED || "1").trim().toLowerCase(),
+);
+const TIER_INTERVALS = buildTierIntervals();
 
 function readCsvEnv(name) {
   return String(process.env[name] || "")
@@ -160,11 +177,7 @@ function summarizeJob(job, verdict, fingerprintRow) {
 
 function isCacheDeliveryCandidate(row = {}) {
   const verdict = row.verdict || {};
-  return (
-    verdict.radarCandidate &&
-    verdict.indiaValid &&
-    (verdict.postedFresh || verdict.firstSeenFresh)
-  );
+  return Boolean(verdict.strongMatch);
 }
 
 function buildCacheCandidateJob(row = {}) {
@@ -194,15 +207,21 @@ async function crawlSurface(memory, surface, runId, now) {
         failReason: "timeout",
         jobCount: 0,
         strongMatchCount: 0,
+        remoteStrongMatchCount: 0,
+        cacheEligibleCount: 0,
       });
       return {
         surfaceId: surface.id,
         company: company.name,
         atsType: surface.atsType,
+        tier: surface.tier || "",
+        producerScore: Number(surface.producerScore || 0),
         status: "timeout",
         jobsFetched: 0,
         newJobs: 0,
         strongMatches: 0,
+        remoteStrongMatches: 0,
+        cacheWriteEligibleJobs: 0,
         rows: [],
         error: "timeout",
       };
@@ -235,6 +254,12 @@ async function crawlSurface(memory, surface, runId, now) {
 
     const strongMatches = rows.filter((row) => row.verdict.strongMatch);
     const newJobs = rows.filter((row) => row.isNew);
+    const remoteStrongMatches = strongMatches.filter((row) =>
+      ["india_remote_verified", "global_india_eligible", "no_restriction_remote"].includes(
+        row.verdict.locationStatus,
+      ),
+    );
+    const cacheEligibleRows = rows.filter(isCacheDeliveryCandidate);
     markSurfaceCrawl(memory, surface.id, {
       now,
       status: rows.length ? "verified" : "candidate",
@@ -242,16 +267,22 @@ async function crawlSurface(memory, surface, runId, now) {
       jobCount: rows.length,
       newJobCount: newJobs.length,
       strongMatchCount: strongMatches.length,
+      remoteStrongMatchCount: remoteStrongMatches.length,
+      cacheEligibleCount: cacheEligibleRows.length,
     });
 
     return {
       surfaceId: surface.id,
       company: company.name,
       atsType: surface.atsType,
+      tier: surface.tier || "",
+      producerScore: Number(surface.producerScore || 0),
       status: "ok",
       jobsFetched: rows.length,
       newJobs: newJobs.length,
       strongMatches: strongMatches.length,
+      remoteStrongMatches: remoteStrongMatches.length,
+      cacheWriteEligibleJobs: cacheEligibleRows.length,
       rows,
       error: "",
     };
@@ -261,15 +292,21 @@ async function crawlSurface(memory, surface, runId, now) {
       failReason: error.message,
       jobCount: 0,
       strongMatchCount: 0,
+      remoteStrongMatchCount: 0,
+      cacheEligibleCount: 0,
     });
     return {
       surfaceId: surface.id,
       company: company.name,
       atsType: surface.atsType,
+      tier: surface.tier || "",
+      producerScore: Number(surface.producerScore || 0),
       status: "error",
       jobsFetched: 0,
       newJobs: 0,
       strongMatches: 0,
+      remoteStrongMatches: 0,
+      cacheWriteEligibleJobs: 0,
       rows: [],
       error: error.message,
     };
@@ -303,6 +340,8 @@ async function buildReport({ memoryPath = MEMORY_PATH } = {}) {
     atsTypes: readCsvEnv("SUPPLY_DIFF_ATS_TYPES"),
     targets: readCsvEnv("SUPPLY_DIFF_TARGETS"),
     minIntervalHours: MIN_CHECK_INTERVAL_HOURS,
+    tiered: TIERED_SURFACE_SELECTION,
+    tierIntervals: TIER_INTERVALS,
     now: startedAt,
   });
 
@@ -339,6 +378,9 @@ async function buildReport({ memoryPath = MEMORY_PATH } = {}) {
     jobsFetched: allRows.length,
     newJobs: newRows.length,
     strongMatches: strongRows.length,
+    remoteStrongMatches: remoteStrongRows.length,
+    cacheWriteEligibleJobs: cacheCandidateRows.length,
+    selectedTierCounts: countBy(surfaces, (surface) => surface.tier),
   };
   recordCrawlRun(memory, run);
   const saved = saveMemory(memory, memoryPath);
@@ -361,7 +403,7 @@ async function buildReport({ memoryPath = MEMORY_PATH } = {}) {
     memoryPath: path.relative(process.cwd(), memoryPath),
     rule:
       WRITE_CACHE
-        ? "Closed-loop diff crawler. It fetches official surfaces, updates supply memory fingerprints, and upserts only cache-eligible official-source jobs into job_cache; it does not edit registry code or send Telegram."
+        ? "Closed-loop diff crawler. It fetches official surfaces, updates supply memory fingerprints, and upserts only strong profile-fit official-source jobs into job_cache; it does not edit registry code or send Telegram."
         : "Report-only diff crawler. It fetches official surfaces, updates supply memory fingerprints, and proves first-seen freshness; it does not write job_cache, edit registry code, or send Telegram.",
     targetUser: TARGET_USER,
     config: {
@@ -370,6 +412,8 @@ async function buildReport({ memoryPath = MEMORY_PATH } = {}) {
       concurrency: CONCURRENCY,
       companyTimeoutMs: COMPANY_TIMEOUT_MS,
       minCheckIntervalHours: MIN_CHECK_INTERVAL_HOURS,
+      tieredSurfaceSelection: TIERED_SURFACE_SELECTION,
+      tierIntervalsHours: TIER_INTERVALS,
       atsTypes: readCsvEnv("SUPPLY_DIFF_ATS_TYPES"),
       targets: readCsvEnv("SUPPLY_DIFF_TARGETS"),
     },
@@ -391,6 +435,9 @@ async function buildReport({ memoryPath = MEMORY_PATH } = {}) {
       cacheWriteEligibleJobs: cacheCandidateRows.length,
       cacheSavedJobs: cacheWrite.savedJobs || 0,
       byAtsType: countBy(surfaceResults, (row) => row.atsType),
+      bySelectedTier: countBy(surfaces, (surface) => surface.tier),
+      selectedNeverChecked: surfaces.filter((surface) => !surface.lastCheckedAt).length,
+      selectedKnownProducers: surfaces.filter((surface) => Number(surface.producerScore || 0) >= 50).length,
       rejectReasons: countBy(
         allRows.filter((row) => !row.verdict.strongMatch),
         (row) => row.verdict.rejectionReason,
@@ -406,10 +453,14 @@ async function buildReport({ memoryPath = MEMORY_PATH } = {}) {
       surfaceId: result.surfaceId,
       company: result.company,
       atsType: result.atsType,
+      tier: result.tier,
+      producerScore: result.producerScore,
       status: result.status,
       jobsFetched: result.jobsFetched,
       newJobs: result.newJobs,
       strongMatches: result.strongMatches,
+      remoteStrongMatches: result.remoteStrongMatches,
+      cacheWriteEligibleJobs: result.cacheWriteEligibleJobs,
       error: result.error,
       sampleStrong: (result.rows || [])
         .filter((row) => row.verdict.strongMatch)
@@ -435,6 +486,9 @@ function buildMarkdown(report = {}) {
     "",
     `- Surfaces selected: ${s.surfacesSelected || 0}`,
     `- Surfaces checked: ${s.surfacesChecked || 0}`,
+    `- Selected tiers A/B/C: ${(s.bySelectedTier || {}).A || 0}/${(s.bySelectedTier || {}).B || 0}/${(s.bySelectedTier || {}).C || 0}`,
+    `- Selected never checked: ${s.selectedNeverChecked || 0}`,
+    `- Selected known producers: ${s.selectedKnownProducers || 0}`,
     `- Surfaces ok/failed: ${s.surfacesOk || 0}/${s.surfacesFailed || 0}`,
     `- Jobs fetched: ${s.jobsFetched || 0}`,
     `- New fingerprints: ${s.newFingerprints || 0}`,
@@ -480,6 +534,28 @@ function buildMarkdown(report = {}) {
     }
   }
 
+  lines.push("", "## Surface Production", "");
+  const surfaceResults = report.surfaceResults || [];
+  if (!surfaceResults.length) {
+    lines.push("- None.");
+  } else {
+    for (const item of surfaceResults
+      .slice()
+      .sort((left, right) => {
+        const eligibleDelta =
+          Number(right.cacheWriteEligibleJobs || 0) - Number(left.cacheWriteEligibleJobs || 0);
+        if (eligibleDelta !== 0) return eligibleDelta;
+        const strongDelta = Number(right.strongMatches || 0) - Number(left.strongMatches || 0);
+        if (strongDelta !== 0) return strongDelta;
+        return Number(right.jobsFetched || 0) - Number(left.jobsFetched || 0);
+      })
+      .slice(0, 25)) {
+      lines.push(
+        `- ${item.company} (${item.atsType}, tier ${item.tier || "C"}, score ${item.producerScore || 0}): jobs=${item.jobsFetched || 0}, new=${item.newJobs || 0}, strong=${item.strongMatches || 0}, cache=${item.cacheWriteEligibleJobs || 0}, ${item.status}${item.error ? `, ${item.error}` : ""}`,
+      );
+    }
+  }
+
   const cacheWrite = report.cacheWrite || {};
   lines.push(
     "",
@@ -501,7 +577,7 @@ function buildMarkdown(report = {}) {
     "## Next Move",
     "",
     "- Strong matches here are official-source candidates proven by current gates plus posted-date freshness, or first-seen freshness only when the source has no explicit posted date.",
-    "- Cache writes contain only official-source, India-valid, fresh/diff-fresh radar candidates. Raw discovery leads still never bypass the gates.",
+    "- Cache writes contain only strong profile-fit official-source matches for the configured target lane. Raw discovery leads still never bypass the gates.",
     "- Promote surfaces that repeatedly produce strong matches into the permanent ProductCompanyRadar watchlist.",
     "- Keep failed surfaces in memory with cooldown instead of rediscovering them from scratch.",
   );

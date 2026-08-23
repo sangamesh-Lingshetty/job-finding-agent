@@ -132,13 +132,14 @@ function ingestRegistry(memory, stats, now) {
         memory,
         {
           company: company.name,
-          atsType: company.atsType,
-          atsSlug: company.atsSlug,
-          url: company.careersUrl || "",
-          status,
-          notes: company.discoveryEvidence || "",
-        },
-        { now, sourceType: "product_company_radar_registry" },
+        atsType: company.atsType,
+        atsSlug: company.atsSlug,
+        url: company.careersUrl || "",
+        status,
+        priority: company.priority || 0,
+        notes: company.discoveryEvidence || "",
+      },
+      { now, sourceType: "product_company_radar_registry" },
       );
       stats.registrySurfaces += 1;
     }
@@ -154,6 +155,8 @@ function ingestExactSeedFile(memory, fileName, stats, now) {
     if (!row?.name || !row.atsType) continue;
     const atsSlug = row.atsSlug || (row.atsType === "official_jsonld" ? row.careersUrl : "");
     if (!atsSlug) continue;
+    const priority = Number(row.priority || 0);
+    const status = row.status || row.surfaceStatus || (priority > 0 && priority <= 1 ? "watch" : "candidate");
     upsertHiringSurface(
       memory,
       {
@@ -161,7 +164,8 @@ function ingestExactSeedFile(memory, fileName, stats, now) {
         atsType: row.atsType,
         atsSlug,
         url: row.careersUrl || "",
-        status: "candidate",
+        status,
+        priority,
         notes: row.discoveryEvidence || row.notes || "",
       },
       { now, sourceType: fileName },
@@ -429,6 +433,8 @@ function buildReport({ memoryPath = MEMORY_PATH } = {}) {
       atsType: surface.atsType,
       atsSlug: surface.atsSlug,
       status: surface.status,
+      tier: surface.tier || "",
+      producerScore: surface.producerScore || 0,
       lastCheckedAt: surface.lastCheckedAt || "",
       url: surface.url,
     })),
@@ -459,6 +465,9 @@ function buildMarkdown(report = {}) {
     `- Hiring surfaces: ${report.after.surfaces} (+${report.delta.surfaces.added})`,
     `- Verified surfaces: ${report.after.verifiedSurfaces}`,
     `- Candidate surfaces: ${report.after.candidateSurfaces}`,
+    `- Checked/never-checked surfaces: ${report.after.checkedSurfaces}/${report.after.neverCheckedSurfaces}`,
+    `- Surface tiers A/B/C: ${report.after.tierA}/${report.after.tierB}/${report.after.tierC}`,
+    `- Producing surfaces: ${report.after.producingSurfaces}`,
     `- Pending-resolution companies: ${report.after.pendingResolutionCompanies}`,
     `- Raw job signals: ${report.after.rawJobSignals} (+${report.delta.rawJobSignals.added})`,
     `- Job fingerprints: ${report.after.jobFingerprints}`,
@@ -479,7 +488,7 @@ function buildMarkdown(report = {}) {
   } else {
     for (const surface of report.nextDueSurfaces.slice(0, 20)) {
       lines.push(
-        `- ${surface.company} | ${surface.atsType} | ${surface.status} | last=${surface.lastCheckedAt || "never"} | ${surface.url || surface.atsSlug}`,
+        `- ${surface.company} | ${surface.atsType} | ${surface.status} | tier=${surface.tier || "C"} score=${surface.producerScore || 0} | last=${surface.lastCheckedAt || "never"} | ${surface.url || surface.atsSlug}`,
       );
     }
   }

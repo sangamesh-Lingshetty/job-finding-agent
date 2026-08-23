@@ -213,6 +213,9 @@ const CONFIG = {
     "graphic designer",
     "data entry",
   ],
+  BLOCKED_COMPANY_NAMES: [
+    "smart working solutions",
+  ],
 
   REMOTE_KEYWORDS: [
     "remote",
@@ -1642,6 +1645,12 @@ function normalizeTerm(value = "") {
 
 function uniqueTerms(terms) {
   return [...new Set(terms.map(normalizeTerm).filter(Boolean))];
+}
+
+function isBlockedCompany(job = {}) {
+  const company = normalizeTerm(job.company || "");
+  if (!company) return false;
+  return CONFIG.BLOCKED_COMPANY_NAMES.some((blocked) => company === normalizeTerm(blocked));
 }
 
 function uniqueLabels(values) {
@@ -3876,6 +3885,7 @@ function getMatchedStackTerms(job, user) {
 function getProfileRejectionReason(job, user, options = {}) {
   if (!options.skipFresh && !isFreshActiveJob(job)) return "stale";
   if (!isLocationEligibleForUser(job, user)) return "location";
+  if (isBlockedCompany(job)) return "blocked";
 
   const text = getJobText(job);
   if (CONFIG.BLOCKLIST.some((blocked) => includesTerm(text, blocked))) {
@@ -4027,6 +4037,7 @@ function scoreOpportunityForUser(job, user, options = {}) {
   }
 
   if (
+    isBlockedCompany(job) ||
     CONFIG.BLOCKLIST.some((blocked) => includesTerm(text, blocked)) ||
     isClearlyRejectedRole(job) ||
     !isExperienceEligibleForUser(job, user)

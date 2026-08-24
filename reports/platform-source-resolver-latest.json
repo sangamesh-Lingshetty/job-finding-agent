@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-08-24T19:12:49.056Z",
+  "activeDeliveryChanged": false,
+  "rule": "Platform leads are discovery fuel only. This resolver writes only supported official ATS/direct candidates; job_cache and Telegram are untouched.",
+  "config": {
+    "limit": 10,
+    "offset": 0,
+    "maxResults": 5,
+    "writeSeeds": true
+  },
+  "summary": {
+    "platformLeadsLoaded": 45,
+    "platformLeadsSearched": 10,
+    "queriesRun": 10,
+    "officialResolvedRows": 0,
+    "uniqueSeedCandidates": 0,
+    "rejectedCompanies": 10,
+    "errors": 0
+  },
+  "seedCandidates": [],
+  "resolved": [],
+  "rejected": [
+    {
+      "company": "Decentro",
+      "query": "\"Decentro\" (careers OR jobs OR hiring) \"SDE Intern\" (\"Remote India\" OR \"India Remote\" OR \"India\" OR \"worldwide remote\") (Ashby OR Lever OR Greenhouse OR Workable OR Workday OR Keka OR Freshteam OR PyjamaHR)",
+      "reason": "platform_url_needs_official_company_careers_resolution",
+      "sampleUrl": "https://wellfound.com/company/decentro/jobs"
+    },
+    {
+      "company": "TantrShell",
+      "query": "\"TantrShell\" (careers OR jobs OR hiring) \"Web Developer Intern (Full Stack)\" (\"Remote India\" OR \"India Remote\" OR \"India\" OR \"worldwide remote\") (Ashby OR Lever OR Greenhouse OR Workable OR Workday OR Keka OR Freshteam OR PyjamaHR)",
+      "reason": "unsupported_official_source",
+      "sampleUrl": "https://in.linkedin.com/jobs/view/full-stack-web-developer-intern-at-unified-mentor-jobs-4362741572"
+    },
+    {
+      "company": "Yuktee AI",
+      "query": "\"Yuktee AI\" (careers OR jobs OR hiring) \"Software Engineer\" (\"Remote India\" OR \"India Remote\" OR \"India\" OR \"worldwide remote\") (Ashby OR Lever OR Greenhouse OR Workable OR Workday OR Keka OR Freshteam OR PyjamaHR)",
+      "reason": "unsupported_official_source",
+      "sampleUrl": "https://dailyremote.com/remote-ai-engineer-jobs-in-india"
+    },
+    {
+      "company": "WhatBytes",
+      "query": "\"WhatBytes\" (careers OR jobs OR hiring) \"Flutter Developer Intern (Remote)\" (\"Remote India\" OR \"India Remote\" OR \"India\" OR \"worldwide remote\") (Ashby OR Lever OR Greenhouse OR Workable OR Workday OR Keka OR Freshteam OR PyjamaHR)",
+      "reason": "unsupported_official_source",
+      "sampleUrl": "https://www.ziprecruiter.com/Jobs/Intern-Remote-Flutter-Developer"
+    },
+    {
+      "company": "Sygnius Digital",
+      "query": "\"Sygnius Digital\" (careers OR jobs OR hiring) \"Junior Software Developer\" (\"Remote India\" OR \"India Remote\" OR \"India\" OR \"worldwide remote\") (Ashby OR Lever OR Greenhouse OR Workable OR Workday OR Keka OR Freshteam OR PyjamaHR)",
+      "reason": "unsupported_official_source",
+      "sampleUrl": "https://jobs.workable.com/search/global/remote-software-developer-jobs"
+    },
+    {
+      "company": "TaskLabs",
+      "query": "\"TaskLabs\" (careers OR jobs OR hiring) \"Full Stack SDE Intern- Founding Team\" (\"Remote India\" OR \"India Remote\" OR \"India\" OR \"worldwide remote\") (Ashby OR Lever OR Greenhouse OR Workable OR Workday OR Keka OR Freshteam OR PyjamaHR)",
+      "reason": "platform_url_needs_official_company_careers_resolution",
+      "sampleUrl": "https://wellfound.com/jobs/2707627-full-stack-sde-intern-founding-team"
+    },
+    {
+      "company": "DafoTalk",
+      "query": "\"DafoTalk\" (careers OR jobs OR hiring) \"Backend Engineer (Python/Django)\" (\"Remote India\" OR \"India Remote\" OR \"India\" OR \"worldwide remote\") (Ashby OR Lever OR Greenhouse OR Workable OR Workday OR Keka OR Freshteam OR PyjamaHR)",
+      "reason": "unsupported_official_source",
+      "sampleUrl": "https://dailyremote.com/remote-backend-engineer-jobs-in-india"
+    },
+    {
+      "company": "Kyron Data Tech",
+      "query": "\"Kyron Data Tech\" (careers OR jobs OR hiring) \"Software Engineering Intern – MCP Server Development\" (\"Remote India\" OR \"India Remote\" OR \"India\" OR \"worldwide remote\") (Ashby OR Lever OR Greenhouse OR Workable OR Workday OR Keka OR Freshteam OR PyjamaHR)",
+      "reason": "platform_or_general_url_needs_company_careers_resolution",
+      "sampleUrl": "https://www.glassdoor.co.in/job-listing/software-engineering-intern-mcp-server-development-kyron-data-tech-JV_KO0,50_KE51,66.htm?jl=1010224400074"
+    },
+    {
+      "company": "Obrive Industries",
+      "query": "\"Obrive Industries\" (careers OR jobs OR hiring) \"Internship Full Stack Engineer – Next.js (Website Front-end + Backend)\" (\"Remote India\" OR \"India Remote\" OR \"India\" OR \"worldwide remote\") (Ashby OR Lever OR Greenhouse OR Workable OR Workday OR Keka OR Freshteam OR PyjamaHR)",
+      "reason": "unsupported_official_source",
+      "sampleUrl": "https://in.linkedin.com/jobs/view/full-stack-engineer-graphql-nestjs-next-js-%E2%80%93-india-remote-at-novologic-4363427697"
+    },
+    {
+      "company": "WellMindAi",
+      "query": "\"WellMindAi\" (careers OR jobs OR hiring) \"Android Developer Intern (Kotlin / React Native – Scratch Build)\" (\"Remote India\" OR \"India Remote\" OR \"India\" OR \"worldwide remote\") (Ashby OR Lever OR Greenhouse OR Workable OR Workday OR Keka OR Freshteam OR PyjamaHR)",
+      "reason": "unsupported_official_source",
+      "sampleUrl": "https://www.shine.com/jobs/android-developer-intern-kotlin-react-native-scratch-build/wellmindai/19418040"
+    }
+  ],
+  "errors": []
+}

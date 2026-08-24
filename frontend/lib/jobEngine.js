@@ -3014,6 +3014,7 @@ function getExperienceFit(job, user) {
   const stage = getUserExperienceLevel(user);
   const signals = getExperienceSignals(job);
   const minYears = signals.requiredYears.min;
+  const maxYears = signals.requiredYears.max;
   const stackHitWeight = getStackHitWeight(job, user);
   const level = classifyExperienceLevel(job);
   const seniorOrManager =
@@ -3110,6 +3111,7 @@ function getExperienceFit(job, user) {
       signals.hiddenSeniorText ||
       signals.intermediateTitle ||
       minYears >= 5 ||
+      (minYears === 4 && maxYears === null) ||
       level === "manager" ||
       level === "senior"
     ) {
@@ -3120,13 +3122,20 @@ function getExperienceFit(job, user) {
         status: "experience_rejected",
         reason: signals.intermediateTitle
           ? "Intermediate/mid-level role is not safe for 0-4 YOE"
+          : minYears === 4 && maxYears === null
+            ? "4+ YOE minimum is not safe for 0-4 YOE"
           : signals.hiddenSeniorText
             ? "JD describes a senior role"
           : "Not junior-friendly for 0-4 YOE",
       };
     }
 
-    if (signals.sde2PlusTitle || minYears === 3 || minYears === 4 || level === "mid") {
+    if (
+      signals.sde2PlusTitle ||
+      minYears === 3 ||
+      (minYears === 4 && maxYears !== null && maxYears <= 4) ||
+      level === "mid"
+    ) {
       return {
         eligible: true,
         hidden: false,
@@ -3172,6 +3181,7 @@ function getExperienceFit(job, user) {
       signals.seniorTitle ||
       signals.hiddenSeniorText ||
       minYears >= 5 ||
+      (minYears === 4 && maxYears === null) ||
       level === "senior" ||
       level === "manager"
     ) {
@@ -3181,6 +3191,55 @@ function getExperienceFit(job, user) {
         label: "senior/manager role hidden",
         status: "experience_rejected",
         reason: "Too senior for selected experience",
+      };
+    }
+
+    if (
+      minYears !== null &&
+      minYears >= 2 &&
+      minYears <= 4 &&
+      (maxYears === null || maxYears <= 4)
+    ) {
+      return {
+        eligible: true,
+        hidden: false,
+        label: "2-4 fit",
+        status: "experience_verified",
+        reason: "Explicit 2-4 YOE requirement",
+      };
+    }
+
+    if (signals.sde2PlusTitle || signals.intermediateTitle || level === "mid") {
+      return {
+        eligible: true,
+        hidden: false,
+        label: "2-4 fit",
+        status: "experience_verified",
+        reason: "Mid-level title fits selected experience",
+      };
+    }
+
+    if (
+      signals.entryTitle ||
+      level === "early" ||
+      (minYears !== null && minYears < 2)
+    ) {
+      return {
+        eligible: false,
+        hidden: true,
+        label: "too junior hidden",
+        status: "experience_rejected",
+        reason: "Too junior for selected 2-4 YOE experience",
+      };
+    }
+
+    if (level === "unknown") {
+      return {
+        eligible: true,
+        hidden: false,
+        label: "open level",
+        status: "open_level",
+        reason: "No hard 2-4 YOE requirement found",
       };
     }
 

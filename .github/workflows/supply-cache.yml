@@ -33,6 +33,7 @@ jobs:
         with:
           path: |
             data/supply-memory/state.json
+            data/mission-proof-history.json
             reports/web-discovery-usage-ledger.json
           key: nextoffer-supply-memory-${{ github.run_id }}
           restore-keys: |
@@ -65,9 +66,12 @@ jobs:
             reports/role-release-readiness-latest.*
             reports/daily-quality-gate-latest.*
             reports/delivery-gate-audit-latest.*
+            reports/mission-proof-latest.*
+            reports/mission-proof-*.*
             reports/source-health-latest.*
             reports/visible-winner-backtrace-leads-latest.*
             reports/warm-strict-india-cache-radar-latest.json
             data/supply-memory/state.json
+            data/mission-proof-history.json
           if-no-files-found: ignore
           retention-days: 30

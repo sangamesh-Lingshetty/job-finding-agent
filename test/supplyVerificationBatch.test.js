@@ -7,6 +7,7 @@ const test = require("node:test");
 const {
   buildCandidatePool,
   buildVerificationBatch,
+  candidateMissionSignals,
   candidateSurfaceId,
   prioritizeCandidatePool,
 } = require("../scripts/run-supply-verification-batch");
@@ -136,6 +137,74 @@ test("verification batch prioritizes missing queue surfaces before already remem
   assert.deepEqual(
     prioritized.map((candidate) => candidate.name),
     ["Missing Queue Producer", "Known Queue Producer"],
+  );
+});
+
+test("verification batch ranks mission evidence before generic queue rows", () => {
+  const memory = createEmptyMemory("2026-08-23T00:00:00.000Z");
+  const candidates = [
+    {
+      name: "Generic Global Board",
+      atsType: "lever",
+      atsSlug: "generic-global-board",
+      source: "companyRegistry",
+      remoteIndiaConfidence: "unverified",
+      indiaHiring: "unverified",
+      discoveryEvidence: "General SaaS company.",
+    },
+    {
+      name: "Remote India Junior Producer",
+      atsType: "pyjamahr",
+      atsSlug: "remote-india-junior-producer",
+      source: "remote-india-product-ats-candidates.json",
+      remoteIndiaConfidence: "high",
+      indiaHiring: "possible",
+      remotePolicy: "india_or_global_ok",
+      discoveryEvidence:
+        "Remote India Associate Software Engineer role with 1-3 years experience.",
+    },
+  ];
+
+  const prioritized = prioritizeCandidatePool(memory, candidates, "missing_first", {
+    missionFirst: true,
+  });
+
+  assert.equal(prioritized[0].name, "Remote India Junior Producer");
+  assert.ok(candidateMissionSignals(prioritized[0]).score > candidateMissionSignals(prioritized[1]).score);
+});
+
+test("verification batch can filter to high mission-score candidates only", () => {
+  const report = {
+    queues: {
+      needsNetworkVerification: [
+        {
+          name: "Generic Global Board",
+          atsType: "lever",
+          atsSlug: "generic-global-board",
+          source: "companyRegistry",
+          remoteIndiaConfidence: "unverified",
+          indiaHiring: "unverified",
+        },
+        {
+          name: "Remote India Junior Producer",
+          atsType: "pyjamahr",
+          atsSlug: "remote-india-junior-producer",
+          source: "remote-india-product-ats-candidates.json",
+          remoteIndiaConfidence: "high",
+          indiaHiring: "possible",
+          remotePolicy: "india_or_global_ok",
+          discoveryEvidence:
+            "Remote India Associate Software Engineer role with 1-3 years experience.",
+        },
+      ],
+    },
+  };
+
+  const pool = buildCandidatePool(report, { scope: "queue", minMissionScore: 80 });
+
+  assert.deepEqual(
+    pool.map((candidate) => candidate.name),
+    ["Remote India Junior Producer"],
   );
 });
 

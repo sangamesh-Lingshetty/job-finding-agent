@@ -79,6 +79,7 @@ const EXACT_SEED_FILES = [
   "india-exact-ats-candidates-batch-3.json",
   "junior-producer-direct-ats-candidates.json",
   "oracle-cloud-exact-ats-candidates.json",
+  "platform-official-source-candidates.json",
   "remote-india-product-ats-candidates.json",
   "role-first-junior-direct-ats-candidates.json",
   "verified-web-direct-ats-candidates.json",

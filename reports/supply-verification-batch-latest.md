@@ -1,6 +1,6 @@
 # Supply Verification Batch
 
-Generated: 2026-08-23T16:31:33.971Z
+Generated: 2026-08-24T19:31:13.232Z
 
 ## Rule
 
@@ -8,59 +8,57 @@ Controlled verification batch. It converts supported supply:500 queue rows into 
 
 ## Summary
 
-- Candidate pool: 587
-- Candidate pool already remembered: 86
-- Candidate pool missing from memory: 501
-- Selected this batch: 30
-- Surfaces added to memory: 30
-- Companies added to memory: 24
-- Already remembered: 0
-- Newly remembered: 30
-- Diff jobs fetched: 0
-- Diff strong matches: 0
-- Diff remote strong matches: 0
+- Candidate pool: 24
+- Candidate pool already remembered: 24
+- Candidate pool missing from memory: 0
+- Selected this batch: 10
+- Surfaces added to memory: 0
+- Companies added to memory: 0
+- Already remembered: 10
+- Newly remembered: 0
+- Diff jobs fetched: 488
+- Diff strong matches: 1
+- Diff remote strong matches: 1
 - Diff cache saved: 0
 
 ## Selected
 
 | Company | ATS | Source | Status | Remembered |
 | --- | --- | --- | --- | --- |
-| Cashfree Payments | official_jsonld | official-jsonld-candidates.json | candidate | new |
-| CleverTap | official_jsonld | official-jsonld-candidates.json | candidate | new |
-| CRED | official_jsonld | official-jsonld-candidates.json | candidate | new |
-| MoEngage | official_jsonld | official-jsonld-candidates.json | candidate | new |
-| Multiplier | official_jsonld | official-jsonld-candidates.json | candidate | new |
-| Observe.AI | official_jsonld | official-jsonld-candidates.json | candidate | new |
-| PhonePe | official_jsonld | official-jsonld-candidates.json | candidate | new |
-| Yellow.ai | official_jsonld | official-jsonld-candidates.json | candidate | new |
-| Zepto | official_jsonld | official-jsonld-candidates.json | candidate | new |
-| Airbyte | ashby | companyRegistry | candidate | new |
-| Astral | ashby | companyRegistry | candidate | new |
-| Cal.Com | ashby | companyRegistry | candidate | new |
-| Clerk | ashby | companyRegistry | candidate | new |
-| Cursor | ashby | companyRegistry | candidate | new |
-| Deel | ashby | companyRegistry | candidate | new |
-| Dub | ashby | companyRegistry | candidate | new |
-| Leapsome | ashby | companyRegistry | candidate | new |
-| Linear | ashby | companyRegistry | candidate | new |
-| Mercury | ashby | companyRegistry | candidate | new |
-| Mintlify | ashby | companyRegistry | candidate | new |
-| Modal | ashby | companyRegistry | candidate | new |
-| Neon | ashby | companyRegistry | candidate | new |
-| Perplexity | ashby | companyRegistry | candidate | new |
-| Personio | ashby | companyRegistry | candidate | new |
-| Posthog | ashby | companyRegistry | candidate | new |
-| Qdrant | ashby | companyRegistry | candidate | new |
-| Remote | ashby | companyRegistry | candidate | new |
-| Replicate | ashby | companyRegistry | candidate | new |
-| Resend | ashby | companyRegistry | candidate | new |
-| Trigger.Dev | ashby | companyRegistry | candidate | new |
+| JumpCloud | lever | remote-india-product-ats-candidates.json | verified | existing |
+| Smartsheet | greenhouse | remote-india-product-ats-candidates.json | verified | existing |
+| ElevenLabs | ashby | remote-india-product-ats-candidates.json | verified | existing |
+| FurtherAI | ashby | remote-india-product-ats-candidates.json | verified | existing |
+| Hopper | ashby | remote-india-product-ats-candidates.json | verified | existing |
+| Reacher | ashby | remote-india-product-ats-candidates.json | verified | existing |
+| RevenueBase | ashby | remote-india-product-ats-candidates.json | verified | existing |
+| Sardine | ashby | remote-india-product-ats-candidates.json | verified | existing |
+| H1 | lever | remote-india-product-ats-candidates.json | verified | existing |
+| Socure | ashby | india-exact-ats-candidates-batch-2.json | verified | existing |
+
+## Mission Selection
+
+- Mission-first selection: yes
+- Selected mission score avg/max: 132/170
+
+| Company | Score | Reasons |
+| --- | --- | --- |
+| JumpCloud | 170 | explicit_remote_india_text, india_location_text, explicit_0_4_years_text, software_role_text, strong_supported_ats, mission_seed_source |
+| Smartsheet | 160 | explicit_remote_india_text, india_location_text, early_career_title_text, software_role_text, strong_supported_ats, mission_seed_source |
+| ElevenLabs | 125 | explicit_remote_india_text, india_location_text, software_role_text, strong_supported_ats, mission_seed_source, exact_seed_source |
+| FurtherAI | 125 | explicit_remote_india_text, india_location_text, software_role_text, strong_supported_ats, mission_seed_source, exact_seed_source |
+| Hopper | 125 | explicit_remote_india_text, india_location_text, software_role_text, strong_supported_ats, mission_seed_source, exact_seed_source |
+| Reacher | 125 | explicit_remote_india_text, india_location_text, software_role_text, strong_supported_ats, mission_seed_source, exact_seed_source |
+| RevenueBase | 125 | explicit_remote_india_text, india_location_text, software_role_text, strong_supported_ats, mission_seed_source, exact_seed_source |
+| Sardine | 125 | explicit_remote_india_text, india_location_text, software_role_text, strong_supported_ats, mission_seed_source, exact_seed_source |
+| H1 | 125 | explicit_remote_india_text, india_location_text, software_role_text, strong_supported_ats, mission_seed_source, exact_seed_source |
+| Socure | 110 | explicit_remote_india_text, india_location_text, strong_supported_ats, mission_seed_source, exact_seed_source |
 
 ## Diff
 
-- Attempted: no
+- Attempted: yes
 - Exit code: 0
-- Reason: SUPPLY_VERIFY_BATCH_CRAWL is not enabled
+- Reason: none
 - JSON: reports\supply-verification-batch-diff-latest.json
 - Markdown: reports\supply-verification-batch-diff-latest.md
 

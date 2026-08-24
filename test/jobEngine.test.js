@@ -1862,6 +1862,37 @@ test("0-4 users still accept explicit 2-4 year ranges", () => {
   assert.equal(fit.label, "0-4 fit");
 });
 
+test("0-4 users reject unbounded 4+ year minimums", () => {
+  const juniorFriendlyIndiaUser = {
+    id: "u1-0-4-four-plus",
+    job_role: "Software Engineer",
+    keywords: ["java", "spring"],
+    location: "India / Remote",
+    experience_level: "0-4 years",
+  };
+  const job = {
+    id: "four-plus-minimum",
+    title: "Software Engineer",
+    company: "Example",
+    location: "Remote India",
+    description: "Requires 4+ years of experience building Java and Spring services.",
+    source: "Greenhouse",
+    url: "https://example.com/four-plus-minimum",
+    posted: new Date().toISOString(),
+  };
+
+  const fit = engine.getExperienceFit(job, juniorFriendlyIndiaUser);
+  const queue = engine.buildUserDecisionQueue([job], juniorFriendlyIndiaUser, {
+    applyTodayLimit: 5,
+    goodBackupLimit: 5,
+  });
+
+  assert.equal(fit.status, "experience_rejected");
+  assert.equal(queue.breakdown.level, 1);
+  assert.equal(queue.applyToday.length, 0);
+  assert.equal(queue.goodBackup.length, 0);
+});
+
 test("0-4 users parse mixed 1-5 year ranges without treating the upper bound as standalone senior proof", () => {
   const juniorFriendlyIndiaUser = {
     id: "u1-0-4-mixed-range",
@@ -1938,6 +1969,31 @@ test("2-4 users reject senior titles even when years are omitted", () => {
   assert.equal(validFit.status, "experience_verified");
   assert.equal(queue.breakdown.level, 1);
   assert.deepEqual(sentIds, [validTwoToFourJob.id]);
+});
+
+test("2-4 users keep vague non-senior jobs open-level instead of fake verified", () => {
+  const twoToFourUser = {
+    id: "u1-2-4-vague",
+    job_role: "Backend Engineer",
+    keywords: ["node", "typescript", "api"],
+    location: "India / Remote",
+    experience_level: "2-4 years",
+  };
+  const job = {
+    id: "vague-backend-no-years",
+    title: "Backend Engineer",
+    company: "Example Open Co",
+    location: "Remote India",
+    description: "Build Node.js and TypeScript APIs for a product platform.",
+    source: "ProductCompanyRadar",
+    url: "https://example.com/vague-backend-no-years",
+    posted: new Date().toISOString(),
+  };
+
+  const fit = engine.getExperienceFit(job, twoToFourUser);
+
+  assert.equal(fit.status, "open_level");
+  assert.equal(fit.label, "open level");
 });
 
 test("0-4 users treat months-based experience as early-career proof", () => {

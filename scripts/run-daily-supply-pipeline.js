@@ -62,6 +62,14 @@ function buildStages() {
           process.env.FRESH_SIGNAL_DIFF_TIERED ||
           process.env.DAILY_SUPPLY_DIFF_TIERED ||
           "1",
+        FRESH_SIGNAL_DIFF_MISSION_FIRST:
+          process.env.FRESH_SIGNAL_DIFF_MISSION_FIRST ||
+          process.env.DAILY_SUPPLY_DIFF_MISSION_FIRST ||
+          "1",
+        FRESH_SIGNAL_DIFF_MISSION_SOURCE_POSTED_WINDOW_HOURS:
+          process.env.FRESH_SIGNAL_DIFF_MISSION_SOURCE_POSTED_WINDOW_HOURS ||
+          process.env.DAILY_SUPPLY_DIFF_MISSION_SOURCE_POSTED_WINDOW_HOURS ||
+          "48",
         FRESH_SIGNAL_DIFF_TIER_A_INTERVAL_HOURS:
           process.env.FRESH_SIGNAL_DIFF_TIER_A_INTERVAL_HOURS ||
           process.env.DAILY_SUPPLY_DIFF_TIER_A_INTERVAL_HOURS ||
@@ -138,6 +146,10 @@ function buildStages() {
           process.env.TELEGRAM_CACHE_WINDOW_DAYS ||
           "7",
       },
+    }),
+    stage("mission_proof", ["scripts/build-mission-proof-report.js"], {
+      timeoutMs: numberEnv("DAILY_SUPPLY_MISSION_PROOF_TIMEOUT_MS", 60 * 1000),
+      required: process.env.DAILY_SUPPLY_REQUIRE_MISSION_PROOF === "1",
     }),
     stage("role_family_supply_health", ["scripts/build-role-family-supply-health.js"], {
       timeoutMs: numberEnv("DAILY_SUPPLY_ROLE_FAMILY_TIMEOUT_MS", 60 * 1000),
@@ -243,6 +255,7 @@ function buildSummary() {
   const diff = readJson(path.join(REPORTS_DIR, "fresh-diff-latest.json"));
   const quality = readJson(path.join(REPORTS_DIR, "daily-quality-gate-latest.json"));
   const deliveryGate = readJson(path.join(REPORTS_DIR, "delivery-gate-audit-latest.json"));
+  const mission = readJson(path.join(REPORTS_DIR, "mission-proof-latest.json"));
   const delivery = quality.finalPreview?.dailyDelivery || {};
 
   return {
@@ -300,6 +313,18 @@ function buildSummary() {
       cacheActivePreview: Number(deliveryGate.cache?.activePreview || 0),
       cacheActiveFreshDelivery: Number(deliveryGate.cache?.activeFreshDelivery || 0),
     },
+    missionProof: {
+      generatedAt: mission.generatedAt || "",
+      status: mission.status || "missing",
+      missionNewToday: Number(mission.summary?.missionNewToday || 0),
+      missionFreshWindow: Number(mission.summary?.missionFreshWindow || 0),
+      remoteFirstStrong: Number(mission.summary?.remoteFirstStrong || 0),
+      explicitRemoteIndiaStrong: Number(mission.summary?.explicitRemoteIndiaStrong || 0),
+      backupRemoteOpenLevel: Number(mission.summary?.backupRemoteOpenLevel || 0),
+      openExperienceRisk: Number(mission.summary?.openExperienceRisk || 0),
+      currentPassStreakDays: Number(mission.summary?.currentPassStreakDays || 0),
+      bottlenecks: Array.isArray(mission.bottlenecks) ? mission.bottlenecks : [],
+    },
     diffCacheWrite: diff.cacheWrite || {},
   };
 }
@@ -309,6 +334,7 @@ function buildMarkdown(report) {
   const fresh = summary.freshSignal || {};
   const quality = summary.dailyQuality || {};
   const deliveryGate = summary.deliveryGate || {};
+  const mission = summary.missionProof || {};
   const lines = [
     "# Daily Supply Pipeline",
     "",
@@ -370,6 +396,12 @@ function buildMarkdown(report) {
     `- Delivery gate sendable/candidates before sent: ${deliveryGate.totalSendableNow || 0}/${deliveryGate.totalCandidatesBeforeSent || 0}`,
     `- Delivery gate blocked by sent history: ${deliveryGate.usersBlockedOnlyBySentHistory || 0} users, ${deliveryGate.totalAlreadySentRejected || 0} rejects`,
     `- Delivery gate active preview/fresh rows: ${deliveryGate.cacheActivePreview || 0}/${deliveryGate.cacheActiveFreshDelivery || 0}`,
+    `- Mission proof status: ${mission.status || "missing"}`,
+    `- Mission new today/fresh window: ${mission.missionNewToday || 0}/${mission.missionFreshWindow || 0}`,
+    `- Mission remote-first/explicit-remote strong: ${mission.remoteFirstStrong || 0}/${mission.explicitRemoteIndiaStrong || 0}`,
+    `- Mission backup open-level/risk: ${mission.backupRemoteOpenLevel || 0}/${mission.openExperienceRisk || 0}`,
+    `- Mission pass streak: ${mission.currentPassStreakDays || 0}/7`,
+    `- Mission bottlenecks: ${(mission.bottlenecks || []).join(", ") || "none"}`,
     "",
     "## Reports",
     "",
@@ -380,6 +412,7 @@ function buildMarkdown(report) {
     "- `reports/role-release-readiness-latest.md`",
     "- `reports/daily-quality-gate-latest.md`",
     "- `reports/delivery-gate-audit-latest.md`",
+    "- `reports/mission-proof-latest.md`",
     "- `reports/source-health-latest.md`",
     "- `reports/role-family-supply-health-latest.md`",
     "- `reports/visible-winner-backtrace-leads-latest.md`",
@@ -393,6 +426,7 @@ function buildMarkdown(report) {
     "- Fresh Signal Engine writes only cache-eligible official-source jobs into `job_cache`; raw web/API leads remain discovery-only.",
     "- Normal production warm upserts fresh jobs and lets cache freshness gates hide stale rows.",
     "- The core launch KPI is 5 fresh strong direct-company ATS jobs/day.",
+    "- The mission KPI is 4-5 fresh remote-first explicit 0-4/2-4 jobs/day for 7 consecutive days.",
     "- Verified startup sources can help preview, but they must not hide a direct ATS supply gap.",
     "- Supply expansion target is approved direct sources 76 -> 120 before chasing broader 500-company volume.",
     "- Promotion rule: India Remote/Worldwide-India role proof + software-family/AI role + 0-4 or 4+ fit + official ATS/company page evidence.",

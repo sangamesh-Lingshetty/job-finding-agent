@@ -4,6 +4,7 @@ const test = require("node:test");
 const {
   createEmptyMemory,
   getSurfaceTier,
+  getMissionSurfaceTier,
   jobFingerprint,
   markSurfaceCrawl,
   selectDueSurfaces,
@@ -16,7 +17,10 @@ const {
 const { selectCacheEligibleJobs } = require("../scripts/lib/jobCacheWriter");
 const { buildStages, buildSummary } = require("../scripts/run-fresh-job-signal-engine");
 const { buildStages: buildDailySupplyStages } = require("../scripts/run-daily-supply-pipeline");
-const { evaluateJob } = require("../scripts/run-supply-diff-crawler");
+const {
+  evaluateJob,
+  isInvalidZeroJobSnapshot,
+} = require("../scripts/run-supply-diff-crawler");
 
 test("supply memory collapses company aliases onto canonical domains", () => {
   const memory = createEmptyMemory("2026-08-23T00:00:00.000Z");
@@ -169,6 +173,75 @@ test("surface producer health promotes useful official sources into tier A", () 
   assert.equal(summary.neverCheckedSurfaces, 1);
 });
 
+test("mission producer health prioritizes remote India early-career surfaces", () => {
+  const memory = createEmptyMemory("2026-08-24T00:00:00.000Z");
+  const missionProducer = upsertHiringSurface(
+    memory,
+    {
+      company: "Remote Mission Co",
+      atsType: "ashby",
+      atsSlug: "remote-mission",
+      status: "verified",
+    },
+    { now: "2026-08-24T00:00:00.000Z", sourceType: "test" },
+  );
+  const genericProducer = upsertHiringSurface(
+    memory,
+    {
+      company: "Generic India Co",
+      atsType: "workday",
+      atsSlug: "generic.wd1.myworkdayjobs.com|generic|careers",
+      status: "verified",
+    },
+    { now: "2026-08-24T00:00:00.000Z", sourceType: "test" },
+  );
+
+  markSurfaceCrawl(memory, genericProducer.id, {
+    now: "2026-08-24T01:00:00.000Z",
+    status: "verified",
+    jobCount: 100,
+    newJobCount: 25,
+    strongMatchCount: 5,
+    remoteStrongMatchCount: 0,
+    cacheEligibleCount: 5,
+  });
+  markSurfaceCrawl(memory, missionProducer.id, {
+    now: "2026-08-24T01:00:00.000Z",
+    status: "verified",
+    jobCount: 5,
+    newJobCount: 2,
+    strongMatchCount: 1,
+    remoteStrongMatchCount: 1,
+    cacheEligibleCount: 1,
+    remoteEarlyCareerJobCount: 1,
+    missionRemoteIndiaJobCount: 2,
+    explicitExperienceFitJobCount: 1,
+    fresh48hMissionJobCount: 1,
+    missionStrongMatchCount: 1,
+  });
+
+  assert.equal(
+    getMissionSurfaceTier(memory.hiringSurfaces[missionProducer.id], "2026-08-24T05:00:00.000Z"),
+    "A",
+  );
+  assert.equal(
+    memory.hiringSurfaces[missionProducer.id].missionStrongMatches30d,
+    1,
+  );
+
+  const due = selectDueSurfaces(memory, {
+    limit: 2,
+    now: "2026-08-24T05:00:00.000Z",
+    tiered: true,
+    missionFirst: true,
+    tierIntervals: { A: 4, B: 24, C: 72 },
+  });
+
+  assert.equal(due[0].companyName, "Remote Mission Co");
+  assert.equal(due[0].missionTier, "A");
+  assert.ok(due[0].missionProducerScore > 0);
+});
+
 test("fresh signal engine runs web radar before memory ingest and diff crawl", () => {
   const stages = buildStages({
     FRESH_SIGNAL_RUN_JOBSPIPE: "0",
@@ -188,6 +261,8 @@ test("fresh signal engine runs web radar before memory ingest and diff crawl", (
   assert.equal(stages[3].env.SUPPLY_DIFF_SURFACE_LIMIT, "120");
   assert.equal(stages[3].env.SUPPLY_DIFF_CONCURRENCY, "4");
   assert.equal(stages[3].env.SUPPLY_DIFF_TIERED, "1");
+  assert.equal(stages[3].env.SUPPLY_DIFF_MISSION_FIRST, "1");
+  assert.equal(stages[3].env.SUPPLY_DIFF_MISSION_SOURCE_POSTED_WINDOW_HOURS, "48");
 });
 
 test("daily supply pipeline starts with fresh signal cache bridge", () => {
@@ -209,6 +284,8 @@ test("daily supply pipeline starts with fresh signal cache bridge", () => {
     assert.equal(stages[0].env.FRESH_SIGNAL_DIFF_SURFACE_LIMIT, "75");
     assert.equal(stages[0].env.FRESH_SIGNAL_DIFF_CONCURRENCY, "4");
     assert.equal(stages[0].env.FRESH_SIGNAL_DIFF_TIERED, "1");
+    assert.equal(stages[0].env.FRESH_SIGNAL_DIFF_MISSION_FIRST, "1");
+    assert.equal(stages[0].env.FRESH_SIGNAL_DIFF_MISSION_SOURCE_POSTED_WINDOW_HOURS, "48");
     assert.equal(stages[0].env.FRESH_SIGNAL_DIFF_TIER_A_INTERVAL_HOURS, "3");
   } finally {
     if (original.FRESH_SIGNAL_TAVILY_QUERY_LIMIT === undefined) {
@@ -242,6 +319,34 @@ test("fresh signal engine does not report stale JobsPipe spend when probe is ski
   assert.equal(summary.jobsPipeProbe.skipped, true);
   assert.equal(summary.jobsPipeProbe.creditsUsed, 0);
   assert.equal(summary.jobsPipeProbe.rawJobs, 0);
+});
+
+test("diff crawler rejects all-zero multi-surface network snapshots", () => {
+  const surfaces = Array.from({ length: 10 }, (_, index) => ({ id: `surface-${index}` }));
+  const surfaceResults = surfaces.map((surface) => ({
+    surfaceId: surface.id,
+    status: "error",
+    jobsFetched: 0,
+    rows: [],
+  }));
+
+  assert.equal(isInvalidZeroJobSnapshot({ surfaces, surfaceResults, allRows: [] }), true);
+  assert.equal(
+    isInvalidZeroJobSnapshot({
+      surfaces,
+      surfaceResults,
+      allRows: [{ job: { id: "job-1" } }],
+    }),
+    false,
+  );
+  assert.equal(
+    isInvalidZeroJobSnapshot({
+      surfaces: surfaces.slice(0, 2),
+      surfaceResults: surfaceResults.slice(0, 2),
+      allRows: [],
+    }),
+    false,
+  );
 });
 
 test("diff freshness does not override an explicit stale posted date", () => {

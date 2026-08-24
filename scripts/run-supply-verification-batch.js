@@ -75,6 +75,98 @@ function normalizeExistingMode(value = "missing_first") {
   return "missing_first";
 }
 
+function missionText(candidate = {}) {
+  return [
+    candidate.name,
+    candidate.atsType,
+    candidate.atsSlug,
+    candidate.careersUrl,
+    candidate.source,
+    candidate.sourceKind,
+    candidate.sourceAction,
+    candidate.discoveryEvidence,
+    ...(Array.isArray(candidate.sampleJobs)
+      ? candidate.sampleJobs.flatMap((job) => [job.title, job.location, job.url, job.posted])
+      : []),
+  ]
+    .map((item) => safeText(item, 1000).toLowerCase())
+    .join(" ");
+}
+
+function candidateMissionSignals(candidate = {}) {
+  const text = missionText(candidate);
+  const atsType = normalizeAtsType(candidate.atsType);
+  const source = safeText(candidate.source, 160).toLowerCase();
+  const sourceKind = safeText(candidate.sourceKind, 160).toLowerCase();
+  const sourceAction = safeText(candidate.sourceAction, 160).toLowerCase();
+  const remoteConfidence = safeText(candidate.remoteIndiaConfidence, 80).toLowerCase();
+  const remotePolicy = safeText(candidate.remotePolicy, 160).toLowerCase();
+  const indiaHiring = safeText(candidate.indiaHiring, 160).toLowerCase();
+  const reasons = [];
+  let score = 0;
+
+  function add(points, reason) {
+    score += points;
+    reasons.push(reason);
+  }
+
+  if (sourceAction.includes("junior") || sourceAction.includes("early")) add(45, "prior_junior_or_early_signal");
+  if (sourceAction.includes("producer")) add(30, "prior_producer_signal");
+  if (remoteConfidence === "high") add(40, "high_remote_india_confidence");
+  else if (remoteConfidence === "medium") add(20, "medium_remote_india_confidence");
+
+  if (remotePolicy === "india_or_global_ok") add(30, "india_or_global_remote_policy");
+  if (indiaHiring === "verified") add(25, "verified_india_hiring");
+  else if (indiaHiring === "possible") add(10, "possible_india_hiring");
+
+  if (/\bremote\s*[-/( ]?\s*india\b|\bindia\s*[-/( ]?\s*remote\b/.test(text)) add(35, "explicit_remote_india_text");
+  if (/\b(global|worldwide|anywhere)\s+remote\b|\bremote\s+(global|worldwide|anywhere)\b/.test(text)) {
+    add(18, "global_remote_text");
+  }
+  if (/\b(india|bengaluru|bangalore|hyderabad|pune|mumbai|gurugram|gurgaon|noida|delhi|chennai)\b/.test(text)) {
+    add(18, "india_location_text");
+  }
+
+  if (/\b(0\s*-\s*4|0\s*to\s*4|0-4|1\s*-\s*3|1\s*to\s*3|2\s*-\s*4|2\s*to\s*4)\s*(years?|yrs?|yoe)\b/.test(text)) {
+    add(45, "explicit_0_4_years_text");
+  }
+  if (/\b(associate|junior|graduate|new grad|sde\s*(i|1)|software engineer\s*(i|1)|intern|internship)\b/.test(text)) {
+    add(35, "early_career_title_text");
+  }
+  if (/\b(backend|frontend|front-end|full stack|fullstack|software engineer|developer|sde|ai engineer|platform engineer)\b/.test(text)) {
+    add(15, "software_role_text");
+  }
+
+  if (["keka", "freshteam", "pyjamahr"].includes(atsType)) add(25, "india_startup_ats");
+  else if (["workday", "oracle_cloud"].includes(atsType)) add(15, "india_enterprise_ats");
+  else if (["ashby", "lever", "greenhouse", "workable", "official_jsonld"].includes(atsType)) {
+    add(12, "strong_supported_ats");
+  }
+
+  if (/remote-india|global-india|india-exact|junior-producer|platform-official/i.test(source)) {
+    add(30, "mission_seed_source");
+  }
+  if (sourceKind === "exact_seed" || sourceKind === "official_jsonld_seed") add(15, "exact_seed_source");
+  if (source === "companyregistry" && remoteConfidence === "unverified" && indiaHiring === "unverified") {
+    score -= 25;
+    reasons.push("generic_registry_without_india_remote_evidence");
+  }
+  if (/\b(senior|staff|principal|lead|manager|architect)\b/.test(text)) {
+    score -= 25;
+    reasons.push("senior_risk_text");
+  }
+
+  score += Math.min(25, Math.max(0, Number(candidate.producerScore || 0)) / 4);
+  score += Math.min(18, Math.max(0, Number(candidate.remoteIndiaJobs30d || 0)) * 3);
+  score += Math.min(18, Math.max(0, Number(candidate.juniorJobs || 0)) * 3);
+  score += Math.min(12, Math.max(0, Number(candidate.freshJobs || 0)) * 2);
+
+  return {
+    score: Math.round(score),
+    reasons: [...new Set(reasons)].slice(0, 6),
+  };
+}
+
 function candidateSurfaceId(candidate = {}) {
   const atsType = normalizeAtsType(candidate.atsType);
   const atsSlug =
@@ -114,6 +206,9 @@ function shouldIncludeCandidate(candidate = {}, options = {}) {
     if (![...targetFilters].some((target) => haystack.includes(target))) return false;
   }
 
+  const minMissionScore = Number(options.minMissionScore || 0);
+  if (minMissionScore > 0 && candidateMissionSignals(candidate).score < minMissionScore) return false;
+
   return true;
 }
 
@@ -149,12 +244,14 @@ function countCandidateMemoryState(memory, candidates = []) {
   );
 }
 
-function prioritizeCandidatePool(memory, candidates = [], existingMode = "missing_first") {
+function prioritizeCandidatePool(memory, candidates = [], existingMode = "missing_first", options = {}) {
   const mode = normalizeExistingMode(existingMode);
+  const missionFirst = options.missionFirst !== false;
   const annotated = candidates.map((candidate, index) => ({
     candidate,
     index,
     remembered: isCandidateRemembered(memory, candidate),
+    mission: candidateMissionSignals(candidate),
   }));
 
   const filtered = annotated.filter((row) => {
@@ -166,11 +263,22 @@ function prioritizeCandidatePool(memory, candidates = [], existingMode = "missin
   if (mode === "missing_first") {
     filtered.sort((left, right) => {
       if (left.remembered !== right.remembered) return left.remembered ? 1 : -1;
+      if (missionFirst && left.mission.score !== right.mission.score) {
+        return right.mission.score - left.mission.score;
+      }
       return left.index - right.index;
     });
   } else if (mode === "existing_first") {
     filtered.sort((left, right) => {
       if (left.remembered !== right.remembered) return left.remembered ? -1 : 1;
+      if (missionFirst && left.mission.score !== right.mission.score) {
+        return right.mission.score - left.mission.score;
+      }
+      return left.index - right.index;
+    });
+  } else if (mode !== "source_order" && missionFirst) {
+    filtered.sort((left, right) => {
+      if (left.mission.score !== right.mission.score) return right.mission.score - left.mission.score;
       return left.index - right.index;
     });
   }
@@ -295,18 +403,22 @@ function buildVerificationBatch(options = {}) {
   const existingMode = normalizeExistingMode(
     options.existingMode || process.env.SUPPLY_VERIFY_BATCH_EXISTING_MODE || "missing_first",
   );
+  const missionFirst = options.missionFirst ?? boolEnv("SUPPLY_VERIFY_BATCH_MISSION_FIRST", true);
   const candidatePool = buildCandidatePool(expansionReport, {
     scope,
     atsTypes: options.atsTypes || csvSetEnv("SUPPLY_VERIFY_BATCH_ATS_TYPES"),
     sources: options.sources || csvSetEnv("SUPPLY_VERIFY_BATCH_SOURCES"),
     targets: options.targets || csvSetEnv("SUPPLY_VERIFY_BATCH_TARGETS"),
+    minMissionScore:
+      options.minMissionScore ?? numberEnv("SUPPLY_VERIFY_BATCH_MIN_MISSION_SCORE", 0),
   });
   const poolMemoryState = countCandidateMemoryState(memory, candidatePool);
-  const prioritizedPool = prioritizeCandidatePool(memory, candidatePool, existingMode);
+  const prioritizedPool = prioritizeCandidatePool(memory, candidatePool, existingMode, { missionFirst });
   const selected = prioritizedPool.slice(offset, offset + limit);
 
   const rows = selected.map((candidate) => {
     const upsert = upsertCandidateSurface(memory, candidate, now);
+    const mission = candidateMissionSignals(candidate);
     return {
       name: candidate.name,
       atsType: normalizeAtsType(candidate.atsType),
@@ -321,6 +433,8 @@ function buildVerificationBatch(options = {}) {
       status: upsert.surface?.status || "",
       target: upsert.id || selectedToTarget(candidate),
       sourceTarget: selectedToTarget(candidate),
+      missionScore: mission.score,
+      missionReasons: mission.reasons,
     };
   });
 
@@ -354,6 +468,8 @@ function buildVerificationBatch(options = {}) {
       offset,
       scope,
       existingMode,
+      missionFirst,
+      minMissionScore: options.minMissionScore ?? numberEnv("SUPPLY_VERIFY_BATCH_MIN_MISSION_SCORE", 0),
       crawl,
       writeCache: options.writeCache ?? boolEnv("SUPPLY_VERIFY_BATCH_WRITE_CACHE", false),
       memoryPath: path.relative(process.cwd(), memoryPath),
@@ -373,6 +489,10 @@ function buildVerificationBatch(options = {}) {
       diffRemoteStrongMatches: diff.summary?.remoteStrongMatches || 0,
       diffCacheSaved: diff.summary?.cacheSavedJobs || 0,
       diffJobsFetched: diff.summary?.jobsFetched || 0,
+      selectedMissionScoreAvg: rows.length
+        ? Math.round(rows.reduce((sum, row) => sum + Number(row.missionScore || 0), 0) / rows.length)
+        : 0,
+      selectedMissionScoreMax: rows.reduce((max, row) => Math.max(max, Number(row.missionScore || 0)), 0),
     },
     selected: rows,
     diff,
@@ -432,6 +552,20 @@ function buildMarkdown(report = {}) {
       ]),
     ),
     "",
+    "## Mission Selection",
+    "",
+    `- Mission-first selection: ${report.config?.missionFirst ? "yes" : "no"}`,
+    `- Selected mission score avg/max: ${s.selectedMissionScoreAvg || 0}/${s.selectedMissionScoreMax || 0}`,
+    "",
+    table(
+      ["Company", "Score", "Reasons"],
+      (report.selected || []).slice(0, 25).map((row) => [
+        row.name,
+        row.missionScore || 0,
+        (row.missionReasons || []).join(", "),
+      ]),
+    ),
+    "",
     "## Diff",
     "",
     `- Attempted: ${report.diff?.attempted ? "yes" : "no"}`,
@@ -475,6 +609,7 @@ module.exports = {
   buildMarkdown,
   buildVerificationBatch,
   candidateSurfaceId,
+  candidateMissionSignals,
   countCandidateMemoryState,
   isCandidateRemembered,
   normalizeExistingMode,

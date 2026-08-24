@@ -12,6 +12,70 @@ Current live lane:
 - Direct/company/ATS-first sources
 - Backup India APIs only after deterministic India eligibility filtering
 
+## 2026-08-25 - Mission Producer Scoring
+
+Brutal diagnosis after adding mission proof:
+
+- The crawler can fetch thousands of official-source jobs, but generic producer
+  scoring still optimizes for "has useful jobs", not the exact product mission.
+- A source that produces many India onsite, hybrid, senior, sales, or broad cache
+  rows is not automatically a good NextOffer mission producer.
+- The mission producer is narrower:
+
+```text
+official source
+  + explicit Remote India/global-India
+  + software/backend/frontend/fullstack/AI
+  + explicit 0-4 or 2-4 experience fit
+  + score >= 80
+  + source posted <=48h, or first-seen only when no source posted date exists
+```
+
+Implementation:
+
+- Supply memory now tracks mission-specific surface metrics:
+  - `remoteEarlyCareerJobs30d`
+  - `missionRemoteIndiaJobs30d`
+  - `explicitExperienceFitJobs30d`
+  - `fresh48hMissionJobs30d`
+  - `missionStrongMatches30d`
+  - `lastMissionJobAt`
+  - `missionProducerScore`
+  - `missionTier`
+- Official diff crawling now defaults to mission-first source selection with
+  `SUPPLY_DIFF_MISSION_FIRST=1`.
+- Fresh Signal Engine and Daily Supply Pipeline pass mission-first diff settings
+  into the crawler by default.
+- `mission:proof` is stricter:
+  - `no_restriction_remote` is backup, not core mission proof.
+  - source-posted jobs older than `48h` are rejected from the mission count even
+    if NextOffer first saw them today.
+  - low-score fresh remote jobs stay backup instead of inflating mission proof.
+
+Strict proof after this change from the latest available source run:
+
+```text
+Source run: 2026-08-23T15:16:22.793Z
+Mission new today: 1/4
+Remote-first strong matches: 5
+Explicit Remote India/global India strong: 4
+Backup no-restriction remote strong: 1
+Stale source-posted mission rejects: 3
+Bottlenecks:
+  - source_run_stale
+  - new_remote_mission_supply
+  - mission_source_freshness
+  - already_sent_replacement_gap
+```
+
+Correct interpretation:
+
+- The previous `5/4` pass was too generous for the mission.
+- The stricter `1/4` result is the honest product truth.
+- Do not relax the proof to feel better.
+- The next operating move is to crawl mission producers first, then run targeted
+  Remote India web radar only when fresh mission supply is below `4`.
+
 ## 2026-08-23 - Delivery Gate Truth
 
 Brutal diagnosis after the admin dashboard showed many fresh/active rows while
@@ -168,6 +232,79 @@ If `cache jobs saved` is zero, discovery did not reach product.
 If `preview new arrivals` is zero, the product is showing backup supply.
 If `Telegram sendable new arrivals` is zero for two consecutive days, increase
 verified official-source surfaces before adding random job boards.
+
+## 2026-08-24 - Mission Proof Gate
+
+Brutal diagnosis after tightening the experience gate:
+
+- Broad cache totals are still not the product truth.
+- "Strong matches" are not enough if they include onsite/hybrid, stale source
+  runs, or open-level roles with no explicit 0-4 / 2-4 proof.
+- The mission must be measured as its own lane:
+
+```text
+fresh/new in latest official diff
+  + remote-first India/global-India eligible
+  + strong match
+  + early/mid 0-4 or 2-4 experience proof
+  + direct official source
+```
+
+Implementation:
+
+- Added `npm run mission:proof`.
+- Report:
+  - `reports/mission-proof-latest.md`
+  - `reports/mission-proof-latest.json`
+  - `data/mission-proof-history.json`
+- Daily supply pipeline now runs `mission_proof` after the delivery gate audit.
+- Intraday official diff workflow now builds mission proof after every diff
+  crawl.
+- GitHub workflows preserve `data/mission-proof-history.json` so the 7-day
+  proof streak can compound across scheduled runners.
+
+Mission KPI:
+
+```text
+4-5 real fresh remote-first 0-4/2-4 jobs/day
+for 7 consecutive days
+0 filler
+```
+
+Current proof from latest available official diff:
+
+```text
+Source run: 2026-08-23T15:16:22.793Z
+Mission new today: 5/4
+Remote-first strong matches: 5
+Explicit Remote India/global India strong: 4
+Open experience risk: 0
+Pass streak: 1/7
+```
+
+Important warning:
+
+- The mission report also checks source-run age.
+- If `source_run_stale` appears, do not claim today's product health from
+  yesterday's diff.
+- Correct move when stale:
+
+```powershell
+npm run supply:fresh:diff
+npm run mission:proof
+npm run delivery:gate
+```
+
+Operating rule:
+
+- If mission proof passes, keep crawling proven producers and preserve the
+  streak.
+- If mission proof fails because remote-first is low, promote only repeated
+  Remote India / global India official producers.
+- If mission proof fails because experience proof is weak, keep open-level jobs
+  as backup only; do not count them toward the mission.
+- If mission proof fails because source data is stale, fix schedule/execution
+  before touching filters or adding APIs.
 
 ## 2026-08-23 - Producer-Tier Crawl And Durable Memory
 
@@ -16772,6 +16909,187 @@ Validation:
 - `node --check test/productCompanyRadar.test.js` passed.
 - `node --test test/productCompanyRadar.test.js` passed.
 - `npm.cmd run quality:daily` completed successfully.
+
+## 2026-08-25 - Platform Company Source Resolver
+
+Goal:
+
+Stop letting Wellfound/Cutshort company discoveries die as markdown/report rows. Platform companies are still discovery fuel only, but the agent now has a narrow bridge that tries to resolve them into supported official hiring surfaces.
+
+Code change:
+
+1. Added `scripts/resolve-platform-company-sources.js`.
+2. Added `npm.cmd run platform:resolve-sources`.
+3. Added `data/company-seeds/platform-official-source-candidates.json` to the existing memory/500 expansion seed list.
+4. Added regression coverage in `test/platformSourceResolver.test.js`.
+
+Operating rule:
+
+- Inputs:
+  - `data/company-seeds/wellfound-startup-source-leads.json`
+  - `reports/wellfound-startup-source-discovery-latest.json`
+  - `reports/role-first-official-backtrace-queue-latest.json`
+  - `reports/cutshort-role-first-official-backtrace-queue-latest.json`
+- The resolver runs a credit-capped Tavily query per company.
+- It accepts only supported official source types:
+  - Ashby
+  - Lever
+  - Greenhouse
+  - Workable / exact JSON-LD job pages
+  - Workday
+  - Oracle Cloud
+  - SmartRecruiters
+  - Keka
+  - Freshteam
+  - PyjamaHR
+  - Recruitee
+  - Personio
+  - Kula
+  - Rippling
+- It rejects platform/job-board URLs as user-visible supply.
+- It does not write `job_cache`.
+- It does not send Telegram.
+- It does not promote companies to the live registry.
+
+Why this matters:
+
+The current Wellfound/Cutshort lane was finding company names, but `supply:500` could not count them because most were `pending_resolution`, not crawlable official sources. This resolver turns a platform lead into:
+
+```text
+platform company lead
+  -> supported official ATS/direct source candidate
+  -> supply memory ingest
+  -> supply:500 expansion queue
+  -> diff crawler verification
+  -> promote only if fresh India 0-4 jobs exist
+```
+
+Correct daily usage:
+
+```text
+npm.cmd run wellfound:startup-source-discovery
+npm.cmd run wellfound:batch-backtrace
+npm.cmd run cutshort:batch-backtrace
+npm.cmd run platform:resolve-sources
+npm.cmd run supply:memory:ingest
+npm.cmd run supply:500
+```
+
+Credit discipline:
+
+- Default platform resolver limit is `10` companies/run.
+- Increase only when the last run produces official source candidates.
+- Do not spend more Tavily credits on Cutshort if its batch report keeps returning `0` role leads.
+
+Next move:
+
+Run the resolver against the current Wellfound queue, ingest memory, then use the diff crawler to prove whether any new source is a producer. If a resolved official source produces zero fresh India 0-4 jobs, keep it as candidate/watch; do not promote it to live delivery.
+
+## 2026-08-25 - Mission-First Verification Batch
+
+Brutal diagnosis:
+
+- `supply:verify:batch` was safely adding supported official sources, but the
+  default queue order could still drift into broad company-registry rows.
+- Broad rows grow the memory count, but they often produce senior, onsite, US/EU,
+  sales, or non-mission jobs.
+- The current mission is not "more remembered companies"; it is fresh
+  Remote India/global-India software `0-4` supply.
+
+Implementation:
+
+- `scripts/run-supply-verification-batch.js` now scores verification candidates
+  for mission evidence before selecting rows.
+- Mission-first selection is on by default:
+
+```powershell
+SUPPLY_VERIFY_BATCH_MISSION_FIRST=1
+```
+
+- The mission score rewards:
+  - explicit `Remote India` / `India Remote`
+  - global/anywhere remote evidence
+  - India office/location evidence
+  - explicit `0-4`, `1-3`, or `2-4` years
+  - junior/associate/graduate/SDE I/intern title evidence
+  - software/backend/frontend/fullstack/AI role evidence
+  - India-heavy ATS families such as Keka, Freshteam, PyjamaHR
+  - exact Remote India/global India seed sources
+  - prior junior/producer evidence
+- The scorer intentionally ignores generic queue reason text such as
+  `needs proof for India freshness`, because that text is attached to every row
+  and is not real job evidence.
+- Added strict quality filtering:
+
+```powershell
+$env:SUPPLY_VERIFY_BATCH_MIN_MISSION_SCORE='60'
+npm.cmd run supply:verify:batch
+```
+
+Live result after this change:
+
+```text
+Broad mission-first batch:
+  Selected: 30
+  Surfaces added: 30
+  Supported candidates missing from memory: 441 -> 411
+
+Strict mission-score batch:
+  Min score: 60
+  Candidate pool: 24
+  Already remembered: 24
+  Missing from memory: 0
+  Selected: JumpCloud, Smartsheet, ElevenLabs, FurtherAI, Hopper,
+            Reacher, RevenueBase, Sardine, H1, Socure
+
+Strict crawl over selected sources:
+  Jobs fetched: 488
+  New fingerprints: 74
+  India-valid jobs: 52
+  0-4 profile-fit jobs: 4
+  Strong matches: 1
+  Remote strong matches: 1
+  Mission strong matches: 0
+```
+
+Important read:
+
+- The strict mission queue is already remembered.
+- Adding more broad sources can grow memory, but it will not automatically solve
+  the daily fresh Remote India `0-4` shortage.
+- The strict crawl found a good JumpCloud remote strong match, but not a mission
+  win because mission proof requires the tighter fresh/source-posted and
+  explicit experience bar.
+- `mission:proof` still reports stale because it reads
+  `reports/fresh-diff-latest.json`, not the temporary verification-batch diff
+  report. Product health must be judged from the main official diff loop.
+
+Correct operating sequence:
+
+```powershell
+# 1. High-quality source selection only
+$env:SUPPLY_VERIFY_BATCH_MIN_MISSION_SCORE='60'
+npm.cmd run supply:verify:batch
+
+# 2. Crawl those remembered high-signal sources
+$env:SUPPLY_VERIFY_BATCH_MIN_MISSION_SCORE='60'
+$env:SUPPLY_VERIFY_BATCH_CRAWL='1'
+npm.cmd run supply:verify:batch
+
+# 3. Main production proof must still run fresh
+npm.cmd run supply:fresh:diff
+npm.cmd run mission:proof
+npm.cmd run delivery:gate
+```
+
+Next move:
+
+- Use strict mission-score batches when the goal is quality.
+- Use broad batches only to grow monitored coverage after the high-signal queue
+  is exhausted.
+- When mission proof is below `4`, run targeted early-career Remote India web
+  radar to discover new exact ATS sources; do not keep adding generic global
+  company-registry rows and expecting 0-4 remote jobs to appear.
 
 ## 2026-08-13 - Saved Platform Leads: Clean Promotion Decisions
 

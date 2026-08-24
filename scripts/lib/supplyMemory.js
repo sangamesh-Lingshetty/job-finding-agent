@@ -223,6 +223,12 @@ function sumRecentCrawls(surface = {}, now = new Date().toISOString(), days = 30
       strongMatches: totals.strongMatches + Number(row.strongMatchCount || 0),
       remoteStrongMatches: totals.remoteStrongMatches + Number(row.remoteStrongMatchCount || 0),
       cacheEligible: totals.cacheEligible + Number(row.cacheEligibleCount || 0),
+      remoteEarlyCareerJobs: totals.remoteEarlyCareerJobs + Number(row.remoteEarlyCareerJobCount || 0),
+      missionRemoteIndiaJobs: totals.missionRemoteIndiaJobs + Number(row.missionRemoteIndiaJobCount || 0),
+      explicitExperienceFitJobs:
+        totals.explicitExperienceFitJobs + Number(row.explicitExperienceFitJobCount || 0),
+      fresh48hMissionJobs: totals.fresh48hMissionJobs + Number(row.fresh48hMissionJobCount || 0),
+      missionStrongMatches: totals.missionStrongMatches + Number(row.missionStrongMatchCount || 0),
       failures: totals.failures + (row.status && !["ok", "verified"].includes(row.status) ? 1 : 0),
     }),
     {
@@ -232,6 +238,11 @@ function sumRecentCrawls(surface = {}, now = new Date().toISOString(), days = 30
       strongMatches: 0,
       remoteStrongMatches: 0,
       cacheEligible: 0,
+      remoteEarlyCareerJobs: 0,
+      missionRemoteIndiaJobs: 0,
+      explicitExperienceFitJobs: 0,
+      fresh48hMissionJobs: 0,
+      missionStrongMatches: 0,
       failures: 0,
     },
   );
@@ -276,6 +287,45 @@ function computeSurfaceProducerScore(surface = {}, now = new Date().toISOString(
   );
 }
 
+function computeSurfaceMissionProducerScore(surface = {}, now = new Date().toISOString()) {
+  const recent = sumRecentCrawls(surface, now);
+  const statusScore =
+    surface.status === "verified" || surface.status === "approved"
+      ? 18
+      : surface.status === "watch"
+        ? 10
+        : surface.status === "candidate"
+          ? 4
+          : 0;
+  const missionQualityScore =
+    recent.fresh48hMissionJobs * 34 +
+    recent.missionStrongMatches * 26 +
+    recent.missionRemoteIndiaJobs * 20 +
+    recent.remoteEarlyCareerJobs * 12 +
+    recent.explicitExperienceFitJobs * 8;
+  const lastMissionScore =
+    Number(surface.lastFresh48hMissionJobCount || 0) * 34 +
+    Number(surface.lastMissionStrongMatchCount || 0) * 24 +
+    Number(surface.lastMissionRemoteIndiaJobCount || 0) * 18;
+  const recentNewScore = Math.min(12, recent.newJobs * 2);
+  const genericLeakScore = Math.min(12, recent.remoteStrongMatches * 3 + recent.cacheEligible * 2);
+  const emptyPenalty = Math.min(30, Number(surface.consecutiveMissionEmptyChecks || 0) * 6);
+  const failPenalty = surface.failReason ? 8 : 0;
+
+  return Math.max(
+    0,
+    Math.round(
+      statusScore +
+        missionQualityScore +
+        lastMissionScore +
+        recentNewScore +
+        genericLeakScore -
+        emptyPenalty -
+        failPenalty,
+    ),
+  );
+}
+
 function getSurfaceTier(surface = {}, now = new Date().toISOString()) {
   const recent = sumRecentCrawls(surface, now);
   const lastStrong = Number(surface.lastStrongMatchCount || 0);
@@ -312,15 +362,52 @@ function getSurfaceTier(surface = {}, now = new Date().toISOString()) {
   return "C";
 }
 
+function getMissionSurfaceTier(surface = {}, now = new Date().toISOString()) {
+  const recent = sumRecentCrawls(surface, now);
+  const lastFreshMission = Number(surface.lastFresh48hMissionJobCount || 0);
+  const lastMissionStrong = Number(surface.lastMissionStrongMatchCount || 0);
+  const lastRemoteEarly = Number(surface.lastRemoteEarlyCareerJobCount || 0);
+
+  if (
+    recent.fresh48hMissionJobs > 0 ||
+    recent.missionStrongMatches > 0 ||
+    lastFreshMission > 0 ||
+    lastMissionStrong > 0
+  ) {
+    return "A";
+  }
+
+  if (
+    recent.missionRemoteIndiaJobs > 0 ||
+    recent.remoteEarlyCareerJobs > 0 ||
+    lastRemoteEarly > 0 ||
+    Number(surface.missionProducerScore || 0) >= 45
+  ) {
+    return "B";
+  }
+
+  if (["verified", "approved", "watch"].includes(surface.status)) {
+    return "C";
+  }
+
+  return getSurfaceTier(surface, now);
+}
+
 function surfaceTierRank(surfaceOrTier = {}, now = new Date().toISOString()) {
   const tier =
     typeof surfaceOrTier === "string" ? surfaceOrTier : getSurfaceTier(surfaceOrTier, now);
   return SURFACE_TIER_RANK[tier] || SURFACE_TIER_RANK.C;
 }
 
+function missionSurfaceTierRank(surfaceOrTier = {}, now = new Date().toISOString()) {
+  const tier =
+    typeof surfaceOrTier === "string" ? surfaceOrTier : getMissionSurfaceTier(surfaceOrTier, now);
+  return SURFACE_TIER_RANK[tier] || SURFACE_TIER_RANK.C;
+}
+
 function surfaceTierIntervalHours(surface = {}, options = {}) {
   const now = options.now || new Date().toISOString();
-  const tier = getSurfaceTier(surface, now);
+  const tier = options.missionFirst ? getMissionSurfaceTier(surface, now) : getSurfaceTier(surface, now);
   const intervals = {
     ...DEFAULT_TIER_INTERVAL_HOURS,
     ...(options.tierIntervals || {}),
@@ -330,11 +417,15 @@ function surfaceTierIntervalHours(surface = {}, options = {}) {
 
 function annotateSurface(surface = {}, now = new Date().toISOString()) {
   const tier = getSurfaceTier(surface, now);
+  const missionTier = getMissionSurfaceTier(surface, now);
   const producerScore = computeSurfaceProducerScore(surface, now);
+  const missionProducerScore = computeSurfaceMissionProducerScore(surface, now);
   return {
     ...surface,
     tier,
+    missionTier,
     producerScore,
+    missionProducerScore,
   };
 }
 
@@ -454,15 +545,29 @@ function upsertHiringSurface(memory, surface = {}, meta = {}) {
     lastStrongMatchCount: Number(existing.lastStrongMatchCount || 0),
     lastRemoteStrongMatchCount: Number(existing.lastRemoteStrongMatchCount || 0),
     lastCacheEligibleCount: Number(existing.lastCacheEligibleCount || 0),
+    lastRemoteEarlyCareerJobCount: Number(existing.lastRemoteEarlyCareerJobCount || 0),
+    lastMissionRemoteIndiaJobCount: Number(existing.lastMissionRemoteIndiaJobCount || 0),
+    lastExplicitExperienceFitJobCount: Number(existing.lastExplicitExperienceFitJobCount || 0),
+    lastFresh48hMissionJobCount: Number(existing.lastFresh48hMissionJobCount || 0),
+    lastMissionStrongMatchCount: Number(existing.lastMissionStrongMatchCount || 0),
     jobsSeen30d: Number(existing.jobsSeen30d || 0),
     qualifiedJobs30d: Number(existing.qualifiedJobs30d || 0),
     remoteIndiaJobs30d: Number(existing.remoteIndiaJobs30d || 0),
     newJobs30d: Number(existing.newJobs30d || 0),
+    remoteEarlyCareerJobs30d: Number(existing.remoteEarlyCareerJobs30d || 0),
+    missionRemoteIndiaJobs30d: Number(existing.missionRemoteIndiaJobs30d || 0),
+    explicitExperienceFitJobs30d: Number(existing.explicitExperienceFitJobs30d || 0),
+    fresh48hMissionJobs30d: Number(existing.fresh48hMissionJobs30d || 0),
+    missionStrongMatches30d: Number(existing.missionStrongMatches30d || 0),
     producerScore: Number(existing.producerScore || 0),
+    missionProducerScore: Number(existing.missionProducerScore || 0),
     tier: existing.tier || "",
+    missionTier: existing.missionTier || "",
     consecutiveEmptyChecks: Number(existing.consecutiveEmptyChecks || 0),
+    consecutiveMissionEmptyChecks: Number(existing.consecutiveMissionEmptyChecks || 0),
     recentCrawls: Array.isArray(existing.recentCrawls) ? existing.recentCrawls : [],
     lastQualifiedJobAt: existing.lastQualifiedJobAt || "",
+    lastMissionJobAt: existing.lastMissionJobAt || "",
     notes: safeText(surface.notes || existing.notes || "", 1600),
   };
 
@@ -607,6 +712,9 @@ function selectDueSurfaces(memory, options = {}) {
   const offset = Math.max(0, Number(options.offset ?? 0));
   const minIntervalHours = Math.max(0, Number(options.minIntervalHours ?? 0));
   const tiered = Boolean(options.tiered);
+  const missionFirst = !["0", "false", "no", "off"].includes(
+    String(options.missionFirst ?? process.env.SUPPLY_DIFF_MISSION_FIRST ?? "0").trim().toLowerCase(),
+  );
   const atsTypes = new Set((options.atsTypes || []).map((type) => safeText(type, 80).toLowerCase()).filter(Boolean));
   const targets = new Set((options.targets || []).map((target) => safeText(target, 240).toLowerCase()).filter(Boolean));
 
@@ -635,6 +743,7 @@ function selectDueSurfaces(memory, options = {}) {
             now,
             minIntervalHours,
             tierIntervals: options.tierIntervals,
+            missionFirst,
           })
         : minIntervalHours;
       if (requiredIntervalHours === 0) return true;
@@ -643,6 +752,13 @@ function selectDueSurfaces(memory, options = {}) {
       return nowMs - lastChecked >= requiredIntervalHours * 60 * 60 * 1000;
     })
     .sort((left, right) => {
+      if (missionFirst) {
+        const missionTierDelta = missionSurfaceTierRank(right, now) - missionSurfaceTierRank(left, now);
+        if (missionTierDelta !== 0) return missionTierDelta;
+        const missionScoreDelta =
+          Number(right.missionProducerScore || 0) - Number(left.missionProducerScore || 0);
+        if (missionScoreDelta !== 0) return missionScoreDelta;
+      }
       const tierDelta = surfaceTierRank(right, now) - surfaceTierRank(left, now);
       if (tierDelta !== 0) return tierDelta;
       const leftNeverChecked = left.lastCheckedAt ? 0 : 1;
@@ -670,6 +786,11 @@ function markSurfaceCrawl(memory, surfaceId, patch = {}) {
   const strongMatchCount = Number(patch.strongMatchCount || 0);
   const remoteStrongMatchCount = Number(patch.remoteStrongMatchCount || 0);
   const cacheEligibleCount = Number(patch.cacheEligibleCount || 0);
+  const remoteEarlyCareerJobCount = Number(patch.remoteEarlyCareerJobCount || 0);
+  const missionRemoteIndiaJobCount = Number(patch.missionRemoteIndiaJobCount || 0);
+  const explicitExperienceFitJobCount = Number(patch.explicitExperienceFitJobCount || 0);
+  const fresh48hMissionJobCount = Number(patch.fresh48hMissionJobCount || 0);
+  const missionStrongMatchCount = Number(patch.missionStrongMatchCount || 0);
 
   surface.lastCheckedAt = now;
   surface.lastSeenAt = now;
@@ -679,16 +800,28 @@ function markSurfaceCrawl(memory, surfaceId, patch = {}) {
   surface.lastStrongMatchCount = strongMatchCount;
   surface.lastRemoteStrongMatchCount = remoteStrongMatchCount;
   surface.lastCacheEligibleCount = cacheEligibleCount;
+  surface.lastRemoteEarlyCareerJobCount = remoteEarlyCareerJobCount;
+  surface.lastMissionRemoteIndiaJobCount = missionRemoteIndiaJobCount;
+  surface.lastExplicitExperienceFitJobCount = explicitExperienceFitJobCount;
+  surface.lastFresh48hMissionJobCount = fresh48hMissionJobCount;
+  surface.lastMissionStrongMatchCount = missionStrongMatchCount;
   surface.consecutiveEmptyChecks =
     jobCount > 0 || strongMatchCount > 0 || cacheEligibleCount > 0
       ? 0
       : Number(surface.consecutiveEmptyChecks || 0) + 1;
+  surface.consecutiveMissionEmptyChecks =
+    remoteEarlyCareerJobCount > 0 || missionRemoteIndiaJobCount > 0 || missionStrongMatchCount > 0
+      ? 0
+      : Number(surface.consecutiveMissionEmptyChecks || 0) + 1;
 
   if (newJobCount || strongMatchCount) {
     surface.lastNewJobAt = now;
   }
   if (strongMatchCount || remoteStrongMatchCount || cacheEligibleCount) {
     surface.lastQualifiedJobAt = now;
+  }
+  if (fresh48hMissionJobCount || missionStrongMatchCount) {
+    surface.lastMissionJobAt = now;
   }
 
   surface.recentCrawls = Array.isArray(surface.recentCrawls) ? surface.recentCrawls : [];
@@ -700,6 +833,11 @@ function markSurfaceCrawl(memory, surfaceId, patch = {}) {
     strongMatchCount,
     remoteStrongMatchCount,
     cacheEligibleCount,
+    remoteEarlyCareerJobCount,
+    missionRemoteIndiaJobCount,
+    explicitExperienceFitJobCount,
+    fresh48hMissionJobCount,
+    missionStrongMatchCount,
     failReason: surface.failReason,
   });
   const nowMs = parseTime(now) || Date.now();
@@ -716,13 +854,22 @@ function markSurfaceCrawl(memory, surfaceId, patch = {}) {
   surface.qualifiedJobs30d = recent.strongMatches;
   surface.remoteIndiaJobs30d = recent.remoteStrongMatches;
   surface.newJobs30d = recent.newJobs;
+  surface.remoteEarlyCareerJobs30d = recent.remoteEarlyCareerJobs;
+  surface.missionRemoteIndiaJobs30d = recent.missionRemoteIndiaJobs;
+  surface.explicitExperienceFitJobs30d = recent.explicitExperienceFitJobs;
+  surface.fresh48hMissionJobs30d = recent.fresh48hMissionJobs;
+  surface.missionStrongMatches30d = recent.missionStrongMatches;
   surface.producerScore = computeSurfaceProducerScore(surface, now);
+  surface.missionProducerScore = computeSurfaceMissionProducerScore(surface, now);
   surface.tier = getSurfaceTier(surface, now);
+  surface.missionTier = getMissionSurfaceTier(surface, now);
 
   if (patch.status) {
     surface.status = strongerStatus(surface.status || "candidate", patch.status);
     surface.tier = getSurfaceTier(surface, now);
     surface.producerScore = computeSurfaceProducerScore(surface, now);
+    surface.missionTier = getMissionSurfaceTier(surface, now);
+    surface.missionProducerScore = computeSurfaceMissionProducerScore(surface, now);
   }
   return surface;
 }
@@ -763,6 +910,7 @@ function summarizeMemory(memory = {}) {
     tierB: tierCounts.B || 0,
     tierC: tierCounts.C || 0,
     producingSurfaces: surfaces.filter((surface) => Number(surface.producerScore || 0) >= 50).length,
+    missionProducingSurfaces: surfaces.filter((surface) => Number(surface.missionProducerScore || 0) >= 50).length,
     lastCrawlRuns: Array.isArray(memory.crawlRuns) ? memory.crawlRuns.length : 0,
   };
 }
@@ -775,8 +923,10 @@ module.exports = {
   canonicalUrl,
   companyDomainFromUrl,
   computeSurfaceProducerScore,
+  computeSurfaceMissionProducerScore,
   createEmptyMemory,
   getSurfaceTier,
+  getMissionSurfaceTier,
   getHost,
   inferSurfaceUrl,
   isOfficialAtsHost,

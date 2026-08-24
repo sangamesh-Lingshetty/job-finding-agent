@@ -33,6 +33,7 @@ jobs:
         with:
           path: |
             data/supply-memory/state.json
+            data/mission-proof-history.json
             reports/web-discovery-usage-ledger.json
           key: nextoffer-supply-memory-${{ github.run_id }}
           restore-keys: |
@@ -54,6 +55,9 @@ jobs:
           SUPPLY_DIFF_TIER_B_INTERVAL_HOURS: "24"
           SUPPLY_DIFF_TIER_C_INTERVAL_HOURS: "72"
 
+      - name: Build Mission Proof
+        run: npm run mission:proof
+
       - name: Preserve Intraday Supply Reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -62,6 +66,9 @@ jobs:
           path: |
             reports/supply-memory-latest.*
             reports/fresh-diff-latest.*
+            reports/mission-proof-latest.*
+            reports/mission-proof-*.*
             data/supply-memory/state.json
+            data/mission-proof-history.json
           if-no-files-found: ignore
           retention-days: 30

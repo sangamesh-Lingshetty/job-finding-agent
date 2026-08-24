@@ -1,6 +1,6 @@
 # Wellfound Startup Source Pipeline
 
-Generated: 2026-08-14T20:03:09.382Z
+Generated: 2026-08-24T19:02:57.539Z
 
 ## Rule
 

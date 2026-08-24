@@ -102,6 +102,14 @@ function buildStages(env = process.env) {
           env.FRESH_SIGNAL_DIFF_TIERED ||
           env.SUPPLY_DIFF_TIERED ||
           "1",
+        SUPPLY_DIFF_MISSION_FIRST:
+          env.FRESH_SIGNAL_DIFF_MISSION_FIRST ||
+          env.SUPPLY_DIFF_MISSION_FIRST ||
+          "1",
+        SUPPLY_DIFF_MISSION_SOURCE_POSTED_WINDOW_HOURS:
+          env.FRESH_SIGNAL_DIFF_MISSION_SOURCE_POSTED_WINDOW_HOURS ||
+          env.SUPPLY_DIFF_MISSION_SOURCE_POSTED_WINDOW_HOURS ||
+          "48",
         SUPPLY_DIFF_TIER_A_INTERVAL_HOURS:
           env.FRESH_SIGNAL_DIFF_TIER_A_INTERVAL_HOURS ||
           env.SUPPLY_DIFF_TIER_A_INTERVAL_HOURS ||
@@ -265,10 +273,15 @@ function buildSummary(stages = []) {
       profileFitJobs: Number(diff.summary?.profileFitJobs || 0),
       strongMatches: Number(diff.summary?.strongMatches || 0),
       remoteStrongMatches: Number(diff.summary?.remoteStrongMatches || 0),
+      remoteEarlyCareerJobs: Number(diff.summary?.remoteEarlyCareerJobs || 0),
+      missionRemoteIndiaJobs: Number(diff.summary?.missionRemoteIndiaJobs || 0),
+      explicitExperienceFitJobs: Number(diff.summary?.explicitExperienceFitJobs || 0),
+      fresh48hMissionJobs: Number(diff.summary?.fresh48hMissionJobs || 0),
       cacheWriteEligibleJobs: Number(diff.summary?.cacheWriteEligibleJobs || 0),
       cacheSavedJobs: Number(diff.summary?.cacheSavedJobs || 0),
       selectedNeverChecked: Number(diff.summary?.selectedNeverChecked || 0),
       selectedKnownProducers: Number(diff.summary?.selectedKnownProducers || 0),
+      selectedMissionProducers: Number(diff.summary?.selectedMissionProducers || 0),
       selectedTierA: Number(diff.summary?.bySelectedTier?.A || 0),
       selectedTierB: Number(diff.summary?.bySelectedTier?.B || 0),
       selectedTierC: Number(diff.summary?.bySelectedTier?.C || 0),
@@ -332,12 +345,17 @@ function buildMarkdown(report = {}) {
     `- Selected tiers A/B/C: ${s.diff?.selectedTierA || 0}/${s.diff?.selectedTierB || 0}/${s.diff?.selectedTierC || 0}`,
     `- Selected never checked: ${s.diff?.selectedNeverChecked || 0}`,
     `- Selected known producers: ${s.diff?.selectedKnownProducers || 0}`,
+    `- Selected mission producers: ${s.diff?.selectedMissionProducers || 0}`,
     `- Jobs fetched: ${s.diff?.jobsFetched || 0}`,
     `- New fingerprints: ${s.diff?.newFingerprints || 0}`,
     `- India-valid jobs: ${s.diff?.indiaValidJobs || 0}`,
     `- 0-4 profile-fit jobs: ${s.diff?.profileFitJobs || 0}`,
     `- Strong matches: ${s.diff?.strongMatches || 0}`,
     `- Remote strong matches: ${s.diff?.remoteStrongMatches || 0}`,
+    `- Remote early-career jobs: ${s.diff?.remoteEarlyCareerJobs || 0}`,
+    `- Mission Remote India/global India jobs: ${s.diff?.missionRemoteIndiaJobs || 0}`,
+    `- Explicit experience-fit jobs: ${s.diff?.explicitExperienceFitJobs || 0}`,
+    `- Fresh <=48h mission jobs: ${s.diff?.fresh48hMissionJobs || 0}`,
     `- Cache-write eligible jobs: ${s.diff?.cacheWriteEligibleJobs || 0}`,
     `- Cache jobs saved: ${s.diff?.cacheSavedJobs || 0}`,
     `- Cache write skipped: ${s.diff?.cacheWriteSkipped ? "yes" : "no"}`,

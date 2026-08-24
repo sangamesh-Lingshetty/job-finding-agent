@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-14T19:30:39.378Z",
+  "generatedAt": "2026-08-24T19:03:04.079Z",
   "purpose": "Role-first junior supply: exact role URLs -> direct ATS proof -> trusted 0-4 India Software Engineer producer seeds.",
   "targetUser": {
     "id": "role-first-junior-gold-software-0-4",
@@ -9,319 +9,32 @@
     "experience_level": "0-4 years"
   },
   "config": {
-    "roleLimit": 20,
+    "roleLimit": 50,
     "roleOffset": 0,
     "fetchTimeoutMs": 25000,
     "companyTimeoutMs": 30000,
     "rateLimitMs": 600,
     "discoveryPageLimit": 2,
-    "manualRoleLeads": "data\\company-seeds\\role-first-junior-role-leads.json",
+    "manualRoleLeads": "data\\company-seeds\\wellfound-remote-export-leads.json",
     "seedOutput": "data\\company-seeds\\role-first-junior-direct-ats-candidates.json",
     "officialBacktraceQueueJson": "reports\\role-first-official-backtrace-queue-latest.json",
     "officialBacktraceQueueMd": "reports\\role-first-official-backtrace-queue-latest.md"
   },
   "summary": {
-    "roleLeadsFound": 39,
-    "roleLeadsInspected": 20,
-    "directAtsResolved": 5,
-    "goldRoleProducers": 2,
+    "roleLeadsFound": 10,
+    "roleLeadsInspected": 10,
+    "directAtsResolved": 0,
+    "goldRoleProducers": 0,
     "seedCandidatesTotal": 1,
     "seedCandidatesAdded": 0,
     "decisions": {
-      "gold_role_producer": 2,
-      "reject_no_0_4_profile_match": 1,
-      "watch_open_level_profile_match": 1,
-      "reject_no_direct_ats_from_role_url": 15,
-      "reject_stale_or_outside_preview_window": 1
+      "reject_no_direct_ats_from_role_url": 10
     }
   },
   "juniorProducerScorecard": {
     "rows": [
       {
-        "company": "Maersk",
-        "atsType": "workday",
-        "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
-        "decisionCounts": {
-          "gold_role_producer": 1
-        },
-        "roleLeadsInspected": 1,
-        "directJobs": 48,
-        "radarJobs": 13,
-        "strictIndia": 12,
-        "previewActiveStrictIndia": 3,
-        "previewProfileMatches": 2,
-        "trustedPreviewJunior": 1,
-        "staleTrustedJunior": 1,
-        "exactRoleMatches": 2,
-        "queueQualified": 2,
-        "producerScore": 292,
-        "nextAction": "keep_high_priority_junior_producer",
-        "leadSamples": [
-          {
-            "title": "Associate Software Engineer",
-            "location": "India, Bengaluru, 560064",
-            "posted": "Posted 14 Days Ago",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
-          }
-        ],
-        "visibleJuniorSamples": [
-          {
-            "title": "Associate Software Engineer",
-            "company": "Maersk",
-            "location": "India, Pune, 411014",
-            "posted": "Posted 4 Days Ago",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 3d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R190317"
-          }
-        ],
-        "staleJuniorSamples": [
-          {
-            "title": "Associate Software Engineer",
-            "company": "Maersk",
-            "location": "India, Pune, 411014",
-            "posted": "Posted 30+ Days Ago",
-            "freshness": "older",
-            "freshnessLabel": "Posted 29d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": 3,
-              "max": 5
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "stale",
-            "deliveryRejectionReason": "stale",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R188339-1"
-          }
-        ],
-        "openLevelSamples": [
-          {
-            "title": "Software Engineer - Java and Spring Boot",
-            "company": "Maersk",
-            "location": "India, Bengaluru, 560064",
-            "posted": "Posted 3 Days Ago",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 2d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "mid",
-            "requiredYears": {
-              "min": 3,
-              "max": 6
-            },
-            "hardJuniorProof": false,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Software-Engineer---Java-and-Spring-Boot_R192175"
-          }
-        ],
-        "repairNotes": []
-      },
-      {
-        "company": "Teachmint",
-        "atsType": "keka",
-        "atsSlug": "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default",
-        "decisionCounts": {
-          "gold_role_producer": 1
-        },
-        "roleLeadsInspected": 1,
-        "directJobs": 26,
-        "radarJobs": 8,
-        "strictIndia": 8,
-        "previewActiveStrictIndia": 8,
-        "previewProfileMatches": 2,
-        "trustedPreviewJunior": 1,
-        "staleTrustedJunior": 0,
-        "exactRoleMatches": 1,
-        "queueQualified": 2,
-        "producerScore": 223,
-        "nextAction": "keep_high_priority_junior_producer",
-        "leadSamples": [
-          {
-            "title": "SDE 1-Android Developer",
-            "location": "Bangalore, KA, India",
-            "posted": "2026-07-24",
-            "url": "https://teachmint.keka.com/careers/jobdetails/135709"
-          }
-        ],
-        "visibleJuniorSamples": [],
-        "staleJuniorSamples": [],
-        "openLevelSamples": [
-          {
-            "title": "SDE 2-Android Developer",
-            "company": "Teachmint",
-            "location": "Bangalore, KA, India",
-            "posted": "2026-08-12",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 2d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "mid",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": false,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://teachmint.keka.com/careers/jobdetails/110919"
-          }
-        ],
-        "repairNotes": []
-      },
-      {
-        "company": "Vertiv Group",
-        "atsType": "oracle_cloud",
-        "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
-        "decisionCounts": {
-          "watch_open_level_profile_match": 1
-        },
-        "roleLeadsInspected": 1,
-        "directJobs": 100,
-        "radarJobs": 55,
-        "strictIndia": 31,
-        "previewActiveStrictIndia": 27,
-        "previewProfileMatches": 1,
-        "trustedPreviewJunior": 0,
-        "staleTrustedJunior": 1,
-        "exactRoleMatches": 1,
-        "queueQualified": 0,
-        "producerScore": 140,
-        "nextAction": "watch_daily_for_fresh_junior_reopen",
-        "leadSamples": [
-          {
-            "title": "Associate Engineer Software",
-            "location": "Pune, India",
-            "posted": "2026-07-11",
-            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
-          }
-        ],
-        "visibleJuniorSamples": [],
-        "staleJuniorSamples": [],
-        "openLevelSamples": [
-          {
-            "title": "Application Development & Support Specialist - Appsheet Developer",
-            "company": "Vertiv Group",
-            "location": "Pune, India",
-            "posted": "2026-08-12",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 2d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "unknown",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": false,
-            "previewScore": 61,
-            "previewTier": "Stretch",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20266137"
-          }
-        ],
-        "repairNotes": [
-          {
-            "decision": "watch_open_level_profile_match",
-            "lead": "Associate Engineer Software",
-            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
-          }
-        ]
-      },
-      {
-        "company": "Canonical",
-        "atsType": "greenhouse",
-        "atsSlug": "canonical",
-        "decisionCounts": {
-          "reject_stale_or_outside_preview_window": 1
-        },
-        "roleLeadsInspected": 1,
-        "directJobs": 30,
-        "radarJobs": 30,
-        "strictIndia": 30,
-        "previewActiveStrictIndia": 0,
-        "previewProfileMatches": 0,
-        "trustedPreviewJunior": 0,
-        "staleTrustedJunior": 0,
-        "exactRoleMatches": 0,
-        "queueQualified": 0,
-        "producerScore": 45,
-        "nextAction": "not_fresh_today_keep_slow_watch",
-        "leadSamples": [
-          {
-            "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
-            "location": "Home based - Worldwide",
-            "posted": "2026-07-10",
-            "url": "https://job-boards.greenhouse.io/canonical/jobs/7957239"
-          }
-        ],
-        "visibleJuniorSamples": [],
-        "staleJuniorSamples": [],
-        "openLevelSamples": [],
-        "repairNotes": [
-          {
-            "decision": "reject_stale_or_outside_preview_window",
-            "lead": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
-            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
-          }
-        ]
-      },
-      {
-        "company": "Scrut Automation",
-        "atsType": "keka",
-        "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
-        "decisionCounts": {
-          "reject_no_0_4_profile_match": 1
-        },
-        "roleLeadsInspected": 1,
-        "directJobs": 8,
-        "radarJobs": 5,
-        "strictIndia": 5,
-        "previewActiveStrictIndia": 1,
-        "previewProfileMatches": 0,
-        "trustedPreviewJunior": 0,
-        "staleTrustedJunior": 0,
-        "exactRoleMatches": 0,
-        "queueQualified": 0,
-        "producerScore": 13,
-        "nextAction": "repair_role_or_0_4_classifier_for_this_company",
-        "leadSamples": [
-          {
-            "title": "Software Engineering Intern",
-            "location": "India, DL, India",
-            "posted": "2026-07-17",
-            "url": "https://scrut.keka.com/careers/jobdetails/151702"
-          }
-        ],
-        "visibleJuniorSamples": [],
-        "staleJuniorSamples": [],
-        "openLevelSamples": [],
-        "repairNotes": [
-          {
-            "decision": "reject_no_0_4_profile_match",
-            "lead": "Software Engineering Intern",
-            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
-          }
-        ]
-      },
-      {
-        "company": "Eaton Corporation",
+        "company": "DafoTalk",
         "atsType": "",
         "atsSlug": "",
         "decisionCounts": {
@@ -341,10 +54,10 @@
         "nextAction": "repair_fetch_or_exact_ats_slug",
         "leadSamples": [
           {
-            "title": "Associate Engineer -Software",
-            "location": "Pune, Maharashtra",
-            "posted": "2026-08-14",
-            "url": "https://www.adzuna.in/details/5841417756?utm_medium=api&utm_source=ecc2f1f3"
+            "title": "Backend Engineer (Python/Django)",
+            "location": "Remote Worldwide",
+            "posted": "2026-08-08",
+            "url": "https://wellfound.com/company/dafotalk/jobs"
           }
         ],
         "visibleJuniorSamples": [],
@@ -353,13 +66,13 @@
         "repairNotes": [
           {
             "decision": "reject_no_direct_ats_from_role_url",
-            "lead": "Associate Engineer -Software",
+            "lead": "Backend Engineer (Python/Django)",
             "reason": "direct ATS did not produce strict India junior supply"
           }
         ]
       },
       {
-        "company": "Gravity AI",
+        "company": "Decentro",
         "atsType": "",
         "atsSlug": "",
         "decisionCounts": {
@@ -379,48 +92,10 @@
         "nextAction": "repair_fetch_or_exact_ats_slug",
         "leadSamples": [
           {
-            "title": "Full Stack Engineer",
-            "location": "Remote India / Bengaluru",
-            "posted": "2026-07-30",
-            "url": "https://wellfound.com/jobs/3991521-full-stack-engineer"
-          }
-        ],
-        "visibleJuniorSamples": [],
-        "staleJuniorSamples": [],
-        "openLevelSamples": [],
-        "repairNotes": [
-          {
-            "decision": "reject_no_direct_ats_from_role_url",
-            "lead": "Full Stack Engineer",
-            "reason": "direct ATS did not produce strict India junior supply"
-          }
-        ]
-      },
-      {
-        "company": "Matrix Requirements",
-        "atsType": "",
-        "atsSlug": "",
-        "decisionCounts": {
-          "reject_no_direct_ats_from_role_url": 1
-        },
-        "roleLeadsInspected": 1,
-        "directJobs": 0,
-        "radarJobs": 0,
-        "strictIndia": 0,
-        "previewActiveStrictIndia": 0,
-        "previewProfileMatches": 0,
-        "trustedPreviewJunior": 0,
-        "staleTrustedJunior": 0,
-        "exactRoleMatches": 0,
-        "queueQualified": 0,
-        "producerScore": 0,
-        "nextAction": "repair_fetch_or_exact_ats_slug",
-        "leadSamples": [
-          {
-            "title": "Full Stack Engineer - Spring Boot + React",
+            "title": "SDE Intern",
             "location": "Remote India",
-            "posted": "2026-07-30",
-            "url": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react"
+            "posted": "2026-08-10",
+            "url": "https://wellfound.com/company/decentro/jobs"
           }
         ],
         "visibleJuniorSamples": [],
@@ -429,13 +104,13 @@
         "repairNotes": [
           {
             "decision": "reject_no_direct_ats_from_role_url",
-            "lead": "Full Stack Engineer - Spring Boot + React",
+            "lead": "SDE Intern",
             "reason": "direct ATS did not produce strict India junior supply"
           }
         ]
       },
       {
-        "company": "PNEUMA",
+        "company": "Kyron Data Tech",
         "atsType": "",
         "atsSlug": "",
         "decisionCounts": {
@@ -455,10 +130,10 @@
         "nextAction": "repair_fetch_or_exact_ats_slug",
         "leadSamples": [
           {
-            "title": "Full Stack Engineer Intern",
-            "location": "Remote India / Bangalore Urban",
-            "posted": "2026-07-28",
-            "url": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern"
+            "title": "Software Engineering Intern – MCP Server Development",
+            "location": "Remote Worldwide",
+            "posted": "2026-08-08",
+            "url": "https://wellfound.com/company/kyron-data-tech/jobs"
           }
         ],
         "visibleJuniorSamples": [],
@@ -467,249 +142,36 @@
         "repairNotes": [
           {
             "decision": "reject_no_direct_ats_from_role_url",
-            "lead": "Full Stack Engineer Intern",
+            "lead": "Software Engineering Intern – MCP Server Development",
             "reason": "direct ATS did not produce strict India junior supply"
           }
         ]
-      }
-    ],
-    "activeJuniorProducers": [
-      {
-        "company": "Maersk",
-        "atsType": "workday",
-        "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
-        "decisionCounts": {
-          "gold_role_producer": 1
-        },
-        "roleLeadsInspected": 1,
-        "directJobs": 48,
-        "radarJobs": 13,
-        "strictIndia": 12,
-        "previewActiveStrictIndia": 3,
-        "previewProfileMatches": 2,
-        "trustedPreviewJunior": 1,
-        "staleTrustedJunior": 1,
-        "exactRoleMatches": 2,
-        "queueQualified": 2,
-        "producerScore": 292,
-        "nextAction": "keep_high_priority_junior_producer",
-        "leadSamples": [
-          {
-            "title": "Associate Software Engineer",
-            "location": "India, Bengaluru, 560064",
-            "posted": "Posted 14 Days Ago",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103"
-          }
-        ],
-        "visibleJuniorSamples": [
-          {
-            "title": "Associate Software Engineer",
-            "company": "Maersk",
-            "location": "India, Pune, 411014",
-            "posted": "Posted 4 Days Ago",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 3d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R190317"
-          }
-        ],
-        "staleJuniorSamples": [
-          {
-            "title": "Associate Software Engineer",
-            "company": "Maersk",
-            "location": "India, Pune, 411014",
-            "posted": "Posted 30+ Days Ago",
-            "freshness": "older",
-            "freshnessLabel": "Posted 29d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": 3,
-              "max": 5
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "stale",
-            "deliveryRejectionReason": "stale",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R188339-1"
-          }
-        ],
-        "openLevelSamples": [
-          {
-            "title": "Software Engineer - Java and Spring Boot",
-            "company": "Maersk",
-            "location": "India, Bengaluru, 560064",
-            "posted": "Posted 3 Days Ago",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 2d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "mid",
-            "requiredYears": {
-              "min": 3,
-              "max": 6
-            },
-            "hardJuniorProof": false,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Software-Engineer---Java-and-Spring-Boot_R192175"
-          }
-        ],
-        "repairNotes": []
       },
       {
-        "company": "Teachmint",
-        "atsType": "keka",
-        "atsSlug": "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default",
+        "company": "Obrive Industries",
+        "atsType": "",
+        "atsSlug": "",
         "decisionCounts": {
-          "gold_role_producer": 1
+          "reject_no_direct_ats_from_role_url": 1
         },
         "roleLeadsInspected": 1,
-        "directJobs": 26,
-        "radarJobs": 8,
-        "strictIndia": 8,
-        "previewActiveStrictIndia": 8,
-        "previewProfileMatches": 2,
-        "trustedPreviewJunior": 1,
-        "staleTrustedJunior": 0,
-        "exactRoleMatches": 1,
-        "queueQualified": 2,
-        "producerScore": 223,
-        "nextAction": "keep_high_priority_junior_producer",
-        "leadSamples": [
-          {
-            "title": "SDE 1-Android Developer",
-            "location": "Bangalore, KA, India",
-            "posted": "2026-07-24",
-            "url": "https://teachmint.keka.com/careers/jobdetails/135709"
-          }
-        ],
-        "visibleJuniorSamples": [],
-        "staleJuniorSamples": [],
-        "openLevelSamples": [
-          {
-            "title": "SDE 2-Android Developer",
-            "company": "Teachmint",
-            "location": "Bangalore, KA, India",
-            "posted": "2026-08-12",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 2d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "mid",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": false,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://teachmint.keka.com/careers/jobdetails/110919"
-          }
-        ],
-        "repairNotes": []
-      }
-    ],
-    "staleJuniorProducers": [
-      {
-        "company": "Vertiv Group",
-        "atsType": "oracle_cloud",
-        "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
-        "decisionCounts": {
-          "watch_open_level_profile_match": 1
-        },
-        "roleLeadsInspected": 1,
-        "directJobs": 100,
-        "radarJobs": 55,
-        "strictIndia": 31,
-        "previewActiveStrictIndia": 27,
-        "previewProfileMatches": 1,
-        "trustedPreviewJunior": 0,
-        "staleTrustedJunior": 1,
-        "exactRoleMatches": 1,
-        "queueQualified": 0,
-        "producerScore": 140,
-        "nextAction": "watch_daily_for_fresh_junior_reopen",
-        "leadSamples": [
-          {
-            "title": "Associate Engineer Software",
-            "location": "Pune, India",
-            "posted": "2026-07-11",
-            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
-          }
-        ],
-        "visibleJuniorSamples": [],
-        "staleJuniorSamples": [],
-        "openLevelSamples": [
-          {
-            "title": "Application Development & Support Specialist - Appsheet Developer",
-            "company": "Vertiv Group",
-            "location": "Pune, India",
-            "posted": "2026-08-12",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 2d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "unknown",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": false,
-            "previewScore": 61,
-            "previewTier": "Stretch",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20266137"
-          }
-        ],
-        "repairNotes": [
-          {
-            "decision": "watch_open_level_profile_match",
-            "lead": "Associate Engineer Software",
-            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
-          }
-        ]
-      }
-    ],
-    "classifierRepairQueue": [
-      {
-        "company": "Scrut Automation",
-        "atsType": "keka",
-        "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
-        "decisionCounts": {
-          "reject_no_0_4_profile_match": 1
-        },
-        "roleLeadsInspected": 1,
-        "directJobs": 8,
-        "radarJobs": 5,
-        "strictIndia": 5,
-        "previewActiveStrictIndia": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
         "previewProfileMatches": 0,
         "trustedPreviewJunior": 0,
         "staleTrustedJunior": 0,
         "exactRoleMatches": 0,
         "queueQualified": 0,
-        "producerScore": 13,
-        "nextAction": "repair_role_or_0_4_classifier_for_this_company",
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
         "leadSamples": [
           {
-            "title": "Software Engineering Intern",
-            "location": "India, DL, India",
-            "posted": "2026-07-17",
-            "url": "https://scrut.keka.com/careers/jobdetails/151702"
+            "title": "Internship Full Stack Engineer – Next.js (Website Front-end + Backend)",
+            "location": "Remote Worldwide",
+            "posted": "2026-08-07",
+            "url": "https://wellfound.com/company/obrive-industries/jobs"
           }
         ],
         "visibleJuniorSamples": [],
@@ -717,16 +179,247 @@
         "openLevelSamples": [],
         "repairNotes": [
           {
-            "decision": "reject_no_0_4_profile_match",
-            "lead": "Software Engineering Intern",
-            "reason": "direct ATS has India jobs but no visible hard 0-4 junior job today"
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Internship Full Stack Engineer – Next.js (Website Front-end + Backend)",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      },
+      {
+        "company": "Sygnius Digital",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Junior Software Developer",
+            "location": "Remote India",
+            "posted": "2026-08-07",
+            "url": "https://wellfound.com/company/sygnius-digital/jobs"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Junior Software Developer",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      },
+      {
+        "company": "TantrShell",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Web Developer Intern (Full Stack)",
+            "location": "Remote India",
+            "posted": "2026-08-10",
+            "url": "https://wellfound.com/company/tantrshell/jobs"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Web Developer Intern (Full Stack)",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      },
+      {
+        "company": "TaskLabs",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Full Stack SDE Intern- Founding Team",
+            "location": "Remote India",
+            "posted": "2026-08-07",
+            "url": "https://wellfound.com/company/tasklabs/jobs"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Full Stack SDE Intern- Founding Team",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      },
+      {
+        "company": "WellMindAi",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Android Developer Intern (Kotlin / React Native – Scratch Build)",
+            "location": "Remote Worldwide",
+            "posted": "2026-08-08",
+            "url": "https://wellfound.com/company/wellmindai/jobs"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Android Developer Intern (Kotlin / React Native – Scratch Build)",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      },
+      {
+        "company": "WhatBytes",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Flutter Developer Intern (Remote)",
+            "location": "Remote Worldwide",
+            "posted": "2026-08-10",
+            "url": "https://wellfound.com/company/whatbytes/jobs"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Flutter Developer Intern (Remote)",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      },
+      {
+        "company": "Yuktee AI",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Software Engineer",
+            "location": "Remote India",
+            "posted": "2026-08-10",
+            "url": "https://wellfound.com/company/yuktee-ai/jobs"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Software Engineer",
+            "reason": "direct ATS did not produce strict India junior supply"
           }
         ]
       }
     ],
+    "activeJuniorProducers": [],
+    "staleJuniorProducers": [],
+    "classifierRepairQueue": [],
     "fetchRepairQueue": [
       {
-        "company": "Eaton Corporation",
+        "company": "DafoTalk",
         "atsType": "",
         "atsSlug": "",
         "decisionCounts": {
@@ -746,10 +439,10 @@
         "nextAction": "repair_fetch_or_exact_ats_slug",
         "leadSamples": [
           {
-            "title": "Associate Engineer -Software",
-            "location": "Pune, Maharashtra",
-            "posted": "2026-08-14",
-            "url": "https://www.adzuna.in/details/5841417756?utm_medium=api&utm_source=ecc2f1f3"
+            "title": "Backend Engineer (Python/Django)",
+            "location": "Remote Worldwide",
+            "posted": "2026-08-08",
+            "url": "https://wellfound.com/company/dafotalk/jobs"
           }
         ],
         "visibleJuniorSamples": [],
@@ -758,13 +451,13 @@
         "repairNotes": [
           {
             "decision": "reject_no_direct_ats_from_role_url",
-            "lead": "Associate Engineer -Software",
+            "lead": "Backend Engineer (Python/Django)",
             "reason": "direct ATS did not produce strict India junior supply"
           }
         ]
       },
       {
-        "company": "Gravity AI",
+        "company": "Decentro",
         "atsType": "",
         "atsSlug": "",
         "decisionCounts": {
@@ -784,48 +477,10 @@
         "nextAction": "repair_fetch_or_exact_ats_slug",
         "leadSamples": [
           {
-            "title": "Full Stack Engineer",
-            "location": "Remote India / Bengaluru",
-            "posted": "2026-07-30",
-            "url": "https://wellfound.com/jobs/3991521-full-stack-engineer"
-          }
-        ],
-        "visibleJuniorSamples": [],
-        "staleJuniorSamples": [],
-        "openLevelSamples": [],
-        "repairNotes": [
-          {
-            "decision": "reject_no_direct_ats_from_role_url",
-            "lead": "Full Stack Engineer",
-            "reason": "direct ATS did not produce strict India junior supply"
-          }
-        ]
-      },
-      {
-        "company": "Matrix Requirements",
-        "atsType": "",
-        "atsSlug": "",
-        "decisionCounts": {
-          "reject_no_direct_ats_from_role_url": 1
-        },
-        "roleLeadsInspected": 1,
-        "directJobs": 0,
-        "radarJobs": 0,
-        "strictIndia": 0,
-        "previewActiveStrictIndia": 0,
-        "previewProfileMatches": 0,
-        "trustedPreviewJunior": 0,
-        "staleTrustedJunior": 0,
-        "exactRoleMatches": 0,
-        "queueQualified": 0,
-        "producerScore": 0,
-        "nextAction": "repair_fetch_or_exact_ats_slug",
-        "leadSamples": [
-          {
-            "title": "Full Stack Engineer - Spring Boot + React",
+            "title": "SDE Intern",
             "location": "Remote India",
-            "posted": "2026-07-30",
-            "url": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react"
+            "posted": "2026-08-10",
+            "url": "https://wellfound.com/company/decentro/jobs"
           }
         ],
         "visibleJuniorSamples": [],
@@ -834,13 +489,13 @@
         "repairNotes": [
           {
             "decision": "reject_no_direct_ats_from_role_url",
-            "lead": "Full Stack Engineer - Spring Boot + React",
+            "lead": "SDE Intern",
             "reason": "direct ATS did not produce strict India junior supply"
           }
         ]
       },
       {
-        "company": "PNEUMA",
+        "company": "Kyron Data Tech",
         "atsType": "",
         "atsSlug": "",
         "decisionCounts": {
@@ -860,10 +515,10 @@
         "nextAction": "repair_fetch_or_exact_ats_slug",
         "leadSamples": [
           {
-            "title": "Full Stack Engineer Intern",
-            "location": "Remote India / Bangalore Urban",
-            "posted": "2026-07-28",
-            "url": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern"
+            "title": "Software Engineering Intern – MCP Server Development",
+            "location": "Remote Worldwide",
+            "posted": "2026-08-08",
+            "url": "https://wellfound.com/company/kyron-data-tech/jobs"
           }
         ],
         "visibleJuniorSamples": [],
@@ -872,7 +527,273 @@
         "repairNotes": [
           {
             "decision": "reject_no_direct_ats_from_role_url",
-            "lead": "Full Stack Engineer Intern",
+            "lead": "Software Engineering Intern – MCP Server Development",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      },
+      {
+        "company": "Obrive Industries",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Internship Full Stack Engineer – Next.js (Website Front-end + Backend)",
+            "location": "Remote Worldwide",
+            "posted": "2026-08-07",
+            "url": "https://wellfound.com/company/obrive-industries/jobs"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Internship Full Stack Engineer – Next.js (Website Front-end + Backend)",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      },
+      {
+        "company": "Sygnius Digital",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Junior Software Developer",
+            "location": "Remote India",
+            "posted": "2026-08-07",
+            "url": "https://wellfound.com/company/sygnius-digital/jobs"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Junior Software Developer",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      },
+      {
+        "company": "TantrShell",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Web Developer Intern (Full Stack)",
+            "location": "Remote India",
+            "posted": "2026-08-10",
+            "url": "https://wellfound.com/company/tantrshell/jobs"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Web Developer Intern (Full Stack)",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      },
+      {
+        "company": "TaskLabs",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Full Stack SDE Intern- Founding Team",
+            "location": "Remote India",
+            "posted": "2026-08-07",
+            "url": "https://wellfound.com/company/tasklabs/jobs"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Full Stack SDE Intern- Founding Team",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      },
+      {
+        "company": "WellMindAi",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Android Developer Intern (Kotlin / React Native – Scratch Build)",
+            "location": "Remote Worldwide",
+            "posted": "2026-08-08",
+            "url": "https://wellfound.com/company/wellmindai/jobs"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Android Developer Intern (Kotlin / React Native – Scratch Build)",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      },
+      {
+        "company": "WhatBytes",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Flutter Developer Intern (Remote)",
+            "location": "Remote Worldwide",
+            "posted": "2026-08-10",
+            "url": "https://wellfound.com/company/whatbytes/jobs"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Flutter Developer Intern (Remote)",
+            "reason": "direct ATS did not produce strict India junior supply"
+          }
+        ]
+      },
+      {
+        "company": "Yuktee AI",
+        "atsType": "",
+        "atsSlug": "",
+        "decisionCounts": {
+          "reject_no_direct_ats_from_role_url": 1
+        },
+        "roleLeadsInspected": 1,
+        "directJobs": 0,
+        "radarJobs": 0,
+        "strictIndia": 0,
+        "previewActiveStrictIndia": 0,
+        "previewProfileMatches": 0,
+        "trustedPreviewJunior": 0,
+        "staleTrustedJunior": 0,
+        "exactRoleMatches": 0,
+        "queueQualified": 0,
+        "producerScore": 0,
+        "nextAction": "repair_fetch_or_exact_ats_slug",
+        "leadSamples": [
+          {
+            "title": "Software Engineer",
+            "location": "Remote India",
+            "posted": "2026-08-10",
+            "url": "https://wellfound.com/company/yuktee-ai/jobs"
+          }
+        ],
+        "visibleJuniorSamples": [],
+        "staleJuniorSamples": [],
+        "openLevelSamples": [],
+        "repairNotes": [
+          {
+            "decision": "reject_no_direct_ats_from_role_url",
+            "lead": "Software Engineer",
             "reason": "direct ATS did not produce strict India junior supply"
           }
         ]
@@ -881,118 +802,272 @@
   },
   "officialBacktraceQueue": [
     {
-      "company": "Eaton Corporation",
-      "title": "Associate Engineer -Software",
-      "location": "Pune, Maharashtra",
-      "posted": "2026-08-14",
-      "source": "AdzunaIndia",
-      "sourceFile": "reports\\junior-source-discovery-leads.json",
-      "roleUrl": "https://www.adzuna.in/details/5841417756?utm_medium=api&utm_source=ecc2f1f3",
-      "decision": "reject_no_direct_ats_from_role_url",
-      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 222,
-      "directAtsCandidates": [],
-      "knownRadarCompany": null,
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "searchQueries": [
-        "\"Eaton Corporation\" careers \"Associate Engineer -Software\"",
-        "\"Eaton Corporation\" jobs \"Associate Engineer -Software\"",
-        "\"Eaton Corporation\" \"Associate Engineer -Software\" \"India\"",
-        "\"Eaton Corporation\" software engineer careers India remote",
-        "\"Eaton Corporation\" Greenhouse jobs",
-        "\"Eaton Corporation\" Lever jobs",
-        "\"Eaton Corporation\" Ashby jobs",
-        "\"Eaton Corporation\" Workable jobs"
-      ],
-      "nextAction": "find_official_careers_url_or_supported_ats"
-    },
-    {
-      "company": "Matrix Requirements",
-      "title": "Full Stack Engineer - Spring Boot + React",
+      "company": "Yuktee AI",
+      "title": "Software Engineer",
       "location": "Remote India",
-      "posted": "2026-07-30",
+      "posted": "2026-08-10",
       "source": "WellfoundVerifiedResearch",
-      "sourceFile": "data\\company-seeds\\role-first-junior-role-leads.json",
-      "roleUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
+      "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+      "roleUrl": "https://wellfound.com/company/yuktee-ai/jobs",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 150,
+      "priorityScore": 160,
       "directAtsCandidates": [],
       "knownRadarCompany": null,
       "companyPages": [],
       "officialDiscoveryUrls": [],
       "searchQueries": [
-        "\"Matrix Requirements\" careers \"Full Stack Engineer - Spring Boot + React\"",
-        "\"Matrix Requirements\" jobs \"Full Stack Engineer - Spring Boot + React\"",
-        "\"Matrix Requirements\" \"Full Stack Engineer - Spring Boot + React\" \"India\"",
-        "\"Matrix Requirements\" software engineer careers India remote",
-        "\"Matrix Requirements\" Greenhouse jobs",
-        "\"Matrix Requirements\" Lever jobs",
-        "\"Matrix Requirements\" Ashby jobs",
-        "\"Matrix Requirements\" Workable jobs"
+        "\"Yuktee AI\" careers \"Software Engineer\"",
+        "\"Yuktee AI\" jobs \"Software Engineer\"",
+        "\"Yuktee AI\" \"Software Engineer\" \"India\"",
+        "\"Yuktee AI\" software engineer careers India remote",
+        "\"Yuktee AI\" Greenhouse jobs",
+        "\"Yuktee AI\" Lever jobs",
+        "\"Yuktee AI\" Ashby jobs",
+        "\"Yuktee AI\" Workable jobs"
       ],
       "nextAction": "find_official_careers_url_or_supported_ats"
     },
     {
-      "company": "Gravity AI",
-      "title": "Full Stack Engineer",
-      "location": "Remote India / Bengaluru",
-      "posted": "2026-07-30",
+      "company": "Decentro",
+      "title": "SDE Intern",
+      "location": "Remote India",
+      "posted": "2026-08-10",
       "source": "WellfoundVerifiedResearch",
-      "sourceFile": "data\\company-seeds\\role-first-junior-role-leads.json",
-      "roleUrl": "https://wellfound.com/jobs/3991521-full-stack-engineer",
+      "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+      "roleUrl": "https://wellfound.com/company/decentro/jobs",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 150,
-      "directAtsCandidates": [],
-      "knownRadarCompany": {
-        "name": "Gravity AI",
-        "atsType": "official_jsonld",
-        "atsSlug": "https://careers.gravity.fast/",
-        "careersUrl": "https://careers.gravity.fast/",
-        "registryStatus": "keep_watch",
-        "indiaHiring": "verified",
-        "remotePolicy": "india_only_until_verified"
-      },
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "searchQueries": [
-        "\"Gravity AI\" careers \"Full Stack Engineer\"",
-        "\"Gravity AI\" jobs \"Full Stack Engineer\"",
-        "\"Gravity AI\" \"Full Stack Engineer\" \"India\"",
-        "\"Gravity AI\" software engineer careers India remote",
-        "\"Gravity AI\" Greenhouse jobs",
-        "\"Gravity AI\" Lever jobs",
-        "\"Gravity AI\" Ashby jobs",
-        "\"Gravity AI\" Workable jobs"
-      ],
-      "nextAction": "repair_or_recheck_existing_radar_company"
-    },
-    {
-      "company": "PNEUMA",
-      "title": "Full Stack Engineer Intern",
-      "location": "Remote India / Bangalore Urban",
-      "posted": "2026-07-28",
-      "source": "WellfoundVerifiedResearch",
-      "sourceFile": "data\\company-seeds\\role-first-junior-role-leads.json",
-      "roleUrl": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern",
-      "decision": "reject_no_direct_ats_from_role_url",
-      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 150,
+      "priorityScore": 160,
       "directAtsCandidates": [],
       "knownRadarCompany": null,
       "companyPages": [],
       "officialDiscoveryUrls": [],
       "searchQueries": [
-        "\"PNEUMA\" careers \"Full Stack Engineer Intern\"",
-        "\"PNEUMA\" jobs \"Full Stack Engineer Intern\"",
-        "\"PNEUMA\" \"Full Stack Engineer Intern\" \"India\"",
-        "\"PNEUMA\" software engineer careers India remote",
-        "\"PNEUMA\" Greenhouse jobs",
-        "\"PNEUMA\" Lever jobs",
-        "\"PNEUMA\" Ashby jobs",
-        "\"PNEUMA\" Workable jobs"
+        "\"Decentro\" careers \"SDE Intern\"",
+        "\"Decentro\" jobs \"SDE Intern\"",
+        "\"Decentro\" \"SDE Intern\" \"India\"",
+        "\"Decentro\" software engineer careers India remote",
+        "\"Decentro\" Greenhouse jobs",
+        "\"Decentro\" Lever jobs",
+        "\"Decentro\" Ashby jobs",
+        "\"Decentro\" Workable jobs"
+      ],
+      "nextAction": "find_official_careers_url_or_supported_ats"
+    },
+    {
+      "company": "TantrShell",
+      "title": "Web Developer Intern (Full Stack)",
+      "location": "Remote India",
+      "posted": "2026-08-10",
+      "source": "WellfoundVerifiedResearch",
+      "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+      "roleUrl": "https://wellfound.com/company/tantrshell/jobs",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 160,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "searchQueries": [
+        "\"TantrShell\" careers \"Web Developer Intern (Full Stack)\"",
+        "\"TantrShell\" jobs \"Web Developer Intern (Full Stack)\"",
+        "\"TantrShell\" \"Web Developer Intern (Full Stack)\" \"India\"",
+        "\"TantrShell\" software engineer careers India remote",
+        "\"TantrShell\" Greenhouse jobs",
+        "\"TantrShell\" Lever jobs",
+        "\"TantrShell\" Ashby jobs",
+        "\"TantrShell\" Workable jobs"
+      ],
+      "nextAction": "find_official_careers_url_or_supported_ats"
+    },
+    {
+      "company": "WhatBytes",
+      "title": "Flutter Developer Intern (Remote)",
+      "location": "Remote Worldwide",
+      "posted": "2026-08-10",
+      "source": "WellfoundVerifiedResearch",
+      "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+      "roleUrl": "https://wellfound.com/company/whatbytes/jobs",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 160,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "searchQueries": [
+        "\"WhatBytes\" careers \"Flutter Developer Intern (Remote)\"",
+        "\"WhatBytes\" jobs \"Flutter Developer Intern (Remote)\"",
+        "\"WhatBytes\" \"Flutter Developer Intern (Remote)\" \"India\"",
+        "\"WhatBytes\" software engineer careers India remote",
+        "\"WhatBytes\" Greenhouse jobs",
+        "\"WhatBytes\" Lever jobs",
+        "\"WhatBytes\" Ashby jobs",
+        "\"WhatBytes\" Workable jobs"
+      ],
+      "nextAction": "find_official_careers_url_or_supported_ats"
+    },
+    {
+      "company": "DafoTalk",
+      "title": "Backend Engineer (Python/Django)",
+      "location": "Remote Worldwide",
+      "posted": "2026-08-08",
+      "source": "WellfoundVerifiedResearch",
+      "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+      "roleUrl": "https://wellfound.com/company/dafotalk/jobs",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 130,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "searchQueries": [
+        "\"DafoTalk\" careers \"Backend Engineer (Python/Django)\"",
+        "\"DafoTalk\" jobs \"Backend Engineer (Python/Django)\"",
+        "\"DafoTalk\" \"Backend Engineer (Python/Django)\" \"India\"",
+        "\"DafoTalk\" software engineer careers India remote",
+        "\"DafoTalk\" Greenhouse jobs",
+        "\"DafoTalk\" Lever jobs",
+        "\"DafoTalk\" Ashby jobs",
+        "\"DafoTalk\" Workable jobs"
+      ],
+      "nextAction": "find_official_careers_url_or_supported_ats"
+    },
+    {
+      "company": "Kyron Data Tech",
+      "title": "Software Engineering Intern – MCP Server Development",
+      "location": "Remote Worldwide",
+      "posted": "2026-08-08",
+      "source": "WellfoundVerifiedResearch",
+      "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+      "roleUrl": "https://wellfound.com/company/kyron-data-tech/jobs",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 130,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "searchQueries": [
+        "\"Kyron Data Tech\" careers \"Software Engineering Intern – MCP Server Development\"",
+        "\"Kyron Data Tech\" jobs \"Software Engineering Intern – MCP Server Development\"",
+        "\"Kyron Data Tech\" \"Software Engineering Intern – MCP Server Development\" \"India\"",
+        "\"Kyron Data Tech\" software engineer careers India remote",
+        "\"Kyron Data Tech\" Greenhouse jobs",
+        "\"Kyron Data Tech\" Lever jobs",
+        "\"Kyron Data Tech\" Ashby jobs",
+        "\"Kyron Data Tech\" Workable jobs"
+      ],
+      "nextAction": "find_official_careers_url_or_supported_ats"
+    },
+    {
+      "company": "WellMindAi",
+      "title": "Android Developer Intern (Kotlin / React Native – Scratch Build)",
+      "location": "Remote Worldwide",
+      "posted": "2026-08-08",
+      "source": "WellfoundVerifiedResearch",
+      "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+      "roleUrl": "https://wellfound.com/company/wellmindai/jobs",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 130,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "searchQueries": [
+        "\"WellMindAi\" careers \"Android Developer Intern (Kotlin / React Native – Scratch Build)\"",
+        "\"WellMindAi\" jobs \"Android Developer Intern (Kotlin / React Native – Scratch Build)\"",
+        "\"WellMindAi\" \"Android Developer Intern (Kotlin / React Native – Scratch Build)\" \"India\"",
+        "\"WellMindAi\" software engineer careers India remote",
+        "\"WellMindAi\" Greenhouse jobs",
+        "\"WellMindAi\" Lever jobs",
+        "\"WellMindAi\" Ashby jobs",
+        "\"WellMindAi\" Workable jobs"
+      ],
+      "nextAction": "find_official_careers_url_or_supported_ats"
+    },
+    {
+      "company": "Obrive Industries",
+      "title": "Internship Full Stack Engineer – Next.js (Website Front-end + Backend)",
+      "location": "Remote Worldwide",
+      "posted": "2026-08-07",
+      "source": "WellfoundVerifiedResearch",
+      "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+      "roleUrl": "https://wellfound.com/company/obrive-industries/jobs",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 130,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "searchQueries": [
+        "\"Obrive Industries\" careers \"Internship Full Stack Engineer – Next.js (Website Front-end + Backend)\"",
+        "\"Obrive Industries\" jobs \"Internship Full Stack Engineer – Next.js (Website Front-end + Backend)\"",
+        "\"Obrive Industries\" \"Internship Full Stack Engineer – Next.js (Website Front-end + Backend)\" \"India\"",
+        "\"Obrive Industries\" software engineer careers India remote",
+        "\"Obrive Industries\" Greenhouse jobs",
+        "\"Obrive Industries\" Lever jobs",
+        "\"Obrive Industries\" Ashby jobs",
+        "\"Obrive Industries\" Workable jobs"
+      ],
+      "nextAction": "find_official_careers_url_or_supported_ats"
+    },
+    {
+      "company": "TaskLabs",
+      "title": "Full Stack SDE Intern- Founding Team",
+      "location": "Remote India",
+      "posted": "2026-08-07",
+      "source": "WellfoundVerifiedResearch",
+      "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+      "roleUrl": "https://wellfound.com/company/tasklabs/jobs",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 130,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "searchQueries": [
+        "\"TaskLabs\" careers \"Full Stack SDE Intern- Founding Team\"",
+        "\"TaskLabs\" jobs \"Full Stack SDE Intern- Founding Team\"",
+        "\"TaskLabs\" \"Full Stack SDE Intern- Founding Team\" \"India\"",
+        "\"TaskLabs\" software engineer careers India remote",
+        "\"TaskLabs\" Greenhouse jobs",
+        "\"TaskLabs\" Lever jobs",
+        "\"TaskLabs\" Ashby jobs",
+        "\"TaskLabs\" Workable jobs"
+      ],
+      "nextAction": "find_official_careers_url_or_supported_ats"
+    },
+    {
+      "company": "Sygnius Digital",
+      "title": "Junior Software Developer",
+      "location": "Remote India",
+      "posted": "2026-08-07",
+      "source": "WellfoundVerifiedResearch",
+      "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+      "roleUrl": "https://wellfound.com/company/sygnius-digital/jobs",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 130,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "searchQueries": [
+        "\"Sygnius Digital\" careers \"Junior Software Developer\"",
+        "\"Sygnius Digital\" jobs \"Junior Software Developer\"",
+        "\"Sygnius Digital\" \"Junior Software Developer\" \"India\"",
+        "\"Sygnius Digital\" software engineer careers India remote",
+        "\"Sygnius Digital\" Greenhouse jobs",
+        "\"Sygnius Digital\" Lever jobs",
+        "\"Sygnius Digital\" Ashby jobs",
+        "\"Sygnius Digital\" Workable jobs"
       ],
       "nextAction": "find_official_careers_url_or_supported_ats"
     }
@@ -1019,1465 +1094,25 @@
   "results": [
     {
       "lead": {
-        "title": "SDE 1-Android Developer",
-        "company": "Teachmint",
-        "location": "Bangalore, KA, India",
-        "posted": "2026-07-24",
-        "description": "Job Title: SDE 1 -Android Developer Location: Bangalore, Onsite About Us: At Teachmint, we believe that education moves the world forward and deserves the best technology in this pursuit. We are a global classroom technology company empowering educators and institutions in over 50 countries. At the",
-        "score": 595,
-        "source": "productCompanyRadar-live",
-        "sourceFile": "data\\company-seeds\\role-first-junior-role-leads.json",
-        "sourcePath": "$",
-        "url": "https://teachmint.keka.com/careers/jobdetails/135709",
-        "inspectionScore": 140
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://teachmint.keka.com/careers/jobdetails/135709",
-          "finalUrl": "https://teachmint.keka.com/careers/jobdetails/135709",
-          "status": 200,
-          "source": "role-url"
-        },
-        {
-          "inputUrl": "http://teachmint.com/",
-          "finalUrl": "https://www.teachmint.com/",
-          "status": 200,
-          "source": "official-discovery-page"
-        },
-        {
-          "inputUrl": "https://cart.teachmint.com/products/75-inch-digital-board-for-teaching-pro",
-          "finalUrl": "https://cart.teachmint.com/products/75-inch-digital-board-for-teaching-pro",
-          "status": 200,
-          "source": "official-discovery-page"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [
-        "http://teachmint.com/",
-        "https://cart.teachmint.com/products/75-inch-digital-board-for-teaching-pro",
-        "https://cart.teachmint.com/products/x1-pro-86-teachmintx-digital-board-for-teaching",
-        "https://cart.teachmint.com/collections/interactive-flat-panel-ifp",
-        "https://community.teachmint.com/",
-        "https://cart.teachmint.com/pages/teachmint-x-device-terms",
-        "https://accounts.teachmint.com/?institute_type=2",
-        "https://teachmint.keka.com/careers/",
-        "https://blog.teachmint.com/",
-        "https://www.teachmint.com/",
-        "https://www.teachmint.com/?get_started=true",
-        "https://community.teachmint.com/categories",
-        "https://www.teachmint.com/tmx-brochure",
-        "https://www.teachmint.com/about",
-        "https://www.teachmint.com/partner",
-        "https://www.teachmint.com/glossary/"
-      ],
-      "candidates": [
-        {
-          "atsType": "keka",
-          "atsSlug": "teachmint.keka.com",
-          "evidence": "https://teachmint.keka.com/careers/",
-          "source": "official-discovery-page-html"
-        }
-      ],
-      "inspections": [
-        {
-          "company": "Teachmint",
-          "atsType": "keka",
-          "atsSlug": "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default",
-          "candidate": {
-            "atsType": "keka",
-            "atsSlug": "teachmint.keka.com",
-            "evidence": "https://teachmint.keka.com/careers/",
-            "source": "official-discovery-page-html",
-            "resolvedAtsSlug": "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default",
-            "resolvedFromRadar": true
-          },
-          "stats": {
-            "directJobs": 26,
-            "radarJobs": 8,
-            "strictIndia": 8,
-            "previewActiveStrictIndia": 8,
-            "previewProfileMatches": 2,
-            "trustedPreviewJunior": 1,
-            "staleTrustedJunior": 0,
-            "exactRoleMatches": 1,
-            "queueQualified": 2
-          },
-          "decision": "gold_role_producer",
-          "queue": {
-            "totalQualified": 2,
-            "applyToday": [],
-            "goodBackup": [
-              {
-                "title": "SDE 1-Android Developer",
-                "company": "Teachmint",
-                "location": "Bangalore, KA, India",
-                "posted": "2026-08-12",
-                "score": 100,
-                "roleMatch": "adjacent",
-                "hardJuniorProof": true,
-                "url": "https://teachmint.keka.com/careers/jobdetails/135709"
-              },
-              {
-                "title": "SDE 2-Android Developer",
-                "company": "Teachmint",
-                "location": "Bangalore, KA, India",
-                "posted": "2026-08-12",
-                "score": 84,
-                "roleMatch": "adjacent",
-                "hardJuniorProof": false,
-                "url": "https://teachmint.keka.com/careers/jobdetails/110919"
-              }
-            ],
-            "exploreOlder": [],
-            "verifiedWeb": [],
-            "rejects": {}
-          },
-          "trustedVisibleJobs": [
-            {
-              "title": "SDE 1-Android Developer",
-              "company": "Teachmint",
-              "location": "Bangalore, KA, India",
-              "posted": "2026-08-12",
-              "freshness": "recent",
-              "freshnessLabel": "Posted 2d ago",
-              "locationStatus": "india_onsite_verified",
-              "experience": "early",
-              "requiredYears": {
-                "min": null,
-                "max": null
-              },
-              "hardJuniorProof": true,
-              "previewScore": 82,
-              "previewTier": "Onsite India",
-              "rejectionReason": "",
-              "deliveryRejectionReason": "",
-              "url": "https://teachmint.keka.com/careers/jobdetails/135709"
-            }
-          ],
-          "staleJuniorJobs": [],
-          "exactRoleMatches": [
-            {
-              "title": "SDE 1-Android Developer",
-              "company": "Teachmint",
-              "location": "Bangalore, KA, India",
-              "posted": "2026-08-12",
-              "freshness": "recent",
-              "freshnessLabel": "Posted 2d ago",
-              "locationStatus": "india_onsite_verified",
-              "experience": "early",
-              "requiredYears": {
-                "min": null,
-                "max": null
-              },
-              "hardJuniorProof": true,
-              "previewScore": 82,
-              "previewTier": "Onsite India",
-              "rejectionReason": "",
-              "deliveryRejectionReason": "",
-              "url": "https://teachmint.keka.com/careers/jobdetails/135709"
-            }
-          ],
-          "samplePreviewProfileMatches": [
-            {
-              "title": "SDE 1-Android Developer",
-              "company": "Teachmint",
-              "location": "Bangalore, KA, India",
-              "posted": "2026-08-12",
-              "freshness": "recent",
-              "freshnessLabel": "Posted 2d ago",
-              "locationStatus": "india_onsite_verified",
-              "experience": "early",
-              "requiredYears": {
-                "min": null,
-                "max": null
-              },
-              "hardJuniorProof": true,
-              "previewScore": 82,
-              "previewTier": "Onsite India",
-              "rejectionReason": "",
-              "deliveryRejectionReason": "",
-              "url": "https://teachmint.keka.com/careers/jobdetails/135709"
-            },
-            {
-              "title": "SDE 2-Android Developer",
-              "company": "Teachmint",
-              "location": "Bangalore, KA, India",
-              "posted": "2026-08-12",
-              "freshness": "recent",
-              "freshnessLabel": "Posted 2d ago",
-              "locationStatus": "india_onsite_verified",
-              "experience": "mid",
-              "requiredYears": {
-                "min": null,
-                "max": null
-              },
-              "hardJuniorProof": false,
-              "previewScore": 82,
-              "previewTier": "Onsite India",
-              "rejectionReason": "",
-              "deliveryRejectionReason": "",
-              "url": "https://teachmint.keka.com/careers/jobdetails/110919"
-            }
-          ]
-        }
-      ],
-      "best": {
-        "company": "Teachmint",
-        "atsType": "keka",
-        "atsSlug": "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default",
-        "candidate": {
-          "atsType": "keka",
-          "atsSlug": "teachmint.keka.com",
-          "evidence": "https://teachmint.keka.com/careers/",
-          "source": "official-discovery-page-html",
-          "resolvedAtsSlug": "teachmint.keka.com|a2d014c9-834b-4fa1-a3e5-d2a66769d64d|default",
-          "resolvedFromRadar": true
-        },
-        "stats": {
-          "directJobs": 26,
-          "radarJobs": 8,
-          "strictIndia": 8,
-          "previewActiveStrictIndia": 8,
-          "previewProfileMatches": 2,
-          "trustedPreviewJunior": 1,
-          "staleTrustedJunior": 0,
-          "exactRoleMatches": 1,
-          "queueQualified": 2
-        },
-        "decision": "gold_role_producer",
-        "queue": {
-          "totalQualified": 2,
-          "applyToday": [],
-          "goodBackup": [
-            {
-              "title": "SDE 1-Android Developer",
-              "company": "Teachmint",
-              "location": "Bangalore, KA, India",
-              "posted": "2026-08-12",
-              "score": 100,
-              "roleMatch": "adjacent",
-              "hardJuniorProof": true,
-              "url": "https://teachmint.keka.com/careers/jobdetails/135709"
-            },
-            {
-              "title": "SDE 2-Android Developer",
-              "company": "Teachmint",
-              "location": "Bangalore, KA, India",
-              "posted": "2026-08-12",
-              "score": 84,
-              "roleMatch": "adjacent",
-              "hardJuniorProof": false,
-              "url": "https://teachmint.keka.com/careers/jobdetails/110919"
-            }
-          ],
-          "exploreOlder": [],
-          "verifiedWeb": [],
-          "rejects": {}
-        },
-        "trustedVisibleJobs": [
-          {
-            "title": "SDE 1-Android Developer",
-            "company": "Teachmint",
-            "location": "Bangalore, KA, India",
-            "posted": "2026-08-12",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 2d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://teachmint.keka.com/careers/jobdetails/135709"
-          }
-        ],
-        "staleJuniorJobs": [],
-        "exactRoleMatches": [
-          {
-            "title": "SDE 1-Android Developer",
-            "company": "Teachmint",
-            "location": "Bangalore, KA, India",
-            "posted": "2026-08-12",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 2d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://teachmint.keka.com/careers/jobdetails/135709"
-          }
-        ],
-        "samplePreviewProfileMatches": [
-          {
-            "title": "SDE 1-Android Developer",
-            "company": "Teachmint",
-            "location": "Bangalore, KA, India",
-            "posted": "2026-08-12",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 2d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://teachmint.keka.com/careers/jobdetails/135709"
-          },
-          {
-            "title": "SDE 2-Android Developer",
-            "company": "Teachmint",
-            "location": "Bangalore, KA, India",
-            "posted": "2026-08-12",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 2d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "mid",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": false,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://teachmint.keka.com/careers/jobdetails/110919"
-          }
-        ]
-      },
-      "decision": "gold_role_producer"
-    },
-    {
-      "lead": {
-        "title": "Software Engineering Intern",
-        "company": "Scrut Automation",
-        "location": "India, DL, India",
-        "posted": "2026-07-17",
-        "description": "Title: Software Engineering Intern Duration: 6 months Location: Remote Job Description The Role: We are looking to urgently onboard a talented Software Engineering Intern to join our Engineering team. This is a great opportunity for students or recent graduates who are passionate about technology, h",
-        "score": 597,
-        "source": "productCompanyRadar-live",
-        "sourceFile": "data\\company-seeds\\role-first-junior-role-leads.json",
-        "sourcePath": "$",
-        "url": "https://scrut.keka.com/careers/jobdetails/151702",
-        "inspectionScore": 140
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://scrut.keka.com/careers/jobdetails/151702",
-          "finalUrl": "https://scrut.keka.com/careers/jobdetails/151702",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [
-        {
-          "atsType": "keka",
-          "atsSlug": "scrut.keka.com",
-          "evidence": "https://scrut.keka.com/careers/jobdetails/151702",
-          "source": "role-url-final-url"
-        }
-      ],
-      "inspections": [
-        {
-          "company": "Scrut Automation",
-          "atsType": "keka",
-          "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
-          "candidate": {
-            "atsType": "keka",
-            "atsSlug": "scrut.keka.com",
-            "evidence": "https://scrut.keka.com/careers/jobdetails/151702",
-            "source": "role-url-final-url",
-            "resolvedAtsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
-            "resolvedFromRadar": true
-          },
-          "stats": {
-            "directJobs": 8,
-            "radarJobs": 5,
-            "strictIndia": 5,
-            "previewActiveStrictIndia": 1,
-            "previewProfileMatches": 0,
-            "trustedPreviewJunior": 0,
-            "staleTrustedJunior": 0,
-            "exactRoleMatches": 0,
-            "queueQualified": 0
-          },
-          "decision": "reject_no_0_4_profile_match",
-          "queue": {
-            "totalQualified": 0,
-            "applyToday": [],
-            "goodBackup": [],
-            "exploreOlder": [],
-            "verifiedWeb": [],
-            "rejects": {}
-          },
-          "trustedVisibleJobs": [],
-          "staleJuniorJobs": [],
-          "exactRoleMatches": [],
-          "samplePreviewProfileMatches": []
-        }
-      ],
-      "best": {
-        "company": "Scrut Automation",
-        "atsType": "keka",
-        "atsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
-        "candidate": {
-          "atsType": "keka",
-          "atsSlug": "scrut.keka.com",
-          "evidence": "https://scrut.keka.com/careers/jobdetails/151702",
-          "source": "role-url-final-url",
-          "resolvedAtsSlug": "scrut.keka.com|a971b7d4-5e38-406c-a779-c86a5727a4f9|default",
-          "resolvedFromRadar": true
-        },
-        "stats": {
-          "directJobs": 8,
-          "radarJobs": 5,
-          "strictIndia": 5,
-          "previewActiveStrictIndia": 1,
-          "previewProfileMatches": 0,
-          "trustedPreviewJunior": 0,
-          "staleTrustedJunior": 0,
-          "exactRoleMatches": 0,
-          "queueQualified": 0
-        },
-        "decision": "reject_no_0_4_profile_match",
-        "queue": {
-          "totalQualified": 0,
-          "applyToday": [],
-          "goodBackup": [],
-          "exploreOlder": [],
-          "verifiedWeb": [],
-          "rejects": {}
-        },
-        "trustedVisibleJobs": [],
-        "staleJuniorJobs": [],
-        "exactRoleMatches": [],
-        "samplePreviewProfileMatches": []
-      },
-      "decision": "reject_no_0_4_profile_match"
-    },
-    {
-      "lead": {
-        "title": "Associate Engineer Software",
-        "company": "Vertiv Group",
-        "location": "Pune, India",
-        "posted": "2026-07-11",
-        "description": "SW Engineer (Full Stack Python Software Developer) Overview: We are seeking a highly skilled and proactive Full Stack Python Software Developer who can independently refactor, enhance, and build scalable applications across both backend and frontend layers. The ideal candidate will have strong expertise in Python, data processing, and modern web development frameworks, along with the ability to design robust, testable, and maintainable systems.",
-        "score": 591,
-        "source": "productCompanyRadar-live",
-        "sourceFile": "data\\company-seeds\\role-first-junior-role-leads.json",
-        "sourcePath": "$",
-        "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610",
-        "inspectionScore": 140
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610",
-          "finalUrl": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [
-        {
-          "atsType": "oracle_cloud",
-          "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
-          "evidence": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX",
-          "source": "role-url-final-url"
-        }
-      ],
-      "inspections": [
-        {
-          "company": "Vertiv Group",
-          "atsType": "oracle_cloud",
-          "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
-          "candidate": {
-            "atsType": "oracle_cloud",
-            "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
-            "evidence": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX",
-            "source": "role-url-final-url",
-            "resolvedAtsSlug": "egup.fa.us2.oraclecloud.com|CX",
-            "resolvedFromRadar": true
-          },
-          "stats": {
-            "directJobs": 100,
-            "radarJobs": 55,
-            "strictIndia": 31,
-            "previewActiveStrictIndia": 27,
-            "previewProfileMatches": 1,
-            "trustedPreviewJunior": 0,
-            "staleTrustedJunior": 1,
-            "exactRoleMatches": 1,
-            "queueQualified": 0
-          },
-          "decision": "watch_open_level_profile_match",
-          "queue": {
-            "totalQualified": 0,
-            "applyToday": [],
-            "goodBackup": [],
-            "exploreOlder": [],
-            "verifiedWeb": [],
-            "rejects": {}
-          },
-          "trustedVisibleJobs": [],
-          "staleJuniorJobs": [
-            {
-              "title": "Associate Engineer Software",
-              "company": "Vertiv Group",
-              "location": "Pune, India",
-              "posted": "2026-07-11",
-              "freshness": "archive",
-              "freshnessLabel": "Posted 34d ago",
-              "locationStatus": "india_onsite_verified",
-              "experience": "early",
-              "requiredYears": {
-                "min": null,
-                "max": null
-              },
-              "hardJuniorProof": true,
-              "previewScore": 82,
-              "previewTier": "Onsite India",
-              "rejectionReason": "stale",
-              "deliveryRejectionReason": "stale",
-              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
-            }
-          ],
-          "exactRoleMatches": [
-            {
-              "title": "Associate Engineer Software",
-              "company": "Vertiv Group",
-              "location": "Pune, India",
-              "posted": "2026-07-11",
-              "freshness": "archive",
-              "freshnessLabel": "Posted 34d ago",
-              "locationStatus": "india_onsite_verified",
-              "experience": "early",
-              "requiredYears": {
-                "min": null,
-                "max": null
-              },
-              "hardJuniorProof": true,
-              "previewScore": 82,
-              "previewTier": "Onsite India",
-              "rejectionReason": "stale",
-              "deliveryRejectionReason": "stale",
-              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
-            }
-          ],
-          "samplePreviewProfileMatches": [
-            {
-              "title": "Application Development & Support Specialist - Appsheet Developer",
-              "company": "Vertiv Group",
-              "location": "Pune, India",
-              "posted": "2026-08-12",
-              "freshness": "recent",
-              "freshnessLabel": "Posted 2d ago",
-              "locationStatus": "india_onsite_verified",
-              "experience": "unknown",
-              "requiredYears": {
-                "min": null,
-                "max": null
-              },
-              "hardJuniorProof": false,
-              "previewScore": 61,
-              "previewTier": "Stretch",
-              "rejectionReason": "",
-              "deliveryRejectionReason": "",
-              "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20266137"
-            }
-          ]
-        }
-      ],
-      "best": {
-        "company": "Vertiv Group",
-        "atsType": "oracle_cloud",
-        "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
-        "candidate": {
-          "atsType": "oracle_cloud",
-          "atsSlug": "egup.fa.us2.oraclecloud.com|CX",
-          "evidence": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX",
-          "source": "role-url-final-url",
-          "resolvedAtsSlug": "egup.fa.us2.oraclecloud.com|CX",
-          "resolvedFromRadar": true
-        },
-        "stats": {
-          "directJobs": 100,
-          "radarJobs": 55,
-          "strictIndia": 31,
-          "previewActiveStrictIndia": 27,
-          "previewProfileMatches": 1,
-          "trustedPreviewJunior": 0,
-          "staleTrustedJunior": 1,
-          "exactRoleMatches": 1,
-          "queueQualified": 0
-        },
-        "decision": "watch_open_level_profile_match",
-        "queue": {
-          "totalQualified": 0,
-          "applyToday": [],
-          "goodBackup": [],
-          "exploreOlder": [],
-          "verifiedWeb": [],
-          "rejects": {}
-        },
-        "trustedVisibleJobs": [],
-        "staleJuniorJobs": [
-          {
-            "title": "Associate Engineer Software",
-            "company": "Vertiv Group",
-            "location": "Pune, India",
-            "posted": "2026-07-11",
-            "freshness": "archive",
-            "freshnessLabel": "Posted 34d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "stale",
-            "deliveryRejectionReason": "stale",
-            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
-          }
-        ],
-        "exactRoleMatches": [
-          {
-            "title": "Associate Engineer Software",
-            "company": "Vertiv Group",
-            "location": "Pune, India",
-            "posted": "2026-07-11",
-            "freshness": "archive",
-            "freshnessLabel": "Posted 34d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "stale",
-            "deliveryRejectionReason": "stale",
-            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20275610"
-          }
-        ],
-        "samplePreviewProfileMatches": [
-          {
-            "title": "Application Development & Support Specialist - Appsheet Developer",
-            "company": "Vertiv Group",
-            "location": "Pune, India",
-            "posted": "2026-08-12",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 2d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "unknown",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": false,
-            "previewScore": 61,
-            "previewTier": "Stretch",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20266137"
-          }
-        ]
-      },
-      "decision": "watch_open_level_profile_match"
-    },
-    {
-      "lead": {
-        "title": "Associate Software Engineer",
-        "company": "",
-        "location": "India",
-        "posted": "2026-08-14",
-        "description": "",
-        "score": 85,
-        "source": "AdzunaIndia",
-        "sourceFile": "reports\\junior-source-discovery-leads.json",
-        "sourcePath": "$.topCompanyLeads[9].sampleJobs[0]",
-        "url": "https://www.adzuna.in/details/5841956200?utm_medium=api&utm_source=ecc2f1f3",
-        "inspectionScore": 137
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://www.adzuna.in/details/5841956200?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5841956200?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [],
-      "inspections": [],
-      "best": null,
-      "decision": "reject_no_direct_ats_from_role_url"
-    },
-    {
-      "lead": {
-        "title": "Software Engineer I",
-        "company": "",
-        "location": "India",
-        "posted": "2026-08-14",
-        "description": "",
-        "score": 85,
-        "source": "AdzunaIndia",
-        "sourceFile": "reports\\junior-source-discovery-leads.json",
-        "sourcePath": "$.topCompanyLeads[16].sampleJobs[0]",
-        "url": "https://www.adzuna.in/details/5841931945?utm_medium=api&utm_source=ecc2f1f3",
-        "inspectionScore": 137
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://www.adzuna.in/details/5841931945?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5841931945?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [],
-      "inspections": [],
-      "best": null,
-      "decision": "reject_no_direct_ats_from_role_url"
-    },
-    {
-      "lead": {
-        "title": "Software Engineer I",
-        "company": "",
-        "location": "Bangalore, Karnataka",
-        "posted": "2026-08-14",
-        "description": "",
-        "score": 85,
-        "source": "AdzunaIndia",
-        "sourceFile": "reports\\junior-source-discovery-leads.json",
-        "sourcePath": "$.topCompanyLeads[17].sampleJobs[0]",
-        "url": "https://www.adzuna.in/details/5841446515?utm_medium=api&utm_source=ecc2f1f3",
-        "inspectionScore": 137
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://www.adzuna.in/details/5841446515?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5841446515?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [],
-      "inspections": [],
-      "best": null,
-      "decision": "reject_no_direct_ats_from_role_url"
-    },
-    {
-      "lead": {
-        "title": "Associate Engineer -Software",
-        "company": "Eaton Corporation",
-        "location": "Pune, Maharashtra",
-        "posted": "2026-08-14",
-        "description": "What you'll do: \"Eaton Corporation's Brightlayer Cloud team has an opening for a Associate Software Engineer who is passionate about his or her craft. The Associate Software Engineer will be directly involved in the design and development of an Internet of Things platform. Although Eaton is an established company with a diverse product portfolio, this IoT platform project exhibits many of the characteristics of a start-up initiative. This IoT platform, being developed from the ground-up, will b…",
-        "score": 85,
-        "source": "AdzunaIndia",
-        "sourceFile": "reports\\junior-source-discovery-leads.json",
-        "sourcePath": "$.topJobs[3]",
-        "url": "https://www.adzuna.in/details/5841417756?utm_medium=api&utm_source=ecc2f1f3",
-        "inspectionScore": 137
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://www.adzuna.in/details/5841417756?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5841417756?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [],
-      "inspections": [],
-      "best": null,
-      "decision": "reject_no_direct_ats_from_role_url"
-    },
-    {
-      "lead": {
-        "title": "Junior Software Engineer",
-        "company": "",
-        "location": "India",
-        "posted": "2026-08-13",
-        "description": "",
-        "score": 85,
-        "source": "AdzunaIndia",
-        "sourceFile": "reports\\junior-source-discovery-leads.json",
-        "sourcePath": "$.topCompanyLeads[4].sampleJobs[0]",
-        "url": "https://www.adzuna.in/details/5840386567?utm_medium=api&utm_source=ecc2f1f3",
-        "inspectionScore": 137
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://www.adzuna.in/details/5840386567?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5840386567?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [],
-      "inspections": [],
-      "best": null,
-      "decision": "reject_no_direct_ats_from_role_url"
-    },
-    {
-      "lead": {
-        "title": "Software Engineer I",
-        "company": "",
-        "location": "India",
-        "posted": "2026-08-13",
-        "description": "",
-        "score": 85,
-        "source": "AdzunaIndia",
-        "sourceFile": "reports\\junior-source-discovery-leads.json",
-        "sourcePath": "$.topCompanyLeads[18].sampleJobs[0]",
-        "url": "https://www.adzuna.in/details/5840383207?utm_medium=api&utm_source=ecc2f1f3",
-        "inspectionScore": 137
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://www.adzuna.in/details/5840383207?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5840383207?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [],
-      "inspections": [],
-      "best": null,
-      "decision": "reject_no_direct_ats_from_role_url"
-    },
-    {
-      "lead": {
-        "title": "Software Engineer I",
-        "company": "",
-        "location": "India",
-        "posted": "2026-08-13",
-        "description": "",
-        "score": 85,
-        "source": "AdzunaIndia",
-        "sourceFile": "reports\\junior-source-discovery-leads.json",
-        "sourcePath": "$.topCompanyLeads[19].sampleJobs[0]",
-        "url": "https://www.adzuna.in/details/5840381255?utm_medium=api&utm_source=ecc2f1f3",
-        "inspectionScore": 137
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://www.adzuna.in/details/5840381255?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5840381255?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [],
-      "inspections": [],
-      "best": null,
-      "decision": "reject_no_direct_ats_from_role_url"
-    },
-    {
-      "lead": {
-        "title": "Software Engineer I",
-        "company": "",
-        "location": "Hyderabad, Telangana",
-        "posted": "2026-08-13",
-        "description": "",
-        "score": 85,
-        "source": "AdzunaIndia",
-        "sourceFile": "reports\\junior-source-discovery-leads.json",
-        "sourcePath": "$.topCompanyLeads[20].sampleJobs[0]",
-        "url": "https://www.adzuna.in/details/5840379730?utm_medium=api&utm_source=ecc2f1f3",
-        "inspectionScore": 137
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://www.adzuna.in/details/5840379730?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5840379730?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [],
-      "inspections": [],
-      "best": null,
-      "decision": "reject_no_direct_ats_from_role_url"
-    },
-    {
-      "lead": {
-        "title": "Junior Software Engineer",
-        "company": "",
-        "location": "India",
-        "posted": "2026-08-12",
-        "description": "",
-        "score": 85,
-        "source": "AdzunaIndia",
-        "sourceFile": "reports\\junior-source-discovery-leads.json",
-        "sourcePath": "$.topCompanyLeads[4].sampleJobs[1]",
-        "url": "https://www.adzuna.in/details/5838448014?utm_medium=api&utm_source=ecc2f1f3",
-        "inspectionScore": 137
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://www.adzuna.in/details/5838448014?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5838448014?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [],
-      "inspections": [],
-      "best": null,
-      "decision": "reject_no_direct_ats_from_role_url"
-    },
-    {
-      "lead": {
-        "title": "Associate Software Engineer",
-        "company": "",
-        "location": "India",
-        "posted": "2026-08-12",
-        "description": "",
-        "score": 85,
-        "source": "AdzunaIndia",
-        "sourceFile": "reports\\junior-source-discovery-leads.json",
-        "sourcePath": "$.topCompanyLeads[13].sampleJobs[0]",
-        "url": "https://www.adzuna.in/details/5838440638?utm_medium=api&utm_source=ecc2f1f3",
-        "inspectionScore": 137
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://www.adzuna.in/details/5838440638?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5838440638?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [],
-      "inspections": [],
-      "best": null,
-      "decision": "reject_no_direct_ats_from_role_url"
-    },
-    {
-      "lead": {
-        "title": "Junior Software Engineer - Backend and Optimisation",
-        "company": "",
-        "location": "India",
-        "posted": "2026-08-12",
-        "description": "",
-        "score": 85,
-        "source": "AdzunaIndia",
-        "sourceFile": "reports\\junior-source-discovery-leads.json",
-        "sourcePath": "$.topCompanyLeads[15].sampleJobs[0]",
-        "url": "https://www.adzuna.in/details/5838456138?utm_medium=api&utm_source=ecc2f1f3",
-        "inspectionScore": 137
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://www.adzuna.in/details/5838456138?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5838456138?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [],
-      "inspections": [],
-      "best": null,
-      "decision": "reject_no_direct_ats_from_role_url"
-    },
-    {
-      "lead": {
-        "title": "Software Engineer (IV) - Premium Engineer I",
-        "company": "",
-        "location": "India",
-        "posted": "2026-08-12",
-        "description": "",
-        "score": 85,
-        "source": "AdzunaIndia",
-        "sourceFile": "reports\\junior-source-discovery-leads.json",
-        "sourcePath": "$.topCompanyLeads[21].sampleJobs[0]",
-        "url": "https://www.adzuna.in/details/5838663022?utm_medium=api&utm_source=ecc2f1f3",
-        "inspectionScore": 137
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://www.adzuna.in/details/5838663022?utm_medium=api&utm_source=ecc2f1f3",
-          "finalUrl": "https://www.adzuna.in/details/5838663022?utm_medium=api&utm_source=ecc2f1f3",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [],
-      "inspections": [],
-      "best": null,
-      "decision": "reject_no_direct_ats_from_role_url"
-    },
-    {
-      "lead": {
-        "title": "Associate Software Engineer",
-        "company": "Maersk",
-        "location": "India, Bengaluru, 560064",
-        "posted": "Posted 14 Days Ago",
-        "description": "Designs, develops, tests, delivers, maintains and improves business applications as a member of a team. The software engineer can works across the full stack or be specialized in e.g. the frontend or the backend - through the entire software development lifecycle. Prioritizes efficient code production by using open-source frameworks and patterns. Maersk is committed to a diverse and inclusive workplace, and we embrace different styles of thinking. Maersk is an equal opportunities employer and welcomes applicants without regard to race, colour, gender, sex, age, religion, creed, national origin, ancestry, citizenship, marital status, sexual orientation, physical or mental disability, medical condition, pregnancy or parental leave, veteran status, gender identity, genetic information, or any other characteristic protected by applicable law. We will consider qualified applicants with criminal histories in a manner consistent with all legal requirements. We are happy to support your need for any adjustments during the application and hiring process. If you need special assistance or an accommodation to use our website, apply for a position, or to perform a job, please contact us by emailing accommodationrequests&#64;maersk.com . - Associate Software Engineer - India, Bengaluru, 560064 - Posted 14 Days Ago",
-        "score": 588,
-        "source": "productCompanyRadar-live",
-        "sourceFile": "data\\company-seeds\\role-first-junior-role-leads.json",
-        "sourcePath": "$",
-        "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103",
-        "inspectionScore": 135
-      },
-      "evidence": [
-        {
-          "inputUrl": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103",
-          "finalUrl": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R189103",
-          "status": 200,
-          "source": "role-url"
-        }
-      ],
-      "companyPages": [],
-      "officialDiscoveryUrls": [],
-      "candidates": [
-        {
-          "atsType": "workday",
-          "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
-          "evidence": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual",
-          "source": "role-url-final-url"
-        }
-      ],
-      "inspections": [
-        {
-          "company": "Maersk",
-          "atsType": "workday",
-          "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
-          "candidate": {
-            "atsType": "workday",
-            "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
-            "evidence": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual",
-            "source": "role-url-final-url",
-            "resolvedAtsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
-            "resolvedFromRadar": true
-          },
-          "stats": {
-            "directJobs": 48,
-            "radarJobs": 13,
-            "strictIndia": 12,
-            "previewActiveStrictIndia": 3,
-            "previewProfileMatches": 2,
-            "trustedPreviewJunior": 1,
-            "staleTrustedJunior": 1,
-            "exactRoleMatches": 2,
-            "queueQualified": 2
-          },
-          "decision": "gold_role_producer",
-          "queue": {
-            "totalQualified": 2,
-            "applyToday": [],
-            "goodBackup": [
-              {
-                "title": "Software Engineer - Java and Spring Boot",
-                "company": "Maersk",
-                "location": "India, Bengaluru, 560064",
-                "posted": "Posted 3 Days Ago",
-                "score": 100,
-                "roleMatch": "exact",
-                "hardJuniorProof": false,
-                "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Software-Engineer---Java-and-Spring-Boot_R192175"
-              },
-              {
-                "title": "Associate Software Engineer",
-                "company": "Maersk",
-                "location": "India, Pune, 411014",
-                "posted": "Posted 4 Days Ago",
-                "score": 100,
-                "roleMatch": "exact",
-                "hardJuniorProof": true,
-                "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R190317"
-              }
-            ],
-            "exploreOlder": [],
-            "verifiedWeb": [],
-            "rejects": {}
-          },
-          "trustedVisibleJobs": [
-            {
-              "title": "Associate Software Engineer",
-              "company": "Maersk",
-              "location": "India, Pune, 411014",
-              "posted": "Posted 4 Days Ago",
-              "freshness": "recent",
-              "freshnessLabel": "Posted 3d ago",
-              "locationStatus": "india_onsite_verified",
-              "experience": "early",
-              "requiredYears": {
-                "min": null,
-                "max": null
-              },
-              "hardJuniorProof": true,
-              "previewScore": 82,
-              "previewTier": "Onsite India",
-              "rejectionReason": "",
-              "deliveryRejectionReason": "",
-              "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R190317"
-            }
-          ],
-          "staleJuniorJobs": [
-            {
-              "title": "Associate Software Engineer",
-              "company": "Maersk",
-              "location": "India, Pune, 411014",
-              "posted": "Posted 30+ Days Ago",
-              "freshness": "older",
-              "freshnessLabel": "Posted 29d ago",
-              "locationStatus": "india_onsite_verified",
-              "experience": "early",
-              "requiredYears": {
-                "min": 3,
-                "max": 5
-              },
-              "hardJuniorProof": true,
-              "previewScore": 82,
-              "previewTier": "Onsite India",
-              "rejectionReason": "stale",
-              "deliveryRejectionReason": "stale",
-              "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R188339-1"
-            }
-          ],
-          "exactRoleMatches": [
-            {
-              "title": "Associate Software Engineer",
-              "company": "Maersk",
-              "location": "India, Pune, 411014",
-              "posted": "Posted 4 Days Ago",
-              "freshness": "recent",
-              "freshnessLabel": "Posted 3d ago",
-              "locationStatus": "india_onsite_verified",
-              "experience": "early",
-              "requiredYears": {
-                "min": null,
-                "max": null
-              },
-              "hardJuniorProof": true,
-              "previewScore": 82,
-              "previewTier": "Onsite India",
-              "rejectionReason": "",
-              "deliveryRejectionReason": "",
-              "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R190317"
-            },
-            {
-              "title": "Associate Software Engineer",
-              "company": "Maersk",
-              "location": "India, Pune, 411014",
-              "posted": "Posted 30+ Days Ago",
-              "freshness": "older",
-              "freshnessLabel": "Posted 29d ago",
-              "locationStatus": "india_onsite_verified",
-              "experience": "early",
-              "requiredYears": {
-                "min": 3,
-                "max": 5
-              },
-              "hardJuniorProof": true,
-              "previewScore": 82,
-              "previewTier": "Onsite India",
-              "rejectionReason": "stale",
-              "deliveryRejectionReason": "stale",
-              "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R188339-1"
-            }
-          ],
-          "samplePreviewProfileMatches": [
-            {
-              "title": "Software Engineer - Java and Spring Boot",
-              "company": "Maersk",
-              "location": "India, Bengaluru, 560064",
-              "posted": "Posted 3 Days Ago",
-              "freshness": "recent",
-              "freshnessLabel": "Posted 2d ago",
-              "locationStatus": "india_onsite_verified",
-              "experience": "mid",
-              "requiredYears": {
-                "min": 3,
-                "max": 6
-              },
-              "hardJuniorProof": false,
-              "previewScore": 82,
-              "previewTier": "Onsite India",
-              "rejectionReason": "",
-              "deliveryRejectionReason": "",
-              "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Software-Engineer---Java-and-Spring-Boot_R192175"
-            },
-            {
-              "title": "Associate Software Engineer",
-              "company": "Maersk",
-              "location": "India, Pune, 411014",
-              "posted": "Posted 4 Days Ago",
-              "freshness": "recent",
-              "freshnessLabel": "Posted 3d ago",
-              "locationStatus": "india_onsite_verified",
-              "experience": "early",
-              "requiredYears": {
-                "min": null,
-                "max": null
-              },
-              "hardJuniorProof": true,
-              "previewScore": 82,
-              "previewTier": "Onsite India",
-              "rejectionReason": "",
-              "deliveryRejectionReason": "",
-              "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R190317"
-            }
-          ]
-        }
-      ],
-      "best": {
-        "company": "Maersk",
-        "atsType": "workday",
-        "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
-        "candidate": {
-          "atsType": "workday",
-          "atsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
-          "evidence": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual",
-          "source": "role-url-final-url",
-          "resolvedAtsSlug": "maersk.wd3.myworkdayjobs.com|maersk|Maersk_Manual",
-          "resolvedFromRadar": true
-        },
-        "stats": {
-          "directJobs": 48,
-          "radarJobs": 13,
-          "strictIndia": 12,
-          "previewActiveStrictIndia": 3,
-          "previewProfileMatches": 2,
-          "trustedPreviewJunior": 1,
-          "staleTrustedJunior": 1,
-          "exactRoleMatches": 2,
-          "queueQualified": 2
-        },
-        "decision": "gold_role_producer",
-        "queue": {
-          "totalQualified": 2,
-          "applyToday": [],
-          "goodBackup": [
-            {
-              "title": "Software Engineer - Java and Spring Boot",
-              "company": "Maersk",
-              "location": "India, Bengaluru, 560064",
-              "posted": "Posted 3 Days Ago",
-              "score": 100,
-              "roleMatch": "exact",
-              "hardJuniorProof": false,
-              "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Software-Engineer---Java-and-Spring-Boot_R192175"
-            },
-            {
-              "title": "Associate Software Engineer",
-              "company": "Maersk",
-              "location": "India, Pune, 411014",
-              "posted": "Posted 4 Days Ago",
-              "score": 100,
-              "roleMatch": "exact",
-              "hardJuniorProof": true,
-              "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R190317"
-            }
-          ],
-          "exploreOlder": [],
-          "verifiedWeb": [],
-          "rejects": {}
-        },
-        "trustedVisibleJobs": [
-          {
-            "title": "Associate Software Engineer",
-            "company": "Maersk",
-            "location": "India, Pune, 411014",
-            "posted": "Posted 4 Days Ago",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 3d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R190317"
-          }
-        ],
-        "staleJuniorJobs": [
-          {
-            "title": "Associate Software Engineer",
-            "company": "Maersk",
-            "location": "India, Pune, 411014",
-            "posted": "Posted 30+ Days Ago",
-            "freshness": "older",
-            "freshnessLabel": "Posted 29d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": 3,
-              "max": 5
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "stale",
-            "deliveryRejectionReason": "stale",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R188339-1"
-          }
-        ],
-        "exactRoleMatches": [
-          {
-            "title": "Associate Software Engineer",
-            "company": "Maersk",
-            "location": "India, Pune, 411014",
-            "posted": "Posted 4 Days Ago",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 3d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R190317"
-          },
-          {
-            "title": "Associate Software Engineer",
-            "company": "Maersk",
-            "location": "India, Pune, 411014",
-            "posted": "Posted 30+ Days Ago",
-            "freshness": "older",
-            "freshnessLabel": "Posted 29d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": 3,
-              "max": 5
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "stale",
-            "deliveryRejectionReason": "stale",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R188339-1"
-          }
-        ],
-        "samplePreviewProfileMatches": [
-          {
-            "title": "Software Engineer - Java and Spring Boot",
-            "company": "Maersk",
-            "location": "India, Bengaluru, 560064",
-            "posted": "Posted 3 Days Ago",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 2d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "mid",
-            "requiredYears": {
-              "min": 3,
-              "max": 6
-            },
-            "hardJuniorProof": false,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Software-Engineer---Java-and-Spring-Boot_R192175"
-          },
-          {
-            "title": "Associate Software Engineer",
-            "company": "Maersk",
-            "location": "India, Pune, 411014",
-            "posted": "Posted 4 Days Ago",
-            "freshness": "recent",
-            "freshnessLabel": "Posted 3d ago",
-            "locationStatus": "india_onsite_verified",
-            "experience": "early",
-            "requiredYears": {
-              "min": null,
-              "max": null
-            },
-            "hardJuniorProof": true,
-            "previewScore": 82,
-            "previewTier": "Onsite India",
-            "rejectionReason": "",
-            "deliveryRejectionReason": "",
-            "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Pune-411014/Associate-Software-Engineer_R190317"
-          }
-        ]
-      },
-      "decision": "gold_role_producer"
-    },
-    {
-      "lead": {
-        "title": "Full Stack Engineer - Spring Boot + React",
-        "company": "Matrix Requirements",
+        "title": "Software Engineer",
+        "company": "Yuktee AI",
         "location": "Remote India",
-        "posted": "2026-07-30",
-        "description": "Wellfound verified research. Posted today on 2026-07-30. Remote only, hires remotely in India. Matrix Requirements is a 51-200 person software product company building design-control and eQMS software for medical device companies. Full stack role with 1-3 years experience, Spring Boot, Java, React, JavaScript, TypeScript, REST APIs, testing, and product engineering ownership.",
-        "score": 155,
+        "posted": "2026-08-10",
+        "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote India. Raw role row evidence: Remote onlyIndia₹2L – ₹3L. 0-4 evidence: software-family role with 2-4 years experience compensation signal. Freshness evidence: Posted 1 day ago.",
+        "score": 0,
         "source": "WellfoundVerifiedResearch",
-        "sourceFile": "data\\company-seeds\\role-first-junior-role-leads.json",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
         "sourcePath": "$",
-        "url": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
-        "inspectionScore": 120
+        "url": "https://wellfound.com/company/yuktee-ai/jobs",
+        "inspectionScore": 100
       },
       "evidence": [
         {
-          "inputUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
-          "finalUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
-          "status": 410,
-          "source": "role-url"
+          "inputUrl": "https://wellfound.com/company/yuktee-ai/jobs",
+          "finalUrl": "",
+          "status": 0,
+          "source": "role-url",
+          "error": "fetch failed"
         }
       ],
       "companyPages": [],
@@ -2489,24 +1124,25 @@
     },
     {
       "lead": {
-        "title": "Full Stack Engineer",
-        "company": "Gravity AI",
-        "location": "Remote India / Bengaluru",
-        "posted": "2026-07-30",
-        "description": "Wellfound verified research. Posted today on 2026-07-30. Onsite or remote, hires remotely in India. AI agent product startup role building React.js, Node.js, Python, TypeScript, PostgreSQL, REST APIs, Docker, AWS, and agentic AI workflows. Experience 1-3 years.",
-        "score": 155,
+        "title": "SDE Intern",
+        "company": "Decentro",
+        "location": "Remote India",
+        "posted": "2026-08-10",
+        "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote India. Raw role row evidence: Onsite or remoteBangalore UrbanRemote (India)₹25,000 – ₹30,000. 0-4 evidence: software-family role with 2-4 years experience compensation signal. Freshness evidence: Posted yesterday.",
+        "score": 0,
         "source": "WellfoundVerifiedResearch",
-        "sourceFile": "data\\company-seeds\\role-first-junior-role-leads.json",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
         "sourcePath": "$",
-        "url": "https://wellfound.com/jobs/3991521-full-stack-engineer",
-        "inspectionScore": 120
+        "url": "https://wellfound.com/company/decentro/jobs",
+        "inspectionScore": 100
       },
       "evidence": [
         {
-          "inputUrl": "https://wellfound.com/jobs/3991521-full-stack-engineer",
-          "finalUrl": "https://wellfound.com/jobs/3991521-full-stack-engineer",
-          "status": 410,
-          "source": "role-url"
+          "inputUrl": "https://wellfound.com/company/decentro/jobs",
+          "finalUrl": "",
+          "status": 0,
+          "source": "role-url",
+          "error": "fetch failed"
         }
       ],
       "companyPages": [],
@@ -2518,24 +1154,25 @@
     },
     {
       "lead": {
-        "title": "Full Stack Engineer Intern",
-        "company": "PNEUMA",
-        "location": "Remote India / Bangalore Urban",
-        "posted": "2026-07-28",
-        "description": "Wellfound verified research. Posted today on 2026-07-28. Onsite or remote, hires remotely everywhere, location Remote India timezone. No experience required internship building Node.js, React.js, Next.js, APIs, frontend interfaces, backend services, web crawling, automation, and product engineering workflows.",
-        "score": 180,
+        "title": "Web Developer Intern (Full Stack)",
+        "company": "TantrShell",
+        "location": "Remote India",
+        "posted": "2026-08-10",
+        "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote India. Raw role row evidence: Remote onlyIndia. Freshness evidence: Posted yesterday.",
+        "score": 0,
         "source": "WellfoundVerifiedResearch",
-        "sourceFile": "data\\company-seeds\\role-first-junior-role-leads.json",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
         "sourcePath": "$",
-        "url": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern",
-        "inspectionScore": 120
+        "url": "https://wellfound.com/company/tantrshell/jobs",
+        "inspectionScore": 100
       },
       "evidence": [
         {
-          "inputUrl": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern",
-          "finalUrl": "https://wellfound.com/jobs/3324911-full-stack-engineer-intern",
-          "status": 410,
-          "source": "role-url"
+          "inputUrl": "https://wellfound.com/company/tantrshell/jobs",
+          "finalUrl": "",
+          "status": 0,
+          "source": "role-url",
+          "error": "fetch failed"
         }
       ],
       "companyPages": [],
@@ -2547,129 +1184,213 @@
     },
     {
       "lead": {
-        "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
-        "company": "Canonical",
-        "location": "Home based - Worldwide",
-        "posted": "2026-07-10",
-        "description": "",
-        "score": 100,
-        "source": "daily-junior-supply-proof.json",
-        "sourceFile": "reports\\daily-junior-supply-proof.json",
-        "sourcePath": "$.topSamples[3]",
-        "url": "https://job-boards.greenhouse.io/canonical/jobs/7957239",
-        "inspectionScore": 120
+        "title": "Flutter Developer Intern (Remote)",
+        "company": "WhatBytes",
+        "location": "Remote Worldwide",
+        "posted": "2026-08-10",
+        "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote Worldwide. Raw role row evidence: Remote onlyEverywhere₹8,000 – ₹15,000 • No equity. 0-4 evidence: software-family role with 2-4 years experience compensation signal. Freshness evidence: Posted yesterday.",
+        "score": 0,
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "sourcePath": "$",
+        "url": "https://wellfound.com/company/whatbytes/jobs",
+        "inspectionScore": 100
       },
       "evidence": [
         {
-          "inputUrl": "https://job-boards.greenhouse.io/canonical/jobs/7957239",
-          "finalUrl": "https://job-boards.greenhouse.io/canonical?error=true",
-          "status": 200,
-          "source": "role-url"
-        },
-        {
-          "inputUrl": "https://www.canonical.com/",
-          "finalUrl": "https://canonical.com/",
-          "status": 200,
-          "source": "official-discovery-page"
-        },
-        {
-          "inputUrl": "https://www.partner.canonical.com/",
-          "finalUrl": "https://www.partner.canonical.com/",
-          "status": 200,
-          "source": "official-discovery-page"
+          "inputUrl": "https://wellfound.com/company/whatbytes/jobs",
+          "finalUrl": "",
+          "status": 0,
+          "source": "role-url",
+          "error": "fetch failed"
         }
       ],
       "companyPages": [],
-      "officialDiscoveryUrls": [
-        "https://www.canonical.com/",
-        "https://www.partner.canonical.com/",
-        "https://trust.canonical.com/"
-      ],
-      "candidates": [
-        {
-          "atsType": "greenhouse",
-          "atsSlug": "canonical",
-          "evidence": "job-boards.greenhouse.io/canonical",
-          "source": "role-url-apply-link"
-        }
-      ],
-      "inspections": [
-        {
-          "company": "Canonical",
-          "atsType": "greenhouse",
-          "atsSlug": "canonical",
-          "candidate": {
-            "atsType": "greenhouse",
-            "atsSlug": "canonical",
-            "evidence": "job-boards.greenhouse.io/canonical",
-            "source": "role-url-apply-link",
-            "resolvedAtsSlug": "canonical",
-            "resolvedFromRadar": true
-          },
-          "stats": {
-            "directJobs": 30,
-            "radarJobs": 30,
-            "strictIndia": 30,
-            "previewActiveStrictIndia": 0,
-            "previewProfileMatches": 0,
-            "trustedPreviewJunior": 0,
-            "staleTrustedJunior": 0,
-            "exactRoleMatches": 0,
-            "queueQualified": 0
-          },
-          "decision": "reject_stale_or_outside_preview_window",
-          "queue": {
-            "totalQualified": 0,
-            "applyToday": [],
-            "goodBackup": [],
-            "exploreOlder": [],
-            "verifiedWeb": [],
-            "rejects": {}
-          },
-          "trustedVisibleJobs": [],
-          "staleJuniorJobs": [],
-          "exactRoleMatches": [],
-          "samplePreviewProfileMatches": []
-        }
-      ],
-      "best": {
-        "company": "Canonical",
-        "atsType": "greenhouse",
-        "atsSlug": "canonical",
-        "candidate": {
-          "atsType": "greenhouse",
-          "atsSlug": "canonical",
-          "evidence": "job-boards.greenhouse.io/canonical",
-          "source": "role-url-apply-link",
-          "resolvedAtsSlug": "canonical",
-          "resolvedFromRadar": true
-        },
-        "stats": {
-          "directJobs": 30,
-          "radarJobs": 30,
-          "strictIndia": 30,
-          "previewActiveStrictIndia": 0,
-          "previewProfileMatches": 0,
-          "trustedPreviewJunior": 0,
-          "staleTrustedJunior": 0,
-          "exactRoleMatches": 0,
-          "queueQualified": 0
-        },
-        "decision": "reject_stale_or_outside_preview_window",
-        "queue": {
-          "totalQualified": 0,
-          "applyToday": [],
-          "goodBackup": [],
-          "exploreOlder": [],
-          "verifiedWeb": [],
-          "rejects": {}
-        },
-        "trustedVisibleJobs": [],
-        "staleJuniorJobs": [],
-        "exactRoleMatches": [],
-        "samplePreviewProfileMatches": []
+      "officialDiscoveryUrls": [],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Backend Engineer (Python/Django)",
+        "company": "DafoTalk",
+        "location": "Remote Worldwide",
+        "posted": "2026-08-08",
+        "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote Worldwide. Raw role row evidence: Remote onlyEverywhere₹30,000 – ₹40,000 • No equity. 0-4 evidence: software-family role with 2-4 years experience compensation signal. Freshness evidence: Posted 3 days ago.",
+        "score": 0,
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "sourcePath": "$",
+        "url": "https://wellfound.com/company/dafotalk/jobs",
+        "inspectionScore": 100
       },
-      "decision": "reject_stale_or_outside_preview_window"
+      "evidence": [
+        {
+          "inputUrl": "https://wellfound.com/company/dafotalk/jobs",
+          "finalUrl": "",
+          "status": 0,
+          "source": "role-url",
+          "error": "fetch failed"
+        }
+      ],
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Software Engineering Intern – MCP Server Development",
+        "company": "Kyron Data Tech",
+        "location": "Remote Worldwide",
+        "posted": "2026-08-08",
+        "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote Worldwide. Raw role row evidence: Remote onlyEverywhere₹1,000 – ₹2,000 • No equity. 0-4 evidence: software-family role with 2-4 years experience compensation signal. Freshness evidence: Posted 3 days ago.",
+        "score": 0,
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "sourcePath": "$",
+        "url": "https://wellfound.com/company/kyron-data-tech/jobs",
+        "inspectionScore": 100
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://wellfound.com/company/kyron-data-tech/jobs",
+          "finalUrl": "",
+          "status": 0,
+          "source": "role-url",
+          "error": "fetch failed"
+        }
+      ],
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Android Developer Intern (Kotlin / React Native – Scratch Build)",
+        "company": "WellMindAi",
+        "location": "Remote Worldwide",
+        "posted": "2026-08-08",
+        "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote Worldwide. Raw role row evidence: Remote onlyEverywhere0.1% – 0.5%. Freshness evidence: Posted 3 days ago.",
+        "score": 0,
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "sourcePath": "$",
+        "url": "https://wellfound.com/company/wellmindai/jobs",
+        "inspectionScore": 100
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://wellfound.com/company/wellmindai/jobs",
+          "finalUrl": "",
+          "status": 0,
+          "source": "role-url",
+          "error": "fetch failed"
+        }
+      ],
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Internship Full Stack Engineer – Next.js (Website Front-end + Backend)",
+        "company": "Obrive Industries",
+        "location": "Remote Worldwide",
+        "posted": "2026-08-07",
+        "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote Worldwide. Raw role row evidence: Onsite or remoteBangalore UrbanRemote (Everywhere)₹2,000 – ₹3,000 • No equity. 0-4 evidence: software-family role with 2-4 years experience compensation signal. Freshness evidence: Posted 4 days ago.",
+        "score": 0,
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "sourcePath": "$",
+        "url": "https://wellfound.com/company/obrive-industries/jobs",
+        "inspectionScore": 100
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://wellfound.com/company/obrive-industries/jobs",
+          "finalUrl": "",
+          "status": 0,
+          "source": "role-url",
+          "error": "fetch failed"
+        }
+      ],
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Full Stack SDE Intern- Founding Team",
+        "company": "TaskLabs",
+        "location": "Remote India",
+        "posted": "2026-08-07",
+        "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote India. Raw role row evidence: Remote onlyIndia₹5,000 – ₹10,000 • No equity. 0-4 evidence: software-family role with 2-4 years experience compensation signal. Freshness evidence: Posted 4 days ago.",
+        "score": 0,
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "sourcePath": "$",
+        "url": "https://wellfound.com/company/tasklabs/jobs",
+        "inspectionScore": 100
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://wellfound.com/company/tasklabs/jobs",
+          "finalUrl": "",
+          "status": 0,
+          "source": "role-url",
+          "error": "fetch failed"
+        }
+      ],
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
+    },
+    {
+      "lead": {
+        "title": "Junior Software Developer",
+        "company": "Sygnius Digital",
+        "location": "Remote India",
+        "posted": "2026-08-07",
+        "description": "Wellfound verified research from manual Remote Asia export. Apply on Wellfound unless official ATS backtrace later proves a company careers source. Raw location evidence: Remote India. Raw role row evidence: Remote onlyIndia₹2.5L – ₹3L. 0-4 evidence: software-family role with 2-4 years experience compensation signal. Freshness evidence: Posted 4 days ago.",
+        "score": 0,
+        "source": "WellfoundVerifiedResearch",
+        "sourceFile": "data\\company-seeds\\wellfound-remote-export-leads.json",
+        "sourcePath": "$",
+        "url": "https://wellfound.com/company/sygnius-digital/jobs",
+        "inspectionScore": 100
+      },
+      "evidence": [
+        {
+          "inputUrl": "https://wellfound.com/company/sygnius-digital/jobs",
+          "finalUrl": "",
+          "status": 0,
+          "source": "role-url",
+          "error": "fetch failed"
+        }
+      ],
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "candidates": [],
+      "inspections": [],
+      "best": null,
+      "decision": "reject_no_direct_ats_from_role_url"
     }
   ]
 }

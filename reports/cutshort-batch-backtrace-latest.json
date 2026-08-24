@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-11T17:47:46.773Z",
+  "generatedAt": "2026-08-24T19:03:32.629Z",
   "rule": "Use Cutshort as a strict verified startup-source lead lane, then backtrace official company/ATS proof before Direct ATS promotion.",
   "targetUser": {
     "id": "cutshort-batch-software-0-4",
@@ -12,8 +12,8 @@
     {
       "name": "cutshort_verified_fetch",
       "ok": true,
-      "startedAt": "2026-08-11T17:47:40.469Z",
-      "finishedAt": "2026-08-11T17:47:46.252Z",
+      "startedAt": "2026-08-24T19:03:27.195Z",
+      "finishedAt": "2026-08-24T19:03:32.341Z",
       "output": "data\\company-seeds\\cutshort-verified-role-leads.json",
       "jobsFound": 0
     },
@@ -22,10 +22,10 @@
       "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-role-first-junior-gold-pipeline.js",
       "ok": true,
       "exitCode": 0,
-      "startedAt": "2026-08-11T17:47:46.253Z",
-      "finishedAt": "2026-08-11T17:47:46.772Z",
-      "durationMs": 519,
-      "stdout": "◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]\nRole-first junior gold pipeline complete\nRole leads found: 0\nRole leads inspected: 0\nGold role producers: 0\nNew seed candidates added: 0\nOfficial backtrace queue: 0\nSeed output: D:\\job hunting agent\\data\\company-seeds\\role-first-junior-direct-ats-candidates.json\nReport: D:\\job hunting agent\\reports\\cutshort-role-first-junior-gold-pipeline-latest.json\nOfficial queue: D:\\job hunting agent\\reports\\cutshort-role-first-official-backtrace-queue-latest.json\n",
+      "startedAt": "2026-08-24T19:03:32.342Z",
+      "finishedAt": "2026-08-24T19:03:32.629Z",
+      "durationMs": 287,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }\nRole-first junior gold pipeline complete\nRole leads found: 0\nRole leads inspected: 0\nGold role producers: 0\nNew seed candidates added: 0\nOfficial backtrace queue: 0\nSeed output: D:\\job hunting agent\\data\\company-seeds\\role-first-junior-direct-ats-candidates.json\nReport: D:\\job hunting agent\\reports\\cutshort-role-first-junior-gold-pipeline-latest.json\nOfficial queue: D:\\job hunting agent\\reports\\cutshort-role-first-official-backtrace-queue-latest.json\n",
       "stderr": ""
     }
   ],
@@ -37,7 +37,7 @@
     "leads": []
   },
   "roleFirst": {
-    "generatedAt": "2026-08-11T17:47:46.735Z",
+    "generatedAt": "2026-08-24T19:03:32.609Z",
     "purpose": "Role-first junior supply: exact role URLs -> direct ATS proof -> trusted 0-4 India Software Engineer producer seeds.",
     "targetUser": {
       "id": "role-first-junior-gold-software-0-4",

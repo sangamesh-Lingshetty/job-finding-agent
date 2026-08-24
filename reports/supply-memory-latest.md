@@ -1,6 +1,6 @@
 # Supply Memory
 
-Generated: 2026-08-23T15:38:51.054Z
+Generated: 2026-08-24T19:13:04.722Z
 Memory: data\supply-memory\state.json
 
 ## Rule
@@ -9,21 +9,21 @@ Report-only supply memory. It persists discovery state, hiring surfaces, signals
 
 ## Summary
 
-- Companies: 427 (+0)
-- Hiring surfaces: 292 (+0)
-- Verified surfaces: 229
-- Candidate surfaces: 53
-- Checked/never-checked surfaces: 292/0
-- Surface tiers A/B/C: 208/31/53
-- Producing surfaces: 175
-- Pending-resolution companies: 251
+- Companies: 451 (+0)
+- Hiring surfaces: 322 (+0)
+- Verified surfaces: 239
+- Candidate surfaces: 73
+- Checked/never-checked surfaces: 322/0
+- Surface tiers A/B/C: 218/31/73
+- Producing surfaces: 187
+- Pending-resolution companies: 269
 - Raw job signals: 257 (+0)
-- Job fingerprints: 9621
+- Job fingerprints: 9975
 
 ## Ingested
 
-- ProductCompanyRadar companies: 212
-- ProductCompanyRadar surfaces: 198
+- ProductCompanyRadar companies: 217
+- ProductCompanyRadar surfaces: 203
 - Tavily rows remembered: 42
 - Tavily promote candidates in latest report: 4
 
@@ -68,10 +68,10 @@ Report-only supply memory. It persists discovery state, hiring surfaces, signals
 - Nutanix | candidate | product_company_radar_registry
 - Palo Alto Networks | candidate | product_company_radar_registry, verified-platform-company-inbox.json
 - Rapid7 | candidate | product_company_radar_registry
-- Salesforce | candidate | product_company_radar_registry
 - SentinelOne | candidate | product_company_radar_registry
 - Shopify | candidate | product_company_radar_registry
 - Snowflake | candidate | product_company_radar_registry
+- Zoom | candidate | product_company_radar_registry
 
 ## Next Move
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-14T20:03:09.309Z",
+  "generatedAt": "2026-08-24T19:02:57.498Z",
   "inputPath": "data\\company-seeds\\wellfound-startup-source-leads.json",
   "activeDeliveryChanged": false,
   "rule": "Manual/API search leads are discovery only. They are not user-visible jobs and do not become Direct ATS until official source fetch plus existing gates pass.",

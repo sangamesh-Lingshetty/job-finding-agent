@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-08-24T19:48:34.351Z",
+  "sourceGeneratedAt": "2026-08-24T19:46:25.749Z",
+  "date": "2026-08-24",
+  "status": "blocked",
+  "target": {
+    "dailyRemoteMin": 4,
+    "dailyRemoteTarget": 5,
+    "requiredStreakDays": 7,
+    "newArrivalWindowHours": 24,
+    "sourcePostedWindowHours": 48,
+    "surfaceCheckTarget": 120,
+    "sourceMaxAgeHours": 24,
+    "minMissionScore": 80
+  },
+  "summary": {
+    "sourceRunAgeHours": 0,
+    "missionNewToday": 0,
+    "missionFreshWindow": 0,
+    "remoteFirstStrong": 5,
+    "explicitRemoteIndiaStrong": 4,
+    "backupNoRestrictionRemoteStrong": 1,
+    "backupRemoteOpenLevel": 0,
+    "openExperienceRisk": 3,
+    "stalePostedMissionRejects": 2,
+    "lowScoreMissionRejects": 0,
+    "allStrongMatches": 5,
+    "surfacesChecked": 12,
+    "jobsFetched": 158,
+    "newFingerprints": 1,
+    "cacheSavedJobs": 0,
+    "deliveryUsersWithSendableNow": 26,
+    "deliveryIndiaTelegramUsers": 26,
+    "deliveryTotalSendableNow": 153,
+    "deliveryAlreadySentRejected": 906,
+    "webQueriesRun": 12,
+    "webPromoteCandidates": 4,
+    "currentPassStreakDays": 0
+  },
+  "bottlenecks": [
+    "crawl_throughput",
+    "new_remote_mission_supply",
+    "experience_proof_risk",
+    "mission_source_freshness",
+    "already_sent_replacement_gap"
+  ],
+  "mixes": {
+    "remoteExperience": [
+      {
+        "name": "unknown",
+        "count": 3
+      },
+      {
+        "name": "early",
+        "count": 1
+      },
+      {
+        "name": "mid",
+        "count": 1
+      }
+    ],
+    "strongLocation": [
+      {
+        "name": "india_remote_verified",
+        "count": 4
+      },
+      {
+        "name": "no_restriction_remote",
+        "count": 1
+      }
+    ]
+  },
+  "missionJobs": [],
+  "missionFreshWindowJobs": [],
+  "backupRemoteOpenLevelJobs": [],
+  "backupNoRestrictionRemoteJobs": [
+    {
+      "title": "Developer Relations Engineer",
+      "company": "Supabase",
+      "location": "Remote, Anywhere, Remote",
+      "locationStatus": "no_restriction_remote",
+      "experience": "unknown",
+      "score": 84,
+      "freshnessProof": "posted",
+      "freshnessBucket": "recent",
+      "posted": "2026-08-21",
+      "sourcePostedAt": "2026-08-21",
+      "firstSeenAt": "2026-08-23T15:35:21.786Z",
+      "experienceFitStatus": "open_level",
+      "experienceFitLabel": "open level",
+      "url": "https://jobs.ashbyhq.com/supabase/26f7817d-ca92-4094-a2b5-f22e07a218c4"
+    }
+  ],
+  "stalePostedMissionRejectJobs": [
+    {
+      "title": "Full-Stack Software Engineer, Growth",
+      "company": "Everis",
+      "location": "Remote, Ukraine, Ukraine, Egypt, Egypt, India, India, Poland, Poland, Turkey, Turkey, Philippines, Philippines, Pakistan, Pakistan",
+      "locationStatus": "india_remote_verified",
+      "experience": "early",
+      "score": 100,
+      "freshnessProof": "posted",
+      "freshnessBucket": "recent",
+      "posted": "2026-08-11",
+      "sourcePostedAt": "2026-08-11",
+      "firstSeenAt": "2026-08-23T15:14:49.133Z",
+      "experienceFitStatus": "experience_verified",
+      "experienceFitLabel": "0-4 fit",
+      "url": "https://jobs.ashbyhq.com/everis/11609271-e3db-4894-a003-2f3cbd067878"
+    },
+    {
+      "title": "Software Developer",
+      "company": "Crop.photo",
+      "location": "Remote / India",
+      "locationStatus": "india_remote_verified",
+      "experience": "mid",
+      "score": 100,
+      "freshnessProof": "posted",
+      "freshnessBucket": "recent",
+      "posted": "2026-08-20",
+      "sourcePostedAt": "2026-08-20",
+      "firstSeenAt": "2026-08-23T10:21:26.973Z",
+      "experienceFitStatus": "experience_verified",
+      "experienceFitLabel": "0-4 fit",
+      "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
+    }
+  ],
+  "lowScoreMissionRejectJobs": [],
+  "history": {
+    "updatedAt": "2026-08-24T19:48:34.351Z",
+    "requiredStreakDays": 7,
+    "currentPassStreakDays": 0,
+    "days": [
+      {
+        "date": "2026-08-24",
+        "generatedAt": "2026-08-24T19:48:34.351Z",
+        "sourceGeneratedAt": "2026-08-24T19:46:25.749Z",
+        "passed": false,
+        "excellent": false,
+        "missionNewToday": 0,
+        "missionFreshWindow": 0,
+        "remoteFirstStrong": 5,
+        "explicitRemoteIndiaStrong": 4,
+        "openExperienceRisk": 3,
+        "surfacesChecked": 12,
+        "cacheSavedJobs": 0,
+        "bottlenecks": [
+          "crawl_throughput",
+          "new_remote_mission_supply",
+          "experience_proof_risk",
+          "mission_source_freshness",
+          "already_sent_replacement_gap"
+        ]
+      }
+    ]
+  },
+  "sourceReports": {
+    "diff": "reports\\mission-producer-diff-latest.json",
+    "freshSignal": "reports\\fresh-job-signal-engine-latest.json",
+    "deliveryGate": "reports\\delivery-gate-audit-latest.json"
+  }
+}

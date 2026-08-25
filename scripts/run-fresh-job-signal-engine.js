@@ -81,6 +81,9 @@ function buildStages(env = process.env) {
     stage("supply_memory_ingest", ["scripts/build-supply-memory-ingest.js"], {
       timeoutMs: numberEnv("FRESH_SIGNAL_MEMORY_TIMEOUT_MS", 90 * 1000),
     }),
+    stage("mission_producer_watchlist", ["scripts/build-mission-producer-watchlist.js"], {
+      timeoutMs: numberEnv("FRESH_SIGNAL_PRODUCER_TIMEOUT_MS", 90 * 1000),
+    }),
     stage("supply_memory_diff_crawl", ["scripts/run-supply-diff-crawler.js"], {
       required: false,
       timeoutMs: numberEnv("FRESH_SIGNAL_DIFF_TIMEOUT_MS", 15 * 60 * 1000),
@@ -213,10 +216,12 @@ function runStage(stageConfig) {
 function buildSummary(stages = []) {
   const webStage = stages.find((stage) => stage.name === "wide_open_web_radar");
   const memoryStage = stages.find((stage) => stage.name === "supply_memory_ingest");
+  const producerStage = stages.find((stage) => stage.name === "mission_producer_watchlist");
   const diffStage = stages.find((stage) => stage.name === "supply_memory_diff_crawl");
   const jobspipeStage = stages.find((stage) => stage.name === "jobspipe_probe_optional");
   const webRan = Boolean(webStage && !webStage.skipped && webStage.ok);
   const memoryRan = Boolean(memoryStage && !memoryStage.skipped && memoryStage.ok);
+  const producerRan = Boolean(producerStage && !producerStage.skipped && producerStage.ok);
   const diffRan = Boolean(diffStage && !diffStage.skipped && diffStage.ok);
   const jobspipeRan = Boolean(jobspipeStage && !jobspipeStage.skipped && jobspipeStage.ok);
   const web = webRan
@@ -227,6 +232,9 @@ function buildSummary(stages = []) {
     : {};
   const memory = memoryRan
     ? readJson(path.join(REPORTS_DIR, "supply-memory-latest.json"), {})
+    : {};
+  const producers = producerRan
+    ? readJson(path.join(REPORTS_DIR, "mission-producer-watchlist-latest.json"), {})
     : {};
   const diff = diffRan
     ? readJson(path.join(REPORTS_DIR, "fresh-diff-latest.json"), {})
@@ -264,6 +272,17 @@ function buildSummary(stages = []) {
       producingSurfaces: Number(memory.after?.producingSurfaces || 0),
       rawJobSignals: Number(memory.after?.rawJobSignals || 0),
       addedSignals: Number(memory.delta?.rawJobSignals?.added || 0),
+    },
+    producers: {
+      generatedAt: producers.generatedAt || "",
+      skipped: !producerRan,
+      officialSurfaces: Number(producers.summary?.officialSurfaces || 0),
+      watchlistRows: Number(producers.summary?.watchlistRows || 0),
+      strictProducerRows: Number(producers.summary?.strictProducerRows || 0),
+      strictTargets: Number(producers.summary?.strictTargets || 0),
+      missionProducers: Number(producers.summary?.missionProducers || 0),
+      remoteStrongProducers: Number(producers.summary?.remoteStrongProducers || 0),
+      missionStrongProducers: Number(producers.summary?.missionStrongProducers || 0),
     },
     diff: {
       surfacesChecked: Number(diff.summary?.surfacesChecked || 0),
@@ -338,6 +357,16 @@ function buildMarkdown(report = {}) {
     `- Producing surfaces: ${s.memory?.producingSurfaces || 0}`,
     `- Raw job signals remembered: ${s.memory?.rawJobSignals || 0}`,
     `- New signals this ingest: ${s.memory?.addedSignals || 0}`,
+    "",
+    "## Mission Producer Watchlist",
+    "",
+    `- Official crawlable surfaces: ${s.producers?.officialSurfaces || 0}`,
+    `- Watchlist rows: ${s.producers?.watchlistRows || 0}`,
+    `- Strict producer rows: ${s.producers?.strictProducerRows || 0}`,
+    `- Strict producer targets: ${s.producers?.strictTargets || 0}`,
+    `- Mission producers score>=50: ${s.producers?.missionProducers || 0}`,
+    `- Remote strong producers: ${s.producers?.remoteStrongProducers || 0}`,
+    `- Mission strong producers: ${s.producers?.missionStrongProducers || 0}`,
     "",
     "## Diff Freshness",
     "",

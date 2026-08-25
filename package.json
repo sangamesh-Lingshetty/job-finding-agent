@@ -51,6 +51,8 @@
     "supply:daily": "node scripts/run-daily-supply-pipeline.js",
     "supply:remote-daily": "node scripts/run-remote-first-daily-process.js",
     "mission:proof": "node scripts/build-mission-proof-report.js",
+    "mission:producers": "node scripts/build-mission-producer-watchlist.js",
+    "mission:producer-diff": "node scripts/run-mission-producer-diff.js",
     "supply:memory:ingest": "node scripts/build-supply-memory-ingest.js",
     "supply:memory:resolve": "node scripts/run-supply-diff-crawler.js",
     "supply:fresh:diff": "node scripts/run-supply-diff-crawler.js",

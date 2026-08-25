@@ -76,6 +76,137 @@ Correct interpretation:
 - The next operating move is to crawl mission producers first, then run targeted
   Remote India web radar only when fresh mission supply is below `4`.
 
+Producer watchlist and focused scan update:
+
+- Added `npm.cmd run mission:producers`.
+  - Builds `reports/mission-producer-watchlist-latest.md`.
+  - Builds `data/supply-memory/mission-producer-targets-latest.json`.
+  - Ranks official crawlable surfaces into mission buckets:
+    - `mission_active`
+    - `mission_watch`
+    - `remote_strong`
+    - `strong_india_0_4`
+    - `mission_signal`
+    - `general_verified`
+- Added `npm.cmd run mission:producer-diff`.
+  - Rebuilds the producer watchlist.
+  - Forces the official diff crawler to scan the exact strict producer targets
+    through `SUPPLY_DIFF_TARGETS`.
+  - Defaults to report-only. It does not write `job_cache` unless
+    `MISSION_PRODUCER_DIFF_WRITE_CACHE=1` is explicitly set.
+  - Writes:
+    - `reports/mission-producer-diff-latest.md`
+    - `reports/mission-producer-diff-run-latest.md`
+- Fresh Signal Engine now also builds the producer watchlist after supply-memory
+  ingest, so every daily engine report shows whether strong producer surfaces are
+  ready before the diff crawl.
+- `mission:proof` can now read a focused diff report using
+  `MISSION_PROOF_DIFF_JSON`, instead of only `reports/fresh-diff-latest.json`.
+
+Measured strict producer scan:
+
+```text
+Command: npm.cmd run mission:producer-diff
+Mode: strict
+Strict producer targets: 12
+Surfaces checked: 12
+Jobs fetched: 158
+India-valid jobs: 92
+0-4 profile-fit jobs: 26
+Strong matches: 5
+Remote strong matches: 5
+Remote early-career jobs: 2
+Mission Remote India/global India jobs: 36
+Explicit experience-fit jobs: 20
+Fresh <=48h mission jobs: 0
+Mission strong matches: 0
+Cache saved: 0
+```
+
+Strict producer companies currently producing strong official matches:
+
+- `JumpCloud`
+- `Everis`
+- `Mem0`
+- `Crop.photo`
+- `Supabase`
+
+Brutal read:
+
+- The producer list is alive. This is not a zero-source problem.
+- The focused scan found strong official Remote India/global-remote matches.
+- It did not find mission wins because the strict mission requires fresh
+  `<=48h` source-posted or source-missing first-seen proof plus explicit 0-4/2-4
+  evidence.
+- The product should keep scanning these producer surfaces every 3-4 hours and
+  use wide web/API discovery only to add more official Remote India 0-4 producer
+  surfaces, not to bypass the gates.
+
+Current operating command:
+
+```powershell
+npm.cmd run mission:producer-diff
+```
+
+Proof command for the focused producer scan:
+
+```powershell
+$env:MISSION_PROOF_DIFF_JSON='reports/mission-producer-diff-latest.json'
+npm.cmd run mission:proof
+```
+
+## 2026-08-25 - Automatic Producer Diff Wiring
+
+Brutal diagnosis after checking the automatic workflows:
+
+- Local `mission:producer-diff` worked and proved the strict producer list is
+  fetchable.
+- The automatic GitHub workflows were still not using that focused producer
+  scan before delivery.
+- `jobs.yml` sent Telegram through `agent.js`, but did not restore supply memory
+  and did not refresh the mission producer pages immediately before sending.
+- The daily broad cache job could still work, but if it was delayed, stale, or
+  failed to produce new cache rows, Telegram could behave like the agent was not
+  scanning promoted company pages.
+
+Workflow fix:
+
+- `.github/workflows/supply-cache.yml`
+  - restores mission producer target/history files
+  - runs `npm run mission:producer-diff` with cache writes before
+    `npm run supply:daily`
+  - uploads mission producer reports/artifacts
+- `.github/workflows/supply-tier-a-diff.yml`
+  - restores mission producer target/history files
+  - runs `npm run mission:producer-diff` with cache writes before the broad
+    official 120-surface diff
+  - uploads mission producer reports/artifacts
+- `.github/workflows/jobs.yml`
+  - restores supply memory before Telegram delivery
+  - runs `npm run mission:producer-diff` with cache writes before `node agent.js`
+  - keeps this refresh `continue-on-error` so Telegram delivery does not hard
+    fail if one producer refresh has a temporary source error
+
+Correct interpretation:
+
+- The automatic loop now scans proven producer company pages before cache/diff
+  and before Telegram delivery.
+- This still will not fabricate `4-5` fresh jobs if companies have not posted
+  fresh `<=48h` 0-4 Remote India roles.
+- It does remove the real automation gap where the strongest producer scan was
+  only available locally/report-only and not part of scheduled production.
+
+Current automatic loop:
+
+```text
+restore supply memory
+  -> scan strict mission producers
+  -> write only cache-eligible official matches
+  -> run broad daily/intraday official diff
+  -> update mission proof
+  -> delivery reads refreshed cache
+```
+
 ## 2026-08-23 - Delivery Gate Truth
 
 Brutal diagnosis after the admin dashboard showed many fresh/active rows while

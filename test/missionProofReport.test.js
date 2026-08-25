@@ -99,7 +99,8 @@ test("mission proof passes only fresh remote-first jobs with early or mid experi
 });
 
 test("mission proof blocks remote open-level jobs from mission count", () => {
-  const generatedAt = "2026-08-24T06:00:00.000Z";
+  const generatedAt = new Date().toISOString();
+  const firstSeenAt = new Date(Date.now() - 60 * 60 * 1000).toISOString();
   const mission = classifyMissionJobs(
     [
       {
@@ -109,7 +110,7 @@ test("mission proof blocks remote open-level jobs from mission count", () => {
         locationStatus: "india_remote_verified",
         experience: "unknown",
         score: 100,
-        firstSeenAt: "2026-08-24T05:00:00.000Z",
+        firstSeenAt,
         url: "https://jobs.ashbyhq.com/open-remote/software",
       },
     ],

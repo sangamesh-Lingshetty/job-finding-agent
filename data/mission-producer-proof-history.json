@@ -1,0 +1,28 @@
+{
+  "updatedAt": "2026-08-24T19:48:34.351Z",
+  "requiredStreakDays": 7,
+  "currentPassStreakDays": 0,
+  "days": [
+    {
+      "date": "2026-08-24",
+      "generatedAt": "2026-08-24T19:48:34.351Z",
+      "sourceGeneratedAt": "2026-08-24T19:46:25.749Z",
+      "passed": false,
+      "excellent": false,
+      "missionNewToday": 0,
+      "missionFreshWindow": 0,
+      "remoteFirstStrong": 5,
+      "explicitRemoteIndiaStrong": 4,
+      "openExperienceRisk": 3,
+      "surfacesChecked": 12,
+      "cacheSavedJobs": 0,
+      "bottlenecks": [
+        "crawl_throughput",
+        "new_remote_mission_supply",
+        "experience_proof_risk",
+        "mission_source_freshness",
+        "already_sent_replacement_gap"
+      ]
+    }
+  ]
+}

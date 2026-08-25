@@ -14,6 +14,15 @@ const OUTPUT_JSON =
 const OUTPUT_MD =
   process.env.MISSION_PROOF_MD ||
   path.join(REPORTS_DIR, "mission-proof-latest.md");
+const DIFF_REPORT_JSON =
+  process.env.MISSION_PROOF_DIFF_JSON ||
+  path.join(REPORTS_DIR, "fresh-diff-latest.json");
+const FRESH_SIGNAL_REPORT_JSON =
+  process.env.MISSION_PROOF_FRESH_SIGNAL_JSON ||
+  path.join(REPORTS_DIR, "fresh-job-signal-engine-latest.json");
+const DELIVERY_GATE_REPORT_JSON =
+  process.env.MISSION_PROOF_DELIVERY_GATE_JSON ||
+  path.join(REPORTS_DIR, "delivery-gate-audit-latest.json");
 
 const DAILY_REMOTE_MIN = numberEnv("MISSION_PROOF_DAILY_REMOTE_MIN", 4);
 const DAILY_REMOTE_TARGET = numberEnv("MISSION_PROOF_DAILY_REMOTE_TARGET", 5);
@@ -51,6 +60,12 @@ function readJson(filePath, fallback = {}) {
 function writeJson(filePath, value) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+function envEnabled(name, fallback = true) {
+  const value = process.env[name];
+  if (value == null || value === "") return fallback;
+  return !["0", "false", "no", "off"].includes(String(value).trim().toLowerCase());
 }
 
 function uniqueJobs(jobs = []) {
@@ -380,6 +395,7 @@ function buildMarkdown(report = {}) {
     `Generated: ${report.generatedAt}`,
     `Source run: ${report.sourceGeneratedAt}`,
     `Status: ${report.status}`,
+    `Diff report: ${report.sourceReports?.diff || "reports/fresh-diff-latest.json"}`,
     "",
     "## Mission",
     "",
@@ -459,17 +475,26 @@ function buildMarkdown(report = {}) {
 }
 
 function buildReport() {
-  const diff = readJson(path.join(REPORTS_DIR, "fresh-diff-latest.json"));
-  const freshSignal = readJson(path.join(REPORTS_DIR, "fresh-job-signal-engine-latest.json"));
-  const deliveryGate = readJson(path.join(REPORTS_DIR, "delivery-gate-audit-latest.json"));
+  const diff = readJson(DIFF_REPORT_JSON);
+  const freshSignal = readJson(FRESH_SIGNAL_REPORT_JSON);
+  const deliveryGate = readJson(DELIVERY_GATE_REPORT_JSON);
   const history = readJson(HISTORY_PATH, { days: [] });
-  return buildReportFromInputs({ diff, freshSignal, deliveryGate, history });
+  return {
+    ...buildReportFromInputs({ diff, freshSignal, deliveryGate, history }),
+    sourceReports: {
+      diff: path.relative(process.cwd(), DIFF_REPORT_JSON),
+      freshSignal: path.relative(process.cwd(), FRESH_SIGNAL_REPORT_JSON),
+      deliveryGate: path.relative(process.cwd(), DELIVERY_GATE_REPORT_JSON),
+    },
+  };
 }
 
 function writeReport(report) {
   writeJson(OUTPUT_JSON, report);
   fs.writeFileSync(OUTPUT_MD, buildMarkdown(report));
   writeJson(HISTORY_PATH, report.history || { days: [] });
+
+  if (!envEnabled("MISSION_PROOF_WRITE_DATED", true)) return;
 
   const datedJson = path.join(REPORTS_DIR, `mission-proof-${report.date}.json`);
   const datedMd = path.join(REPORTS_DIR, `mission-proof-${report.date}.md`);

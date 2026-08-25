@@ -33,11 +33,22 @@ jobs:
         with:
           path: |
             data/supply-memory/state.json
+            data/supply-memory/mission-producer-targets-latest.json
             data/mission-proof-history.json
+            data/mission-producer-proof-history.json
             reports/web-discovery-usage-ledger.json
           key: nextoffer-supply-memory-${{ github.run_id }}
           restore-keys: |
             nextoffer-supply-memory-
+
+      - name: Refresh Mission Producers
+        run: npm run mission:producer-diff
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          MISSION_PRODUCER_DIFF_WRITE_CACHE: "1"
+          MISSION_PRODUCER_DIFF_LIMIT: "30"
+          MISSION_PRODUCER_DIFF_CONCURRENCY: "4"
 
       - name: Run Daily Supply Pipeline
         run: npm run supply:daily
@@ -68,10 +79,16 @@ jobs:
             reports/delivery-gate-audit-latest.*
             reports/mission-proof-latest.*
             reports/mission-proof-*.*
+            reports/mission-producer-watchlist-latest.*
+            reports/mission-producer-diff-latest.*
+            reports/mission-producer-diff-run-latest.*
+            reports/mission-producer-proof-latest.*
             reports/source-health-latest.*
             reports/visible-winner-backtrace-leads-latest.*
             reports/warm-strict-india-cache-radar-latest.json
             data/supply-memory/state.json
+            data/supply-memory/mission-producer-targets-latest.json
             data/mission-proof-history.json
+            data/mission-producer-proof-history.json
           if-no-files-found: ignore
           retention-days: 30

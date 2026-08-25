@@ -33,7 +33,9 @@ jobs:
         with:
           path: |
             data/supply-memory/state.json
+            data/supply-memory/mission-producer-targets-latest.json
             data/mission-proof-history.json
+            data/mission-producer-proof-history.json
             reports/web-discovery-usage-ledger.json
           key: nextoffer-supply-memory-${{ github.run_id }}
           restore-keys: |
@@ -41,6 +43,15 @@ jobs:
 
       - name: Ingest Latest Seed Surfaces
         run: npm run supply:memory:ingest
+
+      - name: Run Mission Producer Diff
+        run: npm run mission:producer-diff
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          MISSION_PRODUCER_DIFF_WRITE_CACHE: "1"
+          MISSION_PRODUCER_DIFF_LIMIT: "30"
+          MISSION_PRODUCER_DIFF_CONCURRENCY: "4"
 
       - name: Run Official Diff Crawl
         run: npm run supply:fresh:diff
@@ -68,7 +79,13 @@ jobs:
             reports/fresh-diff-latest.*
             reports/mission-proof-latest.*
             reports/mission-proof-*.*
+            reports/mission-producer-watchlist-latest.*
+            reports/mission-producer-diff-latest.*
+            reports/mission-producer-diff-run-latest.*
+            reports/mission-producer-proof-latest.*
             data/supply-memory/state.json
+            data/supply-memory/mission-producer-targets-latest.json
             data/mission-proof-history.json
+            data/mission-producer-proof-history.json
           if-no-files-found: ignore
           retention-days: 30

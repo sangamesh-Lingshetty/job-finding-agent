@@ -253,17 +253,27 @@ test("fresh signal engine runs web radar before memory ingest and diff crawl", (
     "wide_open_web_radar",
     "jobspipe_probe_optional",
     "supply_memory_ingest",
+    "mission_queue_verification_batch",
+    "mission_memory_verification_batch",
     "mission_producer_watchlist",
     "supply_memory_diff_crawl",
   ]);
   assert.equal(stages[1].skip, true);
   assert.equal(stages[0].env.WEB_DISCOVERY_DAILY_QUERY_LIMIT, "12");
-  assert.equal(stages[4].env.SUPPLY_DIFF_WRITE_CACHE, "1");
-  assert.equal(stages[4].env.SUPPLY_DIFF_SURFACE_LIMIT, "120");
-  assert.equal(stages[4].env.SUPPLY_DIFF_CONCURRENCY, "4");
-  assert.equal(stages[4].env.SUPPLY_DIFF_TIERED, "1");
-  assert.equal(stages[4].env.SUPPLY_DIFF_MISSION_FIRST, "1");
-  assert.equal(stages[4].env.SUPPLY_DIFF_MISSION_SOURCE_POSTED_WINDOW_HOURS, "48");
+  assert.equal(stages[3].env.SUPPLY_VERIFY_BATCH_SCOPE, "queue");
+  assert.equal(stages[3].env.SUPPLY_VERIFY_BATCH_MIN_MISSION_SCORE, "80");
+  assert.equal(stages[3].env.SUPPLY_VERIFY_BATCH_LIMIT, "30");
+  assert.equal(stages[3].env.SUPPLY_VERIFY_BATCH_CRAWL, "1");
+  assert.equal(stages[3].env.SUPPLY_VERIFY_BATCH_WRITE_CACHE, "1");
+  assert.equal(stages[4].env.SUPPLY_VERIFY_BATCH_SCOPE, "memory");
+  assert.equal(stages[4].env.SUPPLY_VERIFY_BATCH_MIN_MISSION_SCORE, "50");
+  assert.equal(stages[4].env.SUPPLY_VERIFY_BATCH_LIMIT, "20");
+  assert.equal(stages[6].env.SUPPLY_DIFF_WRITE_CACHE, "1");
+  assert.equal(stages[6].env.SUPPLY_DIFF_SURFACE_LIMIT, "180");
+  assert.equal(stages[6].env.SUPPLY_DIFF_CONCURRENCY, "4");
+  assert.equal(stages[6].env.SUPPLY_DIFF_TIERED, "1");
+  assert.equal(stages[6].env.SUPPLY_DIFF_MISSION_FIRST, "1");
+  assert.equal(stages[6].env.SUPPLY_DIFF_MISSION_SOURCE_POSTED_WINDOW_HOURS, "48");
 });
 
 test("daily supply pipeline starts with fresh signal cache bridge", () => {

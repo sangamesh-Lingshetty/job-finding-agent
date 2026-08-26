@@ -135,6 +135,7 @@ test("mission proof blocks remote open-level jobs from mission count", () => {
 
   assert.equal(report.status, "blocked");
   assert.deepEqual(report.bottlenecks, [
+    "crawl_throughput",
     "remote_source_mix",
     "new_remote_mission_supply",
     "experience_proof_risk",

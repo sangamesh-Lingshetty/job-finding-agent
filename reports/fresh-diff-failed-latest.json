@@ -1,0 +1,7 @@
+{
+  "generatedAt": "2026-08-25T17:58:50.737Z",
+  "status": "failed",
+  "error": "Invalid zero-job diff snapshot: 60/60 surfaces checked but 0 jobs fetched. This usually means network/source fetch failure; preserving previous latest report and memory.",
+  "memoryPath": "data\\supply-memory\\state.json",
+  "summary": {}
+}

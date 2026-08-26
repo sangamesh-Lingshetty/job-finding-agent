@@ -1,6 +1,6 @@
 # Gold Source Resolver
 
-Generated: 2026-08-12T18:02:26.371Z
+Generated: 2026-08-25T18:18:15.248Z
 
 ## Rule
 
@@ -12,12 +12,12 @@ The agent has good verified remote jobs, but too few are converted into permanen
 
 ## Current Supply
 
-- Preview jobs: 10
+- Preview jobs: 13
 - Telegram jobs: 5
 - Telegram Direct ATS jobs: 5
 - Telegram Verified Source jobs: 0
-- Approved fetchable companies: 87
-- Gap to 500: 413
+- Approved fetchable companies: 133
+- Gap to 500: 367
 
 ## Resolver Summary
 
@@ -30,16 +30,16 @@ The agent has good verified remote jobs, but too few are converted into permanen
 
 ## Top Gold Targets
 
-- Gravity AI: Full Stack Engineer | Remote India / Bengaluru | score=275 | repair_or_refresh_existing_official_source
+- Gravity AI: Full Stack Engineer | Remote India / Bengaluru | score=175 | repair_or_refresh_existing_official_source
   - Known official source: official_jsonld:https://careers.gravity.fast/
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "Gravity AI" careers "Full Stack Engineer"
   - Search: "Gravity AI" jobs "Full Stack Engineer"
-- TrickCV: Software Engineer | Remote India / Worldwide | score=260 | find_official_careers_or_supported_ats
+- TrickCV: Software Engineer | Remote India / Worldwide | score=160 | find_official_careers_or_supported_ats
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "TrickCV" careers "Software Engineer"
   - Search: "TrickCV" jobs "Software Engineer"
-- Matrix Requirements: Full Stack Engineer - Spring Boot + React | Remote India | score=240 | find_official_careers_or_supported_ats
+- Matrix Requirements: Full Stack Engineer - Spring Boot + React | Remote India | score=140 | find_official_careers_or_supported_ats
   - Blocked: Needs official company/ATS proof before ProductCompanyRadar promotion.
   - Search: "Matrix Requirements" careers "Full Stack Engineer - Spring Boot + React"
   - Search: "Matrix Requirements" jobs "Full Stack Engineer - Spring Boot + React"

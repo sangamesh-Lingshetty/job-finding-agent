@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-08-13T17:23:10.350Z",
-  "durationMs": 8031,
+  "generatedAt": "2026-08-25T18:12:07.641Z",
+  "durationMs": 52257,
   "targetUser": {
     "id": "source-health-software-0-4",
     "job_role": "Software Engineer",
@@ -20,63 +20,150 @@
     "sourcesWithJobs": 1,
     "sourcesWithZeroJobs": 6,
     "sourcesFailed": 0,
-    "rawJobs": 8,
-    "uniqueJobs": 8,
-    "passedIndia": 8,
-    "passedFresh": 8,
-    "passedIndiaFresh": 8,
+    "rawJobs": 461,
+    "uniqueJobs": 397,
+    "passedIndia": 229,
+    "passedFresh": 86,
+    "passedIndiaFresh": 64,
     "passedProfile": 8,
-    "remote": 8,
-    "hybrid": 0,
-    "onsite": 0
+    "remote": 1,
+    "hybrid": 3,
+    "onsite": 4
   },
   "sources": [
     {
       "source": "ProductCompanyRadar",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T17:23:02.327Z",
-      "durationMs": 4855,
+      "startedAt": "2026-08-25T18:11:15.387Z",
+      "durationMs": 36925,
       "timedOut": false,
       "error": "",
-      "rawCount": 0,
-      "uniqueCount": 0,
-      "passedIndiaCount": 0,
-      "passedFreshCount": 0,
-      "passedIndiaFreshCount": 0,
-      "passedProfileCount": 0,
-      "remoteCount": 0,
-      "hybridCount": 0,
-      "onsiteCount": 0,
-      "rejectedCount": 0,
-      "topRejectReasons": [],
-      "locationStatusCounts": {},
-      "freshnessCounts": {},
-      "queueQualified": 0,
+      "rawCount": 461,
+      "uniqueCount": 397,
+      "passedIndiaCount": 229,
+      "passedFreshCount": 86,
+      "passedIndiaFreshCount": 64,
+      "passedProfileCount": 8,
+      "remoteCount": 1,
+      "hybridCount": 3,
+      "onsiteCount": 4,
+      "rejectedCount": 389,
+      "topRejectReasons": [
+        {
+          "key": "india",
+          "count": 168
+        },
+        {
+          "key": "freshness",
+          "count": 165
+        },
+        {
+          "key": "role",
+          "count": 39
+        },
+        {
+          "key": "level",
+          "count": 17
+        }
+      ],
+      "locationStatusCounts": {
+        "india_rejected": 168,
+        "india_remote_verified": 55,
+        "india_onsite_verified": 132,
+        "india_hybrid_verified": 26,
+        "global_india_eligible": 10,
+        "no_restriction_remote": 6
+      },
+      "freshnessCounts": {
+        "archive": 208,
+        "hot": 15,
+        "recent": 68,
+        "older": 78,
+        "fresh": 3,
+        "unknown": 25
+      },
+      "queueQualified": 8,
       "queueBreakdown": {
-        "freshness": 0,
-        "stale": 0,
-        "location": 0,
+        "freshness": 311,
+        "stale": 311,
+        "location": 22,
         "blocked": 0,
-        "role": 0,
-        "level": 0,
+        "role": 39,
+        "level": 17,
         "stack": 0,
         "lowScore": 0,
         "alreadySent": 0,
-        "indiaVerified": 0,
-        "noRestrictionRemote": 0,
-        "globalIndiaEligible": 0,
-        "indiaHybrid": 0,
-        "indiaOnsite": 0
+        "indiaVerified": 7,
+        "noRestrictionRemote": 1,
+        "globalIndiaEligible": 3,
+        "indiaHybrid": 12,
+        "indiaOnsite": 41
       },
       "diagnostics": null,
-      "samplePassedJobs": []
+      "samplePassedJobs": [
+        {
+          "title": "Advanced Software Engr",
+          "company": "Honeywell Aerospace",
+          "location": "Bengaluru, Karnataka, India",
+          "posted": "2026-08-19",
+          "score": 86,
+          "workMode": "hybrid",
+          "locationStatus": "india_hybrid_verified",
+          "experience": "open level",
+          "url": "https://icfcjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Aerospace/job/119326"
+        },
+        {
+          "title": "Software Engineer I",
+          "company": "Kaseya",
+          "location": "Pune, India",
+          "posted": "2026-08-20",
+          "score": 100,
+          "workMode": "hybrid",
+          "locationStatus": "india_hybrid_verified",
+          "experience": "0-4 fit",
+          "url": "https://www.kaseya.com/careers/jobs/id/6146541004/?gh_jid=6146541004"
+        },
+        {
+          "title": "Software Engineer II",
+          "company": "Kaseya",
+          "location": "Pune, India",
+          "posted": "2026-08-14",
+          "score": 100,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "0-4 fit",
+          "url": "https://www.kaseya.com/careers/jobs/id/6144293004/?gh_jid=6144293004"
+        },
+        {
+          "title": "Associate Software Engineer",
+          "company": "Maersk",
+          "location": "India, Bengaluru, 560064",
+          "posted": "Posted Today",
+          "score": 100,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "0-4 fit",
+          "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Associate-Software-Engineer_R194563"
+        },
+        {
+          "title": "Software Engineer - Java and Spring Boot",
+          "company": "Maersk",
+          "location": "India, Bengaluru, 560064",
+          "posted": "Posted 14 Days Ago",
+          "score": 100,
+          "workMode": "onsite",
+          "locationStatus": "india_onsite_verified",
+          "experience": "0-4 fit",
+          "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Manual/job/India-Bengaluru-560064/Software-Engineer---Java-and-Spring-Boot_R192175"
+        }
+      ]
     },
     {
       "source": "RemotiveIndia",
       "enabled": false,
       "disabledReason": "discovery_only_opt_in",
-      "startedAt": "2026-08-13T17:23:02.517Z",
+      "startedAt": "2026-08-25T18:11:15.459Z",
       "durationMs": 0,
       "timedOut": false,
       "error": "",
@@ -117,7 +204,7 @@
       "source": "TheMuseIndia",
       "enabled": false,
       "disabledReason": "discovery_only_opt_in",
-      "startedAt": "2026-08-13T17:23:02.518Z",
+      "startedAt": "2026-08-25T18:11:15.460Z",
       "durationMs": 0,
       "timedOut": false,
       "error": "",
@@ -158,7 +245,7 @@
       "source": "AdzunaIndia",
       "enabled": false,
       "disabledReason": "discovery_only_opt_in",
-      "startedAt": "2026-08-13T17:23:02.518Z",
+      "startedAt": "2026-08-25T18:11:15.460Z",
       "durationMs": 0,
       "timedOut": false,
       "error": "",
@@ -199,8 +286,8 @@
       "source": "AdzunaVerifiedIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T17:23:02.518Z",
-      "durationMs": 1245,
+      "startedAt": "2026-08-25T18:11:15.460Z",
+      "durationMs": 4417,
       "timedOut": false,
       "error": "",
       "rawCount": 0,
@@ -240,29 +327,24 @@
       "source": "WellfoundVerifiedResearch",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T17:23:02.525Z",
-      "durationMs": 1143,
+      "startedAt": "2026-08-25T18:11:15.462Z",
+      "durationMs": 9,
       "timedOut": false,
       "error": "",
-      "rawCount": 8,
-      "uniqueCount": 8,
-      "passedIndiaCount": 8,
-      "passedFreshCount": 8,
-      "passedIndiaFreshCount": 8,
-      "passedProfileCount": 8,
-      "remoteCount": 8,
+      "rawCount": 0,
+      "uniqueCount": 0,
+      "passedIndiaCount": 0,
+      "passedFreshCount": 0,
+      "passedIndiaFreshCount": 0,
+      "passedProfileCount": 0,
+      "remoteCount": 0,
       "hybridCount": 0,
       "onsiteCount": 0,
       "rejectedCount": 0,
       "topRejectReasons": [],
-      "locationStatusCounts": {
-        "india_remote_verified": 7,
-        "no_restriction_remote": 1
-      },
-      "freshnessCounts": {
-        "recent": 8
-      },
-      "queueQualified": 8,
+      "locationStatusCounts": {},
+      "freshnessCounts": {},
+      "queueQualified": 0,
       "queueBreakdown": {
         "freshness": 0,
         "stale": 0,
@@ -273,77 +355,21 @@
         "stack": 0,
         "lowScore": 0,
         "alreadySent": 0,
-        "indiaVerified": 7,
-        "noRestrictionRemote": 1,
+        "indiaVerified": 0,
+        "noRestrictionRemote": 0,
         "globalIndiaEligible": 0,
         "indiaHybrid": 0,
         "indiaOnsite": 0
       },
       "diagnostics": null,
-      "samplePassedJobs": [
-        {
-          "title": "Backend Engineer (Python/Django)",
-          "company": "DafoTalk",
-          "location": "Remote India / Worldwide",
-          "posted": "2026-08-08",
-          "score": 93,
-          "workMode": "remote",
-          "locationStatus": "india_remote_verified",
-          "experience": "open level",
-          "url": "https://wellfound.com/company/dafotalk/jobs"
-        },
-        {
-          "title": "Full Stack SDE Intern - Founding Team",
-          "company": "TaskLabs",
-          "location": "Remote India",
-          "posted": "2026-08-07",
-          "score": 100,
-          "workMode": "remote",
-          "locationStatus": "india_remote_verified",
-          "experience": "0-4 fit",
-          "url": "https://wellfound.com/company/tasklabs-1/jobs"
-        },
-        {
-          "title": "SDE Intern",
-          "company": "Decentro",
-          "location": "Remote India / Bangalore Urban",
-          "posted": "2026-08-10",
-          "score": 100,
-          "workMode": "remote",
-          "locationStatus": "india_remote_verified",
-          "experience": "0-4 fit",
-          "url": "https://wellfound.com/jobs/3263581-sde-intern"
-        },
-        {
-          "title": "Software Engineer",
-          "company": "StepSecurity",
-          "location": "Remote India",
-          "posted": "2026-08-09",
-          "score": 84,
-          "workMode": "remote",
-          "locationStatus": "india_remote_verified",
-          "experience": "open level",
-          "url": "https://wellfound.com/company/stepsecurity/jobs"
-        },
-        {
-          "title": "Junior Software Developer",
-          "company": "Sygnius Digital",
-          "location": "Remote India",
-          "posted": "2026-08-07",
-          "score": 90,
-          "workMode": "remote",
-          "locationStatus": "india_remote_verified",
-          "experience": "0-4 fit",
-          "url": "https://sygnius.io/careers/"
-        }
-      ]
+      "samplePassedJobs": []
     },
     {
       "source": "HimalayasVerifiedIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T17:23:03.638Z",
-      "durationMs": 108,
+      "startedAt": "2026-08-25T18:11:15.464Z",
+      "durationMs": 865,
       "timedOut": false,
       "error": "",
       "rawCount": 0,
@@ -383,8 +409,8 @@
       "source": "JobicyVerifiedIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T17:23:03.644Z",
-      "durationMs": 137,
+      "startedAt": "2026-08-25T18:11:15.467Z",
+      "durationMs": 8744,
       "timedOut": false,
       "error": "",
       "rawCount": 0,
@@ -424,8 +450,8 @@
       "source": "RemotiveVerifiedIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T17:23:03.647Z",
-      "durationMs": 120,
+      "startedAt": "2026-08-25T18:11:15.469Z",
+      "durationMs": 2063,
       "timedOut": false,
       "error": "",
       "rawCount": 0,
@@ -465,8 +491,8 @@
       "source": "CutshortVerifiedIndia",
       "enabled": true,
       "disabledReason": "",
-      "startedAt": "2026-08-13T17:23:03.652Z",
-      "durationMs": 166,
+      "startedAt": "2026-08-25T18:11:15.470Z",
+      "durationMs": 6743,
       "timedOut": false,
       "error": "",
       "rawCount": 0,
@@ -501,33 +527,84 @@
       },
       "diagnostics": {
         "candidateCount": 0,
-        "rejectedCandidateCount": 0,
-        "errorCount": 6,
-        "topCandidateRejectReasons": [],
-        "sampleRejectedCandidates": [],
-        "sampleAcceptedCandidates": [],
-        "errors": [
+        "rejectedCandidateCount": 200,
+        "errorCount": 0,
+        "topCandidateRejectReasons": [
           {
-            "url": "https://cutshort.io/jobs/remote-jobs",
-            "error": "fetch failed"
+            "key": "raw_not_remote_only",
+            "count": 70
           },
           {
-            "url": "https://cutshort.io/jobs/software-developer-jobs",
-            "error": "fetch failed"
+            "key": "raw_title_or_experience",
+            "count": 53
           },
           {
-            "url": "https://cutshort.io/jobs/software-engineer-jobs",
-            "error": "fetch failed"
+            "key": "raw_company_pattern",
+            "count": 34
           },
           {
-            "url": "https://cutshort.io/jobs/backend-developer-jobs",
-            "error": "fetch failed"
+            "key": "raw_hiring_for_client",
+            "count": 32
           },
           {
-            "url": "https://cutshort.io/jobs/fullstack-developer-jobs",
-            "error": "fetch failed"
+            "key": "raw_company_name",
+            "count": 11
           }
-        ]
+        ],
+        "sampleRejectedCandidates": [
+          {
+            "id": "cutshort-raw-6a834c817d70bf7ac8575907",
+            "title": "PowerBI Architect",
+            "company": "Wehyb Online Services LLP",
+            "location": "Remote India",
+            "posted": "2026-08-17",
+            "url": "https://cutshort.io/job/PowerBI-Architect-Wehyb-Online-Services-LLP-dU2eDzgy",
+            "pageUrl": "https://cutshort.io/jobs/remote-jobs",
+            "rejectReason": "raw_title_or_experience"
+          },
+          {
+            "id": "cutshort-raw-6a8339e5df5e887cc2773e37",
+            "title": "Software Developer",
+            "company": "Automate Accounts",
+            "location": "Remote India",
+            "posted": "2026-08-17",
+            "url": "https://cutshort.io/job/Software-Developer-Automate-Accounts-zAdXiwSn",
+            "pageUrl": "https://cutshort.io/jobs/remote-jobs",
+            "rejectReason": "raw_title_or_experience"
+          },
+          {
+            "id": "cutshort-raw-6a82ff87c172b4a61259f19c",
+            "title": "Database Administrator",
+            "company": "Improving",
+            "location": "Remote India",
+            "posted": "2026-08-17",
+            "url": "https://cutshort.io/job/Database-Administrator-Improving-dqFuISiS",
+            "pageUrl": "https://cutshort.io/jobs/remote-jobs",
+            "rejectReason": "raw_title_or_experience"
+          },
+          {
+            "id": "cutshort-raw-6a82f4d111caff1c4a3ab8ed",
+            "title": "Business Analytics Developer",
+            "company": "Improving",
+            "location": "Remote India",
+            "posted": "2026-08-17",
+            "url": "https://cutshort.io/job/Business-Analytics-Developer-Improving-RWLgs3TL",
+            "pageUrl": "https://cutshort.io/jobs/remote-jobs",
+            "rejectReason": "raw_title_or_experience"
+          },
+          {
+            "id": "cutshort-raw-6a82ecbec172b4a612885ba4",
+            "title": "AI Platform Engineer ,OpenShift / NVIDIA (Freelance)",
+            "company": "Ampera Technologies",
+            "location": "Remote India",
+            "posted": "2026-08-17",
+            "url": "https://cutshort.io/job/AI-Platform-Engineer-OpenShift-NVIDIA-Freelance-Ampera-Technologies-mBCcSur1",
+            "pageUrl": "https://cutshort.io/jobs/remote-jobs",
+            "rejectReason": "raw_title_or_experience"
+          }
+        ],
+        "sampleAcceptedCandidates": [],
+        "errors": []
       },
       "samplePassedJobs": []
     }

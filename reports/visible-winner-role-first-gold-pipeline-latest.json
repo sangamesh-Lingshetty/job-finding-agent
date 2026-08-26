@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-12T18:02:28.486Z",
+  "generatedAt": "2026-08-25T18:18:14.930Z",
   "purpose": "Role-first junior supply: exact role URLs -> direct ATS proof -> trusted 0-4 India Software Engineer producer seeds.",
   "targetUser": {
     "id": "role-first-junior-gold-software-0-4",
@@ -9,7 +9,7 @@
     "experience_level": "0-4 years"
   },
   "config": {
-    "roleLimit": 50,
+    "roleLimit": 5,
     "roleOffset": 0,
     "fetchTimeoutMs": 25000,
     "companyTimeoutMs": 30000,
@@ -279,7 +279,7 @@
       "roleUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 180,
+      "priorityScore": 140,
       "directAtsCandidates": [],
       "knownRadarCompany": null,
       "companyPages": [],
@@ -306,7 +306,7 @@
       "roleUrl": "https://wellfound.com/jobs/3991521-full-stack-engineer",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 180,
+      "priorityScore": 140,
       "directAtsCandidates": [],
       "knownRadarCompany": {
         "name": "Gravity AI",
@@ -341,7 +341,7 @@
       "roleUrl": "https://wellfound.com/jobs/4144645-software-engineer",
       "decision": "reject_no_direct_ats_from_role_url",
       "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
-      "priorityScore": 180,
+      "priorityScore": 140,
       "directAtsCandidates": [],
       "knownRadarCompany": null,
       "companyPages": [],
@@ -391,15 +391,14 @@
         "sourceFile": "data\\company-seeds\\visible-winner-role-first-leads.json",
         "sourcePath": "$",
         "url": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
-        "inspectionScore": 120
+        "inspectionScore": 110
       },
       "evidence": [
         {
           "inputUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
-          "finalUrl": "",
-          "status": 0,
-          "source": "role-url",
-          "error": "fetch failed"
+          "finalUrl": "https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react",
+          "status": 410,
+          "source": "role-url"
         }
       ],
       "companyPages": [],
@@ -421,15 +420,14 @@
         "sourceFile": "data\\company-seeds\\visible-winner-role-first-leads.json",
         "sourcePath": "$",
         "url": "https://wellfound.com/jobs/3991521-full-stack-engineer",
-        "inspectionScore": 120
+        "inspectionScore": 110
       },
       "evidence": [
         {
           "inputUrl": "https://wellfound.com/jobs/3991521-full-stack-engineer",
-          "finalUrl": "",
-          "status": 0,
-          "source": "role-url",
-          "error": "fetch failed"
+          "finalUrl": "https://wellfound.com/jobs/3991521-full-stack-engineer",
+          "status": 410,
+          "source": "role-url"
         }
       ],
       "companyPages": [],
@@ -451,15 +449,14 @@
         "sourceFile": "data\\company-seeds\\visible-winner-role-first-leads.json",
         "sourcePath": "$",
         "url": "https://wellfound.com/jobs/4144645-software-engineer",
-        "inspectionScore": 120
+        "inspectionScore": 110
       },
       "evidence": [
         {
           "inputUrl": "https://wellfound.com/jobs/4144645-software-engineer",
-          "finalUrl": "",
-          "status": 0,
-          "source": "role-url",
-          "error": "fetch failed"
+          "finalUrl": "https://wellfound.com/jobs/4144645-software-engineer",
+          "status": 410,
+          "source": "role-url"
         }
       ],
       "companyPages": [],

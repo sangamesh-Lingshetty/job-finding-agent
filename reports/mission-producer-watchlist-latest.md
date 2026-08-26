@@ -1,6 +1,6 @@
 # Mission Producer Watchlist
 
-Generated: 2026-08-24T19:46:06.486Z
+Generated: 2026-08-25T18:00:34.607Z
 
 ## Rule
 
@@ -10,46 +10,54 @@ Producer watchlist from supply memory. Crawl these official surfaces first; do n
 
 - Official crawlable surfaces: 382
 - Watchlist rows: 80
-- Strict producer rows: 12
-- Strict crawl targets: 12
-- Mission producers score>=50: 11
+- Strict producer rows: 16
+- Strict crawl targets: 16
+- Mission producers score>=50: 29
 - Remote strong producers: 9
 - Mission strong producers: 0
-- Bucket counts: {"general_verified":340,"remote_strong":9,"mission_signal":6,"strong_india_0_4":24,"mission_watch":3}
+- Bucket counts: {"general_verified":329,"mission_watch":12,"mission_signal":13,"strong_india_0_4":24,"remote_strong":4}
 
 ## Strict Producer Scan
 
 | Company | ATS | Bucket | Mission Score | Strong | Remote | Mission Remote | 0-4 Proof | Fresh48h Mission | Last Mission | Target |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| H1 | lever | mission_watch | 152 | 0 | 0 | 3 | 1 | 0 | - | ats:lever:2645872088e1eed9 |
-| Reacher | ashby | mission_watch | 136 | 0 | 0 | 2 | 6 | 0 | - | ats:ashby:3a960f24e52a35e7 |
-| RevenueBase | ashby | mission_watch | 76 | 0 | 0 | 1 | 1 | 0 | - | ats:ashby:069d1999c80fc0b1 |
-| JumpCloud | lever | remote_strong | 384 | 3 | 3 | 9 | 0 | 0 | - | ats:lever:d5d661d4be180071 |
-| SaaS Labs | kula | remote_strong | 42 | 2 | 2 | 0 | 0 | 0 | - | ats:kula:72bf8369c7600922 |
-| KLDiscovery | oracle_cloud | remote_strong | 42 | 2 | 2 | 0 | 0 | 0 | - | ats:oracle_cloud:e3831c22d8112e70 |
-| Supabase | ashby | remote_strong | 35 | 1 | 1 | 0 | 0 | 0 | - | ats:ashby:11d88ca47e0455ef |
-| Everis | ashby | remote_strong | 32 | 2 | 2 | 0 | 0 | 0 | - | ats:ashby:faa102fe1bb57209 |
-| Mem0 | ashby | remote_strong | 31 | 1 | 1 | 0 | 0 | 0 | - | ats:ashby:518b64259ee4939e |
-| Crop.photo | official_jsonld | remote_strong | 30 | 3 | 3 | 0 | 0 | 0 | - | ats:official_jsonld:5db662691c6dea3d |
-| Benchmark Construction Technology | rippling | remote_strong | 29 | 1 | 1 | 0 | 0 | 0 | - | ats:rippling:27db82a8a98f5d3b |
-| GoGuardian | greenhouse | remote_strong | 29 | 1 | 1 | 0 | 0 | 0 | - | ats:greenhouse:14193fcb74304adb |
+| Altera | workday | mission_watch | 480 | 0 | 0 | 11 | 4 | 0 | - | ats:workday:e2cfcf1c37a54934 |
+| KLDiscovery | oracle_cloud | mission_watch | 400 | 2 | 2 | 9 | 2 | 0 | - | ats:oracle_cloud:e3831c22d8112e70 |
+| SaaS Labs | kula | mission_watch | 302 | 2 | 2 | 6 | 4 | 0 | - | ats:kula:72bf8369c7600922 |
+| H1 | lever | mission_watch | 288 | 0 | 0 | 9 | 3 | 0 | - | ats:lever:2645872088e1eed9 |
+| Tempo | ashby | mission_watch | 228 | 0 | 0 | 5 | 1 | 0 | - | ats:ashby:8e75171703bd48eb |
+| Reacher | ashby | mission_watch | 224 | 0 | 0 | 4 | 12 | 0 | - | ats:ashby:3a960f24e52a35e7 |
+| Imagineart | ashby | mission_watch | 162 | 0 | 0 | 2 | 7 | 0 | - | ats:ashby:74aee3bcb68593d4 |
+| Termgrid Inc. | lever | mission_watch | 152 | 0 | 0 | 3 | 1 | 0 | - | ats:lever:f0c325d3c7d55363 |
+| RevenueBase | ashby | mission_watch | 132 | 0 | 0 | 3 | 3 | 0 | - | ats:ashby:069d1999c80fc0b1 |
+| Everis | ashby | mission_watch | 130 | 3 | 3 | 2 | 1 | 0 | - | ats:ashby:faa102fe1bb57209 |
+| Benchmark Construction Technology | rippling | mission_watch | 113 | 1 | 1 | 2 | 1 | 0 | - | ats:rippling:27db82a8a98f5d3b |
+| Crop.photo | official_jsonld | mission_watch | 88 | 4 | 4 | 1 | 1 | 0 | - | ats:official_jsonld:5db662691c6dea3d |
+| JumpCloud | lever | remote_strong | 744 | 5 | 5 | 27 | 0 | 0 | - | ats:lever:d5d661d4be180071 |
+| Supabase | ashby | remote_strong | 82 | 2 | 2 | 0 | 6 | 0 | - | ats:ashby:11d88ca47e0455ef |
+| Mem0 | ashby | remote_strong | 74 | 2 | 2 | 1 | 0 | 0 | - | ats:ashby:518b64259ee4939e |
+| GoGuardian | greenhouse | remote_strong | 67 | 1 | 1 | 1 | 0 | 0 | - | ats:greenhouse:14193fcb74304adb |
 
 ## Top Watchlist
 
 | Company | ATS | Bucket | Tier | Mission Tier | Producer | Mission Producer | Jobs30d | New30d | Last Checked | Target |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| H1 | lever | mission_watch | A | B | 93 | 152 | 81 | 22 | 2026-08-24T19:31:17.004Z | ats:lever:2645872088e1eed9 |
-| Reacher | ashby | mission_watch | A | B | 77 | 136 | 24 | 8 | 2026-08-24T19:31:15.861Z | ats:ashby:3a960f24e52a35e7 |
-| RevenueBase | ashby | mission_watch | A | B | 71 | 76 | 12 | 6 | 2026-08-24T19:31:22.827Z | ats:ashby:069d1999c80fc0b1 |
-| JumpCloud | lever | remote_strong | A | B | 258 | 384 | 48 | 18 | 2026-08-24T19:31:15.865Z | ats:lever:d5d661d4be180071 |
-| SaaS Labs | kula | remote_strong | A | C | 479 | 42 | 46 | 23 | 2026-08-23T15:32:46.976Z | ats:kula:72bf8369c7600922 |
-| KLDiscovery | oracle_cloud | remote_strong | A | C | 223 | 42 | 42 | 21 | 2026-08-23T15:33:42.510Z | ats:oracle_cloud:e3831c22d8112e70 |
-| Supabase | ashby | remote_strong | A | C | 150 | 35 | 58 | 58 | 2026-08-23T15:35:21.786Z | ats:ashby:11d88ca47e0455ef |
-| Everis | ashby | remote_strong | A | C | 174 | 32 | 4 | 2 | 2026-08-23T15:34:00.076Z | ats:ashby:faa102fe1bb57209 |
-| Mem0 | ashby | remote_strong | A | C | 121 | 31 | 4 | 4 | 2026-08-23T15:35:59.196Z | ats:ashby:518b64259ee4939e |
-| Crop.photo | official_jsonld | remote_strong | A | C | 221 | 30 | 3 | 0 | 2026-08-23T16:32:16.079Z | ats:official_jsonld:5db662691c6dea3d |
-| Benchmark Construction Technology | rippling | remote_strong | A | C | 123 | 29 | 3 | 3 | 2026-08-23T15:35:30.612Z | ats:rippling:27db82a8a98f5d3b |
-| GoGuardian | greenhouse | remote_strong | A | C | 117 | 29 | 3 | 3 | 2026-08-23T15:37:46.824Z | ats:greenhouse:14193fcb74304adb |
+| Altera | workday | mission_watch | A | B | 98 | 480 | 151 | 45 | 2026-08-25T18:00:25.805Z | ats:workday:e2cfcf1c37a54934 |
+| KLDiscovery | oracle_cloud | mission_watch | A | B | 217 | 400 | 63 | 21 | 2026-08-24T19:46:12.702Z | ats:oracle_cloud:e3831c22d8112e70 |
+| SaaS Labs | kula | mission_watch | A | B | 482 | 302 | 67 | 23 | 2026-08-24T19:46:12.055Z | ats:kula:72bf8369c7600922 |
+| H1 | lever | mission_watch | A | B | 96 | 288 | 118 | 23 | 2026-08-25T18:00:12.563Z | ats:lever:2645872088e1eed9 |
+| Tempo | ashby | mission_watch | A | B | 78 | 228 | 27 | 9 | 2026-08-25T18:00:27.634Z | ats:ashby:8e75171703bd48eb |
+| Reacher | ashby | mission_watch | A | B | 80 | 224 | 40 | 8 | 2026-08-25T18:00:12.564Z | ats:ashby:3a960f24e52a35e7 |
+| Imagineart | ashby | mission_watch | A | B | 98 | 162 | 96 | 32 | 2026-08-25T18:00:25.899Z | ats:ashby:74aee3bcb68593d4 |
+| Termgrid Inc. | lever | mission_watch | A | B | 73 | 152 | 12 | 7 | 2026-08-25T18:00:28.075Z | ats:lever:f0c325d3c7d55363 |
+| RevenueBase | ashby | mission_watch | A | B | 74 | 132 | 24 | 6 | 2026-08-25T18:00:13.261Z | ats:ashby:069d1999c80fc0b1 |
+| Everis | ashby | mission_watch | A | B | 228 | 130 | 6 | 2 | 2026-08-24T19:46:15.157Z | ats:ashby:faa102fe1bb57209 |
+| Benchmark Construction Technology | rippling | mission_watch | A | B | 114 | 113 | 6 | 3 | 2026-08-24T19:46:18.942Z | ats:rippling:27db82a8a98f5d3b |
+| Crop.photo | official_jsonld | mission_watch | A | B | 275 | 88 | 4 | 0 | 2026-08-24T19:46:16.064Z | ats:official_jsonld:5db662691c6dea3d |
+| JumpCloud | lever | remote_strong | A | B | 372 | 744 | 80 | 18 | 2026-08-25T18:00:12.561Z | ats:lever:d5d661d4be180071 |
+| Supabase | ashby | remote_strong | A | B | 210 | 82 | 115 | 59 | 2026-08-24T19:46:14.546Z | ats:ashby:11d88ca47e0455ef |
+| Mem0 | ashby | remote_strong | A | B | 176 | 74 | 8 | 4 | 2026-08-24T19:46:15.883Z | ats:ashby:518b64259ee4939e |
+| GoGuardian | greenhouse | remote_strong | A | B | 106 | 67 | 4 | 3 | 2026-08-24T19:46:19.586Z | ats:greenhouse:14193fcb74304adb |
 | Micron | workday | strong_india_0_4 | A | B | 132 | 162 | 149 | 149 | 2026-08-24T19:14:59.434Z | ats:workday:5b925bfb2c57366a |
 | Honeywell | oracle_cloud | strong_india_0_4 | A | C | 662 | 42 | 218 | 109 | 2026-08-23T15:32:46.812Z | ats:oracle_cloud:7da99b4a5614edc3 |
 | Nike | workday | strong_india_0_4 | A | C | 556 | 42 | 180 | 90 | 2026-08-23T15:32:46.966Z | ats:workday:0430160130461a8c |
@@ -74,12 +82,19 @@ Producer watchlist from supply memory. Crawl these official surfaces first; do n
 | CertifyOS | ashby | strong_india_0_4 | A | C | 141 | 24 | 12 | 0 | 2026-08-23T15:34:07.504Z | ats:ashby:d6d4c538ce399e61 |
 | Smart Working Solutions | lever | strong_india_0_4 | A | C | 185 | 22 | 25 | 0 | 2026-08-23T15:33:13.022Z | ats:lever:f2d4fc010cd4e22a |
 | CrowdStrike | workday | strong_india_0_4 | A | C | 142 | 22 | 175 | 0 | 2026-08-23T15:34:06.665Z | ats:workday:cc0e6350cce0b492 |
-| ElevenLabs | ashby | mission_signal | A | B | 98 | 958 | 756 | 257 | 2026-08-24T19:31:15.704Z | ats:ashby:8a0934a870fbadc7 |
+| ElevenLabs | ashby | mission_signal | A | B | 98 | 1278 | 1004 | 266 | 2026-08-25T18:00:12.412Z | ats:ashby:8a0934a870fbadc7 |
 | NXP Semiconductors | workday | mission_signal | A | B | 98 | 192 | 299 | 172 | 2026-08-24T19:14:53.610Z | ats:workday:bda0f6c4f9ce0414 |
+| Composio | ashby | mission_signal | A | B | 98 | 112 | 96 | 32 | 2026-08-25T18:00:25.844Z | ats:ashby:47e9ccaff9b604e9 |
+| FurtherAI | ashby | mission_signal | A | B | 82 | 108 | 44 | 11 | 2026-08-25T18:00:16.439Z | ats:ashby:2cd57b0feba71b9e |
 | Confluent | ashby | mission_signal | A | B | 92 | 106 | 60 | 30 | 2026-08-24T19:14:53.618Z | ats:ashby:96589d02648969cc |
-| FurtherAI | ashby | mission_signal | A | B | 80 | 88 | 33 | 11 | 2026-08-24T19:31:15.863Z | ats:ashby:2cd57b0feba71b9e |
-| Socure | ashby | mission_signal | A | B | 92 | 64 | 197 | 167 | 2026-08-24T19:31:16.717Z | ats:ashby:e42c21e065cd57c4 |
+| Socure | ashby | mission_signal | A | B | 92 | 98 | 294 | 191 | 2026-08-25T18:00:16.590Z | ats:ashby:e42c21e065cd57c4 |
+| ShipBob, Inc. | greenhouse | mission_signal | A | B | 56 | 98 | 4 | 2 | 2026-08-25T18:00:32.557Z | ats:greenhouse:68db4f8b76e3ae68 |
 | Blueberry Digital Labs | smartrecruiters | mission_signal | A | B | 65 | 64 | 20 | 10 | 2026-08-24T19:14:55.410Z | ats:smartrecruiters:b0d6f85f49db7830 |
+| Careway | ashby | mission_signal | A | B | 60 | 62 | 6 | 3 | 2026-08-25T18:00:32.445Z | ats:ashby:d3300f2bb0ab7142 |
+| APAS.AI | ashby | mission_signal | A | B | 60 | 62 | 8 | 3 | 2026-08-25T18:00:31.094Z | ats:ashby:2426673454f0dc17 |
+| Weekday AI | official_jsonld | mission_signal | A | B | 52 | 58 | 3 | 1 | 2026-08-25T18:00:33.844Z | ats:official_jsonld:de2391ddba0e6b72 |
+| Teamified | official_jsonld | mission_signal | A | B | 52 | 58 | 3 | 1 | 2026-08-25T18:00:33.195Z | ats:official_jsonld:5663de1422a3d565 |
+| AfterQuery | ashby | mission_signal | A | B | 97 | 48 | 83 | 28 | 2026-08-25T18:00:25.900Z | ats:ashby:cb2cc95a9559ba0b |
 | Paytm | lever | general_verified | A | C | 320 | 42 | 454 | 227 | 2026-08-23T15:32:53.240Z | ats:lever:560dde55299e228d |
 | Vertiv Group | oracle_cloud | general_verified | A | C | 314 | 42 | 216 | 108 | 2026-08-23T15:32:57.898Z | ats:oracle_cloud:3c614c0fc140f174 |
 | JPMorgan Chase | oracle_cloud | general_verified | A | C | 314 | 42 | 244 | 122 | 2026-08-23T15:32:56.476Z | ats:oracle_cloud:a6501aed21d5b612 |
@@ -89,12 +104,14 @@ Producer watchlist from supply memory. Crawl these official surfaces first; do n
 | TransUnion | workday | general_verified | A | C | 236 | 42 | 144 | 72 | 2026-08-23T15:33:25.917Z | ats:workday:c2a7384e3615cfd1 |
 | Sprinto | lever | general_verified | A | C | 196 | 42 | 70 | 35 | 2026-08-23T15:33:30.772Z | ats:lever:a390790617a55150 |
 | MongoDB | greenhouse | general_verified | A | C | 182 | 40 | 60 | 30 | 2026-08-23T15:33:41.079Z | ats:greenhouse:696a659d972de3f1 |
+| Carelon Global Solutions | workday | general_verified | A | C | 84 | 40 | 47 | 24 | 2026-08-25T18:00:27.383Z | ats:workday:de1a84e2f334df89 |
 | Okta | greenhouse | general_verified | A | C | 164 | 38 | 60 | 30 | 2026-08-23T15:33:43.981Z | ats:greenhouse:0a4af7bfcd85f53f |
 | Mindtickle | lever | general_verified | A | C | 159 | 38 | 42 | 21 | 2026-08-23T15:33:44.454Z | ats:lever:d9529b412584d7b9 |
 | Zscaler | greenhouse | general_verified | A | C | 158 | 38 | 60 | 30 | 2026-08-23T15:33:46.642Z | ats:greenhouse:32bef20d40222ad6 |
 | Hevo Data | lever | general_verified | A | C | 157 | 38 | 84 | 42 | 2026-08-23T15:33:50.550Z | ats:lever:b670641124f6c2f8 |
 | Weave | ashby | general_verified | A | C | 146 | 36 | 62 | 31 | 2026-08-23T15:33:53.195Z | ats:ashby:e7d26ba7ffcc26c7 |
 | Zeta | lever | general_verified | A | C | 137 | 36 | 46 | 23 | 2026-08-23T15:33:56.131Z | ats:lever:4f75d3c914aa73ef |
+| IMC | greenhouse | general_verified | A | C | 64 | 36 | 8 | 4 | 2026-08-25T18:00:29.814Z | ats:greenhouse:a0dc011d7c0b1e7f |
 | Sophos | lever | general_verified | A | C | 128 | 34 | 236 | 118 | 2026-08-23T15:33:59.695Z | ats:lever:dc55117fff13b649 |
 | NETGEAR | ashby | general_verified | A | C | 128 | 34 | 88 | 44 | 2026-08-23T15:34:01.505Z | ats:ashby:480d126fb5f94201 |
 | LSEG | workday | general_verified | A | C | 128 | 34 | 188 | 94 | 2026-08-23T15:33:57.716Z | ats:workday:0868475a4fbb80f5 |
@@ -105,26 +122,13 @@ Producer watchlist from supply memory. Crawl these official surfaces first; do n
 | Razorpay | greenhouse | general_verified | A | C | 95 | 34 | 12 | 6 | 2026-08-23T15:34:19.614Z | ats:greenhouse:6151f7f69fabcbae |
 | UiPath | ashby | general_verified | A | C | 110 | 32 | 242 | 121 | 2026-08-23T15:34:08.040Z | ats:ashby:d2b7c88fb86eb5b2 |
 | Notion | ashby | general_verified | A | C | 104 | 32 | 256 | 128 | 2026-08-23T15:34:12.780Z | ats:ashby:3edae0affcfb66ea |
-| Kobie | lever | general_verified | A | C | 103 | 32 | 54 | 27 | 2026-08-23T15:34:14.823Z | ats:lever:8d39f038ab0a9fe3 |
-| Twilio | greenhouse | general_verified | A | C | 93 | 32 | 28 | 14 | 2026-08-23T15:34:21.438Z | ats:greenhouse:d5d8c94e413345bf |
-| SingleStore | greenhouse | general_verified | A | C | 92 | 32 | 14 | 7 | 2026-08-23T15:34:20.186Z | ats:greenhouse:5bcdd1f96908eaea |
-| Scrut Automation | keka | general_verified | A | C | 81 | 32 | 16 | 8 | 2026-08-23T15:34:25.431Z | ats:keka:88e330873e7d5576 |
-| Glance | greenhouse | general_verified | A | C | 81 | 32 | 16 | 8 | 2026-08-23T15:34:25.222Z | ats:greenhouse:f5b1780fa56ea669 |
-| BrowserStack | workday | general_verified | A | C | 378 | 30 | 58 | 0 | 2026-08-23T15:32:46.982Z | ats:workday:41fcdb33c9a6b88f |
-| AHEAD | lever | general_verified | A | C | 198 | 30 | 294 | 0 | 2026-08-23T15:33:26.674Z | ats:lever:d89c1c84c3773b85 |
-| Vultr | ashby | general_verified | A | C | 98 | 30 | 118 | 59 | 2026-08-23T16:35:21.011Z | ats:ashby:a721a3c26e6bb6de |
-| TurnitinLLC | smartrecruiters | general_verified | A | C | 98 | 30 | 132 | 44 | 2026-08-23T16:35:20.884Z | ats:smartrecruiters:a2e0560d6dbaeb38 |
-| Kong | ashby | general_verified | A | C | 98 | 30 | 158 | 79 | 2026-08-23T16:35:20.998Z | ats:ashby:99f25eab81f0d711 |
-| Altera | workday | general_verified | A | C | 98 | 30 | 117 | 39 | 2026-08-23T16:35:20.999Z | ats:workday:e2cfcf1c37a54934 |
-| Retell AI | ashby | general_verified | A | C | 95 | 30 | 74 | 37 | 2026-08-23T16:35:22.098Z | ats:ashby:e595f234b8a909fb |
-| Imagineart | ashby | general_verified | A | C | 93 | 30 | 64 | 32 | 2026-08-23T16:35:28.959Z | ats:ashby:74aee3bcb68593d4 |
 
 ## Commands
 
 Report-only strict producer crawl:
 
 ```powershell
-$env:SUPPLY_DIFF_TARGETS='ats:lever:2645872088e1eed9,ats:ashby:3a960f24e52a35e7,ats:ashby:069d1999c80fc0b1,ats:lever:d5d661d4be180071,ats:kula:72bf8369c7600922,ats:oracle_cloud:e3831c22d8112e70,ats:ashby:11d88ca47e0455ef,ats:ashby:faa102fe1bb57209,ats:ashby:518b64259ee4939e,ats:official_jsonld:5db662691c6dea3d,ats:rippling:27db82a8a98f5d3b,ats:greenhouse:14193fcb74304adb'
+$env:SUPPLY_DIFF_TARGETS='ats:workday:e2cfcf1c37a54934,ats:oracle_cloud:e3831c22d8112e70,ats:kula:72bf8369c7600922,ats:lever:2645872088e1eed9,ats:ashby:8e75171703bd48eb,ats:ashby:3a960f24e52a35e7,ats:ashby:74aee3bcb68593d4,ats:lever:f0c325d3c7d55363,ats:ashby:069d1999c80fc0b1,ats:ashby:faa102fe1bb57209,ats:rippling:27db82a8a98f5d3b,ats:official_jsonld:5db662691c6dea3d,ats:lever:d5d661d4be180071,ats:ashby:11d88ca47e0455ef,ats:ashby:518b64259ee4939e,ats:greenhouse:14193fcb74304adb'
 $env:SUPPLY_DIFF_SURFACE_LIMIT='30'
 npm.cmd run supply:fresh:diff
 npm.cmd run mission:proof

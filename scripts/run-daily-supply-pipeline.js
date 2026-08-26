@@ -53,7 +53,7 @@ function buildStages() {
         FRESH_SIGNAL_DIFF_SURFACE_LIMIT:
           process.env.FRESH_SIGNAL_DIFF_SURFACE_LIMIT ||
           process.env.DAILY_SUPPLY_DIFF_SURFACE_LIMIT ||
-          "120",
+          "180",
         FRESH_SIGNAL_DIFF_CONCURRENCY:
           process.env.FRESH_SIGNAL_DIFF_CONCURRENCY ||
           process.env.DAILY_SUPPLY_DIFF_CONCURRENCY ||
@@ -264,6 +264,19 @@ function buildSummary() {
       webQueriesRun: Number(fresh.summary?.webRadar?.queriesRun || 0),
       webOfficialAtsLeads: Number(fresh.summary?.webRadar?.officialAtsLeads || 0),
       webPromoteCandidates: Number(fresh.summary?.webRadar?.promoteCandidates || 0),
+      queueVerifySelected: Number(fresh.summary?.verification?.queue?.selected || 0),
+      queueVerifyNewlyRemembered: Number(
+        fresh.summary?.verification?.queue?.newlyRemembered || 0,
+      ),
+      queueVerifyRemoteStrong: Number(
+        fresh.summary?.verification?.queue?.diffRemoteStrongMatches || 0,
+      ),
+      queueVerifyCacheSaved: Number(fresh.summary?.verification?.queue?.diffCacheSaved || 0),
+      memoryVerifySelected: Number(fresh.summary?.verification?.memory?.selected || 0),
+      memoryVerifyRemoteStrong: Number(
+        fresh.summary?.verification?.memory?.diffRemoteStrongMatches || 0,
+      ),
+      memoryVerifyCacheSaved: Number(fresh.summary?.verification?.memory?.diffCacheSaved || 0),
       memoryCompanies: Number(fresh.summary?.memory?.companies || 0),
       memorySurfaces: Number(fresh.summary?.memory?.surfaces || 0),
       memoryCheckedSurfaces: Number(fresh.summary?.memory?.checkedSurfaces || 0),
@@ -343,7 +356,7 @@ function buildMarkdown(report) {
     "",
     "## Flow",
     "",
-    "1. Run Fresh Signal Engine: wide web radar, supply memory ingest, official-source diff crawl, and cache upsert.",
+    "1. Run Fresh Signal Engine: wide web radar, supply memory ingest, mission-first verification batches, official-source diff crawl, and cache upsert.",
     "2. Warm verified startup/remote sources.",
     "3. Warm India web sources already supported by the repo.",
     "4. Warm direct ProductCompanyRadar/StartupRadar sources.",
@@ -374,6 +387,8 @@ function buildMarkdown(report) {
     `- Web queries run: ${fresh.webQueriesRun || 0}`,
     `- Web official ATS leads: ${fresh.webOfficialAtsLeads || 0}`,
     `- Web promote candidates: ${fresh.webPromoteCandidates || 0}`,
+    `- Mission queue verified/new/remote/cache: ${fresh.queueVerifySelected || 0}/${fresh.queueVerifyNewlyRemembered || 0}/${fresh.queueVerifyRemoteStrong || 0}/${fresh.queueVerifyCacheSaved || 0}`,
+    `- Mission memory verified/remote/cache: ${fresh.memoryVerifySelected || 0}/${fresh.memoryVerifyRemoteStrong || 0}/${fresh.memoryVerifyCacheSaved || 0}`,
     `- Memory companies/surfaces: ${fresh.memoryCompanies || 0}/${fresh.memorySurfaces || 0}`,
     `- Memory checked/never-checked surfaces: ${fresh.memoryCheckedSurfaces || 0}/${fresh.memoryNeverCheckedSurfaces || 0}`,
     `- Memory tiers A/B/C: ${fresh.memoryTierA || 0}/${fresh.memoryTierB || 0}/${fresh.memoryTierC || 0}`,

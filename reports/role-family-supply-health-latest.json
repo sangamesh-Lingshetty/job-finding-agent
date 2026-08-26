@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-05T18:42:01.836Z",
+  "generatedAt": "2026-08-25T18:14:39.127Z",
   "inputs": {
     "roleRelease": "D:\\job hunting agent\\reports\\role-release-readiness-latest.json",
     "dailyQuality": "D:\\job hunting agent\\reports\\daily-quality-gate-latest.json",
@@ -7,20 +7,20 @@
     "freshResolver": "D:\\job hunting agent\\reports\\fresh-direct-ats-resolver-latest.json"
   },
   "summary": {
-    "approvedFetchableCompanies": 76,
-    "directJobsScanned": 2116,
-    "indiaFreshnessPassed": 236,
-    "zeroToFourPassed": 26,
-    "previewJobs": 6,
+    "approvedFetchableCompanies": 133,
+    "directJobsScanned": 2755,
+    "indiaFreshnessPassed": 330,
+    "zeroToFourPassed": 33,
+    "previewJobs": 13,
     "deliveryJobs": 5,
-    "deliveryRemote": 3,
-    "directAtsTargetJobs": 5,
+    "deliveryRemote": 2,
+    "directAtsTargetJobs": 13,
     "directAtsRemote": 2,
-    "directAtsHybrid": 0,
-    "directAtsOnsite": 3,
+    "directAtsHybrid": 5,
+    "directAtsOnsite": 6,
     "directAtsNewArrivals": 0,
-    "strongRemoteDirectFamilies": 3,
-    "remoteSupplyWorkRoleFamilies": 7
+    "strongRemoteDirectFamilies": 0,
+    "remoteSupplyWorkRoleFamilies": 10
   },
   "roles": [
     {
@@ -31,39 +31,39 @@
       ],
       "junior": {
         "preview": 10,
-        "daily": 8,
+        "daily": 10,
         "firstRun": 5,
-        "remote": 2,
-        "hybrid": 1,
+        "remote": 1,
+        "hybrid": 4,
         "onsite": 5,
-        "direct": 8,
+        "direct": 10,
         "verified": 0,
-        "fresh7": 8,
-        "older8to14": 2,
+        "fresh7": 10,
+        "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "SDE I (FullStack)",
-          "company": "Netomi",
-          "location": "Remote - India",
+          "title": "Software Developer",
+          "company": "Crop.photo",
+          "location": "Remote / India",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-07-30",
-          "ageDays": 6.777069907407408,
-          "freshnessLabel": "Posted 6d ago",
+          "posted": "2026-08-20",
+          "ageDays": 5.755540798611111,
+          "freshnessLabel": "Posted 5d ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
           "score": 100,
           "applyWindowScore": 92,
-          "roleMatch": "adjacent",
-          "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7"
+          "roleMatch": "exact",
+          "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
-        "remote": 5,
-        "hybrid": 4,
-        "onsite": 1,
+        "remote": 7,
+        "hybrid": 3,
+        "onsite": 0,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -71,43 +71,45 @@
     },
     {
       "role": "Backend Engineer",
-      "decision": "healthy_for_public_preview",
-      "blockers": [],
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
       "junior": {
         "preview": 10,
         "daily": 10,
         "firstRun": 5,
-        "remote": 3,
-        "hybrid": 1,
-        "onsite": 6,
+        "remote": 1,
+        "hybrid": 4,
+        "onsite": 5,
         "direct": 10,
         "verified": 0,
         "fresh7": 10,
         "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "Software Engineer (Go - Internship)",
-          "company": "Matrice AI",
-          "location": "India (Remote)",
+          "title": "Software Developer",
+          "company": "Crop.photo",
+          "location": "Remote / India",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-08-05",
-          "ageDays": 0.777227037037037,
-          "freshnessLabel": "Posted 18h ago",
+          "posted": "2026-08-20",
+          "ageDays": 5.755655243055556,
+          "freshnessLabel": "Posted 5d ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
           "score": 100,
-          "applyWindowScore": 100,
+          "applyWindowScore": 92,
           "roleMatch": "adjacent",
-          "url": "https://matrice.ai/careers#software-engineer-go-internship"
+          "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
         "remote": 5,
-        "hybrid": 4,
-        "onsite": 1,
+        "hybrid": 5,
+        "onsite": 0,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -115,43 +117,45 @@
     },
     {
       "role": "Full Stack Engineer",
-      "decision": "healthy_for_public_preview",
-      "blockers": [],
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
       "junior": {
         "preview": 10,
         "daily": 10,
         "firstRun": 5,
-        "remote": 3,
-        "hybrid": 1,
-        "onsite": 6,
+        "remote": 1,
+        "hybrid": 4,
+        "onsite": 5,
         "direct": 10,
         "verified": 0,
         "fresh7": 10,
         "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "Software Engineer (Go - Internship)",
-          "company": "Matrice AI",
-          "location": "India (Remote)",
+          "title": "Software Developer",
+          "company": "Crop.photo",
+          "location": "Remote / India",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-08-05",
-          "ageDays": 0.777354212962963,
-          "freshnessLabel": "Posted 18h ago",
+          "posted": "2026-08-20",
+          "ageDays": 5.755753148148148,
+          "freshnessLabel": "Posted 5d ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
-          "score": 96,
-          "applyWindowScore": 100,
+          "score": 93,
+          "applyWindowScore": 92,
           "roleMatch": "adjacent",
-          "url": "https://matrice.ai/careers#software-engineer-go-internship"
+          "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
         "remote": 5,
-        "hybrid": 3,
-        "onsite": 2,
+        "hybrid": 5,
+        "onsite": 0,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -159,43 +163,45 @@
     },
     {
       "role": "Frontend Engineer",
-      "decision": "healthy_for_public_preview",
-      "blockers": [],
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
       "junior": {
         "preview": 10,
         "daily": 10,
         "firstRun": 5,
-        "remote": 3,
-        "hybrid": 1,
-        "onsite": 6,
+        "remote": 1,
+        "hybrid": 4,
+        "onsite": 5,
         "direct": 10,
         "verified": 0,
         "fresh7": 10,
         "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "Software Engineer (Go - Internship)",
-          "company": "Matrice AI",
-          "location": "India (Remote)",
+          "title": "Software Developer",
+          "company": "Crop.photo",
+          "location": "Remote / India",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-08-05",
-          "ageDays": 0.7774396064814816,
-          "freshnessLabel": "Posted 18h ago",
+          "posted": "2026-08-20",
+          "ageDays": 5.755815196759259,
+          "freshnessLabel": "Posted 5d ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
-          "score": 92,
-          "applyWindowScore": 100,
+          "score": 93,
+          "applyWindowScore": 92,
           "roleMatch": "adjacent",
-          "url": "https://matrice.ai/careers#software-engineer-go-internship"
+          "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
         "remote": 5,
-        "hybrid": 3,
-        "onsite": 2,
+        "hybrid": 5,
+        "onsite": 0,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -209,39 +215,39 @@
       ],
       "junior": {
         "preview": 10,
-        "daily": 9,
+        "daily": 10,
         "firstRun": 5,
         "remote": 1,
-        "hybrid": 1,
-        "onsite": 7,
-        "direct": 9,
+        "hybrid": 3,
+        "onsite": 6,
+        "direct": 10,
         "verified": 0,
-        "fresh7": 9,
-        "older8to14": 1,
+        "fresh7": 10,
+        "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "Software Engineer (Go - Internship)",
-          "company": "Matrice AI",
-          "location": "India (Remote)",
+          "title": "Software Developer",
+          "company": "Crop.photo",
+          "location": "Remote / India",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-08-05",
-          "ageDays": 0.7775862731481481,
-          "freshnessLabel": "Posted 18h ago",
+          "posted": "2026-08-20",
+          "ageDays": 5.7559301736111115,
+          "freshnessLabel": "Posted 5d ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
-          "score": 88,
-          "applyWindowScore": 100,
+          "score": 100,
+          "applyWindowScore": 92,
           "roleMatch": "adjacent",
-          "url": "https://matrice.ai/careers#software-engineer-go-internship"
+          "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
-        "remote": 4,
-        "hybrid": 3,
-        "onsite": 3,
+        "remote": 6,
+        "hybrid": 4,
+        "onsite": 0,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -255,39 +261,39 @@
       ],
       "junior": {
         "preview": 10,
-        "daily": 9,
+        "daily": 10,
         "firstRun": 5,
         "remote": 1,
-        "hybrid": 1,
-        "onsite": 7,
-        "direct": 9,
+        "hybrid": 4,
+        "onsite": 5,
+        "direct": 10,
         "verified": 0,
-        "fresh7": 9,
-        "older8to14": 1,
+        "fresh7": 10,
+        "older8to14": 0,
         "sample": {
-          "lane": "Apply Today",
-          "title": "ML Engineer (CV/LLM - All Levels)",
-          "company": "Matrice AI",
-          "location": "India (Remote)",
+          "lane": "Good Backup",
+          "title": "Software Developer",
+          "company": "Crop.photo",
+          "location": "Remote / India",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-08-05",
-          "ageDays": 0.7774912037037037,
-          "freshnessLabel": "Posted 18h ago",
+          "posted": "2026-08-20",
+          "ageDays": 5.755853935185185,
+          "freshnessLabel": "Posted 5d ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
           "score": 100,
-          "applyWindowScore": 100,
-          "roleMatch": "exact",
-          "url": "https://matrice.ai/careers#ml-engineer-cv-llm-all-levels"
+          "applyWindowScore": 92,
+          "roleMatch": "adjacent",
+          "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
         "remote": 3,
-        "hybrid": 3,
-        "onsite": 4,
+        "hybrid": 7,
+        "onsite": 0,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -301,39 +307,39 @@
       ],
       "junior": {
         "preview": 10,
-        "daily": 9,
+        "daily": 10,
         "firstRun": 5,
         "remote": 1,
-        "hybrid": 1,
-        "onsite": 7,
-        "direct": 9,
+        "hybrid": 4,
+        "onsite": 5,
+        "direct": 10,
         "verified": 0,
-        "fresh7": 9,
-        "older8to14": 1,
+        "fresh7": 10,
+        "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "Software Engineer (Go - Internship)",
-          "company": "Matrice AI",
-          "location": "India (Remote)",
+          "title": "Software Developer",
+          "company": "Crop.photo",
+          "location": "Remote / India",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-08-05",
-          "ageDays": 0.7775329861111112,
-          "freshnessLabel": "Posted 18h ago",
+          "posted": "2026-08-20",
+          "ageDays": 5.755885162037036,
+          "freshnessLabel": "Posted 5d ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
-          "score": 92,
-          "applyWindowScore": 100,
+          "score": 93,
+          "applyWindowScore": 92,
           "roleMatch": "adjacent",
-          "url": "https://matrice.ai/careers#software-engineer-go-internship"
+          "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
         "remote": 3,
-        "hybrid": 3,
-        "onsite": 4,
+        "hybrid": 7,
+        "onsite": 0,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -350,36 +356,36 @@
         "daily": 10,
         "firstRun": 5,
         "remote": 1,
-        "hybrid": 1,
-        "onsite": 8,
+        "hybrid": 3,
+        "onsite": 6,
         "direct": 10,
         "verified": 0,
         "fresh7": 10,
         "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "Software Engineer (Go - Internship)",
-          "company": "Matrice AI",
-          "location": "India (Remote)",
+          "title": "Software Developer",
+          "company": "Crop.photo",
+          "location": "Remote / India",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-08-05",
-          "ageDays": 0.7777683912037037,
-          "freshnessLabel": "Posted 18h ago",
+          "posted": "2026-08-20",
+          "ageDays": 5.756078067129629,
+          "freshnessLabel": "Posted 5d ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
-          "score": 92,
-          "applyWindowScore": 100,
+          "score": 93,
+          "applyWindowScore": 92,
           "roleMatch": "adjacent",
-          "url": "https://matrice.ai/careers#software-engineer-go-internship"
+          "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
-        "remote": 4,
-        "hybrid": 3,
-        "onsite": 3,
+        "remote": 5,
+        "hybrid": 5,
+        "onsite": 0,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -396,36 +402,36 @@
         "daily": 10,
         "firstRun": 5,
         "remote": 1,
-        "hybrid": 1,
-        "onsite": 8,
+        "hybrid": 4,
+        "onsite": 5,
         "direct": 10,
         "verified": 0,
         "fresh7": 10,
         "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "Software Engineer (Go - Internship)",
-          "company": "Matrice AI",
-          "location": "India (Remote)",
+          "title": "Software Developer",
+          "company": "Crop.photo",
+          "location": "Remote / India",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-08-05",
-          "ageDays": 0.7778519212962963,
-          "freshnessLabel": "Posted 18h ago",
+          "posted": "2026-08-20",
+          "ageDays": 5.7561459490740745,
+          "freshnessLabel": "Posted 5d ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
-          "score": 88,
-          "applyWindowScore": 100,
+          "score": 89,
+          "applyWindowScore": 92,
           "roleMatch": "adjacent",
-          "url": "https://matrice.ai/careers#software-engineer-go-internship"
+          "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
-        "remote": 4,
-        "hybrid": 2,
-        "onsite": 4,
+        "remote": 3,
+        "hybrid": 7,
+        "onsite": 0,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -439,39 +445,39 @@
       ],
       "junior": {
         "preview": 10,
-        "daily": 9,
+        "daily": 10,
         "firstRun": 5,
         "remote": 1,
-        "hybrid": 1,
-        "onsite": 7,
-        "direct": 9,
+        "hybrid": 3,
+        "onsite": 6,
+        "direct": 10,
         "verified": 0,
-        "fresh7": 9,
-        "older8to14": 1,
+        "fresh7": 10,
+        "older8to14": 0,
         "sample": {
           "lane": "Good Backup",
-          "title": "Software Engineer (Go - Internship)",
-          "company": "Matrice AI",
-          "location": "India (Remote)",
+          "title": "Software Developer",
+          "company": "Crop.photo",
+          "location": "Remote / India",
           "source": "ProductCompanyRadar",
           "sourceKind": "Direct ATS",
-          "posted": "2026-08-05",
-          "ageDays": 0.7778174189814814,
-          "freshnessLabel": "Posted 18h ago",
+          "posted": "2026-08-20",
+          "ageDays": 5.756110185185185,
+          "freshnessLabel": "Posted 5d ago",
           "locationStatus": "india_remote_verified",
           "workMode": "remote",
-          "score": 92,
-          "applyWindowScore": 100,
+          "score": 93,
+          "applyWindowScore": 92,
           "roleMatch": "adjacent",
-          "url": "https://matrice.ai/careers#software-engineer-go-internship"
+          "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
         }
       },
       "senior": {
         "preview": 10,
         "daily": 10,
-        "remote": 4,
-        "hybrid": 3,
-        "onsite": 3,
+        "remote": 5,
+        "hybrid": 5,
+        "onsite": 0,
         "direct": 10,
         "verified": 0,
         "fresh7": 10
@@ -485,10 +491,43 @@
       "blockers": [
         "remote_supply_thin"
       ],
-      "juniorDaily": 8,
-      "juniorRemote": 2,
-      "juniorDirect": 8,
-      "juniorFresh7": 8
+      "juniorDaily": 10,
+      "juniorRemote": 1,
+      "juniorDirect": 10,
+      "juniorFresh7": 10
+    },
+    {
+      "role": "Backend Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "juniorDaily": 10,
+      "juniorRemote": 1,
+      "juniorDirect": 10,
+      "juniorFresh7": 10
+    },
+    {
+      "role": "Full Stack Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "juniorDaily": 10,
+      "juniorRemote": 1,
+      "juniorDirect": 10,
+      "juniorFresh7": 10
+    },
+    {
+      "role": "Frontend Engineer",
+      "decision": "usable_but_supply_work_needed",
+      "blockers": [
+        "remote_supply_thin"
+      ],
+      "juniorDaily": 10,
+      "juniorRemote": 1,
+      "juniorDirect": 10,
+      "juniorFresh7": 10
     },
     {
       "role": "DevOps / SRE",
@@ -496,10 +535,10 @@
       "blockers": [
         "remote_supply_thin"
       ],
-      "juniorDaily": 9,
+      "juniorDaily": 10,
       "juniorRemote": 1,
-      "juniorDirect": 9,
-      "juniorFresh7": 9
+      "juniorDirect": 10,
+      "juniorFresh7": 10
     },
     {
       "role": "AI / ML Engineer",
@@ -507,10 +546,10 @@
       "blockers": [
         "remote_supply_thin"
       ],
-      "juniorDaily": 9,
+      "juniorDaily": 10,
       "juniorRemote": 1,
-      "juniorDirect": 9,
-      "juniorFresh7": 9
+      "juniorDirect": 10,
+      "juniorFresh7": 10
     },
     {
       "role": "Data Engineer",
@@ -518,10 +557,10 @@
       "blockers": [
         "remote_supply_thin"
       ],
-      "juniorDaily": 9,
+      "juniorDaily": 10,
       "juniorRemote": 1,
-      "juniorDirect": 9,
-      "juniorFresh7": 9
+      "juniorDirect": 10,
+      "juniorFresh7": 10
     },
     {
       "role": "QA / SDET",
@@ -551,95 +590,95 @@
       "blockers": [
         "remote_supply_thin"
       ],
-      "juniorDaily": 9,
+      "juniorDaily": 10,
       "juniorRemote": 1,
-      "juniorDirect": 9,
-      "juniorFresh7": 9
+      "juniorDirect": 10,
+      "juniorFresh7": 10
     }
   ],
   "topDirectSuppliers": [
     {
-      "company": "Nike",
-      "atsType": "workday",
-      "directJobs": 60,
-      "indiaFreshnessPassed": 16,
+      "company": "Signzy",
+      "atsType": "keka",
+      "directJobs": 43,
+      "indiaFreshnessPassed": 20,
       "profilePassed": 3
     },
     {
-      "company": "Finastra Technology",
-      "atsType": "workday",
-      "directJobs": 51,
+      "company": "Honeywell",
+      "atsType": "oracle_cloud",
+      "directJobs": 72,
       "indiaFreshnessPassed": 12,
       "profilePassed": 3
     },
     {
-      "company": "Netomi",
-      "atsType": "lever",
-      "directJobs": 28,
-      "indiaFreshnessPassed": 4,
-      "profilePassed": 3
-    },
-    {
-      "company": "Attentive.ai",
-      "atsType": "keka",
-      "directJobs": 19,
-      "indiaFreshnessPassed": 5,
-      "profilePassed": 2
-    },
-    {
-      "company": "Matrice AI",
-      "atsType": "official_jsonld",
-      "directJobs": 4,
-      "indiaFreshnessPassed": 4,
-      "profilePassed": 2
-    },
-    {
-      "company": "CrowdStrike",
-      "atsType": "workday",
-      "directJobs": 80,
-      "indiaFreshnessPassed": 14,
-      "profilePassed": 1
-    },
-    {
-      "company": "Signzy",
-      "atsType": "keka",
-      "directJobs": 33,
-      "indiaFreshnessPassed": 14,
-      "profilePassed": 1
-    },
-    {
-      "company": "UiPath",
-      "atsType": "ashby",
-      "directJobs": 102,
-      "indiaFreshnessPassed": 8,
-      "profilePassed": 1
-    },
-    {
-      "company": "Vertiv Group",
+      "company": "American Express",
       "atsType": "oracle_cloud",
-      "directJobs": 61,
+      "directJobs": 73,
       "indiaFreshnessPassed": 7,
-      "profilePassed": 1
-    },
-    {
-      "company": "Sarvam AI",
-      "atsType": "ashby",
-      "directJobs": 58,
-      "indiaFreshnessPassed": 4,
-      "profilePassed": 1
+      "profilePassed": 2
     },
     {
       "company": "Maersk",
       "atsType": "workday",
-      "directJobs": 42,
+      "directJobs": 45,
+      "indiaFreshnessPassed": 7,
+      "profilePassed": 2
+    },
+    {
+      "company": "Kaseya",
+      "atsType": "greenhouse",
+      "directJobs": 7,
+      "indiaFreshnessPassed": 4,
+      "profilePassed": 2
+    },
+    {
+      "company": "ByteSimplified",
+      "atsType": "official_jsonld",
+      "directJobs": 3,
       "indiaFreshnessPassed": 3,
+      "profilePassed": 2
+    },
+    {
+      "company": "Nugen Intelligence",
+      "atsType": "official_jsonld",
+      "directJobs": 2,
+      "indiaFreshnessPassed": 2,
+      "profilePassed": 2
+    },
+    {
+      "company": "NielsenIQ",
+      "atsType": "smartrecruiters",
+      "directJobs": 88,
+      "indiaFreshnessPassed": 18,
       "profilePassed": 1
     },
     {
-      "company": "Almabase",
-      "atsType": "ashby",
-      "directJobs": 5,
-      "indiaFreshnessPassed": 2,
+      "company": "TransUnion",
+      "atsType": "workday",
+      "directJobs": 76,
+      "indiaFreshnessPassed": 14,
+      "profilePassed": 1
+    },
+    {
+      "company": "Finastra Technology",
+      "atsType": "workday",
+      "directJobs": 54,
+      "indiaFreshnessPassed": 14,
+      "profilePassed": 1
+    },
+    {
+      "company": "JPMorgan Chase",
+      "atsType": "oracle_cloud",
+      "directJobs": 101,
+      "indiaFreshnessPassed": 8,
+      "profilePassed": 1
+    },
+    {
+      "company": "Pitney Bowes",
+      "atsType": "workday",
+      "directJobs": 31,
+      "indiaFreshnessPassed": 6,
       "profilePassed": 1
     }
   ],

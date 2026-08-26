@@ -207,6 +207,166 @@ restore supply memory
   -> delivery reads refreshed cache
 ```
 
+## 2026-08-25 - Older Backup Experience Safety
+
+Brutal diagnosis after reviewing today's older `8-14` day matches:
+
+- The older direct-company list is useful because it keeps strong official
+  source matches visible for manual review instead of throwing them away.
+- But for a `0-4` engineering user, older/open-level jobs are risky. Many look
+  strong by company/source/location, but the JD can still imply `4+`, `5+`, or
+  senior experience.
+- Therefore older `8-14` day rows must not be treated like fresh mission
+  supply.
+
+Lane rule now:
+
+```text
+Apply Today
+  -> fresh direct ATS
+  -> exact role
+  -> Remote India/global-India
+  -> strong score
+  -> explicit 0-4 proof or strong open-level with no senior evidence
+
+Good Backup
+  -> recent 2-7 day direct India roles
+  -> exact/adjacent role
+  -> strong enough for manual backup
+  -> explicit 0-4 proof or strong open-level with no senior evidence
+
+Explore Older 8-14
+  -> direct source only
+  -> exact/adjacent role
+  -> for early-career engineering users, explicit experience proof required
+  -> no open-level/professional-open guessing
+  -> never counts toward mission proof
+```
+
+Implementation:
+
+- `frontend/lib/jobEngine.js`
+  - `Explore Older` now requires `experience_verified` for strict early-career
+    engineering profiles.
+  - The strict early-career guard now applies to software/backend/frontend/
+    fullstack engineering-family users, not only literal `Software Engineer`.
+  - Required-years parsing now catches senior wording written as:
+    - `minimum of five years`
+    - `4 or more years`
+    - `5 years+`
+- `test/jobEngine.test.js`
+  - Added regression coverage so open-level older rows do not leak into the
+    older preview bucket for `0-4` engineering users.
+  - Added senior-year wording coverage for word-number and loose-plus formats.
+
+Correct interpretation:
+
+- The older list is allowed to help the founder decide, but it is not the
+  product's daily success metric.
+- The mission remains fresh Remote India/global-India `0-4` jobs.
+- If the older list is full of high-experience roles, the fix is stronger
+  experience parsing and lane separation, not loosening gates or hiding source
+  truth.
+
+## 2026-08-25 - Mission Producer Expansion Loop
+
+Brutal diagnosis:
+
+- The repo already remembers hundreds of companies, but most are not useful for
+  the launch mission.
+- The real target is not `500` random scanned companies. The target is `50`
+  mission-producing companies that repeatedly show:
+  - Remote India/global-India engineering roles.
+  - `0-4`, `1-3`, `2-4`, associate, junior, SDE I, SWE I, graduate, or intern
+    experience proof.
+  - Official company/ATS source proof.
+- Generic `"Software Engineer" "Remote India"` discovery spends credits on many
+  senior/open-level roles. That is why source count can grow while mission jobs
+  stay low.
+
+Implementation:
+
+- Open Web Radar default queries are now experience-first.
+  - The first low-credit batch prioritizes:
+    - `Associate Software Engineer`
+    - `Junior Software Engineer`
+    - `Software Engineer I`
+    - `SDE I`
+    - `Graduate Software Engineer`
+    - `Software Engineer Intern`
+    - `0 - 2 years`
+    - `1-3 years`
+    - `2-4 years`
+  - Generic software/backend/frontend/fullstack searches remain later as backup
+    discovery, not the first spend.
+- The first `12` Tavily queries now cover official-source families with
+  explicit early-career evidence:
+  - Ashby
+  - Lever
+  - Greenhouse hosted/public
+  - Workable
+  - PyjamaHR
+  - SmartRecruiters
+  - Workday
+  - Oracle Cloud
+  - Kula
+  - Rippling
+  - Keka
+- Verified official diff scan coverage increased:
+  - default memory diff crawl: `120 -> 180` surfaces
+  - intraday official diff workflow: `120 -> 180` surfaces
+  - mission proof throughput target: `120 -> 180`
+- Fresh Signal Engine now drains mission-scored verification batches before the
+  broad official diff:
+  - `mission_queue_verification_batch`
+    - scope: supported queue rows not yet remembered first
+    - default limit: `30`
+    - default minimum mission score: `80`
+    - crawl enabled
+    - cache write enabled only through the existing strict diff/cache gates
+  - `mission_memory_verification_batch`
+    - scope: supply-memory verified/source candidates that are not live enough
+    - default limit: `20`
+    - default minimum mission score: `50`
+    - crawl enabled
+    - cache write enabled only through the existing strict diff/cache gates
+- The morning supply workflow now uploads the mission verification batch reports:
+  - `reports/supply-verification-batch-mission-queue-latest.*`
+  - `reports/supply-verification-batch-mission-queue-diff-latest.*`
+  - `reports/supply-verification-batch-mission-memory-latest.*`
+  - `reports/supply-verification-batch-mission-memory-diff-latest.*`
+
+Correct operating model:
+
+```text
+experience-explicit web/API discovery
+  -> official ATS/company source candidate
+  -> supply memory
+  -> mission-scored verification batch
+  -> crawl 180 due verified official surfaces
+  -> promote only repeated Remote India 0-4 producers
+  -> hot producers scanned before delivery
+  -> job_cache only after existing gates
+```
+
+What this should improve:
+
+- Better Tavily credit quality: first queries search for roles that already
+  contain early-career evidence.
+- Better queue drainage: high-signal supported candidates no longer sit only in
+  `supply:500` reports; they are verified and crawled by the daily agent loop.
+- Better debugging: if fresh jobs stay low, reports now show whether the missing
+  value is discovery, verification, remote producer quality, or strict gate
+  rejection.
+- More official surface coverage per run without adding paid API spend.
+- Faster discovery of which companies are real mission producers.
+
+What this will not do:
+
+- It will not make senior-heavy companies useful.
+- It will not count open-level roles as mission proof.
+- It will not send raw Tavily/JobsPipe/Adzuna/Jooble rows to users.
+
 ## 2026-08-23 - Delivery Gate Truth
 
 Brutal diagnosis after the admin dashboard showed many fresh/active rows while

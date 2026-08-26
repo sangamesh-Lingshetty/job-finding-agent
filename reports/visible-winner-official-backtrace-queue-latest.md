@@ -1,6 +1,6 @@
 # Role-First Official Backtrace Queue
 
-Generated: 2026-08-12T18:02:28.486Z
+Generated: 2026-08-25T18:18:14.930Z
 
 ## Rule
 
@@ -15,16 +15,16 @@ No board-only promotion. Promote only after a supported official ATS/company sou
 
 ## Queue
 
-- Matrix Requirements: Full Stack Engineer - Spring Boot + React | Remote India | 2026-07-30 | score=180 | find_official_careers_url_or_supported_ats
+- Matrix Requirements: Full Stack Engineer - Spring Boot + React | Remote India | 2026-07-30 | score=140 | find_official_careers_url_or_supported_ats
   - Source: WellfoundVerifiedResearch | https://wellfound.com/jobs/3976865-full-stack-engineer-spring-boot-react
   - Search: "Matrix Requirements" careers "Full Stack Engineer - Spring Boot + React"
   - Search: "Matrix Requirements" jobs "Full Stack Engineer - Spring Boot + React"
-- Gravity AI: Full Stack Engineer | Remote India / Bengaluru | 2026-07-30 | score=180 | repair_or_recheck_existing_radar_company
+- Gravity AI: Full Stack Engineer | Remote India / Bengaluru | 2026-07-30 | score=140 | repair_or_recheck_existing_radar_company
   - Source: WellfoundVerifiedResearch | https://wellfound.com/jobs/3991521-full-stack-engineer
   - Known radar: Gravity AI (official_jsonld:https://careers.gravity.fast/)
   - Search: "Gravity AI" careers "Full Stack Engineer"
   - Search: "Gravity AI" jobs "Full Stack Engineer"
-- TrickCV: Software Engineer | Remote India / Worldwide | 2026-07-29 | score=180 | find_official_careers_url_or_supported_ats
+- TrickCV: Software Engineer | Remote India / Worldwide | 2026-07-29 | score=140 | find_official_careers_url_or_supported_ats
   - Source: WellfoundVerifiedResearch | https://wellfound.com/jobs/4144645-software-engineer
   - Search: "TrickCV" careers "Software Engineer"
   - Search: "TrickCV" jobs "Software Engineer"

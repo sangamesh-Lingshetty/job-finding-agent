@@ -856,7 +856,7 @@ test("preview separates 8-14 day direct matches into Explore Older", () => {
     title: "Backend Engineer",
     company: "Older Direct Co",
     location: "Remote India",
-    description: "Build Node.js and TypeScript APIs for product teams.",
+    description: "Build Node.js and TypeScript APIs for product teams. 2-4 years of experience.",
     source: "Greenhouse",
     url: "https://example.com/preview-explore-older",
     posted: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
@@ -902,6 +902,55 @@ test("preview separates 8-14 day direct matches into Explore Older", () => {
     previewQueue.exploreOlder.map((item) => item.job.id),
     [olderMatch.id, fourteenDayMatch.id],
   );
+});
+
+test("preview Explore Older hides open-level jobs for strict 0-4 software users", () => {
+  const now = new Date().toISOString();
+  const olderOpenLevel = {
+    id: "preview-open-level-older",
+    title: "Backend Engineer",
+    company: "Older Open Level Co",
+    location: "Remote India",
+    description: "Build Node.js and TypeScript APIs for product teams.",
+    source: "Greenhouse",
+    url: "https://example.com/preview-open-level-older",
+    posted: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    first_seen: now,
+    last_seen: now,
+  };
+
+  const previewQueue = engine.buildUserDecisionQueue([olderOpenLevel], juniorIndiaUser, {
+    freshnessWindow: "preview",
+    exploreOlderLimit: 5,
+  });
+
+  assert.equal(engine.getExperienceFit(olderOpenLevel, juniorIndiaUser).status, "open_level");
+  assert.equal(previewQueue.exploreOlder.length, 0);
+});
+
+test("0-4 users reject senior year wording written as words or loose plus formats", () => {
+  const cases = [
+    "Minimum of five years of experience building backend services.",
+    "4 or more years experience with distributed systems.",
+    "5 years+ professional experience with React and Node.",
+  ];
+
+  for (const description of cases) {
+    const job = {
+      title: "Backend Engineer",
+      company: "Experience Heavy Co",
+      location: "Remote India",
+      description,
+      source: "Greenhouse",
+      url: `https://example.com/${description.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+      posted: new Date().toISOString(),
+      first_seen: new Date().toISOString(),
+      last_seen: new Date().toISOString(),
+    };
+
+    assert.equal(engine.getExperienceFit(job, juniorIndiaUser).eligible, false);
+    assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "level");
+  }
 });
 
 test("preview keeps verified web growth jobs separate from direct ATS lanes", () => {

@@ -73,6 +73,10 @@ jobs:
             reports/fresh-diff-latest.*
             reports/supply-memory-latest.*
             reports/web-discovery-fresh-remote-latest.*
+            reports/supply-verification-batch-mission-queue-latest.*
+            reports/supply-verification-batch-mission-queue-diff-latest.*
+            reports/supply-verification-batch-mission-memory-latest.*
+            reports/supply-verification-batch-mission-memory-diff-latest.*
             reports/web-discovery-usage-ledger.json
             reports/role-release-readiness-latest.*
             reports/daily-quality-gate-latest.*

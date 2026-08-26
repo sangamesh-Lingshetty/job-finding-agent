@@ -35,6 +35,9 @@ test("default Tavily queries stay official-source-first and avoid senior/platfor
   assert.equal(DEFAULT_QUERIES.some((query) => query.includes("myworkdayjobs.com") && query.includes('"Associate Software Engineer"')), true);
   assert.equal(DEFAULT_QUERIES.some((query) => query.includes("oraclecloud.com") && query.includes('"Software Engineer I"')), true);
   assert.equal(DEFAULT_QUERIES.some((query) => query.includes("keka.com") && query.includes('"Frontend Engineer"')), true);
+  assert.equal(DEFAULT_QUERIES.some((query) => query.includes('"Graduate Software Engineer"')), true);
+  assert.equal(DEFAULT_QUERIES.some((query) => query.includes('"1-3 years"')), true);
+  assert.equal(DEFAULT_QUERIES.some((query) => query.includes('"2-4 years"')), true);
   assert.equal(buildDefaultQueries().length, DEFAULT_QUERIES.length);
 });
 
@@ -58,6 +61,14 @@ test("default Tavily query order interleaves ATS families for small credit budge
   assert.equal(hosts.has("jobs.lever.co"), true);
   assert.equal(hosts.has("jobs.pyjamahr.com"), true);
   assert.equal(hosts.has("jobs.workable.com/view"), true);
+  assert.equal(
+    batch.every((query) =>
+      /Associate Software Engineer|Junior Software Engineer|SDE I|SDE 1|Software Engineer I|Graduate Software Engineer|Software Engineer Intern|0 - 2 years|1-3 years|2-4 years/.test(
+        query,
+      ),
+    ),
+    true,
+  );
 });
 
 test("official ATS URLs are classified as promote candidates only with role and remote evidence", () => {

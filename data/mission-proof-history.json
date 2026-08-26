@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-08-24T19:31:36.381Z",
+  "updatedAt": "2026-08-25T18:14:38.856Z",
   "requiredStreakDays": 7,
   "currentPassStreakDays": 0,
   "days": [
@@ -20,6 +20,26 @@
         "source_run_stale",
         "new_remote_mission_supply",
         "mission_source_freshness",
+        "already_sent_replacement_gap"
+      ]
+    },
+    {
+      "date": "2026-08-25",
+      "generatedAt": "2026-08-25T18:14:38.856Z",
+      "sourceGeneratedAt": "2026-08-25T18:01:00.357Z",
+      "passed": false,
+      "excellent": false,
+      "missionNewToday": 0,
+      "missionFreshWindow": 0,
+      "remoteFirstStrong": 0,
+      "explicitRemoteIndiaStrong": 0,
+      "openExperienceRisk": 0,
+      "surfacesChecked": 60,
+      "cacheSavedJobs": 0,
+      "bottlenecks": [
+        "crawl_throughput",
+        "remote_source_mix",
+        "new_remote_mission_supply",
         "already_sent_replacement_gap"
       ]
     }

@@ -1,52 +1,52 @@
 {
-  "generatedAt": "2026-08-24T19:13:04.722Z",
+  "generatedAt": "2026-08-25T18:00:09.703Z",
   "memoryPath": "data\\supply-memory\\state.json",
   "rule": "Report-only supply memory. It persists discovery state, hiring surfaces, signals, and fingerprints; it does not edit ProductCompanyRadar, write job_cache, or send Telegram.",
   "before": {
-    "companies": 451,
-    "surfaces": 322,
-    "verifiedSurfaces": 239,
-    "candidateSurfaces": 73,
-    "pendingResolutionCompanies": 269,
+    "companies": 507,
+    "surfaces": 382,
+    "verifiedSurfaces": 240,
+    "candidateSurfaces": 132,
+    "pendingResolutionCompanies": 325,
     "rawJobSignals": 257,
-    "jobFingerprints": 9975,
-    "activeJobFingerprints": 9975,
-    "neverCheckedSurfaces": 0,
+    "jobFingerprints": 10222,
+    "activeJobFingerprints": 10222,
+    "neverCheckedSurfaces": 60,
     "checkedSurfaces": 322,
-    "tierA": 218,
+    "tierA": 219,
     "tierB": 31,
-    "tierC": 73,
-    "producingSurfaces": 187,
-    "missionProducingSurfaces": 0,
-    "lastCrawlRuns": 10
+    "tierC": 132,
+    "producingSurfaces": 196,
+    "missionProducingSurfaces": 19,
+    "lastCrawlRuns": 13
   },
   "after": {
-    "companies": 451,
-    "surfaces": 322,
-    "verifiedSurfaces": 239,
-    "candidateSurfaces": 73,
-    "pendingResolutionCompanies": 269,
+    "companies": 507,
+    "surfaces": 382,
+    "verifiedSurfaces": 240,
+    "candidateSurfaces": 132,
+    "pendingResolutionCompanies": 325,
     "rawJobSignals": 257,
-    "jobFingerprints": 9975,
-    "activeJobFingerprints": 9975,
-    "neverCheckedSurfaces": 0,
+    "jobFingerprints": 10222,
+    "activeJobFingerprints": 10222,
+    "neverCheckedSurfaces": 60,
     "checkedSurfaces": 322,
-    "tierA": 218,
+    "tierA": 219,
     "tierB": 31,
-    "tierC": 73,
-    "producingSurfaces": 187,
-    "missionProducingSurfaces": 0,
-    "lastCrawlRuns": 10
+    "tierC": 132,
+    "producingSurfaces": 194,
+    "missionProducingSurfaces": 19,
+    "lastCrawlRuns": 13
   },
   "delta": {
     "companies": {
-      "before": 451,
-      "after": 451,
+      "before": 507,
+      "after": 507,
       "added": 0
     },
     "surfaces": {
-      "before": 322,
-      "after": 322,
+      "before": 382,
+      "after": 382,
       "added": 0
     },
     "rawJobSignals": {
@@ -55,8 +55,8 @@
       "added": 0
     },
     "jobFingerprints": {
-      "before": 9975,
-      "after": 9975,
+      "before": 10222,
+      "after": 10222,
       "added": 0
     }
   },
@@ -203,11 +203,11 @@
       }
     },
     "tavily": {
-      "generatedAt": "2026-08-23T10:23:38.411Z",
-      "rows": 42,
-      "officialSurfaces": 16,
-      "rawSignals": 42,
-      "promoteCandidates": 4
+      "generatedAt": "2026-08-25T18:00:09.516Z",
+      "rows": 0,
+      "officialSurfaces": 0,
+      "rawSignals": 0,
+      "promoteCandidates": 0
     },
     "prunedSyntheticCompanies": 0
   },
@@ -238,8 +238,8 @@
       "atsSlug": "saas-labs",
       "status": "verified",
       "tier": "A",
-      "producerScore": 479,
-      "lastCheckedAt": "2026-08-23T15:32:46.976Z",
+      "producerScore": 482,
+      "lastCheckedAt": "2026-08-24T19:46:12.055Z",
       "url": "https://careers.kula.ai/saas-labs"
     },
     {
@@ -313,6 +313,16 @@
       "url": "https://paytm.com/careers"
     },
     {
+      "company": "JumpCloud",
+      "atsType": "lever",
+      "atsSlug": "jumpcloud",
+      "status": "verified",
+      "tier": "A",
+      "producerScore": 315,
+      "lastCheckedAt": "2026-08-24T19:46:10.437Z",
+      "url": "https://jobs.lever.co/jumpcloud?department=Engineering"
+    },
+    {
       "company": "JPMorgan Chase",
       "atsType": "oracle_cloud",
       "atsSlug": "jpmc.fa.oraclecloud.com|CX_1001",
@@ -351,6 +361,16 @@
       "producerScore": 288,
       "lastCheckedAt": "2026-08-23T15:33:10.931Z",
       "url": "https://finastra.wd3.myworkdayjobs.com"
+    },
+    {
+      "company": "Crop.photo",
+      "atsType": "official_jsonld",
+      "atsSlug": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo",
+      "status": "verified",
+      "tier": "A",
+      "producerScore": 275,
+      "lastCheckedAt": "2026-08-24T19:46:16.064Z",
+      "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
     },
     {
       "company": "Light & Wonder",
@@ -413,6 +433,16 @@
       "url": "https://www.five9.com/about/careers"
     },
     {
+      "company": "Everis",
+      "atsType": "ashby",
+      "atsSlug": "everis",
+      "status": "verified",
+      "tier": "A",
+      "producerScore": 228,
+      "lastCheckedAt": "2026-08-24T19:46:15.157Z",
+      "url": "https://jobs.ashbyhq.com/everis/11609271-e3db-4894-a003-2f3cbd067878"
+    },
+    {
       "company": "Ecolab.Wd1.Myworkdayjobs.Com",
       "atsType": "workday",
       "atsSlug": "ecolab.wd1.myworkdayjobs.com|ecolab|ecolab_external",
@@ -423,26 +453,6 @@
       "url": "https://ecolab.wd1.myworkdayjobs.com"
     },
     {
-      "company": "KLDiscovery",
-      "atsType": "oracle_cloud",
-      "atsSlug": "ekug.fa.us6.oraclecloud.com|CX_1",
-      "status": "verified",
-      "tier": "A",
-      "producerScore": 223,
-      "lastCheckedAt": "2026-08-23T15:33:42.510Z",
-      "url": "https://ekug.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2032"
-    },
-    {
-      "company": "Crop.photo",
-      "atsType": "official_jsonld",
-      "atsSlug": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo",
-      "status": "verified",
-      "tier": "A",
-      "producerScore": 221,
-      "lastCheckedAt": "2026-08-23T16:32:16.079Z",
-      "url": "https://jobs.workable.com/view/8FzS4a98SSwnRumnrqap9j/remote-software-developer-in-india-at-crop.photo"
-    },
-    {
       "company": "Kaseya",
       "atsType": "greenhouse",
       "atsSlug": "kaseya",
@@ -450,17 +460,7 @@
       "tier": "A",
       "producerScore": 220,
       "lastCheckedAt": "2026-08-23T15:37:54.213Z",
-      "url": "https://boards.greenhouse.io/kaseya/jobs/6146543004"
-    },
-    {
-      "company": "Rubrik",
-      "atsType": "greenhouse",
-      "atsSlug": "rubrik",
-      "status": "verified",
-      "tier": "A",
-      "producerScore": 216,
-      "lastCheckedAt": "2026-08-23T15:33:36.860Z",
-      "url": "https://www.rubrik.com/company/careers"
+      "url": "https://www.kaseya.com/careers"
     }
   ],
   "pendingResolutionCompanies": [
@@ -470,7 +470,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -479,7 +479,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -488,7 +488,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -497,7 +497,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -506,7 +506,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -515,7 +515,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -524,7 +524,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -533,7 +533,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -542,7 +542,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -551,7 +551,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -560,7 +560,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -569,7 +569,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -578,7 +578,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -587,7 +587,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -597,7 +597,7 @@
         "product_company_radar_registry",
         "verified-platform-company-inbox.json"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": "Platform sample job from Palo Alto Networks: watch_verified_platform_company"
     },
     {
@@ -606,7 +606,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -615,7 +615,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -624,7 +624,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -633,7 +633,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -642,7 +642,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -651,7 +651,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -660,7 +660,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -669,7 +669,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -678,7 +678,7 @@
       "sourceTypes": [
         "product_company_radar_registry"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": ""
     },
     {
@@ -688,7 +688,7 @@
         "product_company_radar_registry",
         "verified_company_expansion_queue"
       ],
-      "lastSeenAt": "2026-08-24T19:13:04.722Z",
+      "lastSeenAt": "2026-08-25T18:00:09.703Z",
       "notes": "Verification queue: official-jsonld-candidates.json | kind=official_jsonld_seed | reason=needs radar:scout proof for India freshness and 0-4 fit | Existing India SaaS lead with an official current openings page."
     }
   ]

@@ -81,6 +81,92 @@ function buildStages(env = process.env) {
     stage("supply_memory_ingest", ["scripts/build-supply-memory-ingest.js"], {
       timeoutMs: numberEnv("FRESH_SIGNAL_MEMORY_TIMEOUT_MS", 90 * 1000),
     }),
+    stage("mission_queue_verification_batch", ["scripts/run-supply-verification-batch.js"], {
+      required: false,
+      skip: env.FRESH_SIGNAL_RUN_VERIFY_BATCH === "0",
+      skipReason: "FRESH_SIGNAL_RUN_VERIFY_BATCH=0",
+      timeoutMs: numberEnv("FRESH_SIGNAL_VERIFY_BATCH_TIMEOUT_MS", 15 * 60 * 1000),
+      env: {
+        SUPPLY_VERIFY_BATCH_JSON:
+          env.FRESH_SIGNAL_VERIFY_QUEUE_JSON ||
+          path.join(REPORTS_DIR, "supply-verification-batch-mission-queue-latest.json"),
+        SUPPLY_VERIFY_BATCH_MD:
+          env.FRESH_SIGNAL_VERIFY_QUEUE_MD ||
+          path.join(REPORTS_DIR, "supply-verification-batch-mission-queue-latest.md"),
+        SUPPLY_VERIFY_BATCH_DIFF_JSON:
+          env.FRESH_SIGNAL_VERIFY_QUEUE_DIFF_JSON ||
+          path.join(REPORTS_DIR, "supply-verification-batch-mission-queue-diff-latest.json"),
+        SUPPLY_VERIFY_BATCH_DIFF_MD:
+          env.FRESH_SIGNAL_VERIFY_QUEUE_DIFF_MD ||
+          path.join(REPORTS_DIR, "supply-verification-batch-mission-queue-diff-latest.md"),
+        SUPPLY_VERIFY_BATCH_SCOPE: "queue",
+        SUPPLY_VERIFY_BATCH_EXISTING_MODE: "missing_first",
+        SUPPLY_VERIFY_BATCH_MISSION_FIRST: "1",
+        SUPPLY_VERIFY_BATCH_MIN_MISSION_SCORE:
+          env.FRESH_SIGNAL_VERIFY_MIN_MISSION_SCORE ||
+          env.SUPPLY_VERIFY_BATCH_MIN_MISSION_SCORE ||
+          "80",
+        SUPPLY_VERIFY_BATCH_LIMIT:
+          env.FRESH_SIGNAL_VERIFY_BATCH_LIMIT ||
+          env.SUPPLY_VERIFY_BATCH_LIMIT ||
+          "30",
+        SUPPLY_VERIFY_BATCH_CRAWL:
+          env.FRESH_SIGNAL_VERIFY_BATCH_CRAWL ||
+          env.SUPPLY_VERIFY_BATCH_CRAWL ||
+          "1",
+        SUPPLY_VERIFY_BATCH_WRITE_CACHE:
+          env.FRESH_SIGNAL_VERIFY_BATCH_WRITE_CACHE ||
+          env.SUPPLY_VERIFY_BATCH_WRITE_CACHE ||
+          writeCache,
+        SUPPLY_VERIFY_BATCH_CONCURRENCY:
+          env.FRESH_SIGNAL_VERIFY_BATCH_CONCURRENCY ||
+          env.SUPPLY_VERIFY_BATCH_CONCURRENCY ||
+          "4",
+      },
+    }),
+    stage("mission_memory_verification_batch", ["scripts/run-supply-verification-batch.js"], {
+      required: false,
+      skip: env.FRESH_SIGNAL_RUN_MEMORY_VERIFY_BATCH === "0",
+      skipReason: "FRESH_SIGNAL_RUN_MEMORY_VERIFY_BATCH=0",
+      timeoutMs: numberEnv("FRESH_SIGNAL_MEMORY_VERIFY_BATCH_TIMEOUT_MS", 12 * 60 * 1000),
+      env: {
+        SUPPLY_VERIFY_BATCH_JSON:
+          env.FRESH_SIGNAL_VERIFY_MEMORY_JSON ||
+          path.join(REPORTS_DIR, "supply-verification-batch-mission-memory-latest.json"),
+        SUPPLY_VERIFY_BATCH_MD:
+          env.FRESH_SIGNAL_VERIFY_MEMORY_MD ||
+          path.join(REPORTS_DIR, "supply-verification-batch-mission-memory-latest.md"),
+        SUPPLY_VERIFY_BATCH_DIFF_JSON:
+          env.FRESH_SIGNAL_VERIFY_MEMORY_DIFF_JSON ||
+          path.join(REPORTS_DIR, "supply-verification-batch-mission-memory-diff-latest.json"),
+        SUPPLY_VERIFY_BATCH_DIFF_MD:
+          env.FRESH_SIGNAL_VERIFY_MEMORY_DIFF_MD ||
+          path.join(REPORTS_DIR, "supply-verification-batch-mission-memory-diff-latest.md"),
+        SUPPLY_VERIFY_BATCH_SCOPE: "memory",
+        SUPPLY_VERIFY_BATCH_EXISTING_MODE: "existing_first",
+        SUPPLY_VERIFY_BATCH_MISSION_FIRST: "1",
+        SUPPLY_VERIFY_BATCH_MIN_MISSION_SCORE:
+          env.FRESH_SIGNAL_MEMORY_VERIFY_MIN_MISSION_SCORE ||
+          env.SUPPLY_VERIFY_MEMORY_BATCH_MIN_MISSION_SCORE ||
+          "50",
+        SUPPLY_VERIFY_BATCH_LIMIT:
+          env.FRESH_SIGNAL_MEMORY_VERIFY_BATCH_LIMIT ||
+          env.SUPPLY_VERIFY_MEMORY_BATCH_LIMIT ||
+          "20",
+        SUPPLY_VERIFY_BATCH_CRAWL:
+          env.FRESH_SIGNAL_MEMORY_VERIFY_BATCH_CRAWL ||
+          env.SUPPLY_VERIFY_MEMORY_BATCH_CRAWL ||
+          "1",
+        SUPPLY_VERIFY_BATCH_WRITE_CACHE:
+          env.FRESH_SIGNAL_MEMORY_VERIFY_BATCH_WRITE_CACHE ||
+          env.SUPPLY_VERIFY_MEMORY_BATCH_WRITE_CACHE ||
+          writeCache,
+        SUPPLY_VERIFY_BATCH_CONCURRENCY:
+          env.FRESH_SIGNAL_MEMORY_VERIFY_BATCH_CONCURRENCY ||
+          env.SUPPLY_VERIFY_MEMORY_BATCH_CONCURRENCY ||
+          "4",
+      },
+    }),
     stage("mission_producer_watchlist", ["scripts/build-mission-producer-watchlist.js"], {
       timeoutMs: numberEnv("FRESH_SIGNAL_PRODUCER_TIMEOUT_MS", 90 * 1000),
     }),
@@ -96,7 +182,7 @@ function buildStages(env = process.env) {
         SUPPLY_DIFF_SURFACE_LIMIT:
           env.FRESH_SIGNAL_DIFF_SURFACE_LIMIT ||
           env.SUPPLY_DIFF_SURFACE_LIMIT ||
-          "120",
+          "180",
         SUPPLY_DIFF_CONCURRENCY:
           env.FRESH_SIGNAL_DIFF_CONCURRENCY ||
           env.SUPPLY_DIFF_CONCURRENCY ||
@@ -216,11 +302,15 @@ function runStage(stageConfig) {
 function buildSummary(stages = []) {
   const webStage = stages.find((stage) => stage.name === "wide_open_web_radar");
   const memoryStage = stages.find((stage) => stage.name === "supply_memory_ingest");
+  const queueVerifyStage = stages.find((stage) => stage.name === "mission_queue_verification_batch");
+  const memoryVerifyStage = stages.find((stage) => stage.name === "mission_memory_verification_batch");
   const producerStage = stages.find((stage) => stage.name === "mission_producer_watchlist");
   const diffStage = stages.find((stage) => stage.name === "supply_memory_diff_crawl");
   const jobspipeStage = stages.find((stage) => stage.name === "jobspipe_probe_optional");
   const webRan = Boolean(webStage && !webStage.skipped && webStage.ok);
   const memoryRan = Boolean(memoryStage && !memoryStage.skipped && memoryStage.ok);
+  const queueVerifyRan = Boolean(queueVerifyStage && !queueVerifyStage.skipped && queueVerifyStage.ok);
+  const memoryVerifyRan = Boolean(memoryVerifyStage && !memoryVerifyStage.skipped && memoryVerifyStage.ok);
   const producerRan = Boolean(producerStage && !producerStage.skipped && producerStage.ok);
   const diffRan = Boolean(diffStage && !diffStage.skipped && diffStage.ok);
   const jobspipeRan = Boolean(jobspipeStage && !jobspipeStage.skipped && jobspipeStage.ok);
@@ -232,6 +322,12 @@ function buildSummary(stages = []) {
     : {};
   const memory = memoryRan
     ? readJson(path.join(REPORTS_DIR, "supply-memory-latest.json"), {})
+    : {};
+  const queueVerify = queueVerifyRan
+    ? readJson(path.join(REPORTS_DIR, "supply-verification-batch-mission-queue-latest.json"), {})
+    : {};
+  const memoryVerify = memoryVerifyRan
+    ? readJson(path.join(REPORTS_DIR, "supply-verification-batch-mission-memory-latest.json"), {})
     : {};
   const producers = producerRan
     ? readJson(path.join(REPORTS_DIR, "mission-producer-watchlist-latest.json"), {})
@@ -273,6 +369,10 @@ function buildSummary(stages = []) {
       rawJobSignals: Number(memory.after?.rawJobSignals || 0),
       addedSignals: Number(memory.delta?.rawJobSignals?.added || 0),
     },
+    verification: {
+      queue: summarizeVerificationBatch(queueVerify, queueVerifyRan),
+      memory: summarizeVerificationBatch(memoryVerify, memoryVerifyRan),
+    },
     producers: {
       generatedAt: producers.generatedAt || "",
       skipped: !producerRan,
@@ -307,6 +407,25 @@ function buildSummary(stages = []) {
       cacheWriteSkipped: Boolean(diff.cacheWrite?.skipped),
       cacheWriteSkippedReason: diff.cacheWrite?.skippedReason || "",
     },
+  };
+}
+
+function summarizeVerificationBatch(report = {}, ran = false) {
+  const summary = report.summary || {};
+  return {
+    generatedAt: report.generatedAt || "",
+    skipped: !ran,
+    candidatePool: Number(summary.candidatePool || 0),
+    candidatePoolMissing: Number(summary.candidatePoolMissing || 0),
+    selected: Number(summary.selected || 0),
+    newlyRemembered: Number(summary.newlyRemembered || 0),
+    alreadyRemembered: Number(summary.alreadyRemembered || 0),
+    diffJobsFetched: Number(summary.diffJobsFetched || 0),
+    diffStrongMatches: Number(summary.diffStrongMatches || 0),
+    diffRemoteStrongMatches: Number(summary.diffRemoteStrongMatches || 0),
+    diffCacheSaved: Number(summary.diffCacheSaved || 0),
+    selectedMissionScoreAvg: Number(summary.selectedMissionScoreAvg || 0),
+    selectedMissionScoreMax: Number(summary.selectedMissionScoreMax || 0),
   };
 }
 
@@ -357,6 +476,15 @@ function buildMarkdown(report = {}) {
     `- Producing surfaces: ${s.memory?.producingSurfaces || 0}`,
     `- Raw job signals remembered: ${s.memory?.rawJobSignals || 0}`,
     `- New signals this ingest: ${s.memory?.addedSignals || 0}`,
+    "",
+    "## Mission Verification",
+    "",
+    `- Queue batch selected/new surfaces: ${s.verification?.queue?.selected || 0}/${s.verification?.queue?.newlyRemembered || 0}`,
+    `- Queue mission score avg/max: ${s.verification?.queue?.selectedMissionScoreAvg || 0}/${s.verification?.queue?.selectedMissionScoreMax || 0}`,
+    `- Queue diff fetched/strong/remote/cache: ${s.verification?.queue?.diffJobsFetched || 0}/${s.verification?.queue?.diffStrongMatches || 0}/${s.verification?.queue?.diffRemoteStrongMatches || 0}/${s.verification?.queue?.diffCacheSaved || 0}`,
+    `- Memory batch selected/already remembered: ${s.verification?.memory?.selected || 0}/${s.verification?.memory?.alreadyRemembered || 0}`,
+    `- Memory mission score avg/max: ${s.verification?.memory?.selectedMissionScoreAvg || 0}/${s.verification?.memory?.selectedMissionScoreMax || 0}`,
+    `- Memory diff fetched/strong/remote/cache: ${s.verification?.memory?.diffJobsFetched || 0}/${s.verification?.memory?.diffStrongMatches || 0}/${s.verification?.memory?.diffRemoteStrongMatches || 0}/${s.verification?.memory?.diffCacheSaved || 0}`,
     "",
     "## Mission Producer Watchlist",
     "",

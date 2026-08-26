@@ -2716,6 +2716,17 @@ function getUserExperienceLevel(user = {}) {
 function normalizeExperienceText(value = "") {
   return String(value || "")
     .toLowerCase()
+    .replace(/\bzero\b/g, "0")
+    .replace(/\bone\b/g, "1")
+    .replace(/\btwo\b/g, "2")
+    .replace(/\bthree\b/g, "3")
+    .replace(/\bfour\b/g, "4")
+    .replace(/\bfive\b/g, "5")
+    .replace(/\bsix\b/g, "6")
+    .replace(/\bseven\b/g, "7")
+    .replace(/\beight\b/g, "8")
+    .replace(/\bnine\b/g, "9")
+    .replace(/\bten\b/g, "10")
     .replace(/[–—]/g, "-")
     .replace(/\bu\.s\.a?\.?/g, "us")
     .replace(/\bus\./g, "us")
@@ -2732,7 +2743,9 @@ function extractRequiredYears(job) {
     /\b(\d{1,2})\s*(?:-|to)\s*(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\b/g;
   const patterns = [
     /\b(\d{1,2})\s*(?:\+|plus)\s*(?:years|year|yrs|yr|yoe)\b/g,
-    /\b(?:minimum|min|at least|over|more than)\s+(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\b/g,
+    /\b(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\s*(?:\+|plus)/g,
+    /\b(\d{1,2})\s*(?:or more|and above|or above)\s*(?:years|year|yrs|yr|yoe)\b/g,
+    /\b(?:minimum|min|at least|over|more than)\s+(?:of\s+)?(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\b/g,
     /\b(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\s+(?:of\s+)?(?:experience|professional|relevant|hands-on|hands on|work experience)\b/g,
     /\b(\d{1,2})\s*(?:years|year|yrs|yr|yoe)\s+(?:building|developing|working|designing|shipping|with)\b/g,
     /\bexperience\s*(?:of|:)?\s*(\d{1,2})\s*(?:years|year|yrs|yr|yoe)?\b/g,
@@ -4381,7 +4394,7 @@ function getDecisionRoleMatch(job, user) {
 }
 
 function isStrictEarlyCareerSoftwareSearch(user = {}) {
-  return isEarlyCareerUser(user) && normalizeTerm(user.job_role || "") === "software engineer";
+  return isEarlyCareerUser(user) && hasEngineeringRoleAllowance(getAllowedRoleFamilies(user));
 }
 
 function isProfessionalOpenLevelStrongMatch(item = {}) {
@@ -4389,11 +4402,17 @@ function isProfessionalOpenLevelStrongMatch(item = {}) {
     item.directAts &&
     item.experienceFit?.status === "open_level" &&
     ["exact", "adjacent"].includes(item.roleMatch) &&
-    ["india_remote_verified", "india_verified", "global_india_eligible"].includes(
+    [
+      "india_remote_verified",
+      "india_verified",
+      "global_india_eligible",
+      "india_hybrid_verified",
+      "india_onsite_verified",
+    ].includes(
       item.locationFit?.status,
     ) &&
-    Number(item.score || 0) >= 90 &&
-    Number(item.applyWindow?.score || 0) >= 75
+    Number(item.score || 0) >= 80 &&
+    Number(item.applyWindow?.score || 0) >= 70
   );
 }
 
@@ -4677,7 +4696,7 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
       item.score >= 80 &&
       item.directAts &&
       item.roleMatch === "exact" &&
-      hasDecisionQueueEarlyCareerProof(item, user) &&
+      hasDecisionQueueEarlyCareerProof(item, user, { allowProfessionalOpenLevel: true }) &&
       APPLY_TODAY_LOCATION_STATUSES.has(item.locationFit.status) &&
       ["experience_verified", "open_level"].includes(item.experienceFit.status) &&
       isApplyTodayFreshnessEligible(item.job) &&
@@ -4713,7 +4732,9 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
           (item) =>
             item.directAts &&
             !primaryPreviewIds.has(item.job.id) &&
-            hasDecisionQueueEarlyCareerProof(item, user, { allowProfessionalOpenLevel: true }) &&
+            hasDecisionQueueEarlyCareerProof(item, user) &&
+            (!isStrictEarlyCareerSoftwareSearch(user) ||
+              item.experienceFit.status === "experience_verified") &&
             item.roleMatch !== "other" &&
             item.score >= CONFIG.MIN_SCORE &&
             item.applyWindow.score >= 55 &&

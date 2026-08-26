@@ -1,31 +1,39 @@
 {
-  "generatedAt": "2026-08-24T19:46:06.486Z",
+  "generatedAt": "2026-08-25T18:00:34.607Z",
   "strictScanTargets": [
-    "ats:lever:2645872088e1eed9",
-    "ats:ashby:3a960f24e52a35e7",
-    "ats:ashby:069d1999c80fc0b1",
-    "ats:lever:d5d661d4be180071",
-    "ats:kula:72bf8369c7600922",
+    "ats:workday:e2cfcf1c37a54934",
     "ats:oracle_cloud:e3831c22d8112e70",
-    "ats:ashby:11d88ca47e0455ef",
+    "ats:kula:72bf8369c7600922",
+    "ats:lever:2645872088e1eed9",
+    "ats:ashby:8e75171703bd48eb",
+    "ats:ashby:3a960f24e52a35e7",
+    "ats:ashby:74aee3bcb68593d4",
+    "ats:lever:f0c325d3c7d55363",
+    "ats:ashby:069d1999c80fc0b1",
     "ats:ashby:faa102fe1bb57209",
-    "ats:ashby:518b64259ee4939e",
-    "ats:official_jsonld:5db662691c6dea3d",
     "ats:rippling:27db82a8a98f5d3b",
+    "ats:official_jsonld:5db662691c6dea3d",
+    "ats:lever:d5d661d4be180071",
+    "ats:ashby:11d88ca47e0455ef",
+    "ats:ashby:518b64259ee4939e",
     "ats:greenhouse:14193fcb74304adb"
   ],
   "scanTargets": [
-    "ats:lever:2645872088e1eed9",
-    "ats:ashby:3a960f24e52a35e7",
-    "ats:ashby:069d1999c80fc0b1",
-    "ats:lever:d5d661d4be180071",
-    "ats:kula:72bf8369c7600922",
+    "ats:workday:e2cfcf1c37a54934",
     "ats:oracle_cloud:e3831c22d8112e70",
-    "ats:ashby:11d88ca47e0455ef",
+    "ats:kula:72bf8369c7600922",
+    "ats:lever:2645872088e1eed9",
+    "ats:ashby:8e75171703bd48eb",
+    "ats:ashby:3a960f24e52a35e7",
+    "ats:ashby:74aee3bcb68593d4",
+    "ats:lever:f0c325d3c7d55363",
+    "ats:ashby:069d1999c80fc0b1",
     "ats:ashby:faa102fe1bb57209",
-    "ats:ashby:518b64259ee4939e",
-    "ats:official_jsonld:5db662691c6dea3d",
     "ats:rippling:27db82a8a98f5d3b",
+    "ats:official_jsonld:5db662691c6dea3d",
+    "ats:lever:d5d661d4be180071",
+    "ats:ashby:11d88ca47e0455ef",
+    "ats:ashby:518b64259ee4939e",
     "ats:greenhouse:14193fcb74304adb",
     "ats:workday:5b925bfb2c57366a",
     "ats:oracle_cloud:7da99b4a5614edc3",
@@ -53,10 +61,17 @@
     "ats:workday:cc0e6350cce0b492",
     "ats:ashby:8a0934a870fbadc7",
     "ats:workday:bda0f6c4f9ce0414",
-    "ats:ashby:96589d02648969cc",
+    "ats:ashby:47e9ccaff9b604e9",
     "ats:ashby:2cd57b0feba71b9e",
+    "ats:ashby:96589d02648969cc",
     "ats:ashby:e42c21e065cd57c4",
+    "ats:greenhouse:68db4f8b76e3ae68",
     "ats:smartrecruiters:b0d6f85f49db7830",
+    "ats:ashby:d3300f2bb0ab7142",
+    "ats:ashby:2426673454f0dc17",
+    "ats:official_jsonld:de2391ddba0e6b72",
+    "ats:official_jsonld:5663de1422a3d565",
+    "ats:ashby:cb2cc95a9559ba0b",
     "ats:lever:560dde55299e228d",
     "ats:oracle_cloud:3c614c0fc140f174",
     "ats:oracle_cloud:a6501aed21d5b612",
@@ -66,12 +81,14 @@
     "ats:workday:c2a7384e3615cfd1",
     "ats:lever:a390790617a55150",
     "ats:greenhouse:696a659d972de3f1",
+    "ats:workday:de1a84e2f334df89",
     "ats:greenhouse:0a4af7bfcd85f53f",
     "ats:lever:d9529b412584d7b9",
     "ats:greenhouse:32bef20d40222ad6",
     "ats:lever:b670641124f6c2f8",
     "ats:ashby:e7d26ba7ffcc26c7",
     "ats:lever:4f75d3c914aa73ef",
+    "ats:greenhouse:a0dc011d7c0b1e7f",
     "ats:lever:dc55117fff13b649",
     "ats:ashby:480d126fb5f94201",
     "ats:workday:0868475a4fbb80f5",
@@ -81,105 +98,120 @@
     "ats:greenhouse:ca194a1a95c3385f",
     "ats:greenhouse:6151f7f69fabcbae",
     "ats:ashby:d2b7c88fb86eb5b2",
-    "ats:ashby:3edae0affcfb66ea",
-    "ats:lever:8d39f038ab0a9fe3",
-    "ats:greenhouse:d5d8c94e413345bf",
-    "ats:greenhouse:5bcdd1f96908eaea",
-    "ats:keka:88e330873e7d5576",
-    "ats:greenhouse:f5b1780fa56ea669",
-    "ats:workday:41fcdb33c9a6b88f",
-    "ats:lever:d89c1c84c3773b85",
-    "ats:ashby:a721a3c26e6bb6de",
-    "ats:smartrecruiters:a2e0560d6dbaeb38",
-    "ats:ashby:99f25eab81f0d711",
-    "ats:workday:e2cfcf1c37a54934",
-    "ats:ashby:e595f234b8a909fb",
-    "ats:ashby:74aee3bcb68593d4"
+    "ats:ashby:3edae0affcfb66ea"
   ],
   "strictRows": [
+    {
+      "company": "Altera",
+      "atsType": "workday",
+      "surfaceId": "ats:workday:e2cfcf1c37a54934",
+      "bucket": "mission_watch",
+      "missionProducerScore": 480
+    },
+    {
+      "company": "KLDiscovery",
+      "atsType": "oracle_cloud",
+      "surfaceId": "ats:oracle_cloud:e3831c22d8112e70",
+      "bucket": "mission_watch",
+      "missionProducerScore": 400
+    },
+    {
+      "company": "SaaS Labs",
+      "atsType": "kula",
+      "surfaceId": "ats:kula:72bf8369c7600922",
+      "bucket": "mission_watch",
+      "missionProducerScore": 302
+    },
     {
       "company": "H1",
       "atsType": "lever",
       "surfaceId": "ats:lever:2645872088e1eed9",
       "bucket": "mission_watch",
-      "missionProducerScore": 152
+      "missionProducerScore": 288
+    },
+    {
+      "company": "Tempo",
+      "atsType": "ashby",
+      "surfaceId": "ats:ashby:8e75171703bd48eb",
+      "bucket": "mission_watch",
+      "missionProducerScore": 228
     },
     {
       "company": "Reacher",
       "atsType": "ashby",
       "surfaceId": "ats:ashby:3a960f24e52a35e7",
       "bucket": "mission_watch",
-      "missionProducerScore": 136
+      "missionProducerScore": 224
+    },
+    {
+      "company": "Imagineart",
+      "atsType": "ashby",
+      "surfaceId": "ats:ashby:74aee3bcb68593d4",
+      "bucket": "mission_watch",
+      "missionProducerScore": 162
+    },
+    {
+      "company": "Termgrid Inc.",
+      "atsType": "lever",
+      "surfaceId": "ats:lever:f0c325d3c7d55363",
+      "bucket": "mission_watch",
+      "missionProducerScore": 152
     },
     {
       "company": "RevenueBase",
       "atsType": "ashby",
       "surfaceId": "ats:ashby:069d1999c80fc0b1",
       "bucket": "mission_watch",
-      "missionProducerScore": 76
+      "missionProducerScore": 132
+    },
+    {
+      "company": "Everis",
+      "atsType": "ashby",
+      "surfaceId": "ats:ashby:faa102fe1bb57209",
+      "bucket": "mission_watch",
+      "missionProducerScore": 130
+    },
+    {
+      "company": "Benchmark Construction Technology",
+      "atsType": "rippling",
+      "surfaceId": "ats:rippling:27db82a8a98f5d3b",
+      "bucket": "mission_watch",
+      "missionProducerScore": 113
+    },
+    {
+      "company": "Crop.photo",
+      "atsType": "official_jsonld",
+      "surfaceId": "ats:official_jsonld:5db662691c6dea3d",
+      "bucket": "mission_watch",
+      "missionProducerScore": 88
     },
     {
       "company": "JumpCloud",
       "atsType": "lever",
       "surfaceId": "ats:lever:d5d661d4be180071",
       "bucket": "remote_strong",
-      "missionProducerScore": 384
-    },
-    {
-      "company": "SaaS Labs",
-      "atsType": "kula",
-      "surfaceId": "ats:kula:72bf8369c7600922",
-      "bucket": "remote_strong",
-      "missionProducerScore": 42
-    },
-    {
-      "company": "KLDiscovery",
-      "atsType": "oracle_cloud",
-      "surfaceId": "ats:oracle_cloud:e3831c22d8112e70",
-      "bucket": "remote_strong",
-      "missionProducerScore": 42
+      "missionProducerScore": 744
     },
     {
       "company": "Supabase",
       "atsType": "ashby",
       "surfaceId": "ats:ashby:11d88ca47e0455ef",
       "bucket": "remote_strong",
-      "missionProducerScore": 35
-    },
-    {
-      "company": "Everis",
-      "atsType": "ashby",
-      "surfaceId": "ats:ashby:faa102fe1bb57209",
-      "bucket": "remote_strong",
-      "missionProducerScore": 32
+      "missionProducerScore": 82
     },
     {
       "company": "Mem0",
       "atsType": "ashby",
       "surfaceId": "ats:ashby:518b64259ee4939e",
       "bucket": "remote_strong",
-      "missionProducerScore": 31
-    },
-    {
-      "company": "Crop.photo",
-      "atsType": "official_jsonld",
-      "surfaceId": "ats:official_jsonld:5db662691c6dea3d",
-      "bucket": "remote_strong",
-      "missionProducerScore": 30
-    },
-    {
-      "company": "Benchmark Construction Technology",
-      "atsType": "rippling",
-      "surfaceId": "ats:rippling:27db82a8a98f5d3b",
-      "bucket": "remote_strong",
-      "missionProducerScore": 29
+      "missionProducerScore": 74
     },
     {
       "company": "GoGuardian",
       "atsType": "greenhouse",
       "surfaceId": "ats:greenhouse:14193fcb74304adb",
       "bucket": "remote_strong",
-      "missionProducerScore": 29
+      "missionProducerScore": 67
     }
   ]
 }

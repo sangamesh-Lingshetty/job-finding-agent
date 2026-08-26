@@ -29,7 +29,7 @@ const DAILY_REMOTE_TARGET = numberEnv("MISSION_PROOF_DAILY_REMOTE_TARGET", 5);
 const REQUIRED_STREAK_DAYS = numberEnv("MISSION_PROOF_STREAK_DAYS", 7);
 const NEW_ARRIVAL_WINDOW_HOURS = numberEnv("MISSION_PROOF_NEW_ARRIVAL_WINDOW_HOURS", 24);
 const SOURCE_POSTED_WINDOW_HOURS = numberEnv("MISSION_PROOF_SOURCE_POSTED_WINDOW_HOURS", 48);
-const SURFACE_CHECK_TARGET = numberEnv("MISSION_PROOF_SURFACE_CHECK_TARGET", 120);
+const SURFACE_CHECK_TARGET = numberEnv("MISSION_PROOF_SURFACE_CHECK_TARGET", 180);
 const SOURCE_MAX_AGE_HOURS = numberEnv("MISSION_PROOF_SOURCE_MAX_AGE_HOURS", 24);
 const MIN_MISSION_SCORE = numberEnv("MISSION_PROOF_MIN_SCORE", 80);
 
@@ -362,7 +362,7 @@ function buildNextMove(report = {}) {
     return "Run the official diff loop now; do not judge today's product health from a stale source run.";
   }
   if (bottlenecks.has("crawl_throughput")) {
-    return "Increase official diff crawl coverage first: run 120+ due verified surfaces before spending API credits.";
+    return "Increase official diff crawl coverage first: run 180+ due verified surfaces before spending API credits.";
   }
   if (bottlenecks.has("new_remote_mission_supply")) {
     return "Prioritize producer expansion toward Remote India Ashby/Lever/Greenhouse/Keka/Freshteam sources with explicit 0-4/2-4 proof.";
@@ -414,7 +414,7 @@ function buildMarkdown(report = {}) {
     `- Stale source-posted mission rejects: ${s.stalePostedMissionRejects || 0}`,
     `- Low-score mission rejects: ${s.lowScoreMissionRejects || 0}`,
     `- All strong matches: ${s.allStrongMatches || 0}`,
-    `- Surfaces checked: ${s.surfacesChecked || 0}/${t.surfaceCheckTarget || 120}`,
+    `- Surfaces checked: ${s.surfacesChecked || 0}/${t.surfaceCheckTarget || 180}`,
     `- Jobs fetched/new fingerprints/cache saved: ${s.jobsFetched || 0}/${s.newFingerprints || 0}/${s.cacheSavedJobs || 0}`,
     `- Delivery users sendable: ${s.deliveryUsersWithSendableNow || 0}/${s.deliveryIndiaTelegramUsers || 0}`,
     `- Delivery sendable/already-sent rejects: ${s.deliveryTotalSendableNow || 0}/${s.deliveryAlreadySentRejected || 0}`,

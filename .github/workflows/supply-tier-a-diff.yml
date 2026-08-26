@@ -59,7 +59,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           SUPPLY_DIFF_WRITE_CACHE: "1"
-          SUPPLY_DIFF_SURFACE_LIMIT: "120"
+          SUPPLY_DIFF_SURFACE_LIMIT: "180"
           SUPPLY_DIFF_CONCURRENCY: "4"
           SUPPLY_DIFF_TIERED: "1"
           SUPPLY_DIFF_TIER_A_INTERVAL_HOURS: "3"

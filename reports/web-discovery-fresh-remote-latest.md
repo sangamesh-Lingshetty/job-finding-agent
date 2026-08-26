@@ -1,39 +1,37 @@
 # Open Web Radar Fresh Remote
-Generated: 2026-08-23T10:23:38.411Z
+Generated: 2026-08-25T18:00:09.516Z
 Provider: tavily
 ## Rule
 Report-only. Open-web search results are raw discovery leads only. They are not shown to users, not sent to Telegram, and not auto-promoted.
 ## Summary
-- Skipped: no
+- Skipped: yes
+- Reason: daily_query_limit_would_be_exceeded: requested=12, remaining=0, used_today=12
 - Queries run: 12
-- Raw results: 60
-- Unique URLs: 38
-- Official ATS leads: 12
+- Raw results: 0
+- Unique URLs: 0
+- Official ATS leads: 0
 - Company career leads: 0
 - Verified platform leads: 0
-- Rejected leads: 26
-- Promote candidates: 4
+- Rejected leads: 0
+- Promote candidates: 0
 - Errors: 0
 ## Queries
-- site:boards.greenhouse.io "India" "Remote" "Associate Software Engineer"
-- site:boards.greenhouse.io "Remote India" "Software Engineer"
-- site:boards.greenhouse.io "Remote India" "Backend Engineer"
-- site:boards.greenhouse.io "Remote India" "Frontend Engineer"
-- site:boards.greenhouse.io "Remote India" "Full Stack Engineer"
-- site:boards.greenhouse.io "Remote India" "Associate Software Engineer"
-- site:boards.greenhouse.io "India - Remote" "Software Engineer"
-- site:boards.greenhouse.io "India - Remote" "Backend Engineer"
-- site:boards.greenhouse.io "India - Remote" "Frontend Engineer"
-- site:boards.greenhouse.io "India - Remote" "Full Stack Engineer"
-- site:boards.greenhouse.io "India - Remote" "Associate Software Engineer"
-- site:jobs.workable.com/view "Remote India" "Software Engineer"
+- site:jobs.workable.com/view "India" "Remote" "Graduate Software Engineer"
+- site:jobs.pyjamahr.com "Remote India" "Backend Engineer"
+- site:jobs.smartrecruiters.com "Bangalore" "Remote" "Full Stack Engineer"
+- site:myworkdayjobs.com "Hyderabad" "Remote" "Junior Software Engineer"
+- site:oraclecloud.com "Hyderabad" "Remote" "Junior Software Engineer"
+- site:jobs.ashbyhq.com "India (Remote)" "AI Engineer"
+- site:jobs.lever.co "Remote India" "SDE I"
+- site:job-boards.greenhouse.io "Remote India" "Software Engineer Intern"
+- site:jobs.workable.com/view "India" "Remote" "1-3 years"
+- site:jobs.pyjamahr.com "Remote India" "Frontend Engineer"
+- site:myworkdayjobs.com "Hyderabad" "Remote" "Graduate Software Engineer"
+- site:oraclecloud.com "Hyderabad" "Remote" "Graduate Software Engineer"
 
 ## Promote Candidates
 
-- Careers - boards.greenhouse.io - official_ats - https://boards.greenhouse.io/monks/jobs/6128673004
-- Software Engineer II in Pune, India at Kaseya - (Job ID #6146543004) - boards.greenhouse.io - official_ats - https://boards.greenhouse.io/kaseya/jobs/6146543004
-- Software Engineer | Writesonic | Jobs By Workable - jobs.workable.com - official_ats - https://jobs.workable.com/view/2ZMu5YXCgpXP1u1z6hV4Ed/remote-software-engineer-in-india-at-writesonic
-- Java Backend Developer - Remote Work | Two95 International Inc. | Jobs By Workable - jobs.workable.com - official_ats - https://jobs.workable.com/view/7EmgphqjHcUkYiCHpzCabS/java-backend-developer---remote-work-in-ottawa-at-two95-international-inc.
+- None yet.
 
 ## Verified Platform Leads
 
@@ -41,8 +39,6 @@ Report-only. Open-web search results are raw discovery leads only. They are not 
 
 ## Reject Reasons
 
-- senior_or_noisy_role: 23
-- remote_excludes_india: 3
 
 ## Next Move
 

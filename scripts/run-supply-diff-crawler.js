@@ -36,6 +36,9 @@ const {
   buildEmptyCacheWriteReport,
   saveJobsToCache,
 } = require("./lib/jobCacheWriter");
+const {
+  buildDecisionShadowReport,
+} = require("./build-strong-match-score-audit");
 
 const REPORTS_DIR = path.join(process.cwd(), "reports");
 const OUTPUT_JSON =
@@ -160,9 +163,59 @@ function hasMissionFreshness(verdict = {}, generatedAt = new Date().toISOString(
   return Boolean(verdict.firstSeenFresh);
 }
 
+function hasFreshnessWithinHours(verdict = {}, generatedAt = new Date().toISOString(), hours = 48) {
+  if (verdict.sourcePostedAt) {
+    return hoursBetween(verdict.sourcePostedAt, generatedAt) <= hours;
+  }
+  return Boolean(verdict.firstSeenFresh);
+}
+
+function jobText(row = {}) {
+  const job = row.rawJob || row.job || {};
+  return safeText([job.title, job.company, job.location, job.description, job.summary].filter(Boolean).join(" "), 4000);
+}
+
+function isInternshipRow(row = {}) {
+  return /\bintern(ship)?\b/i.test(jobText(row));
+}
+
+function isSeniorRejectedRow(row = {}) {
+  const verdict = row.verdict || {};
+  return (
+    verdict.rejectionReason === "level" &&
+    /\b(senior|sr\.?|staff|lead|principal|manager)\b/i.test(
+      `${jobText(row)} ${verdict.experience || ""} ${verdict.experienceFitLabel || ""} ${verdict.experienceFitReason || ""}`,
+    )
+  );
+}
+
+function isFourPlusRejectedRow(row = {}) {
+  const verdict = row.verdict || {};
+  return (
+    verdict.rejectionReason === "level" &&
+    /\b(?:4\+|4\s*\+\s*years|minimum\s+4|5\+|6\+|7\+|8\+|five\s+years|six\s+years)\b/i.test(
+      `${jobText(row)} ${verdict.experienceFitLabel || ""} ${verdict.experienceFitReason || ""}`,
+    )
+  );
+}
+
 function isRemoteEarlyCareerRow(row = {}) {
   const verdict = row.verdict || {};
-  return Boolean(verdict.strongMatch && isRemoteFirstStatus(verdict.locationStatus) && isMissionExperience(verdict));
+  return Boolean(
+    verdict.strongMatch &&
+      isRemoteFirstStatus(verdict.locationStatus) &&
+      isMissionExperience(verdict) &&
+      !isInternshipRow(row),
+  );
+}
+
+function isOpenLevelBackupRow(row = {}) {
+  const verdict = row.verdict || {};
+  return Boolean(
+    verdict.strongMatch &&
+      isRemoteFirstStatus(verdict.locationStatus) &&
+      String(verdict.experienceFitStatus || "").toLowerCase() === "open_level",
+  );
 }
 
 function isMissionStrongRow(row = {}, generatedAt = new Date().toISOString()) {
@@ -171,9 +224,16 @@ function isMissionStrongRow(row = {}, generatedAt = new Date().toISOString()) {
     verdict.strongMatch &&
       isMissionRemoteStatus(verdict.locationStatus) &&
       isMissionExperience(verdict) &&
+      !isInternshipRow(row) &&
       hasMissionFreshness(verdict, generatedAt) &&
       Number(verdict.score || 0) >= 80,
   );
+}
+
+function yieldPer100(count, surfacesChecked) {
+  const denominator = Number(surfacesChecked || 0);
+  if (!denominator) return 0;
+  return Number(((Number(count || 0) / denominator) * 100).toFixed(2));
 }
 
 function isInvalidZeroJobSnapshot({ surfaces = [], surfaceResults = [], allRows = [] } = {}) {
@@ -226,6 +286,7 @@ function evaluateJob(job, { wasNew }) {
     experience: classifyExperienceLevel(job),
     experienceFitStatus: experienceFit.status,
     experienceFitLabel: experienceFit.label,
+    experienceFitReason: experienceFit.reason || "",
     rejectionReason:
       !radarCandidate
         ? "not_engineering_radar_candidate"
@@ -258,7 +319,8 @@ function summarizeJob(job, verdict, fingerprintRow) {
     experience: verdict.experience,
     experienceFitStatus: verdict.experienceFitStatus || "",
     experienceFitLabel: verdict.experienceFitLabel || "",
-    missionStrong: isMissionStrongRow({ verdict }, fingerprintRow?.lastSeenAt || new Date().toISOString()),
+    experienceFitReason: verdict.experienceFitReason || "",
+    missionStrong: isMissionStrongRow({ verdict, rawJob: job }, fingerprintRow?.lastSeenAt || new Date().toISOString()),
     url: job.url,
   };
 }
@@ -398,6 +460,7 @@ async function crawlSurface(memory, surface, runId, now) {
       missionRemoteIndiaJobs: missionRemoteIndiaRows.length,
       explicitExperienceFitJobs: explicitExperienceFitRows.length,
       fresh48hMissionJobs: fresh48hMissionRows.length,
+      missionFreshWindowHours: MISSION_SOURCE_POSTED_WINDOW_HOURS,
       missionStrongMatches: missionStrongRows.length,
       cacheWriteEligibleJobs: cacheEligibleRows.length,
       rows,
@@ -492,12 +555,18 @@ async function buildReport({ memoryPath = MEMORY_PATH } = {}) {
   const profileRows = allRows.filter((row) => row.verdict.profileFit);
   const indiaRows = allRows.filter((row) => row.verdict.indiaValid);
   const postedFreshRows = allRows.filter((row) => row.verdict.postedFresh);
+  const fresh48hRows = allRows.filter((row) => hasFreshnessWithinHours(row.verdict, finishedAt, 48));
   const firstSeenFreshRows = allRows.filter((row) => row.verdict.firstSeenFresh);
   const cacheCandidateRows = allRows.filter(isCacheDeliveryCandidate);
   const remoteStrongRows = strongRows.filter((row) =>
     isRemoteFirstStatus(row.verdict.locationStatus),
   );
+  const softwareFamilyRows = allRows.filter((row) => row.verdict.radarCandidate);
   const remoteEarlyCareerRows = allRows.filter(isRemoteEarlyCareerRow);
+  const openLevelBackupRows = allRows.filter(isOpenLevelBackupRow);
+  const internshipRejectedRows = allRows.filter(isInternshipRow);
+  const seniorRejectedRows = allRows.filter(isSeniorRejectedRow);
+  const fourPlusRejectedRows = allRows.filter(isFourPlusRejectedRow);
   const missionRemoteIndiaRows = allRows.filter((row) => isMissionRemoteStatus(row.verdict.locationStatus));
   const explicitExperienceFitRows = allRows.filter((row) => isMissionExperience(row.verdict));
   const fresh48hMissionRows = allRows.filter((row) => isMissionStrongRow(row, finishedAt));
@@ -537,6 +606,11 @@ async function buildReport({ memoryPath = MEMORY_PATH } = {}) {
         skipped: true,
         skippedReason: "SUPPLY_DIFF_WRITE_CACHE is not enabled",
       });
+  const decisionShadow = buildDecisionShadowReport({
+    rows: allRows,
+    user: TARGET_USER,
+    generatedAt: finishedAt,
+  });
 
   return {
     generatedAt: finishedAt,
@@ -569,20 +643,38 @@ async function buildReport({ memoryPath = MEMORY_PATH } = {}) {
       surfacesChecked: surfaceResults.length,
       surfacesOk: surfaceResults.filter((result) => result.status === "ok").length,
       surfacesFailed: surfaceResults.filter((result) => result.status !== "ok").length,
+      surfacesTimedOut: surfaceResults.filter((result) => result.status === "timeout").length,
       jobsFetched: allRows.length,
       newFingerprints: newRows.length,
+      freshSevenDayJobs: postedFreshRows.length,
+      fresh48hJobs: fresh48hRows.length,
       indiaValidJobs: indiaRows.length,
       postedFreshJobs: postedFreshRows.length,
       firstSeenFreshJobs: firstSeenFreshRows.length,
+      softwareFamilyJobs: softwareFamilyRows.length,
       profileFitJobs: profileRows.length,
       strongMatches: strongRows.length,
       remoteStrongMatches: remoteStrongRows.length,
       remoteEarlyCareerJobs: remoteEarlyCareerRows.length,
+      verifiedEarlyCareerJobs: remoteEarlyCareerRows.length,
+      openLevelBackupJobs: openLevelBackupRows.length,
+      internshipRejectedJobs: internshipRejectedRows.length,
+      seniorRejectedJobs: seniorRejectedRows.length,
+      fourPlusRejectedJobs: fourPlusRejectedRows.length,
       missionRemoteIndiaJobs: missionRemoteIndiaRows.length,
       explicitExperienceFitJobs: explicitExperienceFitRows.length,
       fresh48hMissionJobs: fresh48hMissionRows.length,
+      missionStrongMatches: fresh48hMissionRows.length,
+      missionYieldPer100Surfaces: yieldPer100(fresh48hMissionRows.length, surfaceResults.length),
+      remoteYieldPer100Surfaces: yieldPer100(missionRemoteIndiaRows.length, surfaceResults.length),
+      earlyCareerYieldPer100Surfaces: yieldPer100(remoteEarlyCareerRows.length, surfaceResults.length),
       cacheWriteEligibleJobs: cacheCandidateRows.length,
       cacheSavedJobs: cacheWrite.savedJobs || 0,
+      decisionApplyToday: decisionShadow.summary.applyToday,
+      decisionGoodBackup: decisionShadow.summary.goodBackup,
+      decisionWatch: decisionShadow.summary.watch,
+      decisionSkip: decisionShadow.summary.skip,
+      decisionOverall80ProfileWeak: decisionShadow.summary.overall80ProfileWeak,
       byAtsType: countBy(surfaceResults, (row) => row.atsType),
       bySelectedTier: countBy(surfaces, (surface) => surface.tier),
       selectedNeverChecked: surfaces.filter((surface) => !surface.lastCheckedAt).length,
@@ -602,6 +694,7 @@ async function buildReport({ memoryPath = MEMORY_PATH } = {}) {
       .slice(0, 50)
       .map((row) => row.job),
     newJobs: newRows.slice(0, 80).map((row) => row.job),
+    decisionShadow,
     cacheWrite,
     surfaceResults: surfaceResults.map((result) => ({
       surfaceId: result.surfaceId,
@@ -651,21 +744,34 @@ function buildMarkdown(report = {}) {
     `- Selected never checked: ${s.selectedNeverChecked || 0}`,
     `- Selected known producers: ${s.selectedKnownProducers || 0}`,
     `- Selected mission producers: ${s.selectedMissionProducers || 0}`,
-    `- Surfaces ok/failed: ${s.surfacesOk || 0}/${s.surfacesFailed || 0}`,
+    `- Surfaces ok/failed/timed out: ${s.surfacesOk || 0}/${s.surfacesFailed || 0}/${s.surfacesTimedOut || 0}`,
     `- Jobs fetched: ${s.jobsFetched || 0}`,
     `- New fingerprints: ${s.newFingerprints || 0}`,
+    `- Fresh <=7d jobs: ${s.freshSevenDayJobs || s.postedFreshJobs || 0}`,
+    `- Fresh <=48h jobs: ${s.fresh48hJobs || 0}`,
     `- India-valid jobs: ${s.indiaValidJobs || 0}`,
-    `- Posted-fresh jobs: ${s.postedFreshJobs || 0}`,
     `- First-seen fresh jobs: ${s.firstSeenFreshJobs || 0}`,
+    `- Software-family jobs: ${s.softwareFamilyJobs || 0}`,
     `- 0-4 profile-fit jobs: ${s.profileFitJobs || 0}`,
     `- Strong matches: ${s.strongMatches || 0}`,
     `- Remote strong matches: ${s.remoteStrongMatches || 0}`,
-    `- Remote early-career jobs: ${s.remoteEarlyCareerJobs || 0}`,
     `- Mission Remote India/global India jobs: ${s.missionRemoteIndiaJobs || 0}`,
-    `- Explicit experience-fit jobs: ${s.explicitExperienceFitJobs || 0}`,
-    `- Fresh <=48h mission jobs: ${s.fresh48hMissionJobs || 0}`,
+    `- Verified early-career jobs: ${s.verifiedEarlyCareerJobs || s.remoteEarlyCareerJobs || 0}`,
+    `- Open-level backup jobs: ${s.openLevelBackupJobs || 0}`,
+    `- 4+ rejected jobs: ${s.fourPlusRejectedJobs || 0}`,
+    `- Senior rejected jobs: ${s.seniorRejectedJobs || 0}`,
+    `- Internship rejected jobs: ${s.internshipRejectedJobs || 0}`,
+    `- Strict mission jobs <=${s.missionFreshWindowHours || report.config?.missionSourcePostedWindowHours || 48}h: ${s.fresh48hMissionJobs || 0}`,
+    `- Mission yield per 100 surfaces: ${s.missionYieldPer100Surfaces || 0}`,
+    `- Remote yield per 100 surfaces: ${s.remoteYieldPer100Surfaces || 0}`,
+    `- Early-career yield per 100 surfaces: ${s.earlyCareerYieldPer100Surfaces || 0}`,
     `- Cache-write eligible jobs: ${s.cacheWriteEligibleJobs || 0}`,
     `- Cache jobs saved: ${s.cacheSavedJobs || 0}`,
+    `- Shadow APPLY_TODAY: ${s.decisionApplyToday || 0}`,
+    `- Shadow GOOD_BACKUP: ${s.decisionGoodBackup || 0}`,
+    `- Shadow WATCH: ${s.decisionWatch || 0}`,
+    `- Shadow SKIP: ${s.decisionSkip || 0}`,
+    `- Shadow >=80 but weak profile: ${s.decisionOverall80ProfileWeak || 0}`,
     "",
     "## Mission Strong Matches",
     "",
@@ -693,6 +799,36 @@ function buildMarkdown(report = {}) {
     for (const job of report.strongMatches.slice(0, 25)) {
       lines.push(
         `- ${job.company} - ${job.title} - ${job.location} - score=${job.score} - ${job.freshnessProof} - ${job.url}`,
+      );
+    }
+  }
+
+  const decisionShadow = report.decisionShadow || {};
+  const decisionSummary = decisionShadow.summary || {};
+  lines.push(
+    "",
+    "## Decision Engine Shadow",
+    "",
+    decisionShadow.rule || "Report-only Decision Engine shadow.",
+    "",
+    `- Audited jobs: ${decisionSummary.auditedJobs || 0}`,
+    `- APPLY_TODAY: ${decisionSummary.applyToday || 0}`,
+    `- GOOD_BACKUP: ${decisionSummary.goodBackup || 0}`,
+    `- WATCH: ${decisionSummary.watch || 0}`,
+    `- SKIP: ${decisionSummary.skip || 0}`,
+    `- Overall >=80 but weak profile: ${decisionSummary.overall80ProfileWeak || 0}`,
+    "",
+    "| Decision | Company | Title | Reported | Opportunity | Profile | Reason |",
+    "| --- | --- | --- | ---: | ---: | ---: | --- |",
+  );
+
+  const decisionRows = decisionShadow.rows || [];
+  if (!decisionRows.length) {
+    lines.push("| - | - | - | - | - | - | No non-skip candidates in this run. |");
+  } else {
+    for (const row of decisionRows.slice(0, 25)) {
+      lines.push(
+        `| ${row.decision} | ${row.company} | ${row.title} | ${row.reportedScore} | ${row.opportunityQualityScore} | ${row.profileFitScore} | ${row.decisionReason} |`,
       );
     }
   }
@@ -733,7 +869,7 @@ function buildMarkdown(report = {}) {
       })
       .slice(0, 25)) {
       lines.push(
-        `- ${item.company} (${item.atsType}, tier ${item.tier || "C"}/${item.missionTier || "C"}, score ${item.producerScore || 0}/${item.missionProducerScore || 0}): jobs=${item.jobsFetched || 0}, new=${item.newJobs || 0}, strong=${item.strongMatches || 0}, mission=${item.missionStrongMatches || 0}, fresh48h=${item.fresh48hMissionJobs || 0}, cache=${item.cacheWriteEligibleJobs || 0}, ${item.status}${item.error ? `, ${item.error}` : ""}`,
+        `- ${item.company} (${item.atsType}, tier ${item.tier || "C"}/${item.missionTier || "C"}, score ${item.producerScore || 0}/${item.missionProducerScore || 0}): jobs=${item.jobsFetched || 0}, new=${item.newJobs || 0}, strong=${item.strongMatches || 0}, mission=${item.missionStrongMatches || 0}, freshWindow=${item.fresh48hMissionJobs || 0}, cache=${item.cacheWriteEligibleJobs || 0}, ${item.status}${item.error ? `, ${item.error}` : ""}`,
       );
     }
   }
@@ -759,7 +895,7 @@ function buildMarkdown(report = {}) {
     "## Next Move",
     "",
     "- Strong matches here are official-source candidates proven by current gates plus posted-date freshness, or first-seen freshness only when the source has no explicit posted date.",
-    "- Mission strong matches are stricter: explicit Remote India/global-India, explicit 0-4/2-4 fit, score >= 80, and source posted <=48h or first-seen freshness only when no source date exists.",
+    `- Mission strong matches are stricter: explicit Remote India/global-India, verified early-career/0-4 proof, no internship, score >= 80, and source posted <=${report.config?.missionSourcePostedWindowHours || 48}h or first-seen freshness only when no source date exists.`,
     "- Cache writes contain only strong profile-fit official-source matches for the configured target lane. Raw discovery leads still never bypass the gates.",
     "- Promote surfaces that repeatedly produce strong matches into the permanent ProductCompanyRadar watchlist.",
     "- Keep failed surfaces in memory with cooldown instead of rediscovering them from scratch.",

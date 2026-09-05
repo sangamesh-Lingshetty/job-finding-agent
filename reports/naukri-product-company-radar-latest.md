@@ -1,6 +1,6 @@
 # Naukri Product Company Radar
 
-Generated: 2026-08-14T20:17:11.421Z
+Generated: 2026-09-01T17:37:42.442Z
 
 Report-only. This does not change preview, Telegram, cache, or ProductCompanyRadar.
 

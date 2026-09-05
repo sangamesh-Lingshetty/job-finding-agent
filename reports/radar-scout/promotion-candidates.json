@@ -1,1 +1,73 @@
-[]
+[
+  {
+    "company": "Soulside AI",
+    "scoutSource": "manual-remote-source-leads.json",
+    "registryStatus": "candidate",
+    "atsType": "ashby",
+    "atsSlug": "Soulside AI",
+    "careersUrl": "https://jobs.ashbyhq.com/Soulside%20AI/7cdf48ca-e4f7-40f2-9521-0368cf9d0cba",
+    "indiaHiring": "verified",
+    "remotePolicy": "remote_india_verified",
+    "discoveryEvidence": "Frontend Engineer (India/Remote) @ Soulside AI | Remote India | explicit_remote_india | Manual/API discovery lead. Scout-only until official fetch plus gates pass.",
+    "stats": {
+      "directJobs": 8,
+      "radarJobs": 6,
+      "strictIndia": 1,
+      "previewActiveStrictIndia": 1,
+      "previewQualified": 1,
+      "previewVisible": 1
+    },
+    "decision": "pass_promotion_candidate_0_4",
+    "queue": {
+      "totalQualified": 1,
+      "visibleQualified": 1,
+      "applyToday": [],
+      "goodBackup": [
+        {
+          "title": "Frontend Engineer (India/Remote)",
+          "company": "Soulside AI",
+          "location": "India, Remote",
+          "posted": "2026-08-27",
+          "score": 92,
+          "roleMatch": "adjacent",
+          "url": "https://jobs.ashbyhq.com/Soulside%20AI/7cdf48ca-e4f7-40f2-9521-0368cf9d0cba"
+        }
+      ],
+      "exploreOlder": [],
+      "verifiedWeb": [],
+      "rejects": {}
+    },
+    "sampleQualifiedJobs": [
+      {
+        "title": "Frontend Engineer (India/Remote)",
+        "company": "Soulside AI",
+        "location": "India, Remote",
+        "posted": "2026-08-27",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 5d ago",
+        "locationStatus": "india_remote_verified",
+        "experience": "unknown",
+        "previewScore": 92,
+        "previewTier": "Strong",
+        "rejectionReason": "",
+        "url": "https://jobs.ashbyhq.com/Soulside%20AI/7cdf48ca-e4f7-40f2-9521-0368cf9d0cba"
+      }
+    ],
+    "samplePreviewActiveStrictIndiaJobs": [
+      {
+        "title": "Frontend Engineer (India/Remote)",
+        "company": "Soulside AI",
+        "location": "India, Remote",
+        "posted": "2026-08-27",
+        "freshness": "recent",
+        "freshnessLabel": "Posted 5d ago",
+        "locationStatus": "india_remote_verified",
+        "experience": "unknown",
+        "previewScore": 92,
+        "previewTier": "Strong",
+        "rejectionReason": "",
+        "url": "https://jobs.ashbyhq.com/Soulside%20AI/7cdf48ca-e4f7-40f2-9521-0368cf9d0cba"
+      }
+    ]
+  }
+]

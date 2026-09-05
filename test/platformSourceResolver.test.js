@@ -4,6 +4,7 @@ const test = require("node:test");
 const {
   buildCompanyQuery,
   classifyResolvedResult,
+  loadPlatformLeads,
   resolvePlatformSources,
 } = require("../scripts/resolve-platform-company-sources");
 
@@ -64,6 +65,20 @@ test("platform source resolver rejects official ATS results for a different comp
   assert.equal(row.rejectReason, "company_name_not_evident");
 });
 
+test("platform source resolver rejects loose token matches when lead domain is known", () => {
+  const row = classifyResolvedResult(
+    {
+      title: "Jobs at Remote",
+      url: "https://job-boards.greenhouse.io/remotecom",
+      content: "Remote.com is hiring team leads and engineers worldwide.",
+    },
+    { company: "Lead School", domain: "leadschool.in" },
+  );
+
+  assert.equal(row.accept, false);
+  assert.equal(row.rejectReason, "company_name_not_evident");
+});
+
 test("platform source resolver converts only official results into seeds", async () => {
   const report = await resolvePlatformSources({
     leads: [
@@ -97,4 +112,17 @@ test("platform source resolver converts only official results into seeds", async
   assert.equal(report.summary.officialResolvedRows, 1);
   assert.equal(report.summary.uniqueSeedCandidates, 1);
   assert.deepEqual(report.seedCandidates.map((seed) => seed.atsType), ["ashby"]);
+});
+
+test("platform source resolver can load the mission role-first queue shape", () => {
+  const leads = loadPlatformLeads([
+    "reports/mission-role-first-official-backtrace-queue-latest.json",
+  ]);
+
+  assert.equal(Array.isArray(leads), true);
+  for (const lead of leads) {
+    assert.ok(lead.company);
+    assert.ok(lead.title);
+    assert.ok(lead.url);
+  }
 });

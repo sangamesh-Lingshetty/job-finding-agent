@@ -23,6 +23,7 @@ const DEFAULT_INPUTS = [
   path.join(DATA_DIR, "wellfound-startup-source-leads.json"),
   path.join(REPORTS_DIR, "wellfound-startup-source-discovery-latest.json"),
   path.join(REPORTS_DIR, "role-first-official-backtrace-queue-latest.json"),
+  path.join(REPORTS_DIR, "mission-role-first-official-backtrace-queue-latest.json"),
   path.join(REPORTS_DIR, "cutshort-role-first-official-backtrace-queue-latest.json"),
 ];
 
@@ -42,6 +43,16 @@ const MAX_RESULTS = Math.max(1, Number(process.env.PLATFORM_SOURCE_RESOLVE_MAX_R
 const WRITE_SEEDS = !["0", "false", "no", "off"].includes(
   String(process.env.PLATFORM_SOURCE_RESOLVE_WRITE_SEEDS || "1").trim().toLowerCase(),
 );
+
+function inputPathsFromEnv() {
+  const raw = safeText(process.env.PLATFORM_SOURCE_RESOLVE_INPUTS || "", 4000);
+  if (!raw) return DEFAULT_INPUTS;
+  return raw
+    .split(/;;|\r?\n/)
+    .map((value) => safeText(value, 1000))
+    .filter(Boolean)
+    .map((value) => path.resolve(process.cwd(), value));
+}
 
 const SUPPORTED_DIRECT_TYPES = new Set([
   "ashby",
@@ -91,7 +102,7 @@ function extractRows(data) {
   ];
 }
 
-function loadPlatformLeads(inputPaths = DEFAULT_INPUTS) {
+function loadPlatformLeads(inputPaths = inputPathsFromEnv()) {
   const leads = [];
   const seen = new Set();
 
@@ -120,8 +131,18 @@ function quoted(value = "") {
   return `"${String(value || "").replace(/"/g, "").trim()}"`;
 }
 
+function domainFromLead(lead = {}) {
+  if (lead.domain) return safeText(lead.domain, 220).toLowerCase();
+  try {
+    return new URL(lead.url || "").hostname.replace(/^www\./i, "").toLowerCase();
+  } catch (_error) {
+    return "";
+  }
+}
+
 function buildCompanyQuery(lead = {}) {
   const company = quoted(lead.company);
+  const domain = domainFromLead(lead);
   const roleHint = /\b(intern|associate|junior|software|backend|frontend|full stack|developer|sde|engineer)\b/i.test(
     lead.title || "",
   )
@@ -130,19 +151,28 @@ function buildCompanyQuery(lead = {}) {
 
   return [
     company,
+    domain ? quoted(domain) : "",
     "(careers OR jobs OR hiring)",
     roleHint,
     '("Remote India" OR "India Remote" OR "India" OR "worldwide remote")',
     "(Ashby OR Lever OR Greenhouse OR Workable OR Workday OR Keka OR Freshteam OR PyjamaHR)",
-  ].join(" ");
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
-function resultCompanyEvidence(result = {}, company = "") {
+function resultCompanyEvidence(result = {}, lead = {}) {
+  const company = lead.company || "";
   const text = `${result.title || ""} ${result.url || ""} ${result.content || ""}`.toLowerCase();
   const textSlug = slugify(text);
   const companySlug = slugify(company);
   if (!companySlug) return false;
   if (textSlug.includes(companySlug)) return true;
+
+  const domain = domainFromLead(lead);
+  const domainRoot = slugify(domain.split(".")[0] || "");
+  if (domainRoot && textSlug.includes(domainRoot)) return true;
+  if (domain) return false;
 
   const genericTokens = new Set([
     "ai",
@@ -158,6 +188,8 @@ function resultCompanyEvidence(result = {}, company = "") {
     "systems",
     "tech",
     "technologies",
+    "lead",
+    "school",
   ]);
   const tokens = companySlug
     .split("-")
@@ -172,7 +204,7 @@ function classifyResolvedResult(result = {}, lead = {}) {
   const atsType = official.atsType || classification.atsType || "";
   const atsSlug = official.atsSlug || classification.atsSlug || "";
   const supported = official.isOfficialCandidate && SUPPORTED_DIRECT_TYPES.has(atsType);
-  const companyEvidence = resultCompanyEvidence(result, lead.company);
+  const companyEvidence = resultCompanyEvidence(result, lead);
 
   return {
     ...result,

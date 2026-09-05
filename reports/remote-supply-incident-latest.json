@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-09-03T16:50:37.572Z",
+  "status": "ok",
+  "activeDeliveryChanged": false,
+  "cacheWritesForcedOff": true,
+  "summaryOnly": true,
+  "stages": [],
+  "summary": {
+    "safeGrowth": {
+      "decision": "near_target_need_freshness_or_experience_proof",
+      "crawlTargetsSelected": 0,
+      "crawlLimit": 0,
+      "verifyTargetsSelected": 0,
+      "producerSurfacesChecked": 80,
+      "producerJobsFetched": 3329,
+      "producerStrongMatches": 31,
+      "producerRemoteStrongMatches": 5,
+      "verificationSelected": 40,
+      "verificationNewlyRemembered": 0,
+      "verificationJobsFetched": 3513,
+      "verificationStrongMatches": 2,
+      "verificationRemoteStrongMatches": 2,
+      "missionStatus": "blocked",
+      "missionNewToday": 0,
+      "missionFreshWindow": 0,
+      "missionRemoteFirstStrong": 5,
+      "missionExplicitRemoteStrong": 3,
+      "bottlenecks": [
+        "crawl_throughput",
+        "new_remote_mission_supply",
+        "experience_proof_risk",
+        "already_sent_replacement_gap"
+      ]
+    },
+    "diff": {
+      "surfacesChecked": 80,
+      "jobsFetched": 3329,
+      "newFingerprints": 42,
+      "indiaValidJobs": 1191,
+      "postedFreshJobs": 1001,
+      "firstSeenFreshJobs": 0,
+      "zeroToFourProfileFitJobs": 105,
+      "strongMatches": 31,
+      "remoteStrongMatches": 5,
+      "missionRemoteIndiaJobs": 97,
+      "explicitExperienceFitJobs": 377,
+      "freshMissionJobs": 0,
+      "missionFreshWindowHours": 168,
+      "cacheSavedJobs": 0,
+      "rejectReasons": {}
+    },
+    "manualDiscovery": {
+      "activeRawLeads": 55,
+      "officialAtsCandidates": 45,
+      "rejected": 6,
+      "remoteIndiaEvidence": 46,
+      "globalIndiaPossible": 4
+    },
+    "expansion": {
+      "approvedFetchableCompanies": 133,
+      "targetApprovedFetchableCompanies": 500,
+      "supportedQueue": 650,
+      "needsAtsResolution": 33
+    },
+    "controlPlane": {
+      "writeDb": false,
+      "configured": true,
+      "companies": 587,
+      "surfaces": 403,
+      "fingerprints": 13792,
+      "producerScores": 403,
+      "discoveredJobs": 14185
+    }
+  },
+  "diagnosis": {
+    "reasons": [
+      "remote_strong_supply_low",
+      "fresh_remote_0_4_proof_missing",
+      "verification_queue_large_but_low_yield",
+      "already_sent_replacement_gap"
+    ],
+    "next": [
+      "Keep wide official crawling on; grow only sources with proven Remote India/global India output.",
+      "Spend discovery/API credits role-first, then backtrace each winner to official ATS or verified startup source.",
+      "Rank candidates by current role evidence and demote boards after repeated zero strong remote output.",
+      "Track replacement supply separately: new arrivals for already-sent users must be generated before promising daily freshness."
+    ]
+  }
+}

@@ -12,6 +12,152 @@ Current live lane:
 - Direct/company/ATS-first sources
 - Backup India APIs only after deterministic India eligibility filtering
 
+## 2026-08-26 - Million-Dollar Agent Direction
+
+Brutal decision:
+
+- NextOffer does not become valuable by becoming a bigger job board.
+- It becomes valuable by becoming a trusted Remote India job-intelligence layer.
+- The business asset is not raw jobs. The business asset is proven producer
+  supply:
+
+```text
+official source
+  + fresh role
+  + Remote India/global-India proof
+  + role fit
+  + 0-4 or user-experience fit
+  + clean apply link
+```
+
+Architecture direction:
+
+1. Build the Supabase supply control plane first.
+2. Mirror current `data/supply-memory/state.json` into DB tables before changing
+   delivery behavior.
+3. Keep `frontend/lib/jobEngine.js` as the only matching brain.
+4. Turn scripts into workers and reports into dashboard views.
+5. Make ProductCompanyRadar data-driven after DB mirror counts are stable.
+
+Added artifacts:
+
+- `SUPABASE_SUPPLY_CONTROL_PLANE_SCHEMA.sql`
+- `scripts/sync-supply-control-plane.js`
+- `npm.cmd run supply:control-plane:sync`
+- `MILLION_DOLLAR_AGENT_ROADMAP.md`
+
+Schema now includes both source-control tables and job-first funnel tables:
+
+- `supply_companies`
+- `supply_hiring_surfaces`
+- `supply_job_fingerprints`
+- `supply_discovered_jobs`
+- `supply_job_verdicts`
+- `supply_funnel_daily`
+- `supply_source_resolution_queue`
+- `supply_producer_scores`
+- `supply_mission_proof_daily`
+
+Phase plan:
+
+1. Control the supply brain.
+2. Remove noisy architecture.
+3. Build the mission producer factory.
+4. Turn trust into a SaaS product.
+
+Non-negotiable rule:
+
+- Raw discovery is never delivery.
+- Platform jobs are never direct supply.
+- Official source candidates are not producers until current crawls prove fresh
+  India/Remote role fit.
+- Do not relax gates to make the dashboard look better.
+
+## 2026-09-01 - Production List Read And Next Execution
+
+Observed live production list for Software Engineer, `0-4`, All India:
+
+- `23` strong matches shown.
+- `4` Remote India jobs.
+- `6` Hybrid India jobs.
+- `13` Onsite India jobs.
+- `6` older valid jobs.
+
+Brutal diagnosis:
+
+- The product is no longer in a pure zero-supply state.
+- The user-visible problem is that "strong match" still feels broad because
+  Remote India, hybrid, onsite, and older backup rows can sit too close
+  together.
+- The next quality increase must come from more proven Remote India/global-India
+  official producers, not from random company count.
+- Current delivery should be protected while the stricter control plane and
+  producer plan are tested.
+
+Operating decision:
+
+1. Keep current preview/Telegram/job cache behavior untouched until DB mirror
+   counts and dry-run reports match existing JSON/report truth.
+2. Use `npm.cmd run supply:quality-producers` to pick the next crawl/verify
+   targets from proven or high-signal official sources.
+3. Use `npm.cmd run supply:quality-producers:safe-growth` to crawl and verify
+   those selected targets with `job_cache` writes forced off.
+   Use `npm.cmd run supply:quality-producers:discover-safe-growth` for the full
+   safe local loop: Tavily discovery -> handoff -> manual remote source
+   classification -> supply memory ingest -> supply:500 refresh -> cache-off
+   crawl/verification.
+4. Use Tavily, Adzuna, Jooble, JobsPipe, Wellfound, Cutshort, and similar APIs
+   only as lead discovery:
+
+```text
+API/platform role
+  -> company/source lead
+  -> official careers/ATS backtrace
+  -> crawl with cache writes disabled
+  -> promote only if fresh Remote India/global-India 0-4 jobs pass
+```
+
+5. Do not send raw API/platform jobs directly to users.
+6. Make the million-dollar lane stricter:
+
+```text
+Remote Mission Strong
+  = official source
+  + fresh
+  + Remote India/global-India proof
+  + software-family role
+  + 0-4 or user-skill evidence
+```
+
+7. Keep hybrid, onsite, and older rows as useful backup lanes, not as the core
+   proof of product strength.
+
+2026-09-01 local execution result after wiring manual/API official leads into
+the quality planner and verification batch:
+
+- `manual-remote-source-discovery-latest.json` contributes `10` Remote India
+  official ATS candidates to the quality producer plan.
+- Verification selected Outmarket, Clario, Altera, YipitData, Benchmark,
+  Pavago, Writesonic, PeopleGrove, and Smart Working Solutions alongside proven
+  radar producers.
+- Cache writes stayed off: `0` cache saves, `0` Telegram sends.
+- Producer diff fetched `2,093` official-source jobs and found `17` strong
+  matches, `4` remote strong matches.
+- Verification diff fetched `654` jobs from the new/manual candidates and found
+  `0` strong matches, because the roles were stale, senior, off-profile,
+  country-mismatched, blocked, or missing explicit 0-4 proof.
+- Mission proof stayed blocked: `0` fresh mission jobs today, `4` remote-first
+  strong matches in the wider window.
+
+Brutal next decision:
+
+- Do not promote these new sources just because they crawled.
+- Keep using them as watched surfaces.
+- Spend API/search quota on exact fresh Remote India 0-4 role discovery, then
+  backtrace to official ATS.
+- The product will reach consistent `5-10` daily jobs only when fresh exact role
+  discovery feeds proven official producer surfaces every day.
+
 ## 2026-08-25 - Mission Producer Scoring
 
 Brutal diagnosis after adding mission proof:
@@ -28,7 +174,7 @@ official source
   + software/backend/frontend/fullstack/AI
   + explicit 0-4 or 2-4 experience fit
   + score >= 80
-  + source posted <=48h, or first-seen only when no source posted date exists
+  + source posted <=7d, or first-seen only when no source date exists
 ```
 
 Implementation:
@@ -118,7 +264,7 @@ Remote strong matches: 5
 Remote early-career jobs: 2
 Mission Remote India/global India jobs: 36
 Explicit experience-fit jobs: 20
-Fresh <=48h mission jobs: 0
+Fresh <=7d mission jobs: 0
 Mission strong matches: 0
 Cache saved: 0
 ```
@@ -136,7 +282,7 @@ Brutal read:
 - The producer list is alive. This is not a zero-source problem.
 - The focused scan found strong official Remote India/global-remote matches.
 - It did not find mission wins because the strict mission requires fresh
-  `<=48h` source-posted or source-missing first-seen proof plus explicit 0-4/2-4
+  `<=7d` source-posted or source-missing first-seen proof plus explicit 0-4/2-4
   evidence.
 - The product should keep scanning these producer surfaces every 3-4 hours and
   use wide web/API discovery only to add more official Remote India 0-4 producer
@@ -192,7 +338,7 @@ Correct interpretation:
 - The automatic loop now scans proven producer company pages before cache/diff
   and before Telegram delivery.
 - This still will not fabricate `4-5` fresh jobs if companies have not posted
-  fresh `<=48h` 0-4 Remote India roles.
+  fresh `<=7d` 0-4 Remote India roles.
 - It does remove the real automation gap where the strongest producer scan was
   only available locally/report-only and not part of scheduled production.
 
@@ -366,6 +512,83 @@ What this will not do:
 - It will not make senior-heavy companies useful.
 - It will not count open-level roles as mission proof.
 - It will not send raw Tavily/JobsPipe/Adzuna/Jooble rows to users.
+
+## 2026-08-26 - Cutshort Company Signal Triage
+
+Brutal diagnosis after ingesting five pasted Cutshort company/category pages:
+
+- This is useful discovery data, but it is not a job feed.
+- Raw Cutshort company pages mix product companies with staffing, recruitment,
+  services, agencies, and broad hiring pages.
+- Blindly adding everything would make the scanner bigger and noisier without
+  improving fresh Remote India `0-4` supply.
+
+Implementation:
+
+- Added `npm.cmd run cutshort:companies`.
+- Added `scripts/build-cutshort-company-signal-report.js`.
+- The report reads semicolon-separated pasted text files via
+  `CUTSHORT_COMPANY_TEXT_PATHS`.
+- It writes:
+  - `reports/cutshort-company-signal-latest.md`
+  - `reports/cutshort-company-signal-latest.json`
+  - `data/company-seeds/cutshort-company-source-candidates.json`
+- It is report-only:
+  - no `job_cache` writes
+  - no Telegram
+  - no ProductCompanyRadar promotion
+  - no user-visible jobs
+
+Measured result from the five pasted files:
+
+```text
+Raw company signals: 561
+Unique companies/domains: 538
+Backtrace now: 30
+Review later: 53
+Rejected/noisy: 455
+```
+
+Top backtrace-now candidates from this Cutshort batch:
+
+- `Tradelab Software Private Limited`
+- `upGrad`
+- `Angel One`
+- `Impact Guru`
+- `Yulu Bikes`
+- `KreditBee`
+- `Classplus`
+- `Swiggy`
+- `Unacademy`
+- `Novo`
+- `6sense`
+- `Leena AI`
+- `Trendlyne Technologies`
+- `EnKash`
+- `WeMakeScholars.com`
+- `Cypherock`
+- `Remitbee`
+- `PowerSchool India`
+- `Promobi Technologies`
+
+Correct interpretation:
+
+- The `30` backtrace-now rows are official-source candidates, not producers yet.
+- They must be resolved to official company careers/ATS, crawled, and passed
+  through the existing Remote India/experience/freshness gates before they can
+  become monitored producer surfaces.
+- The `455` rejected/noisy rows are not waste; they prove why the agent must
+  score and reject platform dumps before expanding the scan list.
+
+Next operating move:
+
+```text
+Cutshort company signal
+  -> official careers/ATS backtrace
+  -> supply-memory surface candidate
+  -> crawl only that batch
+  -> promote only if Remote India/global-India 0-4 jobs pass
+```
 
 ## 2026-08-23 - Delivery Gate Truth
 
@@ -17201,6 +17424,92 @@ Validation:
 - `node --test test/productCompanyRadar.test.js` passed.
 - `npm.cmd run quality:daily` completed successfully.
 
+## 2026-08-26 - Cutshort Company Batch Backtrace Bridge
+
+Goal:
+
+Convert the pasted Cutshort company-category pages into a clean, compounding supply step:
+
+```text
+Cutshort company candidates
+-> official careers/ATS backtrace
+-> crawl only that batch
+-> keep only Remote India/global-India 0-4 producers
+```
+
+Code change:
+
+1. Added `scripts/run-cutshort-company-backtrace.js`.
+2. Added `npm.cmd run cutshort:company-backtrace`.
+3. The command:
+   - reads `data/company-seeds/cutshort-company-source-candidates.json`
+   - searches the top `30` Cutshort candidates with Tavily
+   - accepts only supported official ATS/direct sources
+   - writes accepted seeds into `data/company-seeds/platform-official-source-candidates.json`
+   - ingests supply memory
+   - runs a verification batch only for the resolved Cutshort sources
+   - crawls that batch with cache writes enabled
+   - never sends Telegram
+4. Tightened platform source resolver matching:
+   - when a lead has a domain, company evidence must match the exact company slug or domain root
+   - loose token matches are rejected
+   - this blocked the bad `Lead School -> remotecom` false match
+5. Cutshort-derived platform seeds are now replaced by the latest proven Cutshort run, so stale bad matches do not stay in the monitored source list.
+
+Measured result:
+
+- Command: `npm.cmd run cutshort:companies`
+  - Raw company signals: `561`
+  - Unique companies/domains: `538`
+  - Backtrace-now candidates: `30`
+  - Review later: `53`
+  - Rejected/noisy: `455`
+- Command: `npm.cmd run cutshort:company-backtrace`
+  - Cutshort leads searched: `30`
+  - Tavily queries run: `30`
+  - Official seed candidates: `1`
+  - Verification selected: `1`
+  - Diff jobs fetched: `7`
+  - India-valid jobs: `3`
+  - 0-4 profile-fit jobs: `0`
+  - Strong matches: `0`
+  - Remote strong matches: `0`
+  - Cache saved: `0`
+
+Final accepted Cutshort official seed:
+
+1. `Novo`
+   - ATS: `ashby`
+   - URL: `https://jobs.ashbyhq.com/novo`
+   - Current crawl: `7` jobs
+   - Current result: `0` strong Remote India/global-India 0-4 engineering matches
+
+Brutal read:
+
+- The Cutshort company directory is useful as raw discovery fuel, but weak as a direct mission-producer source.
+- `30` high-scored Cutshort companies produced only `1` clean official source and `0` jobs for the target lane.
+- Do not spend daily energy adding more Cutshort company-directory rows until role-first Cutshort/Wellfound/Naukri evidence points to an exact company and current role.
+- The correct use of Cutshort now is role-first extraction, not company-list expansion.
+
+Next move:
+
+1. Keep `Novo` as watch/candidate, not a promoted producer.
+2. Prioritize role-first sources:
+   - `Associate Software Engineer`
+   - `Software Engineer I`
+   - `SDE I`
+   - `Junior Backend/Frontend/Full Stack`
+   - `Graduate Engineer`
+   - `Remote India` / `India Remote`
+3. Only after a role-first hit exists, backtrace that company to official ATS.
+4. Continue daily producer diff for proven surfaces; do not bulk-add low-yield company directories.
+
+Validation:
+
+- `node --check scripts/run-cutshort-company-backtrace.js` passed.
+- `node --check scripts/resolve-platform-company-sources.js` passed.
+- `node --test test/cutshortCompanyBacktrace.test.js test/platformSourceResolver.test.js` passed.
+
 ## 2026-08-25 - Platform Company Source Resolver
 
 Goal:
@@ -19046,3 +19355,723 @@ Validation:
 - `node --check test/productCompanyRadar.test.js` passed.
 - `node --test test/productCompanyRadar.test.js` passed.
 - `npm.cmd run quality:daily` completed successfully.
+## 2026-09-04 - Widened Supply Proof And Daily Producer Loop
+
+Goal:
+
+- Prove whether the widened official-source universe can produce enough real
+  mission jobs before adding APIs, resume AI, auto-apply, or random company
+  lists.
+
+Before fix:
+
+- Supply memory had `403` official hiring surfaces available.
+- The quality producer planner was still effectively fed by an `80` row
+  mission-producer watchlist.
+- A requested `180` source safe-growth run could therefore remain capped around
+  `80` targets.
+
+Fix:
+
+- `scripts/build-quality-producer-expansion-plan.js` now expands stale/narrow
+  watchlists from supply memory when a wider crawl is requested.
+- `scripts/run-quality-producer-safe-growth.js` now refreshes the mission
+  producer watchlist at the requested crawl limit before planning.
+- Strict mission proof now uses `48h` source-posted freshness by default.
+  The broader fresh/preview pool can still keep `7d` jobs separate, but
+  open-level and older jobs do not inflate Apply Today mission proof.
+- Strict mission proof now separates:
+  - `VERIFIED_EARLY_CAREER`
+  - `OPEN_LEVEL_BACKUP`
+  - `REJECT`
+- Internship roles no longer count as strict mission proof.
+
+After widened safe-growth run:
+
+```text
+Official surfaces requested: 180
+Official surfaces attempted: 180
+Official surfaces succeeded: 170
+Official surfaces timed out: 3
+Jobs fetched: 10041
+Fresh <=7d jobs: 3498
+Fresh <=48h jobs: 796
+India eligible jobs: 1579
+Remote India/global-India jobs: 223
+Software-family jobs: 5374
+Verified early-career jobs: 0
+Open-level backup jobs: 5
+4+ rejected jobs: 13
+Senior rejected jobs: 297
+Internship rejected jobs: 94
+Strict mission jobs <=48h: 0
+New mission-producer candidates: 0
+Mission yield per 100 surfaces: 0
+Remote yield per 100 surfaces: 123.89
+Early-career yield per 100 surfaces: 0
+Cache saved: 0
+Telegram sent: 0
+```
+
+Root bottleneck:
+
+- The system is no longer mainly blocked by crawl width.
+- The widened official crawl proves there is a lot of remote/global-India and
+  software-family volume, but almost none with explicit early-career proof.
+- Current blocker is exact Remote India/global-India early-career producer
+  supply:
+
+```text
+Remote strong misses:
+  OPEN_LEVEL_ONLY: 2
+  INDIA_NOT_VERIFIED: 3
+```
+
+Current backup producers only:
+
+- `Mem0` - open-level Remote India backend role.
+- `Soulside AI` - open-level Remote India frontend role.
+- `Supabase` - global remote open-level roles, India not explicitly verified.
+- `Cursor` - global remote open-level role, India not explicitly verified.
+
+Daily operating decision:
+
+1. Crawl known mission producers and due verified surfaces.
+2. Count strict mission supply using the `48h` mission window.
+3. If strict mission jobs are below `4`, run bounded role-first discovery.
+4. Backtrace only exact winners to official ATS/company sources.
+5. Add official surfaces to supply memory only after source proof.
+6. Re-crawl new surfaces with cache writes disabled.
+7. Promote only sources that repeatedly produce fresh Remote India/global-India
+   verified early-career jobs.
+
+Do not do:
+
+- Do not add another broad API.
+- Do not relax gates.
+- Do not count open-level as proven early-career.
+- Do not count firstSeenAt as postedAt when the source has a real posted date.
+- Do not promote random companies just because they are crawlable.
+
+## 2026-09-04 - Daily Producer Loop Command
+
+Decision:
+
+- Stop treating supply growth as random company expansion.
+- Run one daily producer loop that protects production, measures strict mission
+  supply, and only spends discovery/backtrace effort when the strict count is
+  below target.
+
+Command:
+
+```powershell
+npm.cmd run supply:producer-loop
+```
+
+Dry planning command:
+
+```powershell
+npm.cmd run supply:producer-loop:plan
+```
+
+Discovery-only command after a fresh wide proof is already available:
+
+```powershell
+npm.cmd run supply:producer-loop:discovery
+```
+
+Operating target:
+
+```text
+Strict mission jobs >= 4/day
+fresh <=48h
+Remote India/global India
+official ATS or verified startup source
+verified early-career proof only
+score >=80
+```
+
+Daily loop:
+
+1. Run widened safe-growth over known official surfaces.
+2. Rebuild strict mission proof.
+3. If strict mission jobs are below `4`, run exact-title role-first discovery.
+4. Backtrace winners to official ATS/company sources.
+5. Verify the new queue with cache writes disabled.
+6. Mirror supply memory into Supabase control-plane report.
+
+Fast below-target loop:
+
+1. If today already has a fresh 180-surface safe-growth proof and strict
+   mission jobs are still below `4`, skip another wide crawl.
+2. Run `supply:producer-loop:discovery`.
+3. Spend effort only on exact role-first discovery, official-source resolution,
+   queue verification, and Supabase dry-run mirroring.
+
+Safety:
+
+- No Telegram delivery.
+- No `job_cache` writes.
+- Supabase remains dry-run unless `DAILY_PRODUCER_LOOP_WRITE_DB=1` is set.
+- Open-level roles stay backup only and do not count as strict mission proof.
+
+Current plan-only result:
+
+```text
+Strict mission jobs: 0/4
+Remote strong jobs: 5
+Verified early-career jobs: 0
+Open-level backup jobs: 5
+Mission yield per 100 surfaces: 0
+Miss reasons: INDIA_NOT_VERIFIED:3, OPEN_LEVEL_ONLY:2
+Decision: mission_below_target_run_role_first_discovery
+```
+
+Latest safe-growth proof:
+
+```text
+Surfaces requested: 180
+Surfaces succeeded: 162
+Jobs fetched: 5704
+Remote India/global-India jobs: 271
+Remote strong jobs: 5
+Strict mission jobs: 0
+Cache saved: 0
+Telegram sent: 0
+```
+
+Discovery-only result:
+
+```text
+Role-first raw leads: 15
+Fresh ready for backtrace: 0
+Date-repair backtrace: 0
+Platform resolved official rows: 0
+Verification companies/surfaces added: 0/0
+Supabase control-plane staged: 587 companies, 403 surfaces
+Supabase write: dry-run
+Web discovery status: skipped because daily Tavily query limit was already used
+```
+
+Brutal direction:
+
+- Known official crawling is useful, but it is not enough by itself.
+- The daily improvement engine must manufacture better producer companies from
+  exact early-career Remote India roles, then convert those winners into
+  permanent official hiring surfaces.
+
+## 2026-09-05 - Discovery Bridge Bottleneck
+
+Input:
+
+- Today public preview showed `19` useful India strong matches:
+  - `1` remote
+  - `3` hybrid
+  - `15` onsite
+  - `5` older valid
+
+Brutal read:
+
+- The product has useful India opportunity supply.
+- The strict Remote India early-career mission lane is still too rare.
+- The crawler is not the main bottleneck.
+- The lead-to-producer conversion loop was the immediate code bottleneck.
+
+Valid discovery run:
+
+```text
+Tavily exact-title queries: 10
+Raw results: 50
+Unique URLs: 39
+Official ATS leads: 10
+Verified platform leads: 11
+Promote candidates: 7
+Errors: 0
+```
+
+Role-first result:
+
+```text
+Raw role leads: 26
+Unique companies: 25
+Official backtrace candidates: 6
+Direct ATS resolved from platform role URLs: 0
+```
+
+Important fix:
+
+- The daily producer loop was finding Tavily official ATS candidates, but the
+  verification batch was filtered too narrowly and selected only old platform
+  resolver candidates.
+- The loop now runs:
+
+```text
+role-first intake
+-> manual official-source classification
+-> supply memory ingest
+-> verified expansion refresh
+-> platform resolver
+-> queue verification
+-> Supabase dry-run mirror
+```
+
+Measured after the fix:
+
+```text
+Supply memory companies: 628
+Supply memory hiring surfaces: 405
+Raw job signals: 487
+Verification candidate pool: 60
+Verification selected: 20
+Verification jobs fetched: 4346
+Verification remote strong matches: 1
+Strict mission jobs: 0
+Cache saved: 0
+Telegram sent: 0
+Supabase write: dry-run
+```
+
+New factual bottleneck:
+
+- Discovery is now producing leads.
+- Memory is now growing.
+- Verification is now crawling the right candidate pool.
+- The remaining gap is producer quality:
+
+```text
+high-signal lead
+-> official source
+-> crawled successfully
+-> fresh Remote India
+-> verified early-career
+-> score >=80
+```
+
+Current chain breaks at the final two gates:
+
+- remote-strong exists, but it is open-level or not early-career proof.
+- platform/YC/Cutshort/Wellfound roles are useful, but many have unknown source
+  dates or no direct ATS.
+
+Direction:
+
+- Do not build resume AI or auto-apply yet.
+- Keep strict Remote Mission as premium proof.
+- Use the broader product story as opportunity intelligence:
+  `APPLY_TODAY`, `GOOD_BACKUP`, `WATCH`, `SKIP`.
+- But first keep compounding producer memory until strict mission supply is not
+  zero.
+
+## 2026-09-05 - Producer Growth Engine
+
+Decision:
+
+- The next product milestone is not `1000` random companies.
+- The next product milestone is `3-5` useful fresh Remote/Hybrid India
+  engineering opportunities/day for 7 consecutive days.
+- Strict Remote Mission remains the premium proof lane, but useful Remote/Hybrid
+  supply is the near-term product-health metric.
+
+Implementation:
+
+- Added `npm.cmd run supply:producer-growth`.
+- Added `scripts/build-producer-growth-report.js`.
+- Added `data/supply-memory/producer-growth-targets-latest.json`.
+- The report ranks official surfaces into:
+
+```text
+Tier A - proven recent Remote/Hybrid useful producers, crawl every 2-4h
+Tier B - possible India engineering producers, crawl daily
+Tier C - unproven/discovery surfaces, crawl every 3-7d
+```
+
+- Updated the daily producer loop to include producer-growth reporting.
+- Updated role-first discovery defaults to include Hybrid India/Bangalore/
+  Hyderabad/Pune queries, not Remote India only.
+
+Current measured result:
+
+```text
+Official surfaces ranked: 405
+Tier A/B/C: 1/272/132
+Useful producer surfaces: 5
+Useful Remote/Hybrid fresh 7d jobs: 6
+Remote useful fresh 7d jobs: 1
+Hybrid useful fresh 7d jobs: 5
+Strict mission jobs: 0
+```
+
+Useful producers right now:
+
+- `Finastra Technology` - Tier A, hybrid producer.
+- `Supabase` - Tier B, remote backup.
+- `Honeywell` - Tier B, hybrid backup.
+- `HackerRank` - Tier B, hybrid backup.
+- `Honeywell Aerospace` - Tier B, hybrid backup.
+
+Brutal read:
+
+- The product can provide a useful opportunity shortlist today if Remote and
+  Hybrid India are both allowed.
+- The product cannot honestly claim consistent strict Remote India early-career
+  mission supply yet.
+- The producer universe is still too broad: `272` Tier B surfaces need daily
+  evidence decay/promotion, and `132` Tier C surfaces should not consume prime
+  crawl budget unless role-first evidence appears.
+
+Next operating move:
+
+1. Run `npm.cmd run supply:producer-growth` daily.
+2. Crawl Tier A first.
+3. Crawl the top Tier B watch rows daily.
+4. Run `npm.cmd run supply:producer-loop:discovery` for exact Remote/Hybrid
+   early-career titles.
+5. Promote only sources that repeatedly produce useful Remote/Hybrid jobs.
+6. Keep strict Remote Mission as the highest-trust lane and do not fake it.
+
+## 2026-09-05 - Tier B Acceleration Crawl
+
+Decision:
+
+- The next few days should focus on turning `5` useful producers into
+  `15-20`, not adding random companies or product features.
+- Crawl Tier A plus the top `30` Tier B acceleration targets once per day for
+  `3` days.
+
+Implementation:
+
+- Added `npm.cmd run supply:producer-growth:crawl`.
+- Added `scripts/run-producer-growth-crawl.js`.
+- Added `reports/producer-growth-crawl-latest.md`.
+- This command reads `data/supply-memory/producer-growth-targets-latest.json`
+  and crawls:
+
+```text
+Tier A
++ top 30 Tier B acceleration targets
+```
+
+Safety:
+
+- No Telegram.
+- No `job_cache` writes.
+- No production registry promotion.
+
+Focused crawl result:
+
+```text
+Targets selected: 31
+Surfaces checked: 31
+Surfaces ok/failed/timed out: 29/2/1
+Jobs fetched: 1794
+Fresh <=7d jobs: 480
+Fresh <=48h jobs: 86
+India-valid jobs: 551
+Software-family jobs: 950
+0-4 profile-fit jobs: 52
+Strong matches: 12
+Remote strong matches: 2
+Verified early-career jobs: 0
+Open-level backup jobs: 2
+Strict mission jobs: 0
+Cache saved: 0
+```
+
+Producer-growth after focused crawl:
+
+```text
+Official surfaces ranked: 405
+Tier A/B/C: 2/271/132
+Tier B acceleration targets: 30
+Tier B promotion candidates: 4
+Useful producer surfaces: 6
+Useful Remote/Hybrid fresh 7d jobs: 8
+Remote useful fresh 7d jobs: 1
+Hybrid useful fresh 7d jobs: 7
+Strict mission jobs: 0
+```
+
+New useful Tier A movement:
+
+- `Emerson` moved into Tier A after producing fresh useful hybrid India roles.
+- `Finastra Technology` remains Tier A.
+
+Brutal read:
+
+- The Tier B acceleration strategy is working better than broad random growth:
+  it improved producer quality without touching production.
+- The strict Remote India early-career lane remains unsolved because verified
+  early-career remote proof is still `0`.
+- Keep running this focused crawl for `3` days and compare:
+  Tier A count, useful producer surfaces, Remote/Hybrid fresh-7d jobs, and
+  strict mission jobs.
+
+## 2026-09-05 - Recent Strong Remote Preview Lane
+
+Decision:
+
+- Do not make the product look empty when fresh Remote India supply is thin.
+- Also do not lie by counting old jobs as fresh.
+- Add a separate Recent Strong Remote lane for useful active remote jobs that
+  are older than the fresh window.
+
+Rules:
+
+```text
+Fresh / Apply Today:
+0-7 days
+counts toward fresh preview numbers
+
+Recent Strong Remote:
+8-21 days
+Remote India/global-India/no-restriction remote
+Direct ATS or trusted verified source
+score >= 80
+no senior/4+ mismatch for 0-4 users
+last seen/re-verified <=24h
+never counted as fresh
+
+Hide:
+21+ days
+stale last_seen
+hybrid/onsite from the older lane
+senior/4+ mismatch
+```
+
+Implementation:
+
+- `frontend/lib/jobEngine.js` now has a separate `recentStrongRemote` queue.
+- `frontend/pages/api/preview-jobs.js` returns:
+  - `recentStrongRemote`
+  - `recentStrongRemoteCount`
+  - `lastVerifiedLabel`
+- `frontend/pages/index.js` renders:
+
+```text
+Fresh Remote India
+Recent Strong Remote
+Fresh Hybrid India
+Fresh Onsite India
+```
+
+Safety:
+
+- Fresh counts still come only from the `0-7` day preview lane.
+- Recent 8-21 day roles are shown only as recently verified backup.
+- No Telegram behavior was changed.
+- No producer promotion logic was changed.
+
+Brutal read:
+
+- This helps the user see real useful Remote India opportunities while the
+  producer engine keeps fighting for fresh daily supply.
+- It does not solve the strict mission bottleneck by itself.
+- The strict metric remains fresh Remote India early-career proof, and recent
+  jobs must never inflate that number.
+
+## 2026-09-05 - Strong Match Score Audit
+
+Decision:
+
+- Do not rely on `score >=80` by itself as "great personal match".
+- The current score mixes opportunity quality with profile fit.
+- Before changing production scoring, add a report-only audit that splits the
+  score into two clearer dimensions.
+
+Implementation:
+
+- Added `npm.cmd run supply:score-audit`.
+- Added `scripts/build-strong-match-score-audit.js`.
+- Added `reports/strong-match-score-audit-latest.md`.
+- Added `test/strongMatchScoreAudit.test.js`.
+
+Score dimensions:
+
+```text
+Opportunity Quality:
+freshness + source trust + location/remote validity
+
+Profile Fit:
+role + skills + experience + early-career evidence
+```
+
+Latest audit result:
+
+```text
+Audited strong matches: 11
+Overall >=80: 11
+Great profile fit: 0
+Moderate profile fit: 1
+Weak profile fit: 10
+Quality/profile-mismatch >=80: 11
+>=80 with weak/open experience: 8
+>=80 with weak early-career evidence: 10
+```
+
+Important caveat:
+
+- The latest crawl report stores compact strong-match rows, not full job
+  descriptions.
+- Skill scoring can therefore be undercounted in this audit.
+- The experience, location, freshness, source, and early-career warning flags
+  are still useful.
+
+Brutal read:
+
+- The current `Strong Match` label is too generous for 0-4 users.
+- Several `>=80` jobs are strong opportunities but only moderate/weak personal
+  fits because experience proof is open-level or early-career proof is weak.
+- Do not change delivery yet.
+- Next scoring direction should be:
+
+```text
+Opportunity Quality: 92
+Profile Fit:         71
+Decision:            GOOD BACKUP
+
+Opportunity Quality: 94
+Profile Fit:         88
+Decision:            APPLY TODAY
+```
+
+Next move after audit:
+
+- Return to producer growth.
+- Keep the split-score audit in the Decision Engine shadow lane only.
+- Do not use one user's profile-fit score to promote or demote producer
+  companies.
+
+## 2026-09-05 - Two-System Boundary
+
+Decision:
+
+- NextOffer now has two separate system goals.
+- Do not mix producer quality with one user's personal job fit.
+
+Goal 1 - Supply Engine:
+
+```text
+Purpose:
+Find enough genuinely useful opportunities every day.
+
+Success:
+3-5 useful Remote/Hybrid India engineering jobs per day
+for 7 consecutive days
+from trusted/direct sources
+with no filler
+while growing useful producer companies
+
+Cares about:
+fresh job availability
+Remote/Hybrid India
+role family
+company/source quality
+producer health
+new producer discovery
+
+Does not decide:
+whether a specific job is a perfect personal match for one user
+```
+
+Goal 2 - Decision Engine:
+
+```text
+Purpose:
+Stop calling weak personal fits Strong Match.
+
+Success:
+For each job + user profile, classify honestly:
+APPLY_TODAY
+GOOD_BACKUP
+WATCH
+SKIP
+
+Cares about:
+role fit
+skill fit
+experience fit
+seniority mismatch
+required vs missing skills
+user preferences
+```
+
+Implementation correction:
+
+- Producer growth no longer uses per-user `strongMatch` as the definition of a
+  useful producer job.
+- Producer usefulness is now supply-side:
+
+```text
+official surface
++ fresh <=7d
++ Remote/Hybrid India
++ engineering role family
++ verified early-career or open-level supply lane
+```
+
+- Decision score audit remains report-only and does not affect producer Tier A/B/C.
+
+Priority order:
+
+1. Keep Supply Engine running and growing producers.
+2. Build Decision Engine in shadow mode.
+3. Do not change production delivery yet.
+4. Prove both systems.
+5. Only then move V2 into production.
+
+Shadow implementation:
+
+- The supply diff crawler now emits a report-only Decision Engine shadow section
+  from full crawl rows before compact report rows lose JD text.
+- Shadow decisions are:
+
+```text
+APPLY_TODAY = strong opportunity quality + strong profile fit
+GOOD_BACKUP = useful opportunity + at least moderate profile fit
+WATCH       = potentially useful, but proof is not strong enough
+SKIP        = clear mismatch for this user profile
+```
+
+- This does not change production scoring, preview delivery, `job_cache`,
+  Telegram, or producer promotion.
+
+## 2026-09-05 Visibility Correction
+
+Brutal current proof after the onsite gate correction:
+
+```text
+Official surfaces: 405
+Tier A/B/C: 11/262/132
+Useful producers: 17
+Useful fresh Remote/Hybrid jobs: 36
+Remote/Hybrid split: 16/20
+
+Public preview:
+Remote India visible: 4
+Remote + Hybrid backup visible: 8
+
+Telegram fresh-user simulation:
+Sendable Software 0-4 India jobs: 3
+Work modes: remote=0, hybrid=3, onsite=0
+```
+
+Decision:
+
+- The product must not count onsite jobs toward Remote/Hybrid delivery unless
+  the user explicitly asks for onsite.
+- The default public preview and signup profile should be `India / Remote`,
+  which means Remote primary plus Hybrid backup.
+- Remote-only remains selectable, but the first trustable product view should
+  show the useful Remote + Hybrid pool.
+- Preview visibility must be audited after every cache-writing supply run.
+
+Next bottleneck:
+
+```text
+Telegram sendable 3 -> target 5+
+Useful producers 17 -> target 25+
+Tier A 11 -> target 15+
+```
+
+Do not solve this by relaxing gates. Solve it by growing Remote/Hybrid producer
+companies and making cache-writing runs feed preview/Telegram reliably.

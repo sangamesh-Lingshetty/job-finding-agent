@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-08-16T16:06:04.431Z",
-  "startedAt": "2026-08-16T16:06:04.430Z",
-  "finishedAt": "2026-08-16T16:06:04.431Z",
-  "durationMs": 1,
-  "status": "report_only",
-  "reportOnly": true,
+  "generatedAt": "2026-09-01T17:46:18.556Z",
+  "startedAt": "2026-09-01T17:36:42.588Z",
+  "finishedAt": "2026-09-01T17:46:18.556Z",
+  "durationMs": 575968,
+  "status": "ok",
+  "reportOnly": false,
   "targets": {
     "freshQualifiedJobs": {
-      "current": 3,
+      "current": 11,
       "target": 10,
-      "met": false,
-      "gap": 7
+      "met": true,
+      "gap": 0
     },
     "newlyFoundJobs": {
       "current": 0,
@@ -25,16 +25,16 @@
       "gap": 5
     },
     "directAtsJobs": {
-      "current": 3,
+      "current": 11,
       "target": 5,
-      "met": false,
-      "gap": 2
+      "met": true,
+      "gap": 0
     },
     "visibleJobs": {
-      "current": 6,
+      "current": 12,
       "target": 25,
       "met": false,
-      "gap": 19
+      "gap": 13
     }
   },
   "actions": [
@@ -53,19 +53,19 @@
     {
       "priority": 1,
       "type": "use_adzuna_for_company_discovery",
-      "reason": "Adzuna India produced 39 profile-fit rows and 29 verified-source candidates.",
+      "reason": "Adzuna India produced 39 profile-fit rows and 32 verified-source candidates.",
       "next": "Use Adzuna to backtrace companies to official ATS pages; do not deliver Adzuna board URLs directly."
     },
     {
       "priority": 1,
       "type": "verify_api_company_leads",
-      "reason": "Adzuna/Jooble junior discovery produced 43 company leads and 25 verification queue rows.",
+      "reason": "Adzuna/Jooble junior discovery produced 41 company leads and 22 verification queue rows.",
       "next": "Work the top queue through official careers/ATS backtrace, then scout before promotion."
     },
     {
       "priority": 1,
       "type": "continue_role_first_backtrace",
-      "reason": "Role-first found 2 gold producers and 4 companies needing official backtrace.",
+      "reason": "Role-first found 1 gold producers and 7 companies needing official backtrace.",
       "next": "Prioritize official-source resolution for the backtrace queue before broadening more queries."
     },
     {
@@ -76,21 +76,9 @@
     },
     {
       "priority": 2,
-      "type": "increase_direct_ats_supply",
-      "reason": "Only 3 direct ATS target jobs; target is 5.",
-      "next": "Promote only candidates with official careers/ATS proof and passing India/freshness/0-4 gates."
-    },
-    {
-      "priority": 2,
       "type": "verify_official_ats_candidates",
-      "reason": "19 official ATS candidates are waiting in manual discovery.",
+      "reason": "44 official ATS candidates are waiting in manual discovery.",
       "next": "Run focused scout batches by ATS family and promote only proven producers."
-    },
-    {
-      "priority": 2,
-      "type": "tighten_jobspipe_query",
-      "reason": "JobsPipe smoke returned 1 raw jobs but no trusted fit or official-source candidates.",
-      "next": "Do not spend the full 10-credit run until the query shape improves."
     },
     {
       "priority": 2,
@@ -107,7 +95,7 @@
     {
       "priority": 2,
       "type": "use_jooble_for_company_discovery_only",
-      "reason": "Jooble yielded 66 discovery rows and is not trusted for direct delivery.",
+      "reason": "Jooble yielded 71 discovery rows and is not trusted for direct delivery.",
       "next": "Treat Jooble as a company-name signal; require official ATS proof before any promotion."
     },
     {
@@ -125,41 +113,41 @@
     {
       "priority": 3,
       "type": "keep_findwork_low_priority",
-      "reason": "FindWork returned 313 raw rows but only 13 profile-fit rows.",
+      "reason": "FindWork returned 293 raw rows but only 8 profile-fit rows.",
       "next": "Use FindWork as occasional discovery fuel, not as a primary daily source."
     },
     {
       "priority": 4,
       "type": "increase_visible_quality_pool",
-      "reason": "Only 6 visible gated jobs; target is 25.",
+      "reason": "Only 12 visible gated jobs; target is 25.",
       "next": "Expand proven producers, not raw job boards."
     }
   ],
   "summary": {
     "dailyQuality": {
-      "generatedAt": "2026-08-16T16:05:48.828Z",
-      "companiesScanned": 4,
+      "generatedAt": "2026-09-01T17:45:33.547Z",
+      "companiesScanned": 120,
       "fetchErrors": 0,
-      "jobsScanned": 46,
-      "indiaFreshnessPassed": 9,
-      "profilePassed": 8,
-      "visibleJobs": 6,
-      "freshQualifiedJobs": 3,
+      "jobsScanned": 2673,
+      "indiaFreshnessPassed": 242,
+      "profilePassed": 25,
+      "visibleJobs": 12,
+      "freshQualifiedJobs": 11,
       "newlyFoundJobs": 0,
       "applyTodayJobs": 0,
-      "directAtsJobs": 3,
+      "directAtsJobs": 11,
       "directAtsNewArrivals": 0,
       "dailySendableJobs": 5,
-      "dailyDirectJobs": 3,
+      "dailyDirectJobs": 4,
       "workModeCounts": {
-        "remote": 6,
-        "hybrid": 0,
-        "onsite": 0,
+        "remote": 2,
+        "hybrid": 3,
+        "onsite": 7,
         "other": 0
       },
       "deliveryWorkModeCounts": {
-        "remote": 5,
-        "hybrid": 0,
+        "remote": 2,
+        "hybrid": 3,
         "onsite": 0,
         "other": 0
       }
@@ -169,9 +157,9 @@
         "mode": "live",
         "skipped": false,
         "creditsUsed": 1,
-        "rawJobs": 1,
-        "indiaValidJobs": 1,
-        "zeroToFourProfileFitJobs": 1,
+        "rawJobs": 0,
+        "indiaValidJobs": 0,
+        "zeroToFourProfileFitJobs": 0,
         "zeroToFourFitJobs": 0,
         "trustedSupplyLeads": 0,
         "officialSourceCandidates": 0,
@@ -202,16 +190,16 @@
         "promoteCandidates": 0
       },
       "tavilyEnabled": true,
-      "tavilyQueriesRun": 12,
-      "tavilyOfficialAtsLeads": 22,
+      "tavilyQueriesRun": 20,
+      "tavilyOfficialAtsLeads": 0,
       "tavilyCompanyCareerLeads": 0,
       "tavilyVerifiedPlatformLeads": 0,
-      "tavilyPromoteCandidates": 9,
-      "handoffManualRows": 9,
-      "handoffAppendedManualRows": 9,
+      "tavilyPromoteCandidates": 0,
+      "handoffManualRows": 0,
+      "handoffAppendedManualRows": 0,
       "handoffUpdatedManualRows": 0,
       "handoffPlatformJobLeads": 0,
-      "tavilyPlatformAccepted": 8,
+      "tavilyPlatformAccepted": 0,
       "wellfoundAccepted": 0,
       "wellfoundAppended": 0,
       "wellfoundStartup": {
@@ -231,21 +219,21 @@
       },
       "cutshortAccepted": 0,
       "cutshortAppended": 0,
-      "manualOfficialAtsCandidates": 19,
-      "manualCareersToResolve": 2,
+      "manualOfficialAtsCandidates": 44,
+      "manualCareersToResolve": 0,
       "mixedSourceGate": {
-        "generatedAt": "2026-08-14T19:29:04.096Z",
+        "generatedAt": "2026-09-01T17:37:33.812Z",
         "networkRun": true,
         "selectedSourceIds": [
           "adzuna_verified_india",
           "adzuna_india",
-          "jooble",
-          "findwork"
+          "findwork",
+          "jooble"
         ],
-        "raw": 447,
-        "indiaPassed": 396,
-        "profilePassed": 53,
-        "verifiedBackupCandidates": 31,
+        "raw": 420,
+        "indiaPassed": 368,
+        "profilePassed": 48,
+        "verifiedBackupCandidates": 34,
         "visibleDirect": 0,
         "visibleVerifiedBackup": 0,
         "sources": {
@@ -268,10 +256,10 @@
             "skipped": false,
             "skipReason": "",
             "decision": "candidate_for_verified_source_promotion",
-            "raw": 133,
-            "indiaPassed": 132,
+            "raw": 126,
+            "indiaPassed": 123,
             "profilePassed": 39,
-            "verifiedBackupCandidates": 29,
+            "verifiedBackupCandidates": 32,
             "visibleDirect": 0,
             "visibleVerifiedBackup": 0,
             "missingEnv": [],
@@ -282,9 +270,9 @@
             "skipped": false,
             "skipReason": "",
             "decision": "keep_discovery_measure_again",
-            "raw": 313,
-            "indiaPassed": 263,
-            "profilePassed": 13,
+            "raw": 293,
+            "indiaPassed": 244,
+            "profilePassed": 8,
             "verifiedBackupCandidates": 2,
             "visibleDirect": 0,
             "visibleVerifiedBackup": 0,
@@ -308,53 +296,43 @@
         }
       },
       "juniorCompanyDiscovery": {
-        "generatedAt": "2026-08-14T19:28:28.028Z",
+        "generatedAt": "2026-09-01T17:37:41.761Z",
         "channels": [
           "adzunaIndia",
           "jooble"
         ],
         "queryLimit": 4,
         "rawJobs": 139,
-        "scoredJobs": 71,
-        "companyLeads": 43,
-        "verificationQueue": 25,
+        "scoredJobs": 63,
+        "companyLeads": 41,
+        "verificationQueue": 22,
         "channelSummary": {
           "adzunaIndia": {
             "skipped": false,
             "reason": "",
-            "jobs": 73
+            "jobs": 68
           },
           "jooble": {
             "skipped": false,
             "reason": "",
-            "jobs": 66
+            "jobs": 71
           }
         },
         "topCompanies": [
           {
             "company": "Mastercard",
-            "score": 620,
-            "jobs": 9,
+            "score": 753,
+            "jobs": 11,
             "freshJobs": 4,
-            "juniorJobs": 8,
+            "juniorJobs": 10,
             "sources": [
+              "AdzunaIndia",
               "Jooble"
             ],
             "recommendedAction": "verify_direct_ats_now"
           },
           {
-            "company": "Amazon",
-            "score": 417,
-            "jobs": 5,
-            "freshJobs": 4,
-            "juniorJobs": 4,
-            "sources": [
-              "AdzunaIndia"
-            ],
-            "recommendedAction": "verify_direct_ats_now"
-          },
-          {
-            "company": "Eaton Corporation",
+            "company": "ANSR",
             "score": 194,
             "jobs": 2,
             "freshJobs": 2,
@@ -365,7 +343,7 @@
             "recommendedAction": "verify_direct_ats_now"
           },
           {
-            "company": "Cigna Group",
+            "company": "The Hartford",
             "score": 194,
             "jobs": 2,
             "freshJobs": 2,
@@ -376,46 +354,13 @@
             "recommendedAction": "verify_direct_ats_now"
           },
           {
-            "company": "CleanHarbors",
+            "company": "Amgen",
             "score": 194,
             "jobs": 2,
             "freshJobs": 2,
             "juniorJobs": 2,
             "sources": [
               "AdzunaIndia"
-            ],
-            "recommendedAction": "verify_direct_ats_now"
-          },
-          {
-            "company": "Mrsool",
-            "score": 148,
-            "jobs": 2,
-            "freshJobs": 1,
-            "juniorJobs": 2,
-            "sources": [
-              "Jooble"
-            ],
-            "recommendedAction": "verify_direct_ats_now"
-          },
-          {
-            "company": "Lyra Health",
-            "score": 148,
-            "jobs": 2,
-            "freshJobs": 1,
-            "juniorJobs": 2,
-            "sources": [
-              "Jooble"
-            ],
-            "recommendedAction": "verify_direct_ats_now"
-          },
-          {
-            "company": "Cxg",
-            "score": 142,
-            "jobs": 3,
-            "freshJobs": 1,
-            "juniorJobs": 1,
-            "sources": [
-              "Jooble"
             ],
             "recommendedAction": "verify_direct_ats_now"
           },
@@ -431,7 +376,51 @@
             "recommendedAction": "verify_direct_ats_now"
           },
           {
-            "company": "Pitney Bowes",
+            "company": "ReliaQuest",
+            "score": 97,
+            "jobs": 1,
+            "freshJobs": 1,
+            "juniorJobs": 1,
+            "sources": [
+              "AdzunaIndia"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          },
+          {
+            "company": "UnitedHealth Group",
+            "score": 97,
+            "jobs": 1,
+            "freshJobs": 1,
+            "juniorJobs": 1,
+            "sources": [
+              "AdzunaIndia"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          },
+          {
+            "company": "Wolters Kluwer",
+            "score": 97,
+            "jobs": 1,
+            "freshJobs": 1,
+            "juniorJobs": 1,
+            "sources": [
+              "AdzunaIndia"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          },
+          {
+            "company": "People tech",
+            "score": 97,
+            "jobs": 1,
+            "freshJobs": 1,
+            "juniorJobs": 1,
+            "sources": [
+              "AdzunaIndia"
+            ],
+            "recommendedAction": "verify_direct_ats_now"
+          },
+          {
+            "company": "Medi Assist",
             "score": 97,
             "jobs": 1,
             "freshJobs": 1,
@@ -444,33 +433,26 @@
         ]
       },
       "roleFirst": {
-        "generatedAt": "2026-08-14T19:30:39.378Z",
-        "roleLeadsFound": 39,
+        "generatedAt": "2026-09-01T17:38:33.034Z",
+        "roleLeadsFound": 36,
         "roleLeadsInspected": 20,
         "directAtsResolved": 5,
-        "goldRoleProducers": 2,
+        "goldRoleProducers": 1,
         "seedCandidatesAdded": 0,
-        "officialBacktraceQueue": 4,
+        "officialBacktraceQueue": 7,
         "decisions": {
-          "gold_role_producer": 2,
-          "reject_no_0_4_profile_match": 1,
-          "watch_open_level_profile_match": 1,
+          "reject_no_0_4_profile_match": 2,
           "reject_no_direct_ats_from_role_url": 15,
+          "watch_stale_junior_producer": 1,
+          "gold_role_producer": 1,
           "reject_stale_or_outside_preview_window": 1
         },
         "topGoldProducers": [
           {
-            "company": "Maersk",
-            "atsType": "workday",
+            "company": "Vertiv Group",
+            "atsType": "oracle_cloud",
             "trustedPreviewJunior": 1,
-            "producerScore": 292,
-            "nextAction": "keep_high_priority_junior_producer"
-          },
-          {
-            "company": "Teachmint",
-            "atsType": "keka",
-            "trustedPreviewJunior": 1,
-            "producerScore": 223,
+            "producerScore": 240,
             "nextAction": "keep_high_priority_junior_producer"
           }
         ]
@@ -479,45 +461,271 @@
     "resolver": {
       "stagesOk": 4,
       "stagesFailed": 0,
-      "verifiedWebRawJobs": 1,
-      "verifiedWebCompanyLeads": 1,
-      "verifiedWebVerifyNow": 1,
+      "verifiedWebRawJobs": 4,
+      "verifiedWebCompanyLeads": 3,
+      "verifiedWebVerifyNow": 3,
       "platformCompanyLeads": 40,
-      "platformResolveOfficialNext": 1,
-      "platformExistingOfficialAudit": 1,
-      "platformRemoteFreshStrongLeads": 2,
+      "platformResolveOfficialNext": 5,
+      "platformExistingOfficialAudit": 4,
+      "platformRemoteFreshStrongLeads": 5,
       "backtraceRows": 3,
       "goldTargets": 3,
       "scoutNowRows": 0,
-      "directAtsTargetJobs": 5,
+      "directAtsTargetJobs": 13,
       "directAtsNewArrivals": 0
     },
     "scout": {
-      "checked": 6,
+      "checked": 15,
       "passed": 1,
-      "failed": 5,
+      "failed": 14,
       "failedByDecision": {
-        "fail_no_0_4_profile_match": 2,
-        "fail_stale_or_outside_preview_window": 3
+        "fail_no_0_4_profile_match": 8,
+        "fail_stale_or_outside_preview_window": 4,
+        "fail_empty_or_dead_ats": 2
       },
       "promotionCandidates": 1
     },
     "sourceHealth": {
       "sourcesConfigured": 10,
       "sourcesEnabled": 7,
-      "sourcesWithJobs": 1,
-      "sourcesWithZeroJobs": 6,
+      "sourcesWithJobs": 4,
+      "sourcesWithZeroJobs": 3,
       "sourcesFailed": 0,
-      "rawJobs": 8,
-      "uniqueJobs": 8,
-      "passedIndia": 8,
-      "passedFresh": 8,
-      "passedIndiaFresh": 8,
-      "passedProfile": 8,
-      "remote": 8,
-      "hybrid": 0,
-      "onsite": 0
+      "rawJobs": 435,
+      "uniqueJobs": 361,
+      "passedIndia": 262,
+      "passedFresh": 100,
+      "passedIndiaFresh": 61,
+      "passedProfile": 10,
+      "remote": 3,
+      "hybrid": 2,
+      "onsite": 5
     }
   },
-  "stages": []
+  "stages": [
+    {
+      "name": "tavily_fresh_remote_discovery",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-tavily-fresh-remote-discovery.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:36:42.589Z",
+      "finishedAt": "2026-09-01T17:36:42.759Z",
+      "durationMs": 170,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }\nWeb discovery skipped: daily query limit would be exceeded\nUsed today: 20\nRequested: 20\nRemaining: 0\nSet WEB_DISCOVERY_FORCE=1 only when you intentionally want another paid/credit-consuming run.\nReport: D:\\job hunting agent\\reports\\web-discovery-fresh-remote-latest.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "jobspipe_smoke",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/run-jobspipe-discovery.js --smoke",
+      "required": false,
+      "startedAt": "2026-09-01T17:36:42.759Z",
+      "finishedAt": "2026-09-01T17:36:50.393Z",
+      "durationMs": 7634,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }\nJobsPipe smoke ok.\nReport: reports\\jobspipe-smoke-latest.md\nKPI: raw=0, indiaValid=0, profileFit=0, trusted=0, official=0, credits=1\n",
+      "stderr": ""
+    },
+    {
+      "name": "mixed_source_api_gate",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-mixed-source-gate-report.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:36:50.393Z",
+      "finishedAt": "2026-09-01T17:37:33.849Z",
+      "durationMs": 43456,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }\nAuditing adzuna_verified_india...\nadzuna_verified_india: raw=1 profile=1 verifiedSource=0 decision=live_verified_source_no_visible_rows_in_this_run\nAuditing adzuna_india...\nadzuna_india: raw=126 profile=39 verifiedSource=32 decision=candidate_for_verified_source_promotion\nAuditing findwork...\nfindwork: raw=293 profile=8 verifiedSource=2 decision=keep_discovery_measure_again\nWrote reports\\mixed-source-gate-latest.json\nWrote reports\\mixed-source-gate-latest.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "junior_api_company_discovery",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/discover-junior-source-leads.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:37:33.851Z",
+      "finishedAt": "2026-09-01T17:37:41.799Z",
+      "durationMs": 7948,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\nJunior Source Discovery Leads\nRaw jobs: 139\nScored jobs: 63\nCompany leads: 41\nReport: D:\\job hunting agent\\reports\\junior-source-discovery-leads.json\nVerifier queue: D:\\job hunting agent\\reports\\junior-source-discovery-leads-verification-queue.txt\n\nTop companies to verify:\n- Mastercard | verify_direct_ats_now | score=753 | fresh=4 | junior=10 | sources=AdzunaIndia,Jooble\n- ANSR | verify_direct_ats_now | score=194 | fresh=2 | junior=2 | sources=AdzunaIndia\n- The Hartford | verify_direct_ats_now | score=194 | fresh=2 | junior=2 | sources=AdzunaIndia\n- Amgen | verify_direct_ats_now | score=194 | fresh=2 | junior=2 | sources=AdzunaIndia\n- Weekday | verify_direct_ats_now | score=113 | fresh=1 | junior=1 | sources=Jooble\n- ReliaQuest | verify_direct_ats_now | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia\n- UnitedHealth Group | verify_direct_ats_now | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia\n- Wolters Kluwer | verify_direct_ats_now | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia\n- People tech | verify_direct_ats_now | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia\n- Medi Assist | verify_direct_ats_now | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia\n- First Citizens India | verify_direct_ats_now | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia\n- Jeppesen ForeFlight | verify_direct_ats_now | score=97 | fresh=1 | junior=1 | sources=AdzunaIndia\n",
+      "stderr": ""
+    },
+    {
+      "name": "tavily_discovery_handoff",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/handoff-tavily-discovery-leads.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:37:41.800Z",
+      "finishedAt": "2026-09-01T17:37:41.904Z",
+      "durationMs": 104,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "Tavily Discovery Handoff\nPromote candidates read: 0\nAppended manual rows: 0\nUpdated manual rows: 0\nPlatform job leads: 0\nReport: reports\\tavily-discovery-handoff-latest.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "tavily_platform_leads_ingest",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/ingest-tavily-platform-leads.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:37:41.904Z",
+      "finishedAt": "2026-09-01T17:37:41.987Z",
+      "durationMs": 83,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "Tavily platform leads ingest\nRaw leads: 0\nAccepted: 0\nRejected: 0\nOutput: data\\company-seeds\\tavily-platform-role-leads.json\nReport: reports\\tavily-platform-leads-ingest-latest.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "wellfound_export_ingest",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/ingest-wellfound-remote-export.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:37:41.987Z",
+      "finishedAt": "2026-09-01T17:37:42.074Z",
+      "durationMs": 87,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "Wellfound Remote Export Ingest\nSkipped: input text not found or empty\nInput: D:\\job hunting agent\\data\\company-seeds\\wellfound-remote-export.txt\nReport: D:\\job hunting agent\\reports\\wellfound-export-ingest-latest.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "wellfound_startup_source_discovery",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/run-wellfound-startup-source-discovery.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:37:42.076Z",
+      "finishedAt": "2026-09-01T17:37:42.368Z",
+      "durationMs": 292,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "Wellfound startup companies parsed: 71\nBacktrace now: 20\nSource leads: data\\company-seeds\\wellfound-startup-source-leads.json\nReport: reports\\wellfound-startup-radar-latest.md\nManual leads: 35\nActive manual leads: 35\nDisabled/example rows skipped: 0\nOfficial ATS candidates: 0\nCareers resolutions: 35\nRejected: 0\nReport: reports\\wellfound-startup-source-discovery-latest.md\nWellfound startup source pipeline: reports\\wellfound-startup-source-pipeline-latest.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "naukri_product_company_radar",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-naukri-product-company-radar-report.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:37:42.368Z",
+      "finishedAt": "2026-09-01T17:37:42.464Z",
+      "durationMs": 96,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "Naukri product companies parsed: 44\nBacktrace now: 0\nCheck next: 22\nSource leads: data\\company-seeds\\naukri-product-source-leads.json\nReport: reports\\naukri-product-company-radar-latest.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "cutshort_export_ingest",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/ingest-cutshort-remote-export.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:37:42.465Z",
+      "finishedAt": "2026-09-01T17:37:42.639Z",
+      "durationMs": 174,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "Cutshort Remote Export Ingest\nSkipped: input text not found or empty\nInput: D:\\job hunting agent\\data\\company-seeds\\cutshort-remote-export.txt\nReport: D:\\job hunting agent\\reports\\cutshort-export-ingest-latest.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "manual_remote_source_discovery",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-manual-remote-source-discovery.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:37:42.641Z",
+      "finishedAt": "2026-09-01T17:37:42.815Z",
+      "durationMs": 174,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "Manual leads: 54\nActive manual leads: 53\nDisabled/example rows skipped: 1\nOfficial ATS candidates: 44\nCareers resolutions: 0\nRejected: 5\nReport: reports\\manual-remote-source-discovery-latest.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "role_first_gold_pipeline",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-role-first-junior-gold-pipeline.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:37:42.815Z",
+      "finishedAt": "2026-09-01T17:38:33.068Z",
+      "durationMs": 50253,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }\n[1/20] Inspecting SDE 1-Android Developer at Teachmint\n[2/20] Inspecting Software Engineer I (Java, Springboot) at AdzunaIndia\n[3/20] Inspecting Quality Engineer at The Hartford\n[4/20] Inspecting Software Engineer I at AdzunaIndia\n[5/20] Inspecting Software Engineer I at AdzunaIndia\n[6/20] Inspecting Quality Engineer at The Hartford\n[7/20] Inspecting Software Development Engineer I(Full Stack) at Amgen\n[8/20] Inspecting Software Development Engineer I(Full Stack) at Amgen\n[9/20] Inspecting Associate Software Engineer at Maersk\n[10/20] Inspecting Software Engineer I (C#.Net, Rest API)_2-4 Yrs_Bangalore/Pune at AdzunaIndia\n[11/20] Inspecting Associate Software Engineer – Business Intelligence at AdzunaIndia\n[12/20] Inspecting Full Stack Engineer - Spring Boot + React at Matrix Requirements\n[13/20] Inspecting Full Stack Engineer at Gravity AI\n[14/20] Inspecting Full Stack Engineer Intern at PNEUMA\n[15/20] Inspecting Software Engineer Intern at Venwiz\n[16/20] Inspecting Full Stack SDE at CT Nova\n[17/20] Inspecting Software Engineering Intern at Scrut Automation\n[18/20] Inspecting Associate Engineer Software at Vertiv Group\n[19/20] Inspecting Junior Software Engineer - Associate at AdzunaIndia\n[20/20] Inspecting Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu at Canonical\nRole-first junior gold pipeline complete\nRole leads found: 36\nRole leads inspected: 20\nGold role producers: 1\nNew seed candidates added: 0\nOfficial backtrace queue: 7\nSeed output: D:\\job hunting agent\\data\\company-seeds\\role-first-junior-direct-ats-candidates.json\nReport: D:\\job hunting agent\\reports\\role-first-junior-gold-pipeline-latest.json\nOfficial queue: D:\\job hunting agent\\reports\\role-first-official-backtrace-queue-latest.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "fresh_direct_ats_resolver",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/run-fresh-direct-ats-resolver.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:38:33.068Z",
+      "finishedAt": "2026-09-01T17:41:45.205Z",
+      "durationMs": 192137,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }\nFresh direct ATS resolver started.\n\n=== verified_web_promotion_leads ===\n◇ injected env (0) from .env // tip: ⌘ override existing { override: true }\nVerified Web promotion leads\nRaw jobs: 4\nCompany leads: 3\nVerify now: 3\nExisting radar: 0\n- [verify_direct_ats_now] Amgen jobs=2 junior=2 score=100\n- [verify_direct_ats_now] Mactores jobs=1 junior=1 score=100\n- [verify_direct_ats_now] Alpha jobs=1 junior=0 score=84\nReport: D:\\job hunting agent\\reports\\verified-web-promotion-leads.json\n\n=== verified_platform_company_inbox ===\n◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]\nVerified Platform Company Inbox\nRaw jobs: 85\nCompany leads: 40\nResolve official next: 5\nExisting official audit: 4\nRemote fresh strong leads: 5\nReport: D:\\job hunting agent\\reports\\verified-platform-company-inbox-latest.md\nSeed inbox: D:\\job hunting agent\\data\\company-seeds\\verified-platform-company-inbox.json\n\n=== visible_winner_official_backtrace ===\n◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]\n[1/3] Inspecting Full Stack Engineer - Spring Boot + React at Matrix Requirements\n[2/3] Inspecting Full Stack Engineer at Gravity AI\n[3/3] Inspecting Software Engineer at TrickCV\nRole-first junior gold pipeline complete\nRole leads found: 3\nRole leads inspected: 3\nGold role producers: 0\nNew seed candidates added: 0\nOfficial backtrace queue: 3\nSeed output: D:\\job hunting agent\\data\\company-seeds\\role-first-junior-direct-ats-candidates.json\nReport: D:\\job hunting agent\\reports\\visible-winner-role-first-gold-pipeline-latest.json\nOfficial queue: D:\\job hunting agent\\reports\\visible-winner-official-backtrace-queue-latest.json\n\n=== gold_source_resolver ===\nGold targets: 3\nTelegram winner rows: 0\nScout-now rows: 0\nReport: reports\\gold-source-resolver-latest.md\n\nFresh direct ATS resolver ok.\nReport: reports\\fresh-direct-ats-resolver-latest.md\n",
+      "stderr": ""
+    },
+    {
+      "name": "radar_candidate_scout",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/radar-scout.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:41:45.205Z",
+      "finishedAt": "2026-09-01T17:42:20.854Z",
+      "durationMs": 35649,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }\nRadar Scout\nTarget: Software Engineer | 0-4 years | India / Remote\nApproved measure: 0\nCandidate verification: 15\ncandidate 2/15 Carelon Global Solutions: direct=24 strict=5 preview=0 fail_no_0_4_profile_match\ncandidate 1/15 Altera: direct=37 strict=10 preview=0 fail_no_0_4_profile_match\ncandidate 4/15 Bare: direct=0 strict=0 preview=0 fail_empty_or_dead_ats\ncandidate 5/15 Careway Health: direct=3 strict=1 preview=0 fail_stale_or_outside_preview_window\ncandidate 6/15 Elevenlabs: direct=250 strict=17 preview=0 fail_no_0_4_profile_match\ncandidate 7/15 Soulside AI: direct=8 strict=1 preview=1 pass_promotion_candidate_0_4\ncandidate 8/15 Tempo: direct=9 strict=5 preview=0 fail_stale_or_outside_preview_window\ncandidate 9/15 Wisdom AI: direct=16 strict=8 preview=0 fail_no_0_4_profile_match\ncandidate 3/15 Clario: direct=37 strict=8 preview=0 fail_no_0_4_profile_match\ncandidate 10/15 Peoplegrove: direct=15 strict=14 preview=0 fail_no_0_4_profile_match\ncandidate 12/15 Termgrid Inc.: direct=5 strict=5 preview=0 fail_stale_or_outside_preview_window\ncandidate 11/15 Smart Working Solutions: direct=28 strict=15 preview=0 fail_no_0_4_profile_match\ncandidate 14/15 OPSWAT: direct=3 strict=3 preview=0 fail_stale_or_outside_preview_window\ncandidate 15/15 Perch Energy: direct=0 strict=0 preview=0 fail_empty_or_dead_ats\ncandidate 13/15 Veeva Systems: direct=881 strict=30 preview=0 fail_no_0_4_profile_match\n\nRadar Scout Summary\n┌───────────────────────────┬────────┐\n│ (index)                   │ Values │\n├───────────────────────────┼────────┤\n│ approvedMeasured          │ 0      │\n│ candidatesChecked         │ 15     │\n│ passed                    │ 1      │\n│ failed                    │ 14     │\n│ currentPreviewQualified   │ 0      │\n│ potentialPreviewQualified │ 1      │\n└───────────────────────────┴────────┘\nReport: D:\\job hunting agent\\reports\\radar-scout\\latest.json\nPassed: D:\\job hunting agent\\reports\\radar-scout\\passed.json\nFailed: D:\\job hunting agent\\reports\\radar-scout\\failed.json\nPromotion candidates: D:\\job hunting agent\\reports\\radar-scout\\promotion-candidates.json\n",
+      "stderr": ""
+    },
+    {
+      "name": "daily_quality_gate",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-daily-quality-gate-report.js",
+      "required": true,
+      "startedAt": "2026-09-01T17:42:20.854Z",
+      "finishedAt": "2026-09-01T17:45:33.709Z",
+      "durationMs": 192855,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }\n2/120 Honeywell: direct=67 india=13 fresh=23 profile=0 india_fresh_but_rejected\n3/120 JPMorgan Chase: direct=105 india=10 fresh=45 profile=0 india_fresh_but_rejected\n4/120 KLDiscovery: direct=16 india=5 fresh=3 profile=0 india_fresh_but_rejected\n5/120 NielsenIQ: direct=87 india=17 fresh=87 profile=2 profile_passed_supply\n1/120 BrowserStack: direct=14 india=13 fresh=8 profile=0 india_fresh_but_rejected\n6/120 Pavago: direct=16 india=6 fresh=4 profile=0 india_fresh_but_rejected\n7/120 Apollo.io: direct=1 india=1 fresh=0 profile=0 india_but_not_fresh\n9/120 Cloudflare: direct=7 india=4 fresh=1 profile=0 india_but_not_fresh\n10/120 Datadog: direct=9 india=5 fresh=1 profile=0 india_fresh_but_rejected\n12/120 G-P: direct=4 india=4 fresh=0 profile=0 india_but_not_fresh\n11/120 Elastic: direct=10 india=10 fresh=5 profile=0 india_fresh_but_rejected\n13/120 GitLab: direct=10 india=10 fresh=3 profile=0 india_fresh_but_rejected\n14/120 HackerRank: direct=10 india=10 fresh=2 profile=1 profile_passed_supply\n15/120 Headout: direct=6 india=6 fresh=0 profile=0 india_but_not_fresh\n8/120 Canonical: direct=10 india=10 fresh=0 profile=0 india_but_not_fresh\n16/120 InfoTrust: direct=0 india=0 fresh=0 profile=0 empty_board\n19/120 Oliv AI: direct=1 india=1 fresh=0 profile=0 india_but_not_fresh\n17/120 MongoDB: direct=10 india=10 fresh=0 profile=0 india_but_not_fresh\n18/120 Okta: direct=9 india=9 fresh=3 profile=0 india_fresh_but_rejected\n20/120 Postman: direct=8 india=4 fresh=0 profile=0 india_but_not_fresh\n21/120 Sezzle: direct=5 india=5 fresh=1 profile=0 india_fresh_but_rejected\n22/120 SingleStore: direct=5 india=5 fresh=0 profile=0 india_but_not_fresh\n24/120 Emergence Software: direct=16 india=8 fresh=1 profile=0 india_but_not_fresh\n25/120 Everis: direct=1 india=1 fresh=0 profile=0 india_but_not_fresh\n27/120 Mem0: direct=4 india=1 fresh=2 profile=1 profile_passed_supply\n26/120 Inflection.io: direct=2 india=1 fresh=0 profile=0 india_but_not_fresh\n23/120 YipitData: direct=7 india=6 fresh=1 profile=0 india_fresh_but_rejected\n28/120 Outmarket AI: direct=22 india=12 fresh=2 profile=0 india_but_not_fresh\n29/120 Skylo: direct=42 india=9 fresh=13 profile=0 india_fresh_but_rejected\n30/120 Weave: direct=25 india=4 fresh=7 profile=0 india_fresh_but_rejected\n33/120 Mindtickle: direct=17 india=16 fresh=1 profile=0 india_fresh_but_rejected\n32/120 Drivetrain: direct=25 india=20 fresh=0 profile=0 india_but_not_fresh\n31/120 Binance: direct=268 india=3 fresh=24 profile=0 india_but_not_fresh\n34/120 Benchmark Construction Technology: direct=3 india=3 fresh=0 profile=0 india_but_not_fresh\n35/120 ByteSimplified: direct=0 india=0 fresh=0 profile=0 empty_board\n36/120 CodeVector: direct=0 india=0 fresh=0 profile=0 empty_board\n37/120 Crop.photo: direct=1 india=1 fresh=1 profile=1 profile_passed_supply\n38/120 Football Paradise: direct=0 india=0 fresh=0 profile=0 empty_board\n41/120 Nugen Intelligence: direct=0 india=0 fresh=0 profile=0 empty_board\n40/120 Matrice AI: direct=0 india=0 fresh=0 profile=0 empty_board\n42/120 StackBinary: direct=0 india=0 fresh=0 profile=0 empty_board\n43/120 StepSecurity: direct=0 india=0 fresh=0 profile=0 empty_board\n44/120 Troopr.ai: direct=0 india=0 fresh=0 profile=0 empty_board\n39/120 Gravity AI: direct=0 india=0 fresh=0 profile=0 empty_board\n46/120 Veloxio Technologies: direct=0 india=0 fresh=0 profile=0 empty_board\n47/120 Vitraga: direct=0 india=0 fresh=0 profile=0 empty_board\n45/120 Veloria Te\n... truncated 5888 chars",
+      "stderr": ""
+    },
+    {
+      "name": "source_health",
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/build-source-health-report.js",
+      "required": false,
+      "startedAt": "2026-09-01T17:45:33.710Z",
+      "finishedAt": "2026-09-01T17:46:18.556Z",
+      "durationMs": 44846,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ok": true,
+      "stdout": "◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]\nProductCompanyRadar: 430 jobs from 21/30 companies (offset=30, total=133, concurrency=2)\nSource health report: D:\\job hunting agent\\reports\\source-health-latest.md\nSources=10, raw=435, profile=10, remote=3\n",
+      "stderr": ""
+    }
+  ]
 }

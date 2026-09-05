@@ -1,0 +1,199 @@
+{
+  "generatedAt": "2026-09-05T08:03:27.496Z",
+  "purpose": "Convert verified board winners into official company/ATS sources before ProductCompanyRadar promotion.",
+  "rule": "No board-only promotion. Promote only after a supported official ATS/company source passes India, freshness, role, and 0-4 gates.",
+  "targetUser": {
+    "id": "role-first-junior-gold-software-0-4",
+    "job_role": "Software Engineer",
+    "keywords": "software engineer, associate software engineer, software engineer i, sde i, sde 1, backend, frontend, full stack, fullstack, mobile, react native, java, python, javascript, react, node",
+    "location": "India / Remote",
+    "experience_level": "0-4 years"
+  },
+  "summary": {
+    "roleLeadsInspected": 6,
+    "queueCompanies": 6,
+    "directAtsResolved": 0,
+    "goldRoleProducers": 0
+  },
+  "queue": [
+    {
+      "company": "ParallelDots",
+      "title": "Backend Developer",
+      "location": "Remote India",
+      "posted": "",
+      "source": "CutshortPlatformDiscovery",
+      "sourceFile": "data\\company-seeds\\mission-role-first-intake-leads.json",
+      "roleUrl": "https://cutshort.io/job/Backend-Developer-Paralleldots-BMBjneUr",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 160,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [],
+      "officialDiscoveryUrls": [
+        "https://blog.paralleldots.com/"
+      ],
+      "searchQueries": [
+        "\"ParallelDots\" careers \"Backend Developer\"",
+        "\"ParallelDots\" jobs \"Backend Developer\"",
+        "\"ParallelDots\" \"Backend Developer\" \"India\"",
+        "\"ParallelDots\" software engineer careers India remote",
+        "\"ParallelDots\" Greenhouse jobs",
+        "\"ParallelDots\" Lever jobs",
+        "\"ParallelDots\" Ashby jobs",
+        "\"ParallelDots\" Workable jobs"
+      ],
+      "nextAction": "inspect_discovered_official_url_for_supported_ats"
+    },
+    {
+      "company": "UnQue Cloudbook",
+      "title": "Software Engineer Intern | Part-time | 3.5k pm INR",
+      "location": "Remote India",
+      "posted": "",
+      "source": "WellfoundPlatformDiscovery",
+      "sourceFile": "data\\company-seeds\\mission-role-first-intake-leads.json",
+      "roleUrl": "https://wellfound.com/jobs/4523651-software-engineer-intern-part-time-clone",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 155,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [
+        "https://wellfound.com/company/unque/jobs",
+        "https://wellfound.com/company/gyrus-ai/jobs",
+        "https://wellfound.com/company/teamepyc/jobs",
+        "https://wellfound.com/company/cypherock-wallet/jobs"
+      ],
+      "officialDiscoveryUrls": [],
+      "searchQueries": [
+        "\"UnQue Cloudbook\" careers \"Software Engineer Intern | Part-time | 3.5k pm INR\"",
+        "\"UnQue Cloudbook\" jobs \"Software Engineer Intern | Part-time | 3.5k pm INR\"",
+        "\"UnQue Cloudbook\" \"Software Engineer Intern | Part-time | 3.5k pm INR\" \"India\"",
+        "\"UnQue Cloudbook\" software engineer careers India remote",
+        "\"UnQue Cloudbook\" Greenhouse jobs",
+        "\"UnQue Cloudbook\" Lever jobs",
+        "\"UnQue Cloudbook\" Ashby jobs",
+        "\"UnQue Cloudbook\" Workable jobs"
+      ],
+      "nextAction": "find_official_careers_url_or_supported_ats"
+    },
+    {
+      "company": "Vested Finance",
+      "title": "Software Engineer",
+      "location": "Remote India",
+      "posted": "",
+      "source": "WellfoundPlatformDiscovery",
+      "sourceFile": "data\\company-seeds\\mission-role-first-intake-leads.json",
+      "roleUrl": "https://wellfound.com/jobs/4417465-software-engineer",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 155,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [
+        "https://wellfound.com/company/vested-finance-1/jobs",
+        "https://wellfound.com/company/gyrus-ai/jobs",
+        "https://wellfound.com/company/teamepyc/jobs",
+        "https://wellfound.com/company/oni-cares/jobs"
+      ],
+      "officialDiscoveryUrls": [],
+      "searchQueries": [
+        "\"Vested Finance\" careers \"Software Engineer\"",
+        "\"Vested Finance\" jobs \"Software Engineer\"",
+        "\"Vested Finance\" \"Software Engineer\" \"India\"",
+        "\"Vested Finance\" software engineer careers India remote",
+        "\"Vested Finance\" Greenhouse jobs",
+        "\"Vested Finance\" Lever jobs",
+        "\"Vested Finance\" Ashby jobs",
+        "\"Vested Finance\" Workable jobs"
+      ],
+      "nextAction": "find_official_careers_url_or_supported_ats"
+    },
+    {
+      "company": "FurtherAI | Y Combinator",
+      "title": "Software Engineer - Backend/Fullstack [India]",
+      "location": "Remote India",
+      "posted": "",
+      "source": "YCPlatformDiscovery",
+      "sourceFile": "data\\company-seeds\\mission-role-first-intake-leads.json",
+      "roleUrl": "https://www.ycombinator.com/companies/furtherai/jobs/YZZvimn-software-engineer-backend-fullstack-india",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 145,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [],
+      "officialDiscoveryUrls": [
+        "https://www.furtherai.com/",
+        "https://furtherai-vision-testing-8d52586d476858.webflow.io/blog/furtherai-now-available-in-the-microsoft-marketplace",
+        "https://app.furtherai.com/",
+        "https://furtherai-vision-testing-8d52586d476858.webflow.io/blog?company=News"
+      ],
+      "searchQueries": [
+        "\"FurtherAI | Y Combinator\" careers \"Software Engineer - Backend/Fullstack [India]\"",
+        "\"FurtherAI | Y Combinator\" jobs \"Software Engineer - Backend/Fullstack [India]\"",
+        "\"FurtherAI | Y Combinator\" \"Software Engineer - Backend/Fullstack [India]\" \"India\"",
+        "\"FurtherAI | Y Combinator\" software engineer careers India remote",
+        "\"FurtherAI | Y Combinator\" Greenhouse jobs",
+        "\"FurtherAI | Y Combinator\" Lever jobs",
+        "\"FurtherAI | Y Combinator\" Ashby jobs",
+        "\"FurtherAI | Y Combinator\" Workable jobs"
+      ],
+      "nextAction": "inspect_discovered_official_url_for_supported_ats"
+    },
+    {
+      "company": "Scionecx Private Limited",
+      "title": "Backend Developer",
+      "location": "Remote India",
+      "posted": "",
+      "source": "CutshortPlatformDiscovery",
+      "sourceFile": "data\\company-seeds\\mission-role-first-intake-leads.json",
+      "roleUrl": "https://cutshort.io/job/Backend-Developer-Scionecx-Private-Limited-RiedktOp",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 140,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "searchQueries": [
+        "\"Scionecx Private Limited\" careers \"Backend Developer\"",
+        "\"Scionecx Private Limited\" jobs \"Backend Developer\"",
+        "\"Scionecx Private Limited\" \"Backend Developer\" \"India\"",
+        "\"Scionecx Private Limited\" software engineer careers India remote",
+        "\"Scionecx Private Limited\" Greenhouse jobs",
+        "\"Scionecx Private Limited\" Lever jobs",
+        "\"Scionecx Private Limited\" Ashby jobs",
+        "\"Scionecx Private Limited\" Workable jobs"
+      ],
+      "nextAction": "find_official_careers_url_or_supported_ats"
+    },
+    {
+      "company": "unmatched",
+      "title": "Remote Backend engineer (full stack able) for a US startup",
+      "location": "Remote India",
+      "posted": "",
+      "source": "CutshortPlatformDiscovery",
+      "sourceFile": "data\\company-seeds\\mission-role-first-intake-leads.json",
+      "roleUrl": "https://cutshort.io/job/Remote-Backend-engineer-full-stack-able-for-a-US-startup-Chennai-remote-Bengaluru-Bangalore-Hyderabad-unmatched-Em7PL7eX",
+      "decision": "reject_no_direct_ats_from_role_url",
+      "reason": "board_or_backup_role_did_not_expose_supported_direct_ats",
+      "priorityScore": 140,
+      "directAtsCandidates": [],
+      "knownRadarCompany": null,
+      "companyPages": [],
+      "officialDiscoveryUrls": [],
+      "searchQueries": [
+        "\"unmatched\" careers \"Remote Backend engineer (full stack able) for a US startup\"",
+        "\"unmatched\" jobs \"Remote Backend engineer (full stack able) for a US startup\"",
+        "\"unmatched\" \"Remote Backend engineer (full stack able) for a US startup\" \"India\"",
+        "\"unmatched\" software engineer careers India remote",
+        "\"unmatched\" Greenhouse jobs",
+        "\"unmatched\" Lever jobs",
+        "\"unmatched\" Ashby jobs",
+        "\"unmatched\" Workable jobs"
+      ],
+      "nextAction": "find_official_careers_url_or_supported_ats"
+    }
+  ]
+}

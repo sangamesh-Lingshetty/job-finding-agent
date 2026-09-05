@@ -59,6 +59,8 @@ function parsePostedDate(text = "", today = TODAY) {
   }
   const days = value.match(/\b(?:posted|reposted):?\s*(\d+)\s+days?\s+ago\b/);
   if (days) return addDays(today, -Number(days[1]));
+  const weeks = value.match(/\b(?:posted|reposted):?\s*(\d+)\s+weeks?\s+ago\b/);
+  if (weeks) return addDays(today, -Number(weeks[1]) * 7);
   const months = value.match(/\b(?:posted|reposted):?\s*(\d+)\s+months?\s+ago\b/);
   if (months) return addDays(today, -Number(months[1]) * 30);
   const years = value.match(/\b(?:posted|reposted):?\s*(\d+)\s+years?\s+ago\b/);

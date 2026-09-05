@@ -1,6 +1,6 @@
 # Radar Scout
 
-Generated: 2026-08-20T14:46:21.639Z
+Generated: 2026-09-01T17:42:20.808Z
 
 ## Target Profile
 
@@ -10,20 +10,24 @@ Generated: 2026-08-20T14:46:21.639Z
 
 ## Summary
 
-- Approved companies measured: 1
-- Verification candidates checked: 0
+- Approved companies measured: 0
+- Verification candidates checked: 15
 - Verification offset: 0
-- Passed promotion candidates: 0
-- Failed candidates: 0
-- Current approved preview qualified: 1
+- Passed promotion candidates: 1
+- Failed candidates: 14
+- Current approved preview qualified: 0
 - Potential preview qualified with passed candidates: 1
 
 ## Passed Candidates
 
-_No promotion candidates passed this run._
+- Soulside AI: ashby:Soulside AI | visible=1 | qualified=1 | strictIndia=1
+  - Frontend Engineer (India/Remote) | India, Remote | 2026-08-27 | score=92
 
 ## Failure Reasons
 
+- fail_no_0_4_profile_match: 8
+- fail_stale_or_outside_preview_window: 4
+- fail_empty_or_dead_ats: 2
 
 ## Rule
 

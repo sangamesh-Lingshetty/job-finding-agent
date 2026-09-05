@@ -1,6 +1,6 @@
 # Manual Remote Source Discovery
 
-Generated: 2026-08-24T19:02:57.498Z
+Generated: 2026-09-01T17:37:42.332Z
 
 This is report-only supply discovery. It does not change preview, Telegram, cache, or ProductCompanyRadar.
 

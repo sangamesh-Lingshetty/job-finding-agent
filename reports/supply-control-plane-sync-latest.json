@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-09-05T08:04:58.725Z",
+  "activeDeliveryChanged": false,
+  "config": {
+    "memoryPath": "data\\supply-memory\\state.json",
+    "outputJson": "reports\\supply-control-plane-sync-latest.json",
+    "outputMd": "reports\\supply-control-plane-sync-latest.md",
+    "writeDb": false,
+    "supabaseConfigured": true,
+    "fingerprintLimit": "all",
+    "batchSize": 200
+  },
+  "memorySummary": {
+    "companies": 628,
+    "surfaces": 405,
+    "verifiedSurfaces": 248,
+    "candidateSurfaces": 132,
+    "pendingResolutionCompanies": 417,
+    "rawJobSignals": 487,
+    "jobFingerprints": 14782,
+    "activeJobFingerprints": 14782,
+    "neverCheckedSurfaces": 16,
+    "checkedSurfaces": 389,
+    "tierA": 223,
+    "tierB": 50,
+    "tierC": 132,
+    "producingSurfaces": 198,
+    "missionProducingSurfaces": 123,
+    "lastCrawlRuns": 50
+  },
+  "payloadCounts": {
+    "supply_companies": 628,
+    "supply_hiring_surfaces": 405,
+    "supply_producer_scores": 405,
+    "supply_job_fingerprints": 14782,
+    "supply_discovered_jobs": 15269,
+    "supply_job_verdicts": 14782,
+    "supply_crawl_runs": 50,
+    "supply_source_resolution_queue": 487
+  },
+  "upserts": [],
+  "skippedReason": "dry_run"
+}

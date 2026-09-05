@@ -35,6 +35,7 @@ const PREVIEW_CACHE_PAGE_SIZE = 1000;
 const PREVIEW_FALLBACK_MIN_SCORE = 58;
 const PREVIEW_APPLY_TODAY_LIMIT = 5;
 const PREVIEW_GOOD_BACKUP_LIMIT = Number.POSITIVE_INFINITY;
+const PREVIEW_RECENT_STRONG_REMOTE_LIMIT = Number.POSITIVE_INFINITY;
 const PREVIEW_EXPLORE_OLDER_LIMIT = Number.POSITIVE_INFINITY;
 const PREVIEW_VERIFIED_WEB_LIMIT = Number.POSITIVE_INFINITY;
 const PREVIEW_BACKGROUND_FILL_TARGET = 15;
@@ -150,6 +151,26 @@ function getAgeDays(value) {
   const time = getPostedTime(value);
   if (!time) return null;
   return (Date.now() - time) / 86400000;
+}
+
+function getRelativePreviewAge(value) {
+  const time = getPostedTime(value);
+  if (!time) return "";
+
+  const diffMs = Math.max(0, Date.now() - time);
+  const hours = Math.floor(diffMs / 3600000);
+
+  if (hours < 1) return "just now";
+  if (hours < 24) return `${hours}h ago`;
+
+  return `${Math.floor(hours / 24)}d ago`;
+}
+
+function getLastVerifiedLabel(freshness = {}) {
+  if (!freshness.last_seen_at) return "";
+
+  const age = getRelativePreviewAge(freshness.last_seen_at);
+  return age ? `Verified ${age}` : "";
 }
 
 function getPreviewSourceLabel(source) {
@@ -572,10 +593,17 @@ function emptyPreviewResult(message = "No jobs are available right now. Try agai
     stillFreshCount: 0,
     hiddenAfterCap: 0,
     sourceMix: {},
+    workModeCounts: { remote: 0, hybrid: 0, onsite: 0, other: 0 },
+    allFreshWorkModeCounts: { remote: 0, hybrid: 0, onsite: 0, other: 0 },
+    allOlderWorkModeCounts: { remote: 0, hybrid: 0, onsite: 0, other: 0 },
+    remoteMatchCount: 0,
+    backupMatchCount: 0,
+    requestedWorkMode: "",
     freshnessWindowDays: CONFIG.PREVIEW_GOOD_BACKUP_MAX_JOB_AGE_DAYS,
     maxBackupWindowDays: CONFIG.PREVIEW_MAX_JOB_AGE_DAYS,
     applyToday: [],
     goodBackup: [],
+    recentStrongRemote: [],
     exploreOlder: [],
     verifiedWeb: [],
     agentReport: {
@@ -605,6 +633,7 @@ function buildPreviewQueueJob(item, user, lane) {
   const tierByLane = {
     apply_today: "Apply Today",
     good_backup: "Strong Match",
+    recent_strong_remote: "Recent Strong Remote",
     explore_older: "Explore Older",
     verified_web:
       sourceLabel === "Verified Startup Source"
@@ -628,6 +657,7 @@ function buildPreviewQueueJob(item, user, lane) {
     freshnessBucket: freshness.bucket,
     freshnessLabel: freshness.label,
     freshnessRank: freshness.rank,
+    lastVerifiedLabel: getLastVerifiedLabel(freshness),
     firstSeenAgeHours,
     isNewArrival:
       firstSeenAgeHours !== null &&
@@ -711,6 +741,7 @@ function getRequestedPreviewWorkMode(location = "") {
     !rawLocation ||
     rawLocation === "india / remote" ||
     rawLocation === "india/remote" ||
+    rawLocation === "remote + hybrid backup" ||
     rawLocation === "all india modes"
   ) {
     return "";
@@ -746,6 +777,44 @@ function countPreviewWorkModes(jobs = []) {
   );
 }
 
+function getPreviewModeLabel(requestedWorkMode = "") {
+  if (requestedWorkMode === "remote") return "remote-first";
+  if (requestedWorkMode === "hybrid") return "hybrid";
+  if (requestedWorkMode === "onsite") return "onsite";
+  return "strong";
+}
+
+function buildPreviewResultMessage(result = {}) {
+  const displayedMatched = Number(result.displayedMatched || 0);
+  const recentStrongRemote = Number(result.recentStrongRemoteCount || 0);
+  if (displayedMatched <= 0 && recentStrongRemote <= 0) return result.message;
+
+  const modeLabel = getPreviewModeLabel(result.requestedWorkMode);
+  const remoteCount = Number(result.remoteMatchCount || 0);
+  const backupCount = Number(result.backupMatchCount || 0);
+  const newlyFound = Number(result.newArrivalCount || 0);
+  const stillFresh = Number(result.stillFreshCount || 0);
+  const windowDays = Number(result.freshnessWindowDays || 7);
+  const recentSuffix =
+    recentStrongRemote > 0
+      ? ` Also worth considering: ${recentStrongRemote} recent strong remote role${recentStrongRemote === 1 ? "" : "s"} from the 8-21 day window, re-verified recently and not counted as fresh.`
+      : "";
+
+  if (displayedMatched <= 0) {
+    return `No fresh ${modeLabel} jobs cleared the ${windowDays}-day gate right now.${recentSuffix} We never pad with filler.`;
+  }
+
+  if (result.requestedWorkMode === "remote") {
+    return `Showing ${displayedMatched} ${modeLabel} strong matches: ${newlyFound} newly found by NextOffer and ${stillFresh} still fresh from the ${windowDays}-day window. Hybrid backup jobs stay out of this view.${recentSuffix} We never pad with filler.`;
+  }
+
+  if (!result.requestedWorkMode && backupCount > 0) {
+    return `Showing ${displayedMatched} strong matches: ${remoteCount} remote-first and ${backupCount} India backup matches. ${newlyFound} newly found by NextOffer and ${stillFresh} still fresh from the ${windowDays}-day window.${recentSuffix} We never pad with filler.`;
+  }
+
+  return `Showing ${displayedMatched} ${modeLabel} strong matches: ${newlyFound} newly found by NextOffer and ${stillFresh} still fresh from the ${windowDays}-day window.${recentSuffix} We never pad with filler.`;
+}
+
 function scorePreviewJobs(jobs, user) {
   if (!jobs || jobs.length === 0) return emptyPreviewResult();
 
@@ -753,6 +822,7 @@ function scorePreviewJobs(jobs, user) {
   const queue = buildUserDecisionQueue(jobs, user, {
     applyTodayLimit: PREVIEW_APPLY_TODAY_LIMIT,
     goodBackupLimit: PREVIEW_GOOD_BACKUP_LIMIT,
+    recentStrongRemoteLimit: PREVIEW_RECENT_STRONG_REMOTE_LIMIT,
     exploreOlderLimit: PREVIEW_EXPLORE_OLDER_LIMIT,
     verifiedWebLimit: PREVIEW_VERIFIED_WEB_LIMIT,
     verifiedWebFreshnessWindow: "preview",
@@ -786,6 +856,18 @@ function scorePreviewJobs(jobs, user) {
   ]
     .filter(isPublicPreviewJob)
     .sort(compareFreshFirstPreviewJobs);
+  const recentStrongRemote = filterPreviewJobsByRequestedWorkMode(
+    (queue.recentStrongRemote || [])
+      .map((item) => buildPreviewQueueJob(item, user, "recent_strong_remote"))
+      .filter(isPublicPreviewJob)
+      .sort(compareFreshFirstPreviewJobs),
+    requestedWorkMode,
+  );
+  const allFreshWorkModeCounts = countPreviewWorkModes(publicCandidates);
+  const allOlderWorkModeCounts = countPreviewWorkModes([
+    ...recentStrongRemote,
+    ...olderCandidates,
+  ]);
   const shownJobs = filterPreviewJobsByRequestedWorkMode(
     publicCandidates,
     requestedWorkMode,
@@ -797,7 +879,7 @@ function scorePreviewJobs(jobs, user) {
     requestedWorkMode,
   );
   const verifiedWeb = shownJobs.filter((job) => job.lane === "verified_web");
-  const sourceMix = [...shownJobs, ...exploreOlder].reduce((counts, job) => {
+  const sourceMix = [...shownJobs, ...recentStrongRemote, ...exploreOlder].reduce((counts, job) => {
     const source = job.source || "Unknown";
     counts[source] = (counts[source] || 0) + 1;
     return counts;
@@ -805,9 +887,15 @@ function scorePreviewJobs(jobs, user) {
   const eligiblePool = shownJobs.length;
   const olderEligiblePool = exploreOlder.length;
   const displayedMatched = shownJobs.length;
+  const recentStrongRemoteCount = recentStrongRemote.length;
   const newArrivalCount = shownJobs.filter((job) => job.isNewArrival).length;
   const stillFreshCount = Math.max(0, displayedMatched - newArrivalCount);
   const workModeCounts = countPreviewWorkModes(shownJobs);
+  const remoteMatchCount = workModeCounts.remote || 0;
+  const backupMatchCount =
+    (workModeCounts.hybrid || 0) +
+    (workModeCounts.onsite || 0) +
+    (workModeCounts.other || 0);
 
   return {
     totalScanned: queue.totalScanned,
@@ -815,20 +903,26 @@ function scorePreviewJobs(jobs, user) {
     totalExperienceHidden: queue.breakdown.level,
     breakdown: queue.breakdown,
     hiddenByCompany: queue.hiddenByCompany || {},
-    totalMatched: eligiblePool + olderEligiblePool,
+    totalMatched: eligiblePool + recentStrongRemoteCount + olderEligiblePool,
     eligiblePool,
     olderEligiblePool,
     displayedMatched,
     newArrivalCount,
     stillFreshCount,
+    recentStrongRemoteCount,
     hiddenAfterCap: 0,
     sourceMix,
     workModeCounts,
+    allFreshWorkModeCounts,
+    allOlderWorkModeCounts,
+    remoteMatchCount,
+    backupMatchCount,
     requestedWorkMode,
     freshnessWindowDays: CONFIG.PREVIEW_GOOD_BACKUP_MAX_JOB_AGE_DAYS,
     maxBackupWindowDays: CONFIG.PREVIEW_MAX_JOB_AGE_DAYS,
     applyToday,
     goodBackup,
+    recentStrongRemote,
     exploreOlder,
     verifiedWeb,
     agentReport: queue.report,
@@ -973,12 +1067,8 @@ export default async function handler(req, res) {
         ? "cache_floor_met"
         : "filled",
     message:
-      (result.displayedMatched || 0) > 0
-        ? `Showing ${result.displayedMatched} strong matches: ${
-            result.newArrivalCount || 0
-          } newly found by NextOffer and ${
-            result.stillFreshCount || 0
-          } still fresh from the ${result.freshnessWindowDays || 7}-day window. We never pad with filler.`
+      (result.displayedMatched || result.recentStrongRemoteCount || 0) > 0
+        ? buildPreviewResultMessage(result)
         : result.message,
     ...result,
   });

@@ -21,7 +21,7 @@ const DEFAULT_PREVIEW_FORM = {
 };
 
 const PREVIEW_LOCATION_OPTIONS = [
-  { value: "India / Remote", label: "All India modes" },
+  { value: "India / Remote", label: "Remote + Hybrid backup" },
   { value: "Remote India", label: "Remote India" },
   { value: "Hybrid India", label: "Hybrid India" },
   { value: "Onsite India", label: "Onsite India" },
@@ -36,12 +36,12 @@ const PREVIEW_WORK_MODE_SECTIONS = [
   {
     key: "hybrid",
     title: "Hybrid India",
-    description: "Fresh hybrid matches after the remote tier.",
+    description: "Fresh hybrid backups after the remote tier.",
   },
   {
     key: "onsite",
     title: "Onsite India",
-    description: "Fresh onsite matches kept visible after remote and hybrid.",
+    description: "Fresh onsite matches shown only when you ask for onsite.",
   },
   {
     key: "other",
@@ -54,6 +54,7 @@ const EMPTY_PREVIEW_LANES = {
   topMatches: [],
   applyToday: [],
   goodBackup: [],
+  recentStrongRemote: [],
   exploreOlder: [],
   verifiedWeb: [],
 };
@@ -126,6 +127,7 @@ function normalizePreviewJob(job = {}) {
     freshnessLabel: getPreviewTextValue(job.freshnessLabel),
     source: getPreviewTextValue(job.source),
     workMode: getPreviewTextValue(job.workMode),
+    lastVerifiedLabel: getPreviewTextValue(job.lastVerifiedLabel),
     badges,
     company: getPreviewTextValue(job.company, "Company not listed"),
     title: getPreviewTextValue(job.title, "Untitled role"),
@@ -168,7 +170,14 @@ function getPreviewJobLabel(job) {
 
 function getPreviewJobTags(job) {
   const seen = new Set();
-  return [job.workMode, job.source, job.tier, job.freshnessLabel, ...job.badges]
+  return [
+    job.workMode,
+    job.source,
+    job.tier,
+    job.freshnessLabel,
+    job.lastVerifiedLabel,
+    ...job.badges,
+  ]
     .map((tag) => getPreviewTextValue(tag))
     .filter((tag) => {
       if (!tag) return false;
@@ -401,6 +410,7 @@ export default function Home() {
       topMatches,
       applyToday: normalizePreviewLane(data.applyToday),
       goodBackup: normalizePreviewLane(data.goodBackup),
+      recentStrongRemote: normalizePreviewLane(data.recentStrongRemote),
       exploreOlder: normalizePreviewLane(data.exploreOlder),
       verifiedWeb: normalizePreviewLane(data.verifiedWeb),
     };
@@ -409,6 +419,7 @@ export default function Home() {
       fallbackJobs.length &&
       !lanes.applyToday.length &&
       !lanes.goodBackup.length &&
+      !lanes.recentStrongRemote.length &&
       !lanes.exploreOlder.length &&
       !lanes.verifiedWeb.length
     ) {
@@ -419,7 +430,9 @@ export default function Home() {
       (lanes.applyToday.length +
         lanes.goodBackup.length +
         lanes.verifiedWeb.length);
-    const olderCount = lanes.exploreOlder.length;
+    const recentStrongRemoteCount =
+      Number(data.recentStrongRemoteCount) || lanes.recentStrongRemote.length;
+    const olderCount = recentStrongRemoteCount + lanes.exploreOlder.length;
     const visibleCount = freshVisibleCount + olderCount;
 
     setPreviewLanes(lanes);
@@ -431,13 +444,24 @@ export default function Home() {
       matched: Number(data.totalMatched) || 0,
       eligiblePool: Number(data.eligiblePool || data.totalMatched) || 0,
       olderEligiblePool: Number(data.olderEligiblePool) || olderCount,
+      recentStrongRemoteCount,
       newArrivalCount: Number(data.newArrivalCount) || 0,
       stillFreshCount: Number(data.stillFreshCount) || Math.max(0, freshVisibleCount),
+      remoteMatchCount:
+        Number(data.remoteMatchCount) ||
+        Number(data.workModeCounts?.remote) ||
+        lanes.topMatches.filter((job) => job.workMode === "remote").length,
+      backupMatchCount:
+        Number(data.backupMatchCount) ||
+        Number(data.workModeCounts?.hybrid || 0) +
+          Number(data.workModeCounts?.onsite || 0) +
+          Number(data.workModeCounts?.other || 0),
       hiddenAfterCap: Number(data.hiddenAfterCap) || 0,
       freshnessWindowDays: Number(data.freshnessWindowDays) || 7,
       rejected: Number(data.totalRejected) || 0,
       targetVisible: Number(data.targetVisible) || PREVIEW_VISIBLE_TARGET,
       sourceMix: data.sourceMix || {},
+      workModeCounts: data.workModeCounts || {},
     });
     setPreviewNotice(getPreviewTextValue(data.message));
     setPreviewDone(true);
@@ -703,6 +727,7 @@ export default function Home() {
         <h3>{safeJob.title}</h3>
         <div className="preview-job-meta">
           <span>{safeJob.location}</span>
+          {safeJob.lastVerifiedLabel ? <span>{safeJob.lastVerifiedLabel}</span> : null}
         </div>
         <div className="preview-tags">
           {tags.slice(0, 3).map((tag, tagIndex) => (
@@ -787,7 +812,7 @@ export default function Home() {
                 Preview jobs <span aria-hidden="true">&rarr;</span>
               </button>
               <p className="hero-note">
-                No credit card. Fresh first. Older jobs separate.
+                No credit card. Fresh first. Recent active roles separate.
               </p>
             </div>
           </section>
@@ -804,7 +829,7 @@ export default function Home() {
             <div>
               <strong>All gated</strong>
               <span>preview matches, never filler</span>
-              <small>Older valid jobs stay separate.</small>
+              <small>Recent active jobs stay separate.</small>
             </div>
           </section>
 
@@ -889,14 +914,16 @@ export default function Home() {
                     <span>newly found</span>
                   </div>
                   <div>
-                    <strong>
-                      {previewStats.freshVisibleCount ?? previewStats.visibleCount}
-                    </strong>
-                    <span>fresh 7d jobs</span>
+                    <strong>{previewStats.remoteMatchCount || 0}</strong>
+                    <span>remote-first jobs</span>
                   </div>
                   <div>
-                    <strong>{previewStats.olderCount || 0}</strong>
-                    <span>older valid jobs</span>
+                    <strong>{previewStats.workModeCounts?.hybrid || 0}</strong>
+                    <span>hybrid backups</span>
+                  </div>
+                  <div>
+                    <strong>{previewStats.recentStrongRemoteCount || 0}</strong>
+                    <span>recent remote</span>
                   </div>
                   <div>
                     <strong>0</strong>
@@ -927,7 +954,17 @@ export default function Home() {
 
               {!previewLoading && previewDone && previewStats?.visibleCount ? (
                 <div className="preview-results">
-                  {PREVIEW_WORK_MODE_SECTIONS.map((section) =>
+                  {renderPreviewLane(
+                    PREVIEW_WORK_MODE_SECTIONS[0].title,
+                    PREVIEW_WORK_MODE_SECTIONS[0].description,
+                    previewFreshJobsByWorkMode.remote,
+                  )}
+                  {renderPreviewLane(
+                    "Recent Strong Remote",
+                    "Active 8-21 day remote roles, re-verified recently and kept out of fresh counts.",
+                    previewLanes.recentStrongRemote,
+                  )}
+                  {PREVIEW_WORK_MODE_SECTIONS.slice(1).map((section) =>
                     renderPreviewLane(
                       section.title,
                       section.description,
@@ -936,7 +973,7 @@ export default function Home() {
                   )}
                   {renderPreviewLane(
                     "More Valid Jobs",
-                    "Older 8-14 day matches kept separate so you can decide.",
+                    "Active older matches kept separate so you can decide.",
                     previewLanes.exploreOlder,
                   )}
                 </div>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-14T20:17:11.421Z",
+  "generatedAt": "2026-09-01T17:37:42.442Z",
   "inputPath": "data\\company-seeds\\naukri-product-company-list.txt",
   "activeDeliveryChanged": false,
   "rule": "Naukri company-list rows are discovery-only India product-company signals. Do not show Naukri jobs to users; backtrace official careers/ATS and scout before promotion.",

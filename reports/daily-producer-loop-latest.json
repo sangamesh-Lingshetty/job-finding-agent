@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-09-05T08:24:35.407Z",
+  "startedAt": "2026-09-05T08:24:35.386Z",
+  "finishedAt": "2026-09-05T08:24:35.407Z",
+  "durationMs": 21,
+  "status": "ok",
+  "activeDeliveryChanged": false,
+  "cacheWritesForcedOff": true,
+  "plan": {
+    "mode": "summary_only",
+    "target": 4,
+    "decision": "mission_below_target_run_role_first_discovery",
+    "productionSafety": {
+      "activeDeliveryChanged": false,
+      "telegramSendEnabled": false,
+      "jobCacheWritesForcedOff": true,
+      "supabaseWriteEnabled": false
+    },
+    "stages": {
+      "runSafeGrowth": false,
+      "runRoleFirst": false,
+      "runManualSourceDiscovery": false,
+      "runSupplyMemoryIngest": false,
+      "runExpansionRefresh": false,
+      "runPlatformResolve": false,
+      "runVerification": false,
+      "runControlPlane": false,
+      "runProducerGrowth": false,
+      "skippedRoleFirstReason": ""
+    },
+    "roleFirstQueries": [
+      "site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer I\"",
+      "site:jobs.ashbyhq.com \"Remote India\" \"Associate Software Engineer\"",
+      "site:jobs.ashbyhq.com \"Remote India\" \"SDE I\"",
+      "site:job-boards.greenhouse.io \"Remote India\" \"Software Engineer I\"",
+      "site:jobs.lever.co \"Remote India\" \"Associate Software Engineer\"",
+      "site:jobs.lever.co \"India\" \"SDE I\" \"Remote\"",
+      "site:wellfound.com/jobs \"India\" \"Remote\" \"Software Engineer I\"",
+      "site:cutshort.io/job \"Remote\" \"Backend\" \"1-3 years\"",
+      "site:ycombinator.com/companies/*/jobs \"Remote\" \"India\" \"Software Engineer\"",
+      "site:jobs.ashbyhq.com \"Hybrid India\" \"Software Engineer I\"",
+      "site:job-boards.greenhouse.io \"Bangalore\" \"Hybrid\" \"Associate Software Engineer\"",
+      "site:jobs.lever.co \"Hyderabad\" \"Hybrid\" \"SDE I\"",
+      "site:myworkdayjobs.com \"India\" \"Hybrid\" \"Software Engineer I\"",
+      "site:jobs.smartrecruiters.com \"Pune\" \"Hybrid\" \"Associate Software Engineer\""
+    ]
+  },
+  "summary": {
+    "proof": {
+      "exists": true,
+      "status": "blocked",
+      "targetDailyRemoteMin": 4,
+      "strictMissionJobs": 0,
+      "missionNewToday": 0,
+      "missionFreshWindow": 0,
+      "remoteFirstStrong": 5,
+      "explicitRemoteIndiaStrong": 2,
+      "verifiedEarlyCareerJobs": 0,
+      "openLevelBackupJobs": 5,
+      "missionYieldPer100Surfaces": 0,
+      "remoteYieldPer100Surfaces": 150.56,
+      "earlyCareerYieldPer100Surfaces": 0,
+      "surfacesAttempted": 180,
+      "jobsFetched": 5704,
+      "missReasons": [
+        {
+          "name": "INDIA_NOT_VERIFIED",
+          "count": 3
+        },
+        {
+          "name": "OPEN_LEVEL_ONLY",
+          "count": 2
+        }
+      ],
+      "bottlenecks": [
+        "new_remote_mission_supply",
+        "experience_proof_risk",
+        "already_sent_replacement_gap"
+      ]
+    },
+    "safeGrowth": {
+      "exists": true,
+      "status": "ok",
+      "decision": "near_target_need_freshness_or_experience_proof",
+      "crawlLimit": 180,
+      "surfacesRequested": 180,
+      "surfacesSucceeded": 162,
+      "jobsFetched": 5704,
+      "remoteStrongMatches": 5,
+      "strictMissionJobs": 0,
+      "cacheSavedJobs": 0,
+      "verificationSelected": 40,
+      "verificationNewlyRemembered": 0,
+      "verificationRemoteStrongMatches": 3
+    },
+    "roleFirst": {
+      "exists": true,
+      "readyForBacktrace": 0,
+      "dateRepairBacktrace": 6,
+      "backtraceCandidates": 6,
+      "uniqueCompanies": 25,
+      "stages": [
+        "wellfound_export_ingest",
+        "cutshort_export_ingest",
+        "role_first_official_backtrace"
+      ]
+    },
+    "platformResolver": {
+      "exists": true,
+      "leadsSearched": 6,
+      "queriesRun": 6,
+      "officialResolvedRows": 0,
+      "uniqueSeedCandidates": 0,
+      "seedFileRowsAfter": 0,
+      "errors": 0
+    },
+    "verification": {
+      "exists": true,
+      "candidatePool": 60,
+      "selected": 20,
+      "companiesAdded": 0,
+      "surfacesAdded": 0,
+      "newlyRemembered": 0,
+      "diffJobsFetched": 4346,
+      "diffRemoteStrongMatches": 1,
+      "diffCacheSaved": 0
+    },
+    "supplyMemory": {
+      "exists": true,
+      "companies": 628,
+      "hiringSurfaces": 405,
+      "verifiedSurfaces": 248,
+      "rawJobSignals": 487,
+      "pendingResolutionCompanies": 418,
+      "companiesAdded": 0,
+      "surfacesAdded": 0,
+      "rawJobSignalsAdded": 0
+    },
+    "controlPlane": {
+      "exists": true,
+      "writeDb": false,
+      "supabaseConfigured": true,
+      "skippedReason": "dry_run",
+      "companies": 628,
+      "hiringSurfaces": 405,
+      "crawlRuns": 50,
+      "fingerprints": 14782,
+      "producerScores": 405,
+      "resolutionQueue": 487
+    },
+    "producerGrowth": {
+      "exists": true,
+      "officialSurfaces": 405,
+      "tierA": 2,
+      "tierB": 271,
+      "tierC": 132,
+      "usefulProducerSurfaces": 6,
+      "usefulRemoteHybridFresh7dJobs": 8,
+      "usefulRemoteFresh7dJobs": 1,
+      "usefulHybridFresh7dJobs": 7,
+      "strictMissionJobsToday": 0,
+      "successToday": true
+    }
+  },
+  "stages": []
+}

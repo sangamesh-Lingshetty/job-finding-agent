@@ -1,28 +1,28 @@
 # Verified Company Expansion Report
 
-Generated: 2026-08-24T19:32:31.631Z
+Generated: 2026-09-05T08:03:32.343Z
 
 ## Summary
 
 - Target approved fetchable companies: 500
 - Current approved fetchable companies: 133
 - Gap to 500: 367
-- Supply-memory verified surfaces: 240
-- Supply-memory producing surfaces: 188
-- Supply-memory verified not yet live: 117
-- Supply-memory promotion candidates: 0
-- Combined approved or memory-verified sources: 250
-- Gap after promoting memory-verified sources: 250
-- Raw discovery rows available offline: 967
-- Unique discovery candidates: 824
-- Supported candidates awaiting verification: 635
-- Supported candidates already in supply memory: 224
-- Supported candidates missing from supply memory: 411
-- Promotion-review candidates from prior network proof: 0
-- Needs ATS resolution: 37
+- Supply-memory verified surfaces: 248
+- Supply-memory producing surfaces: 198
+- Supply-memory verified not yet live: 140
+- Supply-memory promotion candidates: 2
+- Combined approved or memory-verified sources: 273
+- Gap after promoting memory-verified sources: 227
+- Raw discovery rows available offline: 993
+- Unique discovery candidates: 836
+- Supported candidates awaiting verification: 650
+- Supported candidates already in supply memory: 246
+- Supported candidates missing from supply memory: 404
+- Promotion-review candidates from prior network proof: 2
+- Needs ATS resolution: 33
 - Blocked/rejected sources kept out: 2
 - Hold/manual repair: 0
-- Already-live duplicates removed: 150
+- Already-live duplicates removed: 151
 
 ## Promotion Gates
 
@@ -53,11 +53,17 @@ Generated: 2026-08-24T19:32:31.631Z
 
 ## Supply Memory Promotion Candidates
 
-_None._
+| Company | ATS | Source | Action | Reason |
+| --- | --- | --- | --- | --- |
+| Clario | workday | supplyMemory | supply_memory_verified_producer | supply memory already verified this official surface and found strong profile-fit jobs |
+| Soulside AI | ashby | supplyMemory | supply_memory_verified_producer | supply memory already verified this official surface and found strong profile-fit jobs |
 
 ## Ready For Manual Promotion Review
 
-_None._
+| Company | ATS | Source | Action | Reason |
+| --- | --- | --- | --- | --- |
+| Clario | workday | supplyMemory | supply_memory_verified_producer | supply memory already verified this official surface and found strong profile-fit jobs |
+| Soulside AI | ashby | supplyMemory | supply_memory_verified_producer | supply memory already verified this official surface and found strong profile-fit jobs |
 
 ## Next Network Verification Queue
 
@@ -78,6 +84,7 @@ _None._
 | Sardine | ashby | remote-india-product-ats-candidates.json | needs_network_verification | needs radar:scout proof for India freshness and 0-4 fit |
 | d-Matrix | ashby | india-exact-ats-candidates-batch-3.json | needs_network_verification | needs radar:scout proof for India freshness and 0-4 fit |
 | Harvey | ashby | india-exact-ats-candidates-batch-3.json | needs_network_verification | needs radar:scout proof for India freshness and 0-4 fit |
+| Novo | ashby | platform-official-source-candidates.json | needs_network_verification | needs radar:scout proof for India freshness and 0-4 fit |
 | Socure | ashby | india-exact-ats-candidates-batch-2.json | needs_network_verification | needs radar:scout proof for India freshness and 0-4 fit |
 | CertifID | lever | global-india-exact-ats-candidates.json | needs_network_verification | needs radar:scout proof for India freshness and 0-4 fit |
 | H1 | lever | remote-india-product-ats-candidates.json | needs_network_verification | needs radar:scout proof for India freshness and 0-4 fit |
@@ -112,22 +119,17 @@ _None._
 | FUTO | lever | productCompanyRadar | needs_network_verification | needs radar:scout proof for India freshness and 0-4 fit |
 | Regrello | lever | productCompanyRadar | needs_network_verification | needs radar:scout proof for India freshness and 0-4 fit |
 | Twingate | lever | productCompanyRadar | needs_network_verification | needs radar:scout proof for India freshness and 0-4 fit |
-| Atlassian | greenhouse | productCompanyRadar | needs_network_verification | needs radar:scout proof for India freshness and 0-4 fit |
 
 ## Needs ATS Resolution
 
 | Company | ATS | Source | Action | Reason |
 | --- | --- | --- | --- | --- |
-| DafoTalk | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
-| Decentro | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
-| Kyron Data Tech | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
-| Obrive Industries | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
-| Sygnius Digital | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
-| TantrShell | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
-| TaskLabs | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
-| WellMindAi | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
-| WhatBytes | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
-| Yuktee AI | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
+| Amgen | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
+| CT Nova | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
+| Matrix Requirements | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
+| PNEUMA | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
+| The Hartford | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
+| Venwiz | unresolved | role-first-junior-gold-pipeline | repair_fetch_or_exact_ats_slug | no supported direct ATS/official JSON-LD source is attached yet |
 | Atlan | unknown | productCompanyRadar | needs_ats_resolution | no supported direct ATS/official JSON-LD source is attached yet |
 | Chargebee | unknown | productCompanyRadar | needs_ats_resolution | no supported direct ATS/official JSON-LD source is attached yet |
 | CleverTap | unknown | productCompanyRadar | needs_ats_resolution | no supported direct ATS/official JSON-LD source is attached yet |
@@ -143,6 +145,10 @@ _None._
 | Zoho | unknown | productCompanyRadar | needs_ats_resolution | no supported direct ATS/official JSON-LD source is attached yet |
 | Zomato | unknown | productCompanyRadar | needs_ats_resolution | no supported direct ATS/official JSON-LD source is attached yet |
 | Phenom | unresolved | early-career-producer-radar | verify_official_direct_ats_before_promotion | no supported direct ATS/official JSON-LD source is attached yet |
+| Capgemini | unresolved | early-career-producer-radar | verify_official_direct_ats_before_promotion | no supported direct ATS/official JSON-LD source is attached yet |
+| Amazon | unresolved | early-career-producer-radar | verify_official_direct_ats_before_promotion | no supported direct ATS/official JSON-LD source is attached yet |
+| Align Technology | unresolved | early-career-producer-radar | verify_official_direct_ats_before_promotion | no supported direct ATS/official JSON-LD source is attached yet |
+| Upland Software | unresolved | early-career-producer-radar | verify_official_direct_ats_before_promotion | no supported direct ATS/official JSON-LD source is attached yet |
 
 ## Blocked Or Rejected
 

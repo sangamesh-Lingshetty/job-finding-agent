@@ -10,6 +10,9 @@ const {
   normalizeAtsType,
 } = require("./build-verified-company-expansion-report");
 const {
+  buildManualVerificationQueue,
+} = require("./build-quality-producer-expansion-plan");
+const {
   DEFAULT_MEMORY_PATH,
   loadMemory,
   safeText,
@@ -34,6 +37,9 @@ const DIFF_MD =
   process.env.SUPPLY_VERIFY_BATCH_DIFF_MD ||
   path.join(REPORTS_DIR, "supply-verification-batch-diff-latest.md");
 const MEMORY_PATH = process.env.SUPPLY_MEMORY_PATH || DEFAULT_MEMORY_PATH;
+const MANUAL_REMOTE_DISCOVERY_JSON =
+  process.env.SUPPLY_VERIFY_BATCH_MANUAL_REMOTE_JSON ||
+  path.join(REPORTS_DIR, "manual-remote-source-discovery-latest.json");
 
 const DEFAULT_LIMIT = 30;
 
@@ -55,6 +61,15 @@ function csvSetEnv(name) {
       .map((item) => safeText(item, 120).toLowerCase())
       .filter(Boolean),
   );
+}
+
+function readJson(filePath, fallback = {}) {
+  if (!fs.existsSync(filePath)) return fallback;
+  try {
+    return JSON.parse(fs.readFileSync(filePath, "utf8"));
+  } catch (_error) {
+    return fallback;
+  }
 }
 
 function normalizeScope(value = "all") {
@@ -214,9 +229,10 @@ function shouldIncludeCandidate(candidate = {}, options = {}) {
 
 function buildCandidatePool(expansionReport = {}, options = {}) {
   const scope = normalizeScope(options.scope);
+  const manualQueueRows = buildManualVerificationQueue(options.manualDiscovery || {});
   const queueRows = Array.isArray(expansionReport.queues?.needsNetworkVerification)
-    ? expansionReport.queues.needsNetworkVerification
-    : [];
+    ? [...manualQueueRows, ...expansionReport.queues.needsNetworkVerification]
+    : manualQueueRows;
 
   return queueRows
     .filter((candidate) => {
@@ -397,6 +413,8 @@ function buildVerificationBatch(options = {}) {
   const offset = Math.max(0, Number(options.offset ?? numberEnv("SUPPLY_VERIFY_BATCH_OFFSET", 0)));
   const memoryPath = options.memoryPath || MEMORY_PATH;
   const expansionReport = options.expansionReport || buildExpansionReport();
+  const manualDiscovery =
+    options.manualDiscovery || readJson(options.manualDiscoveryPath || MANUAL_REMOTE_DISCOVERY_JSON, {});
   const memory = loadMemory(memoryPath);
   const before = summarizeMemory(memory);
   const scope = normalizeScope(options.scope || process.env.SUPPLY_VERIFY_BATCH_SCOPE || "queue");
@@ -406,6 +424,7 @@ function buildVerificationBatch(options = {}) {
   const missionFirst = options.missionFirst ?? boolEnv("SUPPLY_VERIFY_BATCH_MISSION_FIRST", true);
   const candidatePool = buildCandidatePool(expansionReport, {
     scope,
+    manualDiscovery,
     atsTypes: options.atsTypes || csvSetEnv("SUPPLY_VERIFY_BATCH_ATS_TYPES"),
     sources: options.sources || csvSetEnv("SUPPLY_VERIFY_BATCH_SOURCES"),
     targets: options.targets || csvSetEnv("SUPPLY_VERIFY_BATCH_TARGETS"),
@@ -462,7 +481,7 @@ function buildVerificationBatch(options = {}) {
   return {
     generatedAt: now,
     rule:
-      "Controlled verification batch. It converts supported supply:500 queue rows into supply-memory official surfaces, optionally crawls only that batch, and never sends Telegram.",
+      "Controlled verification batch. It converts supported supply:500 queue rows and manual/API official ATS leads into supply-memory official surfaces, optionally crawls only that batch, and never sends Telegram.",
     config: {
       limit,
       offset,
@@ -473,6 +492,7 @@ function buildVerificationBatch(options = {}) {
       crawl,
       writeCache: options.writeCache ?? boolEnv("SUPPLY_VERIFY_BATCH_WRITE_CACHE", false),
       memoryPath: path.relative(process.cwd(), memoryPath),
+      manualRemoteDiscoveryPath: path.relative(process.cwd(), options.manualDiscoveryPath || MANUAL_REMOTE_DISCOVERY_JSON),
     },
     before,
     after,

@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "name": "Novo",
+    "priority": 2,
+    "atsType": "ashby",
+    "atsSlug": "novo",
+    "careersUrl": "https://jobs.ashbyhq.com/novo",
+    "remoteIndiaConfidence": "high",
+    "registryStatus": "candidate",
+    "indiaHiring": "possible",
+    "remotePolicy": "india_only_until_verified",
+    "source": "platform_company_source_resolver",
+    "sourcePlatform": "cutshort_company_signal",
+    "sourcePlatformUrl": "https://novo.co",
+    "discoveryEvidence": "Resolved platform company lead from cutshort_company_signal. Official ashby:novo found via Tavily query. Do not promote until official fetch produces fresh India 0-4 jobs. Result: Novo https://jobs.ashbyhq.com/novo"
+  }
+]

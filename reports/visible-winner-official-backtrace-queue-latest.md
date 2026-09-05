@@ -1,6 +1,6 @@
 # Role-First Official Backtrace Queue
 
-Generated: 2026-08-25T18:18:14.930Z
+Generated: 2026-09-01T17:41:45.058Z
 
 ## Rule
 

@@ -44,7 +44,16 @@ function validateBody(body) {
     return { error: "All fields are required." };
   }
 
-  if (location !== "India / Remote") {
+  const normalizedLocation = location.toLowerCase();
+  const locationAliases = new Set([
+    "india / remote",
+    "india/remote",
+    "remote india",
+    "india remote",
+    "remote + hybrid backup",
+  ]);
+
+  if (!locationAliases.has(normalizedLocation)) {
     return { error: "NextOffer beta supports only India / Remote right now." };
   }
 

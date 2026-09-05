@@ -154,8 +154,8 @@ test("mission proof rejects stale source-posted jobs even when first seen today"
         experience: "early",
         experienceFitStatus: "experience_verified",
         score: 100,
-        posted: "2026-08-20T06:00:00.000Z",
-        sourcePostedAt: "2026-08-20T06:00:00.000Z",
+        posted: "2026-08-16T06:00:00.000Z",
+        sourcePostedAt: "2026-08-16T06:00:00.000Z",
         firstSeenAt: "2026-08-24T05:30:00.000Z",
         url: "https://jobs.ashbyhq.com/stale-remote/software",
       },
@@ -180,6 +180,82 @@ test("mission proof rejects stale source-posted jobs even when first seen today"
 
   assert.equal(report.status, "blocked");
   assert.ok(report.bottlenecks.includes("mission_source_freshness"));
+});
+
+test("mission proof treats source-posted jobs within 48 hours as valid mission supply", () => {
+  const generatedAt = "2026-08-24T06:00:00.000Z";
+  const mission = classifyMissionJobs(
+    [
+      {
+        title: "Software Engineer I",
+        company: "Weekly Fresh Remote",
+        location: "Remote India",
+        locationStatus: "india_remote_verified",
+        experience: "early",
+        experienceFitStatus: "experience_verified",
+        score: 100,
+        posted: "2026-08-23T06:00:00.000Z",
+        sourcePostedAt: "2026-08-23T06:00:00.000Z",
+        firstSeenAt: "2026-08-24T05:30:00.000Z",
+        url: "https://jobs.ashbyhq.com/weekly-fresh/software-i",
+      },
+    ],
+    generatedAt,
+  );
+
+  assert.equal(mission.missionNewToday.length, 1);
+  assert.equal(mission.stalePostedMissionRejects.length, 0);
+});
+
+test("mission proof keeps one-week source-posted jobs out of strict mission proof", () => {
+  const generatedAt = "2026-08-24T06:00:00.000Z";
+  const mission = classifyMissionJobs(
+    [
+      {
+        title: "Software Engineer I",
+        company: "Weekly Backup Remote",
+        location: "Remote India",
+        locationStatus: "india_remote_verified",
+        experience: "early",
+        experienceFitStatus: "experience_verified",
+        score: 100,
+        posted: "2026-08-18T06:00:00.000Z",
+        sourcePostedAt: "2026-08-18T06:00:00.000Z",
+        firstSeenAt: "2026-08-24T05:30:00.000Z",
+        url: "https://jobs.ashbyhq.com/weekly-backup/software-i",
+      },
+    ],
+    generatedAt,
+  );
+
+  assert.equal(mission.missionNewToday.length, 0);
+  assert.equal(mission.stalePostedMissionRejects.length, 1);
+  assert.equal(mission.remoteStrongMissionMisses[0].missReason, "STALE");
+});
+
+test("mission proof rejects internships from strict mission count", () => {
+  const generatedAt = "2026-08-24T06:00:00.000Z";
+  const mission = classifyMissionJobs(
+    [
+      {
+        title: "Software Engineer Intern",
+        company: "Intern Remote",
+        location: "Remote India",
+        locationStatus: "india_remote_verified",
+        experience: "early",
+        experienceFitStatus: "experience_verified",
+        score: 100,
+        posted: "2026-08-24T05:00:00.000Z",
+        sourcePostedAt: "2026-08-24T05:00:00.000Z",
+        firstSeenAt: "2026-08-24T05:30:00.000Z",
+        url: "https://jobs.ashbyhq.com/intern-remote/software-intern",
+      },
+    ],
+    generatedAt,
+  );
+
+  assert.equal(mission.missionNewToday.length, 0);
+  assert.equal(mission.remoteStrongMissionMisses[0].missReason, "INTERNSHIP");
 });
 
 test("mission proof keeps no-restriction remote as backup instead of mission count", () => {

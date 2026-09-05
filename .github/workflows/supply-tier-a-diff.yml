@@ -69,6 +69,13 @@ jobs:
       - name: Build Mission Proof
         run: npm run mission:proof
 
+      - name: Audit Preview And Telegram Visibility
+        if: always()
+        run: npm run preview:visibility
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+
       - name: Preserve Intraday Supply Reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -83,6 +90,7 @@ jobs:
             reports/mission-producer-diff-latest.*
             reports/mission-producer-diff-run-latest.*
             reports/mission-producer-proof-latest.*
+            reports/preview-visibility-latest.*
             data/supply-memory/state.json
             data/supply-memory/mission-producer-targets-latest.json
             data/mission-proof-history.json

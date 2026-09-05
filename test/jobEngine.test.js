@@ -64,7 +64,33 @@ test("decision queue keeps Apply Today exact, direct, remote, and company-capped
   assert.ok(queue.applyToday.every((item) => item.directAts));
   assert.ok(queue.applyToday.every((item) => item.locationFit.status === "india_remote_verified"));
   assert.ok(queue.goodBackup.some((item) => item.job.id === "full-stack-backup"));
-  assert.ok(queue.goodBackup.some((item) => item.job.id === "onsite-backup"));
+  assert.equal(queue.goodBackup.some((item) => item.job.id === "onsite-backup"), false);
+  assert.equal(queue.breakdown.location, 1);
+});
+
+test("onsite India jobs require explicit onsite user preference", () => {
+  const now = new Date().toISOString();
+  const onsiteJob = {
+    id: "onsite-explicit",
+    title: "Backend Engineer",
+    company: "India Product Co",
+    location: "Bengaluru, India",
+    description: "Build Node.js and TypeScript platform APIs.",
+    source: "Greenhouse",
+    url: "https://example.com/onsite-explicit",
+    posted: now,
+    first_seen: now,
+    last_seen: now,
+  };
+
+  assert.equal(engine.isVerifiedLocationEligibleForUser(onsiteJob, juniorIndiaUser), false);
+  assert.equal(
+    engine.isVerifiedLocationEligibleForUser(onsiteJob, {
+      ...juniorIndiaUser,
+      location: "Onsite India",
+    }),
+    true,
+  );
 });
 
 test("blocked staffing-style companies cannot leak from cache into delivery", () => {
@@ -73,7 +99,7 @@ test("blocked staffing-style companies cannot leak from cache into delivery", ()
     id: "blocked-smart-working",
     title: "Full-Stack Web Engineer (Remote, Full-Time)",
     company: "Smart Working Solutions",
-    location: "India",
+    location: "Remote India",
     description: "Build Node.js and TypeScript software for remote product work.",
     source: "ProductCompanyRadar",
     url: "https://jobs.lever.co/smart-working-solutions/blocked-smart-working",
@@ -568,10 +594,15 @@ test("accepts explicit India onsite jobs as lower-priority verified supply", () 
     url: "https://example.com/india-onsite",
     posted: new Date().toISOString(),
   };
+  const onsiteUser = {
+    ...juniorIndiaUser,
+    location: "Onsite India",
+  };
 
   assert.equal(engine.getIndiaEligibility(job).status, "india_onsite_verified");
-  assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "");
-  assert.equal(engine.isStrictIndiaCacheJob(job), true);
+  assert.equal(engine.getProfileRejectionReason(job, onsiteUser), "");
+  assert.equal(engine.isVerifiedLocationEligibleForUser(job, juniorIndiaUser), false);
+  assert.equal(engine.isVerifiedLocationEligibleForUser(job, onsiteUser), true);
 });
 
 test("does not mislabel an India office role as remote from a generic JD mention", () => {
@@ -647,19 +678,30 @@ test("freshness separates source posted date from cache date", () => {
   assert.equal(engine.isFreshActiveJob(oldPostedFreshCache), false);
 });
 
-test("cache rejects 8-30 day jobs instead of storing old active rows", () => {
-  const olderActive = {
-    id: "older-active",
+test("cache keeps active 8-21 day jobs for recent preview but not delivery", () => {
+  const recentActive = {
+    id: "recent-active",
     title: "Backend Engineer",
     company: "Example",
     location: "Remote India",
     description: "Build Node.js APIs.",
     source: "Ashby",
-    url: "https://example.com/older-active",
-    posted: new Date(Date.now() - 21 * 86400000).toISOString(),
+    url: "https://example.com/recent-active",
+    posted: new Date(Date.now() - 10 * 86400000).toISOString(),
     first_seen: new Date(Date.now() - 2 * 86400000).toISOString(),
     last_seen: new Date().toISOString(),
   };
+  const olderActive = {
+    ...recentActive,
+    id: "older-active",
+    url: "https://example.com/older-active",
+    posted: new Date(Date.now() - 22 * 86400000).toISOString(),
+  };
+
+  assert.equal(engine.getFreshnessInfo(recentActive).bucket, "recent");
+  assert.equal(engine.isCacheFreshnessEligible(recentActive), true);
+  assert.equal(engine.isPreviewFreshnessEligible(recentActive), true);
+  assert.equal(engine.isFreshActiveJob(recentActive), false);
 
   assert.equal(engine.getFreshnessInfo(olderActive).bucket, "older");
   assert.equal(engine.isCacheFreshnessEligible(olderActive), false);
@@ -928,6 +970,75 @@ test("preview Explore Older hides open-level jobs for strict 0-4 software users"
   assert.equal(previewQueue.exploreOlder.length, 0);
 });
 
+test("preview Recent Strong Remote keeps active 8-21 day remote roles separate from fresh counts", () => {
+  const now = new Date().toISOString();
+  const postedDaysAgo = (days) =>
+    new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+  const makeJob = (id, overrides = {}) => ({
+    id,
+    title: "Backend Engineer",
+    company: `Recent Remote Co ${id}`,
+    location: "Remote India",
+    description: "Build Node.js and TypeScript APIs for product engineering teams.",
+    source: "Ashby",
+    url: `https://example.com/${id}`,
+    posted: postedDaysAgo(10),
+    first_seen: now,
+    last_seen: now,
+    ...overrides,
+  });
+
+  const freshRemote = makeJob("fresh-remote", { posted: postedDaysAgo(6) });
+  const recentOpenLevelRemote = makeJob("recent-open-level-remote");
+  const recentVerifiedRemote = makeJob("recent-verified-remote", {
+    posted: postedDaysAgo(20),
+    description:
+      "2-4 years building Node.js and TypeScript APIs for product engineering teams.",
+  });
+  const recentHybrid = makeJob("recent-hybrid", {
+    location: "Hybrid - Bengaluru, India",
+  });
+  const staleLastSeen = makeJob("stale-last-seen", {
+    last_seen: postedDaysAgo(2),
+  });
+  const tooOldRemote = makeJob("too-old-remote", {
+    posted: postedDaysAgo(22),
+  });
+
+  const previewQueue = engine.buildUserDecisionQueue(
+    [
+      freshRemote,
+      recentOpenLevelRemote,
+      recentVerifiedRemote,
+      recentHybrid,
+      staleLastSeen,
+      tooOldRemote,
+    ],
+    juniorIndiaUser,
+    {
+      freshnessWindow: "preview",
+      applyTodayLimit: 0,
+      goodBackupLimit: 10,
+      recentStrongRemoteLimit: 10,
+      exploreOlderLimit: 10,
+      maxPerCompany: 1,
+    },
+  );
+
+  assert.deepEqual(
+    previewQueue.goodBackup.map((item) => item.job.id),
+    ["fresh-remote"],
+  );
+  assert.deepEqual(
+    previewQueue.recentStrongRemote.map((item) => item.job.id),
+    ["recent-open-level-remote", "recent-verified-remote"],
+  );
+  assert.equal(engine.isRecentStrongRemoteFreshnessEligible(freshRemote), false);
+  assert.equal(engine.isRecentStrongRemoteFreshnessEligible(recentOpenLevelRemote), true);
+  assert.equal(engine.isRecentStrongRemoteFreshnessEligible(tooOldRemote), false);
+  assert.equal(engine.isRecentlyVerifiedForRecentStrongRemote(staleLastSeen), false);
+});
+
 test("0-4 users reject senior year wording written as words or loose plus formats", () => {
   const cases = [
     "Minimum of five years of experience building backend services.",
@@ -951,6 +1062,24 @@ test("0-4 users reject senior year wording written as words or loose plus format
     assert.equal(engine.getExperienceFit(job, juniorIndiaUser).eligible, false);
     assert.equal(engine.getProfileRejectionReason(job, juniorIndiaUser), "level");
   }
+});
+
+test("0-4 users reject staff scientist titles even when Remote India", () => {
+  const job = {
+    title: "Staff Data Scientist, Machine Learning - India",
+    company: "Senior Remote Co",
+    location: "Bangalore, India - Remote",
+    description: "Build machine learning systems for product teams.",
+    source: "Lever",
+    url: "https://example.com/staff-data-scientist",
+    posted: new Date().toISOString(),
+    first_seen: new Date().toISOString(),
+    last_seen: new Date().toISOString(),
+  };
+
+  assert.equal(engine.getExperienceFit(job, juniorIndiaUser).eligible, false);
+  assert.ok(["level", "role"].includes(engine.getProfileRejectionReason(job, juniorIndiaUser)));
+  assert.equal(engine.scoreOpportunityForUser(job, juniorIndiaUser), 0);
 });
 
 test("preview keeps verified web growth jobs separate from direct ATS lanes", () => {
@@ -1288,7 +1417,7 @@ test("verified junior backup rejects onsite-only research rows", () => {
 
 test("preview dedupes repeated same-company role variants before filling the list", () => {
   const now = new Date().toISOString();
-  const duplicateRole = (id, specialty, location = "Bangalore, India") => ({
+  const duplicateRole = (id, specialty, location = "Remote India") => ({
     id,
     title: `Associate Software Engineer - ${specialty}`,
     company: "Repeat Co",
@@ -1316,8 +1445,8 @@ test("preview dedupes repeated same-company role variants before filling the lis
   const previewQueue = engine.buildUserDecisionQueue(
     [
       duplicateRole("repeat-one", "Frontend"),
-      duplicateRole("repeat-two", "Backend", "Hyderabad, India"),
-      duplicateRole("repeat-three", "Platform", "Pune, India"),
+      duplicateRole("repeat-two", "Backend", "Hybrid - Hyderabad, India"),
+      duplicateRole("repeat-three", "Platform", "Remote India"),
       otherCompanyJob,
     ],
     {
@@ -1383,11 +1512,12 @@ test("preview prioritizes Remote India over onsite backup roles for junior softw
 
   assert.deepEqual(
     previewQueue.goodBackup.map((item) => item.job.id),
-    ["remote-india-associate", "onsite-india-associate"],
+    ["remote-india-associate"],
   );
+  assert.equal(previewQueue.breakdown.location, 1);
 });
 
-test("preview prioritizes Remote India engineering-family roles before onsite exact roles", () => {
+test("preview rejects onsite exact roles for default remote/hybrid India users", () => {
   const now = new Date().toISOString();
   const posted = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
   const juniorSoftwareUser = {
@@ -1434,11 +1564,12 @@ test("preview prioritizes Remote India engineering-family roles before onsite ex
 
   assert.deepEqual(
     previewQueue.goodBackup.map((item) => item.job.id),
-    ["remote-india-fullstack-family", "onsite-india-software-exact"],
+    ["remote-india-fullstack-family"],
   );
+  assert.equal(previewQueue.breakdown.location, 1);
 });
 
-test("preview ranks explicit India locations above weak no-restriction remote", () => {
+test("preview ranks hybrid India above weak no-restriction remote and rejects onsite by default", () => {
   const now = new Date().toISOString();
   const posted = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
   const juniorSoftwareUser = {
@@ -1490,8 +1621,9 @@ test("preview ranks explicit India locations above weak no-restriction remote", 
 
   assert.deepEqual(
     previewQueue.goodBackup.map((item) => item.job.id),
-    ["hybrid-india-associate", "onsite-india-associate-order", "weak-global-remote"],
+    ["hybrid-india-associate", "weak-global-remote"],
   );
+  assert.equal(previewQueue.breakdown.location, 1);
 });
 
 test("preview one-company cap keeps the best job and hides same-company repeats", () => {

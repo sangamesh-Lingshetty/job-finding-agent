@@ -512,7 +512,7 @@ function buildMarkdown(report = {}) {
     `- Remote early-career jobs: ${s.diff?.remoteEarlyCareerJobs || 0}`,
     `- Mission Remote India/global India jobs: ${s.diff?.missionRemoteIndiaJobs || 0}`,
     `- Explicit experience-fit jobs: ${s.diff?.explicitExperienceFitJobs || 0}`,
-    `- Fresh <=48h mission jobs: ${s.diff?.fresh48hMissionJobs || 0}`,
+    `- Fresh <=${s.diff?.missionFreshWindowHours || 48}h mission jobs: ${s.diff?.fresh48hMissionJobs || 0}`,
     `- Cache-write eligible jobs: ${s.diff?.cacheWriteEligibleJobs || 0}`,
     `- Cache jobs saved: ${s.diff?.cacheSavedJobs || 0}`,
     `- Cache write skipped: ${s.diff?.cacheWriteSkipped ? "yes" : "no"}`,

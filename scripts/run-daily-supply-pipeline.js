@@ -147,6 +147,18 @@ function buildStages() {
           "7",
       },
     }),
+    stage("preview_visibility_audit", ["scripts/audit-preview-visibility.js"], {
+      timeoutMs: numberEnv("DAILY_SUPPLY_PREVIEW_VISIBILITY_TIMEOUT_MS", 3 * 60 * 1000),
+      required: false,
+      env: {
+        PREVIEW_VISIBILITY_CACHE_WINDOW_DAYS:
+          process.env.PREVIEW_VISIBILITY_CACHE_WINDOW_DAYS || "21",
+        PREVIEW_VISIBILITY_TELEGRAM_WINDOW_DAYS:
+          process.env.PREVIEW_VISIBILITY_TELEGRAM_WINDOW_DAYS ||
+          process.env.TELEGRAM_CACHE_WINDOW_DAYS ||
+          "7",
+      },
+    }),
     stage("mission_proof", ["scripts/build-mission-proof-report.js"], {
       timeoutMs: numberEnv("DAILY_SUPPLY_MISSION_PROOF_TIMEOUT_MS", 60 * 1000),
       required: process.env.DAILY_SUPPLY_REQUIRE_MISSION_PROOF === "1",
@@ -255,8 +267,13 @@ function buildSummary() {
   const diff = readJson(path.join(REPORTS_DIR, "fresh-diff-latest.json"));
   const quality = readJson(path.join(REPORTS_DIR, "daily-quality-gate-latest.json"));
   const deliveryGate = readJson(path.join(REPORTS_DIR, "delivery-gate-audit-latest.json"));
+  const previewVisibility = readJson(path.join(REPORTS_DIR, "preview-visibility-latest.json"));
   const mission = readJson(path.join(REPORTS_DIR, "mission-proof-latest.json"));
   const delivery = quality.finalPreview?.dailyDelivery || {};
+  const remotePreview =
+    (previewVisibility.previewRequests || []).find((row) => row.key === "remote") || {};
+  const allIndiaPreview =
+    (previewVisibility.previewRequests || []).find((row) => row.key === "all_india") || {};
 
   return {
     freshSignal: {
@@ -326,6 +343,24 @@ function buildSummary() {
       cacheActivePreview: Number(deliveryGate.cache?.activePreview || 0),
       cacheActiveFreshDelivery: Number(deliveryGate.cache?.activeFreshDelivery || 0),
     },
+    previewVisibility: {
+      generatedAt: previewVisibility.generatedAt || "",
+      cacheLoaded: Number(previewVisibility.cache?.loaded || 0),
+      cacheUnique: Number(previewVisibility.cache?.unique || 0),
+      cacheActivePreview: Number(previewVisibility.cache?.activePreview || 0),
+      cacheStrictIndia: Number(previewVisibility.cache?.strictIndia || 0),
+      remoteVisible: Number(remotePreview.visible?.total || 0),
+      remoteFresh: Number(remotePreview.visible?.fresh || 0),
+      remoteRecentStrong: Number(remotePreview.visible?.recentStrongRemote || 0),
+      allIndiaVisible: Number(allIndiaPreview.visible?.total || 0),
+      allIndiaFresh: Number(allIndiaPreview.visible?.fresh || 0),
+      allIndiaRecentStrong: Number(allIndiaPreview.visible?.recentStrongRemote || 0),
+      telegramSendable: Number(previewVisibility.telegram?.sendableForFreshUser || 0),
+      reportOnlyVisibilityGap: Number(
+        previewVisibility.latestSupply?.reportOnlyVisibilityGap || 0,
+      ),
+      diagnosis: previewVisibility.diagnosis?.status || "missing",
+    },
     missionProof: {
       generatedAt: mission.generatedAt || "",
       status: mission.status || "missing",
@@ -347,6 +382,7 @@ function buildMarkdown(report) {
   const fresh = summary.freshSignal || {};
   const quality = summary.dailyQuality || {};
   const deliveryGate = summary.deliveryGate || {};
+  const visibility = summary.previewVisibility || {};
   const mission = summary.missionProof || {};
   const lines = [
     "# Daily Supply Pipeline",
@@ -411,6 +447,13 @@ function buildMarkdown(report) {
     `- Delivery gate sendable/candidates before sent: ${deliveryGate.totalSendableNow || 0}/${deliveryGate.totalCandidatesBeforeSent || 0}`,
     `- Delivery gate blocked by sent history: ${deliveryGate.usersBlockedOnlyBySentHistory || 0} users, ${deliveryGate.totalAlreadySentRejected || 0} rejects`,
     `- Delivery gate active preview/fresh rows: ${deliveryGate.cacheActivePreview || 0}/${deliveryGate.cacheActiveFreshDelivery || 0}`,
+    `- Preview visibility generated: ${visibility.generatedAt || "missing"}`,
+    `- Preview cache loaded/unique/active/strict India: ${visibility.cacheLoaded || 0}/${visibility.cacheUnique || 0}/${visibility.cacheActivePreview || 0}/${visibility.cacheStrictIndia || 0}`,
+    `- Public preview remote visible/fresh/recent: ${visibility.remoteVisible || 0}/${visibility.remoteFresh || 0}/${visibility.remoteRecentStrong || 0}`,
+    `- Public preview all-India visible/fresh/recent: ${visibility.allIndiaVisible || 0}/${visibility.allIndiaFresh || 0}/${visibility.allIndiaRecentStrong || 0}`,
+    `- Telegram fresh-user sendable from cache: ${visibility.telegramSendable || 0}`,
+    `- Report-only visibility gap: ${visibility.reportOnlyVisibilityGap || 0}`,
+    `- Visibility diagnosis: ${visibility.diagnosis || "missing"}`,
     `- Mission proof status: ${mission.status || "missing"}`,
     `- Mission new today/fresh window: ${mission.missionNewToday || 0}/${mission.missionFreshWindow || 0}`,
     `- Mission remote-first/explicit-remote strong: ${mission.remoteFirstStrong || 0}/${mission.explicitRemoteIndiaStrong || 0}`,
@@ -427,6 +470,7 @@ function buildMarkdown(report) {
     "- `reports/role-release-readiness-latest.md`",
     "- `reports/daily-quality-gate-latest.md`",
     "- `reports/delivery-gate-audit-latest.md`",
+    "- `reports/preview-visibility-latest.md`",
     "- `reports/mission-proof-latest.md`",
     "- `reports/source-health-latest.md`",
     "- `reports/role-family-supply-health-latest.md`",

@@ -34,6 +34,7 @@ test("tavily platform ingest parses Cutshort role and company", () => {
 
 test("tavily platform ingest parses relative posted dates", () => {
   assert.equal(parsePostedDate("Posted: 1 day ago", "2026-08-13"), "2026-08-12");
+  assert.equal(parsePostedDate("Reposted: 1 week ago", "2026-08-13"), "2026-08-06");
 });
 
 test("tavily platform ingest rejects senior 0-4 leads", () => {

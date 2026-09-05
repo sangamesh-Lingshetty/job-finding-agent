@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-24T19:02:57.073Z",
+  "generatedAt": "2026-09-01T17:37:42.226Z",
   "inputPath": "data\\company-seeds\\wellfound-discover-remote-startups.txt",
   "activeDeliveryChanged": false,
   "rule": "Wellfound Discover companies are StartupRadar seeds only. Do not show to users and do not promote until official careers/ATS plus existing gates pass.",

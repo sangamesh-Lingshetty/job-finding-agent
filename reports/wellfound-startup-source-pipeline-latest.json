@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-24T19:02:57.539Z",
+  "generatedAt": "2026-09-01T17:37:42.347Z",
   "activeDeliveryChanged": false,
   "stages": [
     {
       "name": "wellfound_startup_radar",
       "ok": true,
       "exitCode": 0,
-      "startedAt": "2026-08-24T19:02:56.840Z",
-      "finishedAt": "2026-08-24T19:02:57.121Z",
-      "durationMs": 281,
+      "startedAt": "2026-09-01T17:37:42.142Z",
+      "finishedAt": "2026-09-01T17:37:42.245Z",
+      "durationMs": 103,
       "stdout": "Wellfound startup companies parsed: 71\nBacktrace now: 20\nSource leads: data\\company-seeds\\wellfound-startup-source-leads.json\nReport: reports\\wellfound-startup-radar-latest.md\n",
       "stderr": ""
     },
@@ -16,16 +16,16 @@
       "name": "wellfound_startup_source_discovery",
       "ok": true,
       "exitCode": 0,
-      "startedAt": "2026-08-24T19:02:57.125Z",
-      "finishedAt": "2026-08-24T19:02:57.537Z",
-      "durationMs": 412,
+      "startedAt": "2026-09-01T17:37:42.247Z",
+      "finishedAt": "2026-09-01T17:37:42.345Z",
+      "durationMs": 98,
       "stdout": "Manual leads: 35\nActive manual leads: 35\nDisabled/example rows skipped: 0\nOfficial ATS candidates: 0\nCareers resolutions: 35\nRejected: 0\nReport: reports\\wellfound-startup-source-discovery-latest.md\n",
       "stderr": ""
     }
   ],
   "sourceLeadCount": 35,
   "radar": {
-    "generatedAt": "2026-08-24T19:02:57.073Z",
+    "generatedAt": "2026-09-01T17:37:42.226Z",
     "inputPath": "data\\company-seeds\\wellfound-discover-remote-startups.txt",
     "activeDeliveryChanged": false,
     "rule": "Wellfound Discover companies are StartupRadar seeds only. Do not show to users and do not promote until official careers/ATS plus existing gates pass.",
@@ -2096,7 +2096,7 @@
     ]
   },
   "discovery": {
-    "generatedAt": "2026-08-24T19:02:57.498Z",
+    "generatedAt": "2026-09-01T17:37:42.332Z",
     "inputPath": "data\\company-seeds\\wellfound-startup-source-leads.json",
     "activeDeliveryChanged": false,
     "rule": "Manual/API search leads are discovery only. They are not user-visible jobs and do not become Direct ATS until official source fetch plus existing gates pass.",

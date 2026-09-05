@@ -537,7 +537,7 @@ function buildDecision(summary, targets) {
       priority: 3,
       type: "increase_apply_today_lane",
       reason: `Only ${targets.applyTodayJobs.current} Apply Today jobs; target is ${targets.applyTodayJobs.target}.`,
-      next: "Prioritize fresh direct ATS sources that published roles in the last 48 hours.",
+      next: "Prioritize fresh direct ATS sources that published roles in the last 7 days, with newly found/apply-today tracked separately.",
     });
   }
 

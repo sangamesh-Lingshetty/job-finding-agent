@@ -97,7 +97,7 @@
     "url": "https://jobs.ashbyhq.com/outmarket/10a2487a-1594-4400-8404-9ad2e96eb253",
     "source": "tavily_web_discovery",
     "posted": "",
-    "notes": "Tavily query: site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer\" Classification: official_ats ATS: ashby ATS slug: outmarket Lane hint: open_level_review Snippet: Remote India Employment Type Full time. We are hiring a Software Engineer to build AI-powered features. LOOKING FOR 1 to 3 years of software engineering Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass."
+    "notes": "Tavily query: site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer I\" Classification: official_ats ATS: ashby ATS slug: outmarket Lane hint: open_level_review Snippet: Remote India Employment Type Full time. WE'RE LOOKING FOR 1 to 3 years of software engineering experience. Proficiency in Python and/or TypeScript and comfort Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass."
   },
   {
     "company": "Mindera",
@@ -133,16 +133,16 @@
     "url": "https://jobs.lever.co/peoplegrove/461060bb-e5f7-425e-a7a4-adb4e7b92465",
     "source": "tavily_web_discovery",
     "posted": "",
-    "notes": "Tavily query: site:jobs.lever.co \"India\" \"Remote\" \"Full Stack Engineer\" Classification: official_ats ATS: lever ATS slug: peoplegrove Lane hint: open_level_review Snippet: PeopleGrove logo ## Full-Stack NodeJS Software Engineer (Remote) Mumbai Metropolitan Region Engineering / Full Time (Remote) / Remote apply for this job This posting is for an India-based engineer. We are not looking for part-time contractors, so please only apply if you're looking for a full-time position. What does a Full-Stack Software Engineer do at PeopleGrove? [...] PeopleGrove has built a dynamic cloud-based software platform for universities, companies, and nonprofits to power mentoring and networking initiatives. As a full-stack engineer, you'll become an integral member of a small team of engineers, working throughout the product and stack to build new features, improve the product, and build out our technical ops. Projects you'll be working on: Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass."
+    "notes": "Tavily query: site:jobs.lever.co \"Remote India\" \"Associate Software Engineer\" Classification: official_ats ATS: lever ATS slug: peoplegrove Lane hint: open_level_review Snippet: PeopleGrove logo ## Full-Stack NodeJS Software Engineer (Remote) Mumbai Metropolitan Region Engineering / Full Time (Remote) / Remote apply for this job This posting is for an India-based engineer. We are not looking for part-time contractors, so please only apply if you're looking for a full-time position. What does a Full-Stack Software Engineer do at PeopleGrove? [...] We're focused on enhancing our product for our clients and their users, as well as streamlining operations and improving our technical foundation. - Working with the product team to develop new features focused on improving the user experience - Improving existing features and working on streamlining client implementations through improved tools - Improving our technical architecture and building out a continuous integration pipeline - Modernizing our front-end in new frameworks [...] We may use artificial intelligence (AI) tools to support parts of the hiring process, such as reviewing applications, analyzing resumes, or assessing respons"
   },
   {
     "company": "PeopleGrove",
     "title": "PeopleGrove - Full-Stack PHP Software Engineer (Remote)",
     "location": "India / Remote evidence from Tavily",
-    "url": "https://jobs.lever.co/peoplegrove/99d300f6-9ea9-4834-b127-ecac7ff48df1",
+    "url": "https://jobs.lever.co/peoplegrove/99d300f6-9ea9-4834-b127-ecac7ff48df1?lever-source%5B%5D=jobs.whiteboardadvisors.com",
     "source": "tavily_web_discovery",
     "posted": "",
-    "notes": "Tavily query: site:jobs.lever.co \"India\" \"Remote\" \"Full Stack Engineer\" Classification: official_ats ATS: lever ATS slug: peoplegrove Lane hint: open_level_review Snippet: PeopleGrove logo ## Full-Stack PHP Software Engineer (Remote) Mumbai Metropolitan Region Engineering / Full Time (Remote) / Remote apply for this job This posting is for an India-based engineer. We are not looking for part-time contractors, so please only apply if you're looking for a full-time position. What does a Full-Stack Software Engineer do at PeopleGrove? [...] Backend Development • Develop and maintain web applications using Laravel or other PHP frameworks. • Build and consume RESTful APIs and integrate third-party services. • Write clean, reusable, and maintainable code following development best practices. • Debug, troubleshoot, and resolve application issues. • Participate in code reviews and contribute to improving code quality. Frontend Development [...] • 2–4 years of professional software development experience. • Hands-on experience with Laravel or another PHP framework (Symfony, CodeIgniter, Yii, etc.). • Strong knowledge of PHP and object-oriented programming concepts. • Experience with Vue.js "
+    "notes": "Tavily query: site:jobs.lever.co \"Remote India\" \"Associate Software Engineer\" Classification: official_ats ATS: lever ATS slug: peoplegrove Lane hint: open_level_review Snippet: PeopleGrove logo ## Full-Stack PHP Software Engineer (Remote) Mumbai Metropolitan Region Engineering / Full Time (Remote) / Remote apply for this job This posting is for an India-based engineer. We are not looking for part-time contractors, so please only apply if you're looking for a full-time position. What does a Full-Stack Software Engineer do at PeopleGrove? [...] Backend Development • Develop and maintain web applications using Laravel or other PHP frameworks. • Build and consume RESTful APIs and integrate third-party services. • Write clean, reusable, and maintainable code following development best practices. • Debug, troubleshoot, and resolve application issues. • Participate in code reviews and contribute to improving code quality. Frontend Development [...] We're focused on enhancing our product for our clients and their users, as well as streamlining operations and improving our technical foundation. - Working with the product team to develop new features focused on improving the user experience"
   },
   {
     "company": "Myworkdayjobs.com",
@@ -181,13 +181,13 @@
     "notes": "Tavily query: site:ats.rippling.com \"Remote India\" \"Software Engineer\" Classification: official_ats ATS: rippling ATS slug: epic-software Lane hint: open_level_review Snippet: Delivery Escazu, Costa Rica Delivery LATAM, Remote Delivery Remote - india, India Delivery Remote - india, India Delivery Hyderabad, India Delivery LATAM, Remote [...] Careers at Aubrant Digitial ### Careers at Aubrant Digitial ###### Join us at Aubrant Digital. Apply Today! ### Delivery Delivery Remote (Costa Rica) Delivery Hybrid (Hyderabad, Telangana, IN) Delivery India Delivery Remote (Costa Rica) Delivery Hybrid (Hyderabad, Telangana, IN) Delivery Escazu, Costa Rica Delivery Hybrid (Hyderabad, Telangana, IN) Delivery LATAM, Remote Delivery Costa Rica Delivery Escazu, Costa Rica Delivery Escazu, Costa Rica Delivery Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass."
   },
   {
-    "company": "Careway",
-    "title": "Software Engineer (Remote) @ Careway Health",
+    "company": "Jobs",
+    "title": "Software Engineer (Remote) @ Careway Health - Jobs",
     "location": "India / Remote evidence from Tavily",
     "url": "https://jobs.ashbyhq.com/careway/f7bc5fce-abe3-490e-ab6b-d3eb1e7be423",
     "source": "tavily_web_discovery",
     "posted": "",
-    "notes": "Tavily query: site:jobs.ashbyhq.com \"India (Remote)\" \"Software Engineer\" Classification: official_ats ATS: ashby ATS slug: careway Lane hint: open_level_review Snippet: Careway Health Software Engineer (Remote) Location India Employment Type Full time … 30+ years of experience. You can model data well, design a sane API, debug Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass."
+    "notes": "Tavily query: site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer I\" Classification: official_ats ATS: ashby ATS slug: careway Lane hint: open_level_review Snippet: Careway Health Software Engineer (Remote) Location India Employment Type Full time. You can model data well, design a sane API, debug. Backend experience with Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass."
   },
   {
     "company": "Everis",
@@ -244,13 +244,13 @@
     "notes": "Tavily query: site:jobs.ashbyhq.com \"Remote India\" \"AI Engineer\" Classification: official_ats ATS: ashby ATS slug: bjakcareer Lane hint: open_level_review Snippet: ## The Bar We are looking for engineers with real technology career highlights. A strong highlight is not just working at a famous company. A strong highlight means you personally helped build, ship or scale a serious product, platform or system. ## Location This role is remote, but candidates must be based in India. We are hiring specifically for this market, so applicants should already be based in India. ## Language [...] Bjak # Applied AI Engineer ## Location India ## Address India, India ## Employment Type Full time ## Department Engineering ## About BJAK [...] We have teams working around the world, with over 20 nationalities from our offices and remotely, who truly enjoys their work. We are looking for the most talented and driven people we can find. We are looking for people who work for their passion, not counting hours. Who loves building great next-generation products, not status quo. Who cares about redefining how everyone around us can get the best financial applications, not for an exclusive few. Discovery-"
   },
   {
-    "company": "Elevenlabs",
-    "title": "ElevenLabs Jobs",
+    "company": "ElevenLabs",
+    "title": "ElevenLabs - Jobs",
     "location": "India / Remote evidence from Tavily",
     "url": "https://jobs.ashbyhq.com/elevenlabs",
     "source": "tavily_web_discovery",
     "posted": "",
-    "notes": "Tavily query: site:jobs.ashbyhq.com \"Remote India\" \"Frontend Engineer\" Classification: official_ats ATS: ashby ATS slug: elevenlabs Lane hint: open_level_review Snippet: Enterprise - Deployment • India • Full time • Remote### Forward Deployed Engineer - Software Engineer - Singapore Enterprise - Deployment • Singapore; Japan; Taiwan • Full time • Remote### Forward Deployed Engineer - Software Engineer - Spain Enterprise - Deployment • Spain • Full time • Remote### Solutions Engineer - India Enterprise - Deployment • India • Full time • Remote ## Engineering & ProductIT ### IT Support IT • San Francisco • Full time • Remote [...] Enterprise - Deployment • Brazil; Chile; Mexico • Full time • Remote### Forward Deployed Engineer - Software Engineer Enterprise - Deployment • San Francisco; Germany; London; New York; Poland • Full time • Remote### Forward Deployed Engineer - Software Engineer - ANZ Enterprise - Deployment • Singapore • Full time • Remote### Forward Deployed Engineer - Software Engineer - Brazil Enterprise - Deployment • Brazil • Full time • On-site### Forward Deployed Engineer - Software Engineer - India [...] Design • London; New York • Full time • Remote ## Engineering"
+    "notes": "Tavily query: site:jobs.ashbyhq.com \"Remote India\" \"Associate Software Engineer\" Classification: official_ats ATS: ashby ATS slug: elevenlabs Lane hint: open_level_review Snippet: Enterprise - Deployment • India • Full time • Remote### Forward Deployed Engineer - Software Engineer - Singapore Enterprise - Deployment • Singapore; Japan; Taiwan • Full time • Remote### Forward Deployed Engineer - Software Engineer - Spain Enterprise - Deployment • Spain • Full time • Remote### Solutions Engineer - India Enterprise - Deployment • India • Full time • Remote ## Engineering & ProductIT ### IT Support IT • San Francisco • Full time • Remote [...] Enterprise - Deployment • Brazil; Chile; Mexico • Full time • Remote### Forward Deployed Engineer - Software Engineer Enterprise - Deployment • San Francisco; Germany; London; New York; Poland • Full time • Remote### Forward Deployed Engineer - Software Engineer - ANZ Enterprise - Deployment • Singapore • Full time • Remote### Forward Deployed Engineer - Software Engineer - Brazil Enterprise - Deployment • Brazil • Full time • On-site### Forward Deployed Engineer - Software Engineer - India [...] Design • London; New York • Full time • Remote ## E"
   },
   {
     "company": "Wisdom AI",
@@ -286,7 +286,7 @@
     "url": "https://jobs.lever.co/veeva/026b7ed5-d247-4b64-974f-b90d8940584b",
     "source": "tavily_web_discovery",
     "posted": "",
-    "notes": "Tavily query: site:jobs.lever.co \"India\" \"Remote\" \"Associate Software Engineer\" Classification: official_ats ATS: lever ATS slug: veeva Lane hint: junior_or_open_review Snippet: Veeva Systems logo ## Associate Software Engineer - Test Automation (Infra) India - Hyderabad QA & Release Engineering – QA & Release Engineering - APAC / Full-Time / On-site apply for this job Veeva Systems is a mission-driven organization and pioneer in industry cloud, helping life sciences companies bring therapies to patients faster. As one of the fastest-growing SaaS companies in history, we surpassed $3B in revenue in our last fiscal year with extensive growth potential ahead. [...] Knowledge on some of the following tools/technologies: Data Analytics & Reporting: ELK Stack, Cloudwatch, Prometheus Configuration Management: Ansible, Terraform, Chef, CloudFormation, or similar tools Other Tools: GitLab, GitHub Work in the Hyderabad Veeva office four days/week Understanding of Agile/Scrum development practices. Experience supporting multiple features in a fast-paced environment with sometimes competing priorities Strong verbal and written communication skills [...] ### Nice to Have Experience working in "
+    "notes": "Tavily query: site:jobs.lever.co \"Remote India\" \"Associate Software Engineer\" Classification: official_ats ATS: lever ATS slug: veeva Lane hint: junior_or_open_review Snippet: Veeva Systems logo ## Associate Software Engineer - Test Automation (Infra) India - Hyderabad QA & Release Engineering – QA & Release Engineering - APAC / Full-Time / On-site apply for this job Veeva Systems is a mission-driven organization and pioneer in industry cloud, helping life sciences companies bring therapies to patients faster. As one of the fastest-growing SaaS companies in history, we surpassed $3B in revenue in our last fiscal year with extensive growth potential ahead. [...] Knowledge on some of the following tools/technologies: Data Analytics & Reporting: ELK Stack, Cloudwatch, Prometheus Configuration Management: Ansible, Terraform, Chef, CloudFormation, or similar tools Other Tools: GitLab, GitHub Work in the Hyderabad Veeva office four days/week Understanding of Agile/Scrum development practices. Experience supporting multiple features in a fast-paced environment with sometimes competing priorities Strong verbal and written communication skills [...] ### Nice to Have Experience working in a "
   },
   {
     "company": "Perch Energy",
@@ -467,5 +467,59 @@
     "source": "tavily_web_discovery",
     "posted": "",
     "notes": "Tavily query: site:jobs.workable.com/view \"Remote India\" \"Backend Engineer\" Classification: official_ats ATS: official_jsonld ATS slug: https://jobs.workable.com/view/2Q83SuPvn6zLgYPiEpQ6hj/remote-ai-engineer-(-freelancer%2Fconsultant)-in-india-at-weekday-ai Lane hint: open_level_review Snippet: # AI Engineer ( Freelancer/Consultant) ## at Weekday AI Remote India Weekday's Client via platform Full-time Posted 3 days ago ### Description This role is for one of Weekday’s clients Min Experience: 5+ years Location: Remote JobType: full-time What You'll Do [...] ## Visit website At Weekday (backed by YC; also Product Hunt #1 product of the day), we are building the next frontier in hiring. We have built the largest database of white collar talent in India and have built outreach tools on top of it to generate highest response rates. [...] Strong, demonstrable experience in GenAI / LLM-based systems Solid backend expertise in Python, with FastAPI or Django Hands-on experience with RAG, embeddings, and vector databases Exposure to ML, MLOps, and model evaluation practices Comfortable working independently, with strong ownership and minimal oversight ### Must-have skills Python, RAG, Gener"
+  },
+  {
+    "company": "Emergence",
+    "title": "Fullstack Developer (Intern) @ Emergence Software",
+    "location": "India / Remote evidence from Tavily",
+    "url": "https://jobs.ashbyhq.com/emergence/7df5a5c3-3d1a-43f5-a2a2-4eaa7e467323",
+    "source": "tavily_web_discovery",
+    "posted": "",
+    "notes": "Tavily query: site:jobs.ashbyhq.com \"Remote - India\" \"Full Stack Engineer\" Classification: official_ats ATS: ashby ATS slug: emergence Lane hint: junior_or_open_review Snippet: Fullstack Engineer (Intern) | Remote (India) | Build and scale production microservices, optimize performance, and own features end-to-end at Emergence. Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass."
+  },
+  {
+    "company": "Netomi",
+    "title": "Netomi - SDE I (FullStack)",
+    "location": "Remote India",
+    "url": "https://jobs.lever.co/netomi/bed4b390-8100-4bef-99c2-e9eb84ba9cd7/apply",
+    "source": "tavily_web_discovery",
+    "posted": "",
+    "notes": "Tavily query: site:jobs.lever.co \"Bangalore\" \"Remote\" \"SDE I\" Classification: official_ats ATS: lever ATS slug: netomi Lane hint: junior_or_open_review Snippet: Netomi logo ## SDE I (FullStack) Remote - India Product Engineering – Product Development / Full Time - Remote / Netomi Home Page [...] Netomi Home Page We may use artificial intelligence (AI) tools to support parts of the hiring process, such as reviewing applications, analyzing resumes, or assessing responses. These tools assist our recruitment team but do not replace human judgment. Final hiring decisions are ultimately made by humans. If you would like more information about how your data is processed, please contact us. Jobs powered by Lever logo Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass."
+  },
+  {
+    "company": "Backblaze",
+    "title": "Site Reliability Engineer I",
+    "location": "Remote Bangalore",
+    "url": "https://job-boards.greenhouse.io/backblaze",
+    "source": "live_web_incident_2026_09_03",
+    "posted": "",
+    "notes": "Official Greenhouse board showed Site Reliability Engineer I - Remote Bangalore on 2026-09-03 live web check. Discovery-only; do not promote or show until official Greenhouse fetch plus existing Remote India, role, experience, freshness, and score gates pass."
+  },
+  {
+    "company": "HighLevel",
+    "title": "Full Stack Builder (Team of One)",
+    "location": "India Remote",
+    "url": "https://jobs.lever.co/gohighlevel/ce928065-f2cf-4412-a5e7-32677e6f4e4b",
+    "source": "live_web_incident_2026_09_03",
+    "posted": "",
+    "notes": "Official Lever board showed Full Stack Builder (Team of One) - India - Remote plus many Employee India remote engineering roles on 2026-09-03 live web check. Discovery-only; do not promote or show until official Lever fetch plus existing Remote India, role, experience, freshness, and score gates pass."
+  },
+  {
+    "company": "BJAK",
+    "title": "Backend Software Engineer - AI Finance Agent @ Bjak",
+    "location": "Worldwide / India eligible",
+    "url": "https://jobs.ashbyhq.com/bjakcareer/7f6692fb-eed1-4134-9baa-76cb68850037",
+    "source": "tavily_web_discovery",
+    "posted": "",
+    "notes": "Tavily query: site:jobs.ashbyhq.com \"Remote India\" \"Software Engineer I\" Classification: official_ats ATS: ashby ATS slug: bjakcareer Lane hint: open_level_review Snippet: ## Location This role is remote, but candidates must be based in India. We are hiring specifically for this market, so applicants should already be based in India. ## Language English is our main working language across global teams. Strong English communication is required. ## Interview Process Our process is designed to move fast: 1. Online assessment or practical task 2. Technical interview 3. CEO / final round [...] Bjak # Backend Software Engineer - AI Finance Agent ## Location ## Address India, India ## Employment Type Full time ## Location Type Remote ## Department Engineering ## About BJAK [...] We have teams working around the world, with over 20 nationalities from our offices and remotely, who truly enjoys their work. We are looking for the most talented and driven people we can find. We are looking for people who work for their passion, not counting hours. Who loves building great next-generation products, not status quo. Who cares about redefining how everyone around us can get the best financial appl"
+  },
+  {
+    "company": "Veeva Systems",
+    "title": "Veeva Systems - Associate Software Engineer - Test Automation",
+    "location": "Worldwide / India eligible",
+    "url": "https://jobs.lever.co/veeva/d0704c83-8c0f-4545-8a40-eb48bcfec299",
+    "source": "tavily_web_discovery",
+    "posted": "",
+    "notes": "Tavily query: site:jobs.lever.co \"Remote India\" \"Associate Software Engineer\" Classification: official_ats ATS: lever ATS slug: veeva Lane hint: junior_or_open_review Snippet: Veeva Systems is expanding its global footprint with a new development centre in Hyderabad, India. This emerging and growing branch of Veeva is looking for Software Engineer, Test Automation for multiple positions to expand global quality & release engineering efforts. You will be working on cutting-edge technologies such as Cucumber, AWS(EC2, S3, Workspace), Visual Regression & DevOps Tools, playing a pivotal role in developing/maintaining automating tests to support our ever-growing suite of [...] Veeva Systems logo ## Associate Software Engineer - Test Automation ### The Role [...] suite of regression tests. The ideal candidate will be highly technical, motivated, and can work without too much supervision. Discovery-only. Do not promote until official fetch plus existing NextOffer gates pass."
   }
 ]

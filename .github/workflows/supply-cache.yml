@@ -81,6 +81,7 @@ jobs:
             reports/role-release-readiness-latest.*
             reports/daily-quality-gate-latest.*
             reports/delivery-gate-audit-latest.*
+            reports/preview-visibility-latest.*
             reports/mission-proof-latest.*
             reports/mission-proof-*.*
             reports/mission-producer-watchlist-latest.*

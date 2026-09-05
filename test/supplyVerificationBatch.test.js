@@ -84,6 +84,7 @@ test("verification batch remembers selected official surfaces without crawling b
   const memoryPath = tempMemoryPath();
   const report = buildVerificationBatch({
     expansionReport: fixtureExpansionReport(),
+    manualDiscovery: {},
     memoryPath,
     limit: 1,
     scope: "queue",
@@ -208,10 +209,76 @@ test("verification batch can filter to high mission-score candidates only", () =
   );
 });
 
+test("verification batch includes manual remote discovery official ATS leads", () => {
+  const report = fixtureExpansionReport();
+  const manualDiscovery = {
+    nextOfficialCandidates: [
+      {
+        company: "Outmarket",
+        title: "Software Engineer",
+        location: "Remote India",
+        url: "https://jobs.ashbyhq.com/outmarket/10a2487a-1594-4400-8404-9ad2e96eb253",
+        source: "tavily_web_discovery",
+        notes: "Remote India Software Engineer role.",
+        decision: "official_ats_candidate",
+        officialSource: { isOfficialCandidate: true, atsType: "ashby", atsSlug: "outmarket" },
+        remoteEvidence: { status: "remote_india", reason: "explicit_remote_india" },
+        roleEvidence: true,
+        confidence: 90,
+      },
+    ],
+  };
+
+  const pool = buildCandidatePool(report, {
+    scope: "queue",
+    manualDiscovery,
+    targets: new Set(["outmarket"]),
+  });
+
+  assert.equal(pool.length, 1);
+  assert.equal(pool[0].name, "Outmarket");
+});
+
+test("verification batch can remember targeted manual remote discovery leads", () => {
+  const memoryPath = tempMemoryPath();
+  const report = buildVerificationBatch({
+    expansionReport: fixtureExpansionReport(),
+    manualDiscovery: {
+      nextOfficialCandidates: [
+        {
+          company: "PeopleGrove",
+          title: "Full-Stack NodeJS Software Engineer (Remote)",
+          location: "India / Remote",
+          url: "https://jobs.lever.co/peoplegrove/461060bb-e5f7-425e-a7a4-adb4e7b92465",
+          source: "tavily_web_discovery",
+          decision: "official_ats_candidate",
+          officialSource: { isOfficialCandidate: true, atsType: "lever", atsSlug: "peoplegrove" },
+          remoteEvidence: { status: "remote_india", reason: "explicit_remote_india" },
+          roleEvidence: true,
+          confidence: 90,
+        },
+      ],
+    },
+    memoryPath,
+    limit: 1,
+    scope: "queue",
+    targets: new Set(["peoplegrove"]),
+    crawl: false,
+  });
+  const memory = loadMemory(memoryPath);
+
+  assert.equal(report.summary.candidatePool, 1);
+  assert.equal(report.summary.selected, 1);
+  assert.equal(report.selected[0].name, "PeopleGrove");
+  assert.equal(report.selected[0].sourceTarget, "peoplegrove");
+  assert.ok(memory.hiringSurfaces[report.selected[0].surfaceId]);
+});
+
 test("verification batch can target memory-verified-not-live rows only", () => {
   const memoryPath = tempMemoryPath();
   const report = buildVerificationBatch({
     expansionReport: fixtureExpansionReport(),
+    manualDiscovery: {},
     memoryPath,
     limit: 5,
     scope: "memory",

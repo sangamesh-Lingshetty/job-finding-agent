@@ -1,6 +1,6 @@
 # Wellfound Remote Export Ingest
 
-Generated: 2026-08-24T19:02:57.055Z
+Generated: 2026-09-05T08:03:19.997Z
 Input: D:\job hunting agent\data\company-seeds\wellfound-remote-export.txt
 
 ## Summary

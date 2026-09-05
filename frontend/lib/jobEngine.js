@@ -16,7 +16,9 @@ const CONFIG = {
   // bounded windows so a useful direct-company backup never becomes an archive.
   MAX_JOB_AGE_DAYS: 2,
   PREVIEW_GOOD_BACKUP_MAX_JOB_AGE_DAYS: 7,
-  PREVIEW_MAX_JOB_AGE_DAYS: 14,
+  PREVIEW_MAX_JOB_AGE_DAYS: 21,
+  RECENT_STRONG_REMOTE_MAX_JOB_AGE_DAYS: 21,
+  RECENT_STRONG_REMOTE_REVERIFY_HOURS: 24,
   VERIFIED_WEB_BACKUP_MAX_JOB_AGE_DAYS: 7,
   TELEGRAM_MAX_JOB_AGE_DAYS: Number(process.env.TELEGRAM_MAX_JOB_AGE_DAYS || 7),
   MAX_CACHE_JOB_AGE_DAYS: 30,
@@ -1809,6 +1811,19 @@ function isSendableIndiaLocationStatus(status) {
   return isIndiaVerifiedLocationStatus(status) || isNoRestrictionRemoteStatus(status);
 }
 
+function userExplicitlyAllowsOnsite(user = {}) {
+  const locationText = normalizeTerm(normalizeList(user.location).join(" "));
+  return includesTerm(locationText, "onsite") || includesTerm(locationText, "on site");
+}
+
+function isSendableIndiaLocationStatusForUser(status, user = {}) {
+  if (status === "india_onsite_verified" && !userExplicitlyAllowsOnsite(user)) {
+    return false;
+  }
+
+  return isSendableIndiaLocationStatus(status);
+}
+
 function getIndiaLocationTier(status) {
   const order = {
     india_remote_verified: 5,
@@ -2155,7 +2170,7 @@ function isLocationEligibleForUser(job, user) {
 
 function isVerifiedLocationEligibleForUser(job, user) {
   if (isIndiaBasedUser(user)) {
-    return isSendableIndiaLocationStatus(getIndiaEligibility(job).status);
+    return isSendableIndiaLocationStatusForUser(getIndiaEligibility(job).status, user);
   }
 
   return isLocationEligibleForUser(job, user);
@@ -2412,6 +2427,25 @@ function isPreviewExploreOlderFreshnessEligible(job) {
   return (
     isWithinFreshnessWindow(job, CONFIG.PREVIEW_MAX_JOB_AGE_DAYS) &&
     !isWithinFreshnessWindow(job, CONFIG.PREVIEW_GOOD_BACKUP_MAX_JOB_AGE_DAYS)
+  );
+}
+
+function isRecentStrongRemoteFreshnessEligible(job) {
+  const freshness = getFreshnessInfo(job);
+
+  return (
+    freshness.posted_age_days !== null &&
+    freshness.posted_age_days > CONFIG.PREVIEW_GOOD_BACKUP_MAX_JOB_AGE_DAYS &&
+    freshness.posted_age_days <= CONFIG.RECENT_STRONG_REMOTE_MAX_JOB_AGE_DAYS
+  );
+}
+
+function isRecentlyVerifiedForRecentStrongRemote(job) {
+  const freshness = getFreshnessInfo(job);
+
+  return (
+    freshness.last_seen_age_hours !== null &&
+    freshness.last_seen_age_hours <= CONFIG.RECENT_STRONG_REMOTE_REVERIFY_HOURS
   );
 }
 
@@ -2811,7 +2845,8 @@ function computeExperienceSignals(job) {
     "chief",
   ]);
   const intermediateTitle = hasAnyTerm(title, CONFIG.MID_LEVEL_TITLE_TERMS);
-  const genericStaffPlusTitle = /\bstaff\b.{0,80}\b(engineer|developer)\b/.test(title);
+  const genericStaffPlusTitle =
+    /\bstaff\b.{0,80}\b(engineer|developer|scientist)\b/.test(title);
   const seniorTitle = genericStaffPlusTitle || hasAnyTerm(title, [
     "senior",
     "sr",
@@ -2825,6 +2860,10 @@ function computeExperienceSignals(job) {
     "staff developer",
     "staff platform engineer",
     "staff data engineer",
+    "staff data scientist",
+    "staff machine learning scientist",
+    "staff research scientist",
+    "staff applied scientist",
     "staff application engineer",
     "staff systems engineer",
     "staff network engineer",
@@ -2882,6 +2921,10 @@ function computeExperienceSignals(job) {
     "staff developer",
     "staff platform engineer",
     "staff data engineer",
+    "staff data scientist",
+    "staff machine learning scientist",
+    "staff research scientist",
+    "staff applied scientist",
     "staff application engineer",
     "staff systems engineer",
     "staff network engineer",
@@ -4590,6 +4633,10 @@ function takeDecisionQueueItems(items, limit, maxPerCompany, initialCompanyCount
 function buildUserDecisionQueue(jobs, user, options = {}) {
   const applyTodayLimit = Math.max(0, Number(options.applyTodayLimit ?? 5));
   const goodBackupLimit = Math.max(0, Number(options.goodBackupLimit ?? 5));
+  const recentStrongRemoteLimit = Math.max(
+    0,
+    Number(options.recentStrongRemoteLimit ?? 0),
+  );
   const exploreOlderLimit = Math.max(0, Number(options.exploreOlderLimit ?? 0));
   const verifiedWebLimit = Math.max(0, Number(options.verifiedWebLimit ?? 0));
   const maxPerCompany = Math.max(1, Number(options.maxPerCompany ?? 2));
@@ -4726,12 +4773,47 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
     ...applyTodayResult.selected.map((item) => item.job.id),
     ...goodBackupResult.selected.map((item) => item.job.id),
   ]);
+  const recentStrongRemoteLocationStatuses = new Set([
+    "india_remote_verified",
+    "india_verified",
+    "global_india_eligible",
+    "no_restriction_remote",
+  ]);
+  const recentStrongRemoteCandidates =
+    freshnessWindow === "preview"
+      ? orderedCandidates
+          .filter(
+            (item) =>
+              (item.directAts || isVerifiedWebSourceJob(item.job)) &&
+              !primaryPreviewIds.has(item.job.id) &&
+              hasDecisionQueueEarlyCareerProof(item, user, { allowProfessionalOpenLevel: true }) &&
+              item.roleMatch !== "other" &&
+              recentStrongRemoteLocationStatuses.has(item.locationFit.status) &&
+              (!isVerifiedWebSourceJob(item.job) ||
+                hasVerifiedWebRemoteLocationLabel(item.job)) &&
+              item.score >= 80 &&
+              item.applyWindow.score >= 55 &&
+              isRecentStrongRemoteFreshnessEligible(item.job) &&
+              isRecentlyVerifiedForRecentStrongRemote(item.job),
+          )
+          .sort(compareVerifiedWebQueueItems)
+      : [];
+  const recentStrongRemoteResult = takeDecisionQueueItems(
+    recentStrongRemoteCandidates,
+    recentStrongRemoteLimit,
+    maxPerCompany,
+    goodBackupResult.companyCounts,
+  );
+  const recentStrongRemoteIds = new Set(
+    recentStrongRemoteResult.selected.map((item) => item.job.id),
+  );
   const exploreOlderCandidates =
     freshnessWindow === "preview"
       ? orderedCandidates.filter(
           (item) =>
             item.directAts &&
             !primaryPreviewIds.has(item.job.id) &&
+            !recentStrongRemoteIds.has(item.job.id) &&
             hasDecisionQueueEarlyCareerProof(item, user) &&
             (!isStrictEarlyCareerSoftwareSearch(user) ||
               item.experienceFit.status === "experience_verified") &&
@@ -4745,10 +4827,11 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
     exploreOlderCandidates,
     exploreOlderLimit,
     maxPerCompany,
-    goodBackupResult.companyCounts,
+    recentStrongRemoteResult.companyCounts,
   );
   const queueIds = new Set([
     ...primaryPreviewIds,
+    ...recentStrongRemoteResult.selected.map((item) => item.job.id),
     ...exploreOlderResult.selected.map((item) => item.job.id),
   ]);
   const verifiedWebLocationStatuses = new Set([
@@ -4787,6 +4870,7 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
     hiddenByCompany: Object.fromEntries(verifiedWebResult.companyCounts.__hiddenByCompany || []),
     applyToday: applyTodayResult.selected,
     goodBackup: goodBackupResult.selected,
+    recentStrongRemote: recentStrongRemoteResult.selected,
     exploreOlder: exploreOlderResult.selected,
     verifiedWeb: verifiedWebResult.selected,
     report: {
@@ -4800,6 +4884,7 @@ function buildUserDecisionQueue(jobs, user, options = {}) {
       lowSignalRejected: breakdown.lowScore,
       indiaVerified: breakdown.indiaVerified,
       noRestrictionRemote: breakdown.noRestrictionRemote,
+      recentStrongRemoteCandidates: recentStrongRemoteCandidates.length,
       exploreOlderCandidates: exploreOlderCandidates.length,
       verifiedWebCandidates: verifiedWebCandidates.length,
     },
@@ -4959,7 +5044,9 @@ module.exports = {
   isLocationEligibleForUser,
   isVerifiedLocationEligibleForUser,
   isSendableIndiaLocationStatus,
+  isSendableIndiaLocationStatusForUser,
   isNoRestrictionRemoteStatus,
+  userExplicitlyAllowsOnsite,
   isDirectAtsJob,
   isVerifiedWebSourceJob,
   getSourceTrustLabel,
@@ -4978,6 +5065,8 @@ module.exports = {
   isPreviewFreshnessEligible,
   isPreviewGoodBackupFreshnessEligible,
   isPreviewExploreOlderFreshnessEligible,
+  isRecentStrongRemoteFreshnessEligible,
+  isRecentlyVerifiedForRecentStrongRemote,
   isDeliveryFreshnessEligible,
   normalizeExperienceLevel,
   getUserExperienceLevel,

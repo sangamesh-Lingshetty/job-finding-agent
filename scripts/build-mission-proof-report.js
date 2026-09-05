@@ -84,6 +84,12 @@ function uniqueJobs(jobs = []) {
   return output;
 }
 
+function jobKey(job = {}) {
+  return String(job.url || `${job.company || ""}:${job.title || ""}:${job.location || ""}`)
+    .trim()
+    .toLowerCase();
+}
+
 function hoursBetween(left, right) {
   const leftMs = Date.parse(left || "");
   const rightMs = Date.parse(right || "");
@@ -125,7 +131,8 @@ function isExplicitRemoteIndia(job = {}) {
 function hasMissionExperienceProof(job = {}) {
   return (
     MISSION_EXPERIENCE_LEVELS.has(String(job.experience || "").toLowerCase()) &&
-    (!job.experienceFitStatus || job.experienceFitStatus === "experience_verified")
+    (!job.experienceFitStatus || job.experienceFitStatus === "experience_verified") &&
+    !hasInternshipSignal(job)
   );
 }
 
@@ -157,6 +164,64 @@ function hasMissionScore(job = {}) {
   return Number(job.score || 0) >= MIN_MISSION_SCORE;
 }
 
+function jobEvidenceText(job = {}) {
+  return [
+    job.title,
+    job.company,
+    job.location,
+    job.experience,
+    job.experienceFitStatus,
+    job.experienceFitLabel,
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+function jobExperienceReasonText(job = {}) {
+  return String(job.experienceFitReason || "");
+}
+
+function hasInternshipSignal(job = {}) {
+  return /\bintern(ship)?\b/i.test(jobEvidenceText(job));
+}
+
+function hasSeniorSignal(job = {}) {
+  return /\b(senior|sr\.?|staff|lead|principal|manager)\b/i.test(jobEvidenceText(job));
+}
+
+function hasFourPlusSignal(job = {}) {
+  return /\b(4\+|4\s*\+\s*years|minimum\s+4|5\+|6\+|7\+|8\+|five\s+years|six\s+years)\b/i.test(
+    `${jobEvidenceText(job)} ${jobExperienceReasonText(job)}`,
+  );
+}
+
+function experienceLane(job = {}) {
+  if (hasInternshipSignal(job) || hasSeniorSignal(job) || hasFourPlusSignal(job)) return "REJECT";
+  if (hasMissionExperienceProof(job)) return "VERIFIED_EARLY_CAREER";
+  if (hasBackupExperienceRisk(job)) return "OPEN_LEVEL_BACKUP";
+  return "REJECT";
+}
+
+function missionMissReason(job = {}, generatedAt) {
+  if (!isRemoteFirst(job)) return "REMOTE_NOT_VERIFIED";
+  if (!isExplicitRemoteIndia(job)) return "INDIA_NOT_VERIFIED";
+  if (hasInternshipSignal(job)) return "INTERNSHIP";
+  if (hasSeniorSignal(job)) return "SENIOR";
+  if (hasFourPlusSignal(job)) return "EXPERIENCE_TOO_HIGH";
+  if (hasBackupExperienceRisk(job)) return "OPEN_LEVEL_ONLY";
+  if (!hasMissionExperienceProof(job)) return "NO_EXPLICIT_EARLY_CAREER_PROOF";
+  if (sourcePostedAt(job) && !isSourcePostedFresh(job, generatedAt)) return "STALE";
+  if (!sourcePostedAt(job) && !isNewArrival(job, generatedAt)) return "SOURCE_DATE_UNKNOWN";
+  if (!hasMissionScore(job)) return "OTHER";
+  return "OTHER";
+}
+
+function yieldPer100(count, surfacesChecked) {
+  const denominator = Number(surfacesChecked || 0);
+  if (!denominator) return 0;
+  return Number(((Number(count || 0) / denominator) * 100).toFixed(2));
+}
+
 function compactJob(job = {}) {
   return {
     title: job.title || "",
@@ -172,6 +237,7 @@ function compactJob(job = {}) {
     firstSeenAt: job.firstSeenAt || "",
     experienceFitStatus: job.experienceFitStatus || "",
     experienceFitLabel: job.experienceFitLabel || "",
+    experienceFitReason: job.experienceFitReason || "",
     url: job.url || "",
   };
 }
@@ -191,6 +257,14 @@ function classifyMissionJobs(strongMatches = [], generatedAt) {
   const missionNewToday = missionFreshWindow.filter(hasMissionScore);
   const explicitMissionNewToday = missionNewToday.filter(isExplicitRemoteIndia);
   const backupRemoteOpenLevel = openExperienceRisk.filter((job) => isNewArrival(job, generatedAt));
+  const missionKeys = new Set(missionNewToday.map(jobKey));
+  const remoteStrongMissionMisses = remoteFirst
+    .filter((job) => !missionKeys.has(jobKey(job)))
+    .map((job) => ({
+      ...job,
+      experienceLane: experienceLane(job),
+      missReason: missionMissReason(job, generatedAt),
+    }));
   const stalePostedMissionRejects = provenExperience.filter(
     (job) => sourcePostedAt(job) && !isSourcePostedFresh(job, generatedAt),
   );
@@ -207,6 +281,7 @@ function classifyMissionJobs(strongMatches = [], generatedAt) {
     missionNewToday,
     explicitMissionNewToday,
     backupRemoteOpenLevel,
+    remoteStrongMissionMisses,
     stalePostedMissionRejects,
     lowScoreMissionRejects,
   };
@@ -300,6 +375,17 @@ function buildReportFromInputs({ diff = {}, freshSignal = {}, deliveryGate = {},
   const nextHistory = updateHistory(history, historyEntry);
   const experienceMix = countBy(mission.remoteFirst, (job) => job.experience);
   const locationMix = countBy(mission.uniqueStrong, (job) => job.locationStatus);
+  const laneMix = countBy(mission.remoteFirst, experienceLane);
+  const missionMissReasonMix = countBy(mission.remoteStrongMissionMisses, (job) => job.missReason);
+  const surfacesChecked = Number(diff.summary?.surfacesChecked || 0);
+  const remoteIndiaJobs =
+    Number(diff.summary?.missionRemoteIndiaJobs || 0) || mission.explicitRemoteIndia.length;
+  const verifiedEarlyCareerJobs =
+    Number(diff.summary?.verifiedEarlyCareerJobs || diff.summary?.remoteEarlyCareerJobs || 0) ||
+    mission.provenExperience.length;
+  const newMissionProducerCandidates = Array.isArray(diff.surfaceResults)
+    ? diff.surfaceResults.filter((surface) => Number(surface.missionStrongMatches || 0) > 0).length
+    : Number(diff.summary?.newMissionProducerCandidates || 0);
 
   return {
     generatedAt,
@@ -325,10 +411,30 @@ function buildReportFromInputs({ diff = {}, freshSignal = {}, deliveryGate = {},
       backupNoRestrictionRemoteStrong: mission.backupNoRestrictionRemote.length,
       backupRemoteOpenLevel: mission.backupRemoteOpenLevel.length,
       openExperienceRisk: mission.openExperienceRisk.length,
+      verifiedEarlyCareerJobs,
+      openLevelBackupJobs:
+        Number(diff.summary?.openLevelBackupJobs || 0) || mission.openExperienceRisk.length,
+      strictMissionJobs: mission.missionNewToday.length,
+      newMissionProducerCandidates,
+      missionYieldPer100Surfaces: yieldPer100(mission.missionNewToday.length, surfacesChecked),
+      remoteYieldPer100Surfaces: yieldPer100(remoteIndiaJobs, surfacesChecked),
+      earlyCareerYieldPer100Surfaces: yieldPer100(verifiedEarlyCareerJobs, surfacesChecked),
+      freshSevenDayJobs: Number(diff.summary?.freshSevenDayJobs || diff.summary?.postedFreshJobs || 0),
+      fresh48hJobs: Number(diff.summary?.fresh48hJobs || 0),
+      indiaValidJobs: Number(diff.summary?.indiaValidJobs || 0),
+      remoteIndiaGlobalIndiaJobs: remoteIndiaJobs,
+      softwareFamilyJobs: Number(diff.summary?.softwareFamilyJobs || 0),
+      fourPlusRejectedJobs: Number(diff.summary?.fourPlusRejectedJobs || 0),
+      seniorRejectedJobs: Number(diff.summary?.seniorRejectedJobs || 0),
+      internshipRejectedJobs: Number(diff.summary?.internshipRejectedJobs || 0),
       stalePostedMissionRejects: mission.stalePostedMissionRejects.length,
       lowScoreMissionRejects: mission.lowScoreMissionRejects.length,
       allStrongMatches: mission.uniqueStrong.length,
-      surfacesChecked: Number(diff.summary?.surfacesChecked || 0),
+      surfacesRequested: Number(diff.summary?.surfacesSelected || diff.config?.surfaceLimit || 0),
+      surfacesAttempted: surfacesChecked,
+      surfacesSucceeded: Number(diff.summary?.surfacesOk || 0),
+      surfacesTimedOut: Number(diff.summary?.surfacesTimedOut || 0),
+      surfacesChecked,
       jobsFetched: Number(diff.summary?.jobsFetched || 0),
       newFingerprints: Number(diff.summary?.newFingerprints || 0),
       cacheSavedJobs: Number(diff.summary?.cacheSavedJobs || 0),
@@ -344,11 +450,14 @@ function buildReportFromInputs({ diff = {}, freshSignal = {}, deliveryGate = {},
     mixes: {
       remoteExperience: topCounts(experienceMix),
       strongLocation: topCounts(locationMix),
+      experienceLane: topCounts(laneMix),
+      missionMissReasons: topCounts(missionMissReasonMix),
     },
     missionJobs: mission.missionNewToday.slice(0, 25),
     missionFreshWindowJobs: mission.missionFreshWindow.slice(0, 25),
     backupRemoteOpenLevelJobs: mission.backupRemoteOpenLevel.slice(0, 15),
     backupNoRestrictionRemoteJobs: mission.backupNoRestrictionRemote.slice(0, 15),
+    remoteStrongMissionMisses: mission.remoteStrongMissionMisses.slice(0, 50),
     stalePostedMissionRejectJobs: mission.stalePostedMissionRejects.slice(0, 15),
     lowScoreMissionRejectJobs: mission.lowScoreMissionRejects.slice(0, 15),
     history: nextHistory,
@@ -371,7 +480,7 @@ function buildNextMove(report = {}) {
     return "Keep open-level remote jobs as backup only; do not count them toward mission proof until explicit YOE/title evidence is captured.";
   }
   if (bottlenecks.has("mission_source_freshness")) {
-    return "Do not count stale source-posted jobs as mission wins; crawl mission producers and targeted web radar for <=48h official postings.";
+    return `Do not count stale source-posted jobs as mission wins; crawl mission producers and targeted web radar for <=${SOURCE_POSTED_WINDOW_HOURS}h official postings.`;
   }
   if (bottlenecks.has("mission_score_floor")) {
     return "Keep low-score fresh remote jobs as backups; increase source quality instead of lowering the score floor.";
@@ -405,7 +514,26 @@ function buildMarkdown(report = {}) {
     "",
     `- Mission new today: ${s.missionNewToday || 0}/${t.dailyRemoteMin || 4}`,
     `- Source run age: ${s.sourceRunAgeHours || 0}h/${t.sourceMaxAgeHours || 24}h`,
-    `- Mission fresh <=${t.sourcePostedWindowHours || 48}h/source-first-seen window: ${s.missionFreshWindow || 0}`,
+    `- Official surfaces requested: ${s.surfacesRequested || 0}`,
+    `- Official surfaces attempted: ${s.surfacesAttempted || s.surfacesChecked || 0}`,
+    `- Official surfaces succeeded: ${s.surfacesSucceeded || 0}`,
+    `- Official surfaces timed out: ${s.surfacesTimedOut || 0}`,
+    `- Jobs fetched: ${s.jobsFetched || 0}`,
+    `- Fresh <=7d jobs: ${s.freshSevenDayJobs || 0}`,
+    `- Fresh <=48h jobs: ${s.fresh48hJobs || 0}`,
+    `- India eligible jobs: ${s.indiaValidJobs || 0}`,
+    `- Remote India/global-India jobs: ${s.remoteIndiaGlobalIndiaJobs || s.explicitRemoteIndiaStrong || 0}`,
+    `- Software-family jobs: ${s.softwareFamilyJobs || 0}`,
+    `- Verified early-career jobs: ${s.verifiedEarlyCareerJobs || 0}`,
+    `- Open-level backup jobs: ${s.openLevelBackupJobs || 0}`,
+    `- 4+ rejected jobs: ${s.fourPlusRejectedJobs || 0}`,
+    `- Senior rejected jobs: ${s.seniorRejectedJobs || 0}`,
+    `- Internship rejected jobs: ${s.internshipRejectedJobs || 0}`,
+    `- Strict mission jobs <=${t.sourcePostedWindowHours || 48}h/source-first-seen window: ${s.strictMissionJobs || s.missionFreshWindow || 0}`,
+    `- New mission-producer candidates: ${s.newMissionProducerCandidates || 0}`,
+    `- Mission yield per 100 surfaces: ${s.missionYieldPer100Surfaces || 0}`,
+    `- Remote yield per 100 surfaces: ${s.remoteYieldPer100Surfaces || 0}`,
+    `- Early-career yield per 100 surfaces: ${s.earlyCareerYieldPer100Surfaces || 0}`,
     `- Remote-first strong matches: ${s.remoteFirstStrong || 0}`,
     `- Explicit Remote India/global India strong: ${s.explicitRemoteIndiaStrong || 0}`,
     `- Backup no-restriction remote strong: ${s.backupNoRestrictionRemoteStrong || 0}`,
@@ -460,6 +588,17 @@ function buildMarkdown(report = {}) {
     lines.push(...report.backupNoRestrictionRemoteJobs.map(formatJob));
   }
 
+  lines.push("", "## Remote Strong Mission Misses", "");
+  if (!report.remoteStrongMissionMisses?.length) {
+    lines.push("- None.");
+  } else {
+    for (const job of report.remoteStrongMissionMisses.slice(0, 30)) {
+      lines.push(
+        `- ${job.missReason} - ${job.company} - ${job.title} - ${job.location} - ${job.experienceFitLabel || job.experience || "unknown"} - ${job.freshnessProof || "fresh"} - ${job.url}`,
+      );
+    }
+  }
+
   lines.push("", "## Mission Freshness Rejects", "");
   if (!report.stalePostedMissionRejectJobs?.length) {
     lines.push("- None.");
@@ -470,6 +609,8 @@ function buildMarkdown(report = {}) {
   lines.push("", "## Mixes", "");
   lines.push("- Remote experience: " + JSON.stringify(report.mixes?.remoteExperience || []));
   lines.push("- Strong location: " + JSON.stringify(report.mixes?.strongLocation || []));
+  lines.push("- Experience lanes: " + JSON.stringify(report.mixes?.experienceLane || []));
+  lines.push("- Mission miss reasons: " + JSON.stringify(report.mixes?.missionMissReasons || []));
 
   return `${lines.join("\n")}\n`;
 }

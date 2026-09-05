@@ -1,6 +1,6 @@
 # Gold Source Resolver
 
-Generated: 2026-08-25T18:18:15.248Z
+Generated: 2026-09-01T17:41:45.153Z
 
 ## Rule
 

@@ -1,0 +1,1250 @@
+"use strict";
+(() => {
+  const S = window.__STATE__ || {};
+  const JOBS = Array.isArray(S.jobs) ? S.jobs : [];
+  const SUMMARY = S.summary || {};
+  const STATS = S.stats || null;
+  const PROFILE = S.profile || {};
+  const KEY = "nextoffer-agent-state";
+  const SERVER = location.protocol.startsWith("http");
+  // Public deployment: only the guest flow exists; owner pages and data are absent.
+  const PUBLIC = S.mode === "public";
+  if (PUBLIC) document.querySelectorAll("[data-owner]").forEach((el) => el.remove());
+  const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const main = document.getElementById("main");
+
+  // ---------- state: feedback (applied | saved | hidden) ----------
+  let feedback = { ...(S.feedback || {}) };
+  if (!SERVER) {
+    try { feedback = { ...feedback, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (_) { /* private mode */ }
+  }
+  const jobById = new Map(JOBS.map((job) => [job.id, job]));
+  // Tracker rows: server rows first (they include jobs no longer in today's list).
+  const tracker = new Map((S.tracker || []).map((row) => [row.id, row]));
+  for (const [id, action] of Object.entries(feedback)) {
+    if (!tracker.has(id) && jobById.has(id)) tracker.set(id, trackerRowFrom(jobById.get(id), action));
+  }
+
+  function trackerRowFrom(job, action) {
+    return { id: job.id, action, company: job.company, title: job.title, url: job.url, location: job.location, at: new Date().toISOString() };
+  }
+
+  async function persist(id, action) {
+    if (!SERVER) {
+      try { localStorage.setItem(KEY, JSON.stringify(feedback)); } catch (_) { /* ignore */ }
+      return true;
+    }
+    try {
+      const res = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, action: action || "" }),
+      });
+      return res.ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function setAction(id, action) {
+    const previous = feedback[id] || "";
+    if (action) feedback[id] = action; else delete feedback[id];
+    const job = jobById.get(id);
+    if (action) tracker.set(id, { ...(tracker.get(id) || (job ? trackerRowFrom(job, action) : { id })), action, at: new Date().toISOString() });
+    else tracker.delete(id);
+    updateCounts();
+    const ok = await persist(id, action);
+    if (!ok) {
+      if (previous) feedback[id] = previous; else delete feedback[id];
+      toast("Couldn't save. Is the agent server still running?");
+      route();
+      return false;
+    }
+    return true;
+  }
+
+  const OWNER = {
+    get feedback() { return feedback; },
+    setAction,
+    hideMessage: "Job hidden. The agent will rank this company lower if you hide more.",
+  };
+
+  // ---------- helpers ----------
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (n) => (Number.isFinite(Number(n)) ? Number(n).toLocaleString("en-IN") : "–");
+  const plural = (n, word) => `${fmt(n)} ${word}${Number(n) === 1 ? "" : "s"}`;
+  const cap = (s) => String(s || "").charAt(0).toUpperCase() + String(s || "").slice(1);
+  const CITY = { bengaluru: "Bengaluru", hyderabad: "Hyderabad", pune: "Pune", mumbai: "Mumbai", chennai: "Chennai", "delhi-ncr": "Delhi NCR", kolkata: "Kolkata" };
+  const cityName = (c) => CITY[c] || cap(String(c).replace(/-/g, " "));
+  const ATS = { greenhouse: "Greenhouse", lever: "Lever", ashby: "Ashby", smartrecruiters: "SmartRecruiters", workable: "Workable", recruitee: "Recruitee", workday: "Workday", oracle: "Oracle Cloud", keka: "Keka", darwinbox: "Darwinbox", amazon: "Amazon Jobs", microsoft: "Microsoft Careers", google: "Google Careers" };
+
+  function timeAgo(iso) {
+    if (!iso) return "";
+    const minutes = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    if (minutes < 1) return "just now";
+    if (minutes < 60) return `${minutes} min ago`;
+    const hours = Math.round(minutes / 60);
+    if (hours < 24) return `${hours}h ago`;
+    const days = Math.round(hours / 24);
+    return `${days} day${days === 1 ? "" : "s"} ago`;
+  }
+
+  function hue(text) {
+    let h = 0;
+    for (const ch of String(text)) h = (h * 31 + ch.charCodeAt(0)) % 360;
+    return h;
+  }
+  function avatar(name) {
+    const clean = String(name || "?").replace(/[^A-Za-z0-9 ]/g, " ").trim();
+    const initials = clean.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+    const h = hue(clean);
+    return `<span class="avatar" aria-hidden="true" style="background:linear-gradient(135deg,hsl(${h} 62% 52%),hsl(${(h + 40) % 360} 62% 42%))">${esc(initials)}</span>`;
+  }
+
+  const I = {
+    globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    building: '<svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M8 7h4M8 11h4M8 15h4M3 21h18"/></svg>',
+    split: '<svg viewBox="0 0 24 24"><path d="M3 12h7l4-6h7M14 18h7M10 12l4 6"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+    checkCircle: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>',
+    warn: '<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg>',
+    bookmark: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+    eyeOff: '<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.2A10 10 0 0 1 12 5c5 0 9 4.5 10 7-.4 1-1.2 2.3-2.3 3.5M6.1 6.1C4.2 7.4 2.8 9.4 2 12c1 2.5 5 7 10 7 1.6 0 3.1-.4 4.4-1.1"/></svg>',
+    external: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    chevron: '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+    db: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>',
+    radar: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg>',
+    brain: '<svg viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3v.5A3 3 0 0 0 4 10.5 3 3 0 0 0 5 13a3 3 0 0 0 1 4.5A3 3 0 0 0 9 20a3 3 0 0 0 3-2V6a3 3 0 0 0-3-2zM15 4a3 3 0 0 1 3 3v.5a3 3 0 0 1 2 3 3 3 0 0 1-1 2.5 3 3 0 0 1-1 4.5 3 3 0 0 1-3 2.5 3 3 0 0 1-3-2"/></svg>',
+    filter: '<svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>',
+    shield: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg>',
+    sort: '<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+    user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+    spark: '<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>',
+    lock: '<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+    link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+    info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg>',
+    clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  };
+
+  const MODE_META = {
+    remote: { label: "Remote", icon: I.globe },
+    hybrid: { label: "Hybrid", icon: I.split },
+    onsite: { label: "Onsite", icon: I.building },
+  };
+
+  // ---------- derived numbers ----------
+  const visibleJobs = () => JOBS.filter((job) => !["hidden", "applied"].includes(feedback[job.id]));
+  const counts = () => {
+    const list = visibleJobs();
+    return {
+      all: list.length,
+      remote: list.filter((j) => j.mode === "remote").length,
+      hybrid: list.filter((j) => j.mode === "hybrid").length,
+      onsite: list.filter((j) => j.mode === "onsite").length,
+      fresh: list.filter((j) => j.isNew).length,
+      saved: [...tracker.values()].filter((r) => r.action === "saved").length,
+      applied: [...tracker.values()].filter((r) => r.action === "applied").length,
+      hidden: [...tracker.values()].filter((r) => r.action === "hidden").length,
+    };
+  };
+  const liveCount = JOBS.filter((j) => j.live).length;
+
+  function updateCounts() {
+    const c = counts();
+    const navJobs = document.getElementById("navJobs");
+    const navTracker = document.getElementById("navTracker");
+    if (navJobs) navJobs.textContent = c.all || "";
+    if (navTracker) navTracker.textContent = c.saved + c.applied || "";
+  }
+
+  // ---------- shared components ----------
+  function ring(score) {
+    const color = score >= 75 ? "var(--good)" : score >= 60 ? "var(--accent)" : "var(--warn)";
+    const offset = 138.2 * (1 - Math.max(0, Math.min(100, score)) / 100);
+    return `<div class="ring" title="Match score ${score}/100" style="--ring:${color}">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><circle class="track" cx="26" cy="26" r="22"/><circle class="bar" cx="26" cy="26" r="22" data-offset="${offset.toFixed(1)}"/></svg>
+      <b>${score}</b><small>match</small></div>`;
+  }
+
+  function jobCard(job, index, store = OWNER) {
+    const action = store.feedback[job.id] || "";
+    const mode = MODE_META[job.mode] || { label: cap(job.mode), icon: I.globe };
+    const where = job.mode === "remote" ? (job.location || "Remote") : (job.cities?.length ? job.cities.map(cityName).join(", ") : job.location);
+    const reasons = (job.reasons || []).map((r) => `<li class="ok">${I.checkCircle}<span>${esc(r)}</span></li>`).join("");
+    const cautions = (job.cautions || []).map((r) => `<li class="risk">${I.warn}<span>${esc(r)}</span></li>`).join("");
+    return `<article class="job${action === "applied" ? " is-applied" : ""}" data-id="${esc(job.id)}" style="--i:${Math.min(index, 14)}">
+      ${avatar(job.company)}
+      <div class="job__main">
+        <h3 class="job__title"><a href="${esc(job.url)}" target="_blank" rel="noopener noreferrer" data-apply="${esc(job.id)}">${esc(job.title)}</a></h3>
+        <p class="job__meta"><span>${esc(job.company)}</span><span class="sep">•</span><span>${esc(where)}</span><span class="sep">•</span><span>${esc(job.age === "today" ? "Posted today" : `Posted ${job.age}`)}</span></p>
+        <div class="chips">
+          ${job.isNew ? '<span class="chip chip--new">New</span>' : ""}
+          <span class="chip chip--${esc(job.mode)}">${mode.icon}${esc(mode.label)}</span>
+          ${job.experience ? `<span class="chip">${I.clock}${esc(job.experience)}</span>` : ""}
+          ${job.live ? `<span class="chip chip--live" title="Apply link re-opened ${esc(timeAgo(job.liveCheckedAt))}">${I.check}Link verified</span>` : ""}
+          <span class="chip" title="Source">${esc(ATS[job.ats] || job.ats)}</span>
+          ${action === "applied" ? `<span class="chip chip--live">${I.check}Applied</span>` : ""}
+        </div>
+        <div class="job__why">
+          <ul class="why-list">${reasons}${cautions}</ul>
+        </div>
+        <div class="job__foot">
+          <button class="btn btn--ghost" data-act="why" aria-expanded="false">Why this job ${I.chevron}</button>
+        </div>
+      </div>
+      <div class="job__side">
+        ${ring(job.score)}
+        <div class="actions">
+          <button class="btn btn--icon" data-act="saved" aria-pressed="${action === "saved"}" aria-label="${action === "saved" ? "Unsave" : "Save"}" title="${action === "saved" ? "Saved" : "Save for later"}">${I.bookmark}</button>
+          <button class="btn btn--icon is-applied" data-act="applied" aria-pressed="${action === "applied"}" aria-label="${action === "applied" ? "Undo applied" : "Mark as applied"}" title="${action === "applied" ? "Applied" : "Mark as applied"}">${I.check}</button>
+          <button class="btn btn--icon" data-act="hidden" aria-label="Hide this job" title="Not interested">${I.eyeOff}</button>
+          <a class="btn btn--primary" href="${esc(job.url)}" target="_blank" rel="noopener noreferrer" data-apply="${esc(job.id)}">Apply ${I.external}</a>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function wireCards(container, rerender, store = OWNER) {
+    const { setAction } = store;
+    const feedback = store.feedback;
+    container.addEventListener("click", async (event) => {
+      const apply = event.target.closest("[data-apply]");
+      if (apply) {
+        const id = apply.dataset.apply;
+        if (feedback[id] !== "applied") {
+          setTimeout(() => toast("Applied to this job?", { label: "Mark applied", run: async () => { await setAction(id, "applied"); rerender(); } }), 600);
+        }
+        return;
+      }
+      const button = event.target.closest("button[data-act]");
+      if (!button) return;
+      const card = button.closest(".job");
+      const id = card?.dataset.id;
+      const act = button.dataset.act;
+      if (act === "why") {
+        const open = card.classList.toggle("is-open");
+        button.setAttribute("aria-expanded", String(open));
+        return;
+      }
+      if (act === "hidden") {
+        card.classList.add("is-leaving");
+        await new Promise((r) => setTimeout(r, REDUCED ? 0 : 260));
+        if (await setAction(id, "hidden")) {
+          rerender();
+          toast(store.hideMessage, { label: "Undo", run: async () => { await setAction(id, ""); rerender(); } });
+        }
+        return;
+      }
+      const next = feedback[id] === act ? "" : act;
+      if (await setAction(id, next)) {
+        if (act === "saved") toast(next ? "Saved to your tracker" : "Removed from saved");
+        if (act === "applied") toast(next ? "Marked as applied. Good luck!" : "Unmarked as applied");
+        rerender();
+      }
+    });
+  }
+
+  // ---------- animations ----------
+  function animateIn(root) {
+    root.querySelectorAll("[data-count]").forEach((el) => {
+      const target = Number(el.dataset.count) || 0;
+      if (REDUCED || target === 0) { el.textContent = fmt(target); return; }
+      const start = performance.now();
+      const duration = 900 + Math.min(600, Math.log10(target + 1) * 150);
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmt(Math.round(target * eased));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    requestAnimationFrame(() => {
+      root.querySelectorAll(".ring .bar").forEach((bar) => { bar.style.strokeDashoffset = bar.dataset.offset; });
+    });
+    const targets = root.querySelectorAll(".reveal, [data-width]");
+    if (!("IntersectionObserver" in window) || REDUCED) {
+      targets.forEach((el) => { el.classList.add("is-in"); if (el.dataset.width) el.style.width = el.dataset.width; });
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-in");
+        if (entry.target.dataset.width) entry.target.style.width = entry.target.dataset.width;
+        io.unobserve(entry.target);
+      }
+    }, { threshold: 0.15 });
+    targets.forEach((el) => io.observe(el));
+  }
+
+  // ---------- toast ----------
+  let toastTimer = null;
+  function toast(message, action) {
+    const el = document.getElementById("toast");
+    el.innerHTML = `<span>${esc(message)}</span>${action ? `<button type="button">${esc(action.label)}</button>` : ""}`;
+    el.hidden = false;
+    el.style.animation = "none";
+    void el.offsetWidth;
+    el.style.animation = "";
+    if (action) el.querySelector("button").onclick = () => { el.hidden = true; action.run(); };
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, action ? 6000 : 2600);
+  }
+
+  // ---------- pages ----------
+  function pipeline() {
+    const st = STATS || {};
+    const stages = [
+      { icon: I.db, value: st.boardsTotal, label: "Company job boards", sub: `${fmt(st.boardsReachable)} reachable, checked on a schedule` },
+      { icon: I.radar, value: SUMMARY.openJobs, label: "Open India & remote jobs", sub: `from ${fmt(st.boardsWithIndia)} companies hiring in India` },
+      { icon: I.filter, value: SUMMARY.passedGates, label: "Passed your filters", sub: "role, level, years, city, freshness" },
+      { icon: I.shield, value: JOBS.length, label: "Ranked & verified", sub: `${fmt(liveCount)} apply links re-opened live` },
+      { icon: I.user, value: counts().all, label: "Ready for you", sub: "deduplicated, best first", final: true },
+    ];
+    return `<div class="pipeline card-surface reveal">
+      <div class="pipeline__grid">
+        ${stages.map((s, i) => `<div class="stage${s.final ? " stage--final" : ""}">
+          <div class="connector" style="--d:${(i * 0.35).toFixed(2)}s"></div>
+          <div class="stage__icon">${s.icon}</div>
+          <div class="stage__value" data-count="${Number(s.value) || 0}">0</div>
+          <div class="stage__label">${esc(s.label)}</div>
+          <div class="stage__sub">${esc(s.sub)}</div>
+        </div>`).join("")}
+      </div>
+      <p class="funnel-note">${I.info}<span>Every job links to the company's own careers page. No LinkedIn or Naukri scraping, no reposts.</span></p>
+    </div>`;
+  }
+
+  function viewToday() {
+    const c = counts();
+    const top = visibleJobs().slice(0, 4);
+    const date = new Date(S.generatedAt || Date.now()).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+    const html = `<div class="view">
+      <p class="eyebrow"><span class="dot dot--live"></span>${esc(date)} · Updated ${esc(timeAgo(S.generatedAt))}</p>
+      <h1><span class="num" data-count="${c.all}">0</span> jobs matched your profile today</h1>
+      <p class="lede">Your agent read ${fmt(STATS?.boardsReachable || SUMMARY.boardsOk)} company job boards, kept roles that are remote-open to India or hybrid/onsite in ${esc(citiesText()) || "your cities"}, and checked each one against your skills and experience.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat__value" data-count="${c.fresh}">0</div><div class="stat__label">New in the last 24h</div></div>
+        <div class="stat"><div class="stat__value"><span class="swatch" style="background:var(--remote)"></span><span data-count="${c.remote}">0</span></div><div class="stat__label">Remote, open to India</div></div>
+        <div class="stat"><div class="stat__value"><span class="swatch" style="background:var(--hybrid)"></span><span data-count="${c.hybrid}">0</span></div><div class="stat__label">Hybrid</div></div>
+        <div class="stat"><div class="stat__value"><span class="swatch" style="background:var(--onsite)"></span><span data-count="${c.onsite}">0</span></div><div class="stat__label">Onsite</div></div>
+        <div class="stat"><div class="stat__value" data-count="${c.saved + c.applied}">0</div><div class="stat__label">In your tracker</div></div>
+      </div>
+      <section class="section">
+        <div class="section__head"><div><h2>How today's list was made</h2><p>From every board the agent watches, down to the jobs worth your time.</p></div><a class="link" href="#/how">How it works ${I.arrow}</a></div>
+        ${pipeline()}
+      </section>
+      <section class="section">
+        <div class="section__head"><div><h2>Top picks</h2><p>Highest match for your role, stack and experience.</p></div><a class="link" href="#/jobs">See all ${fmt(c.all)} jobs ${I.arrow}</a></div>
+        <div class="list" id="topList">${top.length ? top.map((job, i) => jobCard(job, i)).join("") : emptyState("No matches yet", "Run <code>npm run agent</code> to crawl boards and build today's list.")}</div>
+      </section>
+    </div>`;
+    main.innerHTML = html;
+    wireCards(document.getElementById("topList"), viewToday);
+    animateIn(main);
+  }
+
+  // Reusable job browser: mode filter, new-today toggle, search, sort, list.
+  // opts: { getJobs(), store, ui, header (html above the toolbar), emptyHint }
+  function jobBrowser(opts) {
+    const { getJobs, store, ui } = opts;
+    const tally = () => {
+      const list = getJobs();
+      return { all: list.length, remote: list.filter((j) => j.mode === "remote").length, hybrid: list.filter((j) => j.mode === "hybrid").length, onsite: list.filter((j) => j.mode === "onsite").length };
+    };
+    const c = tally();
+    const seg = (key, label, n) => `<button data-mode="${key}" aria-pressed="${ui.mode === key}">${label} <span class="count">${n}</span></button>`;
+    main.innerHTML = `<div class="view">
+      ${opts.header}
+      <div class="toolbar" role="toolbar" aria-label="Filter jobs">
+        <div class="segmented" id="modeSeg">${seg("all", "All", c.all)}${seg("remote", "Remote", c.remote)}${seg("hybrid", "Hybrid", c.hybrid)}${seg("onsite", "Onsite", c.onsite)}</div>
+        <button class="toggle" id="freshToggle" aria-pressed="${ui.fresh}">${I.spark} New today</button>
+        <label class="search">${I.search}<input id="q" type="search" placeholder="Search title, company, skill" value="${esc(ui.q)}" aria-label="Search jobs"><kbd>/</kbd></label>
+        <select class="select" id="sort" aria-label="Sort">
+          <option value="match"${ui.sort === "match" ? " selected" : ""}>Best match</option>
+          <option value="newest"${ui.sort === "newest" ? " selected" : ""}>Newest</option>
+        </select>
+      </div>
+      <p class="result-line" id="resultLine"></p>
+      <div class="list" id="jobList"></div>
+    </div>`;
+    const draw = () => {
+      const q = ui.q.trim().toLowerCase();
+      let rows = getJobs().filter((job) =>
+        (ui.mode === "all" || job.mode === ui.mode) &&
+        (!ui.fresh || job.isNew) &&
+        (!q || `${job.title} ${job.company} ${job.location} ${(job.reasons || []).join(" ")}`.toLowerCase().includes(q)));
+      if (ui.sort === "newest") rows = [...rows].sort((a, b) => (a.ageDays ?? 99) - (b.ageDays ?? 99) || b.score - a.score);
+      document.getElementById("resultLine").textContent = `${plural(rows.length, "job")}${ui.mode !== "all" ? ` · ${MODE_META[ui.mode].label}` : ""}${ui.fresh ? " · new today" : ""}${q ? ` · matching “${ui.q.trim()}”` : ""}`;
+      const list = document.getElementById("jobList");
+      list.innerHTML = rows.length
+        ? rows.map((job, i) => jobCard(job, i, store)).join("")
+        : emptyState("Nothing matches these filters", opts.emptyHint || "Try another work mode or clear the search.");
+      animateIn(list);
+      const cc = tally();
+      document.querySelectorAll("#modeSeg button").forEach((b) => { b.querySelector(".count").textContent = cc[b.dataset.mode]; });
+    };
+    document.getElementById("modeSeg").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      ui.mode = b.dataset.mode;
+      document.querySelectorAll("#modeSeg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      draw();
+    });
+    document.getElementById("freshToggle").addEventListener("click", (e) => {
+      ui.fresh = !ui.fresh;
+      e.currentTarget.setAttribute("aria-pressed", String(ui.fresh));
+      draw();
+    });
+    document.getElementById("q").addEventListener("input", (e) => { ui.q = e.target.value; draw(); });
+    document.getElementById("sort").addEventListener("change", (e) => { ui.sort = e.target.value; draw(); });
+    wireCards(document.getElementById("jobList"), draw, store);
+    draw();
+    return draw;
+  }
+
+  const jobsUi = { mode: "all", fresh: false, sort: "match", q: "" };
+  function viewJobs() {
+    jobBrowser({
+      getJobs: visibleJobs,
+      store: OWNER,
+      ui: jobsUi,
+      header: `<p class="eyebrow">Today's matches</p><h1>Jobs</h1><p class="lede">Ranked by fit. Open "Why this job" to see exactly what matched and what to double-check.</p>`,
+    });
+  }
+
+  function trackerRow(row, index) {
+    const label = row.action === "applied" ? "Applied" : row.action === "saved" ? "Saved" : "Hidden";
+    return `<div class="row" data-id="${esc(row.id)}" style="--i:${Math.min(index, 12)}">
+      ${avatar(row.company)}
+      <div class="row__main">
+        <div class="row__title">${esc(row.title || "Job")}</div>
+        <div class="row__meta">${esc(row.company || "")}${row.location ? ` · ${esc(row.location)}` : ""} · ${esc(label)} ${esc(timeAgo(row.at))}</div>
+      </div>
+      ${row.url && row.url !== "#" ? `<a class="btn btn--icon" href="${esc(row.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open posting" title="Open posting">${I.external}</a>` : ""}
+      ${row.action === "saved" ? `<button class="btn" data-move="applied" title="Mark as applied">${I.check} Applied</button>` : ""}
+      <button class="btn btn--ghost" data-move="" title="${row.action === "hidden" ? "Show again" : "Remove"}">${row.action === "hidden" ? "Unhide" : "Remove"}</button>
+    </div>`;
+  }
+
+  function viewTracker() {
+    const rows = [...tracker.values()].sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    const by = (action) => rows.filter((r) => r.action === action);
+    const saved = by("saved");
+    const applied = by("applied");
+    const hidden = by("hidden");
+    main.innerHTML = `<div class="view">
+      <p class="eyebrow">Your pipeline</p>
+      <h1>Tracker</h1>
+      <p class="lede">Jobs you saved and applied to, kept across days. Applied and hidden jobs never come back into your daily list.</p>
+      <div class="board section" id="board">
+        <div class="column card-surface"><div class="column__head"><h3>${I.bookmark} Saved</h3><span class="muted">${saved.length}</span></div>
+          ${saved.length ? saved.map(trackerRow).join("") : '<p class="muted">Tap the bookmark on any job to save it here.</p>'}</div>
+        <div class="column card-surface"><div class="column__head"><h3>${I.checkCircle} Applied</h3><span class="muted">${applied.length}</span></div>
+          ${applied.length ? applied.map(trackerRow).join("") : '<p class="muted">After you apply, mark the job here to keep track.</p>'}</div>
+      </div>
+      ${hidden.length ? `<details class="details card-surface"><summary>Hidden jobs (${hidden.length})</summary><div style="margin-top:12px">${hidden.map(trackerRow).join("")}</div></details>` : ""}
+    </div>`;
+    main.querySelector(".view").addEventListener("click", async (e) => {
+      const button = e.target.closest("button[data-move]");
+      if (!button) return;
+      const id = button.closest(".row").dataset.id;
+      if (await setAction(id, button.dataset.move)) {
+        toast(button.dataset.move === "applied" ? "Moved to Applied" : "Removed");
+        viewTracker();
+      }
+    });
+    animateIn(main);
+  }
+
+  const STAGE_LABELS = {
+    role: "Different role or family",
+    seniority: "Too senior for you",
+    freshness: "Posted too long ago",
+    title: "Titles you excluded",
+    location: "Location not open to you",
+    platform: "Specialist platform role",
+    experience: "Needs more years",
+    language: "Needs another language",
+    "you hid/applied": "You hid or applied",
+    "closed (apply link)": "Posting closed",
+  };
+
+  function viewHow() {
+    const st = STATS || {};
+    const rejected = Object.entries(SUMMARY.rejectedByStage || {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+    const maxRejected = Math.max(1, ...rejected.map(([, n]) => n));
+    const sources = (st.byAts || []).filter((s) => s.total > 0).slice(0, 13);
+    const maxIndia = Math.max(1, ...sources.map((s) => s.india));
+    const weights = [["Title matches your role", 22], ["Your skills in the posting", 30], ["Years asked fit you", 15], ["Work mode & location", 15], ["Freshness", 15]];
+    const step = (icon, title, body, extra = "") => `<div class="step reveal"><div class="step__num">${icon}</div><div class="step__body card-surface"><h3>${title}</h3><p>${body}</p>${extra}</div></div>`;
+    main.innerHTML = `<div class="view">
+      <p class="eyebrow">Under the hood</p>
+      <h1>How your agent works</h1>
+      <p class="lede">An agent that works the job boards for you every day: it goes straight to the source, understands each posting, and only shows what fits.</p>
+      <section class="section">${pipeline()}</section>
+      <section class="section">
+        <div class="section__head"><div><h2>Seven steps, every day</h2><p>The numbers below are from your latest run.</p></div></div>
+        <div class="steps">
+          ${step(I.db, "1 · Discover company job boards",
+            `Starts from open lists of company career boards plus big-tech career sites. ${fmt(st.boardsTotal)} boards are registered, and ${fmt(st.boardsWithIndia)} companies currently have openings in India.`,
+            `<div class="bars">${sources.map((s) => `<div class="bar-row"><span>${esc(s.label)}</span><div class="bar-row__track"><div class="bar-row__fill bar-row__fill--soft" data-width="${Math.max(3, (Math.sqrt(s.india) / Math.sqrt(maxIndia)) * 100).toFixed(1)}%"></div></div><span class="bar-row__value">${fmt(s.india)} co.</span></div>`).join("")}</div>`)}
+          ${step(I.radar, "2 · Crawl on a smart schedule",
+            "Companies hiring in India are rechecked every 8 hours, quiet ones every few days, dead boards monthly. Only India-located and remote listings are kept, and jobs that disappear from a board are closed automatically.",
+            `<div class="step__kpi"><span class="chip">${fmt(SUMMARY.openJobs)} open jobs stored</span><span class="chip">Last crawl ${esc(timeAgo(st.lastCrawlAt))}</span></div>`)}
+          ${step(I.brain, "3 · Understand each posting",
+            "Reads the work mode, the Indian city, whether a remote role is actually open to India (it rejects &ldquo;Remote, US only&rdquo; and work-authorization rules), the role family, seniority, years asked and the tech stack.")}
+          ${step(I.filter, "4 · Filter against your profile",
+            `Out of ${fmt(SUMMARY.openJobs)} jobs, ${fmt(SUMMARY.passedGates)} passed. Here's where the rest dropped out:`,
+            `<div class="bars">${rejected.map(([stage, n]) => `<div class="bar-row"><span>${esc(STAGE_LABELS[stage] || stage)}</span><div class="bar-row__track"><div class="bar-row__fill" data-width="${Math.max(2, (Math.sqrt(n) / Math.sqrt(maxRejected)) * 100).toFixed(1)}%"></div></div><span class="bar-row__value">${fmt(n)}</span></div>`).join("")}</div>`)}
+          ${step(I.link, "5 · Verify the apply link",
+            `Before a job is shown, its apply page is re-opened. Closed or removed postings are dropped. Today ${fmt(liveCount)} of ${fmt(JOBS.length)} links were confirmed live.`)}
+          ${step(I.sort, "6 · Rank by fit",
+            "Every job gets a 0–100 match score you can inspect. The same posting listed twice is shown once.",
+            `<div class="bars">${weights.map(([label, w]) => `<div class="bar-row"><span>${esc(label)}</span><div class="bar-row__track"><div class="bar-row__fill bar-row__fill--soft" data-width="${(w / 30) * 100}%"></div></div><span class="bar-row__value">up to ${w}</span></div>`).join("")}</div>`)}
+          ${step(I.spark, "7 · Learn from you",
+            "Applied and hidden jobs never come back. Hide a few jobs from the same company and the rest of its jobs move down your list.")}
+        </div>
+      </section>
+      <section class="section">
+        <div class="section__head"><div><h2>Why you can trust the list</h2></div></div>
+        <div class="trust">
+          <div class="trust__item card-surface reveal"><div class="icon">${I.building}</div><h3>Straight from companies</h3><p>Every Apply button opens the company's own careers page or ATS. No middlemen.</p></div>
+          <div class="trust__item card-surface reveal"><div class="icon">${I.shield}</div><h3>India eligibility checked</h3><p>Remote roles locked to other countries are filtered out before you see them.</p></div>
+          <div class="trust__item card-surface reveal"><div class="icon">${I.link}</div><h3>Links verified daily</h3><p>Apply links are re-opened before each list, so you don't waste time on closed roles.</p></div>
+          <div class="trust__item card-surface reveal"><div class="icon">${I.lock}</div><h3>Runs on your machine</h3><p>Your profile, saves and history stay in a local database. Nothing is shared.</p></div>
+        </div>
+      </section>
+    </div>`;
+    animateIn(main);
+  }
+
+  function citiesText() {
+    const cities = [...new Set([...(PROFILE.hybrid?.cities || []), ...(PROFILE.onsite?.cities || [])])];
+    return cities.map(cityName).join(" and ");
+  }
+
+  function chips(list, cls = "") {
+    return list && list.length ? `<div class="chips">${list.map((x) => `<span class="chip ${cls}">${esc(x)}</span>`).join("")}</div>` : '<span class="muted">None</span>';
+  }
+
+  const FAMILY_LABELS = { backend: "Backend", fullstack: "Full stack", frontend: "Frontend", software: "Software (general)", mobile: "Mobile", devops: "DevOps / SRE", data_eng: "Data engineering", data_science: "AI / ML", qa: "QA / Test", security: "Security" };
+  const SCOPE_LABELS = { india: "Remote India", global: "Worldwide", apac: "APAC", unspecified: "No country stated" };
+
+  function viewProfile() {
+    const p = PROFILE;
+    main.innerHTML = `<div class="view">
+      <p class="eyebrow">What the agent matches against</p>
+      <h1>Your profile</h1>
+      <p class="lede">Every filter and score comes from this profile. Change it and the next run re-ranks everything.</p>
+      <div class="grid-2 section">
+        <div class="panel card-surface reveal"><h3>${I.user} Roles</h3>
+          <dl class="kv"><dt>Role families</dt><dd>${chips((p.families || []).map((f) => FAMILY_LABELS[f] || f), "chip--remote")}</dd>
+          <dt>Title keywords</dt><dd>${chips(p.titleKeywords)}</dd></dl></div>
+        <div class="panel card-surface reveal"><h3>${I.spark} Skills</h3>
+          <dl class="kv"><dt>Core</dt><dd>${chips(p.skillsPrimary, "chip--live")}</dd><dt>Also good at</dt><dd>${chips(p.skillsSecondary)}</dd></dl></div>
+        <div class="panel card-surface reveal"><h3>${I.clock} Experience</h3>
+          <dl class="kv"><dt>Your experience</dt><dd>${p.years ?? "–"} years</dd><dt>Max years asked</dt><dd>${p.maxRequiredYears ?? "–"} years (higher is filtered out)</dd>
+          <dt>Levels</dt><dd>${chips((p.acceptSeniority || []).map(cap))}</dd><dt>Freshness</dt><dd>Posted within ${p.maxAgeDays ?? "–"} days</dd></dl></div>
+        <div class="panel card-surface reveal"><h3>${I.globe} Where</h3>
+          <dl class="kv"><dt>Remote</dt><dd>${p.remote?.accept ? chips((p.remote.scopes || []).map((s) => SCOPE_LABELS[s] || s), "chip--remote") : '<span class="muted">Off</span>'}</dd>
+          <dt>Hybrid</dt><dd>${p.hybrid?.accept ? chips((p.hybrid.cities || []).map(cityName), "chip--hybrid") : '<span class="muted">Off</span>'}</dd>
+          <dt>Onsite</dt><dd>${p.onsite?.accept ? chips((p.onsite.cities || []).map(cityName), "chip--onsite") : '<span class="muted">Off</span>'}</dd>
+          <dt>Never show</dt><dd>${chips(p.excludedTitles)}</dd></dl></div>
+      </div>
+      <div class="note">${I.info}<div>To change these, edit <code>agent/${esc(p.source || "profile.json")}</code> and run <code>npm run agent:rank</code>. Editing your profile here is coming soon.</div></div>
+    </div>`;
+    animateIn(main);
+  }
+
+  function emptyState(title, body) {
+    return `<div class="empty"><h3>${esc(title)}</h3><p>${body}</p></div>`;
+  }
+
+  // =====================================================================
+  // Guest flow: upload resume -> confirm + questions -> matched jobs.
+  // Everything about the guest lives in this browser (localStorage).
+  // =====================================================================
+  const GUEST_KEY = "nextoffer-guest-v1";
+  const guest = (() => {
+    try { return JSON.parse(localStorage.getItem(GUEST_KEY) || "{}") || {}; } catch (_) { return {}; }
+  })();
+  guest.feedback = guest.feedback || {};
+  const saveGuest = () => { try { localStorage.setItem(GUEST_KEY, JSON.stringify(guest)); } catch (_) { /* storage full or private mode */ } };
+
+  const GUEST = {
+    get feedback() { return guest.feedback; },
+    async setAction(id, action) {
+      if (action) guest.feedback[id] = action; else delete guest.feedback[id];
+      saveGuest();
+      return true;
+    },
+    hideMessage: "Job hidden from your matches.",
+  };
+
+  const FAMILY_CHOICES = [
+    ["backend", "Backend"], ["fullstack", "Full stack"], ["frontend", "Frontend"], ["software", "Software (general)"],
+    ["mobile", "Mobile"], ["devops", "DevOps / Cloud"], ["data_eng", "Data engineering"], ["data_science", "AI / ML"],
+    ["qa", "QA / Test"], ["security", "Security"],
+  ];
+  const CITY_CHOICES = ["bengaluru", "hyderabad", "pune", "chennai", "mumbai", "delhi-ncr", "kolkata", "ahmedabad", "kochi", "coimbatore", "jaipur", "chandigarh"];
+  const NOTICE_CHOICES = [[0, "Immediate"], [15, "15 days"], [30, "30 days"], [60, "60 days"], [90, "90 days"]];
+
+  async function api(path, body) {
+    const res = await fetch(path, { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+    return data;
+  }
+
+  // Animated checklist for waits; each step shows at least `minMs` so it reads.
+  function loadingSteps(container, steps) {
+    container.innerHTML = `<div class="loader card-surface" role="status" aria-live="polite">
+      <div class="loader__spinner" aria-hidden="true"></div>
+      <ol class="loader__steps">${steps.map((step, i) => `<li data-i="${i}"><span class="loader__dot" aria-hidden="true"></span>${esc(step)}</li>`).join("")}</ol>
+    </div>`;
+    const items = [...container.querySelectorAll(".loader__steps li")];
+    let index = 0;
+    const tick = () => {
+      items.forEach((li, i) => li.classList.toggle("is-done", i < index));
+      items.forEach((li, i) => li.classList.toggle("is-active", i === index));
+    };
+    tick();
+    const minMs = REDUCED ? 0 : 520;
+    const timer = setInterval(() => { if (index < items.length - 1) { index += 1; tick(); } }, minMs);
+    return {
+      async finish() {
+        while (index < items.length - 1 && !REDUCED) { await new Promise((r) => setTimeout(r, 160)); index += 1; tick(); }
+        clearInterval(timer);
+        index = items.length;
+        tick();
+        await new Promise((r) => setTimeout(r, REDUCED ? 0 : 220));
+      },
+      stop() { clearInterval(timer); },
+    };
+  }
+
+  function needsServer() {
+    main.innerHTML = `<div class="view"><p class="eyebrow">Find jobs</p><h1>Start the agent to upload a resume</h1>
+      <p class="lede">This page was opened as a file. Run <code>npm start</code> in the project folder, then open <code>http://localhost:4321</code>.</p></div>`;
+  }
+
+  // ---------- step 1: upload ----------
+  function viewStart() {
+    if (!SERVER) return needsServer();
+    const st = STATS || {};
+    const hasPrevious = Boolean(guest.answers);
+    main.innerHTML = `<div class="view start">
+      <section class="hero">
+        <p class="eyebrow"><span class="dot dot--live"></span>Free · No sign-up · Results in under a minute</p>
+        <h1>Upload your resume.<br><span class="num">See jobs that actually fit you.</span></h1>
+        <p class="lede">We read your resume, ask three quick questions, and match you against ${fmt(SUMMARY.openJobs || st.indiaJobs)} open jobs from company career pages: remote roles open to India, and hybrid or onsite roles in your city.</p>
+      </section>
+      <label class="dropzone" id="dropzone" tabindex="0">
+        <input type="file" id="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
+        <span class="dropzone__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+        <span class="dropzone__title">Drop your resume here, or <u>choose a file</u></span>
+        <span class="dropzone__sub">PDF, DOCX or TXT · up to 5 MB</span>
+      </label>
+      <div id="uploadState"></div>
+      <p class="privacy">${I.lock}<span>Your file is read in memory and thrown away. We never store your resume, name, email or phone number.</span></p>
+      ${hasPrevious ? `<p class="resume-again"><a class="link" href="#/matches">Continue with your last profile ${I.arrow}</a></p>` : ""}
+      <div class="how3">
+        <div class="how3__item reveal"><span class="how3__n">1</span><h3>Upload</h3><p>We pull out your role, years of experience, skills and city.</p></div>
+        <div class="how3__item reveal"><span class="how3__n">2</span><h3>Confirm in 30 seconds</h3><p>Fix anything we got wrong and tell us where you want to work.</p></div>
+        <div class="how3__item reveal"><span class="how3__n">3</span><h3>Get your matches</h3><p>Ranked jobs with the reason each one fits, straight from company sites.</p></div>
+      </div>
+      <p class="proof">${I.db}<span>${fmt(st.boardsTotal)} company job boards watched · ${fmt(st.boardsWithIndia)} companies hiring in India right now · updated ${esc(timeAgo(st.lastCrawlAt || S.generatedAt))}</span></p>
+    </div>`;
+    const zone = document.getElementById("dropzone");
+    const input = document.getElementById("file");
+    const pick = (file) => file && uploadResume(file);
+    input.addEventListener("change", () => pick(input.files[0]));
+    zone.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
+    ["dragenter", "dragover"].forEach((type) => zone.addEventListener(type, (e) => { e.preventDefault(); zone.classList.add("is-over"); }));
+    ["dragleave", "drop"].forEach((type) => zone.addEventListener(type, (e) => { e.preventDefault(); zone.classList.remove("is-over"); }));
+    zone.addEventListener("drop", (e) => pick(e.dataTransfer.files[0]));
+    animateIn(main);
+  }
+
+  function readAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("Couldn't read that file."));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function uploadResume(file) {
+    const state = document.getElementById("uploadState");
+    const zone = document.getElementById("dropzone");
+    if (file.size > 5 * 1024 * 1024) {
+      state.innerHTML = `<p class="form-error" role="alert">${I.warn}<span>That file is over 5 MB. Please upload a smaller PDF or DOCX.</span></p>`;
+      return;
+    }
+    zone.hidden = true;
+    const loader = loadingSteps(state, [`Reading ${file.name}`, "Finding your skills", "Working out your experience", "Getting your questions ready"]);
+    try {
+      const data = await readAsDataUrl(file);
+      const { draft } = await api("/api/resume", { filename: file.name, data });
+      await loader.finish();
+      guest.draft = draft;
+      guest.answers = answersFromDraft(draft);
+      guest.results = null;
+      saveGuest();
+      location.hash = "#/review";
+    } catch (error) {
+      loader.stop();
+      zone.hidden = false;
+      state.innerHTML = `<p class="form-error" role="alert">${I.warn}<span>${esc(error.message)}</span></p>`;
+    }
+  }
+
+  function answersFromDraft(draft) {
+    const cities = (draft.location?.cities || []).filter((city) => CITY_CHOICES.includes(city));
+    return {
+      families: draft.role?.families || ["software"],
+      years: draft.experience?.years ?? 0,
+      skillsPrimary: draft.skills?.primary || [],
+      skillsSecondary: draft.skills?.secondary || [],
+      modes: { remote: true, hybrid: true, onsite: cities.length > 0 },
+      cities,
+      noticeDays: null,
+      salaryMinLpa: null,
+    };
+  }
+
+  // ---------- step 2: confirm + questions ----------
+  function viewReview() {
+    if (!SERVER) return needsServer();
+    if (!guest.draft || !guest.answers) { location.hash = "#/start"; return; }
+    const d = guest.draft;
+    const a = guest.answers;
+    const conf = (level) => `<span class="conf conf--${esc(level)}">${level === "high" ? "Confident" : level === "medium" ? "Please check" : "Please confirm"}</span>`;
+    const jobsList = (d.experience.jobs || []).filter((job) => !job.intern).slice(0, 4)
+      .map((job) => `<li>${esc(job.title || "Role")} · ${job.months >= 12 ? `${(job.months / 12).toFixed(1)} yrs` : `${job.months} months`}</li>`).join("");
+    main.innerHTML = `<div class="view review">
+      <p class="eyebrow">Step 2 of 3</p>
+      <h1>Here's what we found</h1>
+      <p class="lede">Fix anything that's off, then tell us where you want to work. This takes about 30 seconds.</p>
+      ${(d.warnings || []).length ? `<div class="callout">${I.info}<div>${d.warnings.map((w) => `<p>${esc(w)}</p>`).join("")}</div></div>` : ""}
+      <form id="reviewForm" class="form" novalidate>
+        <section class="panel card-surface">
+          <div class="panel__head"><h3>${I.user} What roles do you want?</h3>${conf(d.role.confidence)}</div>
+          ${d.role.title ? `<p class="hint">From your resume: <b>${esc(d.role.title)}</b></p>` : ""}
+          <div class="choices" data-group="families">${FAMILY_CHOICES.map(([key, label]) => `<button type="button" class="choice" data-value="${key}" aria-pressed="${a.families.includes(key)}">${esc(label)}</button>`).join("")}</div>
+        </section>
+
+        <section class="panel card-surface">
+          <div class="panel__head"><h3>${I.clock} Years of experience</h3>${conf(d.experience.confidence)}</div>
+          <div class="stepper">
+            <button type="button" class="btn btn--icon" data-step="-0.5" aria-label="Less">−</button>
+            <input id="years" type="number" min="0" max="40" step="0.5" value="${esc(a.years)}" aria-label="Years of experience">
+            <span class="muted">years (full-time, not counting internships)</span>
+            <button type="button" class="btn btn--icon" data-step="0.5" aria-label="More">+</button>
+          </div>
+          ${jobsList ? `<ul class="evidence">${jobsList}</ul>` : `<p class="hint">${esc(d.experience.source === "summary" ? "Taken from your summary." : "No work dates found, so we started at 0.")}</p>`}
+          ${d.experience.internshipMonths ? `<p class="hint">Plus ${d.experience.internshipMonths} months of internships.</p>` : ""}
+        </section>
+
+        <section class="panel card-surface">
+          <div class="panel__head"><h3>${I.spark} Your skills</h3><span class="muted" id="skillCount"></span></div>
+          <p class="hint">Core skills count most when we score jobs. Tap × to remove one.</p>
+          <div class="skill-group"><span class="skill-group__label">Core</span><div class="chips" id="coreSkills"></div></div>
+          <div class="skill-group"><span class="skill-group__label">Also good at</span><div class="chips" id="otherSkills"></div></div>
+          <div class="add-skill"><input id="newSkill" list="skillOptions" placeholder="Add a skill, e.g. Kubernetes" aria-label="Add a skill"><datalist id="skillOptions"></datalist><button type="button" class="btn" id="addSkill">Add</button></div>
+        </section>
+
+        <section class="panel card-surface">
+          <div class="panel__head"><h3>${I.globe} Where do you want to work?</h3></div>
+          <div class="choices" data-group="modes">
+            <button type="button" class="choice" data-value="remote" aria-pressed="${a.modes.remote}">${I.globe} Remote, open to India</button>
+            <button type="button" class="choice" data-value="hybrid" aria-pressed="${a.modes.hybrid}">${I.split} Hybrid</button>
+            <button type="button" class="choice" data-value="onsite" aria-pressed="${a.modes.onsite}">${I.building} Onsite</button>
+          </div>
+          <div id="citiesBlock">
+            <p class="hint">For hybrid and onsite: which cities?</p>
+            <div class="choices" data-group="cities">${CITY_CHOICES.map((city) => `<button type="button" class="choice choice--sm" data-value="${city}" aria-pressed="${a.cities.includes(city)}">${esc(cityName(city))}</button>`).join("")}
+              <button type="button" class="choice choice--sm" data-value="any" aria-pressed="${a.cities.includes("any")}">Anywhere in India</button></div>
+          </div>
+        </section>
+
+        <section class="panel card-surface">
+          <div class="panel__head"><h3>${I.clock} A couple more things</h3><span class="muted">Optional</span></div>
+          <div class="field"><span class="field__label">Notice period</span>
+            <div class="segmented" data-group="notice">${NOTICE_CHOICES.map(([days, label]) => `<button type="button" data-value="${days}" aria-pressed="${a.noticeDays === days}">${label}</button>`).join("")}</div>
+            <span class="field__hint">We flag jobs that want immediate joiners if your notice is long.</span></div>
+          <div class="field"><span class="field__label">Minimum expected salary</span>
+            <div class="money"><span>₹</span><input id="salary" type="number" min="0" max="500" step="0.5" placeholder="e.g. 12" value="${a.salaryMinLpa ?? ""}" aria-label="Minimum expected salary in LPA"><span>LPA</span></div>
+            <span class="field__hint">Only used when a job lists its pay. Most don't, so we never hide jobs for this.</span></div>
+        </section>
+
+        <p class="form-error" id="reviewError" role="alert" hidden></p>
+        <div class="form-actions">
+          <a class="btn" href="#/start">Upload a different resume</a>
+          <button type="submit" class="btn btn--primary btn--lg">Show my matches ${I.arrow}</button>
+        </div>
+      </form>
+    </div>`;
+
+    const form = document.getElementById("reviewForm");
+    const skills = { core: [...a.skillsPrimary], other: [...a.skillsSecondary] };
+    const drawSkills = () => {
+      const chip = (name, group) => `<span class="chip chip--removable">${esc(name)}<button type="button" data-remove="${esc(name)}" data-group="${group}" aria-label="Remove ${esc(name)}">×</button></span>`;
+      document.getElementById("coreSkills").innerHTML = skills.core.map((n) => chip(n, "core")).join("") || '<span class="muted">Add at least one</span>';
+      document.getElementById("otherSkills").innerHTML = skills.other.map((n) => chip(n, "other")).join("") || '<span class="muted">None</span>';
+      document.getElementById("skillCount").textContent = `${skills.core.length + skills.other.length} skills`;
+    };
+    drawSkills();
+    api("/api/options").then((options) => {
+      document.getElementById("skillOptions").innerHTML = (options.skills || []).map((n) => `<option value="${esc(n)}">`).join("");
+    }).catch(() => {});
+
+    const toggleCities = () => {
+      const modes = form.querySelectorAll('[data-group="modes"] [aria-pressed="true"]');
+      const needsCity = [...modes].some((b) => b.dataset.value !== "remote");
+      document.getElementById("citiesBlock").classList.toggle("is-muted", !needsCity);
+    };
+    toggleCities();
+
+    form.addEventListener("click", (e) => {
+      const remove = e.target.closest("[data-remove]");
+      if (remove) {
+        const list = skills[remove.dataset.group];
+        list.splice(list.indexOf(remove.dataset.remove), 1);
+        drawSkills();
+        return;
+      }
+      const step = e.target.closest("[data-step]");
+      if (step) {
+        const input = document.getElementById("years");
+        input.value = Math.max(0, Math.min(40, (Number(input.value) || 0) + Number(step.dataset.step)));
+        return;
+      }
+      const choice = e.target.closest("[data-group] > button, [data-group] button[data-value]");
+      if (!choice || !choice.closest("[data-group]")) return;
+      const group = choice.closest("[data-group]").dataset.group;
+      if (group === "notice") {
+        const on = choice.getAttribute("aria-pressed") !== "true";
+        choice.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+        choice.setAttribute("aria-pressed", String(on));
+        return;
+      }
+      if (group === "cities" && choice.dataset.value === "any") {
+        choice.parentElement.querySelectorAll("button").forEach((b) => { if (b !== choice) b.setAttribute("aria-pressed", "false"); });
+      } else if (group === "cities") {
+        choice.parentElement.querySelector('[data-value="any"]').setAttribute("aria-pressed", "false");
+      }
+      choice.setAttribute("aria-pressed", String(choice.getAttribute("aria-pressed") !== "true"));
+      if (group === "modes") toggleCities();
+    });
+
+    const addSkill = () => {
+      const input = document.getElementById("newSkill");
+      const name = input.value.trim();
+      if (!name) return;
+      if (![...skills.core, ...skills.other].some((s) => s.toLowerCase() === name.toLowerCase())) skills.core.push(name);
+      input.value = "";
+      drawSkills();
+    };
+    document.getElementById("addSkill").addEventListener("click", addSkill);
+    document.getElementById("newSkill").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addSkill(); } });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const picked = (group) => [...form.querySelectorAll(`[data-group="${group}"] [aria-pressed="true"]`)].map((b) => b.dataset.value);
+      const modes = picked("modes");
+      const answers = {
+        families: picked("families"),
+        years: Number(document.getElementById("years").value) || 0,
+        skillsPrimary: skills.core,
+        skillsSecondary: skills.other,
+        modes: { remote: modes.includes("remote"), hybrid: modes.includes("hybrid"), onsite: modes.includes("onsite") },
+        cities: picked("cities"),
+        noticeDays: picked("notice").length ? Number(picked("notice")[0]) : null,
+        salaryMinLpa: Number(document.getElementById("salary").value) || null,
+      };
+      const error = !answers.families.length ? "Pick at least one role."
+        : !modes.length ? "Pick at least one way of working."
+        : !answers.skillsPrimary.length ? "Add at least one core skill." : "";
+      const box = document.getElementById("reviewError");
+      if (error) { box.hidden = false; box.innerHTML = `${I.warn}<span>${esc(error)}</span>`; return; }
+      if ((answers.modes.hybrid || answers.modes.onsite) && !answers.cities.length) answers.cities = ["any"];
+      guest.answers = answers;
+      guest.results = null;
+      saveGuest();
+      location.hash = "#/matches";
+    });
+    animateIn(main);
+  }
+
+  // ---------- step 3: matches ----------
+  const matchUi = { mode: "all", fresh: false, sort: "match", q: "" };
+
+  function profileLine(a) {
+    const roles = a.families.map((f) => (FAMILY_CHOICES.find(([k]) => k === f) || [f, f])[1]).slice(0, 3).join(", ");
+    const where = [a.modes.remote ? "Remote" : "", a.modes.hybrid || a.modes.onsite ? `${[a.modes.hybrid ? "hybrid" : "", a.modes.onsite ? "onsite" : ""].filter(Boolean).join(" / ")} in ${a.cities.includes("any") ? "any city" : a.cities.map(cityName).join(", ")}` : ""].filter(Boolean).join(" · ");
+    const notice = a.noticeDays === null || a.noticeDays === undefined ? "" : ` · Notice ${a.noticeDays === 0 ? "immediate" : `${a.noticeDays} days`}`;
+    return `${roles} · ${a.years} yrs · ${where}${notice}`;
+  }
+
+  async function viewMatches() {
+    if (!SERVER) return needsServer();
+    if (!guest.answers) { location.hash = "#/start"; return; }
+    const key = JSON.stringify(guest.answers);
+    const cached = guest.results && guest.results.key === key && Date.now() - guest.results.at < 6 * 3600000;
+    if (!cached) {
+      main.innerHTML = `<div class="view"><p class="eyebrow">Step 3 of 3</p><h1>Finding your matches</h1><p class="lede">${esc(profileLine(guest.answers))}</p><div id="matchLoading" class="section"></div></div>`;
+      const loader = loadingSteps(document.getElementById("matchLoading"), [
+        `Searching ${fmt(SUMMARY.openJobs || STATS?.indiaJobs)} open jobs`,
+        "Checking role and experience fit",
+        "Checking which remote roles are open to India",
+        "Ranking your best matches",
+      ]);
+      try {
+        const data = await api("/api/match", { answers: guest.answers });
+        await loader.finish();
+        guest.results = { key, at: Date.now(), jobs: data.jobs, summary: data.summary };
+        saveGuest();
+      } catch (error) {
+        loader.stop();
+        document.getElementById("matchLoading").innerHTML = `<p class="form-error" role="alert">${I.warn}<span>${esc(error.message)}</span></p><p><button class="btn" id="retry">Try again</button></p>`;
+        document.getElementById("retry").onclick = () => viewMatches();
+        return;
+      }
+      if (!location.hash.startsWith("#/matches")) return;
+    }
+    renderMatches();
+  }
+
+  function renderMatches() {
+    const results = guest.results;
+    const visible = () => results.jobs.filter((job) => !["hidden", "applied"].includes(guest.feedback[job.id]));
+    const all = visible();
+    const n = (mode) => all.filter((job) => job.mode === mode).length;
+    const header = `<p class="eyebrow"><span class="dot dot--live"></span>Your matches · from ${fmt(results.summary.openJobs)} open jobs</p>
+      <h1><span class="num">${fmt(all.length)}</span> jobs match your resume</h1>
+      <div class="profile-bar card-surface">
+        <span>${esc(profileLine(guest.answers))}</span>
+        <span class="profile-bar__actions"><a class="link" href="#/review">Edit answers</a><a class="link" href="#/start">New resume</a></span>
+      </div>
+      <div class="stats stats--3">
+        <div class="stat"><div class="stat__value"><span class="swatch" style="background:var(--remote)"></span>${fmt(n("remote"))}</div><div class="stat__label">Remote, open to India</div></div>
+        <div class="stat"><div class="stat__value"><span class="swatch" style="background:var(--hybrid)"></span>${fmt(n("hybrid"))}</div><div class="stat__label">Hybrid</div></div>
+        <div class="stat"><div class="stat__value"><span class="swatch" style="background:var(--onsite)"></span>${fmt(n("onsite"))}</div><div class="stat__label">Onsite</div></div>
+      </div>`;
+    if (!results.jobs.length) {
+      main.innerHTML = `<div class="view">${header}${emptyState("No matches yet for these answers", 'Try adding hybrid or onsite, more cities, or another role. <a class="link" href="#/review">Edit answers</a>')}</div>`;
+      return;
+    }
+    const draw = jobBrowser({
+      getJobs: visible,
+      store: GUEST,
+      ui: matchUi,
+      header,
+      emptyHint: "Try another work mode, or edit your answers to widen the search.",
+    });
+    verifyLinks(draw);
+  }
+
+  // Re-open the top apply links in the background and update the list.
+  let verifying = false;
+  async function verifyLinks(draw) {
+    const results = guest.results;
+    if (verifying || !results || results.verifiedAt) return;
+    verifying = true;
+    try {
+      const ids = results.jobs.slice(0, 30).map((job) => job.id);
+      const { statuses } = await api("/api/verify", { ids });
+      let closed = 0;
+      results.jobs = results.jobs.filter((job) => {
+        if (statuses[job.id] === "closed") { closed += 1; return false; }
+        if (statuses[job.id] === "live") job.live = true;
+        return true;
+      });
+      results.verifiedAt = Date.now();
+      saveGuest();
+      if (location.hash.startsWith("#/matches")) {
+        if (closed) renderMatches(); else draw();
+        toast(closed ? `Checked your top ${ids.length} apply links: removed ${closed} closed posting${closed === 1 ? "" : "s"}.` : `Checked your top ${ids.length} apply links: all live.`);
+      }
+    } catch (_) {
+      // Verification is best-effort; the list is still valid without it.
+    } finally {
+      verifying = false;
+    }
+  }
+
+  // =====================================================================
+  // Auto-apply (Phase 1): queue, tracking, apply profile, answer bank.
+  // Nothing is submitted in this phase.
+  // =====================================================================
+  const APPLY_TABS = [
+    ["auto", "Auto-apply", (r) => r.lane === "auto" && ["queued", "ready"].includes(r.status)],
+    ["needs", "Needs you", (r) => r.status === "needs_you"],
+    ["manual", "Apply yourself", (r) => r.status === "todo"],
+    ["applied", "Applied", (r) => r.status === "applied"],
+    ["done", "Skipped & closed", (r) => ["skipped", "closed", "failed"].includes(r.status)],
+  ];
+  const STATUS_LABEL = { queued: "Waiting for form check", ready: "Ready to send", needs_you: "Needs you", todo: "Apply yourself", applied: "Applied", skipped: "Skipped", closed: "Closed", failed: "Failed" };
+  const applyUi = { tab: "auto", state: null };
+
+  async function viewApply() {
+    if (!SERVER) return needsServer();
+    if (!applyUi.state) {
+      main.innerHTML = `<div class="view"><p class="eyebrow">Auto-apply</p><h1>Applications</h1><div id="applyLoading"></div></div>`;
+      try {
+        applyUi.state = await api("/api/apply/plan", {});
+      } catch (error) {
+        document.getElementById("applyLoading").innerHTML = `<p class="form-error">${I.warn}<span>${esc(error.message)}</span></p>`;
+        return;
+      }
+    }
+    renderApply();
+  }
+
+  // Every form question with where its answer comes from. "Needs you" questions
+  // get an answer box that saves to the answer bank.
+  function questionList(row) {
+    const items = row.answers?.items;
+    if (!items) return "";
+    const order = { needs_you: 0, missing_fact: 1, answered: 2, optional_skip: 3 };
+    const sorted = [...items].sort((a, b) => order[a.status] - order[b.status]);
+    const icon = { answered: I.checkCircle, needs_you: I.warn, missing_fact: I.info, optional_skip: I.clock };
+    const blocking = items.filter((i) => i.status === "needs_you" || i.status === "missing_fact").length;
+    return `<details class="questions"${row.status === "needs_you" ? " open" : ""}>
+      <summary>${items.length} form questions · ${items.filter((i) => i.status === "answered").length} answered${blocking ? ` · <b>${blocking} need${blocking === 1 ? "s" : ""} you</b>` : ""}</summary>
+      <ul class="qlist">${sorted.map((item) => `<li class="q q--${item.status}">
+        <span class="q__icon">${icon[item.status]}</span>
+        <div class="q__body">
+          <div class="q__label">${esc(item.label)}${item.required ? ' <b class="req">*</b>' : ""}</div>
+          ${item.status === "answered" ? `<div class="q__answer">${esc(item.answer)} <span class="muted">· ${esc(item.source)}</span></div>` : ""}
+          ${item.status === "missing_fact" ? `<div class="q__need">Add <b>${esc(item.need)}</b> to your <a href="#/apply" data-goto-profile>apply profile</a></div>` : ""}
+          ${item.status === "optional_skip" ? `<div class="q__need muted">Optional, will be left blank</div>` : ""}
+          ${item.status === "needs_you" ? `<div class="q__need">${esc(item.need)}</div>
+            <form class="q__form" data-answer-q="${esc(item.label)}">${item.options?.length
+              ? `<select class="select" name="answer" required><option value="">Choose…</option>${item.options.map((o) => `<option>${esc(o)}</option>`).join("")}</select>`
+              : `<textarea class="input" name="answer" rows="${item.type === "long_text" ? 3 : 1}" required placeholder="Your answer (saved and reused for this exact question)"></textarea>`}
+              <button class="btn" type="submit">Save answer</button></form>` : ""}
+        </div></li>`).join("")}</ul>
+    </details>`;
+  }
+
+  function applyRow(row, index) {
+    const actions = [];
+    if (row.url) actions.push(`<a class="btn${row.status === "todo" ? " btn--primary" : ""}" href="${esc(row.url)}" target="_blank" rel="noopener noreferrer">${row.status === "todo" ? "Open & apply" : "View job"} ${I.external}</a>`);
+    if (row.status === "todo" || row.status === "needs_you") actions.push(`<button class="btn" data-status="applied" data-id="${row.id}">${I.check} I applied</button>`);
+    if (["queued", "ready", "todo", "needs_you", "failed"].includes(row.status)) actions.push(`<button class="btn btn--ghost" data-status="skipped" data-id="${row.id}">Skip</button>`);
+    if (row.status === "skipped") actions.push(`<button class="btn btn--ghost" data-status="restore" data-id="${row.id}">Restore</button>`);
+    if (row.status === "applied") actions.push(`<button class="btn btn--ghost" data-status="todo" data-id="${row.id}">Undo</button>`);
+    const statusClass = row.status === "applied" ? "chip--live" : row.status === "needs_you" ? "chip--warn" : "";
+    return `<div class="app-row card-surface" style="--i:${Math.min(index, 12)}" data-row="${row.id}">
+      ${avatar(row.company)}
+      <div class="app-row__main">
+        <div class="app-row__title">${esc(row.title)}</div>
+        <div class="app-row__meta">${esc(row.company)} · ${esc(cap(row.mode || ""))} · ${esc(ATS[row.ats] || row.ats)} · match ${row.score}</div>
+        <div class="chips"><span class="chip ${statusClass}">${esc(STATUS_LABEL[row.status] || row.status)}</span>${row.applied_at ? `<span class="chip">${esc(timeAgo(row.applied_at))}</span>` : ""}</div>
+        <p class="app-row__reason">${esc(row.reason || "")}</p>
+        ${questionList(row)}
+        <button class="btn btn--ghost app-row__history" data-history="${row.id}">History ${I.chevron}</button>
+        <ol class="history" id="history-${row.id}" hidden></ol>
+      </div>
+      <div class="app-row__actions">${actions.join("")}</div>
+    </div>`;
+  }
+
+  function profileForm(st) {
+    const groups = [["contact", "Contact"], ["links", "Links"], ["work", "Work and pay"], ["answers", "Standard questions"]];
+    const field = (f) => {
+      const value = st.profile[f.key] ?? "";
+      const control = f.type === "select"
+        ? `<select class="select" name="${f.key}"><option value="">Not set</option>${f.options.map((o) => `<option value="${esc(o)}"${String(value) === o ? " selected" : ""}>${esc(cap(o))}</option>`).join("")}</select>`
+        : `<input class="input" name="${f.key}" type="${f.type === "number" ? "number" : f.type === "email" ? "email" : "text"}" step="any" value="${esc(value)}" placeholder="${esc(f.placeholder || "")}">`;
+      return `<label class="form-field"><span>${esc(f.label)}${f.required ? ' <b class="req">*</b>' : ""}</span>${control}</label>`;
+    };
+    return `<form id="applyProfile" class="profile-form" novalidate>
+      ${groups.map(([g, label]) => `<fieldset><legend>${label}</legend><div class="form-grid">${st.fields.filter((f) => f.group === g).map(field).join("")}</div></fieldset>`).join("")}
+      <fieldset><legend>Resume to attach</legend>
+        <div class="resume-pick">
+          <span>${st.resume ? `${I.checkCircle} <b>${esc(st.resume.name)}</b> · ${Math.round(st.resume.bytes / 1024)} KB · saved ${esc(timeAgo(st.resume.at))}` : `${I.warn} No resume file yet`}</span>
+          <label class="btn">${st.resume ? "Replace" : "Choose PDF or DOCX"}<input type="file" id="applyResume" accept=".pdf,.docx" hidden></label>
+        </div>
+        <p class="hint">Stored only on this computer (agent/data), and attached as-is to applications.</p>
+      </fieldset>
+      <p class="form-error" id="profileError" role="alert" hidden></p>
+      <div class="form-actions"><span class="hint">These are the only facts the agent will ever type into a form.</span><button class="btn btn--primary" type="submit">Save profile</button></div>
+    </form>`;
+  }
+
+  function renderApply() {
+    const st = applyUi.state;
+    const rows = st.applications.rows;
+    const tabCount = (key) => rows.filter(APPLY_TABS.find(([k]) => k === key)[2]).length;
+    const [, , filter] = APPLY_TABS.find(([k]) => k === applyUi.tab);
+    const list = rows.filter(filter);
+    const missing = st.completeness.missing;
+    main.innerHTML = `<div class="view apply">
+      <p class="eyebrow">Auto-apply · Phase 2: form check (nothing is submitted yet)</p>
+      <h1>Applications</h1>
+      <p class="lede">Matches scoring ${st.settings.minScore}+ on ${st.supportedAts.map((a) => ATS[a] || a).join(", ")} go to auto-apply. Jobs on systems that need an account are listed for you to apply yourself in one click.</p>
+      ${missing.length ? `<div class="callout">${I.info}<div><p><b>Finish your apply profile to turn on auto-apply.</b> Missing: ${esc(missing.join(", "))}.</p></div></div>` : `<div class="callout callout--ok">${I.checkCircle}<div><p><b>Apply profile complete.</b> Form filling arrives in the next phase; this page already tracks every job.</p></div></div>`}
+      <div class="stats stats--5">
+        ${APPLY_TABS.map(([key, label]) => `<button class="stat stat--btn" data-tab="${key}" aria-pressed="${applyUi.tab === key}"><div class="stat__value">${fmt(tabCount(key))}</div><div class="stat__label">${esc(label)}</div></button>`).join("")}
+      </div>
+      <div class="rules">${I.shield}<span>Rules the agent always follows: it never invents answers, never solves CAPTCHAs, never creates accounts or uses passwords, never touches LinkedIn, applies at most ${st.settings.dailyCap} times a day, and once per company every ${st.settings.companyCooldownDays} days.</span></div>
+      <section class="section">
+        <div class="section__head"><div><h2>${esc(APPLY_TABS.find(([k]) => k === applyUi.tab)[1])}</h2><p>${list.length ? plural(list.length, "job") : ""}</p></div><span class="head-actions"><button class="btn" id="replan">${I.radar} Refresh from today's matches</button><button class="btn btn--primary" id="readForms">${I.search} Read forms</button></span></div>
+        <div class="app-list" id="appList">${list.length ? list.map(applyRow).join("") : emptyState("Nothing here", applyUi.tab === "auto" ? "When today's matches include jobs on supported systems, they appear here." : "Nothing in this list right now.")}</div>
+      </section>
+      <section class="section" id="profileSection">
+        <div class="section__head"><div><h2>Apply profile</h2><p>Your facts for application forms.</p></div></div>
+        <div class="panel card-surface">${profileForm(st)}</div>
+      </section>
+      <section class="section">
+        <div class="section__head"><div><h2>Answer bank</h2><p>Answer a form question once; the agent reuses it word for word.</p></div></div>
+        <div class="panel card-surface">
+          ${st.answers.length ? `<ul class="answers">${st.answers.map((a) => `<li><div><b>${esc(a.question)}</b><p>${esc(a.answer)}</p></div><button class="btn btn--ghost" data-delete-answer="${esc(a.question)}">Remove</button></li>`).join("")}</ul>` : '<p class="muted">Empty for now. When a form asks something your profile doesn\'t cover, it lands in "Needs you" with the exact question, and your answer is saved here.</p>'}
+          <form id="answerForm" class="answer-form"><input class="input" name="question" placeholder="Question, e.g. Why do you want to join us?"><textarea class="input" name="answer" rows="2" placeholder="Your answer"></textarea><button class="btn" type="submit">Add answer</button></form>
+        </div>
+      </section>
+    </div>`;
+    animateIn(main);
+
+    const refresh = async (path, body, message) => {
+      try {
+        applyUi.state = await api(path, body);
+        renderApply();
+        if (message) toast(message);
+      } catch (error) {
+        toast(error.message);
+      }
+    };
+    main.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { applyUi.tab = b.dataset.tab; renderApply(); }));
+    document.getElementById("replan").addEventListener("click", async () => {
+      const st2 = await api("/api/apply/plan", {}).catch((e) => ({ error: e.message }));
+      if (st2.error) return toast(st2.error);
+      applyUi.state = st2;
+      renderApply();
+      const p = st2.plan || {};
+      toast(p.added ? `Added ${p.added} job${p.added === 1 ? "" : "s"} to your queue` : "Queue is up to date");
+    });
+    document.getElementById("readForms").addEventListener("click", async (e) => {
+      const button = e.currentTarget;
+      button.disabled = true;
+      button.innerHTML = `<span class="spin" aria-hidden="true"></span> Reading forms…`;
+      toast("Reading application forms. Nothing is typed or submitted. This can take a minute.");
+      try {
+        const result = await api("/api/apply/read", { reread: true });
+        applyUi.state = result;
+        applyUi.tab = result.applications.rows.some((r) => r.status === "needs_you") ? "needs" : applyUi.tab;
+        renderApply();
+        const r = result.read || {};
+        toast(`Read ${r.read || 0} form${r.read === 1 ? "" : "s"}: ${r.ready || 0} ready${r.blocked ? `, ${r.blocked} behind a bot check (moved to apply yourself)` : ""}${r.failed ? `, ${r.failed} failed` : ""}`);
+      } catch (error) {
+        toast(error.message);
+        renderApply();
+      }
+    });
+    document.getElementById("appList").addEventListener("submit", async (e) => {
+      const form = e.target.closest("[data-answer-q]");
+      if (!form) return;
+      e.preventDefault();
+      const answer = new FormData(form).get("answer");
+      await refresh("/api/apply/answer", { question: form.dataset.answerQ, answer }, "Answer saved. It's reused whenever this question comes up.");
+    });
+    document.getElementById("appList").addEventListener("click", async (e) => {
+      if (e.target.closest("[data-goto-profile]")) {
+        e.preventDefault();
+        document.getElementById("profileSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      const statusBtn = e.target.closest("[data-status]");
+      if (statusBtn) {
+        const labels = { applied: "Marked as applied", skipped: "Skipped", restore: "Restored", todo: "Moved back to apply yourself" };
+        return refresh("/api/apply/status", { id: Number(statusBtn.dataset.id), status: statusBtn.dataset.status }, labels[statusBtn.dataset.status]);
+      }
+      const historyBtn = e.target.closest("[data-history]");
+      if (historyBtn) {
+        const listEl = document.getElementById(`history-${historyBtn.dataset.history}`);
+        if (!listEl.hidden) { listEl.hidden = true; return; }
+        const { events } = await api("/api/apply/events", { id: Number(historyBtn.dataset.history) });
+        listEl.innerHTML = events.map((ev) => `<li><span>${esc(new Date(ev.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }))}</span> ${esc(ev.type.replace(/_/g, " "))}${ev.detail ? ` · ${esc(ev.detail)}` : ""}</li>`).join("");
+        listEl.hidden = false;
+      }
+    });
+    document.getElementById("applyProfile").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+      const box = document.getElementById("profileError");
+      try {
+        applyUi.state = await api("/api/apply/profile", { profile: data });
+        renderApply();
+        toast("Apply profile saved");
+        document.getElementById("profileSection")?.scrollIntoView({ block: "start" });
+      } catch (error) {
+        box.hidden = false;
+        box.innerHTML = `${I.warn}<span>${esc(error.message)}</span>`;
+      }
+    });
+    document.getElementById("applyResume").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const data = await readAsDataUrl(file);
+        await refresh("/api/apply/resume", { filename: file.name, data }, "Resume saved for applications");
+      } catch (error) {
+        toast(error.message);
+      }
+    });
+    document.getElementById("answerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+      refresh("/api/apply/answer", data, "Answer saved");
+    });
+    main.querySelectorAll("[data-delete-answer]").forEach((b) => b.addEventListener("click", () => refresh("/api/apply/answer", { question: b.dataset.deleteAnswer, delete: true }, "Answer removed")));
+  }
+
+  // ---------- router ----------
+  const ROUTES = { start: viewStart, review: viewReview, matches: viewMatches, apply: viewApply, today: viewToday, jobs: viewJobs, tracker: viewTracker, how: viewHow, profile: viewProfile };
+  // The guest flow's three steps all light up the "Find jobs" nav item.
+  const NAV_GROUP = { start: "find", review: "find", matches: "find" };
+  const DEFAULT_ROUTE = SERVER ? "start" : "today";
+  if (PUBLIC) for (const key of ["today", "jobs", "tracker", "how", "profile", "apply"]) delete ROUTES[key];
+  function route() {
+    const requested = location.hash.replace(/^#\/?/, "").split("?")[0];
+    const name = ROUTES[requested] ? requested : DEFAULT_ROUTE;
+    const view = ROUTES[name];
+    const navKey = NAV_GROUP[name] || name;
+    document.querySelectorAll("[data-route]").forEach((a) => {
+      if (a.dataset.route === navKey) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    view();
+    updateCounts();
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  }
+
+  function statusPill() {
+    const pill = document.getElementById("statusText");
+    if (!pill) return;
+    const dot = document.querySelector("#statusPill .dot");
+    const hours = S.generatedAt ? (Date.now() - new Date(S.generatedAt).getTime()) / 3600000 : Infinity;
+    pill.textContent = S.generatedAt ? `Updated ${timeAgo(S.generatedAt)}` : "No run yet";
+    if (hours > 26) { dot.classList.remove("dot--live"); dot.classList.add("dot--stale"); pill.textContent += " · run npm run agent"; }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement?.tagName || "")) {
+      e.preventDefault();
+      if (!location.hash.startsWith("#/jobs")) { location.hash = "#/jobs"; setTimeout(() => document.getElementById("q")?.focus(), 50); }
+      else document.getElementById("q")?.focus();
+    }
+  });
+  window.addEventListener("hashchange", route);
+  statusPill();
+  route();
+})();

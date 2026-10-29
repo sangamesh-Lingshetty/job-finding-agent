@@ -1,0 +1,330 @@
+"use strict";
+
+const { analyzeLocation, normalizeText } = require("./location");
+const { classifyFamily, classifySeniority, experienceRange, matchSkills, skillTerms } = require("./classify");
+const { ageDays } = require("./util");
+
+// Titles that require a specific spoken language other than English.
+const LANGUAGE_GATED_TITLE =
+  /\b(mandarin|chinese|cantonese|japanese|korean|german|french|spanish|portuguese|italian|dutch|arabic|russian|polish|turkish|vietnamese|thai|indonesian|hebrew|swedish|norwegian|danish|finnish)[- ]?(speaking|speaker|fluent)\b|\b(fluent|native)\s+(mandarin|chinese|japanese|korean|german|french|spanish|portuguese|italian|dutch|arabic|russian)\b/i;
+const LANGUAGE_REQUIRED_TEXT =
+  /\b(fluen(t|cy)|native|proficien(t|cy)|business[- ]level)\s+(in\s+)?(mandarin|chinese|japanese|korean|german|french|spanish|portuguese|italian|dutch|arabic|russian)\b[^.]{0,40}\b(required|must|mandatory)\b/i;
+
+// Night-shift style roles: workable from India, but worth flagging.
+const US_HOURS_TITLE = /\b(pst|est|cst|mst|us time ?zones?|us hours|us shift|night shift)\b/i;
+const US_HOURS_TEXT =
+  /\b(overlap|work|working|available)\b[^.]{0,40}\b(pst|est|cst|pt|et|us (?:time ?zones?|hours|business hours)|eastern time|pacific time|cet|european hours)\b/i;
+
+const KEYWORD_RESCUABLE_FAMILIES = new Set(["software", "other_engineer", "other"]);
+
+// Product-specialist roles: the title names a vendor platform you must already
+// know. Rejected unless that platform is one of your profile skills.
+const PLATFORM_TITLES = {
+  Guidewire: /\bguidewire\b/i,
+  "Business Central / Dynamics": /\bbusiness central\b|\bdynamics\s*365\b|\bnavision\b|\bnav\b(?=\s*developer)/i,
+  "NICE CXOne": /\bcxone\b|\bnice\s+in?contact\b/i,
+  MDM: /\bmdm\b|\bmaster data\b/i,
+  LabVIEW: /\blabview\b/i,
+  "Google Workspace": /\bgoogle workspace\b|\bapps script\b/i,
+  ServiceNow: /\bservicenow\b/i,
+  Pega: /\bpega\b/i,
+  Appian: /\bappian\b/i,
+  MuleSoft: /\bmulesoft\b/i,
+  SharePoint: /\bsharepoint\b|\bpower (?:platform|apps|automate)\b/i,
+  Sitecore: /\bsitecore\b|\baem\b|\badobe experience manager\b/i,
+  "Oracle Apps": /\boracle (?:apex|ebs|fusion|apps)\b|\boic\b/i,
+  "Unity / game": /\bunity\b|\bunreal\b|\bplayable ads?\b|\bgame (?:developer|engineer)\b/i,
+  Mainframe: /\bmainframe\b|\bcobol\b|\bas\/?400\b/i,
+};
+
+function platformConflict(title, profile) {
+  const skills = normalizeText([...profile.skills.primary, ...profile.skills.secondary].join(" "));
+  for (const [name, pattern] of Object.entries(PLATFORM_TITLES)) {
+    if (pattern.test(title) && !pattern.test(skills)) return name;
+  }
+  return null;
+}
+
+// Primary stacks a title can name. When a title names stacks and none of them
+// are in the profile, the role is likely a different specialization.
+const TITLE_STACKS = {
+  "node.js": /\bnode(\.?js)?\b/i,
+  typescript: /\btypescript\b/i,
+  javascript: /\bjavascript\b|\bjs\b/i,
+  react: /\breact\b/i,
+  python: /\bpython\b|\bdjango\b|\bfastapi\b/i,
+  java: /\bjava\b(?!\s*script)|\bspring\b/i,
+  ".net": /\.net\b|\bc#|\bdotnet\b/i,
+  golang: /\bgolang\b|\bgo\s+(developer|engineer)\b/i,
+  ruby: /\bruby\b|\brails\b/i,
+  php: /\bphp\b|\blaravel\b/i,
+  "c++": /c\+\+/i,
+  rust: /\brust\b/i,
+  scala: /\bscala\b/i,
+  kotlin: /\bkotlin\b/i,
+  swift: /\bswift\b/i,
+  angular: /\bangular\b/i,
+  vue: /\bvue\b/i,
+  flutter: /\bflutter\b/i,
+  elixir: /\belixir\b/i,
+};
+
+function rowToJob(row) {
+  return {
+    ...row,
+    locations: row.locations_json ? JSON.parse(row.locations_json) : [],
+    countryCodes: row.country_codes ? row.country_codes.split(",").filter(Boolean) : [],
+    workplaceType: row.workplace_type || null,
+    remote: row.remote_flag === null || row.remote_flag === undefined ? null : Boolean(row.remote_flag),
+    llm: row.llm_json ? JSON.parse(row.llm_json) : null,
+  };
+}
+
+function cityAccepted(cities, accepted = []) {
+  if (accepted.includes("any")) return cities.length > 0;
+  return cities.some((city) => accepted.includes(city));
+}
+
+// Returns the effective work mode the profile can accept, or a rejection.
+function locationGate(location, profile) {
+  const prefs = profile.location;
+  if (location.mode === "remote") {
+    if (!prefs.remote.accept) return { ok: false, why: "Remote roles are turned off in your profile" };
+    if (location.indiaEligible === "no") return { ok: false, why: location.reason };
+    if (location.remoteScope && !prefs.remote.scopes.includes(location.remoteScope)) {
+      return { ok: false, why: `Remote scope "${location.remoteScope}" not in your profile` };
+    }
+    return { ok: true, mode: "remote" };
+  }
+  if (!location.inIndia) return { ok: false, why: location.reason };
+  const mode = location.mode === "hybrid" ? "hybrid" : "onsite";
+  if (!prefs[mode].accept) return { ok: false, why: `${mode} roles are turned off in your profile` };
+  // "India, Multiple Locations": the city may well be yours, so keep it and flag it.
+  if (!location.cities.length) return { ok: true, mode, cityUnknown: true };
+  if (!cityAccepted(location.cities, prefs[mode].cities)) {
+    return {
+      ok: false,
+      why: `${mode} in ${location.cities.join(", ") || "unspecified India city"}, not one of your ${mode} cities`,
+    };
+  }
+  return { ok: true, mode };
+}
+
+function freshness(job, profile, now) {
+  const postedAge = ageDays(job.posted_at, now);
+  const seenAge = ageDays(job.first_seen, now);
+  if (postedAge !== null) {
+    return { ok: postedAge <= profile.freshness.maxAgeDays, ageDays: postedAge, basis: "posted" };
+  }
+  return { ok: seenAge !== null && seenAge <= profile.freshness.undatedMaxSeenDays, ageDays: seenAge, basis: "first seen" };
+}
+
+function titleKeywordHit(title, keywords) {
+  const normalized = normalizeText(title);
+  return keywords.find((keyword) => normalized.includes(` ${normalizeText(keyword).trim()} `)) || null;
+}
+
+const profileStackCache = new WeakMap();
+function profileStacks(profile) {
+  if (!profileStackCache.has(profile)) {
+    const skills = [...profile.skills.primary, ...profile.skills.secondary].map((skill) => skill.toLowerCase());
+    const terms = new Set(skills.flatMap((skill) => skillTerms(skill)));
+    profileStackCache.set(
+      profile,
+      Object.keys(TITLE_STACKS).filter((stack) => skills.includes(stack) || skillTerms(stack).some((term) => terms.has(term))),
+    );
+  }
+  return profileStackCache.get(profile);
+}
+
+function titleStackConflict(title, profile) {
+  const named = Object.entries(TITLE_STACKS)
+    .filter(([, pattern]) => pattern.test(title))
+    .map(([stack]) => stack);
+  if (!named.length) return null;
+  const known = profileStacks(profile);
+  return named.some((stack) => known.includes(stack)) ? null : named;
+}
+
+// Gates run cheapest first: ~90% of stored jobs fail on the title alone, so
+// description parsing only happens for the survivors.
+// context.hiddenByCompany: Map of normalized company -> jobs you hid there.
+function evaluateJob(row, profile, now = Date.now(), context = {}) {
+  const job = rowToJob(row);
+  const family = classifyFamily(job.title);
+  const seniority = classifySeniority(job.title);
+  const result = { job, family, seniority, location: null, experience: null, freshness: null };
+  const reject = (why, stage) => ({ ...result, ok: false, stage, why });
+
+  const excludedTitle = titleKeywordHit(job.title, profile.exclude.titleKeywords);
+  if (excludedTitle) return reject(`Title contains excluded "${excludedTitle}"`, "title");
+  if (profile.exclude.companies.some((name) => normalizeText(job.company).includes(normalizeText(name)))) {
+    return reject("Company excluded in profile", "company");
+  }
+  const titleHit = titleKeywordHit(job.title, profile.roles.titleKeywords);
+  const targeted = profile.roles.families.includes(family);
+  // A title keyword like "software engineer" can rescue a generic title, but not a
+  // job whose title names a specific family you did not pick (QA, mobile, data...).
+  const rescuable = KEYWORD_RESCUABLE_FAMILIES.has(family);
+  if (!targeted && (!titleHit || !rescuable)) return reject(`Role family "${family}" not targeted`, "role");
+  if (!profile.experience.acceptSeniority.includes(seniority)) return reject(`Seniority "${seniority}" from title`, "seniority");
+  if (LANGUAGE_GATED_TITLE.test(job.title)) return reject("Requires a non-English language", "language");
+  const platform = platformConflict(job.title, profile);
+  if (platform) return reject(`Specialist ${platform} role`, "platform");
+
+  result.freshness = freshness(job, profile, now);
+  if (!result.freshness.ok) {
+    const age = result.freshness.ageDays;
+    return reject(age === null ? "No posted date and not newly seen" : `${Math.round(age)} days old (${result.freshness.basis})`, "freshness");
+  }
+
+  result.location = analyzeLocation(job);
+  const gate = locationGate(result.location, profile);
+  if (!gate.ok) return reject(gate.why, "location");
+
+  result.experience = experienceRange(job);
+  const experience = result.experience;
+  if (experience.min !== null && experience.min > profile.experience.maxRequiredYears) {
+    return reject(`Needs ${experience.min}+ years (your max is ${profile.experience.maxRequiredYears})`, "experience");
+  }
+
+  // The AI verdict only fills gaps the structured data leaves open: an India
+  // office location is authoritative, and a stated year count beats a model guess.
+  const llm = job.llm;
+  if (llm) {
+    if (llm.india_eligible === "no" && !result.location.inIndia) {
+      return reject(`AI check: ${llm.reason || "not open to India-based candidates"}`, "ai");
+    }
+    if (experience.min === null && Number.isFinite(llm.min_years) && llm.min_years > profile.experience.maxRequiredYears) {
+      return reject(`AI check: needs ${llm.min_years}+ years`, "ai");
+    }
+  }
+
+  // Scoring. Every component explains itself so the digest can show "why".
+  const reasons = [];
+  const cautions = [];
+  let score = 0;
+
+  if (titleHit) {
+    score += 22;
+    reasons.push(`Title matches "${titleHit}"`);
+  } else {
+    score += profile.roles.families.indexOf(family) === 0 ? 18 : 14;
+  }
+
+  const text = `${job.title}\n${job.description || ""}`;
+  const primary = matchSkills(text, profile.skills.primary);
+  const secondary = matchSkills(text, profile.skills.secondary);
+  score += Math.min(24, primary.length * 6) + Math.min(6, secondary.length * 2);
+  if (primary.length || secondary.length) reasons.push(`Skills: ${[...primary, ...secondary].slice(0, 6).join(", ")}`);
+  // Generic SWE roles (common at big tech) are language-agnostic, so missing
+  // stack words only count against stack-specific roles like backend/frontend.
+  if (!job.description) {
+    cautions.push("Description not fetched; skills and restrictions unchecked");
+  } else if (!primary.length && profile.skills.primary.length && family !== "software") {
+    score -= 10;
+    cautions.push("None of your core skills mentioned");
+  }
+
+  const conflict = titleStackConflict(job.title, profile);
+  if (conflict) {
+    score -= 18;
+    cautions.push(`Title asks for ${conflict.join("/")}`);
+  }
+  if (LANGUAGE_REQUIRED_TEXT.test(job.description || "")) {
+    score -= 15;
+    cautions.push("Description requires a non-English language");
+  }
+  if (US_HOURS_TITLE.test(job.title)) {
+    score -= 10;
+    cautions.push("Title asks for US time-zone hours");
+  } else if (US_HOURS_TEXT.test(job.description || "")) {
+    score -= 5;
+    cautions.push("Needs overlap with US/EU hours");
+  }
+
+  const years = profile.experience.years;
+  if (experience.min !== null) {
+    if (experience.min <= years + 0.5) {
+      score += 15;
+      reasons.push(`Asks ${experience.min}${experience.max !== null ? `-${experience.max}` : "+"} yrs, fits you`);
+    } else {
+      score += 8;
+      cautions.push(`Asks ${experience.min}+ yrs (stretch)`);
+    }
+  } else {
+    score += seniority === "junior" || seniority === "intern" ? 13 : 9;
+    if (seniority === "unspecified") cautions.push("Experience not stated");
+  }
+
+  const location = result.location;
+  const homeCities = profile.location.onsite.cities.concat(profile.location.hybrid.cities);
+  if (gate.mode === "remote") {
+    score += location.remoteScope === "india" || location.indiaEligible === "yes" ? 15 : 10;
+    reasons.push(location.reason);
+    if (location.indiaEligible !== "yes") cautions.push("Confirm the company hires in India");
+  } else {
+    score += gate.mode === "hybrid" ? 12 : 9;
+    if (gate.cityUnknown) {
+      score -= 4;
+      reasons.push(`${gate.mode === "hybrid" ? "Hybrid" : "Onsite"} in India`);
+      cautions.push("City not stated; check it is one you can work from");
+    } else {
+      reasons.push(`${gate.mode === "hybrid" ? "Hybrid" : "Onsite"}: ${location.cities.join(", ")}`);
+      if (!cityAccepted(location.cities, homeCities)) cautions.push("Outside your home city");
+    }
+  }
+
+  const age = result.freshness.ageDays;
+  score += age === null ? 5 : age <= 1 ? 15 : age <= 3 ? 12 : age <= 7 ? 9 : age <= 14 ? 5 : 2;
+
+  // Learn from Hide: two or more hidden jobs at a company push its others down.
+  const hiddenHere = context.hiddenByCompany?.get(normalizeText(job.company)) || 0;
+  if (hiddenHere >= 2) {
+    score -= Math.min(20, 8 * (hiddenHere - 1));
+    cautions.push(`You hid ${hiddenHere} jobs from this company`);
+  }
+
+  if (llm?.fit === "strong") score += 5;
+  if (llm?.fit === "weak") {
+    score -= 15;
+    cautions.push(`AI check: ${llm.reason || "weak fit"}`);
+  }
+  if (llm?.india_eligible === "yes" && gate.mode === "remote") reasons.push("AI check: open to India");
+
+  return { ...result, ok: true, mode: gate.mode, score: Math.max(0, Math.min(100, Math.round(score))), reasons, cautions };
+}
+
+// The same opening is often cross-posted under several locations or boards, and
+// sometimes under two tenant names of one employer (e.g. "Oracle" and "Eeho").
+// Two keys catch both: company + title, and title + description text.
+function dedupeEvaluations(evaluations) {
+  const best = new Map();
+  const groupOf = new Map();
+  const keysFor = (item) => {
+    const title = normalizeText(item.job.title);
+    const keys = [`c|${normalizeText(item.job.company)}|${title}|${item.mode}`];
+    const description = normalizeText(item.job.description || "").slice(0, 400);
+    if (description.length >= 200) keys.push(`d|${title}|${description}`);
+    return keys;
+  };
+  for (const item of evaluations) {
+    const keys = keysFor(item);
+    const group = keys.map((key) => groupOf.get(key)).find(Boolean) || keys[0];
+    for (const key of keys) groupOf.set(key, group);
+    const existing = best.get(group);
+    if (!existing || item.score > existing.score) best.set(group, item);
+  }
+  return [...best.values()];
+}
+
+function hiddenByCompany(db) {
+  const counts = new Map();
+  for (const row of db.prepare("SELECT company FROM feedback WHERE action = 'hidden'").all()) {
+    const key = normalizeText(row.company);
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  return counts;
+}
+
+module.exports = { dedupeEvaluations, evaluateJob, hiddenByCompany, locationGate, rowToJob, titleStackConflict };

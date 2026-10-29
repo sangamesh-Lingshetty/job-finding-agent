@@ -1,7 +1,10 @@
 node_modules/
 .env
-sent-jobs.json
 
-frontend/node_modules/
-frontend/.env.local
-frontend/.next/
+# Agent runtime: local database, digests/logs and the personal profile
+agent/data/
+agent/out/
+agent/profile.json
+
+# Local archive of retired v1 work-in-progress (never committed)
+_archive/

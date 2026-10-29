@@ -1,0 +1,91 @@
+{
+  "profileKey": "me",
+  "roles": {
+    "families": [
+      "backend",
+      "fullstack",
+      "software"
+    ],
+    "titleKeywords": [
+      "backend",
+      "software engineer",
+      "software developer",
+      "full stack",
+      "sde",
+      "software development engineer",
+      "software dev engineer"
+    ]
+  },
+  "skills": {
+    "primary": [
+      "javascript",
+      "python",
+      "sql"
+    ],
+    "secondary": [
+      "aws",
+      "docker",
+      "react"
+    ]
+  },
+  "experience": {
+    "years": 1,
+    "maxRequiredYears": 2,
+    "acceptSeniority": [
+      "junior",
+      "mid",
+      "unspecified"
+    ]
+  },
+  "location": {
+    "remote": {
+      "accept": true,
+      "scopes": [
+        "india",
+        "global",
+        "apac",
+        "unspecified"
+      ]
+    },
+    "hybrid": {
+      "accept": true,
+      "cities": [
+        "bengaluru"
+      ]
+    },
+    "onsite": {
+      "accept": true,
+      "cities": [
+        "bengaluru"
+      ]
+    }
+  },
+  "freshness": {
+    "maxAgeDays": 21,
+    "undatedMaxSeenDays": 3
+  },
+  "exclude": {
+    "titleKeywords": [
+      "intern",
+      "internship",
+      "trainee"
+    ],
+    "companies": []
+  },
+  "digest": {
+    "minScore": 50,
+    "maxJobs": 80
+  },
+  "llm": {
+    "enabled": false,
+    "provider": "openrouter",
+    "model": "auto-free",
+    "maxJobsPerRun": 25,
+    "maxPerDay": 45,
+    "minIntervalMs": 3500
+  },
+  "telegram": {
+    "enabled": false,
+    "maxJobsPerMessage": 10
+  }
+}

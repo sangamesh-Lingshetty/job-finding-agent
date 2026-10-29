@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Udaan",
+    "ats": "darwinbox",
+    "slug": "udaan.darwinbox.in",
+    "url": "https://udaan.darwinbox.in"
+  },
+  {
+    "name": "Whatfix",
+    "ats": "smartrecruiters",
+    "slug": "whatfix"
+  },
+  {
+    "name": "Capillary",
+    "ats": "darwinbox",
+    "slug": "capillarytech.darwinbox.in",
+    "url": "https://capillarytech.darwinbox.in"
+  },
+  {
+    "name": "Swiggy",
+    "ats": "smartrecruiters",
+    "slug": "swiggy"
+  },
+  {
+    "name": "CRED",
+    "ats": "lever",
+    "slug": "cred"
+  },
+  {
+    "name": "Spinny",
+    "ats": "darwinbox",
+    "slug": "spinzone.darwinbox.in",
+    "url": "https://spinzone.darwinbox.in"
+  }
+]

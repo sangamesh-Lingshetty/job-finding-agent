@@ -1,3 +1,0 @@
-Junior Source Verification Queue
-Discovery-only. Do not send these jobs directly.
-

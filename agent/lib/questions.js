@@ -55,8 +55,10 @@ const RULES = [
       return option ? { answer: option } : { needsYou: "Couldn't match the answer options" };
     } },
   { id: "authorized", test: /(?:eligible|authori[sz]ed|legally (?:able|allowed)|right) to work|work authori[sz]ation|work permit/i,
-    resolve: ({ profile, options, job }) => {
-      const inIndia = /india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|gurugram|gurgaon|noida/i.test(job.location || "");
+    resolve: ({ profile, options, job, label }) => {
+      const otherCountry = /\b(?:us|usa|u\.s\.?|united states|uk|united kingdom|canada|eu|europe|australia|singapore|germany)\b/i.test(label);
+      // "...authorized to work in India?" names the country itself.
+      const inIndia = (/\bindia\b/i.test(label) && !otherCountry) || (!otherCountry && /india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|gurugram|gurgaon|noida/i.test(job.location || ""));
       if (!inIndia && job.mode !== "remote") return { needsYou: "Work authorization for a country other than India" };
       if (!inIndia) return { needsYou: "Work authorization for a remote role; the country isn't clear" };
       if (!has(profile.authorizedIndia)) return { missing: "Authorized to work in India?" };

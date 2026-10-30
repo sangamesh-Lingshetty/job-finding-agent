@@ -94,3 +94,24 @@ test("answer bank matches the same question however it is punctuated", () => {
   assert.equal(answers[0].answer, "Yes, within India or remote");
   assert.equal(apps.questionKey("Notice period (in days)?"), "notice period in days");
 });
+
+test("a confirmed submit marks the job applied and remembers the short answers you typed", () => {
+  const db = openDb(":memory:");
+  apps.planApplications(db, "me", [card("g1")]);
+  const row = db.prepare("SELECT id FROM applications WHERE job_id = 'g1'").get();
+  apps.recordSubmitted(db, "me", row.id, { screenshot: "x.png", learned: [{ question: "How did you hear about us?", answer: "A friend" }] });
+  const after = db.prepare("SELECT status, applied_at, screenshot_path FROM applications WHERE id = ?").get(row.id);
+  assert.equal(after.status, "applied");
+  assert.ok(after.applied_at);
+  assert.equal(after.screenshot_path, "x.png");
+  assert.deepEqual(apps.listAnswers(db, "me").map((a) => a.answer), ["A friend"]);
+  assert.ok(apps.applicationEvents(db, "me", row.id).some((e) => e.type === "applied"));
+});
+
+test("a fill that hits a permanent bot check moves the job to apply-yourself", () => {
+  const db = openDb(":memory:");
+  apps.planApplications(db, "me", [card("g1")]);
+  const row = db.prepare("SELECT id FROM applications WHERE job_id = 'g1'").get();
+  apps.recordFillOutcome(db, row.id, "manual", "Bot check");
+  assert.deepEqual({ ...db.prepare("SELECT lane, status FROM applications WHERE id = ?").get(row.id) }, { lane: "manual", status: "todo" });
+});

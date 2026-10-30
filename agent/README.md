@@ -30,9 +30,28 @@ saved to the agent's database, so jobs you hid or applied to never come back. (O
 The guest's answers, results and Save/Hide stay in their browser (localStorage). Endpoints:
 `POST /api/resume`, `POST /api/match`, `POST /api/verify`, `GET /api/options` (`lib/api.js`).
 
-## Auto-apply (in progress: phases 1–2 done, nothing is submitted yet)
+## Auto-apply (the agent fills, you press Submit)
 
-Open **Auto-apply** in the app (`#/apply`).
+Open **Auto-apply** in the app (`#/apply`, `npm start` on your own computer).
+
+1. **Upload your resume.** It is attached to every application, and your name, email, phone,
+   LinkedIn/GitHub, city, years and current title are read from it into the apply profile as
+   suggestions (marked "from resume"). Check them, add CTC / notice period / standard answers,
+   press **Save profile**.
+2. **Start applying.** The best queued job opens in an Edge (or Chrome) window, already filled:
+   resume attached, every field your facts or answer bank cover typed in (green), and the
+   questions only you can answer marked yellow. Answer those, press **Submit** yourself.
+3. When the site shows its confirmation, the job is marked **Applied** (with a screenshot in
+   `agent/data/screens/`), short answers you typed are saved to the answer bank, and the next
+   job opens. Close a window to skip that job; nothing is sent. **Fill & review** on a single
+   row does the same for one job.
+
+The agent never presses Submit, never solves a CAPTCHA (if a site shows a bot check, you
+complete it in the window), never logs in, and never touches LinkedIn. It opens at most
+`dailyCap` (12) applications a day, one per company every 90 days, at most 3 windows at once,
+and stops after 3 failures in a row (`lib/filler.js`).
+
+How it got here:
 
 - **Phase 1, queue:** after each `rank`, matches scoring 70+ on Greenhouse, Ashby, Lever,
   SmartRecruiters or Workable are queued for auto-apply (one per company; a company you applied
@@ -47,19 +66,53 @@ Open **Auto-apply** in the app (`#/apply`).
   options is never forced. Sites that show a bot check (SmartRecruiters today) move to
   **Apply yourself**; CAPTCHAs are never bypassed.
 
-## Deploying the resume finder (public mode)
+## Deploying the resume finder
+
+Two ways to put the guest flow (upload resume -> matched jobs) on a public link. Neither
+one ever exposes your digest, tracker, feedback, apply profile, answer bank or auto-apply —
+those stay on your own machine.
+
+### A. Free hosting: GitHub Actions + Vercel (recommended)
+
+`.github/workflows/daily.yml` runs once a day for free: crawls boards that are due, ranks
+them against `agent/profile.json`, sends Telegram/email of new matches, then builds and
+deploys the public site. No database service and no artifact uploads are used — the job
+list the hosted site reads is a plain file built fresh each run
+(`node agent/run.js export-site`, `lib/match.js`'s `exportPoolRows`) and deployed with the
+site, so there's nothing to fill up or pay for.
+
+```
+node agent/run.js export-site --out=site   # build it locally to try
+cd site && npx vercel@64.1.0 --prod        # one-time: links + deploys the project
+```
+
+Set these as GitHub secrets (Settings -> Secrets and variables -> Actions) so the workflow
+can deploy and notify you:
+
+| Secret | For |
+| --- | --- |
+| `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | deploying the hosted site |
+| `TELEGRAM_TOKEN`, `AGENT_TELEGRAM_CHAT_ID` | Telegram alerts (optional) |
+| `AGENT_EMAIL_USER`, `AGENT_EMAIL_APP_PASSWORD` | email alerts (optional, a Gmail app password) |
+
+The hosted site (`deploy/vercel/`) is the same guest flow (`lib/api.js`) and the same
+ranking engine (`lib/rank.js`, `lib/match.js`) as your own server, matching jobs in memory
+from the exported file, not a database — so results are identical to running it yourself.
+It takes resumes up to 3 MB (Vercel's function body limit is 4.5 MB).
+
+### B. Public mode on your own server
 
 ```
 node agent/run.js serve --public --trust-proxy   # or AGENT_PUBLIC=1 AGENT_TRUST_PROXY=1
 ```
 
 Public mode serves only the guest flow (`/`, `/api/options|resume|match|verify`, `/healthz`).
-Your digest, tracker, feedback, apply profile and answer bank are never sent, and their
-endpoints return 404. Without `--public` the server refuses to listen on anything but
-localhost. Settings: `PORT` (default 4321), `AGENT_HOST` (default 0.0.0.0 in public mode),
-`--trust-proxy` only when a hosting proxy sets `X-Forwarded-For` (rate limits are per client).
-The host needs its own `agent/data/agent.db` (run `daily` there, or mount a volume).
-Auto-apply stays private: it needs your local Edge/Chrome.
+Without `--public` the server refuses to listen on anything but localhost. Settings:
+`PORT` (default 4321), `AGENT_HOST` (default 0.0.0.0 in public mode), `--trust-proxy` only
+when a hosting proxy sets `X-Forwarded-For` (rate limits are per client). The host needs its
+own `agent/data/agent.db` (run `daily` there, or mount a volume).
+
+Either way, auto-apply stays private: it needs your local Edge/Chrome.
 
 ## How it works
 
@@ -120,7 +173,15 @@ node agent/run.js status                # registry and job counts
 OPENROUTER_API_KEY=...         # free AI check (create a key at openrouter.ai, no credit needed)
 TELEGRAM_TOKEN=...             # your bot token
 AGENT_TELEGRAM_CHAT_ID=...     # your own chat id; also set telegram.enabled in the profile
+AGENT_EMAIL_USER=...           # your Gmail address (sends the morning email)
+AGENT_EMAIL_APP_PASSWORD=...   # a Gmail app password, not your normal password (myaccount.google.com/apppasswords)
+AGENT_EMAIL_TO=...             # optional, defaults to AGENT_EMAIL_USER
+AGENT_SITE_URL=...             # optional, your hosted site's link for the email footer
 ```
+
+Email is on by default (`profile.json`'s `email.enabled`); it's simply skipped with a note
+in the log when the two required variables above aren't set. The same variables work as
+GitHub secrets for the scheduled workflow (see "Deploying the resume finder" above).
 
 ## Run it every morning (Windows)
 

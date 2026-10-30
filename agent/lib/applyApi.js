@@ -7,6 +7,8 @@ const path = require("node:path");
 const apps = require("./applications");
 const { OUT_DIR } = require("./report");
 const { readQueuedForms, reclassify } = require("./formReader");
+const { createFillManager } = require("./filler");
+const { contactFromResume, extractResumeText } = require("./resume");
 
 const USER = "me";
 
@@ -41,9 +43,10 @@ function planFromDigest(db) {
   return apps.planApplications(db, USER, digest.jobs || []);
 }
 
-function state(db) {
+function state(db, filler) {
   const resume = apps.resumeInfo(db, USER);
   return {
+    fill: filler ? filler.status() : null,
     fields: apps.PROFILE_FIELDS,
     profile: apps.getApplyProfile(db, USER),
     resume: resume ? { name: resume.name, bytes: resume.bytes, at: resume.at } : null,
@@ -56,32 +59,60 @@ function state(db) {
 }
 
 function createApplyApi(db, { log = console.log } = {}) {
+  const filler = createFillManager(db, USER, { log });
+  const st = () => state(db, filler);
   const routes = {
-    "GET /api/apply": async () => state(db),
-    "POST /api/apply/plan": async () => ({ plan: planFromDigest(db), ...state(db) }),
+    "GET /api/apply": async () => st(),
+    "POST /api/apply/plan": async () => ({ plan: planFromDigest(db), ...st() }),
     "POST /api/apply/profile": async (req) => {
       const body = await readJson(req, 32 * 1024);
       apps.saveApplyProfile(db, USER, body.profile || {});
       reclassify(db, USER);
-      return state(db);
+      return st();
     },
+    // Saves the file to attach, and suggests profile facts read from it for
+    // the fields you haven't filled yet. Suggestions are not saved.
     "POST /api/apply/resume": async (req) => {
       const body = await readJson(req, 8 * 1024 * 1024);
+      const filename = String(body.filename || "resume.pdf");
       const buffer = Buffer.from(String(body.data || "").replace(/^data:[^,]*,/, ""), "base64");
-      apps.saveResumeFile(db, USER, String(body.filename || "resume.pdf"), buffer);
+      apps.saveResumeFile(db, USER, filename, buffer);
       reclassify(db, USER);
-      return state(db);
+      let suggestions = {};
+      try {
+        const current = apps.getApplyProfile(db, USER);
+        const found = contactFromResume(await extractResumeText(buffer, filename));
+        suggestions = Object.fromEntries(Object.entries(found).filter(([key]) => !current[key]));
+      } catch (_) {
+        // The file is still saved for attaching; suggestions are a bonus.
+      }
+      return { ...st(), suggestions };
+    },
+    // Phase 3: open a form in a visible Edge window, fill it, wait for your Submit.
+    "GET /api/apply/fill": async () => ({ fill: filler.status() }),
+    "POST /api/apply/fill": async (req) => {
+      const body = await readJson(req, 4 * 1024);
+      filler.start(Number(body.id));
+      return st();
+    },
+    "POST /api/apply/fill/start": async () => {
+      filler.startContinuous();
+      return st();
+    },
+    "POST /api/apply/fill/stop": async () => {
+      filler.stop();
+      return st();
     },
     // Phase 2: read queued forms (read-only, never submits). Takes ~10 s per browser-read form.
     "POST /api/apply/read": async (req) => {
       const body = await readJson(req, 4 * 1024);
       const result = await readQueuedForms(db, USER, { limit: Math.min(12, Number(body.limit) || 12), includeRead: Boolean(body.reread), log: () => {} });
-      return { read: result, ...state(db) };
+      return { read: result, ...st() };
     },
     "POST /api/apply/status": async (req) => {
       const body = await readJson(req, 8 * 1024);
       apps.setApplicationStatus(db, USER, Number(body.id), String(body.status || ""));
-      return state(db);
+      return st();
     },
     "POST /api/apply/events": async (req) => {
       const body = await readJson(req, 8 * 1024);
@@ -92,7 +123,7 @@ function createApplyApi(db, { log = console.log } = {}) {
       if (body.delete) apps.deleteAnswer(db, USER, String(body.question || ""));
       else apps.saveAnswer(db, USER, String(body.question || ""), String(body.answer || ""));
       reclassify(db, USER);
-      return state(db);
+      return st();
     },
   };
 

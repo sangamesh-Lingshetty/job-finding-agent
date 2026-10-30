@@ -6,6 +6,7 @@ require("dotenv").config({ path: require("node:path").join(__dirname, "..", ".en
 const path = require("node:path");
 const fs = require("node:fs");
 const http = require("node:http");
+const zlib = require("node:zlib");
 const { finishRun, openDb, readFeedback, setFeedback, startRun } = require("./lib/db");
 const { importBoards } = require("./lib/boards");
 const { boardsInFlight, checkLiveness, crawlBoards, hydrateJobs } = require("./lib/crawl");
@@ -16,7 +17,9 @@ const { findCompanyBoards } = require("./lib/finder");
 const { createGuestApi } = require("./lib/api");
 const { createApplyApi, planFromDigest } = require("./lib/applyApi");
 const { readQueuedForms } = require("./lib/formReader");
-const { OUT_DIR, buildAppState, renderHtml, sendTelegram, writeDigest } = require("./lib/report");
+const { OUT_DIR, buildAppState, renderHtml, renderPublicPage, sendTelegram, writeDigest } = require("./lib/report");
+const { sendEmail } = require("./lib/email");
+const { exportPoolRows } = require("./lib/match");
 const { parseArgs } = require("./lib/util");
 
 const HELP = `NextOffer personal job agent
@@ -32,6 +35,7 @@ Commands:
   find --company=X Find a company's job board on common ATS platforms and add it
   why --q=TEXT     Explain why jobs matching TEXT (title or company) were shown or filtered
   status           Show registry and job counts
+  export-site      Build the hosted site (Vercel) with today's jobs into --out (default: site)
 
 Options:
   --limit=N        Boards per crawl (default 3000)
@@ -130,6 +134,10 @@ async function rank(db, profile, args, log) {
     const telegram = await sendTelegram(db, matches, profile, { log }).catch((error) => ({ skipped: error.message }));
     if (telegram.skipped && profile.telegram.enabled) log(`Telegram skipped: ${telegram.skipped}`);
   }
+  if (!args["no-email"]) {
+    const email = await sendEmail(db, matches, profile, { log, now }).catch((error) => ({ skipped: error.message }));
+    if (email.skipped && process.env.AGENT_EMAIL_USER) log(`Email skipped: ${email.skipped}`);
+  }
   return summary;
 }
 
@@ -200,23 +208,18 @@ function serve(db, profile, options, log) {
     };
     if (req.method === "GET" && (pathname === "/" || pathname === "/index.html")) {
       const digest = readDigest();
-      const state = publicMode
-        ? buildAppState({ cards: [], summary: { openJobs: digest?.summary?.openJobs || 0 }, profile: {}, generatedAt: digest?.generatedAt || null, db })
-        : buildAppState({
-            cards: digest?.jobs || [],
-            summary: digest?.summary || {},
-            profile,
-            generatedAt: digest?.generatedAt || null,
-            feedback: readFeedback(db),
-            db,
-          });
-      state.mode = publicMode ? "public" : "private";
       if (publicMode) {
-        // Nothing about the owner: no tracker, feedback or profile summary.
-        state.tracker = [];
-        state.feedback = {};
-        state.profile = {};
+        return send(200, "text/html; charset=utf-8", renderPublicPage({ db, openJobs: digest?.summary?.openJobs || 0, generatedAt: digest?.generatedAt || null }));
       }
+      const state = buildAppState({
+        cards: digest?.jobs || [],
+        summary: digest?.summary || {},
+        profile,
+        generatedAt: digest?.generatedAt || null,
+        feedback: readFeedback(db),
+        db,
+      });
+      state.mode = "private";
       return send(200, "text/html; charset=utf-8", renderHtml(state));
     }
     if (req.method === "GET" && pathname === "/healthz") return send(200, "application/json", '{"ok":true}');
@@ -252,6 +255,35 @@ function serve(db, profile, options, log) {
   return new Promise((resolve) => server.on("close", resolve));
 }
 
+// Builds the hosted site (Vercel) in one folder: the public page, the guest
+// API (deploy/vercel), the library it uses, and today's open jobs. GitHub
+// Actions runs this after the daily crawl and deploys the folder.
+const SITE_TEMPLATE = path.join(__dirname, "..", "deploy", "vercel");
+const SITE_MAX_UPLOAD_MB = 3; // Vercel rejects request bodies over 4.5 MB.
+
+function exportSite(db, outDir, log) {
+  const out = path.resolve(outDir);
+  const repo = path.resolve(__dirname, "..");
+  if (out === repo || repo.startsWith(`${out}${path.sep}`)) throw new Error(`Refusing to build the site into ${out}`);
+  // Only ever clears an empty folder or an earlier export.
+  if (fs.existsSync(out) && fs.readdirSync(out).length && !fs.existsSync(path.join(out, "vercel.json"))) {
+    throw new Error(`${out} is not empty and is not an earlier site export; choose another --out`);
+  }
+  fs.rmSync(out, { recursive: true, force: true });
+  fs.cpSync(SITE_TEMPLATE, out, { recursive: true });
+  fs.cpSync(path.join(__dirname, "lib"), path.join(out, "lib"), { recursive: true });
+
+  const generatedAt = new Date().toISOString();
+  const jobs = exportPoolRows(db);
+  const pool = zlib.gzipSync(JSON.stringify({ generatedAt, maxUploadMb: SITE_MAX_UPLOAD_MB, jobs }));
+  fs.mkdirSync(path.join(out, "data"), { recursive: true });
+  fs.writeFileSync(path.join(out, "data", "pool.json.gz"), pool);
+  fs.mkdirSync(path.join(out, "public"), { recursive: true });
+  fs.writeFileSync(path.join(out, "public", "index.html"), renderPublicPage({ db, openJobs: jobs.length, generatedAt, maxUploadMb: SITE_MAX_UPLOAD_MB }));
+  log(`Site built in ${out}: ${jobs.length.toLocaleString("en-IN")} open jobs (${(pool.length / 1e6).toFixed(1)} MB)`);
+  return { jobs: jobs.length, poolBytes: pool.length, out };
+}
+
 function status(db, log) {
   const boards = db.prepare(
     `SELECT ats, COUNT(*) AS total, SUM(last_ok_at IS NOT NULL) AS ok, SUM(india_jobs > 0) AS india,
@@ -276,7 +308,7 @@ async function main() {
   const runId = startRun(db, command);
   let summary = {};
   try {
-    const profile = ["boards", "crawl", "status", "find", "read-forms"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
+    const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
     if (profile) log(`Profile: ${profile.sourcePath}`);
 
     if (command === "boards" || (command === "daily" && !db.prepare("SELECT 1 FROM boards LIMIT 1").get())) {
@@ -312,6 +344,7 @@ async function main() {
         trustProxy: Boolean(args["trust-proxy"]) || process.env.AGENT_TRUST_PROXY === "1",
       }, log);
     }
+    if (command === "export-site") summary.site = exportSite(db, String(args.out || "site"), log);
     if (command === "find") {
       if (!args.company) throw new Error('Pass --company="Name" (comma-separate several)');
       for (const name of String(args.company).split(",").map((value) => value.trim()).filter(Boolean)) {
@@ -319,7 +352,7 @@ async function main() {
         await findCompanyBoards(db, name, { log });
       }
     }
-    if (!["daily", "boards", "crawl", "rank", "why", "status", "serve", "find", "read-forms"].includes(command)) {
+    if (!["daily", "boards", "crawl", "rank", "why", "status", "serve", "find", "read-forms", "export-site"].includes(command)) {
       log(HELP);
       process.exitCode = 1;
     }

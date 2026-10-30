@@ -40,6 +40,8 @@ const DEFAULTS = {
     minIntervalMs: 3500,
   },
   telegram: { enabled: false, maxJobsPerMessage: 10 },
+  // Sent only when AGENT_EMAIL_USER and AGENT_EMAIL_APP_PASSWORD are set (lib/email.js).
+  email: { enabled: true, maxJobsPerMessage: 20 },
 };
 
 function merge(base, override) {

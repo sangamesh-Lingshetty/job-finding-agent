@@ -118,3 +118,10 @@ test("helpers", () => {
   assert.equal(pickOption(["Yes, I am", "No, I am not"], "no"), "No, I am not");
   assert.equal(pickOption(["Prefer not to say", "Male"], "decline"), "Prefer not to say");
 });
+
+test("work authorization: a question naming India is answered even without a job location", () => {
+  const noLocation = ctx({ job: { company: "Acme", location: "", mode: "onsite" } });
+  assert.equal(classifyQuestion(yn("Are you legally authorized to work in India?"), noLocation).answer, "Yes");
+  // Another country in the question is never answered from your India fact.
+  assert.equal(classifyQuestion(yn("Are you authorized to work in the United States?"), ctx()).status, "needs_you");
+});

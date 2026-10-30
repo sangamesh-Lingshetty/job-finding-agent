@@ -357,4 +357,55 @@ function parseResume(rawText, { now = new Date() } = {}) {
   };
 }
 
-module.exports = { MAX_BYTES, RELATED_FAMILIES, extractResumeText, parseResume, parseDatePart, splitSections };
+// ---------- your own apply profile ----------
+
+// Contact details for the owner's apply profile (Auto-apply). Never used by
+// the public guest flow, which deliberately reads no personal details. Every
+// value is a suggestion shown in the profile form; nothing is saved until you
+// check it and press Save.
+const CITY_NAMES = { "delhi-ncr": "Delhi NCR" };
+
+function phoneFrom(text) {
+  for (const match of String(text).match(/\+?\d[\d\s().-]{8,17}\d/g) || []) {
+    const digits = match.replace(/\D/g, "");
+    if (digits.length === 10 && /^[6-9]/.test(digits)) return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
+    if (digits.length === 12 && /^91[6-9]/.test(digits)) return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+    // Other countries only when written with a "+", so year ranges never match.
+    if (match.trim().startsWith("+") && digits.length >= 10 && digits.length <= 13) return `+${digits}`;
+  }
+  return null;
+}
+
+function contactFromResume(rawText, { now = new Date() } = {}) {
+  const text = String(rawText || "");
+  const lines = text.split(/\n+/).map((line) => line.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const header = splitSections(lines).filter((row) => row.section === "header").slice(0, 8).map((row) => row.text);
+  const parsed = parseResume(text, { now });
+  const titleCase = (value) => value.toLowerCase().replace(/(^|[\s-])([a-z])/g, (_, gap, c) => gap + c.toUpperCase());
+  const out = {};
+
+  // The name is the first header line made only of 2-4 name-like words.
+  const nameLine = header.find((line) => /^[A-Za-z][A-Za-z.'-]*(?: [A-Za-z][A-Za-z.'-]*){1,3}$/.test(line) && !ROLE_NOUN.test(line) && !/resume|curriculum|vitae|profile|summary|contact/i.test(line));
+  if (nameLine) out.fullName = nameLine === nameLine.toUpperCase() ? titleCase(nameLine) : nameLine;
+
+  const email = text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+  if (email) out.email = email[0];
+  const phone = phoneFrom(header.join("\n")) || phoneFrom(text.slice(0, 1500));
+  if (phone) out.phone = phone;
+  const linkedin = text.match(/(?:https?:\/\/)?(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9_%-]+/i);
+  if (linkedin) out.linkedin = linkedin[0].startsWith("http") ? linkedin[0] : `https://${linkedin[0]}`;
+  const github = text.match(/(?:https?:\/\/)?github\.com\/[A-Za-z0-9-]+/i);
+  if (github) out.github = github[0].startsWith("http") ? github[0] : `https://${github[0]}`;
+
+  const city = parsed.location.cities[0];
+  if (city) {
+    out.city = CITY_NAMES[city] || titleCase(city);
+    out.country = "India";
+  }
+  if (parsed.experience.confidence !== "low" && parsed.experience.years > 0) out.totalYears = String(parsed.experience.years);
+  const current = parsed.experience.jobs.find((job) => !job.intern && job.title);
+  if (current) out.currentTitle = current.title;
+  return out;
+}
+
+module.exports = { MAX_BYTES, RELATED_FAMILIES, contactFromResume, extractResumeText, parseResume, parseDatePart, splitSections };

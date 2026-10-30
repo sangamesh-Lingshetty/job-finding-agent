@@ -1,0 +1,12 @@
+{
+  "name": "nextoffer-site",
+  "private": true,
+  "description": "Hosted NextOffer guest flow. Built by `node agent/run.js export-site`; do not edit the built copy.",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "mammoth": "1.13.0",
+    "unpdf": "1.8.1"
+  }
+}

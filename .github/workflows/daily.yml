@@ -1,0 +1,103 @@
+name: NextOffer daily
+
+# Runs the whole pipeline once a day, free:
+#   1. Crawl company boards you don't already have fresh data for.
+#   2. Rank jobs against agent/profile.json, send Telegram + email of new matches.
+#   3. Build the hosted site (today's open jobs, no personal data) and deploy
+#      it to Vercel, so anyone can open the link and upload their resume.
+#
+# No database or storage service is used: the job list the hosted site reads
+# is a file built fresh each run (agent/run.js export-site) and deployed with
+# the site. agent/data/agent.db itself is kept between runs only as a GitHub
+# Actions cache (see "Restore crawl database" below), not pushed anywhere.
+#
+# Required secrets (Settings > Secrets and variables > Actions):
+#   VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID   to deploy the hosted site
+#   TELEGRAM_TOKEN, AGENT_TELEGRAM_CHAT_ID           optional, for Telegram
+#   AGENT_EMAIL_USER, AGENT_EMAIL_APP_PASSWORD       optional, for email
+# Optional secrets: AGENT_EMAIL_TO, AGENT_SITE_URL, OPENROUTER_API_KEY
+
+on:
+  schedule:
+    # 02:30 UTC = 08:00 IST. GitHub may delay a scheduled run by a few minutes.
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+    inputs:
+      notify:
+        description: "Send Telegram / email"
+        type: boolean
+        default: true
+      deploy:
+        description: "Deploy the hosted site to Vercel"
+        type: boolean
+        default: true
+
+# Only one run at a time: a second run while one is still going waits instead
+# of racing it for the same cached database.
+concurrency:
+  group: nextoffer-daily
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    # The very first run crawls every board (README: about 1 hour). Every run
+    # after that only fetches boards that are due, so it finishes in minutes.
+    timeout-minutes: 110
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      # Carries agent/data/agent.db (the crawl's own database: boards, jobs,
+      # your delivery history) from one run to the next, so only new or due
+      # boards are re-fetched. Saved under a run-unique key so every run can
+      # write its own cache entry; restore-keys finds the most recent one.
+      - name: Restore crawl database
+        uses: actions/cache@v4
+        with:
+          path: |
+            agent/data/agent.db
+            agent/data/agent.db-wal
+            agent/data/agent.db-shm
+          key: nextoffer-agent-db-${{ github.run_id }}
+          restore-keys: |
+            nextoffer-agent-db-
+
+      - name: Crawl, rank, notify
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          AGENT_TELEGRAM_CHAT_ID: ${{ secrets.AGENT_TELEGRAM_CHAT_ID }}
+          AGENT_EMAIL_USER: ${{ secrets.AGENT_EMAIL_USER }}
+          AGENT_EMAIL_APP_PASSWORD: ${{ secrets.AGENT_EMAIL_APP_PASSWORD }}
+          AGENT_EMAIL_TO: ${{ secrets.AGENT_EMAIL_TO }}
+          AGENT_SITE_URL: ${{ secrets.AGENT_SITE_URL }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          FLAGS=""
+          if [ "${{ github.event.inputs.notify }}" = "false" ]; then FLAGS="$FLAGS --no-telegram --no-email"; fi
+          node agent/run.js daily $FLAGS
+
+      - name: Build hosted site
+        if: ${{ github.event.inputs.deploy != 'false' }}
+        run: node agent/run.js export-site --out=site
+
+      - name: Deploy to Vercel
+        if: ${{ github.event.inputs.deploy != 'false' }}
+        working-directory: site
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        # Not prebuilt: Vercel's own cloud build runs vercel.json's installCommand
+        # (mammoth + unpdf) before deploying, so nothing is installed here.
+        run: npx --yes vercel@64.1.0 deploy --token="$VERCEL_TOKEN" --yes --prod

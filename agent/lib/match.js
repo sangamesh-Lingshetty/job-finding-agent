@@ -147,9 +147,41 @@ function ageDaysOf(iso, now) {
 // user's request narrows that with cheap checks that mirror evaluateJob's first
 // gates (family, title keyword, seniority, freshness), then runs the full
 // engine on the few thousand survivors with their descriptions loaded.
+// A job any guest profile could be shown: a known role family, or a title with
+// one of the role keywords. The same test prefilter() applies per profile.
+const ANY_TITLE_KEYWORD = [...new Set(Object.values(FAMILY_TITLE_KEYWORDS).flat())].map((keyword) => ` ${normalizeText(keyword).trim()} `);
+function couldMatchAnyProfile(title) {
+  const family = classifyFamily(title);
+  if (FAMILY_TITLE_KEYWORDS[family]) return true;
+  const padded = ` ${normalizeText(title).trim()} `;
+  return KEYWORD_RESCUABLE.has(family) && ANY_TITLE_KEYWORD.some((keyword) => padded.includes(keyword));
+}
+
+// Open, fresh jobs for the hosted site, where there is no database: every
+// row the guest flow could match, with long descriptions trimmed. One extra
+// day of freshness covers the hours until the next export.
+function exportPoolRows(db, { now = Date.now(), descriptionChars = 8000 } = {}) {
+  const { freshness } = buildProfile({});
+  const cutoff = new Date(now - OPEN_JOB_MAX_UNSEEN_DAYS * 86400000).toISOString();
+  return db
+    .prepare("SELECT * FROM jobs WHERE status = 'open' AND last_seen >= ? AND (live_status IS NULL OR live_status != 'closed')")
+    .all(cutoff)
+    .filter((row) => {
+      const posted = ageDaysOf(row.posted_at, now);
+      const seen = ageDaysOf(row.first_seen, now);
+      const fresh = posted !== null ? posted <= freshness.maxAgeDays + 1 : seen !== null && seen <= freshness.undatedMaxSeenDays + 1;
+      return fresh && couldMatchAnyProfile(row.title);
+    })
+    .map((row) => ({ ...row, description: row.description ? row.description.slice(0, descriptionChars) : row.description }));
+}
+
 class JobPool {
-  constructor(db) {
+  // Reads jobs from the SQLite database, or (hosted site) from rows exported
+  // by exportPoolRows: new JobPool(null, { rows, version }).
+  constructor(db, { rows = null, version = null } = {}) {
     this.db = db;
+    this.memory = rows ? new Map(rows.map((row) => [row.id, row])) : null;
+    this.memoryVersion = version;
     this.loadedAt = 0;
     this.version = null;
     this.light = [];
@@ -157,8 +189,13 @@ class JobPool {
   }
 
   currentVersion() {
+    if (this.memory) return this.memoryVersion;
     const row = this.db.prepare("SELECT MAX(finished_at) AS t FROM runs WHERE command IN ('daily','crawl','rank')").get();
     return row?.t || null;
+  }
+
+  getRow(id) {
+    return this.memory ? this.memory.get(id) || null : this.db.prepare("SELECT * FROM jobs WHERE id = ?").get(id) || null;
   }
 
   // Reload when a crawl or rank finished since the last load, or every 30 minutes.
@@ -166,7 +203,9 @@ class JobPool {
     const version = this.currentVersion();
     if (this.light.length && version === this.version && Date.now() - this.loadedAt < 30 * 60000) return false;
     const cutoff = new Date(Date.now() - OPEN_JOB_MAX_UNSEEN_DAYS * 86400000).toISOString();
-    const rows = this.db.prepare(`SELECT ${LIGHT_COLUMNS} FROM jobs WHERE status = 'open' AND last_seen >= ?`).all(cutoff);
+    const rows = this.memory
+      ? [...this.memory.values()].filter((row) => row.status === "open" && row.last_seen >= cutoff)
+      : this.db.prepare(`SELECT ${LIGHT_COLUMNS} FROM jobs WHERE status = 'open' AND last_seen >= ?`).all(cutoff);
     this.byFamily = new Map();
     this.light = rows.map((row) => {
       const entry = {
@@ -207,6 +246,7 @@ class JobPool {
   }
 
   loadRows(ids) {
+    if (this.memory) return ids.map((id) => this.memory.get(id)).filter(Boolean);
     const rows = [];
     for (let i = 0; i < ids.length; i += 500) {
       const batch = ids.slice(i, i + 500);
@@ -250,4 +290,4 @@ class JobPool {
   }
 }
 
-module.exports = { FAMILY_TITLE_KEYWORDS, JobPool, KNOWN_FAMILIES, applyPreferences, buildProfile, salaryRangeLpa, seniorityFor };
+module.exports = { FAMILY_TITLE_KEYWORDS, JobPool, KNOWN_FAMILIES, applyPreferences, buildProfile, couldMatchAnyProfile, exportPoolRows, salaryRangeLpa, seniorityFor };

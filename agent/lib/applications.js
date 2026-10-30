@@ -2,7 +2,7 @@
 
 // Auto-apply data layer: the apply profile (facts forms ask for), the queue of
 // applications built from your matches, their status history, and the answer
-// bank. Nothing here opens a browser or submits anything.
+// bank. Nothing here opens a browser or submits anything (see lib/filler.js).
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -208,7 +208,8 @@ function planApplications(db, userKey, cards, { now: nowMs = Date.now() } = {}) 
 }
 
 // Status changes a person can make from the UI. The agent's own transitions
-// (ready, applied by automation, failed) come in later phases.
+// (ready, needs_you, applied after a confirmed submit) live in formReader.js
+// and recordSubmitted.
 const MANUAL_TRANSITIONS = {
   todo: ["applied", "skipped"],
   queued: ["skipped"],
@@ -237,6 +238,35 @@ function setApplicationStatus(db, userKey, id, status) {
   );
   logEvent(db, id, `marked_${next}`, "by you");
   return db.prepare("SELECT * FROM applications WHERE id = ?").get(id);
+}
+
+// Phase 3: you pressed Submit in the agent's window and the site confirmed it.
+// Short answers you typed into fields the agent couldn't fill go to the answer
+// bank, so the same question is filled next time.
+function recordSubmitted(db, userKey, id, { screenshot = null, learned = [] } = {}) {
+  const stamp = now();
+  transaction(db, () => {
+    db.prepare("UPDATE applications SET status = 'applied', reason = ?, applied_at = ?, updated_at = ?, screenshot_path = COALESCE(?, screenshot_path), error = NULL WHERE id = ? AND user_key = ?").run(
+      "You submitted it in the agent's window; the site confirmed it",
+      stamp,
+      stamp,
+      screenshot,
+      id,
+      userKey,
+    );
+    logEvent(db, id, "applied", "Submitted by you after the agent filled the form");
+    for (const { question, answer } of learned) saveAnswer(db, userKey, question, answer);
+    if (learned.length) logEvent(db, id, "answers_learned", learned.map((item) => item.question).join(" | "));
+  });
+}
+
+// Other ends of a fill: the form said the job is closed, or a bot check never
+// cleared (the job moves to "Apply yourself").
+function recordFillOutcome(db, id, outcome, reason) {
+  const stamp = now();
+  if (outcome === "closed") db.prepare("UPDATE applications SET status = 'closed', reason = ?, updated_at = ? WHERE id = ?").run(reason, stamp, id);
+  else db.prepare("UPDATE applications SET lane = 'manual', status = 'todo', reason = ?, updated_at = ? WHERE id = ?").run(reason, stamp, id);
+  logEvent(db, id, outcome === "closed" ? "closed" : "bot_check", reason);
 }
 
 function listApplications(db, userKey) {
@@ -295,9 +325,12 @@ module.exports = {
   getApplySettings,
   listAnswers,
   listApplications,
+  logApplicationEvent: logEvent,
   planApplications,
   profileCompleteness,
   questionKey,
+  recordFillOutcome,
+  recordSubmitted,
   resumeInfo,
   saveAnswer,
   saveApplyProfile,

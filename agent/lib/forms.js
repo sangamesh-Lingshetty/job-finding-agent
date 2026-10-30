@@ -3,7 +3,8 @@
 // Reads application-form questions. READ-ONLY: never types, never submits.
 // Greenhouse: public job-board API (no browser). Ashby, Workable, Lever,
 // SmartRecruiters: the page is opened in your installed Edge/Chrome through
-// playwright-core and the visible form fields are listed.
+// playwright-core and the visible form fields are listed. The same field
+// listing (with { mark: true }) tags each field for the filler (lib/filler.js).
 
 const { requestWithRetry } = require("./util");
 
@@ -38,7 +39,10 @@ async function readGreenhouse(app, job) {
 }
 
 // Runs inside the page: list visible fields (shadow DOM included) with labels.
-function extractFieldsInPage() {
+// With mark, each field gets data-nextoffer-q="<question index>" (and radio or
+// checkbox options data-nextoffer-opt="<option label>") so it can be filled.
+function extractFieldsInPage(opts) {
+  const mark = Boolean(opts && opts.mark);
   // Icon fallbacks ("SVGs not supported by this browser.") are not part of a label.
   const clean = (text) => String(text || "").replace(/SVGs not supported by this browser\.?/gi, "").replace(/\s+/g, " ").replace(/\s*\*\s*$/, "").replace(/^\*\s*/, "").trim();
   const textOf = (node) => {
@@ -115,19 +119,29 @@ function extractFieldsInPage() {
         rawLabel;
       const optionLabel = clean(textOf(el.closest("label")) || el.getAttribute("aria-label") || el.value);
       if (!groups.has(key)) {
-        groups.set(key, { label: type === "checkbox" && !el.name ? rawLabel : groupLabel, required: requiredOf(el, groupLabel), type: type === "radio" ? "choice" : "checkbox", options: [] });
+        groups.set(key, { index: questions.length, label: type === "checkbox" && !el.name ? rawLabel : groupLabel, required: requiredOf(el, groupLabel), type: type === "radio" ? "choice" : "checkbox", options: [] });
         questions.push(groups.get(key));
       }
       if (optionLabel && optionLabel !== groups.get(key).label) groups.get(key).options.push(optionLabel);
+      if (mark) {
+        el.setAttribute("data-nextoffer-q", String(groups.get(key).index));
+        el.setAttribute("data-nextoffer-opt", optionLabel || "");
+      }
       continue;
     }
     const question = {
+      index: questions.length,
       label: clean(rawLabel),
       required: requiredOf(el, rawLabel),
       type: type === "file" ? "file" : el.tagName === "SELECT" ? "choice" : el.tagName === "TEXTAREA" ? "long_text" : "text",
       options: el.tagName === "SELECT" ? [...el.options].map((o) => clean(o.textContent)).filter((t) => t && !/^select|^choose|^--/i.test(t)) : [],
+      // Searchable dropdowns (Greenhouse's react-select) are text inputs with role=combobox.
+      combobox: el.getAttribute("role") === "combobox",
     };
-    if (question.label) questions.push(question);
+    if (question.label) {
+      questions.push(question);
+      if (mark) el.setAttribute("data-nextoffer-q", String(question.index));
+    }
   }
   // A file input without a label next to a "Resume" heading is the resume.
   for (const q of questions) if (q.type === "file" && !/resume|cv|cover/i.test(q.label)) q.label = `${q.label} (file upload)`.trim();
@@ -136,6 +150,12 @@ function extractFieldsInPage() {
 }
 
 function formUrlFor(app) {
+  // Greenhouse's embeddable form is the plain application form, even for
+  // companies that host the job description on their own site.
+  if (app.ats === "greenhouse") {
+    const [, slug, jobId] = String(app.job_id || "").split(":");
+    if (slug && jobId) return `https://job-boards.greenhouse.io/embed/job_app?for=${encodeURIComponent(slug)}&token=${encodeURIComponent(jobId)}`;
+  }
   const url = new URL(app.url);
   if (app.ats === "ashby" && !/\/application\/?$/.test(url.pathname)) url.pathname = `${url.pathname.replace(/\/$/, "")}/application`;
   if (app.ats === "workable" && !/\/apply\/?$/.test(url.pathname)) url.pathname = `${url.pathname.replace(/\/$/, "")}/apply`;
@@ -145,17 +165,17 @@ function formUrlFor(app) {
 
 const BROWSER_CHANNELS = ["msedge", "chrome"];
 
-async function launchBrowser() {
+async function launchBrowser({ headless = true } = {}) {
   const { chromium } = require("playwright-core");
   let lastError;
   for (const channel of BROWSER_CHANNELS) {
     try {
-      return await chromium.launch({ channel, headless: true });
+      return await chromium.launch({ channel, headless, args: headless ? [] : ["--start-maximized"] });
     } catch (error) {
       lastError = error;
     }
   }
-  throw new Error(`Couldn't start Edge or Chrome for reading forms: ${lastError?.message?.split("\n")[0]}`);
+  throw new Error(`Couldn't start Edge or Chrome: ${lastError?.message?.split("\n")[0]}`);
 }
 
 async function readInBrowser(browser, app) {

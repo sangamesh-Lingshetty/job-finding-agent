@@ -99,3 +99,28 @@ test("notice period and salary adjust the score with a visible reason", () => {
   assert.equal(fits.score, 77);
   assert.deepEqual(salaryRangeLpa("Up to 20 LPA"), { min: null, max: 20 });
 });
+
+test("your own apply profile: contact details are read from the resume header", () => {
+  const { contactFromResume } = require("../lib/resume");
+  const text = [
+    "RAHUL KUMAR",
+    "Backend Engineer",
+    "rahul.k@example.com | +91-98765-43210 | linkedin.com/in/rahulk | github.com/rahulk",
+    "Bengaluru, India",
+    "EXPERIENCE",
+    "Software Engineer, Acme | Jan 2022 - Present",
+    "- Built APIs in Node.js",
+    "EDUCATION",
+    "B.Tech 2017 - 2021",
+  ].join("\n");
+  const found = contactFromResume(text, { now: NOW });
+  assert.equal(found.fullName, "Rahul Kumar");
+  assert.equal(found.email, "rahul.k@example.com");
+  assert.equal(found.phone, "+91 98765 43210");
+  assert.equal(found.linkedin, "https://linkedin.com/in/rahulk");
+  assert.equal(found.github, "https://github.com/rahulk");
+  assert.equal(found.city, "Bengaluru");
+  assert.equal(found.currentTitle, "Software Engineer");
+  // Year ranges are never read as a phone number.
+  assert.equal(contactFromResume("Asha Rao\nB.Tech 2017 - 2021 2022", { now: NOW }).phone, undefined);
+});

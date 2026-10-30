@@ -141,6 +141,14 @@ function renderHtml(state) {
     .replace("/*__APP__*/", () => read("app.js"));
 }
 
+// The page for anyone (public mode, the hosted site): only the guest flow.
+// Nothing about the owner is embedded: no digest, tracker, feedback or profile.
+function renderPublicPage({ db = null, openJobs = 0, generatedAt = null, maxUploadMb = 5 } = {}) {
+  const state = buildAppState({ cards: [], summary: { openJobs }, profile: {}, generatedAt, db });
+  Object.assign(state, { mode: "public", tracker: [], feedback: {}, profile: {}, maxUploadMb });
+  return renderHtml(state);
+}
+
 function writeDigest({ evaluations, summary, profile, feedback = {}, db = null, now = Date.now() }) {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const cards = evaluations.map((item) => toCard(item, now));
@@ -186,4 +194,4 @@ async function sendTelegram(db, evaluations, profile, { log = console.log } = {}
   return { sent: fresh.length };
 }
 
-module.exports = { OUT_DIR, buildAppState, escapeHtml, renderHtml, sendTelegram, toCard, writeDigest };
+module.exports = { OUT_DIR, buildAppState, escapeHtml, renderHtml, renderPublicPage, sendTelegram, toCard, writeDigest };

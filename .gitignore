@@ -8,3 +8,6 @@ agent/profile.json
 
 # Local archive of retired v1 work-in-progress (never committed)
 _archive/
+
+# Hosted site build (node agent/run.js export-site)
+site/

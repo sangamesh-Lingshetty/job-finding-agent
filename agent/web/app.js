@@ -9,6 +9,8 @@
   const SERVER = location.protocol.startsWith("http");
   // Public deployment: only the guest flow exists; owner pages and data are absent.
   const PUBLIC = S.mode === "public";
+  // The hosted site (Vercel) takes smaller uploads than your own server.
+  const MAX_UPLOAD_MB = Number(S.maxUploadMb) || 5;
   if (PUBLIC) document.querySelectorAll("[data-owner]").forEach((el) => el.remove());
   const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const main = document.getElementById("main");
@@ -647,7 +649,7 @@
         <input type="file" id="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
         <span class="dropzone__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
         <span class="dropzone__title">Drop your resume here, or <u>choose a file</u></span>
-        <span class="dropzone__sub">PDF, DOCX or TXT · up to 5 MB</span>
+        <span class="dropzone__sub">PDF, DOCX or TXT · up to ${MAX_UPLOAD_MB} MB</span>
       </label>
       <div id="uploadState"></div>
       <p class="privacy">${I.lock}<span>Your file is read in memory and thrown away. We never store your resume, name, email or phone number.</span></p>
@@ -682,8 +684,8 @@
   async function uploadResume(file) {
     const state = document.getElementById("uploadState");
     const zone = document.getElementById("dropzone");
-    if (file.size > 5 * 1024 * 1024) {
-      state.innerHTML = `<p class="form-error" role="alert">${I.warn}<span>That file is over 5 MB. Please upload a smaller PDF or DOCX.</span></p>`;
+    if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
+      state.innerHTML = `<p class="form-error" role="alert">${I.warn}<span>That file is over ${MAX_UPLOAD_MB} MB. Please upload a smaller PDF or DOCX.</span></p>`;
       return;
     }
     zone.hidden = true;
@@ -990,8 +992,10 @@
     ["applied", "Applied", (r) => r.status === "applied"],
     ["done", "Skipped & closed", (r) => ["skipped", "closed", "failed"].includes(r.status)],
   ];
-  const STATUS_LABEL = { queued: "Waiting for form check", ready: "Ready to send", needs_you: "Needs you", todo: "Apply yourself", applied: "Applied", skipped: "Skipped", closed: "Closed", failed: "Failed" };
-  const applyUi = { tab: "auto", state: null };
+  const STATUS_LABEL = { queued: "Form not read yet", ready: "Ready to fill", needs_you: "Needs you", todo: "Apply yourself", applied: "Applied", skipped: "Skipped", closed: "Closed", failed: "Failed" };
+  const FILLABLE = ["queued", "ready", "needs_you"];
+  const FILL_PHASE = { opening: "Opening", filling: "Filling", waiting: "Waiting for your Submit", bot_check: "Bot check: over to you", submitted: "Applied", not_sent: "Not sent", closed: "Job closed", moved: "Moved to apply yourself", error: "Failed" };
+  const applyUi = { tab: "auto", state: null, suggestions: {}, poll: null, version: -1 };
 
   async function viewApply() {
     if (!SERVER) return needsServer();
@@ -1036,6 +1040,12 @@
 
   function applyRow(row, index) {
     const actions = [];
+    const openNow = (applyUi.state.fill?.open || []).some((s) => s.id === row.id);
+    if (row.lane === "auto" && FILLABLE.includes(row.status)) {
+      actions.push(openNow
+        ? `<button class="btn btn--primary" disabled><span class="spin" aria-hidden="true"></span> Window open</button>`
+        : `<button class="btn btn--primary" data-fill="${row.id}">${I.check} Fill &amp; review</button>`);
+    }
     if (row.url) actions.push(`<a class="btn${row.status === "todo" ? " btn--primary" : ""}" href="${esc(row.url)}" target="_blank" rel="noopener noreferrer">${row.status === "todo" ? "Open & apply" : "View job"} ${I.external}</a>`);
     if (row.status === "todo" || row.status === "needs_you") actions.push(`<button class="btn" data-status="applied" data-id="${row.id}">${I.check} I applied</button>`);
     if (["queued", "ready", "todo", "needs_you", "failed"].includes(row.status)) actions.push(`<button class="btn btn--ghost" data-status="skipped" data-id="${row.id}">Skip</button>`);
@@ -1060,13 +1070,18 @@
   function profileForm(st) {
     const groups = [["contact", "Contact"], ["links", "Links"], ["work", "Work and pay"], ["answers", "Standard questions"]];
     const field = (f) => {
-      const value = st.profile[f.key] ?? "";
+      // Facts read from your resume fill empty fields, marked until you save.
+      const suggested = st.profile[f.key] === undefined && applyUi.suggestions[f.key] !== undefined;
+      const value = suggested ? applyUi.suggestions[f.key] : st.profile[f.key] ?? "";
+      const cls = suggested ? " input--suggested" : "";
       const control = f.type === "select"
-        ? `<select class="select" name="${f.key}"><option value="">Not set</option>${f.options.map((o) => `<option value="${esc(o)}"${String(value) === o ? " selected" : ""}>${esc(cap(o))}</option>`).join("")}</select>`
-        : `<input class="input" name="${f.key}" type="${f.type === "number" ? "number" : f.type === "email" ? "email" : "text"}" step="any" value="${esc(value)}" placeholder="${esc(f.placeholder || "")}">`;
-      return `<label class="form-field"><span>${esc(f.label)}${f.required ? ' <b class="req">*</b>' : ""}</span>${control}</label>`;
+        ? `<select class="select${cls}" name="${f.key}"><option value="">Not set</option>${f.options.map((o) => `<option value="${esc(o)}"${String(value) === o ? " selected" : ""}>${esc(cap(o))}</option>`).join("")}</select>`
+        : `<input class="input${cls}" name="${f.key}" type="${f.type === "number" ? "number" : f.type === "email" ? "email" : "text"}" step="any" value="${esc(value)}" placeholder="${esc(f.placeholder || "")}">`;
+      return `<label class="form-field"><span>${esc(f.label)}${f.required ? ' <b class="req">*</b>' : ""}${suggested ? ' <span class="suggested-tag">from resume</span>' : ""}</span>${control}</label>`;
     };
+    const suggestedCount = Object.keys(applyUi.suggestions).filter((key) => st.profile[key] === undefined).length;
     return `<form id="applyProfile" class="profile-form" novalidate>
+      ${suggestedCount ? `<div class="callout">${I.info}<div><p><b>${suggestedCount} field${suggestedCount === 1 ? "" : "s"} filled from your resume.</b> Check them, fix anything wrong, then press Save profile. Nothing is saved until you do.</p></div></div>` : ""}
       ${groups.map(([g, label]) => `<fieldset><legend>${label}</legend><div class="form-grid">${st.fields.filter((f) => f.group === g).map(field).join("")}</div></fieldset>`).join("")}
       <fieldset><legend>Resume to attach</legend>
         <div class="resume-pick">
@@ -1080,6 +1095,77 @@
     </form>`;
   }
 
+  // The live strip at the top: Start/Stop, and every form window the agent has open.
+  function fillPanel(st) {
+    const fill = st.fill || { open: [], recent: [], continuous: false };
+    const fillable = st.applications.rows.filter((r) => r.lane === "auto" && FILLABLE.includes(r.status)).length;
+    const ready = st.completeness.ready;
+    const sessions = [...fill.open, ...fill.recent.slice(0, 3)];
+    const control = fill.continuous
+      ? `<button class="btn" id="fillStop">Stop after this one</button>`
+      : `<button class="btn btn--primary" id="fillStart"${!ready || !fillable ? " disabled" : ""}>${I.check} Start applying${fillable ? ` (${fillable})` : ""}</button>`;
+    return `<div class="fill-panel__head">
+        <div><b>${fill.continuous ? "Applying: one form at a time" : fill.open.length ? "Forms open in Edge" : "Fill & submit"}</b>
+        <p class="muted">${esc(fill.note || (ready ? (fillable ? "Opens the best match first. Close a window to skip that job." : "No jobs waiting. Refresh from today's matches.") : "Finish step 1 above first."))}</p></div>
+        ${control}
+      </div>
+      ${sessions.length ? `<ul class="fill-list">${sessions.map((s) => `<li class="fill-item fill-item--${esc(s.phase)}">
+        <span class="fill-item__phase">${["opening", "filling"].includes(s.phase) ? '<span class="spin" aria-hidden="true"></span> ' : ""}${esc(FILL_PHASE[s.phase] || s.phase)}</span>
+        <span class="fill-item__job"><b>${esc(s.company)}</b> · ${esc(s.title)}</span>
+        <span class="fill-item__msg muted">${esc(s.message || "")}</span></li>`).join("")}</ul>` : ""}`;
+  }
+
+  // While a window is open, keep the strip live; re-render the page when a
+  // job changes status (applied, closed, moved).
+  function pollFill() {
+    clearInterval(applyUi.poll);
+    applyUi.poll = setInterval(async () => {
+      if (!location.hash.startsWith("#/apply")) { clearInterval(applyUi.poll); applyUi.poll = null; return; }
+      try {
+        const { fill } = await api("/api/apply/fill");
+        const finished = applyUi.state.fill && fill.recent.length && (!applyUi.state.fill.recent[0] || fill.recent[0].endedAt !== applyUi.state.fill.recent[0].endedAt);
+        applyUi.state.fill = fill;
+        const typing = main.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+        if (finished && !typing) {
+          applyUi.state = await api("/api/apply");
+          renderApply();
+          const last = fill.recent[0];
+          if (last) toast(`${last.company}: ${FILL_PHASE[last.phase] || last.phase}. ${last.message || ""}`);
+        } else {
+          const panel = document.getElementById("fillPanel");
+          if (panel) { panel.innerHTML = fillPanel(applyUi.state); bindFillPanel(); }
+        }
+        if (!fill.continuous && !fill.open.length) { clearInterval(applyUi.poll); applyUi.poll = null; }
+      } catch (_) {
+        // The next tick tries again.
+      }
+    }, 2000);
+  }
+
+  function bindFillPanel() {
+    document.getElementById("fillStart")?.addEventListener("click", async (e) => {
+      e.currentTarget.disabled = true;
+      try {
+        applyUi.state = await api("/api/apply/fill/start", {});
+        renderApply();
+        toast("Opening the first form in Edge. Check it, then press Submit there.");
+        pollFill();
+      } catch (error) {
+        toast(error.message);
+        renderApply();
+      }
+    });
+    document.getElementById("fillStop")?.addEventListener("click", async () => {
+      try {
+        applyUi.state = await api("/api/apply/fill/stop", {});
+        renderApply();
+        toast("Stopped. Open windows stay open until you submit or close them.");
+      } catch (error) {
+        toast(error.message);
+      }
+    });
+  }
+
   function renderApply() {
     const st = applyUi.state;
     const rows = st.applications.rows;
@@ -1088,14 +1174,17 @@
     const list = rows.filter(filter);
     const missing = st.completeness.missing;
     main.innerHTML = `<div class="view apply">
-      <p class="eyebrow">Auto-apply · Phase 2: form check (nothing is submitted yet)</p>
+      <p class="eyebrow">Auto-apply · the agent fills, you press Submit</p>
       <h1>Applications</h1>
-      <p class="lede">Matches scoring ${st.settings.minScore}+ on ${st.supportedAts.map((a) => ATS[a] || a).join(", ")} go to auto-apply. Jobs on systems that need an account are listed for you to apply yourself in one click.</p>
-      ${missing.length ? `<div class="callout">${I.info}<div><p><b>Finish your apply profile to turn on auto-apply.</b> Missing: ${esc(missing.join(", "))}.</p></div></div>` : `<div class="callout callout--ok">${I.checkCircle}<div><p><b>Apply profile complete.</b> Form filling arrives in the next phase; this page already tracks every job.</p></div></div>`}
+      <p class="lede">Matches scoring ${st.settings.minScore}+ on ${st.supportedAts.map((a) => ATS[a] || a).join(", ")} are filled for you in an Edge window. You check the form and press Submit; the agent records it. Jobs on systems that need an account are listed for you to apply yourself in one click.</p>
+      ${missing.length
+        ? `<div class="callout">${I.info}<div><p><b>Step 1: ${st.resume ? "finish your apply profile" : "upload your resume"}.</b> ${st.resume ? `Missing: ${esc(missing.join(", "))}.` : "The agent reads your name, email, phone, links, city and experience from it, and attaches it to every application."}</p>${st.resume ? `<p><a href="#/apply" data-goto-profile>Go to apply profile</a></p>` : `<p><label class="btn btn--primary">Upload resume (PDF or DOCX)<input type="file" id="applyResumeTop" accept=".pdf,.docx" hidden></label></p>`}</div></div>`
+        : `<div class="callout callout--ok">${I.checkCircle}<div><p><b>Ready.</b> Press <b>Start applying</b>: each form opens in Edge already filled. Answer anything in yellow, press Submit, and the next one opens.</p></div></div>`}
+      <div class="fill-panel card-surface" id="fillPanel">${fillPanel(st)}</div>
       <div class="stats stats--5">
         ${APPLY_TABS.map(([key, label]) => `<button class="stat stat--btn" data-tab="${key}" aria-pressed="${applyUi.tab === key}"><div class="stat__value">${fmt(tabCount(key))}</div><div class="stat__label">${esc(label)}</div></button>`).join("")}
       </div>
-      <div class="rules">${I.shield}<span>Rules the agent always follows: it never invents answers, never solves CAPTCHAs, never creates accounts or uses passwords, never touches LinkedIn, applies at most ${st.settings.dailyCap} times a day, and once per company every ${st.settings.companyCooldownDays} days.</span></div>
+      <div class="rules">${I.shield}<span>Rules the agent always follows: it never presses Submit for you, never invents answers, never solves CAPTCHAs, never creates accounts or uses passwords, never touches LinkedIn, opens at most ${st.settings.dailyCap} applications a day, and once per company every ${st.settings.companyCooldownDays} days.</span></div>
       <section class="section">
         <div class="section__head"><div><h2>${esc(APPLY_TABS.find(([k]) => k === applyUi.tab)[1])}</h2><p>${list.length ? plural(list.length, "job") : ""}</p></div><span class="head-actions"><button class="btn" id="replan">${I.radar} Refresh from today's matches</button><button class="btn btn--primary" id="readForms">${I.search} Read forms</button></span></div>
         <div class="app-list" id="appList">${list.length ? list.map(applyRow).join("") : emptyState("Nothing here", applyUi.tab === "auto" ? "When today's matches include jobs on supported systems, they appear here." : "Nothing in this list right now.")}</div>
@@ -1123,6 +1212,8 @@
         toast(error.message);
       }
     };
+    bindFillPanel();
+    if ((st.fill?.open.length || st.fill?.continuous) && !applyUi.poll) pollFill();
     main.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { applyUi.tab = b.dataset.tab; renderApply(); }));
     document.getElementById("replan").addEventListener("click", async () => {
       const st2 = await api("/api/apply/plan", {}).catch((e) => ({ error: e.message }));
@@ -1162,6 +1253,20 @@
         document.getElementById("profileSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
+      const fillBtn = e.target.closest("[data-fill]");
+      if (fillBtn) {
+        fillBtn.disabled = true;
+        try {
+          applyUi.state = await api("/api/apply/fill", { id: Number(fillBtn.dataset.fill) });
+          renderApply();
+          toast("Opening the form in Edge. Answer anything in yellow, then press Submit there.");
+          pollFill();
+        } catch (error) {
+          fillBtn.disabled = false;
+          toast(error.message);
+        }
+        return;
+      }
       const statusBtn = e.target.closest("[data-status]");
       if (statusBtn) {
         const labels = { applied: "Marked as applied", skipped: "Skipped", restore: "Restored", todo: "Moved back to apply yourself" };
@@ -1182,6 +1287,7 @@
       const box = document.getElementById("profileError");
       try {
         applyUi.state = await api("/api/apply/profile", { profile: data });
+        applyUi.suggestions = {};
         renderApply();
         toast("Apply profile saved");
         document.getElementById("profileSection")?.scrollIntoView({ block: "start" });
@@ -1190,15 +1296,30 @@
         box.innerHTML = `${I.warn}<span>${esc(error.message)}</span>`;
       }
     });
-    document.getElementById("applyResume").addEventListener("change", async (e) => {
+    // Saving the resume also reads it: facts found fill the empty profile fields
+    // as suggestions you check and save.
+    const uploadResume = async (e) => {
       const file = e.target.files[0];
       if (!file) return;
       try {
+        toast("Reading your resume…");
         const data = await readAsDataUrl(file);
-        await refresh("/api/apply/resume", { filename: file.name, data }, "Resume saved for applications");
+        const { suggestions = {}, ...next } = await api("/api/apply/resume", { filename: file.name, data });
+        applyUi.state = next;
+        applyUi.suggestions = suggestions;
+        renderApply();
+        const count = Object.keys(suggestions).length;
+        toast(count ? `Resume saved. Filled ${count} profile field${count === 1 ? "" : "s"} from it: check them and press Save profile.` : "Resume saved for applications");
+        document.getElementById("profileSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (error) {
         toast(error.message);
       }
+    };
+    document.getElementById("applyResume").addEventListener("change", uploadResume);
+    document.getElementById("applyResumeTop")?.addEventListener("change", uploadResume);
+    main.querySelector(".callout [data-goto-profile]")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      document.getElementById("profileSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     document.getElementById("answerForm").addEventListener("submit", (e) => {
       e.preventDefault();

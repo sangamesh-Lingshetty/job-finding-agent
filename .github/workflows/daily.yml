@@ -11,7 +11,18 @@ name: NextOffer daily
 # the site. agent/data/agent.db itself is kept between runs only as a GitHub
 # Actions cache (see "Restore crawl database" below), not pushed anywhere.
 #
+# deploy-site.yml is this workflow's companion: it redeploys the site (reusing
+# whatever this workflow crawled most recently) on every push to main, so a
+# code change goes live in about a minute instead of waiting for tomorrow.
+#
+# agent/profile.json (your cities, skills, years, exclude lists) is gitignored
+# on purpose and never pushed, so it doesn't exist in this checkout either.
+# Paste its contents into the AGENT_PROFILE_JSON secret so this run uses your
+# real preferences; without it, matching silently falls back to the generic
+# agent/profile.example.json.
+#
 # Required secrets (Settings > Secrets and variables > Actions):
+#   AGENT_PROFILE_JSON                               your agent/profile.json, pasted whole
 #   VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID   to deploy the hosted site
 #   TELEGRAM_TOKEN, AGENT_TELEGRAM_CHAT_ID           optional, for Telegram
 #   AGENT_EMAIL_USER, AGENT_EMAIL_APP_PASSWORD       optional, for email
@@ -41,9 +52,11 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    # The very first run crawls every board (README: about 1 hour). Every run
-    # after that only fetches boards that are due, so it finishes in minutes.
-    timeout-minutes: 110
+    # The crawl limit (agent/run.js) now covers every board in one run if
+    # needed (~24,000), which measured about 8 min per 3,000 boards, so a
+    # full run is roughly an hour; a caught-up day is much faster since far
+    # fewer boards are due. Generous headroom for rank + export + deploy too.
+    timeout-minutes: 150
 
     steps:
       - name: Checkout repo
@@ -72,6 +85,20 @@ jobs:
           key: nextoffer-agent-db-${{ github.run_id }}
           restore-keys: |
             nextoffer-agent-db-
+
+      # Without this, matching silently uses the generic example profile.
+      - name: Write your profile
+        env:
+          PROFILE_JSON: ${{ secrets.AGENT_PROFILE_JSON }}
+        run: |
+          if [ -n "$PROFILE_JSON" ]; then
+            printf '%s' "$PROFILE_JSON" > agent/profile.json
+            node -e "JSON.parse(require('fs').readFileSync('agent/profile.json','utf8'))" \
+              && echo "Wrote agent/profile.json from the AGENT_PROFILE_JSON secret" \
+              || { echo "::error::AGENT_PROFILE_JSON is not valid JSON; see agent/profile.example.json for the shape"; exit 1; }
+          else
+            echo "::warning::AGENT_PROFILE_JSON secret not set; matching today with the generic agent/profile.example.json, not your real preferences"
+          fi
 
       - name: Crawl, rank, notify
         env:

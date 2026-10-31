@@ -74,26 +74,49 @@ those stay on your own machine.
 
 ### A. Free hosting: GitHub Actions + Vercel (recommended)
 
-`.github/workflows/daily.yml` runs once a day for free: crawls boards that are due, ranks
-them against `agent/profile.json`, sends Telegram/email of new matches, then builds and
-deploys the public site. No database service and no artifact uploads are used — the job
-list the hosted site reads is a plain file built fresh each run
-(`node agent/run.js export-site`, `lib/match.js`'s `exportPoolRows`) and deployed with the
-site, so there's nothing to fill up or pay for.
+Two workflows, both deploying through the Vercel CLI with a token — **not** Vercel's own
+Git integration, which has to be disconnected (see "One-time Vercel setup" below) so it
+stops trying to auto-build from this repo on its own and failing.
+
+- **`daily.yml`**, once a day: crawls boards that are due, ranks them against
+  `agent/profile.json`, sends Telegram/email of new matches, then builds and deploys the
+  site with today's jobs.
+- **`deploy-site.yml`**, on every push to `main`: rebuilds and redeploys the site in about a
+  minute, using whatever jobs were crawled most recently (no crawl, no notifications) — so a
+  code change you push goes live right away instead of waiting for tomorrow's crawl.
+
+No database service and no artifact uploads are used — the job list the hosted site reads is
+a plain file built fresh each run (`node agent/run.js export-site`, `lib/match.js`'s
+`exportPoolRows`) and deployed with the site, so there's nothing to fill up or pay for.
 
 ```
 node agent/run.js export-site --out=site   # build it locally to try
 cd site && npx vercel@64.1.0 --prod        # one-time: links + deploys the project
 ```
 
-Set these as GitHub secrets (Settings -> Secrets and variables -> Actions) so the workflow
-can deploy and notify you:
+#### One-time Vercel setup
 
-| Secret | For |
-| --- | --- |
-| `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | deploying the hosted site |
-| `TELEGRAM_TOKEN`, `AGENT_TELEGRAM_CHAT_ID` | Telegram alerts (optional) |
-| `AGENT_EMAIL_USER`, `AGENT_EMAIL_APP_PASSWORD` | email alerts (optional, a Gmail app password) |
+If you already have a Vercel project connected to this repo's Git (auto-building and
+failing with "Root Directory frontend does not exist" is the sign), disconnect it:
+project -> **Settings -> Git -> Disconnect**. This only removes the auto-build-on-push; the
+project, its domain and its settings stay. From now on, only the two workflows above deploy
+to it.
+
+Then get 3 values **from that same project** so the workflows can deploy to it: **Settings
+-> General** for the Project ID and Team/Org ID, and **Account Settings -> Tokens -> Create
+Token** for a token. Set these as GitHub secrets (Settings -> Secrets and variables ->
+Actions):
+
+| Secret | For | Used by |
+| --- | --- | --- |
+| `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | deploying the hosted site | both workflows |
+| `AGENT_PROFILE_JSON` | your real `agent/profile.json` (gitignored, so paste its contents whole) | `daily.yml` |
+| `TELEGRAM_TOKEN`, `AGENT_TELEGRAM_CHAT_ID` | Telegram alerts (optional) | `daily.yml` |
+| `AGENT_EMAIL_USER`, `AGENT_EMAIL_APP_PASSWORD` | email alerts (optional, a Gmail app password) | `daily.yml` |
+
+Without `AGENT_PROFILE_JSON`, `daily.yml` still runs, but matches jobs against the generic
+`agent/profile.example.json` instead of your real preferences — it warns about this in the
+log rather than failing silently.
 
 The hosted site (`deploy/vercel/`) is the same guest flow (`lib/api.js`) and the same
 ranking engine (`lib/rank.js`, `lib/match.js`) as your own server, matching jobs in memory

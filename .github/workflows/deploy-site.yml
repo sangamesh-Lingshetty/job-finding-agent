@@ -1,0 +1,64 @@
+name: NextOffer deploy on push
+
+# Redeploys the hosted site every time you push code to main: fast (no crawl,
+# no Telegram/email), using whatever jobs the daily workflow crawled most
+# recently (restored from the same cache, read-only here). The full daily
+# pipeline (crawl + rank + notify + deploy) lives in daily.yml.
+#
+# Needs the same 3 secrets as daily.yml: VERCEL_TOKEN, VERCEL_ORG_ID,
+# VERCEL_PROJECT_ID (Settings > Secrets and variables > Actions).
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "agent/test/**"
+      - "_archive/**"
+
+concurrency:
+  group: nextoffer-daily
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      # Read-only here: no new boards are crawled, so nothing is saved back.
+      # If daily.yml hasn't run yet at all, this restores nothing and the
+      # site deploys with 0 jobs until the first daily run populates it.
+      - name: Restore crawl database
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            agent/data/agent.db
+            agent/data/agent.db-wal
+            agent/data/agent.db-shm
+          key: nextoffer-agent-db-
+          restore-keys: |
+            nextoffer-agent-db-
+
+      - name: Build hosted site
+        run: node agent/run.js export-site --out=site
+
+      - name: Deploy to Vercel
+        working-directory: site
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: npx --yes vercel@64.1.0 deploy --token="$VERCEL_TOKEN" --yes --prod

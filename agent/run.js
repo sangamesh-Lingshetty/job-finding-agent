@@ -317,8 +317,16 @@ async function main() {
       log(`Registry: ${summary.boards.totalBoards} boards ${JSON.stringify(summary.boards.byAts)}`);
     }
     if (command === "crawl" || command === "daily") {
+      // 3000 was too low to keep up with the board list's own refresh cadence:
+      // ~2,400 India-producing boards need rechecking every 8h (~7,200/day) and
+      // ~14,500 "active, no India job yet" boards every 24h, so steady state
+      // needs roughly 20,000+ board-crawls/day. Boards that matter most are
+      // prioritized first either way (selectDueBoards), so a lower --limit
+      // never starves them; it only delays catching a new India role on a
+      // board that hasn't posted one before. 3000 boards took 8 minutes in
+      // practice, so 24000 (every board, worst case) comfortably fits a daily run.
       summary.crawl = await crawlBoards(db, {
-        limit: Number(args.limit || 3000),
+        limit: Number(args.limit || 24000),
         concurrency: Number(args.concurrency || 24),
         ats: args.ats || null,
         log,

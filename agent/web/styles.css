@@ -434,6 +434,21 @@ code { font: 13px var(--mono); background: var(--surface-2); padding: 1px 6px; b
 .stat--btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent); }
 .callout--ok { background: var(--good-soft); }
 .callout--ok svg { color: var(--good); }
+/* Proof-of-work banner: applications -> interviews -> offers */
+.results-banner { margin-top: 20px; padding: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
+.results-banner__tile { text-align: center; }
+.results-banner__tile .stat__value { justify-content: center; font-size: 28px; }
+.results-banner__tile .stat__label { margin-top: 4px; }
+@media (max-width: 560px) { .results-banner { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.outcome-picker { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 10px 0 2px; }
+.outcome-picker__label { font-size: 12.5px; color: var(--muted); margin-right: 2px; }
+.outcome-pill { font: 500 12.5px/1 inherit; padding: 5px 11px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); cursor: pointer; }
+.outcome-pill:hover { border-color: var(--accent); }
+.outcome-pill--interview.is-active, .outcome-pill--offer.is-active { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.outcome-pill--rejected.is-active { background: color-mix(in srgb, var(--bad) 14%, var(--surface)); border-color: var(--bad); color: var(--bad); }
+.outcome-pill--ghosted.is-active { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+
 /* Phase 3: live strip of form windows */
 .fill-panel { margin-top: 16px; padding: 14px 16px; }
 .fill-panel__head { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }

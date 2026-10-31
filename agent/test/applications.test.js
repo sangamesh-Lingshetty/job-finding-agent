@@ -115,3 +115,33 @@ test("a fill that hits a permanent bot check moves the job to apply-yourself", (
   apps.recordFillOutcome(db, row.id, "manual", "Bot check");
   assert.deepEqual({ ...db.prepare("SELECT lane, status FROM applications WHERE id = ?").get(row.id) }, { lane: "manual", status: "todo" });
 });
+
+test("outcomes: only applied jobs can get one, and stats reflect them correctly", () => {
+  const db = openDb(":memory:");
+  apps.planApplications(db, "me", [card("g1"), card("g2", { url: "https://example.com/g2" }), card("g3", { url: "https://example.com/g3" })]);
+  const rows = db.prepare("SELECT id FROM applications ORDER BY id").all();
+
+  // Can't set an outcome before you've actually applied.
+  assert.throws(() => apps.setOutcome(db, "me", rows[0].id, "interview"), /applications you've actually sent/);
+
+  for (const row of rows) apps.recordSubmitted(db, "me", row.id, {});
+  apps.setOutcome(db, "me", rows[0].id, "interview");
+  apps.setOutcome(db, "me", rows[1].id, "rejected");
+  // rows[2] stays pending (no outcome set)
+
+  const stats = apps.applicationStats(db, "me");
+  assert.equal(stats.applied, 3);
+  assert.deepEqual(stats.byOutcome, { interview: 1, offer: 0, rejected: 1, ghosted: 0, pending: 1 });
+  assert.equal(stats.responseRate, 67); // interview + rejected out of 3
+  assert.equal(stats.interviewRate, 33); // interview + offer out of 3
+  assert.equal(stats.daysActive, 1);
+
+  assert.throws(() => apps.setOutcome(db, "me", rows[0].id, "not-a-real-outcome"), /Outcome must be one of/);
+
+  // Clearing it back to null is allowed and reflected immediately.
+  apps.setOutcome(db, "me", rows[0].id, null);
+  assert.equal(apps.applicationStats(db, "me").byOutcome.pending, 2);
+
+  // listApplications carries the same stats for the UI.
+  assert.deepEqual(apps.listApplications(db, "me").stats.byOutcome, apps.applicationStats(db, "me").byOutcome);
+});

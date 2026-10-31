@@ -114,6 +114,12 @@ function createApplyApi(db, { log = console.log } = {}) {
       apps.setApplicationStatus(db, USER, Number(body.id), String(body.status || ""));
       return st();
     },
+    // What happened after you applied: interview, offer, rejected, no response.
+    "POST /api/apply/outcome": async (req) => {
+      const body = await readJson(req, 4 * 1024);
+      apps.setOutcome(db, USER, Number(body.id), body.outcome === undefined ? null : String(body.outcome));
+      return st();
+    },
     "POST /api/apply/events": async (req) => {
       const body = await readJson(req, 8 * 1024);
       return { events: apps.applicationEvents(db, USER, Number(body.id)) };

@@ -269,6 +269,45 @@ function recordFillOutcome(db, id, outcome, reason) {
   logEvent(db, id, outcome === "closed" ? "closed" : "bot_check", reason);
 }
 
+// ---------- outcomes: what happened after you applied ----------
+// This is the real proof-of-work data: applications -> interviews -> offers.
+// Separate from `status` (which tracks the apply pipeline itself) so marking
+// an outcome never interferes with auto-apply's own state machine.
+const OUTCOMES = ["interview", "offer", "rejected", "ghosted"];
+const OUTCOME_LABEL = { interview: "Interview", offer: "Offer", rejected: "Rejected", ghosted: "No response" };
+
+function setOutcome(db, userKey, id, outcome) {
+  const value = outcome === "" || outcome === null ? null : String(outcome);
+  if (value !== null && !OUTCOMES.includes(value)) throw Object.assign(new Error(`Outcome must be one of ${OUTCOMES.join(", ")}`), { status: 400 });
+  const row = db.prepare("SELECT id, status FROM applications WHERE id = ? AND user_key = ?").get(id, userKey);
+  if (!row) throw Object.assign(new Error("Application not found"), { status: 404 });
+  if (value !== null && row.status !== "applied") throw Object.assign(new Error("Only applications you've actually sent can have an outcome"), { status: 400 });
+  const stamp = now();
+  db.prepare("UPDATE applications SET outcome = ?, outcome_at = ?, updated_at = ? WHERE id = ?").run(value, value ? stamp : null, stamp, id);
+  logEvent(db, id, "outcome", value ? OUTCOME_LABEL[value] : "cleared");
+  return db.prepare("SELECT * FROM applications WHERE id = ?").get(id);
+}
+
+// The numbers that make this tool's results real: how many applications went
+// out, how many turned into a response, and how fast. Used on the Auto-apply
+// page and is exactly the data behind a resume line like "N applications, M
+// interviews" — it's only true once this reflects real usage.
+function applicationStats(db, userKey) {
+  const applied = db.prepare("SELECT applied_at, outcome FROM applications WHERE user_key = ? AND status = 'applied'").all(userKey);
+  const byOutcome = { interview: 0, offer: 0, rejected: 0, ghosted: 0, pending: 0 };
+  for (const row of applied) byOutcome[row.outcome && OUTCOMES.includes(row.outcome) ? row.outcome : "pending"] += 1;
+  const dates = applied.map((row) => row.applied_at).filter(Boolean).sort();
+  const respondedTo = byOutcome.interview + byOutcome.offer + byOutcome.rejected;
+  return {
+    applied: applied.length,
+    byOutcome,
+    responseRate: applied.length ? Math.round((respondedTo / applied.length) * 100) : 0,
+    interviewRate: applied.length ? Math.round(((byOutcome.interview + byOutcome.offer) / applied.length) * 100) : 0,
+    firstAppliedAt: dates[0] || null,
+    daysActive: dates.length ? Math.max(1, Math.ceil((Date.now() - new Date(dates[0]).getTime()) / 86400000)) : 0,
+  };
+}
+
 function listApplications(db, userKey) {
   const rows = db.prepare("SELECT * FROM applications WHERE user_key = ? ORDER BY score DESC, created_at DESC").all(userKey);
   const counts = {};
@@ -282,6 +321,7 @@ function listApplications(db, userKey) {
     })),
     counts,
     appliedToday: rows.filter((row) => row.status === "applied" && row.applied_at >= today).length,
+    stats: applicationStats(db, userKey),
   };
 }
 
@@ -318,8 +358,11 @@ module.exports = {
   ACCOUNT_ATS_LABEL,
   AUTO_APPLY_ATS,
   DEFAULT_SETTINGS,
+  OUTCOMES,
+  OUTCOME_LABEL,
   PROFILE_FIELDS,
   applicationEvents,
+  applicationStats,
   deleteAnswer,
   getApplyProfile,
   getApplySettings,
@@ -336,4 +379,5 @@ module.exports = {
   saveApplyProfile,
   saveResumeFile,
   setApplicationStatus,
+  setOutcome,
 };

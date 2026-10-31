@@ -154,6 +154,12 @@ function migrate(db) {
   const columns = new Set(db.prepare("PRAGMA table_info(jobs)").all().map((column) => column.name));
   if (!columns.has("live_status")) db.exec("ALTER TABLE jobs ADD COLUMN live_status TEXT");
   if (!columns.has("live_checked_at")) db.exec("ALTER TABLE jobs ADD COLUMN live_checked_at TEXT");
+
+  // What happened after you applied: interview, offer, rejected, ghosted. This
+  // is the real proof-of-work data (applications -> interviews -> offers).
+  const appColumns = new Set(db.prepare("PRAGMA table_info(applications)").all().map((column) => column.name));
+  if (!appColumns.has("outcome")) db.exec("ALTER TABLE applications ADD COLUMN outcome TEXT");
+  if (!appColumns.has("outcome_at")) db.exec("ALTER TABLE applications ADD COLUMN outcome_at TEXT");
 }
 
 function transaction(db, fn) {

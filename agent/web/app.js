@@ -79,6 +79,9 @@
   const CITY = { bengaluru: "Bengaluru", hyderabad: "Hyderabad", pune: "Pune", mumbai: "Mumbai", chennai: "Chennai", "delhi-ncr": "Delhi NCR", kolkata: "Kolkata" };
   const cityName = (c) => CITY[c] || cap(String(c).replace(/-/g, " "));
   const ATS = { greenhouse: "Greenhouse", lever: "Lever", ashby: "Ashby", smartrecruiters: "SmartRecruiters", workable: "Workable", recruitee: "Recruitee", workday: "Workday", oracle: "Oracle Cloud", keka: "Keka", darwinbox: "Darwinbox", amazon: "Amazon Jobs", microsoft: "Microsoft Careers", google: "Google Careers" };
+  // What happened after you applied — the real proof-of-work data.
+  const OUTCOMES = ["interview", "offer", "rejected", "ghosted"];
+  const OUTCOME_LABEL = { interview: "Interview", offer: "Offer", rejected: "Rejected", ghosted: "No response" };
 
   function timeAgo(iso) {
     if (!iso) return "";
@@ -1038,6 +1041,13 @@
     </details>`;
   }
 
+  function outcomePicker(row) {
+    return `<div class="outcome-picker">
+      <span class="outcome-picker__label">What happened?</span>
+      ${OUTCOMES.map((key) => `<button class="outcome-pill outcome-pill--${key}${row.outcome === key ? " is-active" : ""}" data-outcome="${key}" data-id="${row.id}" aria-pressed="${row.outcome === key}">${esc(OUTCOME_LABEL[key])}</button>`).join("")}
+    </div>`;
+  }
+
   function applyRow(row, index) {
     const actions = [];
     const openNow = (applyUi.state.fill?.open || []).some((s) => s.id === row.id);
@@ -1059,6 +1069,7 @@
         <div class="app-row__meta">${esc(row.company)} · ${esc(cap(row.mode || ""))} · ${esc(ATS[row.ats] || row.ats)} · match ${row.score}</div>
         <div class="chips"><span class="chip ${statusClass}">${esc(STATUS_LABEL[row.status] || row.status)}</span>${row.applied_at ? `<span class="chip">${esc(timeAgo(row.applied_at))}</span>` : ""}</div>
         <p class="app-row__reason">${esc(row.reason || "")}</p>
+        ${row.status === "applied" ? outcomePicker(row) : ""}
         ${questionList(row)}
         <button class="btn btn--ghost app-row__history" data-history="${row.id}">History ${I.chevron}</button>
         <ol class="history" id="history-${row.id}" hidden></ol>
@@ -1166,6 +1177,23 @@
     });
   }
 
+  // The real proof-of-work numbers: applications sent, and what came back.
+  // This is the data behind "N applications, M interviews" — only honest once
+  // it reflects actual use, so it stays quiet until there's something to show.
+  function resultsBanner(st) {
+    const s = st.applications.stats;
+    if (!s || !s.applied) return "";
+    const tiles = [
+      [s.applied, "Applied"],
+      [s.byOutcome.interview + s.byOutcome.offer, "Interviews"],
+      [`${s.interviewRate}%`, "Interview rate"],
+      [s.daysActive, s.daysActive === 1 ? "Day active" : "Days active"],
+    ];
+    return `<div class="results-banner card-surface">
+      ${tiles.map(([value, label]) => `<div class="results-banner__tile"><div class="stat__value">${esc(value)}</div><div class="stat__label">${esc(label)}</div></div>`).join("")}
+    </div>`;
+  }
+
   function renderApply() {
     const st = applyUi.state;
     const rows = st.applications.rows;
@@ -1180,6 +1208,7 @@
       ${missing.length
         ? `<div class="callout">${I.info}<div><p><b>Step 1: ${st.resume ? "finish your apply profile" : "upload your resume"}.</b> ${st.resume ? `Missing: ${esc(missing.join(", "))}.` : "The agent reads your name, email, phone, links, city and experience from it, and attaches it to every application."}</p>${st.resume ? `<p><a href="#/apply" data-goto-profile>Go to apply profile</a></p>` : `<p><label class="btn btn--primary">Upload resume (PDF or DOCX)<input type="file" id="applyResumeTop" accept=".pdf,.docx" hidden></label></p>`}</div></div>`
         : `<div class="callout callout--ok">${I.checkCircle}<div><p><b>Ready.</b> Press <b>Start applying</b>: each form opens in Edge already filled. Answer anything in yellow, press Submit, and the next one opens.</p></div></div>`}
+      ${resultsBanner(st)}
       <div class="fill-panel card-surface" id="fillPanel">${fillPanel(st)}</div>
       <div class="stats stats--5">
         ${APPLY_TABS.map(([key, label]) => `<button class="stat stat--btn" data-tab="${key}" aria-pressed="${applyUi.tab === key}"><div class="stat__value">${fmt(tabCount(key))}</div><div class="stat__label">${esc(label)}</div></button>`).join("")}
@@ -1271,6 +1300,12 @@
       if (statusBtn) {
         const labels = { applied: "Marked as applied", skipped: "Skipped", restore: "Restored", todo: "Moved back to apply yourself" };
         return refresh("/api/apply/status", { id: Number(statusBtn.dataset.id), status: statusBtn.dataset.status }, labels[statusBtn.dataset.status]);
+      }
+      const outcomeBtn = e.target.closest("[data-outcome]");
+      if (outcomeBtn) {
+        // Click again on the same pill to clear it.
+        const next = outcomeBtn.classList.contains("is-active") ? "" : outcomeBtn.dataset.outcome;
+        return refresh("/api/apply/outcome", { id: Number(outcomeBtn.dataset.id), outcome: next }, next ? `Marked: ${OUTCOME_LABEL[next]}` : "Cleared");
       }
       const historyBtn = e.target.closest("[data-history]");
       if (historyBtn) {

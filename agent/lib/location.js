@@ -163,6 +163,13 @@ function analyzeLocation(job) {
   // Remote role with no Indian location: work out where it is open. Restrictions
   // can sit in the title too ("contract outside of IR35").
   const restrictionText = `${job.title || ""}\n${description}`;
+  // A country in the title scopes the role like one in the location field:
+  // "Software Engineer - Algeria" with location "Algiers" is not open to India.
+  // "us" is also an English word, so "Join us" / "with us" doesn't count.
+  const titleNorm = normalizeText(String(job.title || "").replace(/\b(join|with|help|about|contact|let)\s+us\b/gi, " "));
+  const foreignInTitle = hasTerm(titleNorm, "india")
+    ? ""
+    : FOREIGN_LOCATION_TERMS.filter((term) => hasTerm(titleNorm, term)).slice(0, 3).join(", ");
   const restriction = DESCRIPTION_RESTRICTIONS.find((pattern) => pattern.test(restrictionText));
   const descIndiaOpen = DESCRIPTION_INDIA_OPEN.find((pattern) => pattern.test(description));
   const descAnywhereOpen = DESCRIPTION_ANYWHERE_OPEN.find((pattern) => pattern.test(description));
@@ -175,6 +182,9 @@ function analyzeLocation(job) {
   if (foreignInLocation && !locExplicitWorldwide && !locApac) {
     result.remoteScope = "restricted";
     result.reason = `Remote, scoped to ${foreignInLocation}`;
+  } else if (foreignInTitle && !locExplicitWorldwide && !descIndiaOpen) {
+    result.remoteScope = "restricted";
+    result.reason = `Remote, title names ${foreignInTitle}`;
   } else if (restriction && !descOpen) {
     result.remoteScope = "restricted";
     result.reason = `Remote, posting restricts location (${restrictionText.match(restriction)[0].slice(0, 80)})`;

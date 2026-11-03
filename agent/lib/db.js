@@ -154,12 +154,7 @@ function migrate(db) {
   const columns = new Set(db.prepare("PRAGMA table_info(jobs)").all().map((column) => column.name));
   if (!columns.has("live_status")) db.exec("ALTER TABLE jobs ADD COLUMN live_status TEXT");
   if (!columns.has("live_checked_at")) db.exec("ALTER TABLE jobs ADD COLUMN live_checked_at TEXT");
-
-  // What happened after you applied: interview, offer, rejected, ghosted. This
-  // is the real proof-of-work data (applications -> interviews -> offers).
-  const appColumns = new Set(db.prepare("PRAGMA table_info(applications)").all().map((column) => column.name));
-  if (!appColumns.has("outcome")) db.exec("ALTER TABLE applications ADD COLUMN outcome TEXT");
-  if (!appColumns.has("outcome_at")) db.exec("ALTER TABLE applications ADD COLUMN outcome_at TEXT");
+  // Your own tables (applications, feedback, ...) are migrated by lib/store.js.
 }
 
 function transaction(db, fn) {
@@ -189,25 +184,4 @@ function finishRun(db, runId, summary) {
   );
 }
 
-const FEEDBACK_ACTIONS = ["applied", "hidden", "saved"];
-
-function readFeedback(db) {
-  return Object.fromEntries(db.prepare("SELECT job_id, action FROM feedback").all().map((row) => [row.job_id, row.action]));
-}
-
-// action "" clears feedback for the job.
-function setFeedback(db, jobId, action) {
-  if (!action) {
-    db.prepare("DELETE FROM feedback WHERE job_id = ?").run(jobId);
-    return;
-  }
-  if (!FEEDBACK_ACTIONS.includes(action)) throw new Error(`Unknown feedback action "${action}"`);
-  const job = db.prepare("SELECT company, title FROM jobs WHERE id = ?").get(jobId);
-  if (!job) throw new Error("Unknown job");
-  db.prepare(
-    `INSERT INTO feedback (job_id, action, company, title, at) VALUES (?, ?, ?, ?, ?)
-     ON CONFLICT(job_id) DO UPDATE SET action = excluded.action, at = excluded.at`,
-  ).run(jobId, action, job.company, job.title, new Date().toISOString());
-}
-
-module.exports = { DEFAULT_DB_PATH, FEEDBACK_ACTIONS, finishRun, openDb, readFeedback, setFeedback, startRun, transaction };
+module.exports = { DEFAULT_DB_PATH, finishRun, openDb, startRun, transaction };

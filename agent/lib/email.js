@@ -8,7 +8,7 @@
 //   AGENT_EMAIL_TO            where to send it (default: AGENT_EMAIL_USER)
 //   AGENT_SITE_URL            optional link to your hosted site in the footer
 
-const { escapeHtml, toCard } = require("./report");
+const { alertable, escapeHtml, toCard } = require("./report");
 
 function safeHref(url) {
   return /^https?:\/\//i.test(String(url || "")) ? String(url) : "#";
@@ -46,8 +46,7 @@ async function sendEmail(db, evaluations, profile, { log = console.log, now = Da
   if (profile.email?.enabled === false) return { skipped: "disabled in profile" };
   if (!user || !pass) return { skipped: "AGENT_EMAIL_USER or AGENT_EMAIL_APP_PASSWORD not set" };
 
-  const delivered = db.prepare("SELECT 1 FROM deliveries WHERE job_id = ? AND profile_key = ? AND channel = 'email'");
-  const fresh = evaluations.filter((item) => !delivered.get(item.job.id, profile.profileKey)).slice(0, profile.email?.maxJobsPerMessage || 20);
+  const fresh = alertable(db, evaluations, profile, "email", profile.email?.maxJobsPerMessage || 20, now);
   if (!fresh.length) return { sent: 0 };
 
   const message = renderEmail(fresh.map((item) => toCard(item, now)), { siteUrl: process.env.AGENT_SITE_URL || "", date: new Date(now) });

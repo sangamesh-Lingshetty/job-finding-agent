@@ -318,9 +318,11 @@ function dedupeEvaluations(evaluations) {
   return [...best.values()];
 }
 
-function hiddenByCompany(db) {
+// marks: your Jobs-page marks (lib/feedback.js trackerRows), newest first.
+function hiddenByCompany(marks) {
   const counts = new Map();
-  for (const row of db.prepare("SELECT company FROM feedback WHERE action = 'hidden'").all()) {
+  for (const row of marks) {
+    if (row.action !== "hidden") continue;
     const key = normalizeText(row.company);
     counts.set(key, (counts.get(key) || 0) + 1);
   }

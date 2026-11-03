@@ -155,4 +155,4 @@ function createGuestApi(db, { log = console.log, trustProxy = false, pool: given
   };
 }
 
-module.exports = { createGuestApi };
+module.exports = { createGuestApi, rateLimiter, readJson };

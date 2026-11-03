@@ -30,26 +30,39 @@ saved to the agent's database, so jobs you hid or applied to never come back. (O
 The guest's answers, results and Save/Hide stay in their browser (localStorage). Endpoints:
 `POST /api/resume`, `POST /api/match`, `POST /api/verify`, `GET /api/options` (`lib/api.js`).
 
-## Auto-apply (the agent fills, you press Submit)
+## Auto-apply
 
-Open **Auto-apply** in the app (`#/apply`, `npm start` on your own computer).
+Open **Auto-apply** (`#/apply`) on the live site (signed in) or on your laptop (`npm start`).
 
 1. **Upload your resume.** It is attached to every application, and your name, email, phone,
    LinkedIn/GitHub, city, years and current title are read from it into the apply profile as
    suggestions (marked "from resume"). Check them, add CTC / notice period / standard answers,
    press **Save profile**.
-2. **Start applying.** The best queued job opens in an Edge (or Chrome) window, already filled:
-   resume attached, every field your facts or answer bank cover typed in (green), and the
-   questions only you can answer marked yellow. Answer those, press **Submit** yourself.
-3. When the site shows its confirmation, the job is marked **Applied** (with a screenshot in
-   `agent/data/screens/`), short answers you typed are saved to the answer bank, and the next
-   job opens. Close a window to skip that job; nothing is sent. **Fill & review** on a single
-   row does the same for one job.
+2. **Turn on Auto-submit, press Apply now** (or let the 8:00 IST daily run do it). The apply
+   worker (`lib/applyWorker.js`) opens each queued job's form in a headless Chrome, on GitHub's
+   server for the live site (`.github/workflows/apply.yml`) or on your laptop, and fills it from
+   your profile, resume and answer bank:
+   - every required question answered from your facts: it presses **Submit**, waits for the
+     site's confirmation, marks the job **Applied**, and saves the confirmation page as
+     **Proof** (a screenshot you can open from the row);
+   - a question it can't answer: the job goes to **Needs you** with the exact question; answer it
+     once (it's saved to the answer bank) and the next run sends it;
+   - job closed, bot check, or a CAPTCHA appearing after Submit: closed / **Apply yourself**;
+   - Submit pressed but no confirmation seen: marked to check (**It was sent** once you've seen
+     the email); never retried on its own, so nothing is sent twice.
+3. With Auto-submit off, forms are filled and checked but nothing is sent ("ready to send").
 
-The agent never presses Submit, never solves a CAPTCHA (if a site shows a bot check, you
-complete it in the window), never logs in, and never touches LinkedIn. It opens at most
-`dailyCap` (12) applications a day, one per company every 90 days, at most 3 windows at once,
-and stops after 3 failures in a row (`lib/filler.js`).
+It never invents an answer, never solves a CAPTCHA, never logs in or creates accounts, and never
+touches LinkedIn. At most `dailyCap` (12) applications a day, one per company every 90 days,
+and it stops after 3 failures in a row. On the laptop you can also open each form in a visible
+Edge window and press Submit yourself ("Or review each form yourself", `lib/filler.js`).
+
+**Apply now on the live site** starts `apply.yml` through GitHub's API. In Vercel, set
+`GITHUB_REPOSITORY` (`owner/repo`) and `GITHUB_DISPATCH_TOKEN`: a fine-grained personal access
+token for this repository only, with **Actions: Read and write**. The workflow needs the
+`SUPABASE_DB_URL` secret, and uses the Chrome already installed on
+GitHub's Ubuntu machines. Some sites show bot checks to cloud servers (SmartRecruiters does);
+those jobs move to Apply yourself.
 
 How it got here:
 
@@ -122,6 +135,51 @@ The hosted site (`deploy/vercel/`) is the same guest flow (`lib/api.js`) and the
 ranking engine (`lib/rank.js`, `lib/match.js`) as your own server, matching jobs in memory
 from the exported file, not a database — so results are identical to running it yourself.
 It takes resumes up to 3 MB (Vercel's function body limit is 4.5 MB).
+
+### Accounts on the live site (anyone can sign up)
+
+Anyone can create an account on the live site. Each person gets their own pages: matches from
+their resume, Jobs (Applied/Saved/Hidden), Tracker, Auto-apply (profile, answer bank, queue,
+outcomes). Nobody sees anyone else's data. Visitors without an account still get the free
+resume matcher.
+
+```
+visitor ─ sign up / log in ──> Supabase Auth (email + password)
+live site (Vercel functions) ─┐
+GitHub Actions (daily, Apply now) ─┼──> Supabase Postgres (every person's data, keyed by user id)
+laptop (optional, your own) ─┘
+```
+
+Flow for a person: sign up (tick the privacy consent) -> **Find jobs**: upload a resume, it
+is matched and saved to the account -> **Auto-apply**: fill the profile once, press **Apply
+now** (or switch **Auto-submit** on for the 08:00 IST daily run) -> follow results in
+**Tracker**, set outcomes (interview, offer...). **Profile** -> *Delete my account* removes the
+account and every row of their data.
+
+Auto-apply never runs in the visitor's browser. `apply.yml` (GitHub Actions) opens each form
+with Playwright on the cloud runner and submits only when every required field is answered from
+the person's own facts and no CAPTCHA shows; a proof screenshot is stored for each submit.
+
+**Setup (once)**
+
+1. Supabase -> Authentication -> URL Configuration: Site URL and Redirect URLs =
+   `https://nextjoboffer.vercel.app`. (Optional: turn *Confirm email* off for instant sign-up.)
+2. Supabase -> Connect -> **Transaction pooler** link goes in `.env` as `SUPABASE_DB_URL`. The
+   tables are created automatically on first use (Row Level Security is on; only the server
+   connection reads them).
+3. Vercel -> Settings -> Environment Variables: `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
+   `SUPABASE_SERVICE_ROLE_KEY` (server only), `SUPABASE_DB_URL`, `ADMIN_EMAILS` (your email),
+   `GITHUB_DISPATCH_TOKEN`, `GITHUB_REPOSITORY`.
+4. GitHub -> Settings -> Secrets: `SUPABASE_DB_URL` (the daily run and `apply.yml` need it),
+   `AGENT_USER_KEY` (your own Supabase user id, for the laptop/daily alerts), plus the existing
+   `VERCEL_*`, `AGENT_PROFILE_JSON` and optional Telegram/email secrets.
+5. After you sign up, to bring your laptop history into your account: put your user id in `.env`
+   as `AGENT_USER_KEY` and run `node agent/run.js migrate-owner` (safe to re-run).
+
+Accounts (`lib/accounts.js`, `deploy/vercel/api/owner.js`): Supabase tokens live in HttpOnly,
+Secure, SameSite=Lax cookies the page can't read; 20 sign-up/log-in tries per hour per address;
+every change must be JSON. Without `SUPABASE_DB_URL` everything keeps working from
+`agent/data/agent.db` on the laptop.
 
 ### B. Public mode on your own server
 

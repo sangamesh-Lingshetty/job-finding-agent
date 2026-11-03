@@ -3,10 +3,11 @@
 // Auto-apply data layer: the apply profile (facts forms ask for), the queue of
 // applications built from your matches, their status history, and the answer
 // bank. Nothing here opens a browser or submits anything (see lib/filler.js).
+// Every function takes the owner store (lib/store.js): your local database, or
+// Turso when configured, so the laptop and the live site share one record.
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { transaction } = require("./db");
 
 const DATA_DIR = path.join(__dirname, "..", "data");
 
@@ -25,7 +26,9 @@ const ACCOUNT_ATS_LABEL = {
   recruitee: "Recruitee form not supported yet",
 };
 
-const DEFAULT_SETTINGS = { minScore: 70, dailyCap: 12, companyCooldownDays: 90 };
+// autoSubmit: the apply worker sends an application on its own only when this
+// is on (you switch it on in Auto-apply) and every required answer is yours.
+const DEFAULT_SETTINGS = { minScore: 70, dailyCap: 12, companyCooldownDays: 90, autoSubmit: false };
 
 // Facts a form may ask for. Only these (and approved answer-bank entries) are
 // ever typed into a form.
@@ -59,8 +62,8 @@ const companyKey = (name = "") => String(name).toLowerCase().replace(/[^a-z0-9]+
 
 // ---------- settings + apply profile ----------
 
-function getSetting(db, userKey, key, fallback) {
-  const row = db.prepare("SELECT value_json FROM user_settings WHERE user_key = ? AND key = ?").get(userKey, key);
+async function getSetting(store, userKey, key, fallback) {
+  const row = await store.get("SELECT value_json FROM user_settings WHERE user_key = ? AND key = ?", [userKey, key]);
   if (!row) return fallback;
   try {
     return JSON.parse(row.value_json);
@@ -69,19 +72,53 @@ function getSetting(db, userKey, key, fallback) {
   }
 }
 
-function setSetting(db, userKey, key, value) {
-  db.prepare(
+async function setSetting(store, userKey, key, value) {
+  await store.run(
     `INSERT INTO user_settings (user_key, key, value_json, updated_at) VALUES (?, ?, ?, ?)
      ON CONFLICT(user_key, key) DO UPDATE SET value_json = excluded.value_json, updated_at = excluded.updated_at`,
-  ).run(userKey, key, JSON.stringify(value), now());
+    [userKey, key, JSON.stringify(value), now()],
+  );
 }
 
-function getApplySettings(db, userKey) {
-  return { ...DEFAULT_SETTINGS, ...getSetting(db, userKey, "applySettings", {}) };
+async function getApplySettings(store, userKey) {
+  return { ...DEFAULT_SETTINGS, ...(await getSetting(store, userKey, "applySettings", {})) };
 }
 
-function getApplyProfile(db, userKey) {
-  return getSetting(db, userKey, "applyProfile", {});
+async function saveApplySettings(store, userKey, input = {}) {
+  const current = await getApplySettings(store, userKey);
+  const next = { ...current };
+  if (input.autoSubmit !== undefined) next.autoSubmit = input.autoSubmit === true || input.autoSubmit === "true";
+  if (input.dailyCap !== undefined) {
+    const cap = Number(input.dailyCap);
+    if (!Number.isInteger(cap) || cap < 1 || cap > 30) throw Object.assign(new Error("Daily limit must be between 1 and 30"), { status: 400 });
+    next.dailyCap = cap;
+  }
+  await setSetting(store, userKey, "applySettings", { autoSubmit: next.autoSubmit, dailyCap: next.dailyCap });
+  return next;
+}
+
+// ---------- proof: the confirmation page, saved for each application ----------
+
+async function saveProof(store, userKey, id, buffer) {
+  await store.run(
+    `INSERT INTO owner_files (user_key, kind, name, mime, bytes, data, updated_at) VALUES (?, ?, ?, 'image/jpeg', ?, ?, ?)
+     ON CONFLICT(user_key, kind) DO UPDATE SET data = excluded.data, bytes = excluded.bytes, updated_at = excluded.updated_at`,
+    [userKey, `proof:${id}`, `application-${id}.jpg`, buffer.length, buffer, now()],
+  );
+}
+
+async function proofData(store, userKey, id) {
+  const row = await store.get("SELECT mime, data FROM owner_files WHERE user_key = ? AND kind = ?", [userKey, `proof:${Number(id)}`]);
+  return row ? { mime: row.mime, data: Buffer.from(row.data) } : null;
+}
+
+async function proofIds(store, userKey) {
+  const rows = await store.all("SELECT kind FROM owner_files WHERE user_key = ? AND kind LIKE 'proof:%'", [userKey]);
+  return new Set(rows.map((row) => Number(row.kind.slice(6))));
+}
+
+async function getApplyProfile(store, userKey) {
+  return getSetting(store, userKey, "applyProfile", {});
 }
 
 function cleanProfile(input = {}) {
@@ -101,71 +138,103 @@ function cleanProfile(input = {}) {
   return out;
 }
 
-function saveApplyProfile(db, userKey, input) {
-  const profile = { ...getApplyProfile(db, userKey), ...cleanProfile(input) };
+async function saveApplyProfile(store, userKey, input) {
+  const profile = { ...(await getApplyProfile(store, userKey)), ...cleanProfile(input) };
   // Empty strings in the input clear a field.
   for (const [key, value] of Object.entries(input || {})) if (value === "" || value === null) delete profile[key];
-  setSetting(db, userKey, "applyProfile", profile);
+  await setSetting(store, userKey, "applyProfile", profile);
   return profile;
 }
 
-function resumeInfo(db, userKey) {
-  return getSetting(db, userKey, "resumeFile", null);
+// ---------- your resume (stored in the database, so any computer can attach it) ----------
+
+const RESUME_MIME = { ".pdf": "application/pdf", ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
+
+async function saveResumeFile(store, userKey, filename, buffer) {
+  const ext = path.extname(String(filename)).toLowerCase();
+  if (!RESUME_MIME[ext]) throw Object.assign(new Error("Upload your resume as PDF or DOCX"), { status: 400 });
+  if (!buffer.length || buffer.length > 5 * 1024 * 1024) throw Object.assign(new Error("Resume must be under 5 MB"), { status: 400 });
+  const name = path.basename(String(filename)).slice(0, 120);
+  const at = now();
+  await store.run(
+    `INSERT INTO owner_files (user_key, kind, name, mime, bytes, data, updated_at) VALUES (?, 'resume', ?, ?, ?, ?, ?)
+     ON CONFLICT(user_key, kind) DO UPDATE SET name = excluded.name, mime = excluded.mime, bytes = excluded.bytes, data = excluded.data, updated_at = excluded.updated_at`,
+    [userKey, name, RESUME_MIME[ext], buffer.length, buffer, at],
+  );
+  return { name, bytes: buffer.length, at, mime: RESUME_MIME[ext] };
 }
 
-function saveResumeFile(db, userKey, filename, buffer) {
-  const ext = path.extname(String(filename)).toLowerCase();
-  if (![".pdf", ".docx"].includes(ext)) throw Object.assign(new Error("Upload your resume as PDF or DOCX"), { status: 400 });
-  if (!buffer.length || buffer.length > 5 * 1024 * 1024) throw Object.assign(new Error("Resume must be under 5 MB"), { status: 400 });
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  const file = path.join(DATA_DIR, `resume-${companyKey(userKey) || "me"}${ext}`);
-  fs.writeFileSync(file, buffer);
-  const info = { file, name: path.basename(String(filename)).slice(0, 120), bytes: buffer.length, at: now() };
-  setSetting(db, userKey, "resumeFile", info);
+// A resume uploaded before it was stored in the database lived only on disk.
+async function importLegacyResume(store, userKey) {
+  const legacy = await getSetting(store, userKey, "resumeFile", null);
+  if (!legacy?.file || !fs.existsSync(legacy.file)) return null;
+  const info = await saveResumeFile(store, userKey, legacy.name || path.basename(legacy.file), fs.readFileSync(legacy.file));
+  await store.run("DELETE FROM user_settings WHERE user_key = ? AND key = 'resumeFile'", [userKey]);
   return info;
 }
 
-function profileCompleteness(db, userKey) {
-  const profile = getApplyProfile(db, userKey);
-  const resume = resumeInfo(db, userKey);
+async function resumeInfo(store, userKey) {
+  const row = await store.get("SELECT name, mime, bytes, updated_at FROM owner_files WHERE user_key = ? AND kind = 'resume'", [userKey]);
+  if (row) return { name: row.name, mime: row.mime, bytes: Number(row.bytes), at: row.updated_at };
+  return importLegacyResume(store, userKey);
+}
+
+async function resumeData(store, userKey) {
+  if (!(await resumeInfo(store, userKey))) return null;
+  const row = await store.get("SELECT name, mime, data FROM owner_files WHERE user_key = ? AND kind = 'resume'", [userKey]);
+  return row ? { name: row.name, mime: row.mime, data: Buffer.from(row.data) } : null;
+}
+
+// The browser filler attaches a file from disk: write the stored resume to a
+// local copy (laptop only) and return its path.
+async function resumeFilePath(store, userKey) {
+  const resume = await resumeData(store, userKey);
+  if (!resume) return null;
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  const dir = path.join(DATA_DIR, "resume-cache");
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, resume.name.replace(/[^\w.\- ]+/g, "_"));
+  fs.writeFileSync(file, resume.data);
+  return { file, name: resume.name };
+}
+
+async function profileCompleteness(store, userKey) {
+  const profile = await getApplyProfile(store, userKey);
+  const resume = await resumeInfo(store, userKey);
   const missing = PROFILE_FIELDS.filter((field) => field.required && !profile[field.key]).map((field) => field.label);
-  if (!resume || !fs.existsSync(resume.file)) missing.push("Resume file");
+  if (!resume) missing.push("Resume file");
   return { ready: missing.length === 0, missing };
 }
 
 // ---------- applications ----------
 
-function logEvent(db, applicationId, type, detail = "") {
-  db.prepare("INSERT INTO application_events (application_id, at, type, detail) VALUES (?, ?, ?, ?)").run(applicationId, now(), type, String(detail).slice(0, 500));
+async function logEvent(store, applicationId, type, detail = "") {
+  await store.run("INSERT INTO application_events (application_id, at, type, detail) VALUES (?, ?, ?, ?)", [applicationId, now(), type, String(detail).slice(0, 500)]);
 }
 
 // Turns today's matches into the application queue. Existing rows keep their
-// status; jobs that closed since are marked closed.
-function planApplications(db, userKey, cards, { now: nowMs = Date.now() } = {}) {
-  const settings = getApplySettings(db, userKey);
+// status. closedJobIds (from the crawl database, when available) marks queued
+// jobs whose posting was taken down.
+async function planApplications(store, userKey, cards, { now: nowMs = Date.now(), closedJobIds = null } = {}) {
+  // First, so a job you already applied to by hand is never queued again.
+  await syncAppliedFromFeedback(store, userKey);
+  const settings = await getApplySettings(store, userKey);
   const cooldownCutoff = new Date(nowMs - settings.companyCooldownDays * 86400000).toISOString();
-  const existing = db.prepare("SELECT id FROM applications WHERE user_key = ? AND job_id = ?");
-  const recentAtCompany = db.prepare(
-    "SELECT company, applied_at FROM applications WHERE user_key = ? AND company_key = ? AND status = 'applied' AND applied_at >= ? ORDER BY applied_at DESC LIMIT 1",
-  );
-  const insert = db.prepare(
-    `INSERT INTO applications (user_key, job_id, company, company_key, title, url, ats, mode, score, lane, status, reason, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  );
   const counts = { added: 0, auto: 0, manual: 0, skippedCompany: 0, belowCutoff: 0, alreadyPlanned: 0, closed: 0 };
   const stamp = now();
-  // Within one plan, apply to at most one job per company.
-  const plannedCompanies = new Set(
-    db.prepare("SELECT company_key FROM applications WHERE user_key = ? AND lane = 'auto' AND status IN ('queued', 'ready', 'needs_you')").all(userKey).map((r) => r.company_key),
-  );
 
-  transaction(db, () => {
+  await store.transaction(async (tx) => {
+    // Within one plan, apply to at most one job per company.
+    const plannedCompanies = new Set(
+      (await tx.all("SELECT company_key FROM applications WHERE user_key = ? AND lane = 'auto' AND status IN ('queued', 'ready', 'needs_you')", [userKey])).map((r) => r.company_key),
+    );
+    const known = new Set((await tx.all("SELECT job_id FROM applications WHERE user_key = ?", [userKey])).map((r) => r.job_id));
     for (const card of cards) {
       if (card.score < settings.minScore) {
         counts.belowCutoff += 1;
         continue;
       }
-      if (existing.get(userKey, card.id)) {
+      if (known.has(card.id)) {
         counts.alreadyPlanned += 1;
         continue;
       }
@@ -173,7 +242,10 @@ function planApplications(db, userKey, cards, { now: nowMs = Date.now() } = {}) 
       const auto = AUTO_APPLY_ATS.includes(card.ats);
       let status = auto ? "queued" : "todo";
       let reason = auto ? "Waiting for the form check" : ACCOUNT_ATS_LABEL[card.ats] || "This job system isn't supported for auto-apply";
-      const recent = recentAtCompany.get(userKey, key, cooldownCutoff);
+      const recent = await tx.get(
+        "SELECT company, applied_at FROM applications WHERE user_key = ? AND company_key = ? AND status = 'applied' AND applied_at >= ? ORDER BY applied_at DESC LIMIT 1",
+        [userKey, key, cooldownCutoff],
+      );
       if (recent) {
         status = "skipped";
         reason = `You applied to ${recent.company} on ${recent.applied_at.slice(0, 10)} (one application per company every ${settings.companyCooldownDays} days)`;
@@ -183,8 +255,13 @@ function planApplications(db, userKey, cards, { now: nowMs = Date.now() } = {}) 
         reason = `Another ${card.company} job is already in your queue`;
         counts.skippedCompany += 1;
       }
-      const result = insert.run(userKey, card.id, card.company, key, card.title, card.url, card.ats, card.mode, card.score, auto ? "auto" : "manual", status, reason, stamp, stamp);
-      logEvent(db, Number(result.lastInsertRowid), "planned", `${status}: ${reason}`);
+      const result = await tx.run(
+        `INSERT INTO applications (user_key, job_id, company, company_key, title, url, ats, mode, score, lane, status, reason, created_at, updated_at, job_location)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [userKey, card.id, card.company, key, card.title, card.url, card.ats, card.mode, card.score, auto ? "auto" : "manual", status, reason, stamp, stamp, card.location || null],
+      );
+      known.add(card.id);
+      await logEvent(tx, result.lastInsertRowid, "planned", `${status}: ${reason}`);
       if (status !== "skipped") {
         counts[auto ? "auto" : "manual"] += 1;
         if (auto) plannedCompanies.add(key);
@@ -192,16 +269,14 @@ function planApplications(db, userKey, cards, { now: nowMs = Date.now() } = {}) 
       counts.added += 1;
     }
     // Postings that closed since they were queued.
-    const closed = db
-      .prepare(
-        `SELECT a.id FROM applications a JOIN jobs j ON j.id = a.job_id
-         WHERE a.user_key = ? AND a.status IN ('queued', 'ready', 'needs_you', 'todo') AND j.status = 'closed'`,
-      )
-      .all(userKey);
-    for (const row of closed) {
-      db.prepare("UPDATE applications SET status = 'closed', reason = 'The posting was taken down', updated_at = ? WHERE id = ?").run(stamp, row.id);
-      logEvent(db, row.id, "closed", "Posting no longer open");
-      counts.closed += 1;
+    if (closedJobIds?.size) {
+      const open = await tx.all("SELECT id, job_id FROM applications WHERE user_key = ? AND status IN ('queued', 'ready', 'needs_you', 'todo')", [userKey]);
+      for (const row of open) {
+        if (!closedJobIds.has(row.job_id)) continue;
+        await tx.run("UPDATE applications SET status = 'closed', reason = 'The posting was taken down', updated_at = ? WHERE id = ?", [stamp, row.id]);
+        await logEvent(tx, row.id, "closed", "Posting no longer open");
+        counts.closed += 1;
+      }
     }
   });
   return counts;
@@ -217,11 +292,12 @@ const MANUAL_TRANSITIONS = {
   needs_you: ["skipped", "applied"],
   skipped: ["todo", "queued"],
   applied: ["todo"],
-  failed: ["skipped", "queued"],
+  // "Pressed Submit but no confirmation": once you've checked, it's applied.
+  failed: ["skipped", "queued", "applied"],
 };
 
-function setApplicationStatus(db, userKey, id, status) {
-  const row = db.prepare("SELECT * FROM applications WHERE id = ? AND user_key = ?").get(id, userKey);
+async function setApplicationStatus(store, userKey, id, status) {
+  const row = await store.get("SELECT * FROM applications WHERE id = ? AND user_key = ?", [id, userKey]);
   if (!row) throw Object.assign(new Error("Application not found"), { status: 404 });
   const allowed = MANUAL_TRANSITIONS[row.status] || [];
   let next = status;
@@ -229,44 +305,114 @@ function setApplicationStatus(db, userKey, id, status) {
   if (status === "restore") next = row.lane === "auto" ? "queued" : "todo";
   if (!allowed.includes(next)) throw Object.assign(new Error(`Can't change ${row.status} to ${status}`), { status: 400 });
   const stamp = now();
-  db.prepare("UPDATE applications SET status = ?, reason = ?, updated_at = ?, applied_at = ? WHERE id = ?").run(
+  const undoingApplied = row.status === "applied";
+  await store.run("UPDATE applications SET status = ?, reason = ?, updated_at = ?, applied_at = ?, outcome = ?, outcome_at = ? WHERE id = ?", [
     next,
-    next === "applied" ? "You marked this as applied" : next === "skipped" ? "You skipped this job" : row.reason,
+    next === "applied" ? "You marked this as applied" : next === "skipped" ? "You skipped this job" : undoingApplied ? "You undid applied" : row.reason,
     stamp,
     next === "applied" ? stamp : null,
+    // An outcome only means something for an application that was sent.
+    undoingApplied ? null : row.outcome,
+    undoingApplied ? null : row.outcome_at,
     id,
-  );
-  logEvent(db, id, `marked_${next}`, "by you");
-  return db.prepare("SELECT * FROM applications WHERE id = ?").get(id);
+  ]);
+  await logEvent(store, id, `marked_${next}`, "by you");
+  if (next === "applied") await markJobApplied(store, row, true);
+  if (undoingApplied) await markJobApplied(store, row, false);
+  return store.get("SELECT * FROM applications WHERE id = ?", [id]);
 }
 
-// Phase 3: you pressed Submit in the agent's window and the site confirmed it.
+// You pressed Submit after the agent filled the form and the site confirmed it.
 // Short answers you typed into fields the agent couldn't fill go to the answer
 // bank, so the same question is filled next time.
-function recordSubmitted(db, userKey, id, { screenshot = null, learned = [] } = {}) {
+async function recordSubmitted(store, userKey, id, { screenshot = null, learned = [] } = {}) {
   const stamp = now();
-  transaction(db, () => {
-    db.prepare("UPDATE applications SET status = 'applied', reason = ?, applied_at = ?, updated_at = ?, screenshot_path = COALESCE(?, screenshot_path), error = NULL WHERE id = ? AND user_key = ?").run(
-      "You submitted it in the agent's window; the site confirmed it",
-      stamp,
-      stamp,
-      screenshot,
-      id,
-      userKey,
+  await store.transaction(async (tx) => {
+    await tx.run(
+      "UPDATE applications SET status = 'applied', reason = ?, applied_at = ?, updated_at = ?, screenshot_path = COALESCE(?, screenshot_path), error = NULL WHERE id = ? AND user_key = ?",
+      ["You submitted it after the agent filled the form; the site confirmed it", stamp, stamp, screenshot, id, userKey],
     );
-    logEvent(db, id, "applied", "Submitted by you after the agent filled the form");
-    for (const { question, answer } of learned) saveAnswer(db, userKey, question, answer);
-    if (learned.length) logEvent(db, id, "answers_learned", learned.map((item) => item.question).join(" | "));
+    await logEvent(tx, id, "applied", "Submitted by you after the agent filled the form");
+    for (const { question, answer } of learned) await saveAnswer(tx, userKey, question, answer);
+    if (learned.length) await logEvent(tx, id, "answers_learned", learned.map((item) => item.question).join(" | "));
   });
+  const row = await store.get("SELECT * FROM applications WHERE id = ?", [id]);
+  if (row) await markJobApplied(store, row, true);
 }
 
 // Other ends of a fill: the form said the job is closed, or a bot check never
 // cleared (the job moves to "Apply yourself").
-function recordFillOutcome(db, id, outcome, reason) {
+async function recordFillOutcome(store, id, outcome, reason) {
   const stamp = now();
-  if (outcome === "closed") db.prepare("UPDATE applications SET status = 'closed', reason = ?, updated_at = ? WHERE id = ?").run(reason, stamp, id);
-  else db.prepare("UPDATE applications SET lane = 'manual', status = 'todo', reason = ?, updated_at = ? WHERE id = ?").run(reason, stamp, id);
-  logEvent(db, id, outcome === "closed" ? "closed" : "bot_check", reason);
+  if (outcome === "closed") await store.run("UPDATE applications SET status = 'closed', reason = ?, updated_at = ? WHERE id = ?", [reason, stamp, id]);
+  else await store.run("UPDATE applications SET lane = 'manual', status = 'todo', reason = ?, updated_at = ? WHERE id = ?", [reason, stamp, id]);
+  await logEvent(store, id, outcome === "closed" ? "closed" : "bot_check", reason);
+}
+
+// ---------- one record of "applied", wherever you clicked it ----------
+// "Applied" on the Jobs page (the feedback table) and "applied" here are the
+// same fact. Mirror the Jobs page into this table so the numbers, the
+// one-application-per-company rule and the auto-apply queue all see every
+// application. Without it, a job you applied to by hand stays queued here and
+// auto-apply could send a second application. Undoing it on the Jobs page
+// undoes only what this mirror set.
+const FROM_JOBS_PAGE = "You applied from the Jobs page";
+
+async function syncAppliedFromFeedback(store, userKey) {
+  const marked = await store.all("SELECT job_id, at, company, title, url, ats, mode, location FROM marks WHERE user_key = ? AND action = 'applied'", [userKey]);
+  const markedIds = new Set(marked.map((item) => item.job_id));
+  const stamp = now();
+  let changed = 0;
+  await store.transaction(async (tx) => {
+    for (const item of marked) {
+      const row = await tx.get("SELECT id, status FROM applications WHERE user_key = ? AND job_id = ?", [userKey, item.job_id]);
+      if (row?.status === "applied") continue;
+      let id = row?.id;
+      if (id) {
+        await tx.run("UPDATE applications SET status = 'applied', applied_at = ?, reason = ?, updated_at = ? WHERE id = ?", [item.at, FROM_JOBS_PAGE, stamp, id]);
+      } else {
+        id = (
+          await tx.run(
+            `INSERT INTO applications (user_key, job_id, company, company_key, title, url, ats, mode, score, lane, status, reason, created_at, updated_at, applied_at, job_location)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, 'manual', 'applied', ?, ?, ?, ?, ?)`,
+            [userKey, item.job_id, item.company, companyKey(item.company), item.title, item.url, item.ats, item.mode, FROM_JOBS_PAGE, stamp, stamp, item.at, item.location],
+          )
+        ).lastInsertRowid;
+      }
+      await logEvent(tx, id, "applied", "Marked applied on the Jobs page");
+      changed += 1;
+    }
+    const mirrored = await tx.all("SELECT id, job_id, lane FROM applications WHERE user_key = ? AND status = 'applied' AND reason = ?", [userKey, FROM_JOBS_PAGE]);
+    for (const row of mirrored) {
+      if (markedIds.has(row.job_id)) continue;
+      await tx.run("UPDATE applications SET status = ?, applied_at = NULL, outcome = NULL, outcome_at = NULL, reason = ?, updated_at = ? WHERE id = ?", [
+        row.lane === "auto" ? "queued" : "todo",
+        "Applied mark removed on the Jobs page",
+        stamp,
+        row.id,
+      ]);
+      await logEvent(tx, row.id, "unapplied", "Applied mark removed on the Jobs page");
+      changed += 1;
+    }
+  });
+  return changed;
+}
+
+// The other direction: an application sent from here also marks the job
+// Applied on the Jobs page, so it leaves your daily list and isn't suggested again.
+async function markJobApplied(store, application, applied) {
+  const userKey = application.user_key;
+  const current = await store.get("SELECT action FROM marks WHERE user_key = ? AND job_id = ?", [userKey, application.job_id]);
+  if (applied) {
+    if (current?.action === "applied") return;
+    await store.run(
+      `INSERT INTO marks (user_key, job_id, action, company, title, at, url, ats, mode, location) VALUES (?, ?, 'applied', ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (user_key, job_id) DO UPDATE SET action = 'applied', at = excluded.at`,
+      [userKey, application.job_id, application.company, application.title, now(), application.url, application.ats, application.mode, application.job_location || null],
+    );
+  } else if (current?.action === "applied") {
+    await store.run("DELETE FROM marks WHERE user_key = ? AND job_id = ?", [userKey, application.job_id]);
+  }
 }
 
 // ---------- outcomes: what happened after you applied ----------
@@ -276,24 +422,24 @@ function recordFillOutcome(db, id, outcome, reason) {
 const OUTCOMES = ["interview", "offer", "rejected", "ghosted"];
 const OUTCOME_LABEL = { interview: "Interview", offer: "Offer", rejected: "Rejected", ghosted: "No response" };
 
-function setOutcome(db, userKey, id, outcome) {
+async function setOutcome(store, userKey, id, outcome) {
   const value = outcome === "" || outcome === null ? null : String(outcome);
   if (value !== null && !OUTCOMES.includes(value)) throw Object.assign(new Error(`Outcome must be one of ${OUTCOMES.join(", ")}`), { status: 400 });
-  const row = db.prepare("SELECT id, status FROM applications WHERE id = ? AND user_key = ?").get(id, userKey);
+  const row = await store.get("SELECT id, status FROM applications WHERE id = ? AND user_key = ?", [id, userKey]);
   if (!row) throw Object.assign(new Error("Application not found"), { status: 404 });
   if (value !== null && row.status !== "applied") throw Object.assign(new Error("Only applications you've actually sent can have an outcome"), { status: 400 });
   const stamp = now();
-  db.prepare("UPDATE applications SET outcome = ?, outcome_at = ?, updated_at = ? WHERE id = ?").run(value, value ? stamp : null, stamp, id);
-  logEvent(db, id, "outcome", value ? OUTCOME_LABEL[value] : "cleared");
-  return db.prepare("SELECT * FROM applications WHERE id = ?").get(id);
+  await store.run("UPDATE applications SET outcome = ?, outcome_at = ?, updated_at = ? WHERE id = ?", [value, value ? stamp : null, stamp, id]);
+  await logEvent(store, id, "outcome", value ? OUTCOME_LABEL[value] : "cleared");
+  return store.get("SELECT * FROM applications WHERE id = ?", [id]);
 }
 
 // The numbers that make this tool's results real: how many applications went
 // out, how many turned into a response, and how fast. Used on the Auto-apply
 // page and is exactly the data behind a resume line like "N applications, M
 // interviews" — it's only true once this reflects real usage.
-function applicationStats(db, userKey) {
-  const applied = db.prepare("SELECT applied_at, outcome FROM applications WHERE user_key = ? AND status = 'applied'").all(userKey);
+async function applicationStats(store, userKey) {
+  const applied = await store.all("SELECT applied_at, outcome FROM applications WHERE user_key = ? AND status = 'applied'", [userKey]);
   const byOutcome = { interview: 0, offer: 0, rejected: 0, ghosted: 0, pending: 0 };
   for (const row of applied) byOutcome[row.outcome && OUTCOMES.includes(row.outcome) ? row.outcome : "pending"] += 1;
   const dates = applied.map((row) => row.applied_at).filter(Boolean).sort();
@@ -308,8 +454,8 @@ function applicationStats(db, userKey) {
   };
 }
 
-function listApplications(db, userKey) {
-  const rows = db.prepare("SELECT * FROM applications WHERE user_key = ? ORDER BY score DESC, created_at DESC").all(userKey);
+async function listApplications(store, userKey) {
+  const rows = await store.all("SELECT * FROM applications WHERE user_key = ? ORDER BY COALESCE(score, -1) DESC, created_at DESC", [userKey]);
   const counts = {};
   for (const row of rows) counts[row.status] = (counts[row.status] || 0) + 1;
   const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();
@@ -321,14 +467,14 @@ function listApplications(db, userKey) {
     })),
     counts,
     appliedToday: rows.filter((row) => row.status === "applied" && row.applied_at >= today).length,
-    stats: applicationStats(db, userKey),
+    stats: await applicationStats(store, userKey),
   };
 }
 
-function applicationEvents(db, userKey, id) {
-  const row = db.prepare("SELECT id FROM applications WHERE id = ? AND user_key = ?").get(id, userKey);
+async function applicationEvents(store, userKey, id) {
+  const row = await store.get("SELECT id FROM applications WHERE id = ? AND user_key = ?", [id, userKey]);
   if (!row) return [];
-  return db.prepare("SELECT at, type, detail FROM application_events WHERE application_id = ? ORDER BY at").all(id);
+  return store.all("SELECT at, type, detail FROM application_events WHERE application_id = ? ORDER BY at", [id]);
 }
 
 // ---------- answer bank ----------
@@ -337,21 +483,26 @@ function questionKey(question = "") {
   return String(question).toLowerCase().replace(/\*/g, "").replace(/[^a-z0-9]+/g, " ").trim().slice(0, 200);
 }
 
-function saveAnswer(db, userKey, question, answer) {
+async function saveAnswer(store, userKey, question, answer) {
   const key = questionKey(question);
   if (!key || !String(answer || "").trim()) throw Object.assign(new Error("Question and answer are required"), { status: 400 });
-  db.prepare(
+  await store.run(
     `INSERT INTO answer_bank (user_key, question_key, question, answer, updated_at) VALUES (?, ?, ?, ?, ?)
      ON CONFLICT(user_key, question_key) DO UPDATE SET answer = excluded.answer, question = excluded.question, updated_at = excluded.updated_at`,
-  ).run(userKey, key, String(question).slice(0, 500), String(answer).slice(0, 4000), now());
+    [userKey, key, String(question).slice(0, 500), String(answer).slice(0, 4000), now()],
+  );
 }
 
-function listAnswers(db, userKey) {
-  return db.prepare("SELECT question, answer, updated_at FROM answer_bank WHERE user_key = ? ORDER BY updated_at DESC").all(userKey);
+async function listAnswers(store, userKey) {
+  return store.all("SELECT question, answer, updated_at FROM answer_bank WHERE user_key = ? ORDER BY updated_at DESC", [userKey]);
 }
 
-function deleteAnswer(db, userKey, question) {
-  db.prepare("DELETE FROM answer_bank WHERE user_key = ? AND question_key = ?").run(userKey, questionKey(question));
+async function answerBankMap(store, userKey) {
+  return new Map((await store.all("SELECT question_key, answer FROM answer_bank WHERE user_key = ?", [userKey])).map((row) => [row.question_key, row.answer]));
+}
+
+async function deleteAnswer(store, userKey, question) {
+  await store.run("DELETE FROM answer_bank WHERE user_key = ? AND question_key = ?", [userKey, questionKey(question)]);
 }
 
 module.exports = {
@@ -361,23 +512,33 @@ module.exports = {
   OUTCOMES,
   OUTCOME_LABEL,
   PROFILE_FIELDS,
+  answerBankMap,
   applicationEvents,
   applicationStats,
   deleteAnswer,
   getApplyProfile,
   getApplySettings,
+  getSetting,
   listAnswers,
   listApplications,
   logApplicationEvent: logEvent,
   planApplications,
   profileCompleteness,
+  proofData,
+  proofIds,
   questionKey,
+  saveApplySettings,
+  saveProof,
   recordFillOutcome,
   recordSubmitted,
+  resumeData,
+  resumeFilePath,
   resumeInfo,
   saveAnswer,
   saveApplyProfile,
   saveResumeFile,
   setApplicationStatus,
   setOutcome,
+  setSetting,
+  syncAppliedFromFeedback,
 };

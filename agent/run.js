@@ -7,7 +7,10 @@ const path = require("node:path");
 const fs = require("node:fs");
 const http = require("node:http");
 const zlib = require("node:zlib");
-const { finishRun, openDb, readFeedback, setFeedback, startRun } = require("./lib/db");
+const { finishRun, openDb, startRun } = require("./lib/db");
+const { copyOwnerData, localStore, openStore } = require("./lib/store");
+const { backfillFeedbackDetails, readFeedback, trackerRows } = require("./lib/feedback");
+const { saveDigest } = require("./lib/digest");
 const { importBoards } = require("./lib/boards");
 const { boardsInFlight, checkLiveness, crawlBoards, hydrateJobs } = require("./lib/crawl");
 const { loadProfile } = require("./lib/profile");
@@ -15,9 +18,11 @@ const { dedupeEvaluations, evaluateJob, hiddenByCompany } = require("./lib/rank"
 const { verifyJobs } = require("./lib/llm");
 const { findCompanyBoards } = require("./lib/finder");
 const { createGuestApi } = require("./lib/api");
-const { createApplyApi, planFromDigest } = require("./lib/applyApi");
+const { LAPTOP_USER, createOwnerApi, ownerState, planFromDigest, refreshUserMatches } = require("./lib/applyApi");
+const { JobPool } = require("./lib/match");
 const { readQueuedForms } = require("./lib/formReader");
-const { OUT_DIR, buildAppState, renderHtml, renderPublicPage, sendTelegram, writeDigest } = require("./lib/report");
+const { runApplyWorker } = require("./lib/applyWorker");
+const { OUT_DIR, renderHtml, renderPublicPage, sendTelegram, writeDigest } = require("./lib/report");
 const { sendEmail } = require("./lib/email");
 const { exportPoolRows } = require("./lib/match");
 const { parseArgs } = require("./lib/util");
@@ -36,6 +41,10 @@ Commands:
   why --q=TEXT     Explain why jobs matching TEXT (title or company) were shown or filtered
   status           Show registry and job counts
   export-site      Build the hosted site (Vercel) with today's jobs into --out (default: site)
+  migrate-owner    Copy your own data (applications, marks, profile, resume) to Supabase, once
+  refresh-users    Re-match every account from its saved resume answers (daily)
+  apply            Work through the auto-apply queue in a headless browser
+                   (--dry-run: never submit; --user=ID one person; --all-users everyone with Auto-submit on)
 
 Options:
   --limit=N        Boards per crawl (default 3000)
@@ -58,9 +67,25 @@ function loadOpenJobs(db) {
 // Gates that a fetched description cannot change; everything else is worth re-checking.
 const FINAL_STAGES = new Set(["title", "company", "role", "seniority", "language", "platform", "freshness"]);
 
-async function rank(db, profile, args, log) {
+// db: the crawl database. store: your own data (lib/store.js), local or Turso.
+// Everyone who turned on Auto-submit: the daily run applies for them.
+async function autoSubmitUsers(store) {
+  const rows = await store.all("SELECT user_key, value_json FROM user_settings WHERE key = 'applySettings'");
+  return rows.filter((row) => {
+    try {
+      return JSON.parse(row.value_json).autoSubmit === true;
+    } catch (_) {
+      return false;
+    }
+  }).map((row) => row.user_key);
+}
+
+async function rank(db, store, profile, args, log) {
   const now = Date.now();
-  const context = { hiddenByCompany: hiddenByCompany(db) };
+  // Marks saved before they carried the job's link get it once, from the crawl database.
+  await backfillFeedbackDetails(store, db);
+  const marks = await trackerRows(store, LAPTOP_USER);
+  const context = { hiddenByCompany: hiddenByCompany(marks) };
   let rows = loadOpenJobs(db);
   let evaluations = rows.map((row) => evaluateJob(row, profile, now, context));
 
@@ -92,7 +117,7 @@ async function rank(db, profile, args, log) {
     if (!item.ok) rejectedByStage[item.stage] = (rejectedByStage[item.stage] || 0) + 1;
   }
   // Jobs you hid or applied to never come back; saved ones stay regardless of score.
-  const feedback = readFeedback(db);
+  const feedback = await readFeedback(store, LAPTOP_USER);
   const done = (item) => ["hidden", "applied"].includes(feedback[item.job.id]);
   rejectedByStage["you hid/applied"] = shortlisted.filter(done).length;
   const ranked = dedupeEvaluations(shortlisted.filter((item) => !done(item)))
@@ -117,7 +142,9 @@ async function rank(db, profile, args, log) {
     boardsOk: db.prepare("SELECT COUNT(*) AS n FROM boards WHERE last_ok_at IS NOT NULL").get().n,
     boardsWithIndiaJobs: db.prepare("SELECT COUNT(*) AS n FROM boards WHERE india_jobs > 0").get().n,
   };
-  const { htmlPath } = writeDigest({ evaluations: matches, summary, profile, feedback, db, now });
+  const { htmlPath, digest } = writeDigest({ evaluations: matches, summary, profile, feedback, tracker: marks, db, now });
+  // The live site shows exactly this list.
+  await saveDigest(store, LAPTOP_USER, digest);
 
   log(`\n${matches.length} matches (of ${rows.length} open India/remote jobs; ${shortlisted.length} passed your filters).`);
   for (const item of matches.slice(0, 15)) {
@@ -125,13 +152,13 @@ async function rank(db, profile, args, log) {
   }
   log(`\nDigest: ${htmlPath}`);
   // Refresh the auto-apply queue from today's matches (database only; nothing is submitted).
-  const plan = planFromDigest(db);
+  const plan = await planFromDigest(store, { crawlDb: db, digest });
   if (plan.added || plan.closed) {
     log(`Auto-apply queue: +${plan.auto || 0} to auto-apply, +${plan.manual || 0} to apply yourself, ${plan.skippedCompany || 0} skipped (same company), ${plan.closed || 0} closed`);
   }
 
   if (!args["no-telegram"]) {
-    const telegram = await sendTelegram(db, matches, profile, { log }).catch((error) => ({ skipped: error.message }));
+    const telegram = await sendTelegram(db, matches, profile, { log, now }).catch((error) => ({ skipped: error.message }));
     if (telegram.skipped && profile.telegram.enabled) log(`Telegram skipped: ${telegram.skipped}`);
   }
   if (!args["no-email"]) {
@@ -182,70 +209,33 @@ function isLoopback(host) {
 //  public:            only the guest flow (upload resume -> matches). None of
 //                     your data is embedded or reachable. Required for any
 //                     non-loopback host.
-function serve(db, profile, options, log) {
+function serve(db, store, options, log) {
   const { port, host, publicMode, trustProxy } = options;
   if (!isLoopback(host) && !publicMode) {
     throw new Error(`Refusing to serve your private data on ${host}. Use --public (or AGENT_PUBLIC=1) for a public deployment.`);
   }
-  const digestPath = path.join(OUT_DIR, "digest.json");
   const guestApi = createGuestApi(db, { log, trustProxy });
-  const applyApi = publicMode ? null : createApplyApi(db, { log });
-  const readDigest = () => {
-    try {
-      return fs.existsSync(digestPath) ? JSON.parse(fs.readFileSync(digestPath, "utf8")) : null;
-    } catch (_) {
-      return null;
-    }
-  };
+  // Your own data and Auto-apply; this machine can open a browser to fill forms.
+  const ownerApi = publicMode ? null : createOwnerApi(store, { log, crawlDb: db, canFill: true });
   const server = http.createServer(async (req, res) => {
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value);
     const pathname = new URL(req.url, "http://local").pathname;
     if (await guestApi(req, res)) return undefined;
-    if (applyApi && (await applyApi(req, res))) return undefined;
+    if (ownerApi && (await ownerApi(req, res))) return undefined;
     const send = (status, type, body) => {
       res.writeHead(status, { "Content-Type": type, "Cache-Control": "no-store" });
       res.end(body);
     };
     if (req.method === "GET" && (pathname === "/" || pathname === "/index.html")) {
-      const digest = readDigest();
       if (publicMode) {
+        const digest = await ownerState(store).catch(() => null);
         return send(200, "text/html; charset=utf-8", renderPublicPage({ db, openJobs: digest?.summary?.openJobs || 0, generatedAt: digest?.generatedAt || null }));
       }
-      const state = buildAppState({
-        cards: digest?.jobs || [],
-        summary: digest?.summary || {},
-        profile,
-        generatedAt: digest?.generatedAt || null,
-        feedback: readFeedback(db),
-        db,
-      });
+      const state = await ownerState(store);
       state.mode = "private";
       return send(200, "text/html; charset=utf-8", renderHtml(state));
     }
     if (req.method === "GET" && pathname === "/healthz") return send(200, "application/json", '{"ok":true}');
-    if (publicMode) return send(404, "text/plain", "Not found");
-    // Lets the Tracker page refresh after Save/Applied without a full reload.
-    if (req.method === "GET" && pathname === "/api/tracker") {
-      const state = buildAppState({ cards: [], summary: {}, profile, generatedAt: null, feedback: readFeedback(db), db });
-      return send(200, "application/json", JSON.stringify({ feedback: state.feedback, tracker: state.tracker }));
-    }
-    if (req.method === "POST" && pathname === "/api/feedback") {
-      let body = "";
-      req.on("data", (chunk) => {
-        body += chunk;
-        if (body.length > 10000) req.destroy();
-      });
-      req.on("end", () => {
-        try {
-          const { id, action } = JSON.parse(body || "{}");
-          setFeedback(db, String(id || ""), String(action || ""));
-          send(200, "application/json", '{"ok":true}');
-        } catch (error) {
-          send(400, "application/json", JSON.stringify({ error: error.message }));
-        }
-      });
-      return undefined;
-    }
     return send(404, "text/plain", "Not found");
   });
   server.listen(port, host, () => {
@@ -307,8 +297,11 @@ async function main() {
   const db = openDb();
   const runId = startRun(db, command);
   let summary = {};
+  let store = null;
   try {
-    const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
+    // Your own data: Turso when TURSO_DATABASE_URL is set, else this database.
+    if (["daily", "rank", "serve", "read-forms", "apply", "refresh-users"].includes(command)) store = await openStore({ db });
+    const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
     if (profile) log(`Profile: ${profile.sourcePath}`);
 
     if (command === "boards" || (command === "daily" && !db.prepare("SELECT 1 FROM boards LIMIT 1").get())) {
@@ -332,7 +325,7 @@ async function main() {
         log,
       });
     }
-    if (command === "rank" || command === "daily") summary.rank = await rank(db, profile, args, log);
+    if (command === "rank" || command === "daily") summary.rank = await rank(db, store, profile, args, log);
     if (command === "why") {
       if (!args.q) throw new Error('Pass --q="company or title"');
       why(db, profile, String(args.q), log);
@@ -340,12 +333,12 @@ async function main() {
     if (command === "status") status(db, log);
     if (command === "read-forms") {
       log("Reading application forms (read-only, nothing is submitted)...");
-      summary.forms = await readQueuedForms(db, "me", { limit: Number(args.limit || 12), includeRead: Boolean(args.reread), log });
+      summary.forms = await readQueuedForms(store, LAPTOP_USER, { limit: Number(args.limit || 12), includeRead: Boolean(args.reread), log });
       log(`Forms read: ${summary.forms.read}, failed: ${summary.forms.failed}, closed: ${summary.forms.closed}; ready: ${summary.forms.ready}/${summary.forms.checked}`);
     }
     if (command === "serve") {
       const publicMode = Boolean(args.public) || process.env.AGENT_PUBLIC === "1";
-      await serve(db, profile, {
+      await serve(db, store, {
         port: Number(args.port || process.env.PORT || 4321),
         host: String(args.host || process.env.AGENT_HOST || (publicMode ? "0.0.0.0" : "127.0.0.1")),
         publicMode,
@@ -353,6 +346,43 @@ async function main() {
       }, log);
     }
     if (command === "export-site") summary.site = exportSite(db, String(args.out || "site"), log);
+    if (command === "refresh-users") {
+      // Every account's daily list, from the resume answers they saved on Find
+      // jobs, matched against this morning's jobs; their auto-apply queue too.
+      const pool = new JobPool(db);
+      const users = await store.all("SELECT user_key, value_json FROM user_settings WHERE key = 'searchAnswers'");
+      summary.users = {};
+      for (const { user_key: user, value_json: answers } of users) {
+        summary.users[user] = await refreshUserMatches(store, user, pool, JSON.parse(answers)).catch((error) => ({ error: error.message }));
+        log(`  ${user}: ${summary.users[user].jobs ?? "failed"} matches`);
+      }
+      log(`Refreshed ${users.length} account${users.length === 1 ? "" : "s"}`);
+    }
+    if (command === "apply") {
+      // Your auto-apply queue, in a headless browser: submits only when Auto-submit
+      // is on and every required answer is yours (--dry-run never submits).
+      // --user=ID: one person (Apply now). --all-users: everyone who turned on
+      // Auto-submit (the daily run). Default: this laptop's owner.
+      const options = { dryRun: Boolean(args["dry-run"]), limit: Number(args.limit || 30), log };
+      if (args["all-users"]) {
+        summary.apply = {};
+        for (const user of await autoSubmitUsers(store)) {
+          log(`User ${user}:`);
+          summary.apply[user] = await runApplyWorker(store, user, options).catch((error) => ({ error: error.message }));
+        }
+      } else {
+        summary.apply = await runApplyWorker(store, String(args.user || LAPTOP_USER), options);
+      }
+    }
+    if (command === "migrate-owner") {
+      // One time: copy your data on this laptop up to Turso.
+      if (!process.env.SUPABASE_DB_URL && !process.env.TURSO_DATABASE_URL) throw new Error("Set SUPABASE_DB_URL in .env first.");
+      const target = await openStore();
+      // Your laptop's data was "me"; on the live site it's your account.
+      summary.migrated = await copyOwnerData(localStore(db), target, LAPTOP_USER === "me" ? {} : { userKey: { from: "me", to: LAPTOP_USER } });
+      target.close();
+      log(`Copied to Turso: ${Object.entries(summary.migrated).map(([table, n]) => `${table} ${n}`).join(", ")}`);
+    }
     if (command === "find") {
       if (!args.company) throw new Error('Pass --company="Name" (comma-separate several)');
       for (const name of String(args.company).split(",").map((value) => value.trim()).filter(Boolean)) {
@@ -360,12 +390,13 @@ async function main() {
         await findCompanyBoards(db, name, { log });
       }
     }
-    if (!["daily", "boards", "crawl", "rank", "why", "status", "serve", "find", "read-forms", "export-site"].includes(command)) {
+    if (!["daily", "boards", "crawl", "rank", "why", "status", "serve", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users"].includes(command)) {
       log(HELP);
       process.exitCode = 1;
     }
   } finally {
     finishRun(db, runId, summary);
+    if (store?.remote) store.close();
     db.close();
   }
 }

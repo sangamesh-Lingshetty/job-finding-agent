@@ -1,0 +1,63 @@
+name: NextOffer apply now
+
+# Works through your auto-apply queue in a headless Chrome on GitHub's server:
+# fills each form from your profile, resume and answer bank (all in Supabase),
+# submits when Auto-submit is on and every required answer is yours, checks the
+# confirmation, saves a screenshot as proof. Anything else waits in Needs you.
+#
+# Started by "Apply now" on the live site (through GitHub's API), or by hand
+# from the Actions tab. The 8:00 IST daily run does the same after its search.
+#
+# Needs secret: SUPABASE_DB_URL (the Transaction pooler link).
+
+on:
+  workflow_dispatch:
+    inputs:
+      user:
+        description: "Account id to apply for (blank: everyone with Auto-submit on)"
+        type: string
+        default: ""
+      dry_run:
+        description: "Fill and check only; never submit"
+        type: boolean
+        default: false
+
+# One run at a time, so the same job is never worked on twice in parallel.
+concurrency:
+  group: nextoffer-apply
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      # Uses the Chrome already installed on GitHub's Ubuntu machines.
+      - name: Apply
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          APPLY_USER: ${{ github.event.inputs.user }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "::error::Add the SUPABASE_DB_URL secret first"; exit 1; fi
+          FLAGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then FLAGS="--dry-run"; fi
+          # The user id comes from the live site's signed-in session; only letters,
+          # digits and dashes are accepted, so nothing else reaches the shell.
+          if [ -n "$APPLY_USER" ]; then
+            if ! echo "$APPLY_USER" | grep -Eq '^[A-Za-z0-9-]{1,64}$'; then echo "::error::Bad user id"; exit 1; fi
+            node agent/run.js apply --user="$APPLY_USER" $FLAGS
+          else
+            node agent/run.js apply --all-users $FLAGS
+          fi

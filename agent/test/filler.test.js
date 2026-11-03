@@ -6,6 +6,7 @@ const os = require("node:os");
 const path = require("node:path");
 
 const { openDb } = require("../lib/db");
+const { ensureOwnerSchema, localStore } = require("../lib/store");
 const { fillApplication } = require("../lib/filler");
 const { launchBrowser } = require("../lib/forms");
 
@@ -49,6 +50,8 @@ test("filler: types only your facts, never submits, and records your submit", { 
   const resume = { file: path.join(tmp, "resume.pdf"), name: "resume.pdf" };
   fs.writeFileSync(resume.file, "%PDF-1.4 test");
   const db = openDb(":memory:");
+  const store = localStore(db);
+  await ensureOwnerSchema(store);
   db.prepare(
     `INSERT INTO applications (id, user_key, job_id, company, company_key, title, url, ats, mode, score, lane, status, created_at, updated_at)
      VALUES (1, 'me', 'test:acme:1', 'Acme', 'acme', 'Backend Engineer', ?, 'test', 'onsite', 80, 'auto', 'ready', 'x', 'x')`,
@@ -57,7 +60,7 @@ test("filler: types only your facts, never submits, and records your submit", { 
 
   try {
     let page = null;
-    const run = fillApplication(browser, db, "me", app, {
+    const run = fillApplication(browser, store, "me", app, {
       profile: PROFILE,
       resume,
       screenDir: tmp,

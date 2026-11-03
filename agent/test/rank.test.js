@@ -137,20 +137,31 @@ test("board normalization produces adapter-ready slugs", () => {
   assert.deepEqual(parseCsv('name,slug\n"Acme, Inc",acme\n'), [{ name: "Acme, Inc", slug: "acme" }]);
 });
 
-test("feedback is stored per job, validated, and clearable", () => {
-  const { openDb, readFeedback, setFeedback } = require("../lib/db");
-  const db = openDb(":memory:");
-  const insert = row();
-  db.prepare(
-    "INSERT INTO jobs (id, board_id, ats, company, title, url, first_seen, last_seen) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-  ).run(insert.id, insert.board_id, insert.ats, insert.company, insert.title, insert.url, insert.first_seen, insert.last_seen);
-  setFeedback(db, insert.id, "hidden");
-  assert.deepEqual(readFeedback(db), { [insert.id]: "hidden" });
-  assert.throws(() => setFeedback(db, insert.id, "delete-everything"));
-  assert.throws(() => setFeedback(db, "missing", "hidden"));
-  setFeedback(db, insert.id, "");
-  assert.deepEqual(readFeedback(db), {});
-  db.close();
+test("feedback is stored per job with its details, validated, and clearable", async () => {
+  const { openDb } = require("../lib/db");
+  const { localStore, ensureOwnerSchema } = require("../lib/store");
+  const { readFeedback, setFeedback, trackerRows } = require("../lib/feedback");
+  const { hiddenByCompany } = require("../lib/rank");
+  const store = localStore(openDb(":memory:"));
+  await ensureOwnerSchema(store);
+  const job = { company: "Acme", title: "Backend Engineer", url: "https://example.com/1", ats: "greenhouse", mode: "remote", location: "Remote" };
+  await setFeedback(store, "me", "j1", "hidden", job);
+  assert.deepEqual(await readFeedback(store, "me"), { j1: "hidden" });
+  assert.equal((await trackerRows(store, "me"))[0].url, "https://example.com/1");
+  // Changing an existing mark needs no lookup; a brand-new one without details can't be saved.
+  await setFeedback(store, "me", "j1", "saved");
+  assert.deepEqual(await readFeedback(store, "me"), { j1: "saved" });
+  await assert.rejects(setFeedback(store, "me", "missing", "hidden"), /Unknown job/);
+  await assert.rejects(setFeedback(store, "me", "j1", "delete-everything"), /Unknown feedback action/);
+  await setFeedback(store, "me", "j1", "hidden");
+  assert.equal(hiddenByCompany(await trackerRows(store, "me")).get(" acme "), 1);
+  // Another person's marks are theirs alone, even on the same job.
+  await setFeedback(store, "someone-else", "j1", "applied", job);
+  assert.deepEqual(await readFeedback(store, "someone-else"), { j1: "applied" });
+  assert.deepEqual(await readFeedback(store, "me"), { j1: "hidden" });
+  await setFeedback(store, "me", "j1", "");
+  assert.deepEqual(await readFeedback(store, "me"), {});
+  assert.deepEqual(await readFeedback(store, "someone-else"), { j1: "applied" });
 });
 
 test("generic SWE roles are not penalized for naming no stack", () => {

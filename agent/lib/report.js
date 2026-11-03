@@ -89,17 +89,6 @@ function registryStats(db) {
   };
 }
 
-function trackerRows(db) {
-  if (!db) return [];
-  return db
-    .prepare(
-      `SELECT f.job_id AS id, f.action, f.company, f.title, f.at, j.url, j.location
-       FROM feedback f LEFT JOIN jobs j ON j.id = f.job_id ORDER BY f.at DESC`,
-    )
-    .all()
-    .map((row) => ({ ...row, url: safeUrl(row.url || "") }));
-}
-
 function profileSummary(profile = {}) {
   return {
     families: profile.roles?.families || [],
@@ -118,15 +107,31 @@ function profileSummary(profile = {}) {
   };
 }
 
-function buildAppState({ cards, summary, profile, generatedAt, feedback = {}, db = null }) {
+// tracker: your marks (lib/feedback.js trackerRows). stats: registry numbers,
+// computed from the crawl database when it's at hand, else passed in.
+function buildAppState({ cards, summary, profile, generatedAt, feedback = {}, tracker = [], db = null, stats = null }) {
   return {
     generatedAt,
     jobs: cards,
     summary,
     feedback,
-    stats: registryStats(db),
-    tracker: trackerRows(db),
+    stats: stats || registryStats(db),
+    tracker,
     profile: profileSummary(profile),
+  };
+}
+
+// Your full app state from a stored digest: the live site has no profile.json
+// or crawl database, so everything it shows comes from the digest itself.
+function stateFromDigest(digest, { feedback = {}, tracker = [] } = {}) {
+  return {
+    generatedAt: digest?.generatedAt || null,
+    jobs: digest?.jobs || [],
+    summary: digest?.summary || {},
+    feedback,
+    stats: digest?.stats || null,
+    tracker,
+    profile: digest?.profile || profileSummary({}),
   };
 }
 
@@ -149,26 +154,45 @@ function renderPublicPage({ db = null, openJobs = 0, generatedAt = null, maxUplo
   return renderHtml(state);
 }
 
-function writeDigest({ evaluations, summary, profile, feedback = {}, db = null, now = Date.now() }) {
+// Writes today's list to agent/out (laptop) and returns it, so the caller can
+// also save it to the owner store for the live site.
+function writeDigest({ evaluations, summary, profile, feedback = {}, tracker = [], db = null, now = Date.now() }) {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const cards = evaluations.map((item) => toCard(item, now));
   const generatedAt = new Date(now).toISOString();
+  const stats = registryStats(db);
   const htmlPath = path.join(OUT_DIR, "digest.html");
-  fs.writeFileSync(htmlPath, renderHtml(buildAppState({ cards, summary, profile, generatedAt, feedback, db })));
-  fs.writeFileSync(path.join(OUT_DIR, "digest.json"), `${JSON.stringify({ generatedAt, summary, jobs: cards }, null, 2)}\n`);
-  return { htmlPath, cards };
+  fs.writeFileSync(htmlPath, renderHtml(buildAppState({ cards, summary, profile, generatedAt, feedback, tracker, stats })));
+  const digest = { generatedAt, summary, stats, profile: profileSummary(profile), jobs: cards };
+  fs.writeFileSync(path.join(OUT_DIR, "digest.json"), `${JSON.stringify(digest, null, 2)}\n`);
+  return { htmlPath, cards, digest };
 }
 
-async function sendTelegram(db, evaluations, profile, { log = console.log } = {}) {
+// What a morning alert may contain: matches never sent on this channel, and
+// discovered in the last ALERT_WINDOW_HOURS. Without the window, every alert
+// would top up with the best *older* matches not yet sent, so each morning
+// would drip out stale jobs labelled "new". With it, a quiet day sends nothing.
+const ALERT_WINDOW_HOURS = 48;
+
+function alertable(db, evaluations, profile, channel, max, now = Date.now()) {
+  const delivered = db.prepare("SELECT 1 FROM deliveries WHERE job_id = ? AND profile_key = ? AND channel = ?");
+  const since = now - ALERT_WINDOW_HOURS * 3600000;
+  return evaluations
+    .filter((item) => {
+      const firstSeen = Date.parse(item.job.first_seen || "");
+      return Number.isFinite(firstSeen) && firstSeen >= since;
+    })
+    .filter((item) => !delivered.get(item.job.id, profile.profileKey, channel))
+    .slice(0, max);
+}
+
+async function sendTelegram(db, evaluations, profile, { log = console.log, now = Date.now() } = {}) {
   const token = process.env.TELEGRAM_TOKEN;
   const chatId = process.env.AGENT_TELEGRAM_CHAT_ID;
   if (!profile.telegram.enabled) return { skipped: "disabled in profile" };
   if (!token || !chatId) return { skipped: "TELEGRAM_TOKEN or AGENT_TELEGRAM_CHAT_ID not set" };
 
-  const delivered = db.prepare("SELECT 1 FROM deliveries WHERE job_id = ? AND profile_key = ? AND channel = 'telegram'");
-  const fresh = evaluations
-    .filter((item) => !delivered.get(item.job.id, profile.profileKey))
-    .slice(0, profile.telegram.maxJobsPerMessage);
+  const fresh = alertable(db, evaluations, profile, "telegram", profile.telegram.maxJobsPerMessage, now);
   if (!fresh.length) return { sent: 0 };
 
   const lines = fresh.map(
@@ -188,10 +212,10 @@ async function sendTelegram(db, evaluations, profile, { log = console.log } = {}
     }),
   });
   const insert = db.prepare("INSERT OR IGNORE INTO deliveries (job_id, profile_key, channel, delivered_at) VALUES (?, ?, 'telegram', ?)");
-  const now = new Date().toISOString();
-  for (const item of fresh) insert.run(item.job.id, profile.profileKey, now);
+  const stamp = new Date(now).toISOString();
+  for (const item of fresh) insert.run(item.job.id, profile.profileKey, stamp);
   log(`Telegram: sent ${fresh.length} new matches`);
   return { sent: fresh.length };
 }
 
-module.exports = { OUT_DIR, buildAppState, escapeHtml, renderHtml, renderPublicPage, sendTelegram, toCard, writeDigest };
+module.exports = { ALERT_WINDOW_HOURS, OUT_DIR, alertable, buildAppState, escapeHtml, profileSummary, renderHtml, renderPublicPage, sendTelegram, stateFromDigest, toCard, writeDigest };

@@ -24,10 +24,13 @@
       <a href="#/jobs" data-route="jobs" data-owner>Jobs <span class="nav__count" id="navJobs"></span></a>
       <a href="#/apply" data-route="apply" data-owner>Auto-apply</a>
       <a href="#/tracker" data-route="tracker" data-owner>Tracker <span class="nav__count" id="navTracker"></span></a>
-      <a href="#/apply" data-route="apply" data-owner><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>Apply</span></a>
       <a href="#/profile" data-route="profile" data-owner>Profile</a>
     </nav>
     <div class="status-pill" id="statusPill" data-owner title="Last agent run"><span class="dot dot--live" aria-hidden="true"></span><span id="statusText">Agent</span></div>
+    <!-- Outside the nav so they also show on phones, where the nav is hidden. -->
+    <a class="account-link" href="#/login" data-route="login" data-public-only>Log in</a>
+    <a class="account-link account-link--primary" href="#/login?signup" data-public-only>Sign up</a>
+    <button type="button" class="account-link" id="signOut" data-hosted-only hidden>Log out</button>
   </div>
 </header>
 
@@ -38,6 +41,7 @@
   <a href="#/today" data-route="today" data-owner><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Today</span></a>
   <a href="#/jobs" data-route="jobs" data-owner><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Jobs</span></a>
   <a href="#/tracker" data-route="tracker" data-owner><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Tracker</span></a>
+  <a href="#/apply" data-route="apply" data-owner><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>Apply</span></a>
   <a href="#/how" data-route="how" data-owner><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg><span>How</span></a>
 </nav>
 

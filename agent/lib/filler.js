@@ -143,6 +143,45 @@ async function fillField(page, question, answer) {
 
 // ---------- one application ----------
 
+// A visible "prove you're human" challenge. Invisible reCAPTCHA (no challenge
+// shown) is how the form normally works and isn't one; a challenge that
+// appears is never solved: the job goes to you.
+const CHALLENGE = "iframe[src*='recaptcha/api2/bframe'], iframe[src*='recaptcha/enterprise/bframe'], iframe[src*='hcaptcha.com'][src*='challenge'], iframe[title*='recaptcha challenge' i], iframe[src*='challenges.cloudflare']";
+
+async function visibleChallenge(page) {
+  const frames = page.locator(CHALLENGE);
+  const count = await frames.count().catch(() => 0);
+  for (let i = 0; i < count; i += 1) if (await frames.nth(i).isVisible().catch(() => false)) return true;
+  return false;
+}
+
+// Presses the form's own Submit button and waits for the site to confirm.
+// Only called when every required field has an answer from your facts.
+async function submitAndConfirm(page, { timeoutMs = 45000 } = {}) {
+  const button = page
+    .getByRole("button", { name: /^(submit( your)?( application)?|apply( now)?|send( application)?)$/i })
+    .or(page.locator("form button[type=submit], form input[type=submit]"))
+    .first();
+  if (!(await button.count())) return { outcome: "no_submit_button" };
+  const formUrl = page.url();
+  await button.click({ timeout: 10000 });
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    await wait(1500);
+    if (await visibleChallenge(page)) return { outcome: "captcha_challenge" };
+    const snap = await page.evaluate(snapshotInPage, []).catch(() => null);
+    if (!snap) continue; // navigating to the confirmation page
+    let urlConfirmed = false;
+    try {
+      const now = new URL(snap.url);
+      urlConfirmed = snap.url !== formUrl && CONFIRM_URL.test(now.pathname + now.search);
+    } catch (_) {}
+    if (urlConfirmed || (snap.marked === 0 && CONFIRM_TEXT.test(snap.text))) return { outcome: "submitted" };
+  }
+  // The form is still there: usually a field the site rejected.
+  return { outcome: "submit_unconfirmed" };
+}
+
 function pageState(page) {
   return page.evaluate((info) => {
     const text = (document.body?.innerText || "").slice(0, 5000);
@@ -178,16 +217,19 @@ async function openForm(page, app, onUpdate) {
 
 // options.profile / options.resume override the stored ones (used by dry runs).
 // options.keepOpen = false fills, takes a screenshot and closes: a dry run.
+// options.autoSubmit (with keepOpen = false): when every required field was
+//   filled from your facts, press Submit and wait for the confirmation. This is
+//   how the apply worker sends applications on its own (lib/applyWorker.js).
 // options.screenDir changes where screenshots go.
-async function fillApplication(browser, db, userKey, app, options = {}) {
+async function fillApplication(browser, store, userKey, app, options = {}) {
   const { onUpdate = () => {}, keepOpen = true, waitMinutes = 45 } = options;
   if (/linkedin\.com/i.test(String(app.url))) throw new Error("LinkedIn is never automated");
-  const profile = options.profile || apps.getApplyProfile(db, userKey);
-  const storedResume = options.resume !== undefined ? options.resume : apps.resumeInfo(db, userKey);
+  const profile = options.profile || (await apps.getApplyProfile(store, userKey));
+  // The browser attaches a file from disk: a local copy of the stored resume.
+  const storedResume = options.resume !== undefined ? options.resume : await apps.resumeFilePath(store, userKey);
   const resume = storedResume && fs.existsSync(storedResume.file) ? storedResume : null;
-  const answerBank = new Map(db.prepare("SELECT question_key, answer FROM answer_bank WHERE user_key = ?").all(userKey).map((row) => [row.question_key, row.answer]));
-  const job = db.prepare("SELECT location FROM jobs WHERE id = ?").get(app.job_id) || {};
-  const ctx = { profile, resume, answerBank, job: { company: app.company, location: job.location || "", mode: app.mode } };
+  const answerBank = await apps.answerBankMap(store, userKey);
+  const ctx = { profile, resume, answerBank, job: { company: app.company, location: app.job_location || "", mode: app.mode } };
   // Greenhouse's API lists every dropdown's choices; the page often hides them.
   const stored = app.questions_json ? JSON.parse(app.questions_json).questions || [] : [];
   const storedOptions = new Map(stored.filter((q) => q.options?.length).map((q) => [apps.questionKey(q.label), q.options]));
@@ -241,7 +283,17 @@ async function fillApplication(browser, db, userKey, app, options = {}) {
     const screenshot = path.join(screenDir, `app-${app.id}-filled.png`);
     await page.screenshot({ path: screenshot, fullPage: true }).catch(() => {});
     const summary = { filled, total: items.length, needs: needs.map((i) => i.label), screenshot };
-    if (!keepOpen) return { outcome: "dry_run", ...summary, items };
+    // What the form asked, for the Auto-apply page's question list.
+    const form = { questions: found.questions, captcha: found.captcha, formUrl: page.url() };
+    if (!keepOpen) {
+      if (!options.autoSubmit || needs.length) return { outcome: needs.length ? "needs_you" : "dry_run", ...summary, items, form };
+      // Remove the agent's own banner and outlines so the site sees only the form.
+      await page.evaluate(() => document.getElementById("nextoffer-banner")?.remove()).catch(() => {});
+      const sent = await submitAndConfirm(page);
+      const proof = path.join(screenDir, `app-${app.id}-${sent.outcome === "submitted" ? "submitted" : "after-submit"}.jpg`);
+      await page.screenshot({ path: proof, type: "jpeg", quality: 60 }).catch(() => {});
+      return { ...summary, items, form, outcome: sent.outcome, confirmation: proof };
+    }
 
     // 3. Wait for you. Answers you type into fields the agent couldn't fill are
     //    remembered (short answers only) once the application goes through.
@@ -284,7 +336,7 @@ const ELIGIBLE = ["ready", "needs_you", "queued"];
 const ORDER = { ready: 0, needs_you: 1, queued: 2 };
 const MAX_OPEN = 3;
 
-function createFillManager(db, userKey, { log = console.log } = {}) {
+function createFillManager(store, userKey, { log = console.log } = {}) {
   let browser = null;
   let launching = null;
   let continuous = false;
@@ -313,20 +365,19 @@ function createFillManager(db, userKey, { log = console.log } = {}) {
     return launching;
   }
 
-  const appliedToday = () => {
+  const appliedToday = async () => {
     const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();
-    return db.prepare("SELECT COUNT(*) AS n FROM applications WHERE user_key = ? AND status = 'applied' AND applied_at >= ?").get(userKey, today).n;
+    return Number((await store.get("SELECT COUNT(*) AS n FROM applications WHERE user_key = ? AND status = 'applied' AND applied_at >= ?", [userKey, today])).n);
   };
 
-  function checkCanOpen(row) {
+  async function checkCanOpen(row) {
     if (!row) throw Object.assign(new Error("Application not found"), { status: 404 });
     if (row.lane !== "auto" || !ELIGIBLE.includes(row.status)) throw Object.assign(new Error("This job can't be filled by the agent"), { status: 400 });
-    if (open.has(row.id)) throw Object.assign(new Error("Its window is already open"), { status: 400 });
-    if (open.size >= MAX_OPEN) throw Object.assign(new Error(`At most ${MAX_OPEN} forms open at once. Finish or close one first.`), { status: 400 });
-    const completeness = apps.profileCompleteness(db, userKey);
+    const completeness = await apps.profileCompleteness(store, userKey);
     if (!completeness.ready) throw Object.assign(new Error(`Finish your apply profile first: ${completeness.missing.join(", ")}`), { status: 400 });
-    const cap = apps.getApplySettings(db, userKey).dailyCap;
-    if (appliedToday() + open.size >= cap) throw Object.assign(new Error(`Daily limit reached (${cap} applications). It resets at midnight.`), { status: 400 });
+    const cap = (await apps.getApplySettings(store, userKey)).dailyCap;
+    // open already holds this job's reserved slot.
+    if ((await appliedToday()) + open.size - 1 >= cap) throw Object.assign(new Error(`Daily limit reached (${cap} applications). It resets at midnight.`), { status: 400 });
   }
 
   function finish(session, phase, message) {
@@ -338,11 +389,11 @@ function createFillManager(db, userKey, { log = console.log } = {}) {
   }
 
   async function run(row, session) {
-    const event = (type, detail) => apps.logApplicationEvent(db, row.id, type, detail);
+    const event = (type, detail) => apps.logApplicationEvent(store, row.id, type, detail).catch(() => {});
     try {
-      event("fill_started", "Opened in the agent's browser");
+      await event("fill_started", "Opened in the agent's browser");
       const b = await getBrowser();
-      const result = await fillApplication(b, db, userKey, row, {
+      const result = await fillApplication(b, store, userKey, row, {
         onUpdate: (update) => {
           Object.assign(session, update);
           version += 1;
@@ -350,25 +401,25 @@ function createFillManager(db, userKey, { log = console.log } = {}) {
       });
       failuresInRow = 0;
       if (result.outcome === "submitted") {
-        apps.recordSubmitted(db, userKey, row.id, { screenshot: result.confirmation, learned: result.learned || [] });
+        await apps.recordSubmitted(store, userKey, row.id, { screenshot: result.confirmation, learned: result.learned || [] });
         finish(session, "submitted", `Applied${result.learned?.length ? `, and remembered ${result.learned.length} new answer${result.learned.length === 1 ? "" : "s"}` : ""}`);
       } else if (result.outcome === "job_closed") {
-        apps.recordFillOutcome(db, row.id, "closed", "The form says this job is closed");
+        await apps.recordFillOutcome(store, row.id, "closed", "The form says this job is closed");
         finish(session, "closed", "This job is closed");
       } else if (result.outcome === "bot_check") {
-        apps.recordFillOutcome(db, row.id, "manual", "The site kept showing a bot check, so apply yourself");
+        await apps.recordFillOutcome(store, row.id, "manual", "The site kept showing a bot check, so apply yourself");
         finish(session, "moved", "Bot check never cleared; moved to Apply yourself");
       } else if (result.outcome === "no_form") {
         failuresInRow += 1;
-        event("fill_failed", "No application form found on the page");
+        await event("fill_failed", "No application form found on the page");
         finish(session, "error", "No application form found on the page");
       } else {
-        event(result.outcome === "timeout" ? "fill_timeout" : "fill_closed", result.outcome === "timeout" ? "Window closed after 45 minutes without a submit" : "You closed the window without submitting");
+        await event(result.outcome === "timeout" ? "fill_timeout" : "fill_closed", result.outcome === "timeout" ? "Window closed after 45 minutes without a submit" : "You closed the window without submitting");
         finish(session, "not_sent", result.outcome === "timeout" ? "Not submitted (timed out)" : "Window closed, nothing sent");
       }
     } catch (error) {
       failuresInRow += 1;
-      event("fill_failed", error.message);
+      await event("fill_failed", error.message);
       log(`Fill ${row.company} failed: ${error.message.split("\n")[0]}`);
       finish(session, "error", error.message.split("\n")[0].slice(0, 200));
     } finally {
@@ -377,20 +428,29 @@ function createFillManager(db, userKey, { log = console.log } = {}) {
     }
   }
 
-  function start(id, { manual = true } = {}) {
+  async function start(id, { manual = true } = {}) {
     if (manual) failuresInRow = 0;
-    const row = db.prepare("SELECT * FROM applications WHERE id = ? AND user_key = ?").get(id, userKey);
-    checkCanOpen(row);
-    const session = { id: row.id, company: row.company, title: row.title, phase: "opening", message: "Starting Edge…", startedAt: new Date().toISOString() };
-    open.set(row.id, session);
-    version += 1;
-    run(row, session);
-    return session;
+    // Reserve the slot before any await, so two quick clicks can't open one job twice.
+    if (open.has(id)) throw Object.assign(new Error("Its window is already open"), { status: 400 });
+    if (open.size >= MAX_OPEN) throw Object.assign(new Error(`At most ${MAX_OPEN} forms open at once. Finish or close one first.`), { status: 400 });
+    const session = { id, company: "", title: "", phase: "opening", message: "Starting Edge…", startedAt: new Date().toISOString() };
+    open.set(id, session);
+    try {
+      const row = await store.get("SELECT * FROM applications WHERE id = ? AND user_key = ?", [id, userKey]);
+      await checkCanOpen(row);
+      Object.assign(session, { company: row.company, title: row.title });
+      version += 1;
+      run(row, session);
+      return session;
+    } catch (error) {
+      open.delete(id);
+      throw error;
+    }
   }
 
   // Continuous mode: one form at a time, best match first, until the queue is
   // done, the daily limit is reached, you press Stop, or 3 failures in a row.
-  function next() {
+  async function next() {
     if (!continuous || open.size) return;
     if (failuresInRow >= 3) {
       continuous = false;
@@ -398,11 +458,9 @@ function createFillManager(db, userKey, { log = console.log } = {}) {
       version += 1;
       return;
     }
-    const rows = db
-      .prepare(`SELECT id, status, score FROM applications WHERE user_key = ? AND lane = 'auto' AND status IN (${ELIGIBLE.map(() => "?").join(",")})`)
-      .all(userKey, ...ELIGIBLE)
+    const rows = (await store.all(`SELECT id, status, score FROM applications WHERE user_key = ? AND lane = 'auto' AND status IN (${ELIGIBLE.map(() => "?").join(",")})`, [userKey, ...ELIGIBLE]))
       .filter((row) => !tried.has(row.id))
-      .sort((a, b) => ORDER[a.status] - ORDER[b.status] || b.score - a.score);
+      .sort((a, b) => ORDER[a.status] - ORDER[b.status] || (b.score || 0) - (a.score || 0));
     if (!rows.length) {
       continuous = false;
       note = "All queued jobs have been opened.";
@@ -410,7 +468,7 @@ function createFillManager(db, userKey, { log = console.log } = {}) {
       return;
     }
     try {
-      start(rows[0].id, { manual: false });
+      await start(rows[0].id, { manual: false });
     } catch (error) {
       continuous = false;
       note = error.message;
@@ -420,15 +478,15 @@ function createFillManager(db, userKey, { log = console.log } = {}) {
 
   return {
     start,
-    startContinuous() {
-      const completeness = apps.profileCompleteness(db, userKey);
+    async startContinuous() {
+      const completeness = await apps.profileCompleteness(store, userKey);
       if (!completeness.ready) throw Object.assign(new Error(`Finish your apply profile first: ${completeness.missing.join(", ")}`), { status: 400 });
       continuous = true;
       failuresInRow = 0;
       note = "";
       tried.clear();
       for (const id of open.keys()) tried.add(id);
-      next();
+      await next();
       if (!continuous && !open.size) throw Object.assign(new Error(note || "Nothing to apply to right now"), { status: 400 });
       version += 1;
     },

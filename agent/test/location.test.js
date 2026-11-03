@@ -130,3 +130,20 @@ test("UK contract roles and smaller European countries are not open to India", (
   assert.equal(analyzeLocation({ title: "Back End JavaScript Developer", location: "Slovakia, Remote", description: "" }).indiaEligible, "no");
   assert.equal(analyzeLocation({ title: "Backend Engineer", location: "Remote, Global", description: "We hire anywhere." }).indiaEligible === "no", false);
 });
+
+test("a foreign country in the title scopes a remote role even when the location is just a city", () => {
+  // Real posting: location lists Algerian cities only, the country is in the title.
+  const algeria = analyzeLocation({ title: "Software Engineer - Algeria", location: "Algiers", workplaceType: "remote", description: "We build software." });
+  assert.equal(algeria.indiaEligible, "no");
+  assert.equal(algeria.remoteScope, "restricted");
+  assert.match(algeria.reason, /algeria/);
+  // "Join us" is English, not the US.
+  const joinUs = analyzeLocation({ title: "Join us as a Backend Engineer", location: "Remote", workplaceType: "remote", description: "We build software." });
+  assert.notEqual(joinUs.remoteScope, "restricted");
+  // A title that also names India stays open.
+  const both = analyzeLocation({ title: "Backend Engineer (India or UK)", location: "Remote", workplaceType: "remote", description: "We build software." });
+  assert.notEqual(both.remoteScope, "restricted");
+  // A description that explicitly opens the role to India wins over the title.
+  const open = analyzeLocation({ title: "Backend Engineer - Poland", location: "Remote", workplaceType: "remote", description: "This role is open to candidates in India." });
+  assert.notEqual(open.indiaEligible, "no");
+});

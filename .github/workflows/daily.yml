@@ -23,6 +23,7 @@ name: NextOffer daily
 #
 # Required secrets (Settings > Secrets and variables > Actions):
 #   AGENT_PROFILE_JSON                               your agent/profile.json, pasted whole
+#   SUPABASE_DB_URL                                  everyone's data (Transaction pooler link)
 #   VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID   to deploy the hosted site
 #   TELEGRAM_TOKEN, AGENT_TELEGRAM_CHAT_ID           optional, for Telegram
 #   AGENT_EMAIL_USER, AGENT_EMAIL_APP_PASSWORD       optional, for email
@@ -102,6 +103,10 @@ jobs:
 
       - name: Crawl, rank, notify
         env:
+          # Your data (today's list, applications, marks) lives in Supabase, so
+          # the live site and your laptop see this morning's run.
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          AGENT_USER_KEY: ${{ secrets.AGENT_USER_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           AGENT_TELEGRAM_CHAT_ID: ${{ secrets.AGENT_TELEGRAM_CHAT_ID }}
           AGENT_EMAIL_USER: ${{ secrets.AGENT_EMAIL_USER }}
@@ -113,6 +118,27 @@ jobs:
           FLAGS=""
           if [ "${{ github.event.inputs.notify }}" = "false" ]; then FLAGS="$FLAGS --no-telegram --no-email"; fi
           node agent/run.js daily $FLAGS
+
+      # Every account's own list, from the resume answers they saved.
+      - name: Refresh every account's matches
+        continue-on-error: true
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "Skipped: SUPABASE_DB_URL not set"; exit 0; fi
+          node agent/run.js refresh-users
+
+      # Then apply to this morning's queue (see apply.yml). Skipped on a manual
+      # run with notifications off (a quiet backfill). A problem here never stops
+      # the site from deploying.
+      - name: Auto-apply
+        if: ${{ github.event.inputs.notify != 'false' }}
+        continue-on-error: true
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "Skipped: SUPABASE_DB_URL not set"; exit 0; fi
+          node agent/run.js apply --all-users
 
       - name: Build hosted site
         if: ${{ github.event.inputs.deploy != 'false' }}

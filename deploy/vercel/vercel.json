@@ -1,26 +1,90 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "regions": [
+    "hnd1"
+  ],
   "installCommand": "npm install --omit=dev --no-audit --no-fund",
   "buildCommand": "node -e \"console.log('Prebuilt by agent/run.js export-site')\"",
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/healthz", "destination": "/api/guest?route=healthz" },
-    { "source": "/api/:route(options|resume|match|verify)", "destination": "/api/guest?route=:route" }
+    {
+      "source": "/healthz",
+      "destination": "/api/guest?route=healthz"
+    },
+    {
+      "source": "/api/:route(options|resume|match|verify)",
+      "destination": "/api/guest?route=:route"
+    },
+    {
+      "source": "/api/:route(login|logout|session|signup|adopt|tracker|feedback)",
+      "destination": "/api/owner?route=:route"
+    },
+    {
+      "source": "/api/owner/state",
+      "destination": "/api/owner?route=owner/state"
+    },
+    {
+      "source": "/api/account/delete",
+      "destination": "/api/owner?route=account/delete"
+    },
+    {
+      "source": "/api/me/:action",
+      "destination": "/api/owner?route=me/:action"
+    },
+    {
+      "source": "/api/apply",
+      "destination": "/api/owner?route=apply"
+    },
+    {
+      "source": "/api/apply/fill/:action",
+      "destination": "/api/owner?route=apply/fill/:action"
+    },
+    {
+      "source": "/api/apply/:action",
+      "destination": "/api/owner?route=apply/:action"
+    }
   ],
   "functions": {
-    "api/guest.js": { "includeFiles": "data/**", "maxDuration": 60 }
+    "api/guest.js": {
+      "includeFiles": "data/**",
+      "maxDuration": 60
+    },
+    "api/owner.js": {
+      "includeFiles": "data/**",
+      "maxDuration": 60
+    }
   },
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
     },
-    { "source": "/", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
   ]
 }

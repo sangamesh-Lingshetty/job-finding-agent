@@ -1,5 +1,5 @@
 "use strict";
-(() => {
+function startApp() {
   const S = window.__STATE__ || {};
   const JOBS = Array.isArray(S.jobs) ? S.jobs : [];
   const SUMMARY = S.summary || {};
@@ -11,7 +11,24 @@
   const PUBLIC = S.mode === "public";
   // The hosted site (Vercel) takes smaller uploads than your own server.
   const MAX_UPLOAD_MB = Number(S.maxUploadMb) || 5;
+  // The live site, signed in as you: your app, with a Sign out button.
+  const HOSTED = Boolean(S.hosted);
   if (PUBLIC) document.querySelectorAll("[data-owner]").forEach((el) => el.remove());
+  // Sign in only exists on the live site, for you.
+  if (!PUBLIC || !location.protocol.startsWith("http")) document.querySelectorAll("[data-public-only]").forEach((el) => el.remove());
+  if (HOSTED) {
+    const signOut = document.getElementById("signOut");
+    if (signOut) {
+      signOut.hidden = false;
+      signOut.addEventListener("click", async () => {
+        await fetch("/api/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).catch(() => {});
+        location.hash = "#/start";
+        location.reload();
+      });
+    }
+  } else {
+    document.getElementById("signOut")?.remove();
+  }
   const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const main = document.getElementById("main");
 
@@ -560,9 +577,38 @@
           <dt>Onsite</dt><dd>${p.onsite?.accept ? chips((p.onsite.cities || []).map(cityName), "chip--onsite") : '<span class="muted">Off</span>'}</dd>
           <dt>Never show</dt><dd>${chips(p.excludedTitles)}</dd></dl></div>
       </div>
-      <div class="note">${I.info}<div>To change these, edit <code>agent/${esc(p.source || "profile.json")}</code> and run <code>npm run agent:rank</code>. Editing your profile here is coming soon.</div></div>
+      ${HOSTED
+        ? `<div class="note">${I.info}<div>These come from your resume and answers on <a href="#/start">Find jobs</a>. Run it again any time to update what you're matched against.</div></div>
+      <section class="panel card-surface danger-zone">
+        <h2>Your account</h2>
+        <p class="muted">Logged in as <b>${esc(S.user?.email || "")}</b>.</p>
+        <p class="muted">Deleting your account removes it and everything stored for you: resume, apply profile, answers, applications, proof screenshots. This can't be undone.</p>
+        <form id="deleteAccount" class="answer-form">
+          <input class="input" id="deleteConfirm" placeholder="Type DELETE to confirm" autocomplete="off">
+          <button class="btn btn--danger" type="submit">Delete my account</button>
+        </form>
+        <p class="form-error" id="deleteError" role="alert" hidden></p>
+      </section>`
+        : `<div class="note">${I.info}<div>To change these, edit <code>agent/${esc(p.source || "profile.json")}</code> and run <code>npm run agent:rank</code>.</div></div>`}
     </div>`;
     animateIn(main);
+    document.getElementById("deleteAccount")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const box = document.getElementById("deleteError");
+      if (document.getElementById("deleteConfirm").value !== "DELETE") {
+        box.innerHTML = `${I.warn}<span>Type DELETE in capitals to confirm.</span>`;
+        box.hidden = false;
+        return;
+      }
+      try {
+        await api("/api/account/delete", { confirm: "DELETE" });
+        location.hash = "#/start";
+        location.reload();
+      } catch (error) {
+        box.innerHTML = `${I.warn}<span>${esc(error.message)}</span>`;
+        box.hidden = false;
+      }
+    });
   }
 
   function emptyState(title, body) {
@@ -696,6 +742,12 @@
     try {
       const data = await readAsDataUrl(file);
       const { draft } = await api("/api/resume", { filename: file.name, data });
+      // Logged in: the same file is your resume for applications too.
+      if (HOSTED) {
+        await api("/api/apply/resume", { filename: file.name, data })
+          .then((res) => { applyUi.suggestions = res.suggestions || {}; })
+          .catch(() => {});
+      }
       await loader.finish();
       guest.draft = draft;
       guest.answers = answersFromDraft(draft);
@@ -912,6 +964,11 @@
       ]);
       try {
         const data = await api("/api/match", { answers: guest.answers });
+        // Logged in: these answers become your daily list and auto-apply queue.
+        if (HOSTED) {
+          const saved = await api("/api/me/search", { answers: guest.answers }).catch(() => null);
+          if (saved) guest.savedToAccount = { at: Date.now(), jobs: saved.jobs, queued: (saved.plan?.auto || 0) + (saved.plan?.manual || 0) };
+        }
         await loader.finish();
         guest.results = { key, at: Date.now(), jobs: data.jobs, summary: data.summary };
         saveGuest();
@@ -937,6 +994,11 @@
         <span>${esc(profileLine(guest.answers))}</span>
         <span class="profile-bar__actions"><a class="link" href="#/review">Edit answers</a><a class="link" href="#/start">New resume</a></span>
       </div>
+      ${HOSTED && guest.savedToAccount
+        ? `<div class="callout callout--ok">${I.checkCircle}<div><p><b>Saved to your account.</b> These ${fmt(guest.savedToAccount.jobs)} jobs are your daily list now${guest.savedToAccount.queued ? `, and ${fmt(guest.savedToAccount.queued)} are queued for auto-apply` : ""}. They refresh every morning.</p><p><a class="btn btn--primary" href="#/apply" data-reload>Go to Auto-apply</a></p></div></div>`
+        : PUBLIC && SERVER
+          ? `<div class="callout">${I.info}<div><p><b>Get these every morning, and let the agent apply for you.</b> A free account keeps your resume, re-matches you daily, fills and sends applications, and tracks every reply.</p><p><a class="btn btn--primary" href="#/login?signup">Create a free account</a></p></div></div>`
+          : ""}
       <div class="stats stats--3">
         <div class="stat"><div class="stat__value"><span class="swatch" style="background:var(--remote)"></span>${fmt(n("remote"))}</div><div class="stat__label">Remote, open to India</div></div>
         <div class="stat"><div class="stat__value"><span class="swatch" style="background:var(--hybrid)"></span>${fmt(n("hybrid"))}</div><div class="stat__label">Hybrid</div></div>
@@ -998,7 +1060,7 @@
   const STATUS_LABEL = { queued: "Form not read yet", ready: "Ready to fill", needs_you: "Needs you", todo: "Apply yourself", applied: "Applied", skipped: "Skipped", closed: "Closed", failed: "Failed" };
   const FILLABLE = ["queued", "ready", "needs_you"];
   const FILL_PHASE = { opening: "Opening", filling: "Filling", waiting: "Waiting for your Submit", bot_check: "Bot check: over to you", submitted: "Applied", not_sent: "Not sent", closed: "Job closed", moved: "Moved to apply yourself", error: "Failed" };
-  const applyUi = { tab: "auto", state: null, suggestions: {}, poll: null, version: -1 };
+  const applyUi = { tab: "auto", state: null, suggestions: {}, poll: null, runPoll: null, version: -1 };
 
   async function viewApply() {
     if (!SERVER) return needsServer();
@@ -1051,13 +1113,17 @@
   function applyRow(row, index) {
     const actions = [];
     const openNow = (applyUi.state.fill?.open || []).some((s) => s.id === row.id);
-    if (row.lane === "auto" && FILLABLE.includes(row.status)) {
+    if (applyUi.state.canFill && row.lane === "auto" && FILLABLE.includes(row.status)) {
       actions.push(openNow
         ? `<button class="btn btn--primary" disabled><span class="spin" aria-hidden="true"></span> Window open</button>`
         : `<button class="btn btn--primary" data-fill="${row.id}">${I.check} Fill &amp; review</button>`);
     }
     if (row.url) actions.push(`<a class="btn${row.status === "todo" ? " btn--primary" : ""}" href="${esc(row.url)}" target="_blank" rel="noopener noreferrer">${row.status === "todo" ? "Open & apply" : "View job"} ${I.external}</a>`);
     if (row.status === "todo" || row.status === "needs_you") actions.push(`<button class="btn" data-status="applied" data-id="${row.id}">${I.check} I applied</button>`);
+    // The worker pressed Submit but saw no confirmation: you check, then confirm.
+    if (row.status === "failed" && row.error === "submit_unconfirmed") actions.push(`<button class="btn" data-status="applied" data-id="${row.id}">${I.check} It was sent</button>`);
+    // The confirmation page the worker saw: proof the application went through.
+    if ((applyUi.state.proofs || []).includes(row.id)) actions.push(`<a class="btn btn--ghost" href="/api/apply/proof?id=${row.id}" target="_blank" rel="noopener">Proof</a>`);
     if (["queued", "ready", "todo", "needs_you", "failed"].includes(row.status)) actions.push(`<button class="btn btn--ghost" data-status="skipped" data-id="${row.id}">Skip</button>`);
     if (row.status === "skipped") actions.push(`<button class="btn btn--ghost" data-status="restore" data-id="${row.id}">Restore</button>`);
     if (row.status === "applied") actions.push(`<button class="btn btn--ghost" data-status="todo" data-id="${row.id}">Undo</button>`);
@@ -1066,7 +1132,7 @@
       ${avatar(row.company)}
       <div class="app-row__main">
         <div class="app-row__title">${esc(row.title)}</div>
-        <div class="app-row__meta">${esc(row.company)} · ${esc(cap(row.mode || ""))} · ${esc(ATS[row.ats] || row.ats)} · match ${row.score}</div>
+        <div class="app-row__meta">${[esc(row.company), esc(cap(row.mode || "")), esc(ATS[row.ats] || row.ats || ""), row.score != null ? `match ${row.score}` : ""].filter(Boolean).join(" · ")}</div>
         <div class="chips"><span class="chip ${statusClass}">${esc(STATUS_LABEL[row.status] || row.status)}</span>${row.applied_at ? `<span class="chip">${esc(timeAgo(row.applied_at))}</span>` : ""}</div>
         <p class="app-row__reason">${esc(row.reason || "")}</p>
         ${row.status === "applied" ? outcomePicker(row) : ""}
@@ -1107,6 +1173,81 @@
   }
 
   // The live strip at the top: Start/Stop, and every form window the agent has open.
+  // Apply automatically: the worker goes through the queue in a browser on
+  // GitHub (live site) or this laptop, submitting only when every required
+  // answer is yours and Auto-submit is on.
+  function autoApplyPanel(st) {
+    const run = st.applyRun || {};
+    const last = run.last;
+    const waiting = st.applications.rows.filter((r) => r.lane === "auto" && ["ready", "queued", "needs_you"].includes(r.status)).length;
+    const ready = st.completeness.ready;
+    const lastLine = last
+      ? `Last run ${esc(timeAgo(last.finishedAt))}: <b>${fmt(last.applied)} applied</b>, ${fmt(last.needsYou)} need you, ${fmt(last.readyNotSent)} ready to send, ${fmt(last.moved)} to apply yourself${last.failed ? `, ${fmt(last.failed)} to check` : ""}.${last.note ? ` ${esc(last.note)}` : ""}`
+      : "No run yet.";
+    const where = run.where === "laptop" ? "in a browser on this laptop" : "on GitHub's servers";
+    return `<div class="fill-panel__head">
+        <div><b>${run.running ? `<span class="spin" aria-hidden="true"></span> Applying ${where}…` : "Apply automatically"}</b>
+        <p class="muted">${run.running ? "This takes a few minutes. You can leave this page; results show up here and in Tracker." : lastLine}</p></div>
+        <button class="btn btn--primary" id="applyNow"${!ready || !waiting || run.running ? " disabled" : ""}>${I.check} Apply now${waiting ? ` (${waiting})` : ""}</button>
+      </div>
+      <label class="auto-switch">
+        <input type="checkbox" id="autoSubmit"${st.settings.autoSubmit ? " checked" : ""}>
+        <span><b>Auto-submit</b> · send applications on their own when every required question is answered from your facts. Anything else waits for you in Needs you. Off: forms are filled and checked, nothing is sent.</span>
+      </label>
+      <p class="muted auto-note">Runs by itself every morning after the 8:00 IST search. At most ${fmt(st.settings.dailyCap)} a day, one per company every ${fmt(st.settings.companyCooldownDays)} days. Never solves CAPTCHAs or logs in.</p>`;
+  }
+
+  // While a run is going, check back every few seconds and refresh when it ends.
+  function pollRun() {
+    clearInterval(applyUi.runPoll);
+    applyUi.runPoll = setInterval(async () => {
+      if (!location.hash.startsWith("#/apply")) { clearInterval(applyUi.runPoll); applyUi.runPoll = null; return; }
+      try {
+        const next = await api("/api/apply");
+        const ended = applyUi.state.applyRun?.running && !next.applyRun?.running;
+        applyUi.state = next;
+        const typing = main.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+        if (ended && !typing) {
+          renderApply();
+          const last = next.applyRun.last;
+          if (last) toast(`Run finished: ${last.applied} applied, ${last.needsYou} need you.`);
+        } else {
+          const panel = document.getElementById("autoPanel");
+          if (panel) { panel.innerHTML = autoApplyPanel(applyUi.state); bindAutoPanel(); }
+        }
+        if (!next.applyRun?.running) { clearInterval(applyUi.runPoll); applyUi.runPoll = null; }
+      } catch (_) {
+        // The next tick tries again.
+      }
+    }, 5000);
+  }
+
+  function bindAutoPanel() {
+    document.getElementById("applyNow")?.addEventListener("click", async (e) => {
+      e.currentTarget.disabled = true;
+      try {
+        applyUi.state = await api("/api/apply/run", {});
+        renderApply();
+        toast(applyUi.state.applyRun.where === "laptop" ? "Applying now in a browser on this laptop." : "Started on GitHub. It takes a few minutes; this page updates by itself.");
+        pollRun();
+      } catch (error) {
+        toast(error.message);
+        renderApply();
+      }
+    });
+    document.getElementById("autoSubmit")?.addEventListener("change", async (e) => {
+      const on = e.currentTarget.checked;
+      try {
+        applyUi.state = await api("/api/apply/settings", { autoSubmit: on });
+        renderApply();
+        toast(on ? "Auto-submit on: complete forms are sent on their own." : "Auto-submit off: forms are filled and checked, nothing is sent.");
+      } catch (error) {
+        e.currentTarget.checked = !on;
+        toast(error.message);
+      }
+    });
+  }
+
   function fillPanel(st) {
     const fill = st.fill || { open: [], recent: [], continuous: false };
     const fillable = st.applications.rows.filter((r) => r.lane === "auto" && FILLABLE.includes(r.status)).length;
@@ -1202,14 +1343,15 @@
     const list = rows.filter(filter);
     const missing = st.completeness.missing;
     main.innerHTML = `<div class="view apply">
-      <p class="eyebrow">Auto-apply · the agent fills, you press Submit</p>
+      <p class="eyebrow">Auto-apply</p>
       <h1>Applications</h1>
-      <p class="lede">Matches scoring ${st.settings.minScore}+ on ${st.supportedAts.map((a) => ATS[a] || a).join(", ")} are filled for you in an Edge window. You check the form and press Submit; the agent records it. Jobs on systems that need an account are listed for you to apply yourself in one click.</p>
+      <p class="lede">Matches scoring ${st.settings.minScore}+ on ${st.supportedAts.map((a) => ATS[a] || a).join(", ")} are filled and sent for you when every required question is answered from your facts; anything else waits for you in Needs you. Jobs on systems that need an account are listed for you to apply yourself in one click.</p>
       ${missing.length
         ? `<div class="callout">${I.info}<div><p><b>Step 1: ${st.resume ? "finish your apply profile" : "upload your resume"}.</b> ${st.resume ? `Missing: ${esc(missing.join(", "))}.` : "The agent reads your name, email, phone, links, city and experience from it, and attaches it to every application."}</p>${st.resume ? `<p><a href="#/apply" data-goto-profile>Go to apply profile</a></p>` : `<p><label class="btn btn--primary">Upload resume (PDF or DOCX)<input type="file" id="applyResumeTop" accept=".pdf,.docx" hidden></label></p>`}</div></div>`
-        : `<div class="callout callout--ok">${I.checkCircle}<div><p><b>Ready.</b> Press <b>Start applying</b>: each form opens in Edge already filled. Answer anything in yellow, press Submit, and the next one opens.</p></div></div>`}
+        : `<div class="callout callout--ok">${I.checkCircle}<div><p><b>Ready.</b> Turn on <b>Auto-submit</b> and press <b>Apply now</b>, or let the 8:00 IST run do it. Answer anything in Needs you once; the next run sends it.</p></div></div>`}
       ${resultsBanner(st)}
-      <div class="fill-panel card-surface" id="fillPanel">${fillPanel(st)}</div>
+      <div class="fill-panel card-surface" id="autoPanel">${autoApplyPanel(st)}</div>
+      ${st.canFill ? `<details class="fill-panel card-surface fill-panel--manual"><summary>Or review each form yourself in Edge (laptop)</summary><div id="fillPanel">${fillPanel(st)}</div></details>` : ""}
       <div class="stats stats--5">
         ${APPLY_TABS.map(([key, label]) => `<button class="stat stat--btn" data-tab="${key}" aria-pressed="${applyUi.tab === key}"><div class="stat__value">${fmt(tabCount(key))}</div><div class="stat__label">${esc(label)}</div></button>`).join("")}
       </div>
@@ -1242,7 +1384,9 @@
       }
     };
     bindFillPanel();
+    bindAutoPanel();
     if ((st.fill?.open.length || st.fill?.continuous) && !applyUi.poll) pollFill();
+    if (st.applyRun?.running && !applyUi.runPoll) pollRun();
     main.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { applyUi.tab = b.dataset.tab; renderApply(); }));
     document.getElementById("replan").addEventListener("click", async () => {
       const st2 = await api("/api/apply/plan", {}).catch((e) => ({ error: e.message }));
@@ -1336,6 +1480,7 @@
     const uploadResume = async (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      if (file.size > MAX_UPLOAD_MB * 1024 * 1024) return toast(`That file is over ${MAX_UPLOAD_MB} MB. Please upload a smaller PDF or DOCX.`);
       try {
         toast("Reading your resume…");
         const data = await readAsDataUrl(file);
@@ -1370,6 +1515,92 @@
   const NAV_GROUP = { start: "find", review: "find", matches: "find" };
   const DEFAULT_ROUTE = SERVER ? "start" : "today";
   if (PUBLIC) for (const key of ["today", "jobs", "tracker", "how", "profile", "apply"]) delete ROUTES[key];
+  // Accounts exist only on the live site; opening any of your pages while
+  // logged out lands here.
+  if (PUBLIC && SERVER) {
+    ROUTES.login = viewLogin;
+    for (const key of ["today", "jobs", "tracker", "profile", "apply"]) ROUTES[key] = viewLogin;
+  }
+  ROUTES.privacy = viewPrivacy;
+
+  // Log in, or create an account: the same page, two modes.
+  function viewLogin(mode = location.hash.includes("signup") ? "signup" : "login") {
+    const signup = mode === "signup";
+    main.innerHTML = `<div class="view login">
+      <p class="eyebrow">Your job agent</p>
+      <h1>${signup ? "Create your account" : "Log in"}</h1>
+      <p class="lede">${signup ? "Free. Upload your resume once: you get your own matched jobs every morning, auto-apply, and a tracker of every application." : "Your matched jobs, auto-apply and tracker."}</p>
+      <form id="loginForm" class="panel card-surface login__form" novalidate>
+        <label class="form-field"><span>Email</span><input class="input" id="loginEmail" name="email" type="email" autocomplete="email" required></label>
+        <label class="form-field"><span>Password${signup ? " (8+ characters)" : ""}</span><input class="input" id="loginPassword" name="password" type="password" autocomplete="${signup ? "new-password" : "current-password"}" minlength="8" required></label>
+        ${signup ? `<label class="auto-switch"><input type="checkbox" id="loginConsent"><span>I agree that my resume and the details I enter are stored to match me with jobs and apply on my behalf, as described in <a href="#/privacy">Privacy</a>. I can delete my account and all of it at any time.</span></label>` : ""}
+        <p class="form-error" id="loginError" role="alert" hidden></p>
+        <p class="form-ok" id="loginInfo" role="status" hidden></p>
+        <button class="btn btn--primary" type="submit">${signup ? "Create account" : "Log in"}</button>
+        <p class="muted login__switch">${signup ? `Already have an account? <a href="#/login" data-mode="login">Log in</a>` : `New here? <a href="#/login?signup" data-mode="signup">Create an account</a>`}</p>
+      </form>
+    </div>`;
+    animateIn(main);
+    const form = document.getElementById("loginForm");
+    const box = document.getElementById("loginError");
+    const info = document.getElementById("loginInfo");
+    document.getElementById("loginEmail").focus();
+    form.querySelector("[data-mode]")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      viewLogin(e.currentTarget.dataset.mode);
+    });
+    const show = (el, html) => { el.innerHTML = html; el.hidden = false; };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const button = form.querySelector("button[type=submit]");
+      box.hidden = true;
+      info.hidden = true;
+      if (signup && !document.getElementById("loginConsent").checked) return show(box, `${I.warn}<span>Please agree to how your data is used to create an account.</span>`);
+      button.disabled = true;
+      try {
+        const res = await fetch(signup ? "/api/signup" : "/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: document.getElementById("loginEmail").value, password: document.getElementById("loginPassword").value, consent: signup ? true : undefined }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.confirm) {
+          show(info, `${I.checkCircle}<span>Check your email and open the link we sent to finish creating your account.</span>`);
+        } else if (res.ok) {
+          // Your pages, after the reload; new accounts start by adding a resume.
+          if (!location.hash || /^#\/login/.test(location.hash)) location.hash = signup ? "#/apply" : "#/today";
+          location.reload();
+          return;
+        } else {
+          show(box, `${I.warn}<span>${esc(data.error || "Couldn't do that. Please try again.")}</span>`);
+        }
+      } catch (_) {
+        show(box, `${I.warn}<span>Couldn't reach the site. Check your connection and try again.</span>`);
+      }
+      button.disabled = false;
+    });
+  }
+
+  function viewPrivacy() {
+    main.innerHTML = `<div class="view privacy-page">
+      <p class="eyebrow">Privacy</p>
+      <h1>What happens to your data</h1>
+      <div class="panel card-surface prose">
+        <h2>Without an account</h2>
+        <p>The resume you upload to find jobs is read in memory to work out your role, years and skills, then thrown away. Your answers stay in your browser. Nothing is stored on our side.</p>
+        <h2>With an account</h2>
+        <p>We store what's needed to match you and apply for you: your email, your resume file, the facts you enter in your apply profile (name, phone, links, notice period, salary), the answers you save, your matched jobs, and every application with its status and a screenshot of the confirmation page.</p>
+        <h2>Who sees it</h2>
+        <p>Only you. Your data is used to fill job applications you've queued: the details go to the company you're applying to, and nowhere else. It is never sold or shared. Applications are filled by our server (on GitHub) in a browser, the same way you would fill them.</p>
+        <h2>Where it lives</h2>
+        <p>Accounts and data: Supabase. The website: Vercel. The apply runs: GitHub Actions. All connections are encrypted.</p>
+        <h2>Deleting it</h2>
+        <p>Profile → Delete my account removes your account and everything above, at once and for good.</p>
+      </div>
+    </div>`;
+    animateIn(main);
+  }
+
   function route() {
     const requested = location.hash.replace(/^#\/?/, "").split("?")[0];
     const name = ROUTES[requested] ? requested : DEFAULT_ROUTE;
@@ -1390,7 +1621,7 @@
     const dot = document.querySelector("#statusPill .dot");
     const hours = S.generatedAt ? (Date.now() - new Date(S.generatedAt).getTime()) / 3600000 : Infinity;
     pill.textContent = S.generatedAt ? `Updated ${timeAgo(S.generatedAt)}` : "No run yet";
-    if (hours > 26) { dot.classList.remove("dot--live"); dot.classList.add("dot--stale"); pill.textContent += " · run npm run agent"; }
+    if (hours > 26) { dot.classList.remove("dot--live"); dot.classList.add("dot--stale"); pill.textContent += HOSTED ? " · the daily run updates it at 8:00 IST" : " · run npm run agent"; }
   }
 
   document.addEventListener("keydown", (e) => {
@@ -1400,7 +1631,42 @@
       else document.getElementById("q")?.focus();
     }
   });
+  // Links that need your freshly saved data (e.g. after saving matches to your account).
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("[data-reload]");
+    if (!link) return;
+    e.preventDefault();
+    location.hash = link.getAttribute("href");
+    location.reload();
+  });
   window.addEventListener("hashchange", route);
   statusPill();
   route();
+}
+
+// The live site serves the public page to everyone. If you're logged in, load
+// your own data first and start as your own app: the same app the laptop runs,
+// reading and writing your data only.
+(() => {
+  const S = window.__STATE__ || {};
+  if (S.mode !== "public" || !location.protocol.startsWith("http")) return startApp();
+  const json = { "Content-Type": "application/json", Accept: "application/json" };
+  // Back from the email confirmation link: the login is in the address, once.
+  const fromLink = /access_token=/.test(location.hash) ? Object.fromEntries(new URLSearchParams(location.hash.replace(/^#/, ""))) : null;
+  const adopted = fromLink
+    ? fetch("/api/adopt", { method: "POST", headers: json, body: JSON.stringify({ access_token: fromLink.access_token, refresh_token: fromLink.refresh_token }) })
+        .catch(() => {})
+        .finally(() => history.replaceState(null, "", `${location.pathname}#/apply`))
+    : Promise.resolve();
+  adopted
+    .then(() => fetch("/api/session", { headers: json }))
+    .then((res) => (res.ok ? res.json() : {}))
+    .then(async (session) => {
+      if (!session.user) return;
+      const res = await fetch("/api/owner/state", { headers: json });
+      if (!res.ok) return;
+      window.__STATE__ = { ...(await res.json()), mode: "private", hosted: true, user: session.user, admin: session.admin, maxUploadMb: S.maxUploadMb };
+    })
+    .catch(() => {})
+    .finally(startApp);
 })();

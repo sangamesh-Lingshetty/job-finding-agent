@@ -1,12 +1,14 @@
 {
   "name": "nextoffer-site",
   "private": true,
-  "description": "Hosted NextOffer guest flow. Built by `node agent/run.js export-site`; do not edit the built copy.",
+  "description": "Hosted NextOffer: public resume matcher + your own pages behind sign-in. Built by `node agent/run.js export-site`; do not edit the built copy.",
   "engines": {
     "node": "22.x"
   },
   "dependencies": {
+    "@libsql/client": "0.18.0",
     "mammoth": "1.13.0",
+    "postgres": "3.4.9",
     "unpdf": "1.8.1"
   }
 }

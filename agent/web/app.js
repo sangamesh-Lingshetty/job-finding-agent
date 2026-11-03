@@ -190,6 +190,15 @@ function startApp() {
       <b>${score}</b><small>match</small></div>`;
   }
 
+  // Can someone in India take this remote job? Said outright, likely, or not clear.
+  function eligibilityChip(job) {
+    if (job.mode !== "remote" || !job.eligibility) return "";
+    const note = esc(job.eligibilityNote || "");
+    if (job.eligibility === "yes") return `<span class="chip chip--live" title="${note}">${I.check}${job.remoteScope === "india" ? "Remote in India" : "Open to India"}</span>`;
+    if (job.eligibility === "likely") return `<span class="chip" title="${note}">${I.globe}Likely open to India</span>`;
+    return `<span class="chip" title="${note || "The posting doesn't say where it can be done from"}">${I.warn}Check location</span>`;
+  }
+
   function jobCard(job, index, store = OWNER) {
     const action = store.feedback[job.id] || "";
     const mode = MODE_META[job.mode] || { label: cap(job.mode), icon: I.globe };
@@ -204,6 +213,7 @@ function startApp() {
         <div class="chips">
           ${job.isNew ? '<span class="chip chip--new">New</span>' : ""}
           <span class="chip chip--${esc(job.mode)}">${mode.icon}${esc(mode.label)}</span>
+          ${eligibilityChip(job)}
           ${job.experience ? `<span class="chip">${I.clock}${esc(job.experience)}</span>` : ""}
           ${job.live ? `<span class="chip chip--live" title="Apply link re-opened ${esc(timeAgo(job.liveCheckedAt))}">${I.check}Link verified</span>` : ""}
           <span class="chip" title="Source">${esc(ATS[job.ats] || job.ats)}</span>
@@ -384,6 +394,7 @@ function startApp() {
       <div class="toolbar" role="toolbar" aria-label="Filter jobs">
         <div class="segmented" id="modeSeg">${seg("all", "All", c.all)}${seg("remote", "Remote", c.remote)}${seg("hybrid", "Hybrid", c.hybrid)}${seg("onsite", "Onsite", c.onsite)}</div>
         <button class="toggle" id="freshToggle" aria-pressed="${ui.fresh}">${I.spark} New today</button>
+        <button class="toggle" id="indiaToggle" aria-pressed="${Boolean(ui.india)}" title="Remote jobs whose posting says India can apply, plus jobs located in India">${I.check} Open to India</button>
         <label class="search">${I.search}<input id="q" type="search" placeholder="Search title, company, skill" value="${esc(ui.q)}" aria-label="Search jobs"><kbd>/</kbd></label>
         <select class="select" id="sort" aria-label="Sort">
           <option value="match"${ui.sort === "match" ? " selected" : ""}>Best match</option>
@@ -398,6 +409,7 @@ function startApp() {
       let rows = getJobs().filter((job) =>
         (ui.mode === "all" || job.mode === ui.mode) &&
         (!ui.fresh || job.isNew) &&
+        (!ui.india || job.mode !== "remote" || job.eligibility === "yes") &&
         (!q || `${job.title} ${job.company} ${job.location} ${(job.reasons || []).join(" ")}`.toLowerCase().includes(q)));
       if (ui.sort === "newest") rows = [...rows].sort((a, b) => (a.ageDays ?? 99) - (b.ageDays ?? 99) || b.score - a.score);
       document.getElementById("resultLine").textContent = `${plural(rows.length, "job")}${ui.mode !== "all" ? ` · ${MODE_META[ui.mode].label}` : ""}${ui.fresh ? " · new today" : ""}${q ? ` · matching “${ui.q.trim()}”` : ""}`;
@@ -419,6 +431,11 @@ function startApp() {
     document.getElementById("freshToggle").addEventListener("click", (e) => {
       ui.fresh = !ui.fresh;
       e.currentTarget.setAttribute("aria-pressed", String(ui.fresh));
+      draw();
+    });
+    document.getElementById("indiaToggle").addEventListener("click", (e) => {
+      ui.india = !ui.india;
+      e.currentTarget.setAttribute("aria-pressed", String(ui.india));
       draw();
     });
     document.getElementById("q").addEventListener("input", (e) => { ui.q = e.target.value; draw(); });
@@ -579,6 +596,10 @@ function startApp() {
       </div>
       ${HOSTED
         ? `<div class="note">${I.info}<div>These come from your resume and answers on <a href="#/start">Find jobs</a>. Run it again any time to update what you're matched against.</div></div>
+      <section class="panel card-surface" id="alertsPanel" aria-live="polite">
+        <h2>Morning alerts</h2>
+        <div class="skel skel--line"></div><div class="skel skel--line skel--short"></div>
+      </section>
       <section class="panel card-surface danger-zone">
         <h2>Your account</h2>
         <p class="muted">Logged in as <b>${esc(S.user?.email || "")}</b>.</p>
@@ -592,6 +613,7 @@ function startApp() {
         : `<div class="note">${I.info}<div>To change these, edit <code>agent/${esc(p.source || "profile.json")}</code> and run <code>npm run agent:rank</code>.</div></div>`}
     </div>`;
     animateIn(main);
+    if (HOSTED) loadAlerts();
     document.getElementById("deleteAccount")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const box = document.getElementById("deleteError");
@@ -609,6 +631,57 @@ function startApp() {
         box.hidden = false;
       }
     });
+  }
+
+  // Morning alerts: new matches by email and/or Telegram, once each, never on a quiet day.
+  function alertsHtml(a, message = "") {
+    return `<h2>Morning alerts</h2>
+      <p class="muted">Every morning after the search, only jobs found in the last two days that you haven't been sent. Nothing on a quiet day.</p>
+      <label class="auto-switch"><input type="checkbox" id="alertEmail"${a.email ? " checked" : ""}>
+        <span><b>Email</b> to ${esc(a.accountEmail || S.user?.email || "your address")}${a.emailAvailable ? "" : " <em>(sending isn't set up on the server yet)</em>"}</span></label>
+      <label class="auto-switch"><input type="checkbox" id="alertTelegram"${a.telegram ? " checked" : ""}${a.telegramLinked ? "" : " disabled"}>
+        <span><b>Telegram</b> ${a.telegramLinked ? "connected" : a.telegramAvailable ? "not connected yet" : "<em>(not set up on the server yet)</em>"}</span></label>
+      <div class="form-actions">
+        ${a.telegramLinked ? '<button class="btn" id="alertUnlink" type="button">Disconnect Telegram</button>' : a.telegramAvailable ? '<button class="btn" id="alertLink" type="button">Connect Telegram</button>' : ""}
+        <label class="muted">Only matches scoring
+          <select id="alertScore">${[60, 70, 80, 90].map((n) => `<option value="${n}"${n === a.minScore ? " selected" : ""}>${n}+</option>`).join("")}</select></label>
+        <button class="btn btn--primary" id="alertTest" type="button">Send a test</button>
+      </div>
+      <p class="hint" id="alertNote" role="status">${esc(message)}</p>`;
+  }
+
+  async function loadAlerts() {
+    const box = document.getElementById("alertsPanel");
+    if (!box) return;
+    const show = (a, message) => {
+      if (!document.getElementById("alertsPanel")) return;
+      box.innerHTML = alertsHtml(a, message);
+      const note = (text) => { document.getElementById("alertNote").textContent = text; };
+      const save = async (path, body, text) => {
+        try { show(await api(path, body), text); } catch (error) { note(error.message); }
+      };
+      document.getElementById("alertEmail").addEventListener("change", (e) => save("/api/alerts/settings", { email: e.target.checked }, "Saved."));
+      document.getElementById("alertTelegram").addEventListener("change", (e) => save("/api/alerts/settings", { telegram: e.target.checked }, "Saved."));
+      document.getElementById("alertScore").addEventListener("change", (e) => save("/api/alerts/settings", { minScore: Number(e.target.value) }, "Saved."));
+      document.getElementById("alertUnlink")?.addEventListener("click", () => save("/api/alerts/unlink", {}, "Telegram disconnected."));
+      document.getElementById("alertLink")?.addEventListener("click", async () => {
+        try {
+          const { url, minutes } = await api("/api/alerts/link", {});
+          window.open(url, "_blank", "noopener");
+          note(`Press Start in Telegram (the link works for ${minutes} minutes), then come back and reload this page.`);
+        } catch (error) { note(error.message); }
+      });
+      document.getElementById("alertTest").addEventListener("click", async (e) => {
+        e.currentTarget.disabled = true;
+        note("Sending…");
+        try {
+          const { result, state } = await api("/api/alerts/test", {});
+          const lines = Object.entries(result).map(([channel, out]) => (out.skipped ? `${channel}: not sent, ${out.skipped}` : `${channel}: sent`));
+          show(state, lines.join(" · "));
+        } catch (error) { show(a, error.message); }
+      });
+    };
+    try { show(await api("/api/alerts")); } catch (error) { box.innerHTML = `<h2>Morning alerts</h2><p class="form-error">${I.warn}<span>${esc(error.message)}</span></p>`; }
   }
 
   function emptyState(title, body) {
@@ -1065,13 +1138,26 @@ function startApp() {
   async function viewApply() {
     if (!SERVER) return needsServer();
     if (!applyUi.state) {
-      main.innerHTML = `<div class="view"><p class="eyebrow">Auto-apply</p><h1>Applications</h1><div id="applyLoading"></div></div>`;
+      main.innerHTML = `<div class="view"><p class="eyebrow">Auto-apply</p><h1>Applications</h1><div id="applyLoading"><div class="skel skel--line"></div><div class="skel-grid"><div class="skel skel--card"></div><div class="skel skel--card"></div></div></div></div>`;
       try {
-        applyUi.state = await api("/api/apply/plan", {});
+        // A plain read, so the page shows at once.
+        applyUi.state = await api("/api/apply");
       } catch (error) {
-        document.getElementById("applyLoading").innerHTML = `<p class="form-error">${I.warn}<span>${esc(error.message)}</span></p>`;
+        document.getElementById("applyLoading").innerHTML = `<p class="form-error">${I.warn}<span>${esc(error.message)}</span></p><p><button class="btn" id="retryApply">Try again</button></p>`;
+        document.getElementById("retryApply")?.addEventListener("click", viewApply);
         return;
       }
+      renderApply();
+      // Then pick up newly matched jobs quietly; redraw only if the queue grew.
+      api("/api/apply/plan", {})
+        .then((next) => {
+          const grew = (next.applications?.rows?.length || 0) !== (applyUi.state.applications?.rows?.length || 0);
+          applyUi.state = next;
+          const typing = main.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+          if (grew && !typing && location.hash.startsWith("#/apply")) renderApply();
+        })
+        .catch(() => {});
+      return;
     }
     renderApply();
   }
@@ -1176,6 +1262,14 @@ function startApp() {
   // Apply automatically: the worker goes through the queue in a browser on
   // GitHub (live site) or this laptop, submitting only when every required
   // answer is yours and Auto-submit is on.
+  // What a running apply is doing, in words.
+  function runLine(run) {
+    if (run.progress?.total) return `${fmt(Math.min(run.progress.done + 1, run.progress.total))} of ${fmt(run.progress.total)}: ${esc(run.progress.current || "working")}. You can leave this page; results show up here and in Tracker.`;
+    if (run.progress) return `${esc(run.progress.current || "Starting up")}…`;
+    if (run.stalled) return "GitHub hasn't started the run yet. Check the Actions tab of your repository; it is usually a few minutes of waiting for a machine.";
+    return "Waiting for GitHub to start a machine (about a minute), then it fills each form. You can leave this page.";
+  }
+
   function autoApplyPanel(st) {
     const run = st.applyRun || {};
     const last = run.last;
@@ -1187,7 +1281,7 @@ function startApp() {
     const where = run.where === "laptop" ? "in a browser on this laptop" : "on GitHub's servers";
     return `<div class="fill-panel__head">
         <div><b>${run.running ? `<span class="spin" aria-hidden="true"></span> Applying ${where}…` : "Apply automatically"}</b>
-        <p class="muted">${run.running ? "This takes a few minutes. You can leave this page; results show up here and in Tracker." : lastLine}</p></div>
+        <p class="muted">${run.running ? runLine(run) : lastLine}</p>${run.running && run.progress?.total ? `<div class="run-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${run.progress.total}" aria-valuenow="${run.progress.done}"><i style="width:${Math.max(4, Math.round((run.progress.done / run.progress.total) * 100))}%"></i></div>` : ""}</div>
         <button class="btn btn--primary" id="applyNow"${!ready || !waiting || run.running ? " disabled" : ""}>${I.check} Apply now${waiting ? ` (${waiting})` : ""}</button>
       </div>
       <label class="auto-switch">
@@ -1589,11 +1683,13 @@ function startApp() {
         <h2>Without an account</h2>
         <p>The resume you upload to find jobs is read in memory to work out your role, years and skills, then thrown away. Your answers stay in your browser. Nothing is stored on our side.</p>
         <h2>With an account</h2>
-        <p>We store what's needed to match you and apply for you: your email, your resume file, the facts you enter in your apply profile (name, phone, links, notice period, salary), the answers you save, your matched jobs, and every application with its status and a screenshot of the confirmation page.</p>
+        <p>We store what's needed to match you and apply for you: your email, your resume file, the facts you enter in your apply profile (name, phone, links, notice period, salary), the answers you save, your matched jobs, your alert choices (and your Telegram chat, if you connect it), and every application with its status and a screenshot of the confirmation page.</p>
         <h2>Who sees it</h2>
         <p>Only you. Your data is used to fill job applications you've queued: the details go to the company you're applying to, and nowhere else. It is never sold or shared. Applications are filled by our server (on GitHub) in a browser, the same way you would fill them.</p>
         <h2>Where it lives</h2>
         <p>Accounts and data: Supabase. The website: Vercel. The apply runs: GitHub Actions. All connections are encrypted.</p>
+        <h2>Emails and Telegram</h2>
+        <p>With an account, we email you new job matches each morning at the address you signed up with, and message you on Telegram if you connect it. Turn either off in Profile → Morning alerts.</p>
         <h2>Deleting it</h2>
         <p>Profile → Delete my account removes your account and everything above, at once and for good.</p>
       </div>
@@ -1602,6 +1698,7 @@ function startApp() {
   }
 
   function route() {
+    main.removeAttribute("aria-busy");
     const requested = location.hash.replace(/^#\/?/, "").split("?")[0];
     const name = ROUTES[requested] ? requested : DEFAULT_ROUTE;
     const view = ROUTES[name];
@@ -1658,14 +1755,15 @@ function startApp() {
         .catch(() => {})
         .finally(() => history.replaceState(null, "", `${location.pathname}#/apply`))
     : Promise.resolve();
+  // Both asked at once: logged-out visitors just get a quick 401 for the second.
   adopted
-    .then(() => fetch("/api/session", { headers: json }))
-    .then((res) => (res.ok ? res.json() : {}))
-    .then(async (session) => {
-      if (!session.user) return;
-      const res = await fetch("/api/owner/state", { headers: json });
-      if (!res.ok) return;
-      window.__STATE__ = { ...(await res.json()), mode: "private", hosted: true, user: session.user, admin: session.admin, maxUploadMb: S.maxUploadMb };
+    .then(() => Promise.all([
+      fetch("/api/session", { headers: json }).then((res) => (res.ok ? res.json() : {})),
+      fetch("/api/owner/state", { headers: json }).then((res) => (res.ok ? res.json() : null)).catch(() => null),
+    ]))
+    .then(([session, state]) => {
+      if (!session.user || !state) return;
+      window.__STATE__ = { ...state, mode: "private", hosted: true, user: session.user, admin: session.admin, maxUploadMb: S.maxUploadMb };
     })
     .catch(() => {})
     .finally(startApp);

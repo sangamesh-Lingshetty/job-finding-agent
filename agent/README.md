@@ -176,6 +176,25 @@ the person's own facts and no CAPTCHA shows; a proof screenshot is stored for ea
 5. After you sign up, to bring your laptop history into your account: put your user id in `.env`
    as `AGENT_USER_KEY` and run `node agent/run.js migrate-owner` (safe to re-run).
 
+**Morning alerts (email / Telegram)**
+
+The daily run (`daily.yml`, 06:30 IST so alerts land around 8:00) sends every account its own
+new matches (`run.js notify-users`, `lib/alerts.js`): email to the signup address and/or
+Telegram, only jobs first seen in the last 2 days, each sent once per channel, nothing on a quiet
+day. Each person switches them on or off and picks a minimum score in Profile -> Morning alerts,
+where "Send a test" proves the channels work. Remote jobs carry a badge: *Remote in India*,
+*Open to India* (the posting says so), *Likely open to India* (worldwide) or *Check location*.
+If the daily run fails you get a Telegram message with the run's link.
+
+- Email: `AGENT_EMAIL_USER`, `AGENT_EMAIL_APP_PASSWORD` (a Gmail app password), `AGENT_SITE_URL`.
+- Telegram: create a bot with @BotFather; `TELEGRAM_TOKEN`. For "Connect Telegram" to work, also set
+  `TELEGRAM_WEBHOOK_SECRET` (any long random string) and `AGENT_SITE_URL`, then run
+  `node agent/run.js telegram-webhook` once.
+- Set these as GitHub secrets (the daily run) and in Vercel (the Profile test button and the bot
+  webhook: `TELEGRAM_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `AGENT_EMAIL_USER`, `AGENT_EMAIL_APP_PASSWORD`).
+- `AGENT_TELEGRAM_CHAT_ID` + `TELEGRAM_TOKEN` also keep your own personal alert (from your
+  `profile.json`) working; your account isn't sent the same channel twice.
+
 Accounts (`lib/accounts.js`, `deploy/vercel/api/owner.js`): Supabase tokens live in HttpOnly,
 Secure, SameSite=Lax cookies the page can't read; 20 sign-up/log-in tries per hour per address;
 every change must be JSON. Without `SUPABASE_DB_URL` everything keeps working from

@@ -23,6 +23,7 @@ const { JobPool } = require("./lib/match");
 const { readQueuedForms } = require("./lib/formReader");
 const { runApplyWorker } = require("./lib/applyWorker");
 const { OUT_DIR, renderHtml, renderPublicPage, sendTelegram, writeDigest } = require("./lib/report");
+const { notifyAll } = require("./lib/alerts");
 const { sendEmail } = require("./lib/email");
 const { exportPoolRows } = require("./lib/match");
 const { parseArgs } = require("./lib/util");
@@ -43,6 +44,8 @@ Commands:
   export-site      Build the hosted site (Vercel) with today's jobs into --out (default: site)
   migrate-owner    Copy your own data (applications, marks, profile, resume) to Supabase, once
   refresh-users    Re-match every account from its saved resume answers (daily)
+  notify-users     Send every account its morning alerts (email / Telegram), new matches only
+  telegram-webhook Point the Telegram bot at the live site (once; needs TELEGRAM_TOKEN, TELEGRAM_WEBHOOK_SECRET, AGENT_SITE_URL)
   apply            Work through the auto-apply queue in a headless browser
                    (--dry-run: never submit; --user=ID one person; --all-users everyone with Auto-submit on)
 
@@ -300,8 +303,8 @@ async function main() {
   let store = null;
   try {
     // Your own data: Turso when TURSO_DATABASE_URL is set, else this database.
-    if (["daily", "rank", "serve", "read-forms", "apply", "refresh-users"].includes(command)) store = await openStore({ db });
-    const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
+    if (["daily", "rank", "serve", "read-forms", "apply", "refresh-users", "notify-users"].includes(command)) store = await openStore({ db });
+    const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
     if (profile) log(`Profile: ${profile.sourcePath}`);
 
     if (command === "boards" || (command === "daily" && !db.prepare("SELECT 1 FROM boards LIMIT 1").get())) {
@@ -357,6 +360,21 @@ async function main() {
         log(`  ${user}: ${summary.users[user].jobs ?? "failed"} matches`);
       }
       log(`Refreshed ${users.length} account${users.length === 1 ? "" : "s"}`);
+    }
+    if (command === "notify-users") {
+      // Each account's own morning alerts. The owner's own Telegram/email set up
+      // in env (sent by `daily`) isn't sent twice.
+      const owner = process.env.AGENT_USER_KEY;
+      const legacy = [process.env.AGENT_TELEGRAM_CHAT_ID && "telegram", process.env.AGENT_EMAIL_USER && "email"].filter(Boolean);
+      summary.alerts = await notifyAll(store, { log, skipOwner: owner && legacy.length ? { user: owner, channels: legacy } : null });
+      log(`Alerts: ${summary.alerts.emails} email, ${summary.alerts.telegrams} Telegram, ${summary.alerts.failed} failed`);
+    }
+    if (command === "telegram-webhook") {
+      const { telegramApi } = require("./lib/alerts");
+      const site = String(process.env.AGENT_SITE_URL || "").replace(/\/$/, "");
+      if (!process.env.TELEGRAM_TOKEN || !process.env.TELEGRAM_WEBHOOK_SECRET || !site.startsWith("https://")) throw new Error("Set TELEGRAM_TOKEN, TELEGRAM_WEBHOOK_SECRET and AGENT_SITE_URL (https://...) in .env first");
+      await telegramApi("setWebhook", { url: `${site}/api/telegram`, secret_token: process.env.TELEGRAM_WEBHOOK_SECRET, allowed_updates: ["message"] });
+      log(`Telegram bot now sends messages to ${site}/api/telegram`);
     }
     if (command === "apply") {
       // Your auto-apply queue, in a headless browser: submits only when Auto-submit

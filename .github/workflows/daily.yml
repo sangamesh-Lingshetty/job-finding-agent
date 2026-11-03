@@ -2,7 +2,8 @@ name: NextOffer daily
 
 # Runs the whole pipeline once a day, free:
 #   1. Crawl company boards you don't already have fresh data for.
-#   2. Rank jobs against agent/profile.json, send Telegram + email of new matches.
+#   2. Rank jobs against agent/profile.json, send Telegram + email of new matches,
+#      then every account gets its own morning alerts (notify-users).
 #   3. Build the hosted site (today's open jobs, no personal data) and deploy
 #      it to Vercel, so anyone can open the link and upload their resume.
 #
@@ -31,8 +32,9 @@ name: NextOffer daily
 
 on:
   schedule:
-    # 02:30 UTC = 08:00 IST. GitHub may delay a scheduled run by a few minutes.
-    - cron: "30 2 * * *"
+    # 01:00 UTC = 06:30 IST: the crawl takes up to an hour, so alerts arrive
+    # around 8:00 IST. GitHub may delay a scheduled run by a few minutes.
+    - cron: "0 1 * * *"
   workflow_dispatch:
     inputs:
       notify:
@@ -128,6 +130,22 @@ jobs:
           if [ -z "$SUPABASE_DB_URL" ]; then echo "Skipped: SUPABASE_DB_URL not set"; exit 0; fi
           node agent/run.js refresh-users
 
+      # Each account's own morning email / Telegram (Profile -> Morning alerts).
+      - name: Send every account's alerts
+        if: ${{ github.event.inputs.notify != 'false' }}
+        continue-on-error: true
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          AGENT_USER_KEY: ${{ secrets.AGENT_USER_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          AGENT_TELEGRAM_CHAT_ID: ${{ secrets.AGENT_TELEGRAM_CHAT_ID }}
+          AGENT_EMAIL_USER: ${{ secrets.AGENT_EMAIL_USER }}
+          AGENT_EMAIL_APP_PASSWORD: ${{ secrets.AGENT_EMAIL_APP_PASSWORD }}
+          AGENT_SITE_URL: ${{ secrets.AGENT_SITE_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "Skipped: SUPABASE_DB_URL not set"; exit 0; fi
+          node agent/run.js notify-users
+
       # Then apply to this morning's queue (see apply.yml). Skipped on a manual
       # run with notifications off (a quiet backfill). A problem here never stops
       # the site from deploying.
@@ -154,3 +172,16 @@ jobs:
         # Not prebuilt: Vercel's own cloud build runs vercel.json's installCommand
         # (mammoth + unpdf) before deploying, so nothing is installed here.
         run: npx --yes vercel@64.1.0 deploy --token="$VERCEL_TOKEN" --yes --prod
+
+      # If anything above failed, tell you on Telegram instead of failing silently.
+      - name: Tell me if the daily run failed
+        if: ${{ failure() }}
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          AGENT_TELEGRAM_CHAT_ID: ${{ secrets.AGENT_TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$TELEGRAM_TOKEN" ] || [ -z "$AGENT_TELEGRAM_CHAT_ID" ]; then echo "No Telegram set up; skipping"; exit 0; fi
+          curl -sS -o /dev/null "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
+            --data-urlencode "chat_id=$AGENT_TELEGRAM_CHAT_ID" \
+            --data-urlencode "text=NextOffer daily run failed. Details: $RUN_URL"

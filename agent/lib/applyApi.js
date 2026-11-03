@@ -15,6 +15,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const alerts = require("./alerts");
 const apps = require("./applications");
 const { readJson } = require("./api");
 const { cardJob, loadDigest, saveDigest } = require("./digest");
@@ -58,12 +59,14 @@ async function planFromDigest(store, { crawlDb = null, digest = null, user = LAP
 }
 
 // What a Jobs-page mark needs to know about the job.
+// pool: the job pool, or a function that loads it (only called if needed).
 async function jobDetails(store, crawlDb, pool, jobId, user) {
   const row = crawlDb?.prepare("SELECT company, title, url, ats, workplace_type, location FROM jobs WHERE id = ?").get(jobId);
   if (row) return { company: row.company, title: row.title, url: row.url, ats: row.ats, mode: row.workplace_type, location: row.location };
   const fromList = cardJob(await currentDigest(store, user), jobId);
   if (fromList) return fromList;
-  const pooled = pool?.getRow(jobId);
+  const loaded = typeof pool === "function" ? pool() : pool;
+  const pooled = loaded?.getRow(jobId);
   return pooled ? { company: pooled.company, title: pooled.title, url: pooled.url, ats: pooled.ats, mode: pooled.workplace_type, location: pooled.location } : null;
 }
 
@@ -85,8 +88,8 @@ async function refreshUserMatches(store, user, pool, answers, { now = Date.now()
 
 // Everything the app shows you: today's list, your marks, the Tracker.
 async function ownerState(store, user = LAPTOP_USER) {
-  const digest = await currentDigest(store, user);
-  return stateFromDigest(digest, { feedback: await readFeedback(store, user), tracker: await trackerRows(store, user) });
+  const [digest, feedback, tracker] = await Promise.all([currentDigest(store, user), readFeedback(store, user), trackerRows(store, user)]);
+  return stateFromDigest(digest, { feedback, tracker });
 }
 
 // Ask GitHub to run the apply worker (.github/workflows/apply.yml). Needs, in
@@ -107,36 +110,57 @@ async function dispatchApplyRun(user) {
 async function applyState(store, filler, worker, user) {
   // Picks up anything marked Applied on the Jobs page since the last look.
   await apps.syncAppliedFromFeedback(store, user);
-  const resume = await apps.resumeInfo(store, user);
-  const requestedAt = await apps.getSetting(store, user, "applyRunRequestedAt", null);
-  const lastRun = await apps.getSetting(store, user, "lastApplyRun", null);
+  // Independent reads go out together: one round trip's wait, not twelve.
+  const [resume, requestedAt, lastRun, progress, proofs, profile, completeness, settings, applications, answers] = await Promise.all([
+    apps.resumeInfo(store, user),
+    apps.getSetting(store, user, "applyRunRequestedAt", null),
+    apps.getSetting(store, user, "lastApplyRun", null),
+    apps.getSetting(store, user, "applyProgress", null),
+    apps.proofIds(store, user),
+    apps.getApplyProfile(store, user),
+    apps.profileCompleteness(store, user),
+    apps.getApplySettings(store, user),
+    apps.listApplications(store, user),
+    apps.listAnswers(store, user),
+  ]);
+  const asked = requestedAt ? Date.parse(requestedAt) : 0;
+  const pending = Boolean(asked && (!lastRun || lastRun.finishedAt < requestedAt) && Date.now() - asked < 30 * 60000);
+  // The worker writes a heartbeat as it goes; if it stops for 10 minutes it has died.
+  const alive = Boolean(progress && progress.startedAt >= requestedAt && Date.now() - Date.parse(progress.updatedAt) < 10 * 60000);
+  const started = Boolean(progress && progress.startedAt >= (requestedAt || ""));
+  const running = Boolean(worker?.running) || (pending && (!started || alive));
   return {
     // The apply worker: last result, and whether a run is on its way.
     applyRun: {
       last: lastRun,
-      running: Boolean(worker?.running) || Boolean(requestedAt && (!lastRun || lastRun.finishedAt < requestedAt) && Date.now() - Date.parse(requestedAt) < 30 * 60000),
+      running,
       requestedAt,
       where: filler ? "laptop" : "github",
+      // Live: which company, how many done. Only while the run is going.
+      progress: running && started ? { total: progress.total, done: progress.done, current: progress.current } : null,
+      // Asked 4+ minutes ago and GitHub still hasn't started it.
+      stalled: running && !started && !worker?.running && Date.now() - asked > 4 * 60000,
     },
-    proofs: [...(await apps.proofIds(store, user))],
+    proofs: [...proofs],
     fill: filler ? filler.status() : null,
     canFill: Boolean(filler),
     fields: apps.PROFILE_FIELDS,
-    profile: await apps.getApplyProfile(store, user),
+    profile,
     resume: resume ? { name: resume.name, bytes: resume.bytes, at: resume.at } : null,
-    completeness: await apps.profileCompleteness(store, user),
-    settings: await apps.getApplySettings(store, user),
+    completeness,
+    settings,
     supportedAts: apps.AUTO_APPLY_ATS,
-    applications: await apps.listApplications(store, user),
-    answers: await apps.listAnswers(store, user),
+    applications,
+    answers,
   };
 }
 
-function createOwnerApi(store, { log = console.log, crawlDb = null, pool: givenPool = null, canFill = false } = {}) {
+function createOwnerApi(store, { log = console.log, crawlDb = null, pool: givenPool = null, poolLoader = null, canFill = false } = {}) {
   // Matching for "save as my daily list": the live site's exported jobs, or the
   // laptop's crawl database.
   let pool = givenPool;
   const matchPool = () => {
+    if (!pool && poolLoader) pool = poolLoader();
     if (!pool && crawlDb) pool = new (require("./match").JobPool)(crawlDb);
     if (!pool) throw Object.assign(new Error("Matching isn't available here."), { status: 503 });
     return pool;
@@ -159,7 +183,7 @@ function createOwnerApi(store, { log = console.log, crawlDb = null, pool: givenP
       const id = String(body.id || "");
       const action = String(body.action || "");
       if (!id) throw Object.assign(new Error("Missing job id"), { status: 400 });
-      await setFeedback(store, user, id, action, action ? await jobDetails(store, crawlDb, pool, id, user) : null);
+      await setFeedback(store, user, id, action, action ? await jobDetails(store, crawlDb, () => { try { return matchPool(); } catch (_) { return null; } }, id, user) : null);
       // Applied here counts in Auto-apply too (and leaves its queue).
       await apps.syncAppliedFromFeedback(store, user);
       return { ok: true };
@@ -226,6 +250,30 @@ function createOwnerApi(store, { log = console.log, crawlDb = null, pool: givenP
       await apps.saveApplySettings(store, user, body);
       return st(user);
     },
+    // Morning alerts (email / Telegram): see lib/alerts.js.
+    "GET /api/alerts": async (req, user) => alerts.alertsState(store, user),
+    "POST /api/alerts/settings": async (req, user) => {
+      const body = await readJson(req, 4 * 1024);
+      await alerts.saveAlerts(store, user, body);
+      return alerts.alertsState(store, user);
+    },
+    // A one-time code in a link that opens the bot; the bot's webhook finishes it.
+    "POST /api/alerts/link": async (req, user) => {
+      const name = await alerts.botUsername().catch(() => null);
+      if (!name) throw Object.assign(new Error("Telegram isn't set up on the server yet."), { status: 503 });
+      const code = await alerts.startTelegramLink(store, user);
+      return { url: `https://t.me/${name}?start=${code}`, minutes: 15 };
+    },
+    "POST /api/alerts/unlink": async (req, user) => {
+      await alerts.saveAlerts(store, user, { unlinkTelegram: true });
+      return alerts.alertsState(store, user);
+    },
+    "POST /api/alerts/test": async (req, user) => {
+      const result = await alerts.sendTest(store, user);
+      if (!Object.keys(result).length) throw Object.assign(new Error("Turn on email or Telegram first."), { status: 400 });
+      return { result, state: await alerts.alertsState(store, user) };
+    },
+
     // Apply now: work through the queue. Laptop: here, in a headless browser.
     // Live site: GitHub Actions runs it (about 1-5 minutes).
     "POST /api/apply/run": async (req, user) => {

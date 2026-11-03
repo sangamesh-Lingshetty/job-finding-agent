@@ -546,3 +546,16 @@ textarea.input { height: auto; padding: 10px 12px; resize: vertical; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Loading placeholders: the page's shape shows at once, content fills in. */
+.skel { border-radius: 10px; background: linear-gradient(90deg, var(--surface-2) 25%, var(--line) 50%, var(--surface-2) 75%); background-size: 200% 100%; animation: skel 1.3s ease-in-out infinite; }
+.skel--eyebrow { height: 12px; width: 90px; margin-bottom: 14px; }
+.skel--title { height: 34px; width: min(420px, 70%); margin-bottom: 16px; }
+.skel--line { height: 14px; width: min(560px, 90%); margin-bottom: 10px; }
+.skel--short { width: min(340px, 60%); }
+.skel--card { height: 120px; border-radius: var(--radius-sm); }
+.skel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 24px; }
+@keyframes skel { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.run-progress { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-top: 8px; }
+.run-progress > i { display: block; height: 100%; background: var(--primary, currentColor); border-radius: 99px; transition: width .4s ease; }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } .run-progress > i { transition: none; } }

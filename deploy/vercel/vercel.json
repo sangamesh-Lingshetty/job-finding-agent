@@ -33,6 +33,14 @@
       "destination": "/api/owner?route=me/:action"
     },
     {
+      "source": "/api/alerts",
+      "destination": "/api/owner?route=alerts"
+    },
+    {
+      "source": "/api/alerts/:action",
+      "destination": "/api/owner?route=alerts/:action"
+    },
+    {
       "source": "/api/apply",
       "destination": "/api/owner?route=apply"
     },

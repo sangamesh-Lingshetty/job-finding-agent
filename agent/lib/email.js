@@ -8,7 +8,7 @@
 //   AGENT_EMAIL_TO            where to send it (default: AGENT_EMAIL_USER)
 //   AGENT_SITE_URL            optional link to your hosted site in the footer
 
-const { alertable, escapeHtml, toCard } = require("./report");
+const { alertable, eligibilityLabel, escapeHtml, toCard } = require("./report");
 
 function safeHref(url) {
   return /^https?:\/\//i.test(String(url || "")) ? String(url) : "#";
@@ -18,7 +18,7 @@ function renderEmail(cards, { siteUrl = "", date = new Date() } = {}) {
   const day = date.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
   const rows = cards
     .map((card) => {
-      const where = [card.mode, card.location].filter(Boolean).join(" · ");
+      const where = [card.mode, eligibilityLabel(card), card.location].filter(Boolean).join(" · ");
       const why = (card.reasons || []).slice(0, 2).join(" · ");
       return `<tr><td style="padding:14px 0;border-bottom:1px solid #e5e7eb">
         <div style="font:600 16px/1.35 Arial,sans-serif;color:#111827">${escapeHtml(card.title)}</div>

@@ -30,8 +30,23 @@ async function appliedToday(store, userKey) {
 }
 
 // dryRun: fill and report, never submit (even with Auto-submit on).
-async function runApplyWorker(store, userKey, { dryRun = false, limit = 30, log = console.log, launch = null } = {}) {
+async function runApplyWorker(store, userKey, options = {}) {
   const startedAt = now();
+  const log = options.log || console.log;
+  // The page shows this while a run is going: alive, how far, which company.
+  const progress = (extra = {}) => apps.setSetting(store, userKey, "applyProgress", { startedAt, updatedAt: now(), total: 0, done: 0, current: "", ...extra }).catch(() => {});
+  await progress({ current: "Starting up" });
+  try {
+    return await runQueue(store, userKey, { ...options, log }, startedAt, progress);
+  } catch (error) {
+    // Never leave the page on "Applying…" for a run that has died.
+    const run = { startedAt, finishedAt: now(), submit: false, note: `The run stopped early: ${String(error.message).split(/\r?\n/)[0].slice(0, 200)}`, applied: 0, needsYou: 0, readyNotSent: 0, moved: 0, closed: 0, failed: 0, opened: 0 };
+    await apps.setSetting(store, userKey, "lastApplyRun", run).catch(() => {});
+    throw error;
+  }
+}
+
+async function runQueue(store, userKey, { dryRun = false, limit = 30, log = console.log, launch = null }, startedAt, progress) {
   const settings = await apps.getApplySettings(store, userKey);
   const submit = settings.autoSubmit && !dryRun;
   const counts = { applied: 0, needsYou: 0, readyNotSent: 0, moved: 0, closed: 0, failed: 0, opened: 0 };
@@ -54,6 +69,7 @@ async function runApplyWorker(store, userKey, { dryRun = false, limit = 30, log 
   if (!rows.length) return finish("Nothing waiting in the queue.");
 
   const { fillApplication } = require("./filler");
+  await progress({ total: rows.length, current: "Opening the browser" });
   const browser = await (launch || (() => require("./forms").launchBrowser({ headless: true })))();
   const screenDir = fs.mkdtempSync(path.join(os.tmpdir(), "nextoffer-proof-"));
   let failuresInRow = 0;
@@ -69,6 +85,7 @@ async function runApplyWorker(store, userKey, { dryRun = false, limit = 30, log 
         break;
       }
       counts.opened += 1;
+      await progress({ total: rows.length, done: counts.opened - 1, current: `${row.company} · ${row.title}`.slice(0, 120) });
       await apps.logApplicationEvent(store, row.id, "worker_started", submit ? "Filling, and submitting if every answer is yours" : "Filling (Auto-submit is off)");
       let result;
       try {

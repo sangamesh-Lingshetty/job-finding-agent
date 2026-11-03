@@ -10,8 +10,11 @@
 //   SUPABASE_DB_URL                       everyone's data (Transaction pooler link)
 //   ADMIN_EMAILS                          who sees the admin view
 //   GITHUB_DISPATCH_TOKEN, GITHUB_REPOSITORY   Apply now (lib/applyApi.js)
+//   TELEGRAM_TOKEN                        Telegram link + test alert (lib/alerts.js)
+//   AGENT_EMAIL_USER, AGENT_EMAIL_APP_PASSWORD   the test email
 
 const accounts = require("../lib/accounts");
+const { rememberAccount } = require("../lib/alerts");
 const { rateLimiter } = require("../lib/api");
 const { createOwnerApi } = require("../lib/applyApi");
 const { deleteUserData, openStore } = require("../lib/store");
@@ -26,13 +29,9 @@ async function ownerApi() {
   if (handle) return { handle, store };
   if (!process.env.SUPABASE_DB_URL && !process.env.TURSO_DATABASE_URL) throw Object.assign(new Error("The database isn't connected yet: add SUPABASE_DB_URL in Vercel."), { status: 503 });
   store = await openStore();
-  let pool = null;
-  try {
-    pool = loadPool().pool;
-  } catch (_) {
-    // Job lookups fall back to each person's list.
-  }
-  handle = createOwnerApi(store, { pool, canFill: false, log: console.log });
+  // The job pool is large: load it only when something needs it (matching a
+  // resume, looking up a job), never for ordinary page loads.
+  handle = createOwnerApi(store, { poolLoader: () => loadPool().pool, canFill: false, log: console.log });
   return { handle, store };
 }
 
@@ -99,7 +98,9 @@ module.exports = async function owner(req, res) {
 
     req.url = `/api/${route}${query ? `?${query}` : ""}`;
     req.parsedBody = body;
-    const { handle: api } = await ownerApi();
+    const { handle: api, store: db } = await ownerApi();
+    // Alerts go to the address they signed up with.
+    await rememberAccount(db, user).catch(() => {});
     if (!(await api(req, res, user.id))) sendJson(res, 404, { error: "Not found" });
   } catch (error) {
     console.error(error);

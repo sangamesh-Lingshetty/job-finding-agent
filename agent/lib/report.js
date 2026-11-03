@@ -25,6 +25,14 @@ function ageLabel(days) {
   return `${Math.floor(days)} days ago`;
 }
 
+// "Remote in India" for a role based in India, "Open to India" for a posting that states it, "Likely open to India" for worldwide
+// or unrestricted remote roles. Empty when it isn't a remote job or can't tell.
+function eligibilityLabel(card) {
+  if (card.mode !== "remote") return "";
+  if (card.eligibility === "yes" && card.remoteScope === "india") return "Remote in India";
+  return card.eligibility === "yes" ? "Open to India" : card.eligibility === "likely" ? "Likely open to India" : "";
+}
+
 function toCard(item, now) {
   const firstSeenDays = ageDays(item.job.first_seen, now);
   return {
@@ -41,6 +49,11 @@ function toCard(item, now) {
     live: item.job.live_status === "live",
     liveCheckedAt: item.job.live_checked_at || null,
     isNew: firstSeenDays !== null && firstSeenDays <= 1,
+    firstSeen: item.job.first_seen || null,
+    // Can someone in India take this remote job? yes / likely / unknown, and why.
+    eligibility: item.location.indiaEligible || "",
+    remoteScope: item.location.remoteScope || "",
+    eligibilityNote: item.location.reason || "",
     url: safeUrl(item.job.url),
     reasons: item.reasons,
     cautions: item.cautions,
@@ -218,4 +231,4 @@ async function sendTelegram(db, evaluations, profile, { log = console.log, now =
   return { sent: fresh.length };
 }
 
-module.exports = { ALERT_WINDOW_HOURS, OUT_DIR, alertable, buildAppState, escapeHtml, profileSummary, renderHtml, renderPublicPage, sendTelegram, stateFromDigest, toCard, writeDigest };
+module.exports = { eligibilityLabel, ALERT_WINDOW_HOURS, OUT_DIR, alertable, buildAppState, escapeHtml, profileSummary, renderHtml, renderPublicPage, sendTelegram, stateFromDigest, toCard, writeDigest };

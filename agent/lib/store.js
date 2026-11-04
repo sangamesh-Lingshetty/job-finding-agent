@@ -323,13 +323,19 @@ function remoteStore(client) {
 // (TURSO_DATABASE_URL), else the local database (db, opened if omitted).
 // pgSchema (tests): a separate Postgres schema, so test rows never touch your
 // real tables (see postgresStore).
+// Which backend: a link named in options wins over the environment (a test
+// opening a file: database must never fall through to the real Supabase link);
+// `db` is only the local fallback and says nothing about the choice.
+function chooseBackend(options = {}, env = process.env) {
+  const explicit = "pgUrl" in options || "url" in options;
+  const pgUrl = explicit ? options.pgUrl : env.SUPABASE_DB_URL;
+  const url = explicit ? options.url : env.TURSO_DATABASE_URL;
+  return { backend: pgUrl ? "postgres" : url ? "turso" : "local", pgUrl, url };
+}
+
 async function openStore(options = {}) {
-  // A backend asked for by name wins over the environment: a test opening a
-  // file: database must never fall through to the real Supabase link.
-  const explicit = "pgUrl" in options || "url" in options || "db" in options;
   const { pgSchema = null, authToken = process.env.TURSO_AUTH_TOKEN, db = null } = options;
-  const pgUrl = explicit ? options.pgUrl : process.env.SUPABASE_DB_URL;
-  const url = explicit ? options.url : process.env.TURSO_DATABASE_URL;
+  const { pgUrl, url } = chooseBackend(options);
   let store;
   if (pgUrl) {
     const postgres = require("postgres");
@@ -417,4 +423,4 @@ async function copyOwnerData(source, target, { userKey = null } = {}) {
   return counts;
 }
 
-module.exports = { OWNER_SCHEMA, OWNER_TABLES, copyOwnerData, deleteUserData, ensureOwnerSchema, localStore, openStore, postgresStore, remoteStore, toPostgres };
+module.exports = { chooseBackend, OWNER_SCHEMA, OWNER_TABLES, copyOwnerData, deleteUserData, ensureOwnerSchema, localStore, openStore, postgresStore, remoteStore, toPostgres };

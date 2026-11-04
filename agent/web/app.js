@@ -14,6 +14,8 @@ function startApp() {
   // The live site, signed in as you: your app, with a Sign out button.
   const HOSTED = Boolean(S.hosted);
   if (PUBLIC) document.querySelectorAll("[data-owner]").forEach((el) => el.remove());
+  // The Admin link is only for the operator (ADMIN_EMAILS).
+  if (!S.admin) document.querySelectorAll("[data-admin]").forEach((el) => el.remove());
   // Sign in only exists on the live site, for you.
   if (!PUBLIC || !location.protocol.startsWith("http")) document.querySelectorAll("[data-public-only]").forEach((el) => el.remove());
   if (HOSTED) {
@@ -48,6 +50,28 @@ function startApp() {
     return { id: job.id, action, company: job.company, title: job.title, url: job.url, location: job.location, at: new Date().toISOString() };
   }
 
+  // Whatever the person just clicked shows a spinner until its request is back
+  // (Save, Applied, Hide, Apply now, ...). Every request goes through busy().
+  let lastClick = null;
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest && e.target.closest("button, a.btn, .toggle");
+    lastClick = el && !el.disabled ? { el, at: performance.now() } : null;
+  }, true);
+  document.addEventListener("submit", (e) => {
+    const el = e.submitter || (e.target.querySelector && e.target.querySelector("button[type=submit], button:not([type])"));
+    lastClick = el ? { el, at: performance.now() } : null;
+  }, true);
+  function busy(promise) {
+    const hit = lastClick && performance.now() - lastClick.at < 800 ? lastClick.el : null;
+    lastClick = null;
+    if (!hit) return promise;
+    hit.classList.add("is-busy");
+    hit.setAttribute("aria-busy", "true");
+    const done = () => { hit.classList.remove("is-busy"); hit.removeAttribute("aria-busy"); };
+    promise.then(done, done);
+    return promise;
+  }
+
   async function persist(id, action) {
     if (!SERVER) {
       try { localStorage.setItem(KEY, JSON.stringify(feedback)); } catch (_) { /* ignore */ }
@@ -72,7 +96,7 @@ function startApp() {
     if (action) tracker.set(id, { ...(tracker.get(id) || (job ? trackerRowFrom(job, action) : { id })), action, at: new Date().toISOString() });
     else tracker.delete(id);
     updateCounts();
-    const ok = await persist(id, action);
+    const ok = await busy(persist(id, action));
     if (!ok) {
       if (previous) feedback[id] = previous; else delete feedback[id];
       toast("Couldn't save. Is the agent server still running?");
@@ -205,6 +229,10 @@ function startApp() {
     const where = job.mode === "remote" ? (job.location || "Remote") : (job.cities?.length ? job.cities.map(cityName).join(", ") : job.location);
     const reasons = (job.reasons || []).map((r) => `<li class="ok">${I.checkCircle}<span>${esc(r)}</span></li>`).join("");
     const cautions = (job.cautions || []).map((r) => `<li class="risk">${I.warn}<span>${esc(r)}</span></li>`).join("");
+    // What the posting asks for that your resume has / doesn't mention.
+    const gap = (job.skillsHave?.length || job.skillsMissing?.length)
+      ? `<li class="gap"><span class="gap__label">Skills in this posting</span>${(job.skillsHave || []).map((k) => `<span class="chip chip--live" title="On your resume">${I.check}${esc(k)}</span>`).join("")}${(job.skillsMissing || []).map((k) => `<span class="chip" title="Not on your resume: add it if you have it, or learn it">${esc(k)}</span>`).join("")}</li>`
+      : "";
     return `<article class="job${action === "applied" ? " is-applied" : ""}" data-id="${esc(job.id)}" style="--i:${Math.min(index, 14)}">
       ${avatar(job.company)}
       <div class="job__main">
@@ -220,7 +248,7 @@ function startApp() {
           ${action === "applied" ? `<span class="chip chip--live">${I.check}Applied</span>` : ""}
         </div>
         <div class="job__why">
-          <ul class="why-list">${reasons}${cautions}</ul>
+          <ul class="why-list">${reasons}${cautions}${gap}</ul>
         </div>
         <div class="job__foot">
           <button class="btn btn--ghost" data-act="why" aria-expanded="false">Why this job ${I.chevron}</button>
@@ -641,6 +669,8 @@ function startApp() {
         <span><b>Email</b> to ${esc(a.accountEmail || S.user?.email || "your address")}${a.emailAvailable ? "" : " <em>(sending isn't set up on the server yet)</em>"}</span></label>
       <label class="auto-switch"><input type="checkbox" id="alertTelegram"${a.telegram ? " checked" : ""}${a.telegramLinked ? "" : " disabled"}>
         <span><b>Telegram</b> ${a.telegramLinked ? "connected" : a.telegramAvailable ? "not connected yet" : "<em>(not set up on the server yet)</em>"}</span></label>
+      <label class="auto-switch"><input type="checkbox" id="alertReminders"${a.reminders ? " checked" : ""}>
+        <span><b>Follow-up reminders</b> · a nudge once, a week after you apply with no reply, and a place to record what happened</span></label>
       <div class="form-actions">
         ${a.telegramLinked ? '<button class="btn" id="alertUnlink" type="button">Disconnect Telegram</button>' : a.telegramAvailable ? '<button class="btn" id="alertLink" type="button">Connect Telegram</button>' : ""}
         <label class="muted">Only matches scoring
@@ -662,6 +692,7 @@ function startApp() {
       };
       document.getElementById("alertEmail").addEventListener("change", (e) => save("/api/alerts/settings", { email: e.target.checked }, "Saved."));
       document.getElementById("alertTelegram").addEventListener("change", (e) => save("/api/alerts/settings", { telegram: e.target.checked }, "Saved."));
+      document.getElementById("alertReminders").addEventListener("change", (e) => save("/api/alerts/settings", { reminders: e.target.checked }, "Saved."));
       document.getElementById("alertScore").addEventListener("change", (e) => save("/api/alerts/settings", { minScore: Number(e.target.value) }, "Saved."));
       document.getElementById("alertUnlink")?.addEventListener("click", () => save("/api/alerts/unlink", {}, "Telegram disconnected."));
       document.getElementById("alertLink")?.addEventListener("click", async () => {
@@ -717,7 +748,10 @@ function startApp() {
   const CITY_CHOICES = ["bengaluru", "hyderabad", "pune", "chennai", "mumbai", "delhi-ncr", "kolkata", "ahmedabad", "kochi", "coimbatore", "jaipur", "chandigarh"];
   const NOTICE_CHOICES = [[0, "Immediate"], [15, "15 days"], [30, "30 days"], [60, "60 days"], [90, "90 days"]];
 
-  async function api(path, body) {
+  function api(path, body) {
+    return busy(request(path, body));
+  }
+  async function request(path, body) {
     const res = await fetch(path, { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
@@ -1616,24 +1650,33 @@ function startApp() {
     for (const key of ["today", "jobs", "tracker", "profile", "apply"]) ROUTES[key] = viewLogin;
   }
   ROUTES.privacy = viewPrivacy;
+  ROUTES.numbers = viewNumbers;
+  if (S.admin) ROUTES.admin = viewAdmin;
 
   // Log in, or create an account: the same page, two modes.
   function viewLogin(mode = location.hash.includes("signup") ? "signup" : "login") {
     const signup = mode === "signup";
-    main.innerHTML = `<div class="view login">
-      <p class="eyebrow">Your job agent</p>
-      <h1>${signup ? "Create your account" : "Log in"}</h1>
-      <p class="lede">${signup ? "Free. Upload your resume once: you get your own matched jobs every morning, auto-apply, and a tracker of every application." : "Your matched jobs, auto-apply and tracker."}</p>
-      <form id="loginForm" class="panel card-surface login__form" novalidate>
-        <label class="form-field"><span>Email</span><input class="input" id="loginEmail" name="email" type="email" autocomplete="email" required></label>
-        <label class="form-field"><span>Password${signup ? " (8+ characters)" : ""}</span><input class="input" id="loginPassword" name="password" type="password" autocomplete="${signup ? "new-password" : "current-password"}" minlength="8" required></label>
-        ${signup ? `<label class="auto-switch"><input type="checkbox" id="loginConsent"><span>I agree that my resume and the details I enter are stored to match me with jobs and apply on my behalf, as described in <a href="#/privacy">Privacy</a>. I can delete my account and all of it at any time.</span></label>` : ""}
-        <p class="form-error" id="loginError" role="alert" hidden></p>
-        <p class="form-ok" id="loginInfo" role="status" hidden></p>
-        <button class="btn btn--primary" type="submit">${signup ? "Create account" : "Log in"}</button>
-        <p class="muted login__switch">${signup ? `Already have an account? <a href="#/login" data-mode="login">Log in</a>` : `New here? <a href="#/login?signup" data-mode="signup">Create an account</a>`}</p>
-      </form>
-    </div>`;
+    main.innerHTML = `<div class="auth-wrap"><div class="auth">
+      <div class="auth__head">
+        <span class="auth__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 22V10l14 12V10"/></svg></span>
+        <h1>${signup ? "Create your account" : "Welcome back"}</h1>
+        <p>${signup ? "Free. Upload your resume once: your own matched jobs every morning, auto-apply, and a tracker of every application." : "Your matched jobs, auto-apply and tracker."}</p>
+      </div>
+      <div class="panel card-surface auth__card">
+        <a class="btn btn--google" id="googleBtn" href="/api/google"${S.google === false ? ' aria-disabled="true"' : ""}><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Continue with Google</a>
+        <div class="divider">or with email</div>
+        <form id="loginForm" class="login__form-inner" novalidate>
+          <label class="form-field"><span>Email</span><input class="input" id="loginEmail" name="email" type="email" autocomplete="email" required></label>
+          <label class="form-field"><span>Password${signup ? " (8+ characters)" : ""}</span><input class="input" id="loginPassword" name="password" type="password" autocomplete="${signup ? "new-password" : "current-password"}" minlength="8" required></label>
+          ${signup ? `<label class="auto-switch"><input type="checkbox" id="loginConsent"><span>I agree that my resume and the details I enter are stored to match me with jobs and apply on my behalf, as described in <a href="#/privacy">Privacy</a>. I can delete my account and all of it at any time.</span></label>` : ""}
+          <p class="form-error" id="loginError" role="alert" hidden></p>
+          <p class="form-ok" id="loginInfo" role="status" hidden></p>
+          <button class="btn btn--primary" type="submit">${signup ? "Create account" : "Log in"}</button>
+          <p class="muted login__switch">${signup ? `Already have an account? <a href="#/login" data-mode="login">Log in</a>` : `New here? <a href="#/login?signup" data-mode="signup">Create an account</a>`}</p>
+        </form>
+      </div>
+      <p class="auth__legal">By continuing you agree to <a href="#/privacy">how your data is used</a>.</p>
+    </div></div>`;
     animateIn(main);
     const form = document.getElementById("loginForm");
     const box = document.getElementById("loginError");
@@ -1644,6 +1687,18 @@ function startApp() {
       viewLogin(e.currentTarget.dataset.mode);
     });
     const show = (el, html) => { el.innerHTML = html; el.hidden = false; };
+    document.getElementById("googleBtn").addEventListener("click", (e) => {
+      if (S.google === false) {
+        e.preventDefault();
+        show(info, `${I.info}<span>Google sign-in isn't switched on yet. Use your email for now.</span>`);
+        return;
+      }
+      e.currentTarget.classList.add("is-busy");
+    });
+    if (window.__AUTH_ERROR__) {
+      show(box, `${I.warn}<span>${esc(window.__AUTH_ERROR__)}</span>`);
+      window.__AUTH_ERROR__ = "";
+    }
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const button = form.querySelector("button[type=submit]");
@@ -1652,11 +1707,11 @@ function startApp() {
       if (signup && !document.getElementById("loginConsent").checked) return show(box, `${I.warn}<span>Please agree to how your data is used to create an account.</span>`);
       button.disabled = true;
       try {
-        const res = await fetch(signup ? "/api/signup" : "/api/login", {
+        const res = await busy(fetch(signup ? "/api/signup" : "/api/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email: document.getElementById("loginEmail").value, password: document.getElementById("loginPassword").value, consent: signup ? true : undefined }),
-        });
+        }));
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.confirm) {
           show(info, `${I.checkCircle}<span>Check your email and open the link we sent to finish creating your account.</span>`);
@@ -1673,6 +1728,87 @@ function startApp() {
       }
       button.disabled = false;
     });
+  }
+
+  // Is the product healthy? Totals and times only, never anyone's data (admin only).
+  async function viewAdmin() {
+    main.innerHTML = `<div class="view"><p class="eyebrow">Admin</p><h1>Product health</h1><div class="skel-grid"><div class="skel skel--card"></div><div class="skel skel--card"></div><div class="skel skel--card"></div></div></div>`;
+    let d;
+    try {
+      d = await api("/api/admin/stats");
+    } catch (error) {
+      main.innerHTML = `<div class="view"><p class="eyebrow">Admin</p><h1>Product health</h1><p class="form-error">${I.warn}<span>${esc(error.message)}</span></p></div>`;
+      return;
+    }
+    const tile = (value, label, note = "", bad = false) => `<div class="stat card-surface${bad ? " stat--bad" : ""}"><b class="stat__n" data-count="${Number(value) || 0}">0</b><span class="stat__label">${esc(label)}</span>${note ? `<span class="stat__note">${esc(note)}</span>` : ""}</div>`;
+    const step = (name, label) => {
+      const s = d.steps[name];
+      return `<li><b>${esc(label)}</b> <span class="muted">${s ? esc(timeAgo(s.at)) : "has not run yet"}</span>${s ? ` <span class="muted">· ${esc(Object.entries(s).filter(([k]) => k !== "at").map(([k, v]) => k + " " + v).join(", "))}</span>` : ""}</li>`;
+    };
+    const queue = Object.entries(d.applications).map(([k, v]) => `<span class="chip">${esc(STATUS_LABEL[k] || k)} ${fmt(v)}</span>`).join("");
+    main.innerHTML = `<div class="view">
+      <p class="eyebrow">Admin</p>
+      <h1>Product health</h1>
+      <p class="lede">Counts and times only. Nothing here shows who anyone is or what they applied to.</p>
+      <div class="stat-grid">
+        ${tile(d.accounts, "accounts", fmt(d.withResume) + " with a resume")}
+        ${tile(d.lists.count, "daily lists", d.lists.newest ? "newest built " + timeAgo(d.lists.newest) : "none yet")}
+        ${tile(d.lists.stale, "lists older than 36 hours", d.lists.stale ? "the daily run is not reaching them" : "all fresh", d.lists.stale > 0)}
+        ${tile(d.autoSubmitOn, "people with Auto-submit on")}
+        ${tile(d.appliedToday, "applications sent in 24 hours")}
+        ${tile(d.applyRuns24h.failed, "apply failures in 24 hours", fmt(d.applyRuns24h.runs) + " runs, " + fmt(d.applyRuns24h.applied) + " applied", d.applyRuns24h.failed > 0)}
+      </div>
+      <h2 class="section-title">The daily run</h2>
+      <ul class="plain-list">${step("refresh", "Refresh lists")}${step("alerts", "Alerts")}${step("apply", "Auto-apply")}</ul>
+      <h2 class="section-title">All applications by status</h2>
+      <div class="chips">${queue || '<span class="muted">None yet</span>'}</div>
+      <h2 class="section-title">Latest failures</h2>
+      ${d.failures.length ? `<ul class="plain-list">${d.failures.map((f) => `<li><b>${esc(f.ats || "?")}</b> <span class="muted">${esc(timeAgo(f.at))}</span> ${esc(f.reason)}</li>`).join("")}</ul>` : '<p class="muted">No failures.</p>'}
+    </div>`;
+    animateIn(main);
+  }
+
+  // Anonymous totals, counted from the live database each morning (stats.json).
+  async function viewNumbers() {
+    main.innerHTML = `<div class="view"><p class="eyebrow">Numbers</p><h1>What NextOffer has done</h1><div class="skel-grid"><div class="skel skel--card"></div><div class="skel skel--card"></div><div class="skel skel--card"></div></div></div>`;
+    let d = null;
+    try {
+      const res = await fetch("/stats.json", { cache: "no-cache" });
+      if (res.ok) d = await res.json();
+    } catch (_) {
+      // Shown below.
+    }
+    if (!d) {
+      main.innerHTML = `<div class="view"><p class="eyebrow">Numbers</p><h1>What NextOffer has done</h1>${emptyState("Numbers aren't available here", "They're published with the live site each morning.")}</div>`;
+      return;
+    }
+    const tile = (value, label, note = "") => `<div class="stat card-surface reveal"><b class="stat__n" data-count="${Number(value) || 0}">0</b><span class="stat__label">${esc(label)}</span>${note ? `<span class="stat__note">${esc(note)}</span>` : ""}</div>`;
+    const q = d.search || {};
+    const pr = d.product;
+    const answered = pr?.answered || 0;
+    main.innerHTML = `<div class="view">
+      <p class="eyebrow">Numbers</p>
+      <h1>What NextOffer has done</h1>
+      <p class="lede">Real totals, counted from the live database. They update every morning (last: ${esc(timeAgo(d.generatedAt))}). No names, no companies: counts only.</p>
+      <h2 class="section-title">The search</h2>
+      <div class="stat-grid">
+        ${tile(q.boards, "company career pages watched", `${fmt(q.boardsReachable || 0)} reachable now`)}
+        ${tile(q.openJobs, "open jobs found")}
+        ${tile(q.newToday, "new in the last 24 hours")}
+        ${tile(q.newThisWeek, "new this week")}
+      </div>
+      <p class="muted">Read straight from ${fmt(q.sources || 0)} applicant-tracking systems (Greenhouse, Lever, Ashby, Workday and more). No job-board scraping, no paid API.</p>
+      ${pr ? `<h2 class="section-title">The product</h2>
+      <div class="stat-grid">
+        ${tile(pr.accounts, "people with an account")}
+        ${tile(pr.applications, "applications sent")}
+        ${tile(pr.sentByTheAgent, "sent by the agent on its own", "filled from the person's facts, confirmed by the site")}
+        ${tile(pr.interviews + pr.offers, "interviews or offers", answered ? `of ${fmt(answered)} answered` : "tracked by each person")}
+      </div>
+      <p class="muted">Outcomes are marked by the people who applied, so they only count answers people have recorded.</p>` : ""}
+      <div class="note">${I.info}<div>Want your own matches and applications tracked? <a href="#/login?signup">Create a free account</a>.</div></div>
+    </div>`;
+    animateIn(main);
   }
 
   function viewPrivacy() {
@@ -1737,8 +1873,42 @@ function startApp() {
     location.reload();
   });
   window.addEventListener("hashchange", route);
+  initTheme();
   statusPill();
   route();
+}
+
+// System / Light / Dark. "System" follows the device and is the default.
+function initTheme() {
+  const button = document.getElementById("themeToggle");
+  if (!button) return;
+  const order = ["system", "light", "dark"];
+  const current = () => {
+    try {
+      const saved = localStorage.getItem("nextoffer-theme");
+      return saved === "light" || saved === "dark" ? saved : "system";
+    } catch (_) {
+      return "system";
+    }
+  };
+  const apply = (pref) => {
+    const root = document.documentElement;
+    if (pref === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", pref);
+    root.setAttribute("data-theme-pref", pref);
+    const label = "Theme: " + pref.charAt(0).toUpperCase() + pref.slice(1);
+    button.setAttribute("aria-label", label);
+    button.title = label + " (click to change)";
+  };
+  apply(current());
+  button.addEventListener("click", () => {
+    const next = order[(order.indexOf(current()) + 1) % order.length];
+    try {
+      if (next === "system") localStorage.removeItem("nextoffer-theme"); else localStorage.setItem("nextoffer-theme", next);
+    } catch (_) {
+      // The choice still applies until the page is closed.
+    }
+    apply(next);
+  });
 }
 
 // The live site serves the public page to everyone. If you're logged in, load
@@ -1749,6 +1919,11 @@ function startApp() {
   if (S.mode !== "public" || !location.protocol.startsWith("http")) return startApp();
   const json = { "Content-Type": "application/json", Accept: "application/json" };
   // Back from the email confirmation link: the login is in the address, once.
+  // Back from Google (or the email link) with a problem: show it on the login page.
+  if (/error_description=/.test(location.hash)) {
+    window.__AUTH_ERROR__ = String(new URLSearchParams(location.hash.replace(/^#/, "")).get("error_description") || "") || "Sign-in didn't work. Please try again.";
+    history.replaceState(null, "", location.pathname + "#/login");
+  }
   const fromLink = /access_token=/.test(location.hash) ? Object.fromEntries(new URLSearchParams(location.hash.replace(/^#/, ""))) : null;
   const adopted = fromLink
     ? fetch("/api/adopt", { method: "POST", headers: json, body: JSON.stringify({ access_token: fromLink.access_token, refresh_token: fromLink.refresh_token }) })
@@ -1762,8 +1937,9 @@ function startApp() {
       fetch("/api/owner/state", { headers: json }).then((res) => (res.ok ? res.json() : null)).catch(() => null),
     ]))
     .then(([session, state]) => {
+      if (typeof session.google === "boolean") window.__STATE__ = { ...window.__STATE__, google: session.google };
       if (!session.user || !state) return;
-      window.__STATE__ = { ...state, mode: "private", hosted: true, user: session.user, admin: session.admin, maxUploadMb: S.maxUploadMb };
+      window.__STATE__ = { ...state, mode: "private", hosted: true, user: session.user, admin: session.admin, google: typeof session.google === "boolean" ? session.google : S.google, maxUploadMb: S.maxUploadMb };
     })
     .catch(() => {})
     .finally(startApp);

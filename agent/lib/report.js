@@ -54,6 +54,9 @@ function toCard(item, now) {
     eligibility: item.location.indiaEligible || "",
     remoteScope: item.location.remoteScope || "",
     eligibilityNote: item.location.reason || "",
+    // Skills the posting names that your resume has / doesn't mention.
+    skillsHave: item.skillGap?.have || [],
+    skillsMissing: item.skillGap?.missing || [],
     url: safeUrl(item.job.url),
     reasons: item.reasons,
     cautions: item.cautions,

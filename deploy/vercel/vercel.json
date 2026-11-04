@@ -7,6 +7,12 @@
   "installCommand": "npm install --omit=dev --no-audit --no-fund",
   "buildCommand": "node -e \"console.log('Prebuilt by agent/run.js export-site')\"",
   "outputDirectory": "public",
+  "crons": [
+    {
+      "path": "/api/cron",
+      "schedule": "0 1 * * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/healthz",
@@ -17,7 +23,7 @@
       "destination": "/api/guest?route=:route"
     },
     {
-      "source": "/api/:route(login|logout|session|signup|adopt|tracker|feedback)",
+      "source": "/api/:route(login|logout|session|signup|adopt|tracker|feedback|google)",
       "destination": "/api/owner?route=:route"
     },
     {
@@ -31,6 +37,10 @@
     {
       "source": "/api/me/:action",
       "destination": "/api/owner?route=me/:action"
+    },
+    {
+      "source": "/api/admin/stats",
+      "destination": "/api/owner?route=admin/stats"
     },
     {
       "source": "/api/alerts",

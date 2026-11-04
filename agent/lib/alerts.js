@@ -20,7 +20,9 @@ const { eligibilityLabel, escapeHtml } = require("./report");
 const WINDOW_HOURS = 48;
 const KEEP_DAYS = 30;
 const LIMITS = { email: 20, telegram: 10 };
-const DEFAULTS = { email: true, telegram: false, telegramChatId: "", minScore: 70 };
+const DEFAULTS = { email: true, telegram: false, telegramChatId: "", minScore: 70, reminders: true };
+const REMIND_AFTER_DAYS = 7;
+const REMIND_UNTIL_DAYS = 30;
 const LINK_MINUTES = 15;
 
 async function getAlerts(store, user) {
@@ -33,6 +35,7 @@ async function saveAlerts(store, user, patch = {}) {
   const next = { ...current };
   if (patch.email !== undefined) next.email = Boolean(patch.email);
   if (patch.telegram !== undefined) next.telegram = Boolean(patch.telegram);
+  if (patch.reminders !== undefined) next.reminders = Boolean(patch.reminders);
   if (patch.minScore !== undefined) next.minScore = Math.min(95, Math.max(50, Math.round(Number(patch.minScore)) || current.minScore));
   if (patch.unlinkTelegram) Object.assign(next, { telegram: false, telegramChatId: "" });
   if (!next.telegramChatId) next.telegram = false;
@@ -79,9 +82,9 @@ const safeLink = (url) => (/^https?:\/\//i.test(String(url || "")) ? String(url)
 
 // The real senders. Tests pass their own.
 const realDeliver = {
-  async email(to, cards, { now = Date.now(), text = null } = {}) {
+  async email(to, cards, { now = Date.now(), text = null, subject = null } = {}) {
     if (!gmailConfigured()) return { skipped: "email isn't set up on the server (AGENT_EMAIL_USER, AGENT_EMAIL_APP_PASSWORD)" };
-    const message = cards.length ? renderEmail(cards, { siteUrl: siteUrl(), date: new Date(now) }) : { subject: "NextOffer test alert", html: `<p>${escapeHtml(text)}</p>`, text };
+    const message = cards.length ? renderEmail(cards, { siteUrl: siteUrl(), date: new Date(now) }) : { subject: subject || "NextOffer test alert", html: `<p style="font:14px/1.6 Arial,sans-serif;white-space:pre-line">${escapeHtml(text)}</p>`, text };
     const manage = siteUrl() ? `<p style="font:12px Arial,sans-serif;color:#9ca3af;margin:12px 16px">Don't want these? Turn them off in <a href="${escapeHtml(siteUrl())}/#/profile">Profile → Morning alerts</a>.</p>` : "";
     const transport = require("nodemailer").createTransport({ service: "gmail", auth: { user: process.env.AGENT_EMAIL_USER, pass: process.env.AGENT_EMAIL_APP_PASSWORD } });
     await transport.sendMail({ from: `NextOffer <${process.env.AGENT_EMAIL_USER}>`, to, ...message, html: message.html + manage });
@@ -101,6 +104,34 @@ const realDeliver = {
     return { sent: cards.length };
   },
 };
+
+// Applications sent 7-30 days ago with no outcome marked, not reminded about yet.
+// Silence is the usual answer to an application; a nudge to follow up (and to
+// record what happened, which feeds the Numbers page) is the useful part.
+async function dueReminders(store, user, now, reminded = {}) {
+  const newest = new Date(now - REMIND_AFTER_DAYS * 86400000).toISOString();
+  const oldest = new Date(now - REMIND_UNTIL_DAYS * 86400000).toISOString();
+  const rows = await store.all(
+    "SELECT id, company, title, applied_at FROM applications WHERE user_key = ? AND status = 'applied' AND (outcome IS NULL OR outcome = '') AND applied_at <= ? AND applied_at >= ? ORDER BY applied_at",
+    [user, newest, oldest],
+  );
+  return rows.filter((row) => !reminded[row.id]).slice(0, 8);
+}
+
+function reminderText(rows, now) {
+  const lines = rows.map((row) => {
+    const days = Math.max(1, Math.round((now - Date.parse(row.applied_at)) / 86400000));
+    return "• " + row.title + " · " + row.company + " (" + days + " days ago)";
+  });
+  const site = siteUrl();
+  return [
+    rows.length + (rows.length === 1 ? " application has" : " applications have") + " had no reply yet.",
+    "",
+    ...lines,
+    "",
+    "A short follow-up to the recruiter often helps. Got an answer already? Record it" + (site ? ": " + site + "/#/apply" : " in Auto-apply."),
+  ].join("\n");
+}
 
 // One person's morning alerts. skip: channels to leave out (see run.js).
 async function notifyUser(store, user, { now = Date.now(), deliver = realDeliver, skip = [] } = {}) {
@@ -125,13 +156,36 @@ async function notifyUser(store, user, { now = Date.now(), deliver = realDeliver
     for (const card of cards) sent[channel][card.id] = stamp;
     await apps.setSetting(store, user, "alertsSent", sent);
   }
+  // Follow-up reminders go out on the channels that are on, once per application.
+  if (alerts.reminders) {
+    const reminded = await apps.getSetting(store, user, "remindersSent", {});
+    const due = await dueReminders(store, user, now, reminded);
+    if (due.length) {
+      const text = reminderText(due, now);
+      let delivered = 0;
+      if (alerts.email && email && !skip.includes("email")) {
+        const out = await deliver.email(email, [], { now, text, subject: "Follow up: " + due.length + " application" + (due.length === 1 ? "" : "s") + " with no reply" });
+        if (!out.skipped) delivered += 1;
+      }
+      if (alerts.telegram && alerts.telegramChatId && !skip.includes("telegram")) {
+        const out = await deliver.telegram(alerts.telegramChatId, [], { now, text });
+        if (!out.skipped) delivered += 1;
+      }
+      if (delivered) {
+        const stamp2 = new Date(now).toISOString();
+        for (const row of due) reminded[row.id] = stamp2;
+        await apps.setSetting(store, user, "remindersSent", reminded);
+        result.reminders = due.length;
+      }
+    }
+  }
   return result;
 }
 
 // Everyone with alerts on. A failure for one person never stops the others.
 async function notifyAll(store, { now = Date.now(), deliver = realDeliver, log = console.log, skipOwner = null } = {}) {
   const users = await store.all("SELECT DISTINCT user_key FROM owner_digest");
-  const totals = { users: 0, emails: 0, telegrams: 0, failed: 0 };
+  const totals = { users: 0, emails: 0, telegrams: 0, reminders: 0, failed: 0 };
   for (const { user_key: user } of users) {
     const skip = skipOwner && user === skipOwner.user ? skipOwner.channels : [];
     try {
@@ -139,6 +193,7 @@ async function notifyAll(store, { now = Date.now(), deliver = realDeliver, log =
       totals.users += 1;
       totals.emails += result.email?.sent || 0;
       totals.telegrams += result.telegram?.sent || 0;
+      totals.reminders += result.reminders || 0;
       if (result.email?.sent || result.telegram?.sent) log(`  ${user}: ${result.email?.sent || 0} email, ${result.telegram?.sent || 0} Telegram`);
     } catch (error) {
       totals.failed += 1;
@@ -200,10 +255,11 @@ async function alertsState(store, user) {
     telegram: alerts.telegram,
     telegramLinked: Boolean(alerts.telegramChatId),
     minScore: alerts.minScore,
+    reminders: alerts.reminders,
     accountEmail: await apps.getSetting(store, user, "accountEmail", null),
     emailAvailable: gmailConfigured(),
     telegramAvailable: telegramConfigured(),
   };
 }
 
-module.exports = { WINDOW_HOURS, alertsState, botUsername, completeTelegramLink, freshCards, getAlerts, notifyAll, notifyUser, realDeliver, rememberAccount, saveAlerts, sendTest, startTelegramLink, telegramApi, unlinkTelegramChat };
+module.exports = { dueReminders, reminderText, WINDOW_HOURS, alertsState, botUsername, completeTelegramLink, freshCards, getAlerts, notifyAll, notifyUser, realDeliver, rememberAccount, saveAlerts, sendTest, startTelegramLink, telegramApi, unlinkTelegramChat };

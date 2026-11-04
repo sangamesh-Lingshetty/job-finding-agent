@@ -53,6 +53,9 @@ jobs:
             nextoffer-agent-db-
 
       - name: Build hosted site
+        env:
+          # For the Numbers page's product totals; without it they're left out.
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: node agent/run.js export-site --out=site
 
       - name: Deploy to Vercel

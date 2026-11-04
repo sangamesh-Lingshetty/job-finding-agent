@@ -1,0 +1,37 @@
+name: NextOffer tests
+
+# Runs the unit and browser tests on every push and pull request, so a change
+# that breaks matching, accounts, alerts or auto-apply is caught before it ships.
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      # One test file at a time: the apply tests open a real browser (the Chrome
+      # already on the runner). No database secrets: tests use throwaway files.
+      - name: Test
+        env:
+          SUPABASE_DB_URL: ""
+          TURSO_DATABASE_URL: ""
+        run: node --test --test-concurrency=1 agent/test/*.test.js

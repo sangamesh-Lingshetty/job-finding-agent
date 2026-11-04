@@ -24,6 +24,8 @@ const { readQueuedForms } = require("./lib/formReader");
 const { runApplyWorker } = require("./lib/applyWorker");
 const { OUT_DIR, renderHtml, renderPublicPage, sendTelegram, writeDigest } = require("./lib/report");
 const { notifyAll } = require("./lib/alerts");
+const { recordRun } = require("./lib/admin");
+const { publicStats } = require("./lib/publicStats");
 const { sendEmail } = require("./lib/email");
 const { exportPoolRows } = require("./lib/match");
 const { parseArgs } = require("./lib/util");
@@ -45,6 +47,7 @@ Commands:
   migrate-owner    Copy your own data (applications, marks, profile, resume) to Supabase, once
   refresh-users    Re-match every account from its saved resume answers (daily)
   notify-users     Send every account its morning alerts (email / Telegram), new matches only
+  check-db         Check the database link works (first step of the daily run)
   telegram-webhook Point the Telegram bot at the live site (once; needs TELEGRAM_TOKEN, TELEGRAM_WEBHOOK_SECRET, AGENT_SITE_URL)
   apply            Work through the auto-apply queue in a headless browser
                    (--dry-run: never submit; --user=ID one person; --all-users everyone with Auto-submit on)
@@ -254,7 +257,7 @@ function serve(db, store, options, log) {
 const SITE_TEMPLATE = path.join(__dirname, "..", "deploy", "vercel");
 const SITE_MAX_UPLOAD_MB = 3; // Vercel rejects request bodies over 4.5 MB.
 
-function exportSite(db, outDir, log) {
+function exportSite(db, outDir, log, stats = null) {
   const out = path.resolve(outDir);
   const repo = path.resolve(__dirname, "..");
   if (out === repo || repo.startsWith(`${out}${path.sep}`)) throw new Error(`Refusing to build the site into ${out}`);
@@ -272,6 +275,7 @@ function exportSite(db, outDir, log) {
   fs.mkdirSync(path.join(out, "data"), { recursive: true });
   fs.writeFileSync(path.join(out, "data", "pool.json.gz"), pool);
   fs.mkdirSync(path.join(out, "public"), { recursive: true });
+  if (stats) fs.writeFileSync(path.join(out, "public", "stats.json"), JSON.stringify(stats));
   fs.writeFileSync(path.join(out, "public", "index.html"), renderPublicPage({ db, openJobs: jobs.length, generatedAt, maxUploadMb: SITE_MAX_UPLOAD_MB }));
   log(`Site built in ${out}: ${jobs.length.toLocaleString("en-IN")} open jobs (${(pool.length / 1e6).toFixed(1)} MB)`);
   return { jobs: jobs.length, poolBytes: pool.length, out };
@@ -304,7 +308,7 @@ async function main() {
   try {
     // Your own data: Turso when TURSO_DATABASE_URL is set, else this database.
     if (["daily", "rank", "serve", "read-forms", "apply", "refresh-users", "notify-users"].includes(command)) store = await openStore({ db });
-    const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
+    const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
     if (profile) log(`Profile: ${profile.sourcePath}`);
 
     if (command === "boards" || (command === "daily" && !db.prepare("SELECT 1 FROM boards LIMIT 1").get())) {
@@ -348,7 +352,13 @@ async function main() {
         trustProxy: Boolean(args["trust-proxy"]) || process.env.AGENT_TRUST_PROXY === "1",
       }, log);
     }
-    if (command === "export-site") summary.site = exportSite(db, String(args.out || "site"), log);
+    if (command === "export-site") {
+      // The Numbers page: totals only. Product numbers come from Supabase when it's configured.
+      const live = process.env.SUPABASE_DB_URL || process.env.TURSO_DATABASE_URL ? await openStore() : null;
+      const numbers = await publicStats(db, live).catch((error) => { log(`Numbers page skipped: ${error.message}`); return null; });
+      if (live) await live.close();
+      summary.site = exportSite(db, String(args.out || "site"), log, numbers);
+    }
     if (command === "refresh-users") {
       // Every account's daily list, from the resume answers they saved on Find
       // jobs, matched against this morning's jobs; their auto-apply queue too.
@@ -360,6 +370,30 @@ async function main() {
         log(`  ${user}: ${summary.users[user].jobs ?? "failed"} matches`);
       }
       log(`Refreshed ${users.length} account${users.length === 1 ? "" : "s"}`);
+      await recordRun(store, "refresh", { accounts: users.length, failed: Object.values(summary.users).filter((item) => item.error).length });
+    }
+    if (command === "check-db") {
+      // Run first in the daily workflow: says plainly why your data can't be reached.
+      const url = process.env.SUPABASE_DB_URL;
+      if (!url) throw new Error("SUPABASE_DB_URL is empty. In GitHub: Settings > Secrets and variables > Actions > Secrets (not Variables) > add SUPABASE_DB_URL.");
+      let host = "";
+      try {
+        host = new URL(url).hostname;
+      } catch (_) {
+        throw new Error("SUPABASE_DB_URL isn't a valid link. If the password has # or @ in it, they must be written as %23 and %40.");
+      }
+      if (/^db..+.supabase.co$/.test(host)) throw new Error("SUPABASE_DB_URL is the Direct link, which GitHub's servers can't reach. Use the Transaction pooler link (host ends with pooler.supabase.com, port 6543).");
+      let live;
+      try {
+        live = await openStore();
+      } catch (error) {
+        throw new Error(`Can't connect to the database at ${host}: ${error.code || ""} ${String(error.message).split("\n")[0]}`.trim());
+      }
+      const lists = await live.all("SELECT user_key, generated_at FROM owner_digest");
+      const queued = await live.get("SELECT COUNT(*) AS n FROM applications WHERE status IN ('queued', 'ready', 'needs_you')");
+      const newest = lists.map((row) => row.generated_at).sort().pop();
+      log(`Database OK (${host}): ${lists.length} account list${lists.length === 1 ? "" : "s"}, newest built ${newest || "never"}, ${queued.n} application${Number(queued.n) === 1 ? "" : "s"} waiting`);
+      await live.close();
     }
     if (command === "notify-users") {
       // Each account's own morning alerts. The owner's own Telegram/email set up
@@ -367,7 +401,8 @@ async function main() {
       const owner = process.env.AGENT_USER_KEY;
       const legacy = [process.env.AGENT_TELEGRAM_CHAT_ID && "telegram", process.env.AGENT_EMAIL_USER && "email"].filter(Boolean);
       summary.alerts = await notifyAll(store, { log, skipOwner: owner && legacy.length ? { user: owner, channels: legacy } : null });
-      log(`Alerts: ${summary.alerts.emails} email, ${summary.alerts.telegrams} Telegram, ${summary.alerts.failed} failed`);
+      await recordRun(store, "alerts", summary.alerts);
+      log(`Alerts: ${summary.alerts.emails} email, ${summary.alerts.telegrams} Telegram, ${summary.alerts.reminders} follow-up reminders, ${summary.alerts.failed} failed`);
     }
     if (command === "telegram-webhook") {
       const { telegramApi } = require("./lib/alerts");
@@ -384,10 +419,12 @@ async function main() {
       const options = { dryRun: Boolean(args["dry-run"]), limit: Number(args.limit || 30), log };
       if (args["all-users"]) {
         summary.apply = {};
-        for (const user of await autoSubmitUsers(store)) {
+        const people = await autoSubmitUsers(store);
+        for (const user of people) {
           log(`User ${user}:`);
           summary.apply[user] = await runApplyWorker(store, user, options).catch((error) => ({ error: error.message }));
         }
+        await recordRun(store, "apply", { accounts: people.length, applied: Object.values(summary.apply).reduce((sum, item) => sum + (item.applied || 0), 0), failed: Object.values(summary.apply).filter((item) => item.error).length });
       } else {
         summary.apply = await runApplyWorker(store, String(args.user || LAPTOP_USER), options);
       }
@@ -408,7 +445,7 @@ async function main() {
         await findCompanyBoards(db, name, { log });
       }
     }
-    if (!["daily", "boards", "crawl", "rank", "why", "status", "serve", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users"].includes(command)) {
+    if (!["daily", "boards", "crawl", "rank", "why", "status", "serve", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db"].includes(command)) {
       log(HELP);
       process.exitCode = 1;
     }

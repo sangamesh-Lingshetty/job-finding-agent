@@ -90,3 +90,15 @@ test("deleting an account uses the server-only key; admins come from ADMIN_EMAIL
   assert.equal(accounts.isAdmin({ email: "Boss@Example.com" }), true);
   assert.equal(accounts.isAdmin({ email: "a@example.com" }), false);
 });
+
+test("Google sign-in: the button asks Supabase if Google is on, and the link sends people there and back", async () => {
+  calls.length = 0;
+  respond = () => ({ status: 200, body: { external: { google: true, github: false } } });
+  assert.equal(await accounts.googleEnabled(), true);
+  assert.equal(await accounts.googleEnabled(), true);
+  assert.equal(calls.filter((call) => call.url.endsWith("/auth/v1/settings")).length, 1, "remembered, not asked every time");
+  const url = new URL(accounts.googleUrl("https://nextjoboffer.vercel.app/"));
+  assert.equal(url.origin + url.pathname, "https://example.supabase.co/auth/v1/authorize");
+  assert.equal(url.searchParams.get("provider"), "google");
+  assert.equal(url.searchParams.get("redirect_to"), "https://nextjoboffer.vercel.app/");
+});

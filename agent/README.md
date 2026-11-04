@@ -12,6 +12,33 @@ Then run `npm run agent:serve` and open http://localhost:4321. Applied / Save / 
 saved to the agent's database, so jobs you hid or applied to never come back. (Opening
 `agent/out/digest.html` directly also works, but then those buttons only remember in that browser.)
 
+## What this is
+
+A job-search product for remote and India roles, built end to end and running daily for free:
+it **finds** jobs straight from ~33,000 company career pages, **ranks** them against a resume,
+**applies** for you in a real browser when every required answer is yours, **tracks** outcomes,
+and **alerts** you each morning. Anyone can sign up on the live site; each person's data is
+private to them. Live totals are on the site's Numbers page.
+
+```
+                 06:30 IST: Vercel cron -> GitHub Actions "daily"
+                                   |
+   ~33K ATS boards --crawl--> job database (cached between runs)
+        (Greenhouse, Lever, Ashby, Workday, ...)        |
+                                   | rank per person (score, India-eligibility)
+                                   v
+   Supabase Auth + Postgres  <--- every account's list, queue, marks, outcomes
+        ^          |           |          |    +--> email / Telegram alerts (only new jobs, each sent once)
+        |          +-------> Playwright apply worker (GitHub Actions): fills forms
+        |                    from the person's facts, submits only if nothing is guessed,
+        |                    keeps a confirmation screenshot
+   Vercel site + API (nextjoboffer.vercel.app): upload a resume, matches, Tracker, Auto-apply
+```
+
+Safety rules, enforced in code and tests: never invents an answer, never solves a CAPTCHA,
+never creates accounts or logs in to job sites, never touches LinkedIn, at most 12 applications
+a day and one per company every 90 days. Tests run on every push (`.github/workflows/test.yml`).
+
 ## Find jobs from any resume (no login)
 
 `npm start`, open http://localhost:4321 and drop a resume (PDF, DOCX or TXT):
@@ -194,6 +221,18 @@ If the daily run fails you get a Telegram message with the run's link.
   webhook: `TELEGRAM_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `AGENT_EMAIL_USER`, `AGENT_EMAIL_APP_PASSWORD`).
 - `AGENT_TELEGRAM_CHAT_ID` + `TELEGRAM_TOKEN` also keep your own personal alert (from your
   `profile.json`) working; your account isn't sent the same channel twice.
+
+**Also on the live site**
+
+- **Google sign-in:** Supabase -> Authentication -> Providers -> Google (client id and secret from a Google Cloud OAuth
+  client whose redirect URI is `https://<project-ref>.supabase.co/auth/v1/callback`). Add the site URL under URL Configuration.
+  The "Continue with Google" button works as soon as Supabase reports Google as enabled; until then it says so.
+- **Follow-up reminders:** once, a week after an application with no recorded outcome, on the person's alert channels.
+- **Skills in this posting:** under "Why this job": skills the posting names that the resume has, and ones it lacks.
+- **Admin** (`ADMIN_EMAILS`): product health only (counts, list freshness, last daily run, failures); never anyone's data.
+- **Numbers page:** anonymous totals built into the site each morning.
+- **Theme:** System / Light / Dark button in the header; every button shows a spinner while its request runs.
+- **06:30 IST trigger:** set `CRON_SECRET` in Vercel; `vercel.json` calls `/api/cron`, which starts `daily.yml`.
 
 Accounts (`lib/accounts.js`, `deploy/vercel/api/owner.js`): Supabase tokens live in HttpOnly,
 Secure, SameSite=Lax cookies the page can't read; 20 sign-up/log-in tries per hour per address;

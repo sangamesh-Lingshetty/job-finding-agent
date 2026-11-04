@@ -32,9 +32,10 @@ name: NextOffer daily
 
 on:
   schedule:
-    # 01:00 UTC = 06:30 IST: the crawl takes up to an hour, so alerts arrive
-    # around 8:00 IST. GitHub may delay a scheduled run by a few minutes.
-    - cron: "0 1 * * *"
+    # Backup only. GitHub delays scheduled runs by hours (busiest on the hour),
+    # so Vercel's cron (deploy/vercel/api/cron.js, 06:30 IST) starts the run on
+    # time; if that is not set up, this one still fires, just late.
+    - cron: "47 1 * * *"
   workflow_dispatch:
     inputs:
       notify:
@@ -103,11 +104,21 @@ jobs:
             echo "::warning::AGENT_PROFILE_JSON secret not set; matching today with the generic agent/profile.example.json, not your real preferences"
           fi
 
+      # Everything that touches accounts (lists, alerts, auto-apply) needs the
+      # database. If it can't be reached, say exactly why, skip those steps, and
+      # still crawl and deploy the site. The run turns red at the end.
+      - name: Check the database
+        id: db
+        continue-on-error: true
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: node agent/run.js check-db
+
       - name: Crawl, rank, notify
         env:
           # Your data (today's list, applications, marks) lives in Supabase, so
           # the live site and your laptop see this morning's run.
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_URL: ${{ steps.db.outcome == 'success' && secrets.SUPABASE_DB_URL || '' }}
           AGENT_USER_KEY: ${{ secrets.AGENT_USER_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           AGENT_TELEGRAM_CHAT_ID: ${{ secrets.AGENT_TELEGRAM_CHAT_ID }}
@@ -125,9 +136,9 @@ jobs:
       - name: Refresh every account's matches
         continue-on-error: true
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_URL: ${{ steps.db.outcome == 'success' && secrets.SUPABASE_DB_URL || '' }}
         run: |
-          if [ -z "$SUPABASE_DB_URL" ]; then echo "Skipped: SUPABASE_DB_URL not set"; exit 0; fi
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "::warning::Skipped: the database isn't reachable (see the 'Check the database' step)"; exit 0; fi
           node agent/run.js refresh-users
 
       # Each account's own morning email / Telegram (Profile -> Morning alerts).
@@ -135,7 +146,7 @@ jobs:
         if: ${{ github.event.inputs.notify != 'false' }}
         continue-on-error: true
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_URL: ${{ steps.db.outcome == 'success' && secrets.SUPABASE_DB_URL || '' }}
           AGENT_USER_KEY: ${{ secrets.AGENT_USER_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           AGENT_TELEGRAM_CHAT_ID: ${{ secrets.AGENT_TELEGRAM_CHAT_ID }}
@@ -143,7 +154,7 @@ jobs:
           AGENT_EMAIL_APP_PASSWORD: ${{ secrets.AGENT_EMAIL_APP_PASSWORD }}
           AGENT_SITE_URL: ${{ secrets.AGENT_SITE_URL }}
         run: |
-          if [ -z "$SUPABASE_DB_URL" ]; then echo "Skipped: SUPABASE_DB_URL not set"; exit 0; fi
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "::warning::Skipped: the database isn't reachable (see the 'Check the database' step)"; exit 0; fi
           node agent/run.js notify-users
 
       # Then apply to this morning's queue (see apply.yml). Skipped on a manual
@@ -153,13 +164,15 @@ jobs:
         if: ${{ github.event.inputs.notify != 'false' }}
         continue-on-error: true
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_URL: ${{ steps.db.outcome == 'success' && secrets.SUPABASE_DB_URL || '' }}
         run: |
-          if [ -z "$SUPABASE_DB_URL" ]; then echo "Skipped: SUPABASE_DB_URL not set"; exit 0; fi
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "::warning::Skipped: the database isn't reachable (see the 'Check the database' step)"; exit 0; fi
           node agent/run.js apply --all-users
 
       - name: Build hosted site
         if: ${{ github.event.inputs.deploy != 'false' }}
+        env:
+          SUPABASE_DB_URL: ${{ steps.db.outcome == 'success' && secrets.SUPABASE_DB_URL || '' }}
         run: node agent/run.js export-site --out=site
 
       - name: Deploy to Vercel
@@ -172,6 +185,14 @@ jobs:
         # Not prebuilt: Vercel's own cloud build runs vercel.json's installCommand
         # (mammoth + unpdf) before deploying, so nothing is installed here.
         run: npx --yes vercel@64.1.0 deploy --token="$VERCEL_TOKEN" --yes --prod
+
+      # The site was built and deployed above, but nobody's list, alerts or
+      # applications ran. Make that a red run (GitHub emails you) instead of green.
+      - name: Fail if accounts could not be updated
+        if: ${{ steps.db.outcome == 'failure' }}
+        run: |
+          echo "::error::Accounts were NOT updated today: the database check failed. Read the 'Check the database' step above for the reason."
+          exit 1
 
       # If anything above failed, tell you on Telegram instead of failing silently.
       - name: Tell me if the daily run failed

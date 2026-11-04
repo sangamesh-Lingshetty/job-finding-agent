@@ -44,6 +44,11 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Check the database
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: node agent/run.js check-db
+
       # Uses the Chrome already installed on GitHub's Ubuntu machines.
       - name: Apply
         env:

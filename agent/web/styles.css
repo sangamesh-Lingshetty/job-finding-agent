@@ -31,7 +31,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0b0f17;
     --surface: #121826;
     --surface-2: #182033;
@@ -56,6 +56,33 @@
     --shadow-3: 0 12px 40px rgb(0 0 0 / 50%);
     color-scheme: dark;
   }
+}
+
+/* Forced dark (Theme button): same tokens as the OS dark setting. */
+:root[data-theme="dark"] {
+  --bg: #0b0f17;
+  --surface: #121826;
+  --surface-2: #182033;
+  --ink: #eef1f6;
+  --ink-2: #c3cad6;
+  --muted: #8b95a7;
+  --line: #232c3e;
+  --line-2: #2e384c;
+  --accent: #8b8cf8;
+  --accent-ink: #0b0f17;
+  --accent-soft: #1d2040;
+  --good: #43c98a;
+  --good-soft: #10291f;
+  --warn: #f0b155;
+  --warn-soft: #2a2113;
+  --bad: #f27d72;
+  --remote: #a5a6ff;
+  --hybrid: #4fc3d9;
+  --onsite: #e3b56a;
+  --shadow-1: none;
+  --shadow-2: 0 0 0 1px var(--line);
+  --shadow-3: 0 12px 40px rgb(0 0 0 / 50%);
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -559,3 +586,51 @@ textarea.input { height: auto; padding: 10px 12px; resize: vertical; }
 .run-progress { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-top: 8px; }
 .run-progress > i { display: block; height: 100%; background: var(--primary, currentColor); border-radius: 99px; transition: width .4s ease; }
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; } .run-progress > i { transition: none; } }
+
+/* Numbers page */
+.section-title { font-size: 15px; font-weight: 650; margin: 28px 0 12px; color: var(--ink-2); }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 10px; }
+.stat { display: grid; gap: 4px; padding: 18px; }
+.stat__n { font-size: clamp(28px, 4vw, 38px); font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat__label { color: var(--ink-2); font-size: 14px; }
+.stat__note { color: var(--muted, var(--ink-2)); font-size: 12.5px; }
+.site-foot { display: flex; gap: 10px; justify-content: center; padding: 28px 16px 96px; font-size: 13px; color: var(--ink-2); }
+.site-foot a { color: inherit; }
+
+/* Theme button: shows the current choice (System / Light / Dark). */
+.theme-toggle svg { width: 17px; height: 17px; }
+.theme-toggle .i-light, .theme-toggle .i-dark, .theme-toggle .i-system { display: none; }
+html:not([data-theme-pref]) .theme-toggle .i-system, html[data-theme-pref="system"] .theme-toggle .i-system,
+html[data-theme-pref="light"] .theme-toggle .i-light, html[data-theme-pref="dark"] .theme-toggle .i-dark { display: block; }
+
+/* Busy buttons: whatever you clicked shows a spinner until the answer is back. */
+.is-busy { position: relative; pointer-events: none; color: transparent !important; }
+.is-busy svg, .is-busy > * { opacity: 0; }
+.is-busy::after { content: ""; position: absolute; inset: 0; margin: auto; width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--busy-ink, var(--ink-2)); border-right-color: transparent; animation: spin .7s linear infinite; }
+.btn--primary.is-busy, .account-link--primary.is-busy { --busy-ink: var(--accent-ink); }
+.btn--danger.is-busy { --busy-ink: #fff; }
+.chip.is-busy, .toggle.is-busy { min-width: 40px; }
+
+/* Log in / sign up: centred card. */
+.auth-wrap { min-height: calc(100vh - 230px); display: grid; place-items: center; padding: 20px 0 40px; }
+.auth { width: min(440px, 100%); display: grid; gap: 18px; }
+.auth__head { text-align: center; display: grid; gap: 6px; justify-items: center; }
+.auth__head h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+.auth__head p { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+.auth__mark { width: 44px; height: 44px; border-radius: 12px; background: var(--accent); display: grid; place-items: center; margin-bottom: 4px; }
+.auth__mark svg { width: 24px; height: 24px; fill: none; stroke: var(--accent-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.auth__card { padding: 22px; display: grid; gap: 14px; }
+.btn--google { width: 100%; height: 44px; justify-content: center; gap: 10px; font-weight: 600; background: var(--surface); border: 1px solid var(--line-2); }
+.btn--google svg { width: 18px; height: 18px; }
+.btn--google[aria-disabled="true"] { opacity: .75; }
+.divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12.5px; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.auth__legal { margin: 0; text-align: center; font-size: 12.5px; color: var(--muted); }
+
+/* Skills in a posting: ones you have, ones to add or learn. */
+.why-list .gap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; padding-top: 4px; }
+.gap__label { font-size: 12.5px; color: var(--muted); margin-right: 4px; }
+
+/* Admin */
+.stat--bad .stat__n { color: var(--bad); }
+.plain-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; font-size: 14px; }

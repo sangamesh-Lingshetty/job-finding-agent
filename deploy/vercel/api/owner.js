@@ -14,6 +14,7 @@
 //   AGENT_EMAIL_USER, AGENT_EMAIL_APP_PASSWORD   the test email
 
 const accounts = require("../lib/accounts");
+const { adminOverview } = require("../lib/admin");
 const { rememberAccount } = require("../lib/alerts");
 const { rateLimiter } = require("../lib/api");
 const { createOwnerApi } = require("../lib/applyApi");
@@ -63,7 +64,15 @@ module.exports = async function owner(req, res) {
   try {
     if (route === "session") {
       const { user, cookies } = await accounts.currentUser(req);
-      return reply(200, { user: publicUser(user), admin: accounts.isAdmin(user) }, cookies);
+      return reply(200, { user: publicUser(user), admin: accounts.isAdmin(user), google: await accounts.googleEnabled() }, cookies);
+    }
+    if (route === "google" && req.method === "GET") {
+      // Off in Supabase: back to the login page, which says so.
+      const origin = `https://${req.headers["x-forwarded-host"] || req.headers.host}`;
+      res.statusCode = 302;
+      res.setHeader("Location", (await accounts.googleEnabled()) ? accounts.googleUrl(`${origin}/`) : "/#/login");
+      res.setHeader("Cache-Control", "no-store");
+      return res.end();
     }
     if (route === "signup" && req.method === "POST") {
       if (!attempts(client)) return reply(429, { error: "Too many tries. Wait a while and try again." });
@@ -94,6 +103,12 @@ module.exports = async function owner(req, res) {
       await deleteUserData(db, user.id);
       await accounts.deleteAuthUser(user.id);
       return reply(200, { ok: true }, accounts.clearedCookies());
+    }
+
+    if (route === "admin/stats" && req.method === "GET") {
+      // Only the operator; everyone else gets the same answer as a missing page.
+      if (!accounts.isAdmin(user)) return sendJson(res, 404, { error: "Not found" });
+      return sendJson(res, 200, await adminOverview((await ownerApi()).store));
     }
 
     req.url = `/api/${route}${query ? `?${query}` : ""}`;

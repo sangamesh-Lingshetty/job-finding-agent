@@ -138,9 +138,33 @@ async function deleteAuthUser(userId) {
   await call(`/admin/users/${encodeURIComponent(userId)}`, { method: "DELETE", key: serviceKey(), token: serviceKey() });
 }
 
+// Is "Continue with Google" switched on in Supabase (Authentication > Providers)?
+// Asked of Supabase itself and remembered for ten minutes, so the button never
+// sends anyone to an error page.
+let googleSeen = { at: 0, on: false };
+async function googleEnabled() {
+  if (!configured()) return false;
+  if (Date.now() - googleSeen.at < 10 * 60000) return googleSeen.on;
+  try {
+    const res = await fetch(`${base()}/auth/v1/settings`, { headers: { apikey: anon() } });
+    const data = await res.json();
+    googleSeen = { at: Date.now(), on: Boolean(data?.external?.google) };
+  } catch (_) {
+    // Keep the last answer and ask again in ten minutes.
+    googleSeen = { ...googleSeen, at: Date.now() };
+  }
+  return googleSeen.on;
+}
+
+// Where the browser goes to sign in with Google. Supabase sends it back to
+// redirectTo with the login in the address, which the page adopts like an email link.
+function googleUrl(redirectTo) {
+  return `${base()}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
+}
+
 function isAdmin(user) {
   const admins = String(process.env.ADMIN_EMAILS || "").split(",").map((email) => email.trim().toLowerCase()).filter(Boolean);
   return Boolean(user?.email && admins.includes(user.email.toLowerCase()));
 }
 
-module.exports = { adoptSession, clearedCookies, configured, currentUser, deleteAuthUser, isAdmin, logIn, logOut, sessionCookies, signUp };
+module.exports = { googleEnabled, googleUrl, adoptSession, clearedCookies, configured, currentUser, deleteAuthUser, isAdmin, logIn, logOut, sessionCookies, signUp };

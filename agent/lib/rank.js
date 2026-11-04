@@ -1,6 +1,7 @@
 "use strict";
 
 const { analyzeLocation, normalizeText } = require("./location");
+const { skillGap } = require("./skillGap");
 const { classifyFamily, classifySeniority, experienceRange, matchSkills, skillTerms } = require("./classify");
 const { ageDays } = require("./util");
 
@@ -292,7 +293,8 @@ function evaluateJob(row, profile, now = Date.now(), context = {}) {
   }
   if (llm?.india_eligible === "yes" && gate.mode === "remote") reasons.push("AI check: open to India");
 
-  return { ...result, ok: true, mode: gate.mode, score: Math.max(0, Math.min(100, Math.round(score))), reasons, cautions };
+  const gap = skillGap(text, [...profile.skills.primary, ...profile.skills.secondary]);
+  return { ...result, ok: true, mode: gate.mode, score: Math.max(0, Math.min(100, Math.round(score))), reasons, cautions, skillGap: gap };
 }
 
 // The same opening is often cross-posted under several locations or boards, and

@@ -21,11 +21,33 @@ async function reclassify(store, userKey) {
   let ready = 0;
   for (const row of rows) {
     const form = JSON.parse(row.questions_json);
+    if (!form.questions?.length) continue;
     const result = classifyForm(form.questions, { profile, resume, answerBank, job: { company: row.company, location: row.job_location || "", mode: row.mode } });
+    // Sorting the questions can't see what only the browser found: your answer
+    // exists but the form wouldn't take it (a dropdown without that choice, a
+    // number-only field). Those stay "needs you" until the next browser attempt.
+    const stuck = new Set(form.fill?.unfilled || []);
+    const whyOf = new Map((form.fill?.needs || []).map((item) => [item.label, item.why]));
+    const stuckItems = [];
+    for (const item of result.items) {
+      // (The filler lists only fields that block sending, so an optional resume
+      // field whose upload failed counts too: nothing goes without your resume.)
+      if (item.status !== "answered" || !stuck.has(item.label)) continue;
+      item.status = "needs_you";
+      item.need = whyOf.get(item.label) || "The form wouldn't take your saved answer";
+      stuckItems.push(item);
+    }
+    if (stuckItems.length) {
+      result.needsYou = result.items.filter((i) => i.status === "needs_you").map((i) => i.label);
+      result.answered = result.items.filter((i) => i.status === "answered").length;
+      result.ready = false;
+    }
     const status = result.ready ? "ready" : "needs_you";
     const parts = [];
     if (result.missingFacts.length) parts.push(`Add to your apply profile: ${result.missingFacts.join(", ")}`);
-    if (result.needsYou.length) parts.push(`${result.needsYou.length} question${result.needsYou.length === 1 ? "" : "s"} only you can answer`);
+    if (stuckItems.length) parts.push(`The form wouldn't take your answer for ${stuckItems.slice(0, 2).map((i) => i.label).join(", ")}${stuckItems.length > 2 ? "…" : ""}: ${stuckItems[0].need}`);
+    const onlyYou = result.needsYou.length - stuckItems.length;
+    if (onlyYou > 0) parts.push(`${onlyYou} question${onlyYou === 1 ? "" : "s"} only you can answer`);
     if (form.captcha) parts.push("Form has a CAPTCHA, so you may need to finish it yourself");
     const reason = result.ready
       ? `All ${result.answered} questions answered from your facts${form.captcha ? " (form has a CAPTCHA)" : ""}`

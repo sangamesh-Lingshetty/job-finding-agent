@@ -26,7 +26,8 @@ const DEFAULTS = {
     hybrid: { accept: true, cities: [] },
     onsite: { accept: false, cities: [] },
   },
-  freshness: { maxAgeDays: 21, undatedMaxSeenDays: 3 },
+  // stillOpenMaxAgeDays: older postings still listed on the employer's board (lib/freshness.js).
+  freshness: { maxAgeDays: 21, stillOpenMaxAgeDays: 45, undatedMaxSeenDays: 3 },
   exclude: { titleKeywords: [], companies: [] },
   digest: { minScore: 55, maxJobs: 60 },
   // provider: "openrouter" (free models) or "anthropic"; null picks whichever key is in .env.

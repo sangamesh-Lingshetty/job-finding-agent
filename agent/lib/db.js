@@ -154,6 +154,18 @@ function migrate(db) {
   const columns = new Set(db.prepare("PRAGMA table_info(jobs)").all().map((column) => column.name));
   if (!columns.has("live_status")) db.exec("ALTER TABLE jobs ADD COLUMN live_status TEXT");
   if (!columns.has("live_checked_at")) db.exec("ALTER TABLE jobs ADD COLUMN live_checked_at TEXT");
+  // Same job, different listings (employer ATS + remote feeds): lib/canonical.js.
+  if (!columns.has("canonical_key")) {
+    db.exec("ALTER TABLE jobs ADD COLUMN canonical_key TEXT");
+    const { canonicalKey } = require("./canonical");
+    const update = db.prepare("UPDATE jobs SET canonical_key = ? WHERE id = ?");
+    transaction(db, () => {
+      for (const row of db.prepare("SELECT id, company, title FROM jobs").all()) update.run(canonicalKey(row), row.id);
+    });
+  }
+  db.exec("CREATE INDEX IF NOT EXISTS jobs_canonical_idx ON jobs (canonical_key)");
+  // A new listing of a job the same board had over a week ago: when it was first seen.
+  if (!columns.has("reposted_from")) db.exec("ALTER TABLE jobs ADD COLUMN reposted_from TEXT");
   // Your own tables (applications, feedback, ...) are migrated by lib/store.js.
 }
 

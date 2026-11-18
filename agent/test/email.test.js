@@ -13,8 +13,8 @@ const card = (overrides = {}) => ({
 });
 
 test("renderEmail: subject counts jobs correctly, singular vs plural", () => {
-  assert.equal(renderEmail([card()], { date: NOW }).subject, "1 new job match · Saturday, 31 October");
-  assert.equal(renderEmail([card(), card()], { date: NOW }).subject, "2 new job matches · Saturday, 31 October");
+  assert.equal(renderEmail([card()], { date: NOW }).subject, "Your best new job match · Saturday, 31 October");
+  assert.equal(renderEmail([card(), card()], { date: NOW }).subject, "Your best 2 new job matches · Saturday, 31 October");
 });
 
 test("renderEmail: HTML includes each job's details and links to the real apply URL", () => {
@@ -83,4 +83,16 @@ test("sendEmail: with credentials set but nothing new to report, sends nothing (
     delete process.env.AGENT_EMAIL_USER;
     delete process.env.AGENT_EMAIL_APP_PASSWORD;
   }
+});
+
+test("renderEmail: says why each job fits, what skills it also asks for, and where Apply goes", () => {
+  const direct = card({ title: "Backend Engineer", company: "Razorpay", reasons: ["Title matches \"backend\"", "Skills: Node.js", "Remote worldwide"], skillsHave: ["Node.js", "AWS"], skillsMissing: ["Kafka"] });
+  const viaFeed = card({ title: "Platform Engineer", company: "Acme", ats: "himalayas", url: "https://himalayas.app/companies/acme/jobs/x" });
+  const { html, text } = renderEmail([direct, viaFeed], { date: NOW });
+  assert.match(html, /Title matches/);
+  assert.doesNotMatch(html, /Skills: Node.js/, "the raw skills reason is replaced by the clearer line");
+  assert.match(html, /You have: Node.js, AWS · Also asks for: Kafka/);
+  assert.match(html, /Apply on Razorpay →/);
+  assert.match(html, /Apply via Himalayas →/, "a feed's job says it goes to the feed (their terms)");
+  assert.match(text, /Also asks for: Kafka/);
 });

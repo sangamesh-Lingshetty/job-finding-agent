@@ -1,7 +1,9 @@
 name: NextOffer daily
 
 # Runs the whole pipeline once a day, free:
-#   1. Crawl company boards you don't already have fresh data for.
+#   1. Crawl company boards you don't already have fresh data for, plus six
+#      remote-job feeds (Himalayas, HN Who's hiring, ...); ATS links found in feed
+#      posts become new company boards (agent/lib/feeds.js, agent/lib/discover.js).
 #   2. Rank jobs against agent/profile.json, send Telegram + email of new matches,
 #      then every account gets its own morning alerts (notify-users).
 #   3. Build the hosted site (today's open jobs, no personal data) and deploy

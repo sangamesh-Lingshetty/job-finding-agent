@@ -1,6 +1,9 @@
 "use strict";
 
 const { ADAPTERS } = require("./ats");
+const { upsertBoards } = require("./boards");
+const { canonicalKey } = require("./canonical");
+const { FEED_BOARDS } = require("./feeds");
 const { isPotentiallyRelevant, analyzeLocation } = require("./location");
 const { transaction } = require("./db");
 const { checkLiveness, liveStatusFromPage } = require("./live");
@@ -20,7 +23,17 @@ const ATS_LIMITS = {
   smartrecruiters: { concurrency: 6, gapMs: 100 },
   oracle: { concurrency: 4, gapMs: 0 },
   keka: { concurrency: 4, gapMs: 0 },
+  // Remote-job feeds: one request at a time each (they page internally, politely).
+  himalayas: { concurrency: 1, gapMs: 0 },
+  jobicy: { concurrency: 1, gapMs: 0 },
+  remoteok: { concurrency: 1, gapMs: 0 },
+  remotive: { concurrency: 1, gapMs: 0 },
+  weworkremotely: { concurrency: 1, gapMs: 0 },
+  hn: { concurrency: 1, gapMs: 0 },
 };
+// How long one board may take. Himalayas pages ~350 times, 1.5 s apart, waiting out
+// rate limits; it stops itself at 30 minutes, inside this.
+const DEADLINES = { himalayas: 2400000, microsoft: 300000, google: 300000, amazon: 300000, workday: 300000, smartrecruiters: 300000, oracle: 300000 };
 
 function createLimiter(limits) {
   const state = new Map();
@@ -47,7 +60,8 @@ function createLimiter(limits) {
 // rechecked rarely so the whole registry stays affordable to crawl.
 function nextCheckDelay({ ok, status, indiaJobs, relevantJobs, totalJobs, failCount }) {
   if (!ok) {
-    if (status === 404 || status === 410) return 30 * 24 * HOUR;
+    // Gone boards: a month, then half a year once they've been gone three times running.
+    if (status === 404 || status === 410) return (failCount >= 3 ? 180 : 30) * 24 * HOUR;
     return Math.min(7 * 24, 6 * 2 ** Math.min(failCount, 5)) * HOUR;
   }
   if (indiaJobs > 0) return 8 * HOUR;
@@ -56,7 +70,9 @@ function nextCheckDelay({ ok, status, indiaJobs, relevantJobs, totalJobs, failCo
   return (totalJobs > 0 ? 3 : 14) * 24 * HOUR;
 }
 
-function selectDueBoards(db, { limit = 3000, ats = null, now = new Date() } = {}) {
+// ids: exactly these boards, due or not (used to refresh a chosen set).
+function selectDueBoards(db, { limit = 3000, ats = null, ids = null, now = new Date() } = {}) {
+  if (ids) return ids.length ? db.prepare(`SELECT * FROM boards WHERE id IN (${ids.map(() => "?").join(",")}) LIMIT ?`).all(...ids, limit) : [];
   const atsList = ats ? String(ats).split(",").map((value) => value.trim()).filter(Boolean) : null;
   const filter = atsList ? `AND ats IN (${atsList.map(() => "?").join(",")})` : "";
   // Known India producers first, then never-checked boards, then the rest by due time.
@@ -78,8 +94,8 @@ function storeBoardResult(db, board, result, startedAt) {
 
   const upsert = db.prepare(
     `INSERT INTO jobs (id, board_id, ats, company, title, location, locations_json, country_codes, workplace_type,
-                       remote_flag, url, description, detail_ref, posted_at, first_seen, last_seen, status, exp_min, exp_max)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'open', ?, ?)
+                       remote_flag, url, description, detail_ref, posted_at, first_seen, last_seen, status, exp_min, exp_max, canonical_key, reposted_from)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'open', ?, ?, ?, ?)
      ON CONFLICT(id) DO UPDATE SET
        company = excluded.company,
        title = excluded.title,
@@ -95,13 +111,23 @@ function storeBoardResult(db, board, result, startedAt) {
        last_seen = excluded.last_seen,
        status = 'open',
        exp_min = COALESCE(excluded.exp_min, jobs.exp_min),
-       exp_max = COALESCE(excluded.exp_max, jobs.exp_max)`,
+       exp_max = COALESCE(excluded.exp_max, jobs.exp_max),
+       canonical_key = excluded.canonical_key,
+       reposted_from = COALESCE(jobs.reposted_from, excluded.reposted_from)`,
   );
 
+  // A job id we've never seen, for a job (same company + title) this board listed
+  // over a week ago, is a repost: it isn't "new" for badges and alerts.
+  const known = db.prepare("SELECT 1 FROM jobs WHERE id = ?");
+  const earlier = db.prepare("SELECT MIN(first_seen) AS t FROM jobs WHERE board_id = ? AND canonical_key = ? AND id != ?");
+  const repostCutoff = new Date(Date.now() - 7 * 86400000).toISOString();
   transaction(db, () => {
     for (const job of relevant) {
+      const id = `${board.id}:${job.externalId}`;
+      const key = canonicalKey({ company: job.company || board.name || board.slug, title: job.title });
+      const before = known.get(id) ? null : earlier.get(board.id, key, id)?.t;
       upsert.run(
-        `${board.id}:${job.externalId}`,
+        id,
         board.id,
         board.ats,
         job.company || board.name || board.slug,
@@ -119,6 +145,8 @@ function storeBoardResult(db, board, result, startedAt) {
         now,
         Number.isFinite(job.expMin) ? job.expMin : null,
         Number.isFinite(job.expMax) ? job.expMax : null,
+        key,
+        before && before < repostCutoff ? before : null,
       );
     }
     if (result.complete) {
@@ -140,7 +168,9 @@ function storeBoardResult(db, board, result, startedAt) {
     );
   });
 
-  return { relevant: relevant.length, indiaJobs };
+  // Feeds can hand over company boards their postings link to (lib/discover.js).
+  const discovered = result.boards?.length ? upsertBoards(db, result.boards, "discovered") : 0;
+  return { relevant: relevant.length, indiaJobs, discovered };
 }
 
 function storeBoardFailure(db, board, error) {
@@ -154,10 +184,12 @@ function storeBoardFailure(db, board, error) {
 // Boards currently being fetched, so a stuck crawl can say exactly where it is.
 const inFlight = new Map();
 
-async function crawlBoards(db, { limit = 3000, concurrency = 24, ats = null, log = console.log } = {}) {
-  const boards = selectDueBoards(db, { limit, ats });
+async function crawlBoards(db, { limit = 3000, concurrency = 24, ats = null, ids = null, log = console.log } = {}) {
+  // Remote-job feeds are part of every crawl, also on databases made before they existed.
+  upsertBoards(db, FEED_BOARDS, "feeds");
+  const boards = selectDueBoards(db, { limit, ats, ids });
   const startedAt = new Date().toISOString();
-  const stats = { boards: boards.length, ok: 0, failed: 0, relevantJobs: 0, indiaJobs: 0, byAts: {} };
+  const stats = { boards: boards.length, ok: 0, failed: 0, relevantJobs: 0, indiaJobs: 0, discovered: 0, byAts: {} };
   log(`Crawling ${boards.length} due boards (concurrency ${concurrency})...`);
   let lastLogged = 0;
   const limited = createLimiter(ATS_LIMITS);
@@ -186,14 +218,16 @@ async function crawlBoards(db, { limit = 3000, concurrency = 24, ats = null, log
       inFlight.set(board.id, Date.now());
       try {
         // Big paged boards (Microsoft, Workday, SmartRecruiters) get longer.
-        const deadlineMs = ["microsoft", "google", "amazon", "workday", "smartrecruiters", "oracle"].includes(board.ats) ? 300000 : 120000;
+        const deadlineMs = DEADLINES[board.ats] || 120000;
         const result = await limited(board.ats, () => withDeadline(adapter.list(board), deadlineMs, board.id));
         const stored = storeBoardResult(db, board, result, startedAt);
         stats.ok += 1;
         atsStats.ok += 1;
         stats.relevantJobs += stored.relevant;
         stats.indiaJobs += stored.indiaJobs;
+        stats.discovered += stored.discovered;
         atsStats.indiaJobs += stored.indiaJobs;
+        atsStats.relevant = (atsStats.relevant || 0) + stored.relevant;
       } catch (error) {
         stats.failed += 1;
         atsStats.failed += 1;

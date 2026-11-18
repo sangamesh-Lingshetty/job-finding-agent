@@ -405,9 +405,11 @@ function radarAdapter(atsType, toSlug) {
 }
 
 const { FIRST_PARTY_ADAPTERS } = require("./firstparty");
+const { FEED_ADAPTERS } = require("./feeds");
 
 const ADAPTERS = {
   ...FIRST_PARTY_ADAPTERS,
+  ...FEED_ADAPTERS,
   greenhouse,
   lever,
   ashby,

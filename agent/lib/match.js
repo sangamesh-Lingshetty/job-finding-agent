@@ -1,5 +1,6 @@
 "use strict";
 
+const { freshnessOf } = require("./freshness");
 // Multi-user matching on top of the single-profile engine:
 //   resume draft + answers -> profile (same shape as profile.json)
 //   profile -> ranked jobs from the shared pool, in about a second.
@@ -9,7 +10,7 @@
 
 const { DEFAULTS, validate } = require("./profile");
 const { classifyFamily, classifySeniority } = require("./classify");
-const { evaluateJob, dedupeEvaluations } = require("./rank");
+const { evaluateJob, dedupeEvaluations, employerVetoes } = require("./rank");
 const { INDIA_CITIES, normalizeText } = require("./location");
 const { profileSkillName } = require("./skills");
 
@@ -74,7 +75,7 @@ function buildProfile(answers = {}) {
       hybrid: { accept: Boolean(modes.hybrid), cities: anyCityOk },
       onsite: { accept: Boolean(modes.onsite), cities: anyCityOk },
     },
-    freshness: { maxAgeDays: 21, undatedMaxSeenDays: 3 },
+    freshness: { maxAgeDays: 21, stillOpenMaxAgeDays: 45, undatedMaxSeenDays: 3 },
     // Internships and campus programs only make sense before your first full-time job.
     exclude: {
       titleKeywords: years >= 1 ? ["intern", "internship", "trainee", "campus", "graduate program", "new grad", "new graduate"] : [],
@@ -135,13 +136,7 @@ function applyPreferences(item, preferences = {}) {
 // ---------- the shared pool ----------
 
 const OPEN_JOB_MAX_UNSEEN_DAYS = 3;
-const LIGHT_COLUMNS = "id, title, company, posted_at, first_seen, live_status";
-
-function ageDaysOf(iso, now) {
-  if (!iso) return null;
-  const time = Date.parse(iso);
-  return Number.isNaN(time) ? null : (now - time) / 86400000;
-}
+const LIGHT_COLUMNS = "id, ats, title, company, posted_at, first_seen, last_seen, live_status";
 
 // In memory: only the title-level facts of every open job (~130k rows). Each
 // user's request narrows that with cheap checks that mirror evaluateJob's first
@@ -162,16 +157,12 @@ function couldMatchAnyProfile(title) {
 // day of freshness covers the hours until the next export.
 function exportPoolRows(db, { now = Date.now(), descriptionChars = 8000 } = {}) {
   const { freshness } = buildProfile({});
+  const slack = { maxAgeDays: freshness.maxAgeDays + 1, stillOpenMaxAgeDays: freshness.stillOpenMaxAgeDays + 1, undatedMaxSeenDays: freshness.undatedMaxSeenDays + 1 };
   const cutoff = new Date(now - OPEN_JOB_MAX_UNSEEN_DAYS * 86400000).toISOString();
   return db
     .prepare("SELECT * FROM jobs WHERE status = 'open' AND last_seen >= ? AND (live_status IS NULL OR live_status != 'closed')")
     .all(cutoff)
-    .filter((row) => {
-      const posted = ageDaysOf(row.posted_at, now);
-      const seen = ageDaysOf(row.first_seen, now);
-      const fresh = posted !== null ? posted <= freshness.maxAgeDays + 1 : seen !== null && seen <= freshness.undatedMaxSeenDays + 1;
-      return fresh && couldMatchAnyProfile(row.title);
-    })
+    .filter((row) => freshnessOf(row, slack, now).ok && couldMatchAnyProfile(row.title))
     .map((row) => ({ ...row, description: row.description ? row.description.slice(0, descriptionChars) : row.description }));
 }
 
@@ -213,8 +204,10 @@ class JobPool {
         family: classifyFamily(row.title),
         seniority: classifySeniority(row.title),
         title: ` ${normalizeText(row.title).trim()} `,
+        ats: row.ats,
         postedAt: row.posted_at,
         firstSeen: row.first_seen,
+        lastSeen: row.last_seen,
         closed: row.live_status === "closed",
       };
       if (!this.byFamily.has(entry.family)) this.byFamily.set(entry.family, []);
@@ -236,10 +229,7 @@ class JobPool {
       for (const entry of this.byFamily.get(family) || []) {
         if (!families.has(family) && !keywords.some((keyword) => entry.title.includes(keyword))) continue;
         if (!seniority.has(entry.seniority)) continue;
-        const posted = ageDaysOf(entry.postedAt, now);
-        const seen = ageDaysOf(entry.firstSeen, now);
-        const fresh = posted !== null ? posted <= profile.freshness.maxAgeDays : seen !== null && seen <= profile.freshness.undatedMaxSeenDays;
-        if (fresh) out.push(entry.id);
+        if (freshnessOf(entry, profile.freshness, now).ok) out.push(entry.id);
       }
     }
     return out;
@@ -261,8 +251,10 @@ class JobPool {
     const candidates = this.loadRows(this.prefilter(profile, now));
     const rejectedByStage = { "role, level or age": this.light.length - candidates.length };
     const passed = [];
+    const evaluated = [];
     for (const row of candidates) {
       const item = evaluateJob(row, profile, now);
+      evaluated.push(item);
       if (!item.ok) {
         rejectedByStage[item.stage] = (rejectedByStage[item.stage] || 0) + 1;
         continue;
@@ -273,7 +265,10 @@ class JobPool {
       }
       passed.push(applyPreferences(item, profile.preferences));
     }
-    const ranked = dedupeEvaluations(passed)
+    // A feed copy the employer's own listing contradicts (location, mode) is dropped.
+    const vetoed = employerVetoes(evaluated);
+    if (vetoed.size) rejectedByStage["employer's listing disagrees"] = vetoed.size;
+    const ranked = dedupeEvaluations(passed.filter((item) => !vetoed.has(item.job.id)))
       .filter((item) => item.score >= profile.digest.minScore)
       .sort((a, b) => b.score - a.score || (a.freshness.ageDays ?? 99) - (b.freshness.ageDays ?? 99));
     return {

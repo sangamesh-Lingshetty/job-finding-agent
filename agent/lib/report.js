@@ -48,7 +48,9 @@ function toCard(item, now) {
     cities: item.location.cities || [],
     live: item.job.live_status === "live",
     liveCheckedAt: item.job.live_checked_at || null,
-    isNew: firstSeenDays !== null && firstSeenDays <= 1,
+    isNew: firstSeenDays !== null && firstSeenDays <= 1 && !item.job.reposted_from,
+    // First listed earlier on the same board (see lib/crawl.js): not really new.
+    reposted: item.job.reposted_from || null,
     firstSeen: item.job.first_seen || null,
     // Can someone in India take this remote job? yes / likely / unknown, and why.
     eligibility: item.location.indiaEligible || "",
@@ -57,6 +59,8 @@ function toCard(item, now) {
     // Skills the posting names that your resume has / doesn't mention.
     skillsHave: item.skillGap?.have || [],
     skillsMissing: item.skillGap?.missing || [],
+    // Remote-job feeds that also listed this job (it is shown once).
+    alsoOn: item.alsoOn || [],
     url: safeUrl(item.job.url),
     reasons: item.reasons,
     cautions: item.cautions,
@@ -65,6 +69,8 @@ function toCard(item, now) {
     ai: item.job.llm ? item.job.llm.fit : "",
   };
 }
+
+const { FEED_LABELS } = require("./feeds");
 
 const WEB_DIR = path.join(__dirname, "..", "web");
 
@@ -82,6 +88,7 @@ const ATS_LABELS = {
   amazon: "Amazon",
   microsoft: "Microsoft",
   google: "Google",
+  ...FEED_LABELS,
 };
 
 // Read-only registry numbers for the "How it works" story. Never writes.
@@ -196,7 +203,7 @@ function alertable(db, evaluations, profile, channel, max, now = Date.now()) {
   return evaluations
     .filter((item) => {
       const firstSeen = Date.parse(item.job.first_seen || "");
-      return Number.isFinite(firstSeen) && firstSeen >= since;
+      return Number.isFinite(firstSeen) && firstSeen >= since && !item.job.reposted_from;
     })
     .filter((item) => !delivered.get(item.job.id, profile.profileKey, channel))
     .slice(0, max);

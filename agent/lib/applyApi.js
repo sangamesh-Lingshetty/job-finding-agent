@@ -17,6 +17,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const alerts = require("./alerts");
 const apps = require("./applications");
+const queue = require("./queue");
+const rankEval = require("./rankEval");
 const { readJson } = require("./api");
 const { cardJob, loadDigest, saveDigest } = require("./digest");
 const { readFeedback, setFeedback, trackerRows } = require("./feedback");
@@ -111,7 +113,7 @@ async function applyState(store, filler, worker, user) {
   // Picks up anything marked Applied on the Jobs page since the last look.
   await apps.syncAppliedFromFeedback(store, user);
   // Independent reads go out together: one round trip's wait, not twelve.
-  const [resume, requestedAt, lastRun, progress, proofs, profile, completeness, settings, applications, answers] = await Promise.all([
+  const [resume, requestedAt, lastRun, progress, proofs, profile, completeness, settings, applications, answers, jobQueue] = await Promise.all([
     apps.resumeInfo(store, user),
     apps.getSetting(store, user, "applyRunRequestedAt", null),
     apps.getSetting(store, user, "lastApplyRun", null),
@@ -122,6 +124,7 @@ async function applyState(store, filler, worker, user) {
     apps.getApplySettings(store, user),
     apps.listApplications(store, user),
     apps.listAnswers(store, user),
+    queue.userQueue(store, user),
   ]);
   const asked = requestedAt ? Date.parse(requestedAt) : 0;
   const pending = Boolean(asked && (!lastRun || lastRun.finishedAt < requestedAt) && Date.now() - asked < 30 * 60000);
@@ -152,6 +155,7 @@ async function applyState(store, filler, worker, user) {
     supportedAts: apps.AUTO_APPLY_ATS,
     applications,
     answers,
+    queue: jobQueue,
   };
 }
 
@@ -194,6 +198,24 @@ function createOwnerApi(store, { log = console.log, crawlDb = null, pool: givenP
       const body = await readJson(req, 64 * 1024);
       const result = await refreshUserMatches(store, user, matchPool(), body.answers || {});
       return { ...result, state: await ownerState(store, user) };
+    },
+
+    // Rate your matches: "fits" or "not for me", to measure which ranking is
+    // better (lib/rankEval.js). Jobs come from both rankers' top 20, shuffled.
+    "GET /api/rate": async (req, user) => {
+      const answers = await apps.getSetting(store, user, "searchAnswers", null);
+      if (!answers) throw Object.assign(new Error("Find jobs with your resume first; then you can rate your matches."), { status: 400 });
+      const profile = buildProfile(answers);
+      const items = matchPool().match(profile, { limit: 400 }).matches;
+      const labels = await rankEval.labelsFor(store, user);
+      const pool = rankEval.ratingPool(items, profile, labels, { user });
+      return { jobs: pool.items.map((item) => toCard(item, Date.now())), pooled: pool.pooled, judged: pool.judged, labels: labels.size };
+    },
+    "POST /api/rate": async (req, user) => {
+      const body = await readJson(req, 4 * 1024);
+      const label = body.label === null ? null : body.label === 1 || body.label === true ? 1 : 0;
+      await rankEval.saveLabel(store, user, String(body.id || ""), label);
+      return { ok: true };
     },
 
     "GET /api/apply": async (req, user) => st(user),
@@ -244,10 +266,25 @@ function createOwnerApi(store, { log = console.log, crawlDb = null, pool: givenP
       const result = await readQueuedForms(store, user, { limit: Math.min(12, Number(body.limit) || 12), includeRead: Boolean(body.reread), log: () => {}, browser: Boolean(filler) });
       return { read: result, ...(await st(user)) };
     },
-    // Auto-submit on/off and the daily limit.
+    // The kill switch: pause everything for this person (the morning run too).
+    "POST /api/apply/pause": async (req, user) => {
+      const body = await readJson(req, 4 * 1024);
+      await queue.setPaused(store, user, Boolean(body.paused));
+      return st(user);
+    },
+    // A job that gave up after its last attempt, put back by the person.
+    "POST /api/apply/retry": async (req, user) => {
+      const body = await readJson(req, 4 * 1024);
+      if (!(await queue.requeueDead(store, user, Number(body.id)))) throw Object.assign(new Error("That one can't be retried."), { status: 404 });
+      return st(user);
+    },
+    // Auto-submit on/off, the daily limit, and the minimum match score.
     "POST /api/apply/settings": async (req, user) => {
       const body = await readJson(req, 4 * 1024);
-      await apps.saveApplySettings(store, user, body);
+      const before = await apps.getApplySettings(store, user);
+      const after = await apps.saveApplySettings(store, user, body);
+      // A lower bar takes effect now: today's matches that newly qualify join the queue.
+      if (after.minScore < before.minScore) await planFromDigest(store, { crawlDb, user }).catch(() => {});
       return st(user);
     },
     // Morning alerts (email / Telegram): see lib/alerts.js.

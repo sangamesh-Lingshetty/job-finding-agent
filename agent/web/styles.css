@@ -496,6 +496,9 @@ code { font: 13px var(--mono); background: var(--surface-2); padding: 1px 6px; b
 .auto-switch { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 13.5px; line-height: 1.5; cursor: pointer; }
 .auto-switch input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex: none; }
 .auto-note { margin: 10px 0 0; font-size: 12.5px; }
+.auto-score { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 14px; font-size: 13.5px; font-weight: 600; }
+.auto-score select { font: inherit; font-weight: 500; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.auto-score .muted { font-weight: 400; font-size: 12.5px; }
 .fill-panel--manual > summary { cursor: pointer; font-weight: 600; font-size: 14px; }
 .fill-panel--manual[open] > summary { margin-bottom: 12px; }
 
@@ -634,3 +637,10 @@ html[data-theme-pref="light"] .theme-toggle .i-light, html[data-theme-pref="dark
 /* Admin */
 .stat--bad .stat__n { color: var(--bad); }
 .plain-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+
+.queue-dead { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; }
+
+/* Rate your matches */
+.rate-card.is-rated { opacity: .6; }
+.rate-actions { display: flex; flex-direction: column; gap: 8px; align-items: stretch; justify-content: center; }
+.rate-why { margin-top: 8px; }

@@ -11,9 +11,15 @@ const path = require("node:path");
 const apps = require("./applications");
 const { classifyQuestion } = require("./questions");
 const { extractFieldsInPage, formUrlFor, launchBrowser } = require("./forms");
+const { INDIA_CITIES } = require("./location");
 
 const SCREEN_DIR = path.join(__dirname, "..", "data", "screens");
-const CLOSED_TEXT = /no longer (accepting|available)|position (has been )?(filled|closed)|job (is )?(closed|expired)|page not found/i;
+// Bumped whenever filling changes in a way that can turn an earlier "needs you"
+// or a filler failure into a complete form: those forms get one fresh attempt.
+const FILLER_VERSION = 2;
+// "Current openings at X": Greenhouse sends a closed job's form link to the
+// company's job list. Lever: "couldn't find anything here ... might have closed".
+const CLOSED_TEXT = /no longer (accepting|available|open)|position (has been )?(filled|closed)|job (is )?(closed|expired)|page not found|couldn'?t find anything here|might have closed|has been removed|current openings at\b/i;
 const CONFIRM_TEXT = /thanks? (you )?for (applying|your application|submitting)|application (has been |was )?(successfully )?(submitted|received|sent)|we('ve| have) received your application|successfully (submitted|applied)|your application is (in|on its way)/i;
 const CONFIRM_URL = /confirmation|thank|success|submitted/i;
 const BOT_WALL = "iframe[src*='captcha-delivery'], iframe[src*='challenges.cloudflare'], iframe[title*='challenge' i]";
@@ -89,27 +95,101 @@ function snapshotInPage(indexes) {
 
 // ---------- typing one answer ----------
 
-async function fillField(page, question, answer) {
+const norm = (text) => String(text || "").replace(/\s+/g, " ").trim().toLowerCase();
+
+// The dropdown option that IS your answer: the same text, or your answer followed
+// by detail ("India" -> "India +91", "Bengaluru" -> "Bengaluru, Karnataka, India").
+// Never a longer word ("India" is not "Indian Ocean"), never a guess.
+function bestOption(options, wanted) {
+  const target = norm(wanted).replace(/^[^a-z0-9]+/, "");
+  if (!target) return -1;
+  const texts = options.map((option) => norm(option).replace(/^[^a-z0-9]+/, ""));
+  const exact = texts.indexOf(target);
+  if (exact >= 0) return exact;
+  const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const prefix = new RegExp(`^${escaped}(?=$|[\\s,(+/-])`);
+  return texts.findIndex((text) => prefix.test(text));
+}
+
+// A city has several spellings, and location pickers only know some of them
+// ("bengalore" finds nothing; "Bengaluru" and "Bangalore" do).
+function answerVariants(answer) {
+  const variants = [String(answer)];
+  const key = ` ${norm(answer).replace(/[^a-z0-9]+/g, " ")} `;
+  const city = Object.entries(INDIA_CITIES).find(([, aliases]) => aliases.some((alias) => key.trim() === alias || key.startsWith(` ${alias} `)));
+  if (city) {
+    for (const alias of [city[0], ...city[1]].filter((alias) => alias.length > 3 && !alias.includes("-"))) {
+      const spelled = alias.replace(/\b\w/g, (c) => c.toUpperCase());
+      if (!variants.some((v) => norm(v) === norm(spelled))) variants.push(spelled);
+    }
+  }
+  return variants.slice(0, 3);
+}
+
+// Searchable dropdown (react-select on Greenhouse, location pickers): type the
+// answer key by key (many only search on real key presses), read the options
+// of THIS dropdown (its aria-controls list; other lists on the page, like a
+// hidden phone-country list, don't count), pick the one that is your answer,
+// and check it stuck.
+async function pickFromCombobox(page, field, answer) {
+  for (const text of answerVariants(answer)) {
+    await field.scrollIntoViewIfNeeded().catch(() => {});
+    await field.click({ timeout: 3000 }).catch(() => field.focus().catch(() => {}));
+    await field.fill("").catch(() => {});
+    await field.pressSequentially(text, { delay: 25 });
+    let options = [];
+    let scope = null;
+    for (let tries = 0; tries < 10 && !options.length; tries += 1) {
+      await page.waitForTimeout(400);
+      const list = await field.getAttribute("aria-controls").catch(() => null);
+      scope = list ? page.locator(`[id="${list}"] [role=option]`) : page.locator("[role=option]:visible");
+      options = await scope.evaluateAll((els) => els.slice(0, 60).map((el) => el.innerText || el.textContent || "")).catch(() => []);
+    }
+    const index = bestOption(options, text);
+    if (index >= 0) {
+      const picked = options[index].replace(/\s+/g, " ").trim();
+      await scope.nth(index).click({ timeout: 5000 }).catch(async () => {
+        // Keyboard instead: the dropdown highlights its first option.
+        if (index === 0) await field.press("Enter").catch(() => {});
+      });
+      await page.waitForTimeout(250);
+      // What the dropdown shows now: the full choice, or a short form of it (a
+      // phone-country picker shows "+91" for "India +91"), never its placeholder.
+      const shown = norm(await field.evaluate((el) => {
+        const box = el.closest("[class*=control]") || el.closest("[class*=container]") || el.parentElement?.parentElement;
+        return `${el.value || ""} ${box ? box.innerText : ""}`;
+      }).catch(() => ""));
+      const want = norm(picked);
+      if (shown && !/^(select|choose)\b/.test(shown) && (shown.includes(want.slice(0, 15)) || want.includes(shown))) return { ok: true };
+    }
+    await field.press("Escape").catch(() => {});
+    await field.fill("").catch(() => {});
+  }
+  return { ok: false, why: `None of the dropdown's choices matches your answer "${String(answer).slice(0, 40)}"` };
+}
+
+// Returns { ok, why } (why: what stopped it, in words for the person).
+async function fillFieldDetailed(page, question, answer) {
   const fields = page.locator(`[data-nextoffer-q="${question.index}"]`);
   const count = await fields.count();
-  if (!count) return false;
+  if (!count) return { ok: false, why: "The field disappeared from the form" };
   const first = fields.first();
-  const kind = await first.evaluate((el) => (el.tagName === "SELECT" ? "select" : el.type === "radio" ? "radio" : el.type === "checkbox" ? "checkbox" : el.type === "file" ? "file" : el.getAttribute("role") === "combobox" ? "combobox" : "text"));
+  const kind = await first.evaluate((el) => (el.tagName === "SELECT" ? "select" : el.type === "radio" ? "radio" : el.type === "checkbox" ? "checkbox" : el.type === "file" ? "file" : el.getAttribute("role") === "combobox" ? "combobox" : el.type === "number" ? "number" : "text"));
 
-  if (kind === "file") return false; // files are attached separately
+  if (kind === "file") return { ok: false }; // files are attached separately
   if (kind === "select") {
     const label = await first.evaluate((el, wanted) => {
       const norm = (t) => String(t).replace(/\s+/g, " ").trim().toLowerCase();
       return [...el.options].map((o) => o.textContent).find((t) => norm(t) === norm(wanted)) || null;
     }, answer);
-    if (!label) return false;
+    if (!label) return { ok: false, why: `None of the choices matches your answer "${String(answer).slice(0, 40)}"` };
     await first.selectOption({ label });
-    return true;
+    return { ok: true };
   }
   if (kind === "radio" || kind === "checkbox") {
     const tick = async (field) => {
       await field.check({ force: true, timeout: 5000 }).catch(() => field.evaluate((el) => (el.closest("label") || el).click()));
-      return field.isChecked();
+      return { ok: await field.isChecked() };
     };
     // A lone "I confirm"-style checkbox answered yes.
     if (kind === "checkbox" && count === 1 && /^(checked|yes|true)$/i.test(answer)) return tick(first);
@@ -117,28 +197,78 @@ async function fillField(page, question, answer) {
       const option = await fields.nth(i).getAttribute("data-nextoffer-opt");
       if (option && same(option, answer)) return tick(fields.nth(i));
     }
-    return false;
+    return { ok: false, why: `None of the choices matches your answer "${String(answer).slice(0, 40)}"` };
   }
-  if (kind === "combobox") {
-    // Searchable dropdown: type, then pick the option whose text is exactly the answer.
-    await first.click({ timeout: 5000 });
-    await first.fill(answer);
-    await page.waitForTimeout(800);
-    const options = page.locator("[role=option]");
-    const total = Math.min(await options.count(), 40);
-    for (let i = 0; i < total; i += 1) {
-      const text = (await options.nth(i).innerText().catch(() => "")).replace(/\s+/g, " ").trim();
-      if (same(text, answer)) {
-        await options.nth(i).click({ timeout: 5000 });
-        return true;
-      }
-    }
-    await first.press("Escape").catch(() => {});
-    await first.fill("").catch(() => {});
-    return false;
+  if (kind === "combobox") return pickFromCombobox(page, first, answer);
+  if (kind === "number") {
+    // Only a plain number is typed; "3000 to 4000" or "16 LPA" is never rewritten.
+    if (!/^\s*-?\d+(?:\.\d+)?\s*$/.test(answer)) return { ok: false, why: `This field takes a number only; your answer is "${String(answer).slice(0, 40)}"` };
+    await first.fill(answer.trim(), { timeout: 5000 });
+    return { ok: (await first.inputValue().catch(() => "")).trim().length > 0 };
   }
   await first.fill(answer, { timeout: 5000 });
-  return (await first.inputValue().catch(() => "")).trim().length > 0;
+  return { ok: (await first.inputValue().catch(() => "")).trim().length > 0 };
+}
+
+async function fillField(page, question, answer) {
+  return (await fillFieldDetailed(page, question, answer)).ok;
+}
+
+// ---------- the resume upload ----------
+
+// Sites upload the file in the background as soon as it's picked (Greenhouse:
+// to its file store, which answers 401 if the page hasn't finished starting up,
+// then shows "Cannot read properties of undefined (reading 'uploadFile')").
+const UPLOAD_ERROR = /cannot read properties of|upload failed|failed to upload|could(?:n'?t| not) upload|error uploading|file (?:is )?too (?:large|big)|unsupported file|invalid file type/i;
+
+// Done when the page shows the file's name and no upload error; an error wins.
+// A site that never shows the name, without an error, keeps the file in its input.
+async function uploadVerdict(page, fileName, { timeoutMs = 4000 } = {}) {
+  const deadline = Date.now() + timeoutMs;
+  let seenName = false;
+  while (Date.now() < deadline) {
+    await wait(500);
+    const text = await page.evaluate(() => document.body?.innerText || "").catch(() => "");
+    const error = text.match(UPLOAD_ERROR);
+    if (error) return { ok: false, why: `The site's resume upload failed ("${error[0]}"), so attach it yourself` };
+    // Seen twice in a row, so an error that follows the name isn't missed.
+    if (text.includes(fileName)) {
+      if (seenName) return { ok: true };
+      seenName = true;
+    }
+  }
+  return { ok: true, unconfirmed: !seenName };
+}
+
+// present: the form has a resume field. ok: your resume is attached and uploaded.
+async function attachResume(page, ctx, resume) {
+  // Let the page finish starting up first: uploading too early is what fails.
+  await page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
+  const fileName = path.basename(resume.file);
+  let why = "";
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    const found = await page.evaluate(extractFieldsInPage, { mark: true });
+    const question = found.questions.find((q) => q.type === "file" && /resume|\bcv\b|curriculum/i.test(q.label) && classifyQuestion(q, ctx).status === "answered");
+    if (!question) {
+      if (attempt === 1) return { present: false };
+      // The field is gone after the first try: some sites swap it for the uploaded file.
+      return (await uploadVerdict(page, fileName, { timeoutMs: 1500 })).ok ? { present: true, ok: true } : { present: true, ok: false, why };
+    }
+    const input = page.locator(`[data-nextoffer-q="${question.index}"]`).first();
+    const hasFile = await input.evaluate((el) => el.files && el.files.length > 0).catch(() => false);
+    if (hasFile && attempt === 1) return { present: true, ok: true };
+    try {
+      await input.setInputFiles(resume.file);
+    } catch (error) {
+      why = `Couldn't attach the resume (${String(error.message).split("\n")[0].slice(0, 80)})`;
+      continue;
+    }
+    const verdict = await uploadVerdict(page, fileName);
+    if (verdict.ok) return { present: true, ok: true };
+    why = verdict.why;
+    await page.waitForTimeout(3000);
+  }
+  return { present: true, ok: false, why };
 }
 
 // ---------- one application ----------
@@ -155,14 +285,37 @@ async function visibleChallenge(page) {
   return false;
 }
 
+// The form's own Submit button: visible and enabled, named "Submit (application)"
+// first, then a submit-type button inside the form, then "Apply" inside the form.
+// Hidden buttons (Lever's hCaptcha stand-in) and the job page's "Apply" link at
+// the top (Greenhouse) never count. Marks it so it can be clicked.
+function markSubmitInPage() {
+  document.querySelectorAll("[data-nextoffer-submit]").forEach((el) => el.removeAttribute("data-nextoffer-submit"));
+  const visible = (el) => (el.offsetWidth > 0 || el.offsetHeight > 0) && getComputedStyle(el).visibility !== "hidden" && !el.disabled;
+  const nameOf = (el) => String(el.innerText || el.value || el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim();
+  const rank = (el) => {
+    const name = nameOf(el);
+    if (/^(submit( your)?( application)?|send( application)?)$/i.test(name)) return 0;
+    const inForm = Boolean(el.closest("form"));
+    if (inForm && (el.type === "submit" || el.getAttribute("type") === "submit")) return /submit|apply|send/i.test(name) ? 1 : 2;
+    if (inForm && /^apply( now)?$/i.test(name)) return 3;
+    return 9;
+  };
+  const best = [...document.querySelectorAll("button, input[type=submit], [role=button]")]
+    .filter(visible)
+    .map((el) => [rank(el), el])
+    .filter(([score]) => score < 9)
+    .sort((a, b) => a[0] - b[0])[0];
+  if (!best) return false;
+  best[1].setAttribute("data-nextoffer-submit", "1");
+  return true;
+}
+
 // Presses the form's own Submit button and waits for the site to confirm.
 // Only called when every required field has an answer from your facts.
 async function submitAndConfirm(page, { timeoutMs = 45000 } = {}) {
-  const button = page
-    .getByRole("button", { name: /^(submit( your)?( application)?|apply( now)?|send( application)?)$/i })
-    .or(page.locator("form button[type=submit], form input[type=submit]"))
-    .first();
-  if (!(await button.count())) return { outcome: "no_submit_button" };
+  if (!(await page.evaluate(markSubmitInPage).catch(() => false))) return { outcome: "no_submit_button" };
+  const button = page.locator("[data-nextoffer-submit='1']").first();
   const formUrl = page.url();
   await button.click({ timeout: 10000 });
   const deadline = Date.now() + timeoutMs;
@@ -190,6 +343,12 @@ function pageState(page) {
   }, { wall: BOT_WALL });
 }
 
+// An application form asks who you are (email, name, phone) or for a file. A
+// job list's search box and filters (where a closed job's link lands) is not one.
+function isApplicationForm(questions = []) {
+  return questions.length >= 2 && questions.some((q) => q.type === "file" || /e-?mail|first\s*name|last\s*name|full\s*name|^name\b|phone|mobile/i.test(q.label));
+}
+
 async function openForm(page, app, onUpdate) {
   await page.goto(formUrlFor(app), { waitUntil: "domcontentloaded", timeout: 45000 });
   if (app.ats === "smartrecruiters") {
@@ -203,7 +362,7 @@ async function openForm(page, app, onUpdate) {
   while (Date.now() - started < (toldYou ? 5 * 60000 : 25000)) {
     if (page.isClosed()) return { outcome: "closed_by_you" };
     const found = await page.evaluate(extractFieldsInPage).catch(() => ({ questions: [] }));
-    if (found.questions.length >= 2) return { ok: true };
+    if (isApplicationForm(found.questions)) return { ok: true };
     const state = await pageState(page).catch(() => ({ text: "", wall: false }));
     if (CLOSED_TEXT.test(state.text)) return { outcome: "job_closed" };
     if ((state.wall || BOT_TEXT.test(state.text)) && !toldYou) {
@@ -243,36 +402,47 @@ async function fillApplication(browser, store, userKey, app, options = {}) {
     onUpdate({ phase: "filling", message: "Filling in your details…" });
 
     // 1. Attach the resume first: some sites read it and pre-fill fields,
-    //    which the agent then corrects from your profile.
-    let found = await page.evaluate(extractFieldsInPage, { mark: true });
-    let resumeAttached = false;
-    for (const question of found.questions.filter((q) => q.type === "file")) {
-      const item = classifyQuestion(question, ctx);
-      if (item.status !== "answered" || !resume || !/resume|\bcv\b|curriculum/i.test(question.label)) continue;
-      const input = page.locator(`[data-nextoffer-q="${question.index}"]`).first();
-      const hasFile = await input.evaluate((el) => el.files && el.files.length > 0).catch(() => false);
-      if (!hasFile) await input.setInputFiles(resume.file);
-      resumeAttached = true;
-      await page.waitForTimeout(3000);
-      break;
-    }
+    //    which the agent then corrects from your profile. The upload is checked
+    //    (see attachResume): a form that takes a resume never goes without yours.
+    const attach = resume ? await attachResume(page, ctx, resume) : { present: false };
+    const resumeAttached = Boolean(attach.ok);
 
     // 2. Fill every other field whose answer comes from your facts.
-    found = await page.evaluate(extractFieldsInPage, { mark: true });
+    let found = await page.evaluate(extractFieldsInPage, { mark: true });
     const items = [];
     for (const question of found.questions) {
       if (!question.options?.length && storedOptions.has(apps.questionKey(question.label))) question.options = storedOptions.get(apps.questionKey(question.label));
       const item = classifyQuestion(question, ctx);
       let state = "skip";
+      let need = item.need || null;
+      // Your answer exists but the form wouldn't take it (kept apart: a re-sort
+      // of the questions alone can't see this, only a browser can).
+      let unfillable = false;
       if (question.type === "file") {
-        state = /resume|\bcv\b|curriculum/i.test(question.label) && resumeAttached ? "filled" : question.required ? "needs" : "skip";
+        const isResume = /resume|\bcv\b|curriculum/i.test(question.label);
+        // Never sent without your resume where the form takes one, even if optional.
+        state = isResume && resumeAttached ? "filled" : question.required || (isResume && attach.present) ? "needs" : "skip";
+        if (state === "needs" && isResume && attach.present) {
+          need = attach.why || "The resume didn't attach";
+          unfillable = true;
+        } else if (state === "needs") need = need || (resume ? "Only your resume is ever attached" : "Upload your resume first");
+        items.push({ index: question.index, label: question.label, type: question.type, required: question.required || isResume, state, need, unfillable });
+        continue;
       } else if (item.status === "answered") {
-        const ok = await fillField(page, question, String(item.answer)).catch(() => false);
-        state = ok ? "filled" : question.required ? "needs" : "skip";
+        const result = await fillFieldDetailed(page, question, String(item.answer)).catch((error) => ({ ok: false, why: `The form wouldn't take your answer (${String(error.message).split("\n")[0].slice(0, 80)})` }));
+        state = result.ok ? "filled" : question.required ? "needs" : "skip";
+        if (!result.ok) {
+          unfillable = true;
+          need = result.why || "The form wouldn't take your saved answer";
+        }
       } else if (question.required) {
         state = "needs";
       }
-      items.push({ index: question.index, label: question.label, type: question.type, required: question.required, state, need: item.need || null });
+      items.push({ index: question.index, label: question.label, type: question.type, required: question.required, state, need, unfillable });
+    }
+    // The upload failed and the site then hid its file field: still blocked.
+    if (attach.present && !attach.ok && !items.some((i) => i.type === "file" && i.state === "needs")) {
+      items.push({ index: -1, label: "Resume/CV", type: "file", required: true, state: "needs", need: attach.why || "The resume didn't attach", unfillable: true });
     }
     const filled = items.filter((i) => i.state === "filled").length;
     const needs = items.filter((i) => i.state === "needs");
@@ -282,7 +452,7 @@ async function fillApplication(browser, store, userKey, app, options = {}) {
     fs.mkdirSync(screenDir, { recursive: true });
     const screenshot = path.join(screenDir, `app-${app.id}-filled.png`);
     await page.screenshot({ path: screenshot, fullPage: true }).catch(() => {});
-    const summary = { filled, total: items.length, needs: needs.map((i) => i.label), screenshot };
+    const summary = { filled, total: items.length, needs: needs.map((i) => i.label), needsWhy: needs.map((i) => ({ label: i.label, why: i.need || "" })), unfilled: items.filter((i) => i.unfillable && i.required).map((i) => i.label), screenshot };
     // What the form asked, for the Auto-apply page's question list.
     const form = { questions: found.questions, captcha: found.captcha, formUrl: page.url() };
     if (!keepOpen) {
@@ -505,4 +675,4 @@ function createFillManager(store, userKey, { log = console.log } = {}) {
   };
 }
 
-module.exports = { CONFIRM_TEXT, createFillManager, fillApplication, fillField };
+module.exports = { CONFIRM_TEXT, FILLER_VERSION, bestOption, createFillManager, fillApplication, fillField, isApplicationForm, markSubmitInPage };

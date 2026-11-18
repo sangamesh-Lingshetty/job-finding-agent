@@ -14,7 +14,7 @@ const { saveDigest } = require("./lib/digest");
 const { importBoards } = require("./lib/boards");
 const { boardsInFlight, checkLiveness, crawlBoards, hydrateJobs } = require("./lib/crawl");
 const { loadProfile } = require("./lib/profile");
-const { dedupeEvaluations, evaluateJob, hiddenByCompany } = require("./lib/rank");
+const { dedupeEvaluations, evaluateJob, employerVetoes, hiddenByCompany } = require("./lib/rank");
 const { verifyJobs } = require("./lib/llm");
 const { findCompanyBoards } = require("./lib/finder");
 const { createGuestApi } = require("./lib/api");
@@ -25,6 +25,8 @@ const { runApplyWorker } = require("./lib/applyWorker");
 const { OUT_DIR, renderHtml, renderPublicPage, sendTelegram, writeDigest } = require("./lib/report");
 const { notifyAll } = require("./lib/alerts");
 const { recordRun } = require("./lib/admin");
+const { discoverBoards } = require("./lib/discover");
+const { FEED_SOURCES } = require("./lib/feeds");
 const { publicStats } = require("./lib/publicStats");
 const { sendEmail } = require("./lib/email");
 const { exportPoolRows } = require("./lib/match");
@@ -47,6 +49,10 @@ Commands:
   migrate-owner    Copy your own data (applications, marks, profile, resume) to Supabase, once
   refresh-users    Re-match every account from its saved resume answers (daily)
   notify-users     Send every account its morning alerts (email / Telegram), new matches only
+  sources-report   What the remote-job feeds add: per-source counts, duplicates, your matches before/after
+                   (--sync: fetch the feeds first; --refresh-overlap: re-crawl boards of companies also on a feed;
+                    --user=ID or your profile.json; --out=FILE)
+  eval-ranking     Precision@10 of the rules ranker vs rules + BM25, on an account's labels (--user=ID, --out=FILE)
   check-db         Check the database link works (first step of the daily run)
   telegram-webhook Point the Telegram bot at the live site (once; needs TELEGRAM_TOKEN, TELEGRAM_WEBHOOK_SECRET, AGENT_SITE_URL)
   apply            Work through the auto-apply queue in a headless browser
@@ -107,14 +113,17 @@ async function rank(db, store, profile, args, log) {
     evaluations = rows.map((row) => evaluateJob(row, profile, now, context));
   }
 
-  let shortlisted = evaluations.filter((item) => item.ok).sort((a, b) => b.score - a.score);
+  // Feed copies the employer's own listing contradicts are dropped (lib/rank.js).
+  let vetoed = employerVetoes(evaluations);
+  let shortlisted = evaluations.filter((item) => item.ok && !vetoed.has(item.job.id)).sort((a, b) => b.score - a.score);
   if (!args["no-ai"]) {
     const ai = await verifyJobs(db, shortlisted, profile, { log });
     if (ai.skipped) log(`AI check skipped: ${ai.skipped}`);
     else if (ai.checked) {
       rows = loadOpenJobs(db);
       evaluations = rows.map((row) => evaluateJob(row, profile, now, context));
-      shortlisted = evaluations.filter((item) => item.ok).sort((a, b) => b.score - a.score);
+      vetoed = employerVetoes(evaluations);
+      shortlisted = evaluations.filter((item) => item.ok && !vetoed.has(item.job.id)).sort((a, b) => b.score - a.score);
     }
   }
 
@@ -308,7 +317,7 @@ async function main() {
   try {
     // Your own data: Turso when TURSO_DATABASE_URL is set, else this database.
     if (["daily", "rank", "serve", "read-forms", "apply", "refresh-users", "notify-users"].includes(command)) store = await openStore({ db });
-    const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
+    const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db", "sources-report", "eval-ranking"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
     if (profile) log(`Profile: ${profile.sourcePath}`);
 
     if (command === "boards" || (command === "daily" && !db.prepare("SELECT 1 FROM boards LIMIT 1").get())) {
@@ -331,6 +340,13 @@ async function main() {
         ats: args.ats || null,
         log,
       });
+      // Companies linked from feed postings become boards of their own.
+      summary.discovery = discoverBoards(db, { since: new Date(Date.now() - 2 * 86400000).toISOString(), log });
+      summary.discovery.fromCrawl = summary.crawl.discovered;
+      if (store) {
+        const feeds = Object.fromEntries(Object.entries(summary.crawl.byAts).filter(([ats]) => FEED_SOURCES.has(ats)).map(([ats, s]) => [ats, s.ok ? s.relevant || 0 : "failed"]));
+        await recordRun(store, "crawl", { boards: summary.crawl.boards, failed: summary.crawl.failed, newBoards: summary.crawl.discovered + summary.discovery.added, ...feeds }).catch(() => {});
+      }
     }
     if (command === "rank" || command === "daily") summary.rank = await rank(db, store, profile, args, log);
     if (command === "why") {
@@ -371,6 +387,61 @@ async function main() {
       }
       log(`Refreshed ${users.length} account${users.length === 1 ? "" : "s"}`);
       await recordRun(store, "refresh", { accounts: users.length, failed: Object.values(summary.users).filter((item) => item.error).length });
+    }
+    if (command === "sources-report") {
+      const { buildProfile } = require("./lib/match");
+      const { matchComparison, overlapBoards, renderReport, sourceStats } = require("./lib/sourcesReport");
+      if (args.sync) {
+        log("Fetching the remote-job feeds...");
+        summary.crawl = await crawlBoards(db, { limit: 50, concurrency: 6, ats: [...FEED_SOURCES].join(","), log });
+      }
+      if (args["refresh-overlap"]) {
+        const ids = overlapBoards(db);
+        log(`Refreshing ${ids.length} company boards that also appear on a feed...`);
+        summary.overlap = await crawlBoards(db, { ids, limit: ids.length, concurrency: Number(args.concurrency || 24), log });
+      }
+      // Whose matches: an account's saved answers (--user), else this laptop's profile.json.
+      let profile;
+      let profileNote;
+      if (args.user) {
+        const live = await openStore();
+        const answers = await require("./lib/applications").getSetting(live, String(args.user), "searchAnswers", null);
+        await live.close();
+        if (!answers) throw new Error("That account has no saved resume answers yet.");
+        profile = buildProfile(answers);
+        profileNote = `Profile: one account's saved resume answers (${(answers.families || []).join(", ")}; ${answers.years} years; ${Object.entries(answers.modes || {}).filter(([, on]) => on).map(([mode]) => mode).join("/")}).`;
+      } else {
+        profile = loadProfile(args.profile && path.resolve(args.profile));
+        profileNote = `Profile: ${path.basename(profile.sourcePath)}.`;
+      }
+      const report = renderReport({ at: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", stats: sourceStats(db), comparison: matchComparison(db, profile), profileNote });
+      if (args.out) {
+        fs.mkdirSync(path.dirname(path.resolve(String(args.out))), { recursive: true });
+        fs.writeFileSync(path.resolve(String(args.out)), report);
+        log(`Report written to ${args.out}`);
+      }
+      log(report);
+    }
+    if (command === "eval-ranking") {
+      const { buildProfile } = require("./lib/match");
+      const { evaluate, labelsFor, renderEval } = require("./lib/rankEval");
+      if (!args.user) throw new Error("Pass --user=<account id> (whose labels to use)");
+      const live = await openStore();
+      const answers = await require("./lib/applications").getSetting(live, String(args.user), "searchAnswers", null);
+      if (!answers) throw new Error("That account has no saved resume answers yet.");
+      const labels = await labelsFor(live, String(args.user));
+      await live.close();
+      const profile = buildProfile(answers);
+      const items = new JobPool(db).match(profile, { limit: 5000 }).matches;
+      const report = renderEval(evaluate(items, profile, labels), {
+        at: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC",
+        profileNote: `${items.length} current matches for one account (${(answers.families || []).join(", ")}; ${answers.years} years).`,
+      });
+      if (args.out) {
+        fs.mkdirSync(path.dirname(path.resolve(String(args.out))), { recursive: true });
+        fs.writeFileSync(path.resolve(String(args.out)), report);
+      }
+      log(report);
     }
     if (command === "check-db") {
       // Run first in the daily workflow: says plainly why your data can't be reached.
@@ -445,7 +516,7 @@ async function main() {
         await findCompanyBoards(db, name, { log });
       }
     }
-    if (!["daily", "boards", "crawl", "rank", "why", "status", "serve", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db"].includes(command)) {
+    if (!["daily", "boards", "crawl", "rank", "why", "status", "serve", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db", "sources-report", "eval-ranking"].includes(command)) {
       log(HELP);
       process.exitCode = 1;
     }

@@ -11,6 +11,10 @@ up; each person's data is private to them.
 |---|---|
 | Upload a resume, get matched jobs in seconds (no account needed) | Rule-based resume parser + scoring engine, 130k jobs held in memory per serverless instance |
 | Remote jobs say if they're open to India | Location classifier reads the posting text for restrictions and "open to India" signals |
+| Remote roles from six remote-job feeds too, each shown once | Feed adapters + canonical job identity; the employer's own listing wins over a feed copy |
+| New companies get found on their own | Links to company career boards in feed posts are added to the crawl registry |
+| Older postings still open on the company's page aren't hidden | One shared freshness rule: fresh (21 days), still open (up to 45 if still listed), reposts flagged |
+| "Rate your matches" shows whether the ranking is any good | Pooled blind labels, precision@10 of two rankers (rules vs rules + BM25) |
 | Each job shows skills you have and skills it asks for that you don't | Keyword match against a skill dictionary (no AI, no paid API) |
 | Auto-apply, with a confirmation screenshot as proof | Playwright worker on GitHub Actions; submits only if nothing is guessed |
 | Email / Telegram alerts, only new jobs, never twice | Per-user delivery ledger; 48-hour freshness window |
@@ -28,6 +32,7 @@ up; each person's data is private to them.
 flowchart LR
   subgraph Sources
     ATS["~33,000 ATS boards<br/>Greenhouse, Lever, Ashby,<br/>Workday, SmartRecruiters, ..."]
+    FEEDS["6 remote-job feeds<br/>Himalayas, HN Who's hiring,<br/>We Work Remotely, Remote OK, ..."]
   end
 
   subgraph GH["GitHub Actions (free runners)"]
@@ -50,6 +55,7 @@ flowchart LR
   end
 
   ATS -->|crawl| DAILY
+  FEEDS -->|"sync + discover new boards"| DAILY
   DAILY -->|"job pool (gz file)"| Vercel
   DAILY <-->|"lists, queue, alerts"| PG
   APPLY <--> PG
@@ -95,7 +101,36 @@ sequenceDiagram
 - **On time.** GitHub's own schedule fires hours late. Vercel's cron triggers the workflow (`/api/cron`,
   bearer-secret protected); GitHub's schedule stays as a backup.
 
-### 3. Many users at once
+### 3. Where the jobs come from, and when two listings are one job
+
+**Two kinds of source.** Employers' own applicant-tracking systems (Greenhouse, Lever, Ashby, Workday and nine
+more; about 33,000 company boards) are the source of truth: a job on the board is open. Remote-job feeds
+(Himalayas, Hacker News "Who is hiring?", We Work Remotely, Remote OK, Remotive, Jobicy) add remote roles at
+companies whose board we don't know. Each feed is a board in the registry with an adapter that returns the same
+job shape, so storage, matching, alerts and the site need no special cases. Feeds are synced politely (Himalayas
+pages about one request every 1.5 s and waits out a refusal), and every feed job keeps the feed's own link and
+name, as their terms ask. LinkedIn, Naukri and Indeed are not scraped: their terms forbid it.
+
+**One job, many listings.** A canonical key (`agent/lib/canonical.js`) says two listings are the same job:
+normalized company (no "Inc", "Pvt Ltd", ".io") + normalized title (no "(Remote)", "- Bengaluru", "(Node.js /
+TypeScript)"; "Sr." = "senior", "Full-Stack" = "fullstack") + work mode. It is conservative on purpose: "Engineer
+II" and "Senior Engineer" stay different, because a wrong merge hides a real job while a missed merge only shows a
+duplicate. At ranking time the employer's own listing wins over any feed copy (it's the source of truth and the
+one auto-apply can fill), and the card says "Also on Himalayas".
+
+**Finding new companies.** Feed posts often link the company's own board (`jobs.ashbyhq.com/acme`). Those links
+become registry boards (`agent/lib/discover.js`), so the next crawl reads every role that company has, not just
+the one that was posted. Boards that answer 404 three times running are rechecked twice a year, not monthly.
+
+**Freshness, one rule** (`agent/lib/freshness.js`, used by the ranker, the pool and the site export): posted
+within 21 days; or posted up to 45 days ago and still listed on the employer's board (shown lower, with a note);
+undated jobs within 3 days of first being seen. A "new" listing of a job the same board had over a week ago is a
+repost: no "New" badge, no alert.
+
+**Is the ranking good?** Measured, not assumed (ADR 0003): people rate a blind, pooled sample of two rankers'
+top 20 on the Rate page; `eval-ranking` reports precision@10 for the production rules and for rules + BM25.
+
+### 4. Many users at once
 
 This is the part that makes it a product and not a script. Concretely:
 
@@ -131,7 +166,7 @@ This is the part that makes it a product and not a script. Concretely:
 **Consistency model.** Reads are read-your-writes (one primary database). The only eventual piece is the
 daily list, by design: it is rebuilt each morning from that day's crawl.
 
-### 4. Data model
+### 5. Data model
 
 | Table | Key | Holds |
 |---|---|---|
@@ -142,11 +177,13 @@ daily list, by design: it is rebuilt each morning from that day's crawl.
 | `user_settings` | `(user_key, key)` | Apply profile, Auto-submit, alert choices, run state (JSON values) |
 | `owner_digest` | `user_key` | Today's matched list for that person |
 | `owner_files` | `(user_key, kind)` | Resume and proof screenshots (BYTEA) |
+| `apply_jobs` | `id`, unique `idempotency_key` | The apply queue: leases, attempts, backoff, dead letters (ADR 0001) |
+| `relevance_labels` | `(user_key, job_id)` | "Fits" / "Not for me" ratings for measuring the ranking (ADR 0003) |
 
-The 390 MB crawl database (boards, 130k jobs) is **not** in Postgres: it is a SQLite file cached between CI runs,
+The crawl database (boards, ~160k jobs with canonical keys) is **not** in Postgres: it is a SQLite file cached between CI runs,
 because it is rebuilt from public data and would waste the free database quota.
 
-### 5. Apply flow ("Apply now")
+### 6. Apply flow ("Apply now")
 
 ```mermaid
 sequenceDiagram
@@ -180,7 +217,24 @@ Safety rules are enforced in code and covered by tests: never invent an answer, 
 create accounts or log in to a job site, never touch LinkedIn. Unknown questions go to the person (and into
 their answer bank once answered).
 
-### 6. Security
+What the filler checks before it presses Submit (`agent/lib/filler.js`; each rule came from a real form that
+went wrong and is tested on a local copy of it in `agent/test/fillerForms.test.js`):
+
+- **Searchable dropdowns** (Greenhouse's react-select, location pickers) are typed key by key and the choice is
+  read from that dropdown's own list: "India" picks "India +91", never "British Indian Ocean Territory". A city
+  the picker doesn't know by one spelling is tried by its others ("bengalore" → "Bengaluru").
+- **The resume upload is verified**, not assumed: the page must show the file with no upload error. A form that
+  takes a resume is never sent without it, even when the field is optional.
+- **The right button**: the visible "Submit application", never a hidden one (Lever's hCaptcha stand-in) or the
+  job page's "Apply" link.
+- **A closed job is closed**: a link that lands on the company's job list or a "no longer open" page is marked
+  closed, not "failed".
+- **The browser's verdict sticks**: a field the form wouldn't take (a number-only box, a dropdown without your
+  answer) keeps the job in "needs you" with the reason, and a form that needs you is reopened only when your
+  facts, answers or resume change.
+- **One application per company** is checked again at the moment of sending, not only when the queue is built.
+
+### 7. Security
 
 - Tokens live in **HttpOnly, Secure, SameSite=Lax** cookies; scripts can't read them. Every state-changing request
   must be JSON, which a cross-site form can't send (CSRF).
@@ -191,7 +245,7 @@ their answer bank once answered).
 - Account deletion removes the Supabase user and every row, in one step.
 - Third-party content is escaped on render; job links are restricted to `http(s)`.
 
-### 7. Failure handling
+### 8. Failure handling
 
 | What breaks | What happens |
 |---|---|
@@ -202,7 +256,7 @@ their answer bank once answered).
 | A site shows a bot check | Job moves to "Apply yourself"; never bypassed |
 | Email/Telegram fails for one person | Their jobs stay unsent for the next run; others continue |
 
-### 8. Known limits (and what I'd change)
+### 9. Known limits (and what I'd change)
 
 - **Apply throughput.** One browser, ~1 minute per form. That serves dozens to low hundreds of active
   auto-appliers. Beyond that: shard users across a GitHub Actions matrix or move the worker to a queue + small
@@ -215,9 +269,10 @@ their answer bank once answered).
   output is shown to the person to confirm before matching.
 - **Some job sites block cloud IPs**, so those applications fall back to the person.
 
-### 9. Testing and delivery
+### 10. Testing and delivery
 
-~130 tests (`npm test`): resume parsing, location rules, scoring, the Postgres/SQLite/libSQL store contract
+~180 tests (`npm test`): resume parsing, location rules, scoring, feed adapters on recorded real responses, canonical
+dedupe, company discovery, the apply queue (also on real Postgres under contention), ranking evaluation, the Postgres/SQLite/libSQL store contract
 (same suite against three backends), accounts with a fake auth server, multi-user isolation, alerts, reminders,
 the apply worker in a real browser, and UI behaviour. GitHub Actions runs them on every push
 (`.github/workflows/test.yml`). Pushing to `main` redeploys the site in about a minute.
@@ -231,7 +286,12 @@ npm install
 cp agent/profile.example.json agent/profile.json   # your cities, skills, years
 node agent/run.js daily                            # crawl, rank, write the digest
 node agent/run.js serve                            # http://localhost:4321
+node agent/run.js sources-report --sync --refresh-overlap   # what the feeds add, measured
+node agent/run.js eval-ranking --user=<account id>         # precision@10 of both rankers on your ratings
 ```
+
+Design decisions are written up in [docs/adr](docs/adr) (queue, sources and dedupe, ranking evaluation); measured results
+are in [docs/measurements](docs/measurements).
 
 Requires Node.js 22.5+. No paid services. For the hosted, multi-user setup (Supabase, Vercel, GitHub secrets,
 Google sign-in, Telegram, email) follow the setup section of [agent/README.md](agent/README.md).
@@ -261,7 +321,7 @@ agent/
   run.js          CLI: daily | crawl | rank | refresh-users | notify-users | apply | check-db | export-site | serve ...
   lib/            crawler + adapters, classifiers, ranking, accounts, store (3 backends), alerts, apply worker
   web/            the app (index.html, app.js, styles.css; vanilla, no build step)
-  test/           ~130 tests
+  test/           ~180 tests (fixtures/: recorded feed responses)
 deploy/vercel/    serverless functions (guest, owner, cron, telegram) + routing
 .github/workflows/  daily, apply, deploy-site, test
 ```

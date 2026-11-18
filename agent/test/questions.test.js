@@ -125,3 +125,19 @@ test("work authorization: a question naming India is answered even without a job
   // Another country in the question is never answered from your India fact.
   assert.equal(classifyQuestion(yn("Are you authorized to work in the United States?"), ctx()).status, "needs_you");
 });
+
+test("questions: a dropdown placeholder is not a question, even with a saved answer under it", () => {
+  // Seen live: a Greenhouse dropdown's stand-in field showed as "Select...", and a
+  // website URL saved under it would have been typed into every unlabeled dropdown.
+  const bank = new Map([[questionKey("Select..."), "https://example.com"]]);
+  const item = classifyQuestion(q("Select..."), ctx({ answerBank: bank }));
+  assert.equal(item.status, "needs_you");
+  assert.equal(item.answer, undefined);
+  assert.equal(classifyQuestion(q("Choose", { required: false }), ctx()).status, "optional_skip");
+});
+
+test("questions: 'Country / Place of Residence' is the country you live in", () => {
+  const item = classifyQuestion(q("Country / Place of Residence"), ctx());
+  assert.deepEqual([item.status, item.answer], ["answered", "India"]);
+  assert.equal(classifyQuestion(q("Place of residence"), ctx()).answer, "India");
+});

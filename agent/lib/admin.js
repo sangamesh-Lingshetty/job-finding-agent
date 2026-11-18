@@ -5,6 +5,7 @@
 // the jobs they applied to; failure reasons come without company or account.
 
 const apps = require("./applications");
+const queue = require("./queue");
 
 const SYSTEM = "_system"; // not a person: where the daily run leaves its notes
 const STALE_HOURS = 36;
@@ -68,6 +69,7 @@ async function adminOverview(store, { now = Date.now() } = {}) {
     applyRuns24h: { runs, applied, failed, neverRan },
     steps,
     failures,
+    queue: await queue.queueStats(store, { now }),
   };
 }
 

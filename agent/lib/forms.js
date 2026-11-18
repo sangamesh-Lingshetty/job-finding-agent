@@ -86,8 +86,17 @@ function extractFieldsInPage(opts) {
       textOf(el.closest("fieldset")?.querySelector("legend")),
     ];
     let label = candidates.map(clean).find((text) => text && text.length > 1 && text.length < 400);
-    // File inputs are often labelled only by an upload icon; use the field heading.
-    if (el.type === "file" && (!label || !/resume|cv|cover|upload|attach|autofill/i.test(label))) label = clean(headingFor(el)) || label;
+    // File inputs are often labelled only by an upload icon or "Attach"; the
+    // field's own id ("resume", "cover_letter") says which file it wants, then
+    // the field heading.
+    if (el.type === "file" && !/resume|\bcv\b|cover|curriculum/i.test(label || "")) {
+      const ref = `${el.id} ${el.name}`.replace(/[_-]+/g, " ");
+      const heading = clean(headingFor(el));
+      if (/\bcover\b/i.test(ref)) label = "Cover letter";
+      else if (/resume|\bcv\b|curriculum/i.test(ref)) label = "Resume/CV";
+      else if (/resume|\bcv\b|cover|curriculum/i.test(heading)) label = heading;
+      else if (!label || !/upload|attach|autofill/i.test(label)) label = heading || label;
+    }
     if (!label) {
       // Nearest preceding text block inside the field's container.
       let node = el.parentElement;
@@ -106,6 +115,10 @@ function extractFieldsInPage(opts) {
     const type = (el.type || el.tagName).toLowerCase();
     if (["hidden", "submit", "button", "reset", "search", "image"].includes(type)) continue;
     if (/recaptcha|captcha|honeypot|^h-captcha/i.test(`${el.name} ${el.id} ${el.className}`)) continue;
+    // A searchable dropdown's validation stand-in (react-select's "requiredInput",
+    // used by Greenhouse): invisible, unfocusable, hidden from screen readers. It
+    // is filled by picking in the dropdown itself, never typed into.
+    if (type !== "file" && el.getAttribute("aria-hidden") === "true" && el.tabIndex < 0) continue;
     if (!visible(el)) continue;
     const rawLabel = labelFor(el);
     if (type === "radio" || type === "checkbox") {

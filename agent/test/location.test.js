@@ -136,7 +136,7 @@ test("a foreign country in the title scopes a remote role even when the location
   const algeria = analyzeLocation({ title: "Software Engineer - Algeria", location: "Algiers", workplaceType: "remote", description: "We build software." });
   assert.equal(algeria.indiaEligible, "no");
   assert.equal(algeria.remoteScope, "restricted");
-  assert.match(algeria.reason, /algeria/);
+  assert.match(algeria.reason, /algeria|algiers/);
   // "Join us" is English, not the US.
   const joinUs = analyzeLocation({ title: "Join us as a Backend Engineer", location: "Remote", workplaceType: "remote", description: "We build software." });
   assert.notEqual(joinUs.remoteScope, "restricted");
@@ -146,4 +146,13 @@ test("a foreign country in the title scopes a remote role even when the location
   // A description that explicitly opens the role to India wins over the title.
   const open = analyzeLocation({ title: "Backend Engineer - Poland", location: "Remote", workplaceType: "remote", description: "This role is open to candidates in India." });
   assert.notEqual(open.indiaEligible, "no");
+});
+
+test("location: a remote role tied to a region or city abroad is not open to India", () => {
+  // Real: "Software Engineer - North Africa", location "Algiers".
+  const africa = analyzeLocation({ title: "Software Engineer - North Africa", location: "Algiers", workplaceType: "remote", description: "We build software." });
+  assert.deepEqual([africa.indiaEligible, africa.remoteScope], ["no", "restricted"]);
+  assert.equal(analyzeLocation({ title: "Backend Engineer", location: "Remote - Middle East", workplaceType: "remote", description: "x" }).indiaEligible, "no");
+  // A compiler job naming GCC is not a Gulf job.
+  assert.notEqual(analyzeLocation({ title: "Compiler Engineer (GCC/LLVM)", location: "Remote", workplaceType: "remote", description: "Work from anywhere." }).indiaEligible, "no");
 });

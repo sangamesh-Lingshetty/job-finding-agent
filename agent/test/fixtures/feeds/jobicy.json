@@ -1,0 +1,342 @@
+{
+ "apiVersion": "2.2.19",
+ "documentationUrl": "https://jobi.cy/apidocs",
+ "friendlyNotice": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That’s all! You might be building something amazing, we wish you the best of luck!",
+ "jobCount": 50,
+ "lastUpdate": "2026-11-17T13:46:01+00:00",
+ "nextCursor": "AgAAAABq_J-CAAAAAGr5sjIAAAAAAAJ6jk0zVhQkI8JYfGeOL2bNeSwvpjGOV7-iA1vhuPyR3yEv1NI7XD1o5h792ChvhcVoFYjQtVTgC38jUzgp5igEI4Y",
+ "hasMore": true,
+ "appliedFilters": {
+  "count": 50,
+  "industry": "engineering"
+ },
+ "jobs": [
+  {
+   "id": 162990,
+   "url": "https://jobicy.com/jobs/162990-staff-machine-learning-engineer-ads-foundational-representations-2",
+   "jobSlug": "162990-staff-machine-learning-engineer-ads-foundational-representations-2",
+   "jobTitle": "Staff Machine Learning Engineer, Ads Foundational Representations",
+   "companyName": "Reddit",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2020/10/Reddit.jpg",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "Netherlands,  UK",
+   "jobLevel": "Senior",
+   "jobExcerpt": "Reddit is a community of communities. It’s built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, and comment on the topics they care most about. With 100,000+ active communities and approximately 130 million daily active unique visitors, Reddit&hellip;",
+   "jobDescription": "<p><a href=\"https://jobicy.com/company/reddit\" target=\"_blank\" rel=\"noopener\">Reddit</a> is a community of communities. It’s built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, and comment on the topics they care most about. With 100,000+ active communities and approximately 130 million daily active unique visitors, Reddit is one of the internet’s largest sources of information. For more information, visit <a href=\"http://www.redditinc.com/\" rel=\"nofollow ugc noopener\" target=\"_blank\">www.redditinc.com</a>.</p>\n<p><strong>Location: </strong>Reddit has a flexible first workforce. Don't live near our office? No worries: you can work remotely from anywhere in the UK or the Netherlands.</p>\n<p>The <strong>Ads Foundational Representations (AFR)</strong> team develops signals and representations of Reddit’s core entities (ads, posts, users, and so on), capturing the semantic, contextual, and behavioral information that Reddit Ads needs. We work on building embeddings to understand content and users' interests based on the content they engage with. </p>\n<p>Our team has the potential to highlight one of Reddit's biggest differentiators: genuinely curated, high-quality, extremely relevant, and daily updated organic content. We are a Machine Learning/Data heavy team with a focus on the following areas:</p>\n<ul>\n<li><strong>Multimodal &amp; Content Embeddings</strong> - Make sense ",
+   "pubDate": "2026-11-17T13:46:01+00:00"
+  },
+  {
+   "id": 162989,
+   "url": "https://jobicy.com/jobs/162989-senior-fullstack-engineer-5",
+   "jobSlug": "162989-senior-fullstack-engineer-5",
+   "jobTitle": "Senior Fullstack Engineer",
+   "companyName": "Nebius",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/06/d90c0566-221.webp",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "Europe,  Israel",
+   "jobLevel": "Senior",
+   "jobExcerpt": "About Nebius: Nebius is leading a new era in cloud infrastructure for the global AI economy. We are building a full-stack AI cloud platform that supports developers and enterprises from data and model training through to production deployment, without the cost and complexity of building large in-house AI/ML infrastructure. Built by engineers, for engineers. From&hellip;",
+   "jobDescription": "<p><strong>About <a href=\"https://jobicy.com/company/nebius\" target=\"_blank\" rel=\"noopener\">Nebius</a>:</strong></p>\n<p>Nebius is leading a new era in cloud infrastructure for the global AI economy. We are building a full-stack AI cloud platform that supports developers and enterprises from data and model training through to production deployment, without the cost and complexity of building large in-house AI/ML infrastructure.</p>\n<p>Built by engineers, for engineers. From large-scale GPU orchestration to inference optimization, we own the hard problems across compute, storage, networking and applied AI.</p>\n<p>Listed on Nasdaq (NBIS) and headquartered in Amsterdam, we have a global footprint with R&amp;D hubs across Europe, the UK, North America and Israel. Our team of 1,500+ includes hundreds of engineers with deep expertise across hardware, software and AI R&amp;D.</p>\n<h3><strong>The role</strong></h3>\n<p>We are looking for Senior Fullstack Engineers to work on creating UX solutions for external and internal customers. Thousands of AI engineers across healthcare, robotics, media, and retail as well as your own collegues interact with Nebius through what you build.</p>\n<p><strong>Your responsibilities:</strong></p>\n<ul>\n<li>Working with multiple internal customers, while keeping UX consistent across all the different services</li>\n<li>Working with APIs in multiple data centers, with changing regional model, while thinking about client latencies</li>\n<li>Creating completely",
+   "pubDate": "2026-11-17T13:45:43+00:00"
+  },
+  {
+   "id": 162983,
+   "url": "https://jobicy.com/jobs/162983-product-engineer-2",
+   "jobSlug": "162983-product-engineer-2",
+   "jobTitle": "Product Engineer",
+   "companyName": "Inato",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/11/984006a4b83e-221.webp",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "France",
+   "jobLevel": "Senior",
+   "jobExcerpt": "Who We Are Inato is a Tech for Good company striving to bring clinical research to each and every patient, regardless of who they are or where they live. To do this, we’ve built an AI-powered platform that changes how pharmaceutical companies and doctors around the world collaborate to bring medical breakthroughs to patients. Leading&hellip;",
+   "jobDescription": "<h3>Who We Are</h3>\n<p><a href=\"https://jobicy.com/company/inato\" target=\"_blank\" rel=\"noopener\">Inato</a> is a <strong>Tech for Good company</strong> striving to bring clinical research to each and every patient, regardless of who they are or where they live. To do this, we’ve built an AI-powered platform that changes how pharmaceutical companies and doctors around the world collaborate to bring medical breakthroughs to patients. Leading companies and over 5,500 research sites rely on Inato to increase patient access, improve representation in trials, and deliver life-changing treatments to patients faster.</p>\n<p>Drug development is a challenging, intellectually complex, and rewarding endeavor. We are a growing team of passionate pharmaceutical experts, software and AI engineers, professional services members, and many more—all bringing their unique perspectives to solve the challenges facing clinical research.</p>\n<p>Inato is a recipient of Fast Company’s Most Innovative Companies, Fierce Healthcare’s Fierce 15, and Built In's Best Places to Work 2025 and 2026.</p>\n<h3>The Role</h3>\n<p>We are looking for a full-stack software engineer to join our engineering team and build our product. You will report to an engineering manager and work in a diverse team composed of a product lead, AI engineers, and other software engineers.</p>\n<p>You will be fully responsible for the development of new features in the product, guided by the product team’s focus on business impact. You wil",
+   "pubDate": "2026-11-17T13:43:07+00:00",
+   "salaryMin": 45000,
+   "salaryMax": 65000,
+   "salaryCurrency": "EUR",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 162970,
+   "url": "https://jobicy.com/jobs/162970-engineering-manager-ranking-platform",
+   "jobSlug": "162970-engineering-manager-ranking-platform",
+   "jobTitle": "Engineering Manager, Ranking Platform",
+   "companyName": "Reddit",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2020/10/Reddit.jpg",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Senior",
+   "jobExcerpt": "Reddit is a community of communities. It’s built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, and comment on the topics they care most about. With 100,000+ active communities and approximately 130 million daily active unique visitors, Reddit&hellip;",
+   "jobDescription": "<p><a href=\"https://jobicy.com/company/reddit\" target=\"_blank\" rel=\"noopener\">Reddit</a> is a community of communities. It’s built on shared interests, passion, and trust, and is home to the most open and authentic conversations on the internet. Every day, Reddit users submit, vote, and comment on the topics they care most about. With 100,000+ active communities and approximately 130 million daily active unique visitors, Reddit is one of the internet’s largest sources of information. For more information, visit <a href=\"http://www.redditinc.com/\" rel=\"nofollow ugc noopener\" target=\"_blank\">www.redditinc.com</a>.</p>\n<p>The Ranking Platform team builds and runs the services that coordinate contextualized and personalized ranking on Reddit. We build infrastructure, including a scatter-gather ranking coordination service, feature indexes, and scalable data pipelines that power personalized feeds, search, and other Reddit products. We partner closely with machine learning engineers who develop and productionize models, and with ML Platform teams that build inference and training services and feature stores.</p>\n<p>Our team mantra is “Intention over Attention.” We help users fulfill their intention for visiting Reddit by connecting them with relevant content and communities. We are a team of builders who value impact, personal growth, openness, and kindness.</p>\n<h3>How You’ll Have Impact</h3>\n<p>As Engineering Manager for Ranking Platform, you will lead the team building a robust",
+   "pubDate": "2026-11-17T13:38:39+00:00",
+   "salaryMin": 230000,
+   "salaryMax": 322000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 162963,
+   "url": "https://jobicy.com/jobs/162963-engineering-lead-new-ventures",
+   "jobSlug": "162963-engineering-lead-new-ventures",
+   "jobTitle": "Engineering Lead, New Ventures",
+   "companyName": "Toast",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2020/12/WRILS-201210114200-563401.png",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Senior",
+   "jobExcerpt": "Location(s): US (remote), Boston (hybrid), or New York (hybrid) About Toast Toast builds technology that helps food and beverage businesses run smoother, serve customers better, and grow with confidence. Our platform brings together the tools teams need to power daily operations—while turning complexity into clear, actionable insights. We're purpose-built for the pace of hospitality, and&hellip;",
+   "jobDescription": "<p><strong>Location(s):</strong> US (remote), Boston (hybrid), or New York (hybrid)</p>\n\n<h3><strong>About <a href=\"https://jobicy.com/company/toast\" target=\"_blank\" rel=\"noopener\">Toast</a></strong></h3>\n<p>Toast builds technology that helps food and beverage businesses run smoother, serve customers better, and grow with confidence. Our platform brings together the tools teams need to power daily operations—while turning complexity into clear, actionable insights. We're purpose-built for the pace of hospitality, and we're investing in new experiences that make great businesses easier to run at any scale.</p>\n<h3><strong>About this roll* (Responsibilities)</strong></h3>\n<p>We're looking for an Engineering Lead to join our New Ventures team and help build one of Toast's newest products from 0 to 1. You will lead a tight-knit team of 5 highly experienced engineers as a true player/coach—where your primary focus is driving engineering velocity, hands-on problem solving, and outsized impact. You'll lead by example, helping the team discover new ways of working and building with the tools of the day to optimize for speed, customer impact, and the right shared norms.</p>\n<p>You will partner closely with our Product Lead to drive weekly sprints. Beyond guiding the team, you will be deeply embedded in the product discovery process and work directly with our customers. We expect you to jump into the codebase to fix bugs, triage issues directly with users, and ensure we're delivering v",
+   "pubDate": "2026-11-17T13:33:30+00:00",
+   "salaryMin": 180000,
+   "salaryMax": 368000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 162959,
+   "url": "https://jobicy.com/jobs/162959-software-integration-engineer",
+   "jobSlug": "162959-software-integration-engineer",
+   "jobTitle": "Software Integration Engineer",
+   "companyName": "PlusAI",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/11/516c51459280-221.webp",
+   "jobIndustry": [
+    "QA & Testing"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Senior",
+   "jobExcerpt": "PlusAI is a Physical AI company pioneering AI-based virtual driver software for factory-built autonomous trucks. Headquartered in Silicon Valley with operations in the United States and Europe, Plus was named by Fast Company as one of the World’s Most Innovative Companies. Partners including TRATON GROUP’s Scania, MAN, and International brands, Hyundai Motor Company, Iveco Group,&hellip;",
+   "jobDescription": "<p><a href=\"https://jobicy.com/company/plusai\" target=\"_blank\" rel=\"noopener\">PlusAI</a> is a Physical AI company pioneering AI-based virtual driver software for factory-built autonomous trucks. Headquartered in Silicon Valley with operations in the United States and Europe, Plus was named by Fast Company as one of the World’s Most Innovative Companies. Partners including TRATON GROUP’s Scania, MAN, and International brands, Hyundai Motor Company, Iveco Group, Bosch, and DSV are working with Plus to accelerate the deployment of next-generation autonomous trucks. If you’re ready to make a huge impact and drive the future of autonomy, Plus is looking for talented individuals to join its fast-growing teams.</p>\n\n<p>We're looking for an experienced software integration engineer to lead Validation &amp; Verification (V&amp;V) efforts at Plus by conducting hands-on testing of our autonomous driving stack, with a particular focus on our planning stack or safety rated embedded MCU. In this role, you will also work together with engineering and operations teams to develop and implement closed-course vehicle testing programs. Your responsibilities will include creating and executing end-to-end software test plans for autonomous driving, supporting development on either the planning or MCU teams, and generating tooling and documentation to improve operational efficiency.</p>\n<h3>Responsibilities</h3>\n<ul>\n<li>Lead planning and execution of closed-course autonomous vehicle system testing",
+   "pubDate": "2026-11-17T13:33:23+00:00",
+   "salaryMin": 125000,
+   "salaryMax": 175000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 162958,
+   "url": "https://jobicy.com/jobs/162958-senior-remote-sensing-opir-engineer-896",
+   "jobSlug": "162958-senior-remote-sensing-opir-engineer-896",
+   "jobTitle": "Senior Remote Sensing OPIR Engineer - #896",
+   "companyName": "Allen Integrated Solutions",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/11/0132d7eb2733-221.webp",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Senior",
+   "jobExcerpt": "Senior Remote Sensing OPIR Engineer - #896 Clearance Required: TS/SCI Minimum Years’ Experience: 12 years of experience in EO/IR systems engineering, OPIR analysis, remote sensing, or related mission areas Dayton, Ohio - 100% onsite Overall Assignment Description: *]:pointer-events-auto R6Vx5W_threadScrollVars scroll-mb-[calc(var(--scroll-root-safe-area-inset-bottom,0px)+var(--thread-response-height))] scroll-mt-[calc(var(--header-height)+min(200px,max(70px,20svh)))]\" data-turn-id=\"request-WEB:12b88fca-089f-4a05-95b1-bb38f1b1f6b0-8\" data-turn-id-container=\"request-WEB:12b88fca-089f-4a05-95b1-bb38f1b1f6b0-8\" data-testid=\"conversation-turn-10\" data-turn=\"assistant\"&gt; Allen Integrated Solutions is seeking a highly skilled Senior Remote&hellip;",
+   "jobDescription": "<p><strong>Senior Remote Sensing OPIR Engineer - #896</strong></p>\n<p>Clearance Required: TS/SCI </p>\n<p>Minimum Years’ Experience: 12 years of experience in EO/IR systems engineering, OPIR analysis, remote sensing, or related mission areas</p>\n<p>Dayton, Ohio - 100% onsite</p>\n<p><strong>Overall Assignment Description:</strong> </p>\n<p>*]:pointer-events-auto R6Vx5W_threadScrollVars scroll-mb-[calc(var(--scroll-root-safe-area-inset-bottom,0px)+var(--thread-response-height))] scroll-mt-[calc(var(--header-height)+min(200px,max(70px,20svh)))]\" data-turn-id=\"request-WEB:12b88fca-089f-4a05-95b1-bb38f1b1f6b0-8\" data-turn-id-container=\"request-WEB:12b88fca-089f-4a05-95b1-bb38f1b1f6b0-8\" data-testid=\"conversation-turn-10\" data-turn=\"assistant\"&gt;</p>\n<p><a href=\"https://jobicy.com/company/allen-integrated-solutions\" target=\"_blank\" rel=\"noopener\">Allen Integrated Solutions</a> is seeking a highly skilled Senior Remote Sensing Engineer to support National Air and Space Intelligence Center (NASIC) mission areas involving infrared sensing, space-based missile warning systems, sensor modeling, advanced data exploitation, and algorithm development. The ideal candidate will possess a strong technical background in electro-optical/infrared (EO/IR) systems engineering, infrared phenomenology, Overhead Persistent Infrared (OPIR) data analysis, and software development for sensor exploitation.</p>\n<p>This role requires demonstrated experience working with complex sensor systems, developing an",
+   "pubDate": "2026-11-17T13:33:21+00:00"
+  },
+  {
+   "id": 162947,
+   "url": "https://jobicy.com/jobs/162947-senior-software-engineer-lead-platform",
+   "jobSlug": "162947-senior-software-engineer-lead-platform",
+   "jobTitle": "Senior Software Engineer - Lead Platform",
+   "companyName": "A Place For Mom",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/4503308e-221.jpg",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Director",
+   "jobExcerpt": "The Position: We are seeking a proactive and highly skilled Senior Software Engineer to join our high-impact Lead Platform engineering team. This team designs and scales the mission-critical systems responsible for lead capture, intelligent routing, and real-time tracking. These solutions directly empower our senior living advisors with the seamless tools and actionable data insights required&hellip;",
+   "jobDescription": "<p><strong>The Position:</strong></p>\n<p>We are seeking a proactive and highly skilled Senior Software Engineer to join our high-impact Lead Platform engineering team. This team designs and scales the mission-critical systems responsible for lead capture, intelligent routing, and real-time tracking. These solutions directly empower our senior living advisors with the seamless tools and actionable data insights required to connect families with tailored, compassionate care options. This position is fully remote, however the candidate must live and be authorized to work in the United States.</p>\n<p>The Lead Platform team is actively engineering modern, Advisor-facing experiences using NestJS, Node.js, and React. Reporting to the Director of Software Engineering, this full-stack role will include roughly 70% frontend and 30% backend architecture and development. In this position, you will help design, build, and maintain scalable services at the core of our advisor product ecosystem. You will collaborate closely with a dedicated team of engineers, product managers, and QA professionals who are all focused on delivering high-quality, high-impact solutions so advisors can help families navigate senior living decisions with confidence and care.</p>\n<p>The ideal candidate is a pragmatic engineer with deep technical curiosity and strong problem-solving skills. You excel at taking ownership of complex technical challenges and thrive in environments where you can drive clarity and mome",
+   "pubDate": "2026-11-17T13:31:36+00:00",
+   "salaryMin": 160000,
+   "salaryMax": 190000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 162945,
+   "url": "https://jobicy.com/jobs/162945-software-engineer-ii-frontend",
+   "jobSlug": "162945-software-engineer-ii-frontend",
+   "jobTitle": "Software Engineer II (Frontend)",
+   "companyName": "Teamworks",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/11/de7f1534a7c5-221.webp",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Senior",
+   "jobExcerpt": "AMS (Athlete Management System) is a core product in the Teamworks Performance suite, used by elite sports organizations and high-performance military programs as their single source of truth for physical performance data, medical records, and athlete readiness. We're investing seriously in modernizing the platform, and we're growing the team with a frontend engineer who can&hellip;",
+   "jobDescription": "<p>AMS (Athlete Management System) is a core product in the <a href=\"https://jobicy.com/company/teamworks\" target=\"_blank\" rel=\"noopener\">Teamworks</a> Performance suite, used by elite sports organizations and high-performance military programs as their single source of truth for physical performance data, medical records, and athlete readiness. We're investing seriously in modernizing the platform, and we're growing the team with a frontend engineer who can take real ownership of the React layer as we build the next generation of AMS.</p>\n<p>In this role, you'll be the primary frontend engineer on AMS, building the interactive, data-intensive interfaces that coaches, trainers, and performance staff rely on every day. You'll work closely with backend engineering and design to translate complex data workflows into fast, reliable UI, with real scope and a clear technical direction from day one.</p>\n<h3>The Role</h3>\n<ul>\n<li>\n<p>Own the AMS frontend end to end, building and shipping React and TypeScript features from design through production</p>\n</li>\n<li>\n<p>Build complex, data-intensive components including interactive grids, forms, dashboards, and widgets that handle large datasets efficiently using AG Grid</p>\n</li>\n<li>\n<p>Implement and maintain form-building functionality using SurveyJS, and manage application state using React Context or Zustand</p>\n</li>\n<li>\n<p>Integrate frontend components with RESTful APIs and Tanstack Query, partnering with our backend team to keep",
+   "pubDate": "2026-11-17T13:31:32+00:00",
+   "salaryMin": 166000,
+   "salaryMax": 166000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 162755,
+   "url": "https://jobicy.com/jobs/162755-senior-software-engineer-developer-experience-2",
+   "jobSlug": "162755-senior-software-engineer-developer-experience-2",
+   "jobTitle": "Senior Software Engineer, Developer Experience",
+   "companyName": "Thumbtack",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2021/05/Jobicy-210503180426-842530.jpg",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Senior",
+   "jobExcerpt": "Thumbtack helps millions of people confidently care for their homes. Thumbtack is the one app you need to take care of and improve your home — from personalized guidance to AI tools and a best-in-class hiring experience. Every day in every county of the U.S., people turn to Thumbtack to complete urgent repairs, seasonal maintenance&hellip;",
+   "jobDescription": "<h3><strong><a href=\"https://jobicy.com/company/thumbtack\" target=\"_blank\" rel=\"noopener\">Thumbtack</a> helps millions of people confidently care for their homes.</strong></h3>\n<p>Thumbtack is the one app you need to take care of and improve your home — from personalized guidance to AI tools and a best-in-class hiring experience. Every day in every county of the U.S., people turn to Thumbtack to complete urgent repairs, seasonal maintenance and bigger improvements. We help homeowners know which projects to do, when to do them and who to hire from our growing community of 300,000 local service businesses. If making an impact inspires you, join us. Imagine what we’ll build together.</p>\n<h3><strong>About the Developer Experience Team</strong></h3>\n<p>The Developer Experience (DevEx) team makes Thumbtack's ~250 engineers more productive. We own the AI-powered developer workflows, cloud development environments, and internal developer platform the whole engineering org builds on. We're small and senior: a four-person team in Productivity Engineering, alongside Mobile Infra, Frontend Infrastructure, and Design Systems Engineering. We partner closely with engineers across the company to find their pain points and ship solutions. You can read more about our engineering culture on the <a href=\"https://medium.com/thumbtack-engineering\" rel=\"nofollow ugc noopener\" target=\"_blank\"><u>Thumbtack Engineering Blog</u></a>.</p>\n<h3><strong>The challenge</strong></h3>\n<p>We're building the in",
+   "pubDate": "2026-11-17T06:52:11+00:00",
+   "salaryMin": 179400,
+   "salaryMax": 272800,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 162753,
+   "url": "https://jobicy.com/jobs/162753-senior-software-engineer-builder-studio",
+   "jobSlug": "162753-senior-software-engineer-builder-studio",
+   "jobTitle": "Senior Software Engineer, Builder Studio",
+   "companyName": "Apollo.io",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2022/01/f3c639242c4d1f4cb9c0730ac3842a72.jpeg",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "Canada,  USA",
+   "jobLevel": "Senior",
+   "jobExcerpt": "Apollo.io is the leading go-to-market solution for revenue teams, trusted by over 500,000 companies and millions of users globally, from rapidly growing startups to some of the world's largest enterprises. Founded in 2015, the company is one of the fastest growing companies in SaaS, raising approximately $250 million to date and valued at $1.6 billion.&hellip;",
+   "jobDescription": "<p><a href=\"https://jobicy.com/company/apollo-io\" rel=\"noopener\" target=\"_blank\">Apollo.io</a> is the leading go-to-market solution for revenue teams, trusted by over 500,000 companies and millions of users globally, from rapidly growing startups to some of the world's largest enterprises. Founded in 2015, the company is one of the fastest growing companies in SaaS, raising approximately $250 million to date and valued at $1.6 billion. <a href=\"http://apollo.io/\" rel=\"nofollow ugc noopener\" target=\"_blank\">Apollo.io</a> provides sales and marketing teams with easy access to verified contact data for over 210 million B2B contacts and 35 million companies worldwide, along with tools to engage and convert these contacts in one unified platform. By helping revenue professionals find the most accurate contact information and automating the outreach process, <a href=\"http://apollo.io/\" rel=\"nofollow ugc noopener\" target=\"_blank\">Apollo.io</a> turns prospects into customers. Apollo raised a series D in 2023 and is backed by top-tier investors, including Sequoia Capital, Bain Capital Ventures, and more, and counts the former President and COO of Hubspot, JD Sherman, among its board members.</p>\n<p><strong>About Apollo</strong></p>\n<p>Apollo is the AI-powered go-to-market platform that helps revenue teams find, engage, and convert their best customers. We combine a database of more than 210 million contacts and 35 million companies with an agentic end-to-end GTM platform, and more tha",
+   "pubDate": "2026-11-17T06:52:08+00:00"
+  },
+  {
+   "id": 162749,
+   "url": "https://jobicy.com/jobs/162749-systems-engineer-nuclear-ic-bwr",
+   "jobSlug": "162749-systems-engineer-nuclear-ic-bwr",
+   "jobTitle": "Systems Engineer – Nuclear I&C / BWR",
+   "companyName": "Quest Defense Systems &#038; Solutions, Inc.",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/11/6ff1fed5f24f-221.webp",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Any",
+   "jobExcerpt": "Shape the future of innovation as we tackle cutting-edge projects that make a difference. We’re not just in the business of engineering—we’re building a brighter future. Driven by creativity and a culture of excellence, we believe in the power of engineering to solve today’s challenges and create opportunities for tomorrow. What we do matters. Quest&hellip;",
+   "jobDescription": "</p>\n<p><strong>Shape the future of innovation as we tackle cutting-edge projects that make a difference. We’re not just in the business of engineering—we’re building a brighter future. Driven by creativity and a culture of excellence, we believe in the power of engineering to solve today’s challenges and create opportunities for tomorrow. What we do matters.</strong> </p>\n<p><strong>Quest Defense Systems &amp; Solutions (QDSS) is seeking an experienced Systems Nuclear Engineer </strong>to support the design, modernization, and modification of complex nuclear power plant systems. This role will work across multidisciplinary engineering teams to evaluate plant-level requirements, support system and subsystem design, and ensure proposed changes meet applicable safety, regulatory, licensing, and operational requirements.</p>\n<p><strong><em>This role can be performed remotely from anywhere in the United States. Candidates must be US Citizens or US Permanent Residents.</em></strong></p>\n<p>The ideal candidate will bring strong nuclear power design engineering experience with specific knowledge of Boiling Water Reactor (BWR) plants. This position requires a systems-level understanding of how mechanical, electrical, instrumentation and controls (I&amp;C), software, hardware, and FPGA-based systems interact within a nuclear power environment. Experience with reactor protection, nuclear I&amp;C, plant modernization, and legacy GE BWR architectures is highly valued.</p>\n<p><strong>What",
+   "pubDate": "2026-11-17T06:50:50+00:00",
+   "salaryMin": 120000,
+   "salaryMax": 170000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 162747,
+   "url": "https://jobicy.com/jobs/162747-compiler-engineer-algorithmic-workloads-compilation",
+   "jobSlug": "162747-compiler-engineer-algorithmic-workloads-compilation",
+   "jobTitle": "Compiler Engineer - Algorithmic Workloads Compilation",
+   "companyName": "Mythic",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/11/7776eeb4ac5a-221.webp",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "Canada,  USA",
+   "jobLevel": "Any",
+   "jobExcerpt": "About us Mythic is building the future of AI computing with breakthrough analog technology that delivers 100× the performance of traditional digital systems at the same power and cost. This unlocks bigger, more capable models and faster, more responsive applications—whether in edge devices like drones, robotics, and sensors, or in cloud and data center environments.&hellip;",
+   "jobDescription": "<p><b>About us</b></p>\n<p><a href=\"https://jobicy.com/company/mythic\" target=\"_blank\" rel=\"noopener\">Mythic</a> is building the future of AI computing with breakthrough analog technology that delivers 100× the performance of traditional digital systems at the same power and cost. This unlocks bigger, more capable models and faster, more responsive applications—whether in edge devices like drones, robotics, and sensors, or in cloud and data center environments. Our technology powers everything from large language models and CNNs to advanced signal processing, and is engineered to operate from –40 °C to +125 °C, making it ideal for industrial, automotive, aerospace, and defense.</p>\n\n<p>We’ve raised over $100M from world-class investors including Softbank, Threshold Ventures, Lux Capital, and DCVC, and secured multi-million-dollar customer contracts across multiple markets.</p>\n\n<p><b>About the role</b></p>\n<p>Help push the boundaries of what can run on our accelerator. You’ll design compiler IRs and lowering strategies to support algorithmic workloads with irregular or dynamic control flow—loops, branches, and iterative methods—going beyond static neural networks. Working side by side with hardware engineers, you’ll influence ISA and execution model co-design to unlock new algorithm classes on analog and digital subsystems. The result: a compiler that makes complex algorithms practical to deploy while staying seamless for developers.</p>\n<h3>Here's what you will do</h3>\n<ul>\n<",
+   "pubDate": "2026-11-17T06:50:21+00:00"
+  },
+  {
+   "id": 162743,
+   "url": "https://jobicy.com/jobs/162743-sr-systems-engineer-flight-management-system-fms",
+   "jobSlug": "162743-sr-systems-engineer-flight-management-system-fms",
+   "jobTitle": "Sr. Systems Engineer – Flight Management System (FMS)",
+   "companyName": "Quest Defense Systems &#038; Solutions, Inc.",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/11/6ff1fed5f24f-221.webp",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Any",
+   "jobExcerpt": "We’re seeking engineers who thrive on solving hard problems and turning bold ideas into real-world solutions. If you’re driven to design, develop, and test technology that truly makes an impact, you’ll feel at home here. Quest Defense Systems and Solutions is actively hiring Systems Engineer to support the design, development, integration, and testing of Flight&hellip;",
+   "jobDescription": "</p>\n<p><strong>We’re seeking engineers who thrive on solving hard problems and turning bold ideas into real-world solutions. If you’re driven to design, develop, and test technology that truly makes an impact, you’ll feel at home here. </strong></p>\n<p>Quest Defense Systems and Solutions is actively hiring <strong>Systems Engineer</strong> to support the design, development, integration, and testing of Flight Management Systems (FMS) used in military helicopters and aircraft. This role works closely with systems and software engineering teams to define requirements, solve technical challenges, and deliver reliable avionics systems.</p>\n<p><strong>Location:</strong> Remote</p>\n<p><strong>Citizenship:</strong> Due to the nature of the work, US Citizenship is required. </p>\n<p><strong>Clearance:</strong> Preference to have the ability to obtain a DoD Security Clearance if needed</p>\n<p> <strong>In this Role, you will: </strong></p>\n<ul>\n<li>Work within a team of Systems and Software engineers to design, develop, and test software features for flight management systems that are integrated into military helicopters and planes </li>\n<li>Master your knowledge of Systems Engineering and Flight Management Systems </li>\n<li>Integrate soft skills (leadership, communication, coordination, proactiveness) into a dynamic environment that provides quality and timely products to internal and external customers. </li>\n<li>Travel (domestic and international &lt;10%) as needed. </li>\n</ul>\n<p><",
+   "pubDate": "2026-11-17T06:50:01+00:00",
+   "salaryMin": 110000,
+   "salaryMax": 145000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 162734,
+   "url": "https://jobicy.com/jobs/162734-software-verification-engineer",
+   "jobSlug": "162734-software-verification-engineer",
+   "jobTitle": "Software Verification Engineer",
+   "companyName": "Quest Defense Systems &#038; Solutions, Inc.",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/11/6ff1fed5f24f-221.webp",
+   "jobIndustry": [
+    "QA & Testing"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Any",
+   "jobExcerpt": "Join the elite team at QDSS where our engineers are at the forefront of developing cutting-edge Aerospace, Defense, Space, and Medical Device products. Your work will make a real impact, contributing to the core of engineering solutions that drive technological advancements. Quest Defense Systems and Solutions is seeking to hire Software Verification Engineers with experience&hellip;",
+   "jobDescription": "</p>\n<p><strong>Join the elite team at QDSS where our engineers are at the forefront of developing cutting-edge Aerospace, Defense, Space, and Medical Device products. Your work will make a real impact, contributing to the core of engineering solutions that drive technological advancements. </strong></p>\n<p>Quest Defense Systems and Solutions is seeking to hire<strong> Software Verification Engineers </strong>with experience in safety-critical embedded systems to support advanced aerospace and defense programs.</p>\n<p>You’ll be verifying and validating software running on RTOS-based, multicore SoC architectures, ensuring compliance with DO-178C and alignment to system-level requirements. This includes hands-on work across integration, system test, and software verification (HLR/LLR) in complex hardware/software environments.</p>\n<p><strong>Location: Remote (Strong preference for hybrid/onsite in Endicott, NY)<br />Due to the nature of this work, all applicants must be U.S. Citizens.</strong></p>\n<p>This role is ideal for engineers who understand the added complexity multicore introduces in certification, including timing, determinism, and partitioning concerns.</p>\n<p><strong>Required Qualifications: </strong></p>\n<ul>\n<li>Bachelor’s degree in software engineering or a related engineering discipline</li>\n<li>2+ years of relevant Software Engineering experience in avionics or electronic controls embedded development in a safety or mission-critical environment (ie: aerospace, m",
+   "pubDate": "2026-11-17T06:49:36+00:00",
+   "salaryMin": 100000,
+   "salaryMax": 140000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  }
+ ],
+ "statusCode": 200,
+ "success": true
+}

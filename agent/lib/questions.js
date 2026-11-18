@@ -129,18 +129,24 @@ const RULES = [
   { id: "current_company", test: /current (?:company|employer|organi[sz]ation)|present employer/i, resolve: ({ profile }) => (has(profile.currentCompany) ? { answer: profile.currentCompany } : { missing: "Current company" }) },
   { id: "current_title", test: /current (?:job )?(?:title|role|designation|position)/i, resolve: ({ profile }) => (has(profile.currentTitle) ? { answer: profile.currentTitle } : { missing: "Current job title" }) },
   { id: "postal", test: /zip|postal|post\s*code|pin\s*code/i, resolve: ({ profile }) => (has(profile.postalCode) ? { answer: profile.postalCode } : { missing: "Postal / PIN code" }) },
-  { id: "residence", test: /country of residence|where do you (?:currently )?live|residing country|^country$/i, resolve: ({ profile }) => (has(profile.country) ? { answer: profile.country } : { missing: "Country you live in" }) },
+  { id: "residence", test: /country (?:of|\/|or) (?:place of )?residence|place of residence|where do you (?:currently )?live|residing country|^country$/i, resolve: ({ profile }) => (has(profile.country) ? { answer: profile.country } : { missing: "Country you live in" }) },
   { id: "passport", test: /passport|citizenship|nationality/i, resolve: ({ profile }) => (has(profile.nationality) ? { answer: profile.nationality } : { missing: "Nationality (passport country)" }) },
   { id: "city", test: /^(?:current )?(?:city|location)\b|where are you (?:currently )?(?:located|based)\?*$|current location|(?:what|which) city (?:do you|are you)/i, resolve: ({ profile }) => (has(profile.city) ? { answer: profile.city } : { missing: "Current city" }) },
   { id: "address", test: /^address/i, resolve: ({ profile }) => (has(profile.city) ? { answer: [profile.city, profile.country].filter(Boolean).join(", ") } : { missing: "Current city" }) },
   // "Are you based in Bangalore?" follows from your city.
 ];
 
+// A "label" that is only a dropdown's placeholder says nothing about the question.
+const PLACEHOLDER_LABEL = /^(?:select|choose|pick|please (?:select|choose)|select an? (?:option|answer)|--+)\W*$/i;
+
 // question: { label, required, type, options[] }
 function classifyQuestion(question, ctx) {
   const label = String(question.label || "").replace(/\s+/g, " ").trim();
   const options = question.options || [];
   const base = { label, required: Boolean(question.required), type: question.type, options };
+
+  // Never answered from a fact or the answer bank: nobody knows what it asks.
+  if (PLACEHOLDER_LABEL.test(label)) return { ...base, status: question.required ? "needs_you" : "optional_skip", source: "none", need: "The form doesn't say what this field asks" };
 
   const banked = ctx.answerBank.get(questionKey(label));
   if (banked) return { ...base, status: "answered", source: "answer bank", answer: banked };
@@ -175,4 +181,4 @@ function classifyForm(questions, ctx) {
   };
 }
 
-module.exports = { RULES, classifyForm, classifyQuestion, nameParts, pickOption };
+module.exports = { PLACEHOLDER_LABEL, RULES, classifyForm, classifyQuestion, nameParts, pickOption };

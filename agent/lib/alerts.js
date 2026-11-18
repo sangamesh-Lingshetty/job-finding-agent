@@ -14,12 +14,13 @@
 const crypto = require("node:crypto");
 const apps = require("./applications");
 const { loadDigest } = require("./digest");
-const { renderEmail } = require("./email");
+const { renderEmail, skillsLine, whyLine } = require("./email");
 const { eligibilityLabel, escapeHtml } = require("./report");
 
 const WINDOW_HOURS = 48;
 const KEEP_DAYS = 30;
-const LIMITS = { email: 20, telegram: 10 };
+// Fewer, better: the ten best new matches of the day.
+const LIMITS = { email: 10, telegram: 10 };
 const DEFAULTS = { email: true, telegram: false, telegramChatId: "", minScore: 70, reminders: true };
 const REMIND_AFTER_DAYS = 7;
 const REMIND_UNTIL_DAYS = 30;
@@ -54,7 +55,7 @@ async function rememberAccount(store, user) {
 function freshCards(digest, alerts, sent, now) {
   const since = now - WINDOW_HOURS * 3600000;
   return (digest?.jobs || [])
-    .filter((card) => card.score >= alerts.minScore)
+    .filter((card) => card.score >= alerts.minScore && !card.reposted)
     .filter((card) => {
       const seen = Date.parse(card.firstSeen || "");
       return Number.isFinite(seen) && seen >= since;
@@ -93,11 +94,11 @@ const realDeliver = {
   async telegram(chatId, cards, { text = null } = {}) {
     if (!telegramConfigured()) return { skipped: "Telegram isn't set up on the server (TELEGRAM_TOKEN)" };
     const lines = cards.map(
-      (card, i) => `${i + 1}. <b>${escapeHtml(card.title)}</b> · ${escapeHtml(card.company)}\n${escapeHtml([card.mode, eligibilityLabel(card), card.location].filter(Boolean).join(" · "))} · match ${card.score}\n<a href="${escapeHtml(safeLink(card.url))}">Apply</a>`,
+      (card, i) => [`${i + 1}. <b>${escapeHtml(card.title)}</b> · ${escapeHtml(card.company)}`, `${escapeHtml([card.mode, eligibilityLabel(card), card.location].filter(Boolean).join(" · "))} · match ${card.score}`, whyLine(card) ? `<i>${escapeHtml(whyLine(card))}</i>` : "", skillsLine(card) ? escapeHtml(skillsLine(card)) : "", `<a href="${escapeHtml(safeLink(card.url))}">Apply</a>`].filter(Boolean).join("\n"),
     );
     await telegramApi("sendMessage", {
       chat_id: chatId,
-      text: cards.length ? `<b>${cards.length} new match${cards.length === 1 ? "" : "es"}</b>\n\n${lines.join("\n\n")}` : escapeHtml(text),
+      text: cards.length ? `<b>Your best ${cards.length} new match${cards.length === 1 ? "" : "es"} today</b>\n\n${lines.join("\n\n")}` : escapeHtml(text),
       parse_mode: "HTML",
       disable_web_page_preview: true,
     });

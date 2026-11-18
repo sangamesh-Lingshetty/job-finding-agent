@@ -57,7 +57,7 @@ test("each hard gate rejects with the stage that failed", () => {
     [{ description: "Requires 5+ years of experience." }, "experience"],
     [{ location: "Chennai, India" }, "location"],
     [{ location: "Remote - US", workplace_type: "remote" }, "location"],
-    [{ posted_at: daysAgo(40) }, "freshness"],
+    [{ posted_at: daysAgo(60) }, "freshness"],
     [{ title: "Backend Engineering Intern" }, "title"],
   ];
   for (const [overrides, stage] of cases) {
@@ -65,6 +65,19 @@ test("each hard gate rejects with the stage that failed", () => {
     assert.equal(result.ok, false, JSON.stringify(overrides));
     assert.equal(result.stage, stage, JSON.stringify(overrides));
   }
+});
+
+test("an older posting still listed on the employer's own board is shown, lower and with a note", () => {
+  const fresh = evaluateJob(row({ posted_at: daysAgo(5), last_seen: daysAgo(0) }), profile(), NOW);
+  const older = evaluateJob(row({ posted_at: daysAgo(30), last_seen: daysAgo(0) }), profile(), NOW);
+  assert.equal(older.ok, true);
+  assert.equal(older.freshness.stillOpen, true);
+  assert.ok(older.cautions.some((note) => /Posted 30 days ago; still open/.test(note)));
+  assert.ok(older.score < fresh.score, "fresh postings rank above it");
+  // Not if the board stopped listing it, not past 45 days, not for a feed's copy.
+  assert.equal(evaluateJob(row({ posted_at: daysAgo(30), last_seen: daysAgo(6) }), profile(), NOW).stage, "freshness");
+  assert.equal(evaluateJob(row({ posted_at: daysAgo(50), last_seen: daysAgo(0) }), profile(), NOW).stage, "freshness");
+  assert.equal(evaluateJob(row({ posted_at: daysAgo(30), last_seen: daysAgo(0), ats: "himalayas" }), profile(), NOW).stage, "freshness");
 });
 
 test("a sales title containing a target keyword is still rejected", () => {

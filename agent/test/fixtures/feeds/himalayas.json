@@ -1,0 +1,1074 @@
+{
+ "comments": "Search results come 20 to a page. Pass ?page=2, ?page=3 and so on for more; there is no cursor on search. Cursor pagination (nextCursor) is only on /jobs/api, the browse feed. 13/03/2026: The API has been updated to include the companySlug field in the response.",
+ "updatedAt": 1794936509,
+ "offset": 0,
+ "limit": 20,
+ "totalCount": 6837,
+ "jobs": [
+  {
+   "title": "Aerodynamics Expert",
+   "excerpt": "Aerodynamics ExpertPay: $80–$120/hour Location: Global, fully remote Job Type: Contractor (~15 hours per week) Schedule: Flexible—you can choose the hours and days you work, including weekends if desired We are looking for a highly skilled Aerodynamics Expert to contribute to an AI training project involving computational fluid dynamics, aerodynamic analysis, engineering simulation, and Python.",
+   "companyName": "micro1",
+   "companySlug": "micro1",
+   "companyLogo": "https://cdn-images.himalayas.app/91oa56akgt3qjqc1nh3uoruub40c",
+   "employmentType": "Contractor",
+   "minSalary": 80,
+   "maxSalary": 120,
+   "salaryPeriod": "hourly",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -11,
+    -10,
+    -9.5,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3.5,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    3.5,
+    4,
+    4.5,
+    5,
+    5.5,
+    5.75,
+    6,
+    6.5,
+    7,
+    8,
+    8.75,
+    9,
+    9.5,
+    10,
+    10.5,
+    11,
+    12,
+    12.75,
+    13,
+    14
+   ],
+   "categories": [
+    "Aerodynamics-Specialist",
+    "Aerodynamics-Engineer",
+    "Aerodynamics",
+    "Aerothermodynamics-Consultant",
+    "Aeroelastic-Engineer",
+    "Fluid-Dynamics-Scientist",
+    "Wind-Tunnel-Engineer",
+    "Computational-Fluid-Dynamics-Specialist",
+    "Mechanical-Engineer",
+    "R&D-Engineer",
+    "Research-Engineer"
+   ],
+   "parentCategories": [
+    "Hardware Engineer",
+    "Research & Development",
+    "Developer"
+   ],
+   "description": "<h3>Aerodynamics Expert</h3><p><strong>Pay:</strong> $80–$120/hour</p><p><strong>Location:</strong> Global, fully remote</p><p><strong>Job Type:</strong> Contractor (~15 hours per week)</p><p><strong>Schedule:</strong> Flexible—you can choose the hours and days you work, including weekends if desired</p><p>We are looking for a highly skilled <strong>Aerodynamics Expert</strong> to contribute to an AI training project involving computational fluid dynamics, aerodynamic analysis, engineering simulation, and Python.</p><p>The work involves creating, solving, reviewing, and validating engineering tasks that can be completed through programmatic, command-line-based workflows. A representative task may require analyzing an airfoil, preparing a computational domain and mesh, defining appropriate boundary conditions, running a CFD simulation, calculating lift and drag, and determining whether the resulting flow field is numerically and physically valid.</p><h3>What You’ll Work On</h3><ol>\n<li>Solve and validate aerodynamic and fluid-dynamics problems.</li>\n<li>Translate physical requirements into computational models and solver-ready cases.</li>\n<li>Create or modify geometries, computational domains, and meshes.</li>\n<li>Define appropriate initial conditions, boundary conditions, fluid properties, and solver settings.</li>\n<li>Run CFD and aerodynamic-analysis workflows using command-line-accessible tools.</li>\n<li>Use Python to automate preprocessing, simulation execution, parameter ",
+   "pubDate": 1794930320,
+   "expiryDate": 1800044484,
+   "applicationLink": "https://himalayas.app/companies/micro1/jobs/aerodynamics-expert-9903553053?utm_source=api",
+   "guid": "https://himalayas.app/companies/micro1/jobs/aerodynamics-expert-9903553053"
+  },
+  {
+   "title": "ML Engineer",
+   "excerpt": "Senior ML EngineerPay: $60–$120/hour Location: Global, fully remote Job Type: Contractor (~15 hours per week) Schedule: Flexible—you choose the hours and days you work, including weekends if desired We are looking for highly skilled Machine Learning Experts to contribute to an AI training project involving model development, training and inference systems, numerical computing, performance optimization, and Python.",
+   "companyName": "micro1",
+   "companySlug": "micro1",
+   "companyLogo": "https://cdn-images.himalayas.app/91oa56akgt3qjqc1nh3uoruub40c",
+   "employmentType": "Contractor",
+   "minSalary": 60,
+   "maxSalary": 120,
+   "salaryPeriod": "hourly",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -11,
+    -10,
+    -9.5,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3.5,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    3.5,
+    4,
+    4.5,
+    5,
+    5.5,
+    5.75,
+    6,
+    6.5,
+    7,
+    8,
+    8.75,
+    9,
+    9.5,
+    10,
+    10.5,
+    11,
+    12,
+    12.75,
+    13,
+    14
+   ],
+   "categories": [
+    "Machine-Learning-Engineer",
+    "AI-ML-Engineer",
+    "ML-Software-Engineer",
+    "ML-Product-Engineer",
+    "ML-Research-Engineer",
+    "Data-ML-Engineer",
+    "ML-DL-Engineer",
+    "Machine-Learning-Developer",
+    "ML-Infrastructure-Engineer"
+   ],
+   "parentCategories": [
+    "Data Science",
+    "Developer"
+   ],
+   "description": "<h3>Senior ML Engineer</h3><p><strong>Pay:</strong> $60–$120/hour</p><p><strong>Location:</strong> Global, fully remote</p><p><strong>Job Type:</strong> Contractor (~15 hours per week)</p><p><strong>Schedule:</strong> Flexible—you choose the hours and days you work, including weekends if desired</p><p>We are looking for highly skilled <strong>Machine Learning Experts</strong> to contribute to an AI training project involving model development, training and inference systems, numerical computing, performance optimization, and Python.</p><p>The work involves creating, solving, reviewing, and validating challenging machine-learning engineering tasks. A representative task may require implementing or modifying a model, constructing a reproducible training or inference workflow, optimizing memory or throughput, debugging numerical or system-level failures, and verifying that the resulting implementation satisfies objective correctness and performance requirements.</p><h3>What You’ll Work On</h3><ol>\n<li>Develop and validate machine-learning models, training pipelines, inference systems, and supporting infrastructure.</li>\n<li>Implement model components, data pipelines, evaluation systems, and numerical methods.</li>\n<li>Build reproducible programmatic workflows using Python and command-line tools.</li>\n</ol><h3>Required Qualifications</h3><ol>\n<li>A BSc, MSc or PhD in Computer Science, Machine Learning, Artificial Intelligence, Applied Mathematics, Statistics, Engineering, or a cl",
+   "pubDate": 1794930319,
+   "expiryDate": 1800044449,
+   "applicationLink": "https://himalayas.app/companies/micro1/jobs/ml-engineer-5857868967?utm_source=api",
+   "guid": "https://himalayas.app/companies/micro1/jobs/ml-engineer-5857868967"
+  },
+  {
+   "title": "Computational Bioscience Expert (Python)",
+   "excerpt": "Role Title: Computational Bioscience Expert (Python) Pay: $60–$120/hour Location: Global, fully remote Job Type: Contractor (~15 hours per week) Schedule: Flexible—you choose the hours and days you work, including weekends if desired micro1 is seeking experienced Computational Bioscience Expert with strong, hands-on Python skills to contribute to projects focused on evaluating and improving advanced AI systems.",
+   "companyName": "micro1",
+   "companySlug": "micro1",
+   "companyLogo": "https://cdn-images.himalayas.app/91oa56akgt3qjqc1nh3uoruub40c",
+   "employmentType": "Contractor",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "hourly",
+   "seniority": [
+    "Mid-level",
+    "Senior"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -11,
+    -10,
+    -9.5,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3.5,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    3.5,
+    4,
+    4.5,
+    5,
+    5.5,
+    5.75,
+    6,
+    6.5,
+    7,
+    8,
+    8.75,
+    9,
+    9.5,
+    10,
+    10.5,
+    11,
+    12,
+    12.75,
+    13,
+    14
+   ],
+   "categories": [
+    "Computational-Biology-Developer",
+    "Bioinformatics-and-Machine-Learning-Scientist",
+    "Bioinformatics-Scientist",
+    "Bioinformatics-Programmer",
+    "Bioinformatics-Developer",
+    "Computational-Biologist",
+    "Bioinformatics-Research-Scientist",
+    "Senior-Bioinformatics-Scientist",
+    "Senior-Bioinformatics-Software-Engineer",
+    "Software-Developer-Bioinformatics"
+   ],
+   "parentCategories": [
+    "Research & Development"
+   ],
+   "description": "<p><strong>Role Title:</strong> Computational Bioscience Expert (Python)</p><p><strong>Pay:</strong> $60–$120/hour</p><p><strong>Location:</strong> Global, fully remote</p><p><strong>Job Type:</strong> Contractor (~15 hours per week)</p><p><strong>Schedule:</strong> Flexible—you choose the hours and days you work, including weekends if desired</p><p><a href=\"https://himalayas.app/companies/micro1\">micro1</a> is seeking experienced Computational Bioscience Expert with strong, hands-on Python skills to contribute to projects focused on evaluating and improving advanced AI systems.</p><p>In this role, you will apply your scientific expertise to create, solve, and review challenging research problems within biology and related fields. You will use Python to analyze scientific data, develop reproducible solutions, validate computational results, and identify errors in technical reasoning or code.</p><h3>Areas of Expertise</h3><p>We are particularly interested in candidates with expertise in one or more of the following:</p><ol>\n<li>Medicine and biomedical science</li>\n<li>Computational biology</li>\n<li>Neuroscience</li>\n<li>Molecular and cellular biology</li>\n<li>Biotechnology and bioinformatics</li>\n<li>Genetics and genomics</li>\n<li>Ecology and evolutionary biology</li>\n<li>Biostatistics or biological data science</li>\n<li>Etc.</li>\n</ol><h3>Scope of Work</h3><ol>\n<li>Create and solve technically rigorous scientific problems within your area of expertise.</li>\n<li>Develop reprod",
+   "pubDate": 1794930319,
+   "expiryDate": 1799194829,
+   "applicationLink": "https://himalayas.app/companies/micro1/jobs/computational-bioscience-expert-python?utm_source=api",
+   "guid": "https://himalayas.app/companies/micro1/jobs/computational-bioscience-expert-python"
+  },
+  {
+   "title": "Paid Media Operator, B2B SaaS (Remote, Full-Time Contract)",
+   "excerpt": "About the roleTriangulate Digital is a paid media agency for VC and PE-backed B2B SaaS companies, mostly in the US and Canada.",
+   "companyName": "Triangulate Digital",
+   "companySlug": "triangulate-digital",
+   "companyLogo": "https://cdn-images.himalayas.app/7vvv9bmrcescv027f6mwfd5la5rl",
+   "employmentType": "Full Time",
+   "minSalary": 3000,
+   "maxSalary": 6000,
+   "salaryPeriod": "monthly",
+   "seniority": [
+    "Mid-level",
+    "Senior"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -11,
+    -10,
+    -9.5,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3.5,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    3.5,
+    4,
+    4.5,
+    5,
+    5.5,
+    5.75,
+    6,
+    6.5,
+    7,
+    8,
+    8.75,
+    9,
+    9.5,
+    10,
+    10.5,
+    11,
+    12,
+    12.75,
+    13,
+    14
+   ],
+   "categories": [
+    "Account-Manager-Paid-Media",
+    "Senior-Paid-Media-Manager",
+    "Paid-Advertising-Account-Manager",
+    "Senior-Paid-Media-Specialist",
+    "Senior-Paid-Media-Buyer",
+    "Marketing"
+   ],
+   "parentCategories": [
+    "Marketing"
+   ],
+   "description": "<h2><span><strong>About the role</strong></span></h2><p><span>Triangulate Digital is a paid media agency for VC and PE-backed B2B SaaS companies, mostly in the US and Canada. We run paid media mainly on Google and LinkedIn, for clients spending from about $30k to over $100k a month.</span></p><p><span>I'm hiring my first Paid Media Operator: someone who can execute accurately today and grow into owning clients. You'll start by running campaigns alongside me: building, optimising, QA and reporting. Once you've proved the quality of your work, you'll progress toward owning 2 to 4 accounts end to end, including the client relationship. Ownership is earned on evidence, not on a fixed date. It's a full-time, fully remote role, and a full-time commitment to Triangulate.</span></p><h2><span><strong>Why work with me</strong></span></h2><p><span>I've spent 10 years in B2B SaaS marketing. I worked at Directive, one of the biggest B2B SaaS agencies, then spent 5 years consulting for SaaS companies across the US and Canada. Now I'm building Triangulate Digital, and you'd be my first hire.</span></p><ul class=\"list-disc list-outside leading-3 -mt-2\">\n<li class=\"leading-normal -mb-2\"><p><span><strong>Real brands, real budgets.</strong> Well-known B2B SaaS companies spending $30k to over $100k a month.</span></p></li>\n<li class=\"leading-normal -mb-2\"><p><span><strong>Learn directly from me.</strong> No layers of account managers. You get my playbooks and feedback every week.</span></p></li>",
+   "pubDate": 1793281205,
+   "expiryDate": 1795855939,
+   "applicationLink": "https://himalayas.app/companies/triangulate-digital/jobs/paid-media-operator-b2b-saas-remote-full-time-contract?utm_source=api",
+   "guid": "https://himalayas.app/companies/triangulate-digital/jobs/paid-media-operator-b2b-saas-remote-full-time-contract"
+  },
+  {
+   "title": "Web Developer: WordPress & HubSpot (U.S. Based, Remote Contractor)",
+   "excerpt": "SimpleTiger is hiring a part-time contract web developer to build, improve, and troubleshoot client websites in WordPress and HubSpot, with the potential to grow into a larger role.",
+   "companyName": "SimpleTiger",
+   "companySlug": "simpletiger",
+   "companyLogo": "https://cdn-images.himalayas.app/s07qsxsx3u5u1veczib7itp6q9ef",
+   "employmentType": "Contractor",
+   "minSalary": 20,
+   "maxSalary": 30,
+   "salaryPeriod": "hourly",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -11,
+    -10,
+    -9.5,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3.5,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    3.5,
+    4,
+    4.5,
+    5,
+    5.5,
+    5.75,
+    6,
+    6.5,
+    7,
+    8,
+    8.75,
+    9,
+    9.5,
+    10,
+    10.5,
+    11,
+    12,
+    12.75,
+    13,
+    14
+   ],
+   "categories": [
+    "Remote-WordPress-Developer",
+    "Remote-Web-Developer",
+    "WordPress-Developer",
+    "Freelance-WordPress-Developer",
+    "Remote-Mid-Level-Web-Developer",
+    "Contract-Web-Developer",
+    "HubSpot-Developer",
+    "freelance-web-developer",
+    "WordPress-Marketing-Developer",
+    "Web-Developer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p><span>SimpleTiger is hiring a </span><strong>part-time contract web developer</strong><span> to build, improve, and troubleshoot client websites in WordPress and HubSpot, with the potential to grow into a larger role.</span></p><p><span>We’re a B2B SaaS marketing agency helping software companies grow through SEO, content marketing, paid media, and answer engine optimization (AEO). Our clients’ websites are where much of that work comes to life, and we’re looking for a developer who can turn ideas into clean, functional pages quickly.</span></p><p><span>As part of our delivery team, you’ll work primarily on client websites, translating designs, campaign concepts, and SEO recommendations into effective web experiences. From building new pages to fixing issues on existing sites, you’ll help turn our marketing strategy into work that’s ready to launch.</span></p><h2><strong>Key responsibilities</strong></h2><ul class=\"list-disc list-outside leading-3 -mt-2\">\n<li class=\"leading-normal -mb-2\"><p><span>Build, update, or troubleshoot client websites in WordPress and HubSpot CMS</span></p></li>\n<li class=\"leading-normal -mb-2\"><p><span>Make technical fixes and improvements to live client sites, with clear details on what was tested, implemented, and performance comparisons using tools like Screaming Frog, pagespeed insights, and Lighthouse</span></p></li>\n<li class=\"leading-normal -mb-2\"><p><span>Build and connect forms, lead routing, and simple automations between a site and the ",
+   "pubDate": 1793238550,
+   "expiryDate": 1795799025,
+   "applicationLink": "https://himalayas.app/companies/simpletiger/jobs/web-developer-wordpress-hubspot-u-s-based-remote-contractor?utm_source=api",
+   "guid": "https://himalayas.app/companies/simpletiger/jobs/web-developer-wordpress-hubspot-u-s-based-remote-contractor"
+  },
+  {
+   "title": "Growth Marketing Manager – Paid Media & Klaviyo (AI-First)",
+   "excerpt": "Title: Growth Marketing Manager – Paid Media & Klaviyo (AI-First) Type: Full-time contractor Seniority: Mid-level Salary: USD 55,000–70,000/year + performance bonus Location: Remote — Worldwide, excluding the United States, Canada, United Kingdom and Western Europe.",
+   "companyName": "Nectar Life",
+   "companySlug": "nectar-life",
+   "companyLogo": "https://cdn-images.himalayas.app/1waqx1pmpnr6cg4wvpsmcw7ejt07",
+   "employmentType": "Full Time",
+   "minSalary": 55000,
+   "maxSalary": 70000,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -11,
+    -10,
+    -9.5,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3.5,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    3.5,
+    4,
+    4.5,
+    5,
+    5.5,
+    5.75,
+    6,
+    6.5,
+    7,
+    8,
+    8.75,
+    9,
+    9.5,
+    10,
+    10.5,
+    11,
+    12,
+    12.75,
+    13,
+    14
+   ],
+   "categories": [
+    "Growth-Marketing-Manager",
+    "E-Commerce-Growth-Marketing-Manager",
+    "Growth-Marketer-Manager"
+   ],
+   "parentCategories": [],
+   "description": "<p><strong>Title:</strong> Growth Marketing Manager – Paid Media &amp; Klaviyo (AI-First)<br><strong>Type:</strong> Full-time contractor<br><strong>Seniority:</strong> Mid-level<br><strong>Salary:</strong> USD 55,000–70,000/year + performance bonus<br><strong>Location:</strong> Remote — Worldwide, excluding the United States, Canada, United Kingdom and Western Europe. Candidates must be available for at least four hours of overlap with Pacific Time.</p><p><strong>About Nectar Life.</strong> We're a vertically integrated bath and body brand: handmade, vegan and cruelty-free. We make everything in our own 26,000 sq ft Las Vegas factory and sell it in our own stores on the Las Vegas Strip, Downtown Disney, Universal CityWalk and Waikiki, and online through Shopify.</p><p><strong>The role.</strong> We're bringing growth in-house. You'll replace our paid-ads agency and own customer acquisition and retention end to end, reporting to the CEO. Your work will move sales visibly, and you'll help build our AI creative workflows from the ground up.</p><p><strong>Must-haves (we screen for both first):</strong></p><ul class=\"list-disc list-outside leading-3 -mt-2\">\n<li class=\"leading-normal -mb-2\"><p>3+ years of hands-on Meta Ads Manager work for ecommerce or DTC brands: you built, tested and scaled the campaigns yourself and can show spend, ROAS and CPA.</p></li>\n<li class=\"leading-normal -mb-2\"><p>Hands-on Klaviyo: email and SMS flows, segmentation and campaigns you built, with revenue t",
+   "pubDate": 1793130611,
+   "expiryDate": 1795219379,
+   "applicationLink": "https://himalayas.app/companies/nectar-life/jobs/growth-marketing-manager-paid-media-klaviyo-ai-first?utm_source=api",
+   "guid": "https://himalayas.app/companies/nectar-life/jobs/growth-marketing-manager-paid-media-klaviyo-ai-first"
+  },
+  {
+   "title": "Product Specialist",
+   "excerpt": "Avam is an applied and materials sciences company developing products across biology, chemistry, and materials science for testing, research, manufacturing, and cleaner energy applications.",
+   "companyName": "Avam",
+   "companySlug": "avam",
+   "companyLogo": "",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "Product-Specialist",
+    "Scientific-Product-Specialist",
+    "Laboratory-Product-Specialist",
+    "Technical-Sales-Specialist"
+   ],
+   "parentCategories": [
+    "Customer Service"
+   ],
+   "description": "<p><a href=\"https://himalayas.app/companies/avam\">Avam</a> is an applied and materials sciences company developing products across biology, chemistry, and materials science for testing, research, manufacturing, and cleaner energy applications. Our work supports customers who rely on scientific products to move projects forward, improve processes, and solve practical challenges in the lab and beyond. We are focused on bringing strong technical understanding together with real-world product value across a broad biotechnology landscape.</p><p>In this role, you will serve as a scientific product expert, helping customers understand how <a href=\"https://himalayas.app/companies/avam\">Avam</a>’s offerings can support their work and guiding them toward the right solutions for their needs. You will play an important part in connecting technical product knowledge with commercial activity, working closely with customers, distributors, and internal sales partners to support adoption, training, and product success in the market.</p><h3>Responsibilities</h3><ul>\n<li>Present scientific products and explain their applications to prospective customers.</li>\n<li>Assess customer needs and recommend suitable biology and laboratory product solutions.</li>\n<li>Provide technical product training and demonstrations to customers and distributors.</li>\n<li>Support sales teams with scientific expertise, proposals, and customer follow-up.</li>\n<li>Gather market feedback and collaborate on product launch",
+   "pubDate": 1794936509,
+   "expiryDate": 1800120509,
+   "applicationLink": "https://himalayas.app/companies/avam/jobs/product-specialist-1549249565?utm_source=api",
+   "guid": "https://himalayas.app/companies/avam/jobs/product-specialist-1549249565"
+  },
+  {
+   "title": "Lead, AI",
+   "excerpt": "Thank you for considering a career at Ensemble Health Partners India!",
+   "companyName": "Ensemble Health Partners",
+   "companySlug": "ensemble-health-partners",
+   "companyLogo": "https://cdn-images.himalayas.app/z399qx0drckr09g1y8640k87nfxn",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "AI-Engineer",
+    "Applied-AI-Engineer",
+    "Machine-Learning-Engineer",
+    "AI-Systems-Engineer",
+    "AI-Engineering-Lead"
+   ],
+   "parentCategories": [
+    "Data Science"
+   ],
+   "description": "<p><b>Thank you for considering a career at <a href=\"https://himalayas.app/companies/ensemble-health-partners\">Ensemble Health Partners</a> India!</b></p><br><p><a href=\"https://himalayas.app/companies/ensemble-health-partners\">Ensemble Health Partners</a> - The single solution for a frictionless revenue cycle with the purpose of redefining the possible in healthcare by empowering people to be the difference. Our India Office is an extension of Ensemble’s team and culture designed to augment and enhance our talent and skill base in Revenue Cycle Management in addition to our long-standing presence in technology. Leveraging our platform of services, technology, business intelligence and analytics, our teams are creating and maintaining innovative products and systems to help our revenue cycle operators achieve the most efficient, ideal outcomes for our clients. Our teams are certified in revenue cycle best practices and are supporting end-to-end RCM operations. We are at the forefront of innovation using cutting-edge technology to drive meaningful impact in the Revenue Cycle Management landscape. As a leading player in the industry, we offer an environment that fosters growth, creativity, and collaboration, where your expertise will be valued, and your contributions will make a difference.</p><br><h3>The Opportunity:</h3><p></p><br><p><b>The Role</b></p><h3><b>AI Engineer (Lead)</b></h3><p><b>We are looking for an Applied AI Engineer to build, evaluate, and continuously improv",
+   "pubDate": 1794935714,
+   "expiryDate": 1800119713,
+   "applicationLink": "https://himalayas.app/companies/ensemble-health-partners/jobs/lead-ai?utm_source=api",
+   "guid": "https://himalayas.app/companies/ensemble-health-partners/jobs/lead-ai"
+  },
+  {
+   "title": "Veterans Legal and Human Rights Expert",
+   "excerpt": "Role Title: Veterans Legal and Human Rights Expert Role Type: Contractor Location: Remote micro1 is engaging U.",
+   "companyName": "micro1",
+   "companySlug": "micro1",
+   "companyLogo": "https://cdn-images.himalayas.app/91oa56akgt3qjqc1nh3uoruub40c",
+   "employmentType": "Contractor",
+   "minSalary": 50,
+   "maxSalary": 100,
+   "salaryPeriod": "hourly",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [],
+   "timezoneRestrictions": [
+    -11,
+    -10,
+    -9.5,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3.5,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    3.5,
+    4,
+    4.5,
+    5,
+    5.5,
+    5.75,
+    6,
+    6.5,
+    7,
+    8,
+    8.75,
+    9,
+    9.5,
+    10,
+    10.5,
+    11,
+    12,
+    12.75,
+    13,
+    14
+   ],
+   "categories": [
+    "Veterans-Law",
+    "Human-Rights-Lawyer",
+    "Veteran-Advocacy",
+    "Veterans-Affairs-Consulting",
+    "International-Humanitarian-Law-Specialist",
+    "Human-Rights-Consultant",
+    "Legal",
+    "Attorney",
+    "Legal-Counsel"
+   ],
+   "parentCategories": [
+    "Legal"
+   ],
+   "description": "<p><strong>Role Title:</strong> Veterans Legal and Human Rights Expert</p><p><strong>Role Type:</strong> Contractor</p><p><strong>Location:</strong> Remote</p><p><a href=\"https://himalayas.app/companies/micro1\">micro1</a> is engaging U.S. military veterans with expertise in military law, operational law, and human rights to contribute to a high-impact customer project addressing legal and ethical considerations in military operations, armed conflict, and security-related activities. In this role, you'll apply your expertise to help train next-generation AI systems. Your work will shape how models learn, reason, and perform through high-quality, real-world input. </p><h3>Scope of Work</h3><ol>\n<li>Analyze and evaluate legal and human rights scenarios involving military operations, armed conflict, and national security.</li>\n<li>Develop and review realistic scenarios addressing the law of armed conflict (LOAC), rules of engagement (ROE), and international humanitarian law (IHL).</li>\n<li>Assess the accuracy and legal reasoning of AI-generated responses involving military activities, human rights protections, and operational decision-making.</li>\n<li>Identify legal ambiguities, unsupported conclusions, and inconsistencies in the interpretation of military and human rights law.</li>\n<li>Evaluate complex scenarios involving civilian protection, proportionality, detention, and the legal boundaries of military operations.</li>\n<li>Provide detailed written assessments supported by re",
+   "pubDate": 1794934267,
+   "expiryDate": 1800118266,
+   "applicationLink": "https://himalayas.app/companies/micro1/jobs/veterans-legal-and-human-rights-expert?utm_source=api",
+   "guid": "https://himalayas.app/companies/micro1/jobs/veterans-legal-and-human-rights-expert"
+  },
+  {
+   "title": "Research Engineer Intern (Video/Multimodal LLM)",
+   "excerpt": "Join Tether and Shape the Future of Digital Finance At Tether, we’re not just building products, we’re pioneering a global financial revolution.",
+   "companyName": "Tether Operations Limited",
+   "companySlug": "tether-operations-limited",
+   "companyLogo": "https://cdn-images.himalayas.app/zel05qtfpctrwz9bbjs7cx799p6j",
+   "employmentType": "Intern",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Entry-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Argentina",
+    "Armenia",
+    "Bangladesh",
+    "Belgium",
+    "Belize",
+    "Bolivia",
+    "Brazil",
+    "Bulgaria",
+    "Chile",
+    "Colombia",
+    "Costa Rica",
+    "Croatia",
+    "Czechia",
+    "Denmark",
+    "Dominican Republic",
+    "Ecuador",
+    "Egypt",
+    "El Salvador",
+    "Estonia",
+    "Ethiopia",
+    "Finland",
+    "Georgia",
+    "Ghana",
+    "Greece",
+    "Guatemala",
+    "India",
+    "Indonesia",
+    "Ireland",
+    "Israel",
+    "Italy",
+    "Kenya",
+    "Malaysia",
+    "Malta",
+    "Mexico",
+    "Morocco",
+    "Nepal",
+    "Netherlands",
+    "New Zealand",
+    "Nicaragua",
+    "Nigeria",
+    "Norway",
+    "Pakistan",
+    "Panama",
+    "Peru",
+    "Philippines",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Saudi Arabia",
+    "Serbia",
+    "Spain",
+    "Sri Lanka",
+    "Sweden",
+    "Switzerland",
+    "Taiwan",
+    "Thailand",
+    "United Arab Emirates",
+    "United Kingdom",
+    "Uruguay",
+    "Vietnam"
+   ],
+   "timezoneRestrictions": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    5.5,
+    5.75,
+    6,
+    7,
+    8,
+    9,
+    12,
+    12.75
+   ],
+   "categories": [
+    "AI-Research",
+    "Machine-Learning",
+    "Computer-Vision",
+    "Multimodal-AI",
+    "Research-Engineering",
+    "Video-AI"
+   ],
+   "parentCategories": [
+    "Data Science"
+   ],
+   "description": "<p><strong><em>Join Tether and Shape the Future of Digital Finance</em></strong></p><p>At Tether, we’re not just building products, we’re pioneering a global financial revolution. Our cutting-edge solutions empower businesses—from exchanges and wallets to payment processors and ATMs—to seamlessly integrate reserve-backed tokens across blockchains. By harnessing the power of blockchain technology, Tether enables you to store, send, and receive digital tokens instantly, securely, and globally, all at a fraction of the cost. Transparency is the bedrock of everything we do, ensuring trust in every transaction.</p><h3><em>Innovate with Tether</em></h3><p><strong>Tether Finance: </strong>Our innovative product suite features the world’s most trusted stablecoin, <strong>USDT</strong>, relied upon by hundreds of millions worldwide, alongside pioneering digital asset tokenization services.</p><h3>But that’s just the beginning:</h3><p><strong>Tether Power: </strong>Driving sustainable growth, our energy solutions optimize excess power for Bitcoin mining using eco-friendly practices in state-of-the-art, geo-diverse facilities.</p><p><strong>Tether Data: </strong>Fueling breakthroughs in AI and peer-to-peer technology, we reduce infrastructure costs and enhance global communications with cutting-edge solutions like <strong>KEET</strong>, our flagship app that redefines secure and private data sharing.</p><p><strong>Tether Education</strong>: Democratizing access to top-tier digital learn",
+   "pubDate": 1794934092,
+   "expiryDate": 1800118092,
+   "applicationLink": "https://himalayas.app/companies/tether-operations-limited/jobs/research-engineer-intern-video-multimodal-llm?utm_source=api",
+   "guid": "https://himalayas.app/companies/tether-operations-limited/jobs/research-engineer-intern-video-multimodal-llm"
+  },
+  {
+   "title": "Senior Consultant-HTA",
+   "excerpt": "THE POSITION:• The HTA-Consultant, NAVLIN Market Access & HTA Consulting position will be responsible for delivering client consultancy projects focused on key business needs.",
+   "companyName": "EVERSANA",
+   "companySlug": "eversana",
+   "companyLogo": "https://cdn-images.himalayas.app/rw6s7v3y31i33tjwoq86hg4zt91m",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "Consultant",
+    "Healthcare-Consultant",
+    "Market-Access-Consultant",
+    "HTA",
+    "HEOR-Consultant"
+   ],
+   "parentCategories": [],
+   "description": "<h3>THE POSITION:</h3><ul>\n<li>The HTA-Consultant, NAVLIN Market Access &amp; HTA Consulting position will be responsible for delivering client consultancy projects focused on key business needs. Utilizing data and tools available through our industry platforms, NAVILN Price &amp; Data and NAVLIN HTA Database, and enriching them with tailored insight and custom research. The Analyst will ensure that client projects are delivered to schedule, while maintaining the highest level of quality and value expectations.</li>\n<li>As an HTA-Consultant, you will support research and lead analysis focused on: Payer (HTA) landscape mapping, HTA submissions, GVD development/Value demonstration &amp; proposition, developing and supporting execution of early scientific advice plans, value-based pricing analyses, and more</li>\n<li>The opportunity for growth is limitless. Effective consultant will be able to develop and grow outside of project work and help support business development through the identification of leads, development of proposals/kickoff decks, and ability to create and engage with client relations.</li>\n</ul><h3>ESSENTIAL DUTIES AND RESPONSIBILITIES:</h3><p>Our Analysts are tasked with delivering excellent business results through the efforts of the project team. These results are achieved by:</p><ul><li><ul>\n<li>Background in Health technology assessment, HEOR, Market access and reimbursement policies to effectively support HTA consulting projects for key clients.</li>\n<li>Co",
+   "pubDate": 1794933520,
+   "expiryDate": 1800117520,
+   "applicationLink": "https://himalayas.app/companies/eversana/jobs/senior-consultant-hta?utm_source=api",
+   "guid": "https://himalayas.app/companies/eversana/jobs/senior-consultant-hta"
+  },
+  {
+   "title": "Technical Sourcer",
+   "excerpt": "Technical SourcerAbout usPurplebox team has more than 10 years of expertise in building teams for organizations in various domains such as Enterprise, SaaS, eCommerce, and HFT.",
+   "companyName": "Purplebox",
+   "companySlug": "purplebox",
+   "companyLogo": "https://cdn-images.himalayas.app/e3xmi5a978a34q0w3pima7lfdvc9",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "Technical-Sourcer",
+    "Technical-Recruiter",
+    "IT-Recruiter",
+    "Talent-Acquisition-Specialist"
+   ],
+   "parentCategories": [
+    "Human Resources"
+   ],
+   "description": "<h3>Technical Sourcer</h3><h3>About us</h3><p><a href=\"https://himalayas.app/companies/purplebox\">Purplebox</a> team has more than 10 years of expertise in building teams for organizations in<br>various domains such as Enterprise, SaaS, eCommerce, and HFT. We have experience in<br>building strong technology teams for companies like Hotstar, Sumo Logic, Uber,<br>Booking.com, Microsoft, Adobe, Media.Net, Wingify, GreyOrange, Mindtickle, Springboard,<br>Domino Data Labs, Tekion Corp, Tower Research Capital, and a few others.</p><h3>What is the expectation from a Technical Sourcer</h3><p>Technical Sourcer responsibilities include creating optimum pipelines for the assigned<br>roles. Ensuring that the pipelines created are running smoothly and follow up wherever<br>required with the Account Managers to achiever their individual goals.<br>Ultimately, you will build a strong tech talent pipeline and help hire and retain skilled</p><h3>employees for the IT positions.</h3><h3>Responsibilities</h3><ul>\n<li>Source, screen and provide qualified candidates for various technical roles<br>• Follow up with candidates for scheduled interviews in a timely manner so as to</li>\n</ul><h3>ensure smooth process</h3><ul>\n<li>Follow up timely with Account Managers to check the feedback and next steps for<br>candidates<br>• Reduce our time-to-hire<br>• Network online and offline with potential candidates to create credibility</li>\n</ul><h3>Requirements</h3><ul>\n<li>Proven work experience as a Technica",
+   "pubDate": 1794930203,
+   "expiryDate": 1800114202,
+   "applicationLink": "https://himalayas.app/companies/purplebox/jobs/technical-sourcer?utm_source=api",
+   "guid": "https://himalayas.app/companies/purplebox/jobs/technical-sourcer"
+  },
+  {
+   "title": "Staff Engineer (SAP eSPP Support Consultant L2/L3)",
+   "excerpt": "Requirements• Experience : 5. 5+ years • Strong experience in SAP Service Parts Planning (SPP) / SAP S/4HANA extended Service Parts Planning (eSPP) implementation and support.",
+   "companyName": "Nagarro",
+   "companySlug": "nagarro",
+   "companyLogo": "https://cdn-images.himalayas.app/t850au6smjni0xg4l325idsg5ta4",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "SAP-ESPP-Support-Consultant",
+    "SAP-Consultant",
+    "SAP-Support-Engineer",
+    "Sap-Functional-Consultant"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<h3>Requirements</h3><ul>\n<li>Experience : 5.5+ years</li>\n<li>Strong experience in SAP Service Parts Planning (SPP) / SAP S/4HANA extended Service Parts Planning (eSPP) implementation and support.</li>\n<li>Strong expertise in handling L2/L3 support tickets, complex incidents, application errors and system troubleshooting in SAP eSPP environments.</li>\n<li>Deep understanding of aftermarket parts planning, service supply chain management and multi-echelon inventory optimization.</li>\n<li>Strong functional and configuration knowledge of eSPP planning parameters, including EOQ, Safety Stock, Replenishment and Distribution Requirements Planning (DRP).</li>\n<li>Hands-on experience in Demand Forecasting, Inventory Balancing, Surplus and Obsolescence (S&amp;O) planning and Bill of Distribution (BOD).</li>\n<li>Experience in root-cause analysis, problem management, permanent fixes and incident resolution within defined SLA timelines.</li>\n<li>Strong understanding of SAP integration with Extended Warehouse Management (EWM), Materials Management (MM) and Sales &amp; Distribution (SD).</li>\n<li>Experience in monitoring and troubleshooting background planning jobs, CIF (Core Interface) queues and data integration logs.</li>\n<li>Ability to debug ABAP code to identify and resolve complex L3 technical issues is highly preferred.</li>\n<li>Experience in gathering business requirements, preparing functional specifications, configuring enhancements and managing Change Requests (CRs).</li>\n<li>Ha",
+   "pubDate": 1794928789,
+   "expiryDate": 1800112788,
+   "applicationLink": "https://himalayas.app/companies/nagarro/jobs/staff-engineer-sap-espp-support-consultant-l2-l3?utm_source=api",
+   "guid": "https://himalayas.app/companies/nagarro/jobs/staff-engineer-sap-espp-support-consultant-l2-l3"
+  },
+  {
+   "title": "Associate Cloud Support Engineer",
+   "excerpt": "About the Company: nClouds is a credentialed, award-winning provider of DevOps and professional cloud services, products, and solutions specializing in modern infrastructures on AWS.",
+   "companyName": "nClouds",
+   "companySlug": "nclouds",
+   "companyLogo": "https://cdn-images.himalayas.app/28tveqzxzm8t4oylzpcq2s199as3",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "Cloud-Support-Engineer",
+    "Cloud-Support-Associate",
+    "Technical-Support-Engineer",
+    "DevOps-Engineer",
+    "Site-Reliability-Engineer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "About the Company:<br><br><a href=\"https://himalayas.app/companies/nclouds\">nClouds</a> is a credentialed, award-winning provider of DevOps and professional cloud services, products, and<br>solutions specializing in modern infrastructures on AWS. We work as an extension of our clients and love<br>tackling their stickiest challenges. All so our clients can deliver innovation faster and create awesome<br>customer experiences.<br><br>General Details:<br>Job Title Associate Cloud Support Engineer Department MSP<br>Reporting To Senior Cloud Support<br>Engineer/Team Lead<br>Subordinates N/A<br><br>Job Summary:<br>Associate Cloud Support Engineer is a junior-level position in <a href=\"https://himalayas.app/companies/nclouds\">nClouds</a> Oncall Support<br>Services team. The Associate Cloud Support Engineer is directly responsible for<br>handling alerts and tickets for the assigned clients and works under the supervision of<br>the Senior Support Engineer.<br><br>Key Responsibilities:<br>● Associates often work under the supervision of more experienced support<br>engineers or AWS professionals.<br>● The first level of response to client’s infrastructure issues, alerts, tickets, and<br>queries.<br>● Ensure in-time response to clients' alerts, tickets, and queries within the<br>agreed-upon SLA.<br>● Ensure the alert management system (PagerDuty) is handled during his/her shift.<br>● Assisted the Senior Support Engineer in building and maintaining the Runbooks of<br>the assigned clients.<",
+   "pubDate": 1794925086,
+   "expiryDate": 1800109085,
+   "applicationLink": "https://himalayas.app/companies/nclouds/jobs/associate-cloud-support-engineer?utm_source=api",
+   "guid": "https://himalayas.app/companies/nclouds/jobs/associate-cloud-support-engineer"
+  },
+  {
+   "title": "Senior SAP Datasphere Developer / Technical Lead",
+   "excerpt": "We are looking for an experienced Senior SAP Datasphere Developer / Solution Architect to design, develop, and implement scalable data architecture and analytical solutions within a complex SAP environment.",
+   "companyName": "Fusion Consulting",
+   "companySlug": "fusion-consulting",
+   "companyLogo": "",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "SAP-DataSphere-Developer",
+    "Solutions-Architect",
+    "Data-Architect",
+    "SAP-Customer-Data-Cloud-Consultant"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p>We are looking for an experienced <strong>Senior SAP Datasphere Developer / Solution Architect</strong> to design, develop, and implement scalable data architecture and analytical solutions within a complex SAP environment. The role focuses on SAP Datasphere architecture, advanced data modeling, semantic layer development, and data integration to support enterprise analytics, reporting, and business planning requirements. Working closely with business stakeholders, data engineers, and SAP technical teams, the architect ensures efficient data management, reliable integration, and alignment with enterprise architecture standards and business objectives.</p><h3>Key Responsibilities</h3><ul>\n<li>Design and implement end-to-end SAP Datasphere architecture, ensuring scalability, performance, and alignment with enterprise data strategies.</li>\n<li>Develop and maintain advanced data models, analytical datasets, and semantic layers within SAP Datasphere.</li>\n<li>Lead solution design and technical implementation of SAP Datasphere capabilities, including data integration, transformation, and virtualization.</li>\n<li>Design and optimize data flows, views, analytical models, and data pipelines across SAP and non-SAP environments.</li>\n<li>Establish data modeling standards, governance principles, and best practices to ensure consistency and reusability.</li>\n<li>Integrate SAP Datasphere with SAP S/4HANA, SAP BW/4HANA, SAP Analytics Cloud (SAC), and other enterprise data platforms.</li>",
+   "pubDate": 1794921956,
+   "expiryDate": 1800105956,
+   "applicationLink": "https://himalayas.app/companies/fusion-consulting/jobs/senior-sap-datasphere-developer-technical-lead?utm_source=api",
+   "guid": "https://himalayas.app/companies/fusion-consulting/jobs/senior-sap-datasphere-developer-technical-lead"
+  },
+  {
+   "title": "Salesforce DevOps Engineer",
+   "excerpt": "99BrightMinds provides offshore development centers, IT staff augmentation, managed software teams, and technology leadership services that help clients move their digital transformation initiatives forward.",
+   "companyName": "99brightminds",
+   "companySlug": "99brightminds",
+   "companyLogo": "https://cdn-images.himalayas.app/xlayncl85dv5ghfc9ndld6xt2lpo",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Egypt",
+    "India",
+    "Jordan"
+   ],
+   "timezoneRestrictions": [
+    2,
+    3,
+    5.5
+   ],
+   "categories": [
+    "Salesforce-DevOps-Engineer",
+    "DevOps-Engineer",
+    "Salesforce-Engineer",
+    "Release-Engineer",
+    "Cloud-DevOps-Engineer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p>99BrightMinds provides offshore development centers, IT staff augmentation, managed software teams, and technology leadership services that help clients move their digital transformation initiatives forward. Working across the Information Technology and Services sector, the company supports complex software delivery needs with scalable engineering capability and hands-on technical leadership.</p><p>As a Salesforce DevOps Engineer, you will help strengthen the release and deployment foundation behind a large-scale Salesforce program. This role is focused on creating reliable, efficient delivery workflows that support multiple development teams, improve governance, and enable consistent change management in a fast-paced Agile environment.</p><h3>Responsibilities</h3><ul>\n<li>Build, maintain, and optimize CI/CD pipelines for Salesforce deployments.</li>\n<li>Manage source control repositories, branching strategies, and release management processes.</li>\n<li>Administer Salesforce sandbox environments and coordinate deployments across multiple Salesforce orgs.</li>\n<li>Automate testing, validation, and code-quality checks within deployment pipelines.</li>\n<li>Troubleshoot deployment and environment issues for development teams.</li>\n<li>Implement DevOps best practices to improve deployment reliability, speed, and governance.</li>\n<li>Monitor release activities and ensure successful delivery across environments.</li>\n<li>Collaborate with developers, QA teams, business stakeholder",
+   "pubDate": 1794921136,
+   "expiryDate": 1800105135,
+   "applicationLink": "https://himalayas.app/companies/99brightminds/jobs/salesforce-devops-engineer?utm_source=api",
+   "guid": "https://himalayas.app/companies/99brightminds/jobs/salesforce-devops-engineer"
+  },
+  {
+   "title": "TA - US Recruiter",
+   "excerpt": "Thank you for considering a career at Ensemble Health Partners India!",
+   "companyName": "Ensemble Health Partners",
+   "companySlug": "ensemble-health-partners",
+   "companyLogo": "https://cdn-images.himalayas.app/z399qx0drckr09g1y8640k87nfxn",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "Recruiter",
+    "Technical-Recruiter",
+    "Talent-Acquisition-Specialist",
+    "US-Recruiter"
+   ],
+   "parentCategories": [
+    "Human Resources"
+   ],
+   "description": "<p><b>Thank you for considering a career at <a href=\"https://himalayas.app/companies/ensemble-health-partners\">Ensemble Health Partners</a> India!</b></p><br><p><a href=\"https://himalayas.app/companies/ensemble-health-partners\">Ensemble Health Partners</a> - The single solution for a frictionless revenue cycle with the purpose of redefining the possible in healthcare by empowering people to be the difference. Our India Office is an extension of Ensemble’s team and culture designed to augment and enhance our talent and skill base in Revenue Cycle Management in addition to our long-standing presence in technology. Leveraging our platform of services, technology, business intelligence and analytics, our teams are creating and maintaining innovative products and systems to help our revenue cycle operators achieve the most efficient, ideal outcomes for our clients. Our teams are certified in revenue cycle best practices and are supporting end-to-end RCM operations. We are at the forefront of innovation using cutting-edge technology to drive meaningful impact in the Revenue Cycle Management landscape. As a leading player in the industry, we offer an environment that fosters growth, creativity, and collaboration, where your expertise will be valued, and your contributions will make a difference.</p><br><h3>The Opportunity:</h3><br><br><h3>Why Choose Ensemble India?</h3><h3>People First, Last + Always</h3><p>We believe in putting people at the heart of everything. Our culture is root",
+   "pubDate": 1794919656,
+   "expiryDate": 1800103655,
+   "applicationLink": "https://himalayas.app/companies/ensemble-health-partners/jobs/ta-us-recruiter?utm_source=api",
+   "guid": "https://himalayas.app/companies/ensemble-health-partners/jobs/ta-us-recruiter"
+  },
+  {
+   "title": "Business Analyst - NICE Actimize AML",
+   "excerpt": "DescriptionMatrix is seeking an experienced Business Analyst - NICE Actimize AML to support the implementation and enhancement of Anti-Money Laundering (AML) transaction monitoring solutions.",
+   "companyName": "Matrix Global",
+   "companySlug": "matrix-global",
+   "companyLogo": "",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "Technical-Business-Analyst",
+    "Business-Analyst",
+    "Aml-Analyst",
+    "Financial-Crime-Business-Analyst"
+   ],
+   "parentCategories": [
+    "Data Science"
+   ],
+   "description": "<h3>Description</h3><p class=\"editor-paragraph\">Matrix is seeking an experienced <b><strong class=\"editor-text-bold\">Business Analyst - NICE Actimize AML</strong></b> to support the implementation and enhancement of Anti-Money Laundering (AML) transaction monitoring solutions. The ideal candidate will serve as the critical link between AML Compliance stakeholders, business users, and technology teams, translating regulatory and operational requirements into functional specifications and validated technology solutions within the <b><strong class=\"editor-text-bold\">NICE Actimize</strong></b> platform.</p><p class=\"editor-paragraph\">This role requires strong expertise in <b><strong class=\"editor-text-bold\">NICE Actimize Suspicious Activity Monitoring (SAM)</strong></b> and <b><strong class=\"editor-text-bold\">ActOne</strong></b>, combined with hands-on experience in AML transaction monitoring, data analysis, requirements management, testing, and stakeholder engagement.</p><h3>Key Responsibilities</h3><h3 class=\"editor-heading-h3\">Business Analysis &amp; Requirements Management</h3><ul class=\"editor-list-ul\">\n<li class=\"editor-listitem\">Collaborate with AML Compliance, Operations, Risk, and Technology stakeholders to gather, analyze, and document business requirements for transaction monitoring initiatives.</li>\n<li class=\"editor-listitem\">Conduct workshops, interviews, and requirement discovery sessions to understand business processes and regulatory obligations.</li>\n<li class=\"",
+   "pubDate": 1794919656,
+   "expiryDate": 1800103655,
+   "applicationLink": "https://himalayas.app/companies/matrix-global/jobs/business-analyst-nice-actimize-aml?utm_source=api",
+   "guid": "https://himalayas.app/companies/matrix-global/jobs/business-analyst-nice-actimize-aml"
+  },
+  {
+   "title": "Java Developer-AML",
+   "excerpt": "DescriptionJava Developer – Data Adapters (AML Platform)Position OverviewMatrix is seeking experienced Java Developers to design, develop, and support data adapters that integrate banking source systems with an enterprise anti-money-laundering (AML) platform powered by NICE Actimize.",
+   "companyName": "Matrix Global",
+   "companySlug": "matrix-global",
+   "companyLogo": "",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "India"
+   ],
+   "timezoneRestrictions": [
+    5.5
+   ],
+   "categories": [
+    "Java-Developer",
+    "Backend-Engineer",
+    "Data-Integration-Developer",
+    "ETL-Developer",
+    "Software-Engineer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<h3>Description</h3><h3>Java Developer – Data Adapters (AML Platform)</h3><h3>Position Overview</h3><p class=\"editor-paragraph\">Matrix is seeking experienced Java Developers to design, develop, and support data adapters that integrate banking source systems with an enterprise anti-money-laundering (AML) platform powered by NICE Actimize.</p><p class=\"editor-paragraph\">Data adapters are responsible for extracting data from upstream banking systems, validating and transforming it into the required target format, and loading it into the AML platform. These feeds include transactions, trades, accounts, customer and party information, and reference data. The accuracy, completeness, and timely delivery of this data are critical to effective AML transaction monitoring, alert generation, and case management.</p><p class=\"editor-paragraph\">The ideal candidates will have strong backend Java development experience, hands-on expertise in ETL or data integration, and the ability to manage data adapters throughout the development lifecycle—from source-to-target mapping and implementation through testing, deployment, and production support.</p><h3>Key Responsibilities</h3><ul class=\"editor-list-ul\">\n<li class=\"editor-listitem\">Design, develop, enhance, and maintain Java-based data adapters to ingest data from batch files, database extracts, message queues, and REST APIs.</li>\n<li class=\"editor-listitem\">Analyze source-system specifications and translate source-to-target mapping requirements",
+   "pubDate": 1794916743,
+   "expiryDate": 1800100743,
+   "applicationLink": "https://himalayas.app/companies/matrix-global/jobs/java-developer-aml?utm_source=api",
+   "guid": "https://himalayas.app/companies/matrix-global/jobs/java-developer-aml"
+  },
+  {
+   "title": "Salesforce QA / Testing Analyst",
+   "excerpt": "99BrightMinds is seeking a Salesforce QA / Testing Analyst to ensure the quality, reliability, and performance of Salesforce solutions across multiple cloud platforms.",
+   "companyName": "99brightminds",
+   "companySlug": "99brightminds",
+   "companyLogo": "https://cdn-images.himalayas.app/xlayncl85dv5ghfc9ndld6xt2lpo",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Egypt",
+    "India",
+    "Jordan"
+   ],
+   "timezoneRestrictions": [
+    2,
+    3,
+    5.5
+   ],
+   "categories": [
+    "QA-Analyst",
+    "Salesforce-QA-Specialist",
+    "Software-Test-Analyst",
+    "QA-Engineer",
+    "Test-Engineer"
+   ],
+   "parentCategories": [
+    "Developer"
+   ],
+   "description": "<p>99BrightMinds is seeking a Salesforce QA / Testing Analyst to ensure the quality, reliability, and performance of Salesforce solutions across multiple cloud platforms. The ideal candidate will have experience in both manual and automated testing, with a strong understanding of Salesforce ecosystems and Agile delivery practices.</p><h3>Requirements</h3><h3>Responsibilities</h3><ul>\n<li>Design, execute, and maintain comprehensive manual and automated test strategies.</li>\n<li>Develop and manage test cases, test plans, and test scripts for Salesforce applications.</li>\n<li>Test complex user journeys across multiple Salesforce modules and business processes.</li>\n<li>Perform integration, end-to-end, functional, regression, and user acceptance testing.</li>\n<li>Identify, document, and track defects, working closely with development teams to ensure timely resolution.</li>\n<li>Validate integrations between Salesforce and external systems.</li>\n<li>Participate in Agile ceremonies and collaborate with cross-functional teams to ensure quality throughout the development lifecycle.</li>\n</ul><h3>Requirements</h3><ul>\n<li>3+ years of experience in software quality assurance and testing.</li>\n<li>Hands-on experience with one or more Salesforce products, including Sales Cloud, Service Cloud, Data Cloud, or Marketing Cloud.</li>\n<li>Experience in both manual and automated testing methodologies.</li>\n<li>Strong understanding of software testing principles, defect management, and test lifec",
+   "pubDate": 1794916714,
+   "expiryDate": 1800100713,
+   "applicationLink": "https://himalayas.app/companies/99brightminds/jobs/salesforce-qa-testing-analyst?utm_source=api",
+   "guid": "https://himalayas.app/companies/99brightminds/jobs/salesforce-qa-testing-analyst"
+  }
+ ]
+}

@@ -119,7 +119,7 @@ function startApp() {
   const cap = (s) => String(s || "").charAt(0).toUpperCase() + String(s || "").slice(1);
   const CITY = { bengaluru: "Bengaluru", hyderabad: "Hyderabad", pune: "Pune", mumbai: "Mumbai", chennai: "Chennai", "delhi-ncr": "Delhi NCR", kolkata: "Kolkata" };
   const cityName = (c) => CITY[c] || cap(String(c).replace(/-/g, " "));
-  const ATS = { greenhouse: "Greenhouse", lever: "Lever", ashby: "Ashby", smartrecruiters: "SmartRecruiters", workable: "Workable", recruitee: "Recruitee", workday: "Workday", oracle: "Oracle Cloud", keka: "Keka", darwinbox: "Darwinbox", amazon: "Amazon Jobs", microsoft: "Microsoft Careers", google: "Google Careers" };
+  const ATS = { greenhouse: "Greenhouse", lever: "Lever", ashby: "Ashby", smartrecruiters: "SmartRecruiters", workable: "Workable", recruitee: "Recruitee", workday: "Workday", oracle: "Oracle Cloud", keka: "Keka", darwinbox: "Darwinbox", amazon: "Amazon Jobs", microsoft: "Microsoft Careers", google: "Google Careers", himalayas: "via Himalayas", jobicy: "via Jobicy", remoteok: "via Remote OK", remotive: "via Remotive", weworkremotely: "via We Work Remotely", hn: "via HN Who's hiring" };
   // What happened after you applied — the real proof-of-work data.
   const OUTCOMES = ["interview", "offer", "rejected", "ghosted"];
   const OUTCOME_LABEL = { interview: "Interview", offer: "Offer", rejected: "Rejected", ghosted: "No response" };
@@ -240,11 +240,13 @@ function startApp() {
         <p class="job__meta"><span>${esc(job.company)}</span><span class="sep">•</span><span>${esc(where)}</span><span class="sep">•</span><span>${esc(job.age === "today" ? "Posted today" : `Posted ${job.age}`)}</span></p>
         <div class="chips">
           ${job.isNew ? '<span class="chip chip--new">New</span>' : ""}
+          ${job.reposted ? `<span class="chip" title="This job was first listed on ${esc(String(job.reposted).slice(0, 10))}">Reposted</span>` : ""}
           <span class="chip chip--${esc(job.mode)}">${mode.icon}${esc(mode.label)}</span>
           ${eligibilityChip(job)}
           ${job.experience ? `<span class="chip">${I.clock}${esc(job.experience)}</span>` : ""}
           ${job.live ? `<span class="chip chip--live" title="Apply link re-opened ${esc(timeAgo(job.liveCheckedAt))}">${I.check}Link verified</span>` : ""}
           <span class="chip" title="Source">${esc(ATS[job.ats] || job.ats)}</span>
+          ${(job.alsoOn || []).length ? `<span class="chip" title="The same job is also listed on these remote-job sites">Also on ${esc(job.alsoOn.map((s) => String(ATS[s] || s).replace(/^via /, "")).join(", "))}</span>` : ""}
           ${action === "applied" ? `<span class="chip chip--live">${I.check}Applied</span>` : ""}
         </div>
         <div class="job__why">
@@ -479,7 +481,7 @@ function startApp() {
       getJobs: visibleJobs,
       store: OWNER,
       ui: jobsUi,
-      header: `<p class="eyebrow">Today's matches</p><h1>Jobs</h1><p class="lede">Ranked by fit. Open "Why this job" to see exactly what matched and what to double-check.</p>`,
+      header: `<p class="eyebrow">Today's matches</p><h1>Jobs</h1><p class="lede">Ranked by fit. Open "Why this job" to see exactly what matched and what to double-check.${SERVER ? ' <a href="#/rate">Rate a few matches</a> to help measure and improve the ranking.' : ""}</p>`,
     });
   }
 
@@ -1304,6 +1306,13 @@ function startApp() {
     return "Waiting for GitHub to start a machine (about a minute), then it fills each form. You can leave this page.";
   }
 
+  // Retries and give-ups from the queue, in plain words.
+  function queueNote(q) {
+    if (!q || (!q.retrying && !(q.dead || []).length)) return "";
+    const dead = (q.dead || []).map((d) => `<span class="queue-dead">${esc(d.error || "Failed")} <button type="button" class="btn btn--ghost" data-retry-job="${d.id}">Try again</button></span>`).join("");
+    return `<p class="muted auto-note">${q.retrying ? `${fmt(q.retrying)} waiting to retry after a hiccup (the next run picks them up). ` : ""}${dead ? `Gave up after 3 tries: ${dead}` : ""}</p>`;
+  }
+
   function autoApplyPanel(st) {
     const run = st.applyRun || {};
     const last = run.last;
@@ -1322,6 +1331,15 @@ function startApp() {
         <input type="checkbox" id="autoSubmit"${st.settings.autoSubmit ? " checked" : ""}>
         <span><b>Auto-submit</b> · send applications on their own when every required question is answered from your facts. Anything else waits for you in Needs you. Off: forms are filled and checked, nothing is sent.</span>
       </label>
+      <label class="auto-score">Queue matches scoring
+        <select id="applyMinScore">${[...new Set([55, 60, 65, 70, 75, 80, st.settings.minScore])].sort((a, b) => a - b).map((n) => `<option value="${n}"${n === st.settings.minScore ? " selected" : ""}>${n}+</option>`).join("")}</select>
+        <span class="muted">Lower means more applications, to jobs that fit less well.</span>
+      </label>
+      <label class="auto-switch">
+        <input type="checkbox" id="applyPause"${st.queue?.paused ? " checked" : ""}>
+        <span><b>Pause everything</b> · stops all auto-apply for you, including the morning run. A form already being filled is finished; nothing new starts.</span>
+      </label>
+      ${queueNote(st.queue)}
       <p class="muted auto-note">Runs by itself every morning after the 8:00 IST search. At most ${fmt(st.settings.dailyCap)} a day, one per company every ${fmt(st.settings.companyCooldownDays)} days. Never solves CAPTCHAs or logs in.</p>`;
   }
 
@@ -1351,6 +1369,25 @@ function startApp() {
   }
 
   function bindAutoPanel() {
+    document.getElementById("applyPause")?.addEventListener("change", async (e) => {
+      try {
+        applyUi.state = await api("/api/apply/pause", { paused: e.target.checked });
+        renderApply();
+        toast(e.target.checked ? "Auto-apply paused." : "Auto-apply is on again.");
+      } catch (error) {
+        toast(error.message);
+        renderApply();
+      }
+    });
+    document.querySelectorAll("[data-retry-job]").forEach((button) => button.addEventListener("click", async () => {
+      try {
+        applyUi.state = await api("/api/apply/retry", { id: Number(button.dataset.retryJob) });
+        renderApply();
+        toast("Back in the queue.");
+      } catch (error) {
+        toast(error.message);
+      }
+    }));
     document.getElementById("applyNow")?.addEventListener("click", async (e) => {
       e.currentTarget.disabled = true;
       try {
@@ -1371,6 +1408,21 @@ function startApp() {
         toast(on ? "Auto-submit on: complete forms are sent on their own." : "Auto-submit off: forms are filled and checked, nothing is sent.");
       } catch (error) {
         e.currentTarget.checked = !on;
+        toast(error.message);
+      }
+    });
+    document.getElementById("applyMinScore")?.addEventListener("change", async (e) => {
+      const select = e.currentTarget;
+      const before = applyUi.state.settings.minScore;
+      const score = Number(select.value);
+      select.disabled = true;
+      try {
+        applyUi.state = await api("/api/apply/settings", { minScore: score });
+        renderApply();
+        toast(score < before ? `Matches scoring ${score}+ now join the queue, today's included.` : `From tomorrow's list, only matches scoring ${score}+ are queued.`);
+      } catch (error) {
+        select.value = String(before);
+        select.disabled = false;
         toast(error.message);
       }
     });
@@ -1642,12 +1694,13 @@ function startApp() {
   // The guest flow's three steps all light up the "Find jobs" nav item.
   const NAV_GROUP = { start: "find", review: "find", matches: "find" };
   const DEFAULT_ROUTE = SERVER ? "start" : "today";
-  if (PUBLIC) for (const key of ["today", "jobs", "tracker", "how", "profile", "apply"]) delete ROUTES[key];
+  if (SERVER) ROUTES.rate = viewRate;
+  if (PUBLIC) for (const key of ["today", "jobs", "tracker", "how", "profile", "apply", "rate"]) delete ROUTES[key];
   // Accounts exist only on the live site; opening any of your pages while
   // logged out lands here.
   if (PUBLIC && SERVER) {
     ROUTES.login = viewLogin;
-    for (const key of ["today", "jobs", "tracker", "profile", "apply"]) ROUTES[key] = viewLogin;
+    for (const key of ["today", "jobs", "tracker", "profile", "apply", "rate"]) ROUTES[key] = viewLogin;
   }
   ROUTES.privacy = viewPrivacy;
   ROUTES.numbers = viewNumbers;
@@ -1759,13 +1812,70 @@ function startApp() {
         ${tile(d.applyRuns24h.failed, "apply failures in 24 hours", fmt(d.applyRuns24h.runs) + " runs, " + fmt(d.applyRuns24h.applied) + " applied", d.applyRuns24h.failed > 0)}
       </div>
       <h2 class="section-title">The daily run</h2>
-      <ul class="plain-list">${step("refresh", "Refresh lists")}${step("alerts", "Alerts")}${step("apply", "Auto-apply")}</ul>
+      <ul class="plain-list">${step("crawl", "Crawl, feeds and new company boards")}${step("refresh", "Refresh lists")}${step("alerts", "Alerts")}${step("apply", "Auto-apply")}</ul>
+      <h2 class="section-title">Apply queue</h2>
+      <div class="stat-grid">
+        ${tile(d.queue.pending, "waiting")}
+        ${tile(d.queue.running, "running now")}
+        ${tile(d.queue.dead, "in the dead-letter queue", d.queue.dead ? "gave up after every attempt" : "none", d.queue.dead > 0)}
+        ${tile(Math.round(d.queue.oldestDueWaitMs / 60000), "minutes the oldest job has waited", "0 when nothing is due")}
+      </div>
       <h2 class="section-title">All applications by status</h2>
       <div class="chips">${queue || '<span class="muted">None yet</span>'}</div>
       <h2 class="section-title">Latest failures</h2>
       ${d.failures.length ? `<ul class="plain-list">${d.failures.map((f) => `<li><b>${esc(f.ats || "?")}</b> <span class="muted">${esc(timeAgo(f.at))}</span> ${esc(f.reason)}</li>`).join("")}</ul>` : '<p class="muted">No failures.</p>'}
     </div>`;
     animateIn(main);
+  }
+
+  // Rate your matches: "fits" or "not for me". The jobs are the top 20 of two
+  // rankings, shuffled; the ratings measure which ranking puts better jobs first.
+  async function viewRate() {
+    main.innerHTML = `<div class="view"><p class="eyebrow">Help the ranking</p><h1>Rate your matches</h1><div class="skel-grid"><div class="skel skel--card"></div><div class="skel skel--card"></div></div></div>`;
+    let data;
+    try {
+      data = await api("/api/rate");
+    } catch (error) {
+      main.innerHTML = `<div class="view"><p class="eyebrow">Help the ranking</p><h1>Rate your matches</h1><p class="form-error">${I.warn}<span>${esc(error.message)}</span></p></div>`;
+      return;
+    }
+    const total = data.jobs.length;
+    let done = 0;
+    const progress = () => (total ? `${done} of ${total} rated` : "");
+    const card = (job) => `<article class="job rate-card" data-rate="${esc(job.id)}">
+      ${avatar(job.company)}
+      <div class="job__main">
+        <h3 class="job__title"><a href="${esc(job.url)}" target="_blank" rel="noopener noreferrer">${esc(job.title)}</a></h3>
+        <p class="job__meta"><span>${esc(job.company)}</span><span class="sep">•</span><span>${esc(job.location || job.mode)}</span><span class="sep">•</span><span>${esc(job.age === "today" ? "Posted today" : `Posted ${job.age}`)}</span></p>
+        <ul class="why-list rate-why">${(job.reasons || []).slice(0, 3).map((reason) => `<li class="ok">${I.checkCircle}<span>${esc(reason)}</span></li>`).join("")}${(job.cautions || []).slice(0, 2).map((reason) => `<li class="risk">${I.warn}<span>${esc(reason)}</span></li>`).join("")}</ul>
+      </div>
+      <div class="job__side rate-actions">
+        <button class="btn btn--primary" data-label="1">${I.check} Fits</button>
+        <button class="btn" data-label="0">Not for me</button>
+      </div>
+    </article>`;
+    main.innerHTML = `<div class="view">
+      <p class="eyebrow">Help the ranking</p>
+      <h1>Rate your matches</h1>
+      <p class="lede">Would you apply? Your answers measure which of two rankings puts better jobs first (precision@10). They're shuffled, so you can't tell which list a job came from. ${fmt(data.labels)} rated or marked so far.</p>
+      <p class="result-line" id="rateProgress" role="status">${progress()}</p>
+      <div class="list" id="rateList">${total ? data.jobs.map(card).join("") : emptyState("All caught up", `Every job in both rankings' top 20 is judged (${fmt(data.judged)} of ${fmt(data.pooled)}). New matches each morning bring more.`)}</div>
+    </div>`;
+    animateIn(main);
+    main.querySelectorAll("[data-label]").forEach((button) => button.addEventListener("click", async () => {
+      const article = button.closest("[data-rate]");
+      const label = Number(button.dataset.label);
+      try {
+        await api("/api/rate", { id: article.dataset.rate, label });
+      } catch (error) {
+        toast(error.message);
+        return;
+      }
+      if (!article.classList.contains("is-rated")) done += 1;
+      article.classList.add("is-rated");
+      article.querySelector(".rate-actions").innerHTML = `<span class="chip ${label ? "chip--live" : ""}">${label ? `${I.check} Fits` : "Not for me"}</span>`;
+      document.getElementById("rateProgress").textContent = done === total ? `All ${total} rated. Thank you!` : progress();
+    }));
   }
 
   // Anonymous totals, counted from the live database each morning (stats.json).

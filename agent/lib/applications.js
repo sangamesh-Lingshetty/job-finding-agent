@@ -25,6 +25,9 @@ const ACCOUNT_ATS_LABEL = {
   darwinbox: "Darwinbox needs a candidate account",
   recruitee: "Recruitee form not supported yet",
 };
+// Jobs found on a remote-job site link to that site, not to a form the agent can fill.
+const FEED_ATS_NAMES = { himalayas: "Himalayas", jobicy: "Jobicy", remoteok: "Remote OK", remotive: "Remotive", weworkremotely: "We Work Remotely", hn: "Hacker News" };
+for (const [ats, name] of Object.entries(FEED_ATS_NAMES)) ACCOUNT_ATS_LABEL[ats] = `Found on ${name}: apply through their link`;
 
 // autoSubmit: the apply worker sends an application on its own only when this
 // is on (you switch it on in Auto-apply) and every required answer is yours.
@@ -93,7 +96,13 @@ async function saveApplySettings(store, userKey, input = {}) {
     if (!Number.isInteger(cap) || cap < 1 || cap > 30) throw Object.assign(new Error("Daily limit must be between 1 and 30"), { status: 400 });
     next.dailyCap = cap;
   }
-  await setSetting(store, userKey, "applySettings", { autoSubmit: next.autoSubmit, dailyCap: next.dailyCap });
+  // Which matches go to the auto-apply queue: a lower bar means more applications.
+  if (input.minScore !== undefined) {
+    const score = Number(input.minScore);
+    if (!Number.isInteger(score) || score < 50 || score > 95) throw Object.assign(new Error("Minimum match score must be between 50 and 95"), { status: 400 });
+    next.minScore = score;
+  }
+  await setSetting(store, userKey, "applySettings", { autoSubmit: next.autoSubmit, dailyCap: next.dailyCap, minScore: next.minScore });
   return next;
 }
 
@@ -333,7 +342,8 @@ async function recordSubmitted(store, userKey, id, { screenshot = null, learned 
       ["You submitted it after the agent filled the form; the site confirmed it", stamp, stamp, screenshot, id, userKey],
     );
     await logEvent(tx, id, "applied", "Submitted by you after the agent filled the form");
-    for (const { question, answer } of learned) await saveAnswer(tx, userKey, question, answer);
+    // A learned answer that can't be kept (no question text) never undoes the record of the application.
+    for (const { question, answer } of learned) await saveAnswer(tx, userKey, question, answer).catch(() => {});
     if (learned.length) await logEvent(tx, id, "answers_learned", learned.map((item) => item.question).join(" | "));
   });
   const row = await store.get("SELECT * FROM applications WHERE id = ?", [id]);
@@ -486,6 +496,11 @@ function questionKey(question = "") {
 async function saveAnswer(store, userKey, question, answer) {
   const key = questionKey(question);
   if (!key || !String(answer || "").trim()) throw Object.assign(new Error("Question and answer are required"), { status: 400 });
+  // A dropdown's placeholder ("Select...") isn't a question: an answer saved under
+  // it would be typed into every unlabeled dropdown on every form.
+  if (/^(?:select|choose|pick|please (?:select|choose)|select an? (?:option|answer)|-+)$/.test(key)) {
+    throw Object.assign(new Error("That field has no question text, so its answer can't be reused. Answer it on the company's form."), { status: 400 });
+  }
   await store.run(
     `INSERT INTO answer_bank (user_key, question_key, question, answer, updated_at) VALUES (?, ?, ?, ?, ?)
      ON CONFLICT(user_key, question_key) DO UPDATE SET answer = excluded.answer, question = excluded.question, updated_at = excluded.updated_at`,

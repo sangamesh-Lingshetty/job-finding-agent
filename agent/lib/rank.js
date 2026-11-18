@@ -1,9 +1,11 @@
 "use strict";
 
 const { analyzeLocation, normalizeText } = require("./location");
+const { canonicalKey } = require("./canonical");
+const { freshnessOf } = require("./freshness");
+const { FEED_SOURCES } = require("./feeds");
 const { skillGap } = require("./skillGap");
 const { classifyFamily, classifySeniority, experienceRange, matchSkills, skillTerms } = require("./classify");
-const { ageDays } = require("./util");
 
 // Titles that require a specific spoken language other than English.
 const LANGUAGE_GATED_TITLE =
@@ -112,12 +114,7 @@ function locationGate(location, profile) {
 }
 
 function freshness(job, profile, now) {
-  const postedAge = ageDays(job.posted_at, now);
-  const seenAge = ageDays(job.first_seen, now);
-  if (postedAge !== null) {
-    return { ok: postedAge <= profile.freshness.maxAgeDays, ageDays: postedAge, basis: "posted" };
-  }
-  return { ok: seenAge !== null && seenAge <= profile.freshness.undatedMaxSeenDays, ageDays: seenAge, basis: "first seen" };
+  return freshnessOf(job, profile.freshness, now);
 }
 
 function titleKeywordHit(title, keywords) {
@@ -277,6 +274,7 @@ function evaluateJob(row, profile, now = Date.now(), context = {}) {
   }
 
   const age = result.freshness.ageDays;
+  if (result.freshness.stillOpen) cautions.push(`Posted ${Math.round(age)} days ago; still open on the company's careers page`);
   score += age === null ? 5 : age <= 1 ? 15 : age <= 3 ? 12 : age <= 7 ? 9 : age <= 14 ? 5 : 2;
 
   // Learn from Hide: two or more hidden jobs at a company push its others down.
@@ -297,27 +295,70 @@ function evaluateJob(row, profile, now = Date.now(), context = {}) {
   return { ...result, ok: true, mode: gate.mode, score: Math.max(0, Math.min(100, Math.round(score))), reasons, cautions, skillGap: gap };
 }
 
-// The same opening is often cross-posted under several locations or boards, and
-// sometimes under two tenant names of one employer (e.g. "Oracle" and "Eeho").
-// Two keys catch both: company + title, and title + description text.
+// The same opening is often cross-posted under several locations or boards,
+// sometimes under two tenant names of one employer (e.g. "Oracle" and "Eeho"),
+// and on remote-job feeds as well as the employer's own ATS. Two keys catch it:
+// the canonical company + title + mode (lib/canonical.js), and title + description.
+// The employer's own listing wins over a feed's copy (it is the source of truth
+// and the one auto-apply can fill); otherwise the better score wins. The winner
+// remembers which feeds also listed it.
 function dedupeEvaluations(evaluations) {
   const best = new Map();
   const groupOf = new Map();
+  const members = new Map();
   const keysFor = (item) => {
-    const title = normalizeText(item.job.title);
-    const keys = [`c|${normalizeText(item.job.company)}|${title}|${item.mode}`];
+    const keys = [`k|${canonicalKey({ company: item.job.company, title: item.job.title, mode: item.mode })}`];
     const description = normalizeText(item.job.description || "").slice(0, 400);
-    if (description.length >= 200) keys.push(`d|${title}|${description}`);
+    if (description.length >= 200) keys.push(`d|${normalizeText(item.job.title)}|${description}`);
     return keys;
+  };
+  const better = (candidate, current) => {
+    const feedCandidate = FEED_SOURCES.has(candidate.job.ats);
+    const feedCurrent = FEED_SOURCES.has(current.job.ats);
+    if (feedCandidate !== feedCurrent) return !feedCandidate;
+    return candidate.score > current.score;
   };
   for (const item of evaluations) {
     const keys = keysFor(item);
     const group = keys.map((key) => groupOf.get(key)).find(Boolean) || keys[0];
     for (const key of keys) groupOf.set(key, group);
+    if (!members.has(group)) members.set(group, []);
+    members.get(group).push(item);
     const existing = best.get(group);
-    if (!existing || item.score > existing.score) best.set(group, item);
+    if (!existing || better(item, existing)) best.set(group, item);
   }
-  return [...best.values()];
+  // Shown: the winner's listing (link, source). Scored: the best-informed member
+  // (a feed often says outright "open to India" where the employer's page doesn't),
+  // so merging never pushes a job below the cut-off that one copy alone would pass.
+  return [...best.entries()].map(([group, item]) => {
+    const all = members.get(group);
+    const alsoOn = [...new Set(all.filter((other) => other !== item && other.job.ats !== item.job.ats && FEED_SOURCES.has(other.job.ats)).map((other) => other.job.ats))];
+    if (!alsoOn.length) return item;
+    const strongest = all.reduce((top, other) => (other.score > top.score ? other : top), item);
+    return { ...strongest, job: item.job, alsoOn };
+  });
+}
+
+// The employer's own listing is the source of truth. A feed copy of a job whose
+// employer listing was evaluated and did not pass in the same work mode is dropped:
+// e.g. a feed says "remote, anywhere" while the company's page says "Remote, Mexico
+// only" or "Bangalore office". evaluations: every evaluated item, passed or not.
+// Returns the ids of feed jobs to drop.
+function employerVetoes(evaluations) {
+  const direct = new Map();
+  for (const item of evaluations) {
+    if (FEED_SOURCES.has(item.job.ats)) continue;
+    const key = canonicalKey({ company: item.job.company, title: item.job.title });
+    if (!direct.has(key)) direct.set(key, []);
+    direct.get(key).push(item);
+  }
+  const vetoed = new Set();
+  for (const item of evaluations) {
+    if (!item.ok || !FEED_SOURCES.has(item.job.ats)) continue;
+    const twins = direct.get(canonicalKey({ company: item.job.company, title: item.job.title }));
+    if (twins && !twins.some((twin) => twin.ok && twin.mode === item.mode)) vetoed.add(item.job.id);
+  }
+  return vetoed;
 }
 
 // marks: your Jobs-page marks (lib/feedback.js trackerRows), newest first.
@@ -331,4 +372,4 @@ function hiddenByCompany(marks) {
   return counts;
 }
 
-module.exports = { dedupeEvaluations, evaluateJob, hiddenByCompany, locationGate, rowToJob, titleStackConflict };
+module.exports = { employerVetoes, dedupeEvaluations, evaluateJob, hiddenByCompany, locationGate, rowToJob, titleStackConflict };

@@ -50,6 +50,15 @@ const FOREIGN_LOCATION_TERMS = [
   "myanmar", "mongolia", "jordan", "lebanon", "kuwait", "bahrain", "oman", "bratislava", "prague", "budapest",
   "bucharest", "sofia", "belgrade", "zagreb", "kyiv", "kiev", "vilnius", "riga", "tallinn", "athens", "istanbul",
   "copenhagen", "oslo", "helsinki", "vienna", "brussels", "milan", "rome", "krakow", "wroclaw", "porto",
+  // Regions and big cities a remote role is often tied to ("Software Engineer -
+  // North Africa", location "Algiers": an Algeria role, not open to India).
+  "africa", "north africa", "west africa", "east africa", "sub saharan africa", "middle east", "mena",
+  "algiers", "casablanca", "rabat", "tunis", "cairo", "lagos", "abuja", "nairobi", "accra", "kampala", "kigali",
+  "addis ababa", "johannesburg", "cape town", "dakar", "riyadh", "jeddah", "doha", "abu dhabi", "amman", "beirut",
+  "karachi", "lahore", "islamabad", "dhaka", "colombo", "kathmandu", "manila", "cebu", "jakarta", "kuala lumpur",
+  "ho chi minh", "hanoi", "bangkok", "seoul", "shanghai", "beijing", "shenzhen", "taipei", "osaka", "auckland",
+  "perth", "brisbane", "mexico city", "guadalajara", "monterrey", "bogota", "medellin", "lima", "santiago",
+  "buenos aires", "montevideo", "rio de janeiro", "curitiba", "belo horizonte",
 ];
 
 const US_STATE_CODES = "AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC";

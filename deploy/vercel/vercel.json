@@ -23,7 +23,7 @@
       "destination": "/api/guest?route=:route"
     },
     {
-      "source": "/api/:route(login|logout|session|signup|adopt|tracker|feedback|google)",
+      "source": "/api/:route(login|logout|session|signup|adopt|tracker|feedback|google|rate)",
       "destination": "/api/owner?route=:route"
     },
     {

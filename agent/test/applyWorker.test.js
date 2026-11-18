@@ -290,9 +290,14 @@ test("auto-apply settings: you choose the minimum match score; lowering it queue
   const { saveDigest } = require("../lib/digest");
   const store = await setup(1, [], {});
   await assert.rejects(apps.saveApplySettings(store, "me", { minScore: 30 }), /between 50 and 95/);
+  // Until you choose a score, your account follows the default (60), even after
+  // you change another setting, so a better default reaches you.
+  await apps.saveApplySettings(store, "me", { autoSubmit: true });
+  assert.equal((await apps.getSetting(store, "me", "applySettings", {})).minScore, undefined);
+  assert.equal((await apps.getApplySettings(store, "me")).minScore, 60);
   await saveDigest(store, "me", {
     generatedAt: new Date().toISOString(),
-    jobs: [{ id: "greenhouse:acme:1", company: "Acme", title: "Backend Engineer", url: "https://job-boards.greenhouse.io/acme/jobs/1", ats: "greenhouse", mode: "remote", score: 64, location: "Remote" }],
+    jobs: [{ id: "greenhouse:acme:1", company: "Acme", title: "Backend Engineer", url: "https://job-boards.greenhouse.io/acme/jobs/1", ats: "greenhouse", mode: "remote", score: 57, location: "Remote" }],
   });
   const handle = createOwnerApi(store, { log: () => {} });
   const call = async (body) => {
@@ -300,10 +305,15 @@ test("auto-apply settings: you choose the minimum match score; lowering it queue
     await handle({ method: "POST", url: "/api/apply/settings", parsedBody: body }, res, "me");
     return res;
   };
-  // At the default 70 the 64-point match isn't queued; at 60 it is, straight away.
+  // At the default 60 the 57-point match isn't queued; at 55 it is, straight away.
+  const { planFromDigest } = require("../lib/applyApi");
+  assert.equal((await planFromDigest(store, { user: "me" })).belowCutoff, 1);
   assert.equal(Number((await store.get("SELECT COUNT(*) AS n FROM applications WHERE user_key = 'me'")).n), 0);
-  assert.equal((await call({ minScore: 60 })).status, 200);
-  assert.equal((await apps.getApplySettings(store, "me")).minScore, 60);
+  assert.equal((await call({ minScore: 55 })).status, 200);
+  assert.equal((await apps.getApplySettings(store, "me")).minScore, 55);
+  // Once chosen, it stays yours when you change something else.
+  await apps.saveApplySettings(store, "me", { autoSubmit: false });
+  assert.equal((await apps.getApplySettings(store, "me")).minScore, 55);
   const row = await store.get("SELECT lane, status FROM applications WHERE job_id = 'greenhouse:acme:1'");
   assert.deepEqual([row.lane, row.status], ["auto", "queued"]);
   assert.equal((await call({ minScore: 10 })).status, 400);

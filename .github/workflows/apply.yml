@@ -50,10 +50,15 @@ jobs:
         run: node agent/run.js check-db
 
       # Uses the Chrome already installed on GitHub's Ubuntu machines.
+      # Afterwards the person hears what was sent (email / Telegram, per their alert settings).
       - name: Apply
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           APPLY_USER: ${{ github.event.inputs.user }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          AGENT_EMAIL_USER: ${{ secrets.AGENT_EMAIL_USER }}
+          AGENT_EMAIL_APP_PASSWORD: ${{ secrets.AGENT_EMAIL_APP_PASSWORD }}
+          AGENT_SITE_URL: ${{ secrets.AGENT_SITE_URL }}
         run: |
           if [ -z "$SUPABASE_DB_URL" ]; then echo "::error::Add the SUPABASE_DB_URL secret first"; exit 1; fi
           FLAGS=""

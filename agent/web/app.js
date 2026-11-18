@@ -395,6 +395,8 @@ function startApp() {
         <div class="stat"><div class="stat__value"><span class="swatch" style="background:var(--onsite)"></span><span data-count="${c.onsite}">0</span></div><div class="stat__label">Onsite</div></div>
         <div class="stat"><div class="stat__value" data-count="${c.saved + c.applied}">0</div><div class="stat__label">In your tracker</div></div>
       </div>
+      ${SERVER && S.user ? `<section class="section"><div class="section__head"><div><h2>Your agent</h2><p>Is everything working? Today's search, your morning alerts and auto-apply.</p></div></div>
+        <div class="agent-status" id="agentStatus" aria-live="polite"><p class="muted"><span class="spin" aria-hidden="true"></span> Checking your agent…</p></div></section>` : ""}
       <section class="section">
         <div class="section__head"><div><h2>How today's list was made</h2><p>From every board the agent watches, down to the jobs worth your time.</p></div><a class="link" href="#/how">How it works ${I.arrow}</a></div>
         ${pipeline()}
@@ -407,6 +409,45 @@ function startApp() {
     main.innerHTML = html;
     wireCards(document.getElementById("topList"), viewToday);
     animateIn(main);
+    agentStatus();
+  }
+
+  // "Is my agent working?" in one place, each row linking to where it's fixed.
+  // state: ok (green), warn (needs attention), off (switched off).
+  const statusRow = (state, title, text, href) =>
+    `<a class="agent-row agent-row--${state}" href="${href}"><span class="agent-dot" aria-hidden="true"></span><b>${esc(title)}</b><span>${esc(text)}</span></a>`;
+
+  async function agentStatus() {
+    const box = document.getElementById("agentStatus");
+    if (!box) return;
+    const [apply, alerts] = await Promise.all([request("/api/apply").catch(() => null), request("/api/alerts").catch(() => null)]);
+    if (!document.body.contains(box)) return;
+    const c = counts();
+    const rows = [];
+    const ageHours = (Date.now() - Date.parse(S.generatedAt || 0)) / 3600000;
+    rows.push(ageHours < 30
+      ? statusRow("ok", "Today's search", `${fmt(c.all)} ${c.all === 1 ? "match" : "matches"}, ${fmt(c.remote)} remote · updated ${timeAgo(S.generatedAt)}`, "#/jobs")
+      : statusRow("warn", "Today's search", `Last updated ${timeAgo(S.generatedAt)}; today's run hasn't finished yet`, "#/jobs"));
+    if (alerts) {
+      const telegramOn = alerts.telegram && alerts.telegramLinked;
+      const emailBlocked = alerts.email && !alerts.emailAvailable;
+      const channels = [alerts.email && !emailBlocked && "email", telegramOn && "Telegram"].filter(Boolean);
+      if (!alerts.email && !alerts.telegram) rows.push(statusRow("off", "Morning alerts", "Off. Turn them on to get your best new matches every morning.", "#/profile"));
+      else if (!channels.length) {
+        const why = emailBlocked ? `Email can't be sent yet: the site's email sender isn't set up${S.admin ? " (add the AGENT_EMAIL_USER and AGENT_EMAIL_APP_PASSWORD secrets in GitHub)" : ""}` : "Telegram isn't connected yet";
+        rows.push(statusRow("warn", "Morning alerts", `${why}. Nothing reaches you until then.`, "#/profile"));
+      } else rows.push(statusRow("ok", "Morning alerts", `By ${channels.join(" and ")}${alerts.lastAlertsAt ? ` · last run ${timeAgo(alerts.lastAlertsAt)}` : ""}${emailBlocked ? " (email isn't set up on the site yet)" : ""}`, "#/profile"));
+    }
+    if (apply) {
+      const last = apply.applyRun?.last;
+      const needsYou = (apply.applications?.rows || []).filter((row) => row.status === "needs_you").length;
+      const lastText = last ? `last run ${timeAgo(last.finishedAt)}: ${fmt(last.applied || 0)} sent, ${fmt(last.needsYou || 0)} need you` : "hasn't run yet";
+      if (apply.queue?.paused) rows.push(statusRow("warn", "Auto-apply", "Paused: nothing is filled or sent until you turn it back on.", "#/apply"));
+      else if (!apply.completeness?.ready) rows.push(statusRow("warn", "Auto-apply", `Finish your apply profile first${apply.completeness?.missing?.length ? ` (missing: ${apply.completeness.missing.slice(0, 3).join(", ")})` : ""}.`, "#/apply"));
+      else if (!apply.settings?.autoSubmit) rows.push(statusRow("off", "Auto-apply", `Auto-submit is off: forms are filled and checked, nothing is sent · ${lastText}`, "#/apply"));
+      else rows.push(statusRow(needsYou ? "warn" : "ok", "Auto-apply", `On · ${lastText}${needsYou ? ` · ${plural(needsYou, "application")} waiting for your answers` : ""}`, "#/apply"));
+    }
+    box.innerHTML = rows.join("");
   }
 
   // Reusable job browser: mode filter, new-today toggle, search, sort, list.

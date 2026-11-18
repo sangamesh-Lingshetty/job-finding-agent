@@ -44,7 +44,8 @@ async function readGreenhouse(app, job) {
 function extractFieldsInPage(opts) {
   const mark = Boolean(opts && opts.mark);
   // Icon fallbacks ("SVGs not supported by this browser.") are not part of a label.
-  const clean = (text) => String(text || "").replace(/SVGs not supported by this browser\.?/gi, "").replace(/\s+/g, " ").replace(/\s*\*\s*$/, "").replace(/^\*\s*/, "").trim();
+  // "*" and Lever's "✱" mark required fields; they aren't part of the question.
+  const clean = (text) => String(text || "").replace(/SVGs not supported by this browser\.?/gi, "").replace(/\s+/g, " ").replace(/\s*[*✱]\s*$/, "").replace(/^[*✱]\s*/, "").trim();
   const textOf = (node) => {
     if (!node) return "";
     const copy = node.cloneNode(true);
@@ -107,7 +108,20 @@ function extractFieldsInPage(opts) {
     }
     return label || el.placeholder || el.name || "";
   };
-  const requiredOf = (el, label) => el.required || el.getAttribute("aria-required") === "true" || /\*\s*$|^\*/.test(label);
+  const requiredOf = (el, label) => el.required || el.getAttribute("aria-required") === "true" || /[*✱]\s*$|^[*✱]/.test(label);
+  // A choice question written above its options with no label/legend tying them
+  // together (Lever: <div class="application-label">Notice Period</div> then the
+  // options list): the nearest earlier block with text and no fields of its own.
+  const questionAbove = (el) => {
+    let node = el;
+    for (let depth = 0; node && depth < 6; depth += 1, node = node.parentElement) {
+      const before = node.previousElementSibling;
+      if (!before || before.querySelector("input, select, textarea")) continue;
+      const text = clean(textOf(before));
+      if (text.length > 1 && text.length < 400) return text;
+    }
+    return "";
+  };
 
   const questions = [];
   const groups = new Map();
@@ -129,8 +143,13 @@ function extractFieldsInPage(opts) {
         clean(byIds(root, container?.getAttribute?.("aria-labelledby"))) ||
         clean(container?.getAttribute?.("aria-label")) ||
         clean(textOf(container?.querySelector("legend, label:not(:has(input))"))) ||
+        // Not the first option's own text ("90 days or less"): the question above the options.
+        (el.closest("label") ? questionAbove(el.closest("label")) : "") ||
         rawLabel;
-      const optionLabel = clean(textOf(el.closest("label")) || el.getAttribute("aria-label") || el.value);
+      // The option's own text: a label around it, else <label for=its id> (Greenhouse
+      // checkbox groups), never its internal value ("26217290008") unless that's all there is.
+      const forLabel = el.id && root.querySelector ? root.querySelector(`label[for="${CSS.escape(el.id)}"]`) : null;
+      const optionLabel = clean(textOf(el.closest("label")) || textOf(forLabel) || el.getAttribute("aria-label") || el.value);
       if (!groups.has(key)) {
         groups.set(key, { index: questions.length, label: type === "checkbox" && !el.name ? rawLabel : groupLabel, required: requiredOf(el, groupLabel), type: type === "radio" ? "choice" : "checkbox", options: [] });
         questions.push(groups.get(key));

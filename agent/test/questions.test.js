@@ -141,3 +141,37 @@ test("questions: 'Country / Place of Residence' is the country you live in", () 
   assert.deepEqual([item.status, item.answer], ["answered", "India"]);
   assert.equal(classifyQuestion(q("Place of residence"), ctx()).answer, "India");
 });
+
+test("questions: numbers go to the choice whose range holds them, never rounded", () => {
+  const { numericOption, salaryOption } = require("../lib/questions");
+  assert.equal(numericOption(["1-2 years", "3-4 years", "5-6 years", "7-10 years", "11+ years"], 1.8), "1-2 years");
+  assert.equal(numericOption(["0-1 year", "1-3 years", "3-5 years", "5+ years"], 1.8), "1-3 years");
+  assert.equal(numericOption(["1", "2", "3"], 1.8), null, "1.8 is not 2");
+  // A 30-day notice: the tightest "or less" bucket, and months count as 30 days.
+  assert.equal(numericOption(["90 days or less", "60 days or less", "30 days or less", "15 days or less", "Immediately available"], 30, { unitDays: true }), "30 days or less");
+  assert.equal(numericOption(["Immediately", "Within 2 weeks", "Within 1 month", "1-2 months"], 30, { unitDays: true }), "Within 1 month");
+  assert.equal(numericOption(["90 days or less", "Immediately available"], 0, { unitDays: true }), "Immediately available");
+  // Pay in lakhs against rupee or lakh ranges; never another currency.
+  const inr = ["4,00,000 to 6,00,000 per year", "7,00,000 to 10,00,000 per year", "16,00,000 to 20,00,000 per year", "26,00,000 or more per year"];
+  assert.equal(salaryOption(inr, 16), "16,00,000 to 20,00,000 per year");
+  assert.equal(salaryOption(["5-10 LPA", "10-15 LPA", "15-20 LPA"], 16), "15-20 LPA");
+  assert.equal(salaryOption(["$50k-$70k", "$70k-$90k"], 16), null);
+});
+
+test("questions: real form wording gets the right fact, and a yes/no question never gets a fact", () => {
+  const options = ["4,00,000 to 6,00,000 per year", "7,00,000 to 10,00,000 per year", "11,00,000 to 15,00,000 per year", "16,00,000 to 20,00,000 per year"];
+  const choice = (label, opts) => classifyQuestion(q(label, { type: "choice", options: opts }), ctx());
+  assert.equal(choice("What is your current total annual compensation?", options).answer, "7,00,000 to 10,00,000 per year");
+  assert.equal(choice("To offer a competitive package, what is your desired annual compensation range?", options).answer, "11,00,000 to 15,00,000 per year");
+  assert.equal(choice("How many years of relevant work experience do you have?", ["1-2 years", "3-4 years"]).status, "missing_fact", "this PROFILE has no total years");
+  assert.equal(classifyQuestion(q("How many years of relevant work experience do you have?", { type: "choice", options: ["1-2 years", "3-4 years"] }), ctx({ profile: { ...PROFILE, totalYears: "1.8" } })).answer, "1-2 years");
+  assert.equal(choice("When are you available to start working on a full-time basis?", ["Immediately", "Within 1 month", "1-2 months"]).answer, "Within 1 month");
+  // Seen live: "Have you resigned from your current employer?" matched the current-company rule.
+  const resigned = choice("Have you resigned from your current employer?", ["Yes", "No"]);
+  assert.equal(resigned.status, "needs_you");
+  assert.equal(resigned.answer, undefined);
+  assert.equal(classifyQuestion(q("Do you have 3+ years of experience with Node.js?"), ctx()).status, "needs_you");
+  // An Indian passport holder isn't an OCI cardholder.
+  assert.equal(choice("Are you an Overseas Citizen of India (OCI) cardholder holding a foreign passport?", ["Yes", "No"]).answer, "No");
+  assert.equal(classifyQuestion(q("Are you an OCI cardholder?", { type: "choice", options: ["Yes", "No"] }), ctx({ profile: { ...PROFILE, nationality: "Canada" } })).status, "needs_you");
+});

@@ -78,7 +78,7 @@ for (const [name, open] of Object.entries(BACKENDS)) {
   test.describe(`owner data (${name})`, () => {
     test("planning splits matches into auto-apply and apply-yourself, with the score cutoff", async () => {
       const store = await open();
-      const counts = await apps.planApplications(store, "me", [card("g1"), card("w1", { company: "BigCo", ats: "workday" }), card("low", { company: "Low", score: 69 })]);
+      const counts = await apps.planApplications(store, "me", [card("g1"), card("w1", { company: "BigCo", ats: "workday" }), card("low", { company: "Low", score: 59 })]);
       assert.deepEqual([counts.auto, counts.manual, counts.belowCutoff], [1, 1, 1]);
       const rows = (await apps.listApplications(store, "me")).rows;
       assert.equal(rows.find((r) => r.job_id === "g1").status, "queued");

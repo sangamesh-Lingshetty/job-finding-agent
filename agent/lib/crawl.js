@@ -35,16 +35,36 @@ const ATS_LIMITS = {
 // rate limits; it stops itself at 30 minutes, inside this.
 const DEADLINES = { himalayas: 2400000, microsoft: 300000, google: 300000, amazon: 300000, workday: 300000, smartrecruiters: 300000, oracle: 300000 };
 
-function createLimiter(limits) {
+// A site that refuses us (429 "too many requests", 403 "forbidden") is slowed down
+// for the rest of the run: one request at a time, with a gap that doubles on each
+// refusal, and the refused board is tried once more. After BACKOFF.restAfter
+// refusals in a row the site rests until the next run: its remaining boards stay
+// due instead of being marked failed. GitHub's shared servers meet this far more
+// than a home connection (18 Nov 2026: 41% of boards failed there, 4% on a laptop).
+const BACKOFF = { startGapMs: 1000, maxGapMs: 8000, restAfter: 8 };
+const isRefusal = (error) => error?.status === 429 || error?.status === 403;
+
+function failureKind(error) {
+  if (error?.status === 404 || error?.status === 410) return "gone";
+  if (isRefusal(error)) return "refused";
+  if (error?.deadline) return "slow";
+  return "other";
+}
+
+function createLimiter(limits, backoff = BACKOFF) {
   const state = new Map();
-  return async function limited(key, task) {
+  const slotFor = (key) => {
+    if (!state.has(key)) state.set(key, { active: 0, queue: [], last: 0, throttled: false, extraGapMs: 0 });
+    return state.get(key);
+  };
+  async function limited(key, task) {
     const limit = limits[key];
-    if (!limit) return task();
-    const slot = state.get(key) || { active: 0, queue: [], last: 0 };
-    state.set(key, slot);
-    if (slot.active >= limit.concurrency) await new Promise((resolve) => slot.queue.push(resolve));
+    const slot = slotFor(key);
+    const concurrency = () => (slot.throttled ? 1 : limit?.concurrency ?? Infinity);
+    while (slot.active >= concurrency()) await new Promise((resolve) => slot.queue.push(resolve));
     slot.active += 1;
-    const wait = slot.last + limit.gapMs - Date.now();
+    const gapMs = Math.max(limit?.gapMs || 0, slot.extraGapMs);
+    const wait = slot.last + gapMs - Date.now();
     if (wait > 0) await sleep(wait);
     slot.last = Date.now();
     try {
@@ -53,7 +73,15 @@ function createLimiter(limits) {
       slot.active -= 1;
       slot.queue.shift()?.();
     }
+  }
+  // One request at a time from now on, and twice the gap (1 s, 2 s, 4 s, 8 s).
+  limited.slowDown = (key) => {
+    const slot = slotFor(key);
+    slot.throttled = true;
+    slot.extraGapMs = Math.min(backoff.maxGapMs, Math.max(backoff.startGapMs, slot.extraGapMs * 2));
+    return slot.extraGapMs;
   };
+  return limited;
 }
 
 // Productive boards are rechecked often; boards with nothing for India are
@@ -184,15 +212,17 @@ function storeBoardFailure(db, board, error) {
 // Boards currently being fetched, so a stuck crawl can say exactly where it is.
 const inFlight = new Map();
 
-async function crawlBoards(db, { limit = 3000, concurrency = 24, ats = null, ids = null, log = console.log } = {}) {
+async function crawlBoards(db, { limit = 3000, concurrency = 24, ats = null, ids = null, log = console.log, backoff = BACKOFF } = {}) {
   // Remote-job feeds are part of every crawl, also on databases made before they existed.
   upsertBoards(db, FEED_BOARDS, "feeds");
   const boards = selectDueBoards(db, { limit, ats, ids });
   const startedAt = new Date().toISOString();
-  const stats = { boards: boards.length, ok: 0, failed: 0, relevantJobs: 0, indiaJobs: 0, discovered: 0, byAts: {} };
+  const stats = { boards: boards.length, ok: 0, failed: 0, gone: 0, refused: 0, resting: 0, relevantJobs: 0, indiaJobs: 0, discovered: 0, byAts: {} };
   log(`Crawling ${boards.length} due boards (concurrency ${concurrency})...`);
   let lastLogged = 0;
-  const limited = createLimiter(ATS_LIMITS);
+  const limited = createLimiter(ATS_LIMITS, backoff);
+  const refusedInRow = new Map();
+  const resting = new Set();
   // Interleave platforms so rate-limited ones don't stall every worker at once.
   const byAts = new Map();
   for (const board of boards) {
@@ -215,11 +245,27 @@ async function crawlBoards(db, { limit = 3000, concurrency = 24, ats = null, ids
         storeBoardFailure(db, board, new Error(`No adapter for ${board.ats}`));
         return;
       }
+      // The site kept refusing us: leave its boards due for the next run, untouched.
+      if (resting.has(board.ats)) {
+        stats.resting += 1;
+        atsStats.resting = (atsStats.resting || 0) + 1;
+        return;
+      }
       inFlight.set(board.id, Date.now());
       try {
         // Big paged boards (Microsoft, Workday, SmartRecruiters) get longer.
         const deadlineMs = DEADLINES[board.ats] || 120000;
-        const result = await limited(board.ats, () => withDeadline(adapter.list(board), deadlineMs, board.id));
+        const fetchBoard = () => limited(board.ats, () => withDeadline(adapter.list(board), deadlineMs, board.id));
+        let result;
+        try {
+          result = await fetchBoard();
+        } catch (error) {
+          if (!isRefusal(error)) throw error;
+          // Refused: slow this site down and try the board once more, politely.
+          limited.slowDown(board.ats);
+          result = await fetchBoard();
+        }
+        refusedInRow.set(board.ats, 0);
         const stored = storeBoardResult(db, board, result, startedAt);
         stats.ok += 1;
         atsStats.ok += 1;
@@ -231,7 +277,22 @@ async function crawlBoards(db, { limit = 3000, concurrency = 24, ats = null, ids
       } catch (error) {
         stats.failed += 1;
         atsStats.failed += 1;
-        // A 429 is our fault, not the board's: retry it on the next run.
+        const kind = failureKind(error);
+        atsStats[kind] = (atsStats[kind] || 0) + 1;
+        if (kind === "gone") stats.gone += 1;
+        if (kind === "refused") {
+          stats.refused += 1;
+          const inRow = (refusedInRow.get(board.ats) || 0) + 1;
+          refusedInRow.set(board.ats, inRow);
+          limited.slowDown(board.ats);
+          if (inRow >= backoff.restAfter && !resting.has(board.ats)) {
+            resting.add(board.ats);
+            log(`  ${board.ats}: refused ${inRow} times in a row (HTTP ${error.status}); its other boards wait for the next run`);
+          }
+        }
+        // A 429 is about us (too fast), not the board: retried within the hour,
+        // never counted against it. A 403 can be the board's own rule (some
+        // Darwinbox boards always answer 403), so it backs off like other failures.
         storeBoardFailure(db, board, error.status === 429 ? Object.assign(error, { retrySoon: true }) : error);
       } finally {
         inFlight.delete(board.id);
@@ -241,11 +302,24 @@ async function crawlBoards(db, { limit = 3000, concurrency = 24, ats = null, ids
       if (done - lastLogged >= 250 || done === total) {
         lastLogged = done;
         const memoryMb = Math.round(process.memoryUsage().rss / 1048576);
-        log(`  ${done}/${total} boards, ${stats.indiaJobs} India jobs, ${stats.relevantJobs} India+remote stored, ${stats.failed} failed, ${memoryMb} MB`);
+        log(`  ${done}/${total} boards, ${stats.indiaJobs} India jobs, ${stats.relevantJobs} India+remote stored, ${stats.failed} failed (${stats.gone} gone, ${stats.refused} refused)${stats.resting ? `, ${stats.resting} resting` : ""}, ${memoryMb} MB`);
       }
     },
   );
+  stats.bySite = siteSummary(stats.byAts);
+  log(`By site (ok of checked): ${stats.bySite}`);
   return stats;
+}
+
+// "greenhouse 560/600 (38 gone, 2 slow) | workday 0/450 (12 refused, 438 resting)"
+function siteSummary(byAts) {
+  return Object.entries(byAts)
+    .sort((a, b) => b[1].boards - a[1].boards)
+    .map(([ats, s]) => {
+      const notes = ["gone", "refused", "slow", "other", "resting"].filter((kind) => s[kind]).map((kind) => `${s[kind]} ${kind}`);
+      return `${ats} ${s.ok}/${s.boards}${notes.length ? ` (${notes.join(", ")})` : ""}`;
+    })
+    .join(" | ");
 }
 
 // Fetch full descriptions only for jobs that already passed the cheap gates,
@@ -298,8 +372,10 @@ function boardsInFlight() {
 
 
 module.exports = {
+  BACKOFF,
   boardsInFlight,
   checkLiveness,
+  createLimiter,
   crawlBoards,
   hydrateJobs,
   liveStatusFromPage,

@@ -134,3 +134,76 @@ test("overlap: the registry boards of companies that also appear on a feed, if n
   job.run("hn:whoishiring:3", "hn:whoishiring", "hn", "Fresh Co", stamp, stamp);
   assert.deepEqual(overlapBoards(db).sort(), ["ashby:supabase", "lever:acme"], "matched by name or slug; fresh boards skipped; unrelated boards skipped");
 });
+
+// Boards of one site, for the refusal tests (nothing leaves this machine: the adapter is replaced).
+function siteBoards(db, ats, count) {
+  const stamp = new Date().toISOString();
+  const add = db.prepare("INSERT INTO boards (id, ats, slug, name, source, added_at) VALUES (?, ?, ?, ?, 'seed', ?)");
+  for (let i = 0; i < count; i += 1) add.run(`${ats}:co${i}`, ats, `co${i}`, `Co ${i}`, stamp);
+}
+const FAST = { startGapMs: 5, maxGapMs: 20, restAfter: 3 };
+
+test("crawl: a site that says 'too many requests' is slowed down and the board retried", async (t) => {
+  const db = openDb(":memory:");
+  siteBoards(db, "lever", 4);
+  const original = ADAPTERS.lever.list;
+  t.after(() => { ADAPTERS.lever.list = original; });
+  let calls = 0;
+  ADAPTERS.lever.list = async () => {
+    calls += 1;
+    if (calls === 1) throw Object.assign(new Error("HTTP 429"), { status: 429 });
+    return { jobs: [], complete: true, totalJobs: 0 };
+  };
+  const stats = await crawlBoards(db, { ats: "lever", backoff: FAST, log: () => {} });
+  assert.equal(stats.ok, 4, "the refused board succeeded on its second, slower try");
+  assert.deepEqual([stats.failed, stats.refused], [0, 0]);
+  assert.match(stats.bySite, /lever 4\/4/);
+});
+
+test("crawl: a site that keeps refusing rests until the next run; its boards stay due, not failed", async (t) => {
+  const db = openDb(":memory:");
+  siteBoards(db, "lever", 12);
+  const original = ADAPTERS.lever.list;
+  t.after(() => { ADAPTERS.lever.list = original; });
+  ADAPTERS.lever.list = async () => { throw Object.assign(new Error("HTTP 403"), { status: 403 }); };
+  const lines = [];
+  const stats = await crawlBoards(db, { ats: "lever", concurrency: 1, backoff: FAST, log: (line) => lines.push(line) });
+  assert.equal(stats.refused, 3);
+  assert.equal(stats.resting, 9, "the other nine weren't touched");
+  assert.ok(lines.some((line) => /lever: refused 3 times in a row \(HTTP 403\)/.test(line)));
+  assert.match(stats.bySite, /lever 0\/12 \(3 refused, 9 resting\)/);
+  const untouched = db.prepare("SELECT COUNT(*) AS n FROM boards WHERE ats = 'lever' AND last_checked_at IS NULL").get().n;
+  assert.equal(untouched, 9, "still due on the next run");
+  // A 404 is a board that's gone, counted apart from refusals.
+  ADAPTERS.lever.list = async () => { throw Object.assign(new Error("HTTP 404"), { status: 404 }); };
+  const gone = await crawlBoards(db, { ats: "lever", concurrency: 1, backoff: FAST, log: () => {} });
+  assert.equal(gone.gone, gone.boards);
+});
+
+test("feed companies: their own ATS board is found by name, kept only when it lists the same job", async () => {
+  const { companiesToCheck, linkFeedCompanies, slugsFor } = require("../lib/feedLink");
+  const db = openDb(":memory:");
+  const stamp = new Date().toISOString();
+  const add = db.prepare("INSERT INTO jobs (id, board_id, ats, company, title, url, first_seen, last_seen, status) VALUES (?, 'himalayas:himalayas', 'himalayas', ?, ?, ?, ?, ?, 'open')");
+  add.run("himalayas:himalayas:1", "Termgrid Inc.", "Backend Developer - Remote", "https://himalayas.app/1", stamp, stamp);
+  add.run("himalayas:himalayas:2", "Known Co", "Backend Engineer", "https://himalayas.app/2", stamp, stamp);
+  add.run("himalayas:himalayas:3", "Sales Only", "Account Executive", "https://himalayas.app/3", stamp, stamp);
+  db.prepare("INSERT INTO boards (id, ats, slug, name, source, added_at) VALUES ('lever:knownco', 'lever', 'knownco', 'Known Co', 'seed', ?)").run(stamp);
+  assert.deepEqual(slugsFor("Termgrid Inc."), ["termgrid", "termgridinc"]);
+  // A company already in the registry, or with no engineering roles, isn't looked up.
+  assert.deepEqual(companiesToCheck(db).map((company) => company.name), ["Termgrid Inc."]);
+  // Greenhouse has a "termgrid" board of some other company (no such job); Lever's lists it.
+  const asked = [];
+  const list = async (board) => {
+    asked.push(board.id);
+    if (board.id === "greenhouse:termgrid") return { jobs: [{ title: "Accountant" }] };
+    if (board.id === "lever:termgrid") return { jobs: [{ title: "Backend Developer - Remote" }, { title: "Designer" }] };
+    throw Object.assign(new Error("HTTP 404"), { status: 404 });
+  };
+  const result = await linkFeedCompanies(db, { list, log: () => {} });
+  assert.deepEqual([result.checked, result.boards], [1, ["lever:termgrid"]]);
+  assert.ok(asked.includes("greenhouse:termgrid"), "the namesake was looked at and passed over");
+  assert.equal(db.prepare("SELECT source FROM boards WHERE id = 'lever:termgrid'").get().source, "feed-match");
+  // Checked once: not again for a month (it's in the registry now anyway).
+  assert.equal(companiesToCheck(db).length, 0);
+});

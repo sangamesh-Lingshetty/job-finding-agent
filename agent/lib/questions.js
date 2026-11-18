@@ -65,6 +65,15 @@ const RULES = [
       const option = pickOption(options, yes(profile.authorizedIndia) ? "yes" : "no");
       return option ? { answer: option } : { needsYou: "Couldn't match the answer options" };
     } },
+  // "Are you an OCI cardholder (holding a foreign passport)?" An Indian passport
+  // holder can't be one, so "no" follows from your nationality; anyone else answers it.
+  { id: "oci", test: /\bOCI\b|overseas citizen(?:ship)? of india/i,
+    resolve: ({ profile, options }) => {
+      if (!has(profile.nationality)) return { missing: "Nationality (passport country)" };
+      if (!/^\s*india(n)?\s*$/i.test(profile.nationality)) return { needsYou: "OCI status depends on your passport" };
+      const option = pickOption(options, "no");
+      return option ? { answer: option } : { needsYou: "Couldn't match the answer options" };
+    } },
   { id: "sponsorship", test: /sponsor|visa|immigration/i,
     resolve: ({ profile, options }) => {
       if (!has(profile.needsSponsorship)) return { missing: "Need visa sponsorship?" };
@@ -83,9 +92,9 @@ const RULES = [
       const option = pickOption(options, worked ? "yes" : "no");
       return option ? { answer: option } : { needsYou: "Couldn't match the answer options" };
     } },
-  { id: "notice", test: /notice period|how soon can you (?:join|start)|earliest (?:start|joining) date|when can you (?:join|start)/i, resolve: ({ profile }) => (has(profile.noticeDays) ? { answer: Number(profile.noticeDays) === 0 ? "Immediate" : `${profile.noticeDays} days` } : { missing: "Notice period" }) },
-  { id: "current_ctc", test: /current (?:ctc|salary|compensation|annual|package)|present (?:ctc|salary)/i, resolve: ({ profile }) => (has(profile.currentCtcLpa) ? { answer: `${profile.currentCtcLpa} LPA` } : { missing: "Current CTC" }) },
-  { id: "expected_ctc", test: /expected (?:ctc|salary|compensation|package)|salary expectation|desired (?:salary|compensation)/i, resolve: ({ profile }) => (has(profile.expectedCtcLpa) ? { answer: `${profile.expectedCtcLpa} LPA` } : { missing: "Expected CTC" }) },
+  { id: "notice", test: /notice period|how soon can you (?:join|start)|earliest (?:start|joining) date|when can you (?:join|start)|when (?:are|would) you (?:be )?available to (?:start|join)|(?:availability|available) to (?:start|join)/i, resolve: ({ profile }) => (has(profile.noticeDays) ? { answer: Number(profile.noticeDays) === 0 ? "Immediate" : `${profile.noticeDays} days` } : { missing: "Notice period" }) },
+  { id: "current_ctc", test: /current (?:total )?(?:annual |yearly )?(?:ctc|salary|compensation|package|pay)|current annual|present (?:ctc|salary)/i, resolve: ({ profile }) => (has(profile.currentCtcLpa) ? { answer: `${profile.currentCtcLpa} LPA` } : { missing: "Current CTC" }) },
+  { id: "expected_ctc", test: /(?:expected|desired) (?:total )?(?:annual |yearly )?(?:ctc|salary|compensation|package|pay)|salary expectation/i, resolve: ({ profile }) => (has(profile.expectedCtcLpa) ? { answer: `${profile.expectedCtcLpa} LPA` } : { missing: "Expected CTC" }) },
   { id: "years", test: /years of (?:professional |relevant |total )?experience|how many years|total experience/i, resolve: ({ profile }) => (has(profile.totalYears) ? { answer: String(profile.totalYears) } : { missing: "Total experience (years)" }) },
   { id: "relocate", test: /relocat/i,
     resolve: ({ profile, options }) => {
@@ -139,6 +148,61 @@ const RULES = [
 // A "label" that is only a dropdown's placeholder says nothing about the question.
 const PLACEHOLDER_LABEL = /^(?:select|choose|pick|please (?:select|choose)|select an? (?:option|answer)|--+)\W*$/i;
 
+// "Have you resigned from your current employer?" is a yes/no question, never
+// answered with a stored fact (seen live: it matched the current-company rule).
+const YES_NO_QUESTION = /^(?:have|has|are|is|do|does|did|will|would|can|could|were|was|shall|should)\b/i;
+const FACT_RULES = new Set(["first_name", "last_name", "full_name", "email", "phone", "linkedin", "github", "portfolio", "current_company", "current_title", "postal", "residence", "passport", "city", "address", "years", "current_ctc", "expected_ctc", "notice"]);
+
+// "1-3 years" -> [1, 3]; "30 days or less" -> [-inf, 30]; "5+" -> [5, inf]; "Immediately" -> [0, 0].
+function numericRange(text) {
+  const t = String(text).toLowerCase().replace(/,/g, "").trim();
+  const num = "(\\d+(?:\\.\\d+)?)";
+  let m;
+  if (/^(?:immediate|right away|asap)/.test(t)) return [0, 0];
+  if ((m = t.match(new RegExp(`${num}\\s*(?:-|–|—|to)\\s*${num}`)))) return [Number(m[1]), Number(m[2])];
+  if ((m = t.match(new RegExp(`(?:less than|fewer than|under|below|<)\\s*${num}`)))) return [-Infinity, Number(m[1]) - 1e-9];
+  if ((m = t.match(new RegExp(`(?:up ?to|within|<=|≤)\\s*${num}`))) || (m = t.match(new RegExp(`${num}\\s*[a-z]*\\s*(?:or less|or fewer|or below|and below|and under)`)))) return [-Infinity, Number(m[1])];
+  if ((m = t.match(new RegExp(`(?:more than|greater than|over|above|>)\\s*${num}`)))) return [Number(m[1]) + 1e-9, Infinity];
+  if ((m = t.match(new RegExp(`${num}\\s*\\+`))) || (m = t.match(new RegExp(`(?:at least|minimum|>=|≥)\\s*${num}`))) || (m = t.match(new RegExp(`${num}\\s*[a-z]*\\s*(?:or more|and above|or above|and more|plus)`)))) return [Number(m[1]), Infinity];
+  if ((m = t.match(new RegExp(`^${num}\\b`)))) return [Number(m[1]), Number(m[1])];
+  return null;
+}
+
+// The choice whose range holds the number, the tightest one: 1.8 years -> "1-3
+// years", a 30-day notice -> "30 days or less" (not "90 days or less"). Never rounds:
+// 1.8 against "1", "2", "3" matches nothing.
+// unitDays: the value is in days and choices may say weeks or months ("Within 1
+// month" holds a 30-day notice).
+function numericOption(options = [], value, { unitDays = false } = {}) {
+  if (!Number.isFinite(value)) return null;
+  // Tightest fit: a range's width; "N or less" by how close N is (30 days -> "Within
+  // 1 month", not "1-2 months"); "N or more" only when nothing else fits.
+  const span = (r) => (Number.isFinite(r[0]) && Number.isFinite(r[1]) ? r[1] - r[0] : Number.isFinite(r[1]) ? r[1] - value : 1e6 + value - r[0]);
+  const inDays = (option, range) => {
+    if (!range || !unitDays) return range;
+    const factor = /week/i.test(option) ? 7 : /month/i.test(option) ? 30 : /year/i.test(option) ? 365 : 1;
+    return range.map((bound) => bound * factor);
+  };
+  const fits = options.map((option) => ({ option, range: inDays(option, numericRange(option)) })).filter(({ range }) => range && value >= range[0] && value <= range[1]);
+  fits.sort((a, b) => span(a.range) - span(b.range));
+  return fits[0]?.option ?? null;
+}
+
+// The number in a stored answer: "1.8" -> 1.8, "30 days" -> 30, "Immediate" -> 0.
+const numberIn = (answer) => (/^immediate/i.test(String(answer)) ? 0 : Number((String(answer).match(/\d+(?:\.\d+)?/) || [])[0]));
+
+// Pay in lakhs a year (16 LPA) against a form's ranges: in lakhs ("10-15 LPA") or
+// in rupees ("16,00,000 to 20,00,000 per year"). Other currencies are never
+// converted: a dollar range is yours to answer.
+function salaryOption(options = [], lpa) {
+  if (!Number.isFinite(lpa) || !options.length) return null;
+  if (options.some((option) => /[$€£]|\b(?:usd|eur|gbp|aud|cad|sgd)\b|\d\s*k\b/i.test(option))) return null;
+  const inLakhs = options.some((option) => /\b(?:lpa|lakhs?|lacs?)\b/i.test(option));
+  const inRupees = options.some((option) => /\d{1,2},\d{2},\d{3}|\d{6,}/.test(option));
+  if (inLakhs === inRupees) return null; // neither, or a mix: unsure
+  return numericOption(options, inLakhs ? lpa : lpa * 100000);
+}
+
 // question: { label, required, type, options[] }
 function classifyQuestion(question, ctx) {
   const label = String(question.label || "").replace(/\s+/g, " ").trim();
@@ -153,8 +217,23 @@ function classifyQuestion(question, ctx) {
 
   for (const rule of RULES) {
     if (!rule.test.test(label)) continue;
+    // A yes/no question about a fact ("Have you resigned from your current employer?",
+    // "Do you have 3+ years of experience?") isn't answered with the fact itself.
+    if (FACT_RULES.has(rule.id) && YES_NO_QUESTION.test(label)) continue;
     const result = rule.resolve({ ...ctx, label, options });
     if (!result) continue;
+    // Pay: the choice whose range holds your figure ("16,00,000 to 20,00,000 per year").
+    if (result.answer !== undefined && options.length && (rule.id === "current_ctc" || rule.id === "expected_ctc")
+        && !options.some((option) => option.toLowerCase() === String(result.answer).toLowerCase())) {
+      const ranged = salaryOption(options, numberIn(result.answer));
+      if (ranged) result.answer = ranged;
+    }
+    // Years and notice: the choice whose range holds your number ("1-3 years").
+    if (result.answer !== undefined && options.length && (rule.id === "years" || rule.id === "notice")
+        && !options.some((option) => option.toLowerCase() === String(result.answer).toLowerCase())) {
+      const ranged = numericOption(options, numberIn(result.answer), { unitDays: rule.id === "notice" });
+      if (ranged) result.answer = ranged;
+    }
     // A stored fact that isn't one of the form's choices ("30 days" for a YES/NO
     // question) is never forced into an option.
     if (result.answer !== undefined && options.length && question.type !== "file" && !result.file
@@ -181,4 +260,4 @@ function classifyForm(questions, ctx) {
   };
 }
 
-module.exports = { PLACEHOLDER_LABEL, RULES, classifyForm, classifyQuestion, nameParts, pickOption };
+module.exports = { PLACEHOLDER_LABEL, RULES, classifyForm, classifyQuestion, nameParts, numberIn, numericOption, pickOption, salaryOption };

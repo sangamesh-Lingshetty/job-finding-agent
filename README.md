@@ -98,8 +98,10 @@ sequenceDiagram
 - **Degrades instead of dying.** If the database is unreachable, the crawl and site deploy still run, the account
   steps are skipped, and the run ends **red** (GitHub emails the owner) with a clear reason. A failed run also
   sends a Telegram message.
-- **On time.** GitHub's own schedule fires hours late. Vercel's cron triggers the workflow (`/api/cron`,
-  bearer-secret protected); GitHub's schedule stays as a backup.
+- **On time.** GitHub's own schedule fires hours late (every run in November 2026 started between 13:00 and
+  15:30 IST instead of 07:17). Vercel's cron triggers the workflow at 06:30 IST (`/api/cron`: the bearer secret
+  when `CRON_SECRET` is set, else Vercel's scheduler; at most one run per 12 hours either way). GitHub's
+  schedule stays as a backup and skips itself when the day's run already happened.
 
 ### 3. Where the jobs come from, and when two listings are one job
 
@@ -117,6 +119,19 @@ TypeScript)"; "Sr." = "senior", "Full-Stack" = "fullstack") + work mode. It is c
 II" and "Senior Engineer" stay different, because a wrong merge hides a real job while a missed merge only shows a
 duplicate. At ranking time the employer's own listing wins over any feed copy (it's the source of truth and the
 one auto-apply can fill), and the card says "Also on Himalayas".
+
+**Evergreen roles.** Feeds re-date always-open roles, so a feed copy looks new while the employer's own listing of
+the same job fails the age check on its original date, though the employer still lists it. Measured on one
+profile (18 Nov 2026): all 13 such employer copies were dropped this way, and they were the best remote matches
+(scores 64-87). Now a feed copy that passes is checked against its employer copy with the age rule lifted: if the
+location and mode fit, the employer's listing is shown ("posted on the company's site on …; still open there");
+if not, the feed copy is dropped (`employerListings` in `agent/lib/match.js`). For that profile, remote matches
+auto-apply can fill (score 60+) went from 3 to 11.
+
+**A feed company's own board.** For companies seen only on feeds, `agent/lib/feedLink.js` tries the likely board
+names on Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee, and keeps a board only if it lists the
+same job (proof it's that company, not a namesake). 80 companies per run, each at most once a month; people's
+current matches first. First run: 6 boards for 80 companies (most such companies use Workday or their own site).
 
 **Finding new companies.** Feed posts often link the company's own board (`jobs.ashbyhq.com/acme`). Those links
 become registry boards (`agent/lib/discover.js`), so the next crawl reads every role that company has, not just
@@ -233,6 +248,14 @@ went wrong and is tested on a local copy of it in `agent/test/fillerForms.test.j
   answer) keeps the job in "needs you" with the reason, and a form that needs you is reopened only when your
   facts, answers or resume change.
 - **One application per company** is checked again at the moment of sending, not only when the queue is built.
+- **Questions are read as written**: a Lever question sits above its options ("Notice Period ✱"), a Greenhouse
+  checkbox option is named by its `<label for>`, never by its internal id.
+- **Ranges follow from your facts, never rounded**: 1.8 years → "1-2 years", a 30-day notice → "Within 1 month",
+  16 LPA → "16,00,000 to 20,00,000 per year". Pay in another currency is left to you.
+- **A yes/no question never gets a stored fact** ("Have you resigned from your current employer?" once matched
+  the current-company rule). An Indian passport answers "Are you an OCI cardholder?" with no.
+- **A form that redraws itself** (Ashby, after reading the resume) is read again, each field found by its
+  question, and answers typed before the redraw are checked once more.
 
 ### 7. Security
 
@@ -251,6 +274,8 @@ went wrong and is tested on a local copy of it in `agent/test/fillerForms.test.j
 |---|---|
 | Database link wrong or empty | `check-db` names the cause; crawl + deploy continue; run turns red |
 | An ATS board is down | That board is skipped and retried next cycle; others unaffected |
+| A job site throttles GitHub's servers (429/403) | That site drops to one request at a time with a doubling gap and the board is retried; after 8 refusals in a row the site rests until the next run, its boards left due, not failed. The log ends with a per-site line (`greenhouse 560/600 (38 gone, 2 slow)`) |
+| Email can't be sent (no sender set up) | A yellow warning on the GitHub run, and the Today page's "Your agent" card says so instead of a quiet "0 email" |
 | The apply worker dies | Run state ends with "stopped early: reason"; a silent worker is treated as not running after 10 min |
 | GitHub never starts the run | The page says so after 4 minutes and points at the Actions tab |
 | A site shows a bot check | Job moves to "Apply yourself"; never bypassed |
@@ -304,9 +329,9 @@ Google sign-in, Telegram, email) follow the setup section of [agent/README.md](a
 | `SUPABASE_DB_URL` | Vercel, GitHub, `.env` | Everyone's data (Transaction pooler link) |
 | `ADMIN_EMAILS` | Vercel | Who sees the Admin page |
 | `GITHUB_DISPATCH_TOKEN`, `GITHUB_REPOSITORY` | Vercel | "Apply now" and the 06:30 trigger |
-| `CRON_SECRET` | Vercel | Protects `/api/cron` |
+| `CRON_SECRET` | Vercel | Optional: when set, only a request carrying it may start the daily run |
 | `TELEGRAM_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` | Vercel, GitHub | Bot, Connect Telegram |
-| `AGENT_EMAIL_USER`, `AGENT_EMAIL_APP_PASSWORD` | Vercel, GitHub | Sending email (Gmail app password) |
+| `AGENT_EMAIL_USER`, `AGENT_EMAIL_APP_PASSWORD` | GitHub (sends every morning email and every "applied for you" note), Vercel (the test email) | A Gmail address and its app password |
 | `AGENT_SITE_URL`, `AGENT_USER_KEY` | GitHub, `.env` | Links in messages; the owner's account id |
 
 **Google sign-in:** Google Cloud Console → create an OAuth client (Web) with redirect URI

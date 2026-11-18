@@ -66,7 +66,8 @@ function freshCards(digest, alerts, sent, now) {
 
 const gmailConfigured = () => Boolean(process.env.AGENT_EMAIL_USER && process.env.AGENT_EMAIL_APP_PASSWORD);
 const telegramConfigured = () => Boolean(process.env.TELEGRAM_TOKEN);
-const siteUrl = () => (process.env.AGENT_SITE_URL || "").replace(/\/$/, "");
+// Links in alerts point here (AGENT_SITE_URL overrides; without it, the live site).
+const siteUrl = () => (process.env.AGENT_SITE_URL || "https://nextjoboffer.vercel.app").replace(/\/$/, "");
 
 async function telegramApi(method, body) {
   const res = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_TOKEN}/${method}`, {
@@ -105,6 +106,33 @@ const realDeliver = {
     return { sent: cards.length };
   },
 };
+
+// After an apply run: what the agent sent for you, and how many forms wait for
+// your answers. Goes out on the channels your Morning alerts use; nothing is sent
+// when there's nothing to say. run: the worker's result ({ startedAt, applied, needsYou }).
+async function notifyApplyRun(store, user, run, { deliver = realDeliver } = {}) {
+  if (!run?.startedAt || (!run.applied && !run.needsYou)) return { skipped: "nothing to report" };
+  const sent = await store.all(
+    `SELECT DISTINCT a.id, a.company, a.title FROM applications a JOIN application_events e ON e.application_id = a.id
+     WHERE a.user_key = ? AND a.status = 'applied' AND e.type = 'auto_submitted' AND e.at >= ? ORDER BY a.id`,
+    [user, run.startedAt],
+  );
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const lines = [];
+  if (sent.length) {
+    lines.push("NextOffer applied for you:", ...sent.map((row) => `• ${row.title} · ${row.company}`));
+    lines.push("Each site confirmed the application; the company's own confirmation email goes to the address in your apply profile.");
+  }
+  if (run.needsYou) lines.push(`${sent.length ? "\n" : ""}${plural(run.needsYou, "application")} need${run.needsYou === 1 ? "s" : ""} your answers before ${run.needsYou === 1 ? "it" : "they"} can be sent: ${siteUrl()}/#/apply`);
+  const text = lines.join("\n");
+  const subject = sent.length ? `Applied for you: ${plural(sent.length, "application")}` : `${plural(run.needsYou, "application")} need your answers`;
+  const alerts = await getAlerts(store, user);
+  const email = await apps.getSetting(store, user, "accountEmail", null);
+  const result = { applied: sent.length };
+  if (alerts.email) result.email = email ? await deliver.email(email, [], { text, subject }) : { skipped: "no email on file" };
+  if (alerts.telegram) result.telegram = alerts.telegramChatId ? await deliver.telegram(alerts.telegramChatId, [], { text }) : { skipped: "Telegram isn't linked" };
+  return result;
+}
 
 // Applications sent 7-30 days ago with no outcome marked, not reminded about yet.
 // Silence is the usual answer to an application; a nudge to follow up (and to
@@ -186,7 +214,7 @@ async function notifyUser(store, user, { now = Date.now(), deliver = realDeliver
 // Everyone with alerts on. A failure for one person never stops the others.
 async function notifyAll(store, { now = Date.now(), deliver = realDeliver, log = console.log, skipOwner = null } = {}) {
   const users = await store.all("SELECT DISTINCT user_key FROM owner_digest");
-  const totals = { users: 0, emails: 0, telegrams: 0, reminders: 0, failed: 0 };
+  const totals = { users: 0, emails: 0, telegrams: 0, reminders: 0, failed: 0, skipped: 0 };
   for (const { user_key: user } of users) {
     const skip = skipOwner && user === skipOwner.user ? skipOwner.channels : [];
     try {
@@ -196,6 +224,12 @@ async function notifyAll(store, { now = Date.now(), deliver = realDeliver, log =
       totals.telegrams += result.telegram?.sent || 0;
       totals.reminders += result.reminders || 0;
       if (result.email?.sent || result.telegram?.sent) log(`  ${user}: ${result.email?.sent || 0} email, ${result.telegram?.sent || 0} Telegram`);
+      // Never silent: why someone got nothing ("email isn't set up on the server").
+      for (const [channel, outcome] of [["email", result.email], ["Telegram", result.telegram]]) {
+        if (!outcome?.skipped) continue;
+        totals.skipped += 1;
+        log(`  ${user}: no ${channel} (${outcome.skipped})`);
+      }
     } catch (error) {
       totals.failed += 1;
       log(`  ${user}: alert failed (${String(error.message).split("\n")[0]})`);
@@ -248,9 +282,13 @@ async function botUsername() {
   return (await telegramApi("getMe", {})).username;
 }
 
-// What Profile shows.
+// What Profile shows. Alerts go out from the daily run (GitHub), not from this
+// server, so whether email can be sent is what that run last recorded; this
+// server's own settings decide only before any run has recorded it.
 async function alertsState(store, user) {
   const alerts = await getAlerts(store, user);
+  const lastRun = await apps.getSetting(store, "_system", "run:alerts", null);
+  const recorded = (key, fallback) => (lastRun && typeof lastRun[key] === "boolean" ? lastRun[key] : fallback);
   return {
     email: alerts.email,
     telegram: alerts.telegram,
@@ -258,9 +296,10 @@ async function alertsState(store, user) {
     minScore: alerts.minScore,
     reminders: alerts.reminders,
     accountEmail: await apps.getSetting(store, user, "accountEmail", null),
-    emailAvailable: gmailConfigured(),
-    telegramAvailable: telegramConfigured(),
+    emailAvailable: recorded("emailReady", gmailConfigured()),
+    telegramAvailable: recorded("telegramReady", telegramConfigured()) || telegramConfigured(),
+    lastAlertsAt: lastRun?.at || null,
   };
 }
 
-module.exports = { dueReminders, reminderText, WINDOW_HOURS, alertsState, botUsername, completeTelegramLink, freshCards, getAlerts, notifyAll, notifyUser, realDeliver, rememberAccount, saveAlerts, sendTest, startTelegramLink, telegramApi, unlinkTelegramChat };
+module.exports = { dueReminders, reminderText, WINDOW_HOURS, alertsState, botUsername, completeTelegramLink, freshCards, getAlerts, notifyAll, notifyApplyRun, notifyUser, realDeliver, rememberAccount, saveAlerts, sendTest, startTelegramLink, telegramApi, unlinkTelegramChat };

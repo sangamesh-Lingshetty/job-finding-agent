@@ -31,7 +31,10 @@ for (const [ats, name] of Object.entries(FEED_ATS_NAMES)) ACCOUNT_ATS_LABEL[ats]
 
 // autoSubmit: the apply worker sends an application on its own only when this
 // is on (you switch it on in Auto-apply) and every required answer is yours.
-const DEFAULT_SETTINGS = { minScore: 70, dailyCap: 12, companyCooldownDays: 90, autoSubmit: false };
+// minScore: matches scoring this or more join the auto-apply queue. 60, not 70:
+// measured on one real profile (2026-11-18), 70+ left 5 jobs on systems the agent
+// can fill and 60+ left 15; every form still needs all answers to be yours.
+const DEFAULT_SETTINGS = { minScore: 60, dailyCap: 12, companyCooldownDays: 90, autoSubmit: false };
 
 // Facts a form may ask for. Only these (and approved answer-bank entries) are
 // ever typed into a form.
@@ -102,7 +105,12 @@ async function saveApplySettings(store, userKey, input = {}) {
     if (!Number.isInteger(score) || score < 50 || score > 95) throw Object.assign(new Error("Minimum match score must be between 50 and 95"), { status: 400 });
     next.minScore = score;
   }
-  await setSetting(store, userKey, "applySettings", { autoSubmit: next.autoSubmit, dailyCap: next.dailyCap, minScore: next.minScore });
+  // The score is stored only once you choose one; until then the default applies,
+  // so a better default reaches everyone who never changed it.
+  const stored = await getSetting(store, userKey, "applySettings", {});
+  const saved = { autoSubmit: next.autoSubmit, dailyCap: next.dailyCap };
+  if (input.minScore !== undefined || stored.minScore !== undefined) saved.minScore = next.minScore;
+  await setSetting(store, userKey, "applySettings", saved);
   return next;
 }
 

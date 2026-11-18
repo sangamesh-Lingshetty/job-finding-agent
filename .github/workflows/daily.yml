@@ -25,11 +25,16 @@ name: NextOffer daily
 # agent/profile.example.json.
 #
 # Required secrets (Settings > Secrets and variables > Actions):
-#   AGENT_PROFILE_JSON                               your agent/profile.json, pasted whole
+#   AGENT_PROFILE_JSON                               your agent/profile.json, pasted whole ON ONE LINE
+#                                                    (a multi-line secret makes GitHub hide every
+#                                                    "]" and "}" in the logs as ***)
 #   SUPABASE_DB_URL                                  everyone's data (Transaction pooler link)
 #   VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID   to deploy the hosted site
+#   AGENT_EMAIL_USER, AGENT_EMAIL_APP_PASSWORD       the Gmail address that sends EVERY morning
+#                                                    email (yours and every account's) and its
+#                                                    16-letter app password; without them no
+#                                                    email goes out at all (the run says so)
 #   TELEGRAM_TOKEN, AGENT_TELEGRAM_CHAT_ID           optional, for Telegram
-#   AGENT_EMAIL_USER, AGENT_EMAIL_APP_PASSWORD       optional, for email
 # Optional secrets: AGENT_EMAIL_TO, AGENT_SITE_URL, OPENROUTER_API_KEY
 
 on:
@@ -55,8 +60,39 @@ concurrency:
   group: nextoffer-daily
   cancel-in-progress: false
 
+# actions: read lets the gate below see today's earlier runs.
+permissions:
+  contents: read
+  actions: read
+
 jobs:
+  # The 06:30 IST trigger (deploy/vercel/api/cron.js) starts the day's run on
+  # time; GitHub's own schedule fires hours later. That late scheduled run
+  # skips itself when a run started in the last 12 hours is going or succeeded.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - name: Skip if today's run already happened
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          since=$(date -u -d '12 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          earlier=$(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?per_page=10" \
+            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }} and .created_at > \"$since\" and (.status != \"completed\" or .conclusion == \"success\"))] | length" || echo 0)
+          if [ "${earlier:-0}" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Today's run already happened (started on time by the 06:30 IST trigger), so this late scheduled run is skipped."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   run:
+    needs: gate
+    if: needs.gate.outputs.skip != 'true'
     runs-on: ubuntu-latest
     # The crawl limit (agent/run.js) now covers every board in one run if
     # needed (~24,000), which measured about 8 min per 3,000 boards, so a
@@ -162,11 +198,16 @@ jobs:
       # Then apply to this morning's queue (see apply.yml). Skipped on a manual
       # run with notifications off (a quiet backfill). A problem here never stops
       # the site from deploying.
+      # Then each person hears what was sent for them (lib/alerts.js notifyApplyRun).
       - name: Auto-apply
         if: ${{ github.event.inputs.notify != 'false' }}
         continue-on-error: true
         env:
           SUPABASE_DB_URL: ${{ steps.db.outcome == 'success' && secrets.SUPABASE_DB_URL || '' }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          AGENT_EMAIL_USER: ${{ secrets.AGENT_EMAIL_USER }}
+          AGENT_EMAIL_APP_PASSWORD: ${{ secrets.AGENT_EMAIL_APP_PASSWORD }}
+          AGENT_SITE_URL: ${{ secrets.AGENT_SITE_URL }}
         run: |
           if [ -z "$SUPABASE_DB_URL" ]; then echo "::warning::Skipped: the database isn't reachable (see the 'Check the database' step)"; exit 0; fi
           node agent/run.js apply --all-users

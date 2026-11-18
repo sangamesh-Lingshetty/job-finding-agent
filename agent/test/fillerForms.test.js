@@ -195,3 +195,78 @@ test("filler on a Greenhouse-style form: dropdowns, location, resume, the right 
     server.close();
   }
 });
+
+// A Lever-style form: a choice question written above its options (no label or
+// legend ties them), Lever's "✱" required mark, and a searchable years dropdown
+// that finds nothing for "1.8" but lists "1-2 years" when opened.
+const LEVER = `<!doctype html><html><body><form id="f" action="/thanks" method="get">
+  <label for="first_name">First Name*</label><input id="first_name" aria-label="First Name" required>
+  <label for="last_name">Last Name*</label><input id="last_name" aria-label="Last Name" required>
+  <label for="email">Email*</label><input id="email" aria-label="Email" required>
+  <ul><li class="application-question custom-question"><div><div class="application-label"><div class="text">Notice Period<span class="required">✱</span></div></div>
+    <div class="application-field"><ul>${["90 days or less", "60 days or less", "30 days or less", "15 days or less", "Immediately available"].map((v) => `<li><label><input type="radio" name="notice" value="${v}" required><span>${v}</span></label></li>`).join("")}</ul></div></div></li></ul>
+  <label id="years-label" for="years">How many years of relevant work experience do you have?*</label>
+  <div class="select__container"><div class="select__control"><div class="select__single-value"></div>
+    <input id="years" class="select__input" role="combobox" aria-labelledby="years-label" aria-required="true" aria-expanded="false" autocomplete="off"></div>
+    <input class="requiredInput" name="years" required tabindex="-1" aria-hidden="true" value="" style="opacity:0;position:absolute;pointer-events:none">
+    <div class="select__menu" id="years-listbox" hidden></div></div>
+  <input type="hidden" name="job" value="lever">
+  <button type="submit">Submit application</button>
+</form><script>
+  const input = document.getElementById("years");
+  const menu = document.getElementById("years-listbox");
+  const box = input.closest(".select__container");
+  const ALL = ["1-2 years", "3-4 years", "5-6 years", "7-10 years", "11+ years"];
+  const show = (list) => {
+    menu.innerHTML = list.map((t) => '<div role="option">' + t + "</div>").join("");
+    menu.hidden = !list.length;
+    input.setAttribute("aria-expanded", String(list.length > 0));
+    if (list.length) input.setAttribute("aria-controls", menu.id); else input.removeAttribute("aria-controls");
+  };
+  input.addEventListener("input", () => show(input.value ? ALL.filter((t) => t.includes(input.value)) : []));
+  input.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") show(ALL); if (e.key === "Escape") show([]); });
+  menu.addEventListener("click", (e) => {
+    if (e.target.getAttribute("role") !== "option") return;
+    box.querySelector(".select__single-value").textContent = e.target.textContent;
+    box.querySelector(".requiredInput").value = e.target.textContent;
+    input.value = "";
+    show([]);
+  });
+</script></body></html>`;
+
+test("filler on a Lever-style form: the question above the options, and a years range picked from the list", { timeout: 180000 }, async (t) => {
+  let browser;
+  try {
+    browser = await launchBrowser({ headless: true });
+  } catch (_) {
+    t.skip("Edge or Chrome is not installed");
+    return;
+  }
+  const submitted = [];
+  const server = http.createServer((req, res) => {
+    const url = new URL(req.url, "http://x");
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    if (url.pathname === "/thanks") {
+      submitted.push(Object.fromEntries(url.searchParams));
+      return res.end("<h1>Thank you for applying!</h1>");
+    }
+    res.end(LEVER);
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nextoffer-lever-"));
+  try {
+    const store = await storeWith();
+    const app = { ...appAt(server.address().port, "lever", 7), ats: "test" };
+    const done = await fillApplication(browser, store, "me", app, { profile: { ...PROFILE, noticeDays: "30", totalYears: "1.8" }, resume: null, keepOpen: false, autoSubmit: true, screenDir: tmp });
+    const labels = done.form.questions.map((question) => question.label);
+    assert.ok(labels.includes("Notice Period"), `the question, not its first option, and no ✱: ${labels.join(" | ")}`);
+    assert.ok(!labels.includes("90 days or less"));
+    assert.deepEqual(done.needs, [], JSON.stringify(done.needsWhy));
+    assert.equal(done.outcome, "submitted");
+    assert.equal(submitted[0].notice, "30 days or less", "a 30-day notice is the 30-day bucket");
+    assert.equal(submitted[0].years, "1-2 years", "1.8 years is in 1-2 years");
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});

@@ -214,3 +214,40 @@ test("HN: a job seeker's post in the hiring thread is not a job", () => {
   assert.equal(feeds.isSeekerPost("Looking for a senior engineer to own our API. Apply at acme.example/jobs"), false);
   assert.equal(feeds.isSeekerPost("I am currently looking for a remote backend role. My resume: example.com/cv"), true);
 });
+
+test("feed copy of an evergreen role: the employer's own listing is shown (its form can be auto-filled)", () => {
+  const { openDb } = require("../lib/db");
+  const { JobPool, buildProfile } = require("../lib/match");
+  const db = openDb(":memory:");
+  const now = Date.now();
+  const day = (n) => new Date(now - n * 86400000).toISOString();
+  const add = db.prepare(`INSERT INTO jobs (id, board_id, ats, company, title, location, workplace_type, url, description, posted_at, first_seen, last_seen, status, canonical_key)
+    VALUES (?, ?, ?, ?, ?, ?, 'remote', ?, ?, ?, ?, ?, 'open', ?)`);
+  const desc = "Build Node.js and PostgreSQL services. 1-3 years of experience. Remote, open to candidates in India.";
+  const row = (id, ats, company, title, location, url, posted) =>
+    add.run(id, `${ats}:${company}`, ats, company, title, location, url, desc, posted, posted, day(0), canonicalKey({ company, title }));
+  // Himalayas re-dated the role last week; the company posted it 300 days ago and still lists it today.
+  row("himalayas:himalayas:a1", "himalayas", "Acme", "Backend Engineer", "Remote (India)", "https://himalayas.app/companies/acme/jobs/a1", day(5));
+  row("lever:acme:a1", "lever", "Acme", "Backend Engineer", "India", "https://jobs.lever.co/acme/a1", day(300));
+  // Another company: its own listing is US-only, so the feed's "open to India" copy is dropped.
+  row("himalayas:himalayas:b1", "himalayas", "Beta", "Backend Engineer", "Remote (India)", "https://himalayas.app/companies/beta/jobs/b1", day(5));
+  row("greenhouse:beta:b1", "greenhouse", "Beta", "Backend Engineer", "Remote - US only", "https://boards.greenhouse.io/beta/jobs/b1", day(300));
+  // A feed job with no employer copy stays as it is.
+  row("himalayas:himalayas:c1", "himalayas", "Gamma", "Backend Engineer", "Remote (India)", "https://himalayas.app/companies/gamma/jobs/c1", day(5));
+  const profile = buildProfile({ families: ["backend"], years: 2, skillsPrimary: ["Node.js", "PostgreSQL"], modes: { remote: true } });
+  const { matches, summary } = new JobPool(db).match(profile, { limit: 50 });
+  const byCompany = Object.fromEntries(matches.map((item) => [item.job.company, item]));
+  assert.equal(byCompany.Acme.job.id, "lever:acme:a1", "the employer's listing replaces the feed copy");
+  assert.equal(byCompany.Acme.job.url, "https://jobs.lever.co/acme/a1");
+  assert.deepEqual(byCompany.Acme.alsoOn, ["himalayas"]);
+  assert.ok(byCompany.Acme.cautions.some((text) => /still open there/.test(text)), "says it's an older posting, still open");
+  assert.equal(byCompany.Beta, undefined, "the employer's US-only listing wins over the feed's claim");
+  assert.equal(byCompany.Gamma.job.id, "himalayas:himalayas:c1");
+  assert.equal(summary.employerListings, 1);
+  // The hosted site's job file carries the employer copies too (they'd fail its age filter alone).
+  const { exportPoolRows } = require("../lib/match");
+  const exported = exportPoolRows(db, { now }).map((r) => r.id);
+  assert.ok(exported.includes("lever:acme:a1") && exported.includes("himalayas:himalayas:a1"));
+  const hosted = new JobPool(null, { rows: exportPoolRows(db, { now }), version: "t" }).match(profile, { limit: 50 }).matches;
+  assert.equal(hosted.find((item) => item.job.company === "Acme").job.id, "lever:acme:a1", "same result on the hosted site");
+});

@@ -13,6 +13,8 @@ const { classifyFamily, classifySeniority } = require("./classify");
 const { evaluateJob, dedupeEvaluations, employerVetoes } = require("./rank");
 const { INDIA_CITIES, normalizeText } = require("./location");
 const { profileSkillName } = require("./skills");
+const { canonicalKey } = require("./canonical");
+const { FEED_SOURCES } = require("./feeds");
 
 const FAMILY_TITLE_KEYWORDS = {
   backend: ["backend", "back end", "software engineer", "software developer", "software development engineer", "sde", "api", "integration engineer", "product engineer"],
@@ -136,7 +138,7 @@ function applyPreferences(item, preferences = {}) {
 // ---------- the shared pool ----------
 
 const OPEN_JOB_MAX_UNSEEN_DAYS = 3;
-const LIGHT_COLUMNS = "id, ats, title, company, posted_at, first_seen, last_seen, live_status";
+const LIGHT_COLUMNS = "id, ats, title, company, posted_at, first_seen, last_seen, live_status, canonical_key";
 
 // In memory: only the title-level facts of every open job (~130k rows). Each
 // user's request narrows that with cheap checks that mirror evaluateJob's first
@@ -159,11 +161,61 @@ function exportPoolRows(db, { now = Date.now(), descriptionChars = 8000 } = {}) 
   const { freshness } = buildProfile({});
   const slack = { maxAgeDays: freshness.maxAgeDays + 1, stillOpenMaxAgeDays: freshness.stillOpenMaxAgeDays + 1, undatedMaxSeenDays: freshness.undatedMaxSeenDays + 1 };
   const cutoff = new Date(now - OPEN_JOB_MAX_UNSEEN_DAYS * 86400000).toISOString();
-  return db
-    .prepare("SELECT * FROM jobs WHERE status = 'open' AND last_seen >= ? AND (live_status IS NULL OR live_status != 'closed')")
-    .all(cutoff)
-    .filter((row) => freshnessOf(row, slack, now).ok && couldMatchAnyProfile(row.title))
-    .map((row) => ({ ...row, description: row.description ? row.description.slice(0, descriptionChars) : row.description }));
+  const open = db.prepare("SELECT * FROM jobs WHERE status = 'open' AND last_seen >= ? AND (live_status IS NULL OR live_status != 'closed')").all(cutoff);
+  const kept = open.filter((row) => freshnessOf(row, slack, now).ok && couldMatchAnyProfile(row.title));
+  // The employer's own copy of an exported feed job, even when its own posting
+  // date is old: JobPool.match then shows the employer's listing for it.
+  const feedKeys = new Set(kept.filter((row) => FEED_SOURCES.has(row.ats) && row.canonical_key).map((row) => row.canonical_key));
+  const keptIds = new Set(kept.map((row) => row.id));
+  const twins = open.filter((row) => !keptIds.has(row.id) && !FEED_SOURCES.has(row.ats) && feedKeys.has(row.canonical_key));
+  return [...kept, ...twins].map((row) => ({ ...row, description: row.description ? row.description.slice(0, descriptionChars) : row.description }));
+}
+
+// Feeds re-date evergreen roles, so a feed copy looks new while the employer's
+// own listing of the same job fails the age check on its original date, though
+// the employer still lists it (seen on its board in the last few days). The
+// employer's listing is the truth and has the real apply link, which auto-apply
+// can fill. So for a feed copy that passed: check the employer's copy against the
+// profile with the age rule lifted; if it fits, show it instead (scored like the
+// stronger of the two, the feed noted in alsoOn); if its location or mode doesn't
+// fit, drop the feed copy (the employer's listing disagrees).
+const NO_AGE_LIMIT = { maxAgeDays: 100000, stillOpenMaxAgeDays: 100000, undatedMaxSeenDays: 100000 };
+const STILL_OPEN_SINCE = (date) => `Posted on the company's own site on ${String(date).slice(0, 10)}; still open there`;
+
+function employerListings(pool, passed, profile, now) {
+  const passedIds = new Set(passed.map((item) => item.job.id));
+  const lifted = { ...profile, freshness: { ...profile.freshness, ...NO_AGE_LIMIT } };
+  const out = [];
+  let swapped = 0;
+  let dropped = 0;
+  for (const item of passed) {
+    const ids = FEED_SOURCES.has(item.job.ats) ? pool.employerByKey.get(canonicalKey({ company: item.job.company, title: item.job.title })) || [] : [];
+    // No employer copy, or it passed on its own (the usual merge handles that).
+    if (!ids.length || ids.some((id) => passedIds.has(id))) {
+      out.push(item);
+      continue;
+    }
+    const twin = pool.loadRows(ids).filter((row) => row.status === "open").sort((a, b) => String(b.last_seen).localeCompare(String(a.last_seen)))[0];
+    if (!twin) {
+      out.push(item);
+      continue;
+    }
+    const own = evaluateJob(twin, lifted, now);
+    if (!own.ok) {
+      dropped += 1;
+      continue;
+    }
+    const shown = applyPreferences(own, profile.preferences);
+    const dated = twin.posted_at && (now - Date.parse(twin.posted_at)) / 86400000 > profile.freshness.maxAgeDays;
+    out.push({
+      ...shown,
+      score: Math.max(shown.score, item.score),
+      alsoOn: [...new Set([...(shown.alsoOn || []), item.job.ats])],
+      cautions: dated ? [...(shown.cautions || []), STILL_OPEN_SINCE(twin.posted_at)] : shown.cautions,
+    });
+    swapped += 1;
+  }
+  return { items: out, swapped, dropped };
 }
 
 class JobPool {
@@ -198,6 +250,9 @@ class JobPool {
       ? [...this.memory.values()].filter((row) => row.status === "open" && row.last_seen >= cutoff)
       : this.db.prepare(`SELECT ${LIGHT_COLUMNS} FROM jobs WHERE status = 'open' AND last_seen >= ?`).all(cutoff);
     this.byFamily = new Map();
+    // Employers' own listings by job identity (company|title), whatever their age,
+    // so a feed copy can show the employer's listing (employerListings).
+    this.employerByKey = new Map();
     this.light = rows.map((row) => {
       const entry = {
         id: row.id,
@@ -212,6 +267,10 @@ class JobPool {
       };
       if (!this.byFamily.has(entry.family)) this.byFamily.set(entry.family, []);
       this.byFamily.get(entry.family).push(entry);
+      if (row.canonical_key && !entry.closed && !FEED_SOURCES.has(row.ats)) {
+        if (!this.employerByKey.has(row.canonical_key)) this.employerByKey.set(row.canonical_key, []);
+        this.employerByKey.get(row.canonical_key).push(row.id);
+      }
       return entry;
     });
     this.version = version;
@@ -267,8 +326,10 @@ class JobPool {
     }
     // A feed copy the employer's own listing contradicts (location, mode) is dropped.
     const vetoed = employerVetoes(evaluated);
-    if (vetoed.size) rejectedByStage["employer's listing disagrees"] = vetoed.size;
-    const ranked = dedupeEvaluations(passed.filter((item) => !vetoed.has(item.job.id)))
+    // A feed copy whose employer still lists the job shows the employer's listing.
+    const employer = employerListings(this, passed.filter((item) => !vetoed.has(item.job.id)), profile, now);
+    if (vetoed.size + employer.dropped) rejectedByStage["employer's listing disagrees"] = vetoed.size + employer.dropped;
+    const ranked = dedupeEvaluations(employer.items)
       .filter((item) => item.score >= profile.digest.minScore)
       .sort((a, b) => b.score - a.score || (a.freshness.ageDays ?? 99) - (b.freshness.ageDays ?? 99));
     return {
@@ -277,6 +338,7 @@ class JobPool {
         openJobs: this.light.length,
         candidates: candidates.length,
         passedGates: passed.length,
+        employerListings: employer.swapped,
         shown: Math.min(limit, ranked.length),
         rejectedByStage,
         ms: Date.now() - started,

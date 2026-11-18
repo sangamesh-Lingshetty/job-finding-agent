@@ -9,14 +9,14 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const apps = require("./applications");
-const { classifyQuestion } = require("./questions");
+const { classifyQuestion, numberIn, numericOption, salaryOption } = require("./questions");
 const { extractFieldsInPage, formUrlFor, launchBrowser } = require("./forms");
 const { INDIA_CITIES } = require("./location");
 
 const SCREEN_DIR = path.join(__dirname, "..", "data", "screens");
 // Bumped whenever filling changes in a way that can turn an earlier "needs you"
 // or a filler failure into a complete form: those forms get one fresh attempt.
-const FILLER_VERSION = 2;
+const FILLER_VERSION = 3;
 // "Current openings at X": Greenhouse sends a closed job's form link to the
 // company's job list. Lever: "couldn't find anything here ... might have closed".
 const CLOSED_TEXT = /no longer (accepting|available|open)|position (has been )?(filled|closed)|job (is )?(closed|expired)|page not found|couldn'?t find anything here|might have closed|has been removed|current openings at\b/i;
@@ -165,6 +165,28 @@ async function pickFromCombobox(page, field, answer) {
     await field.press("Escape").catch(() => {});
     await field.fill("").catch(() => {});
   }
+  // A number (years, notice days): open the full list and pick the range that holds it.
+  const value = numberIn(answer);
+  if (Number.isFinite(value) && /^\s*(?:\d|immediate)/i.test(String(answer))) {
+    // Open the full list. A click toggles react-select's menu (closing it if
+    // clearing the box already opened it); the down arrow only ever opens it.
+    await field.focus().catch(() => {});
+    await field.fill("").catch(() => {});
+    if ((await field.getAttribute("aria-expanded").catch(() => null)) !== "true") await field.press("ArrowDown").catch(() => {});
+    await page.waitForTimeout(600);
+    const list = await field.getAttribute("aria-controls").catch(() => null);
+    const scope = list ? page.locator(`[id="${list}"] [role=option]`) : page.locator("[role=option]:visible");
+    const options = (await scope.evaluateAll((els) => els.slice(0, 80).map((el) => el.innerText || el.textContent || "")).catch(() => [])).map((text) => text.replace(/\s+/g, " ").trim());
+    // Pay in LPA against rupee or lakh ranges; days (notice) against day/week/month ranges.
+    const pick = /\blpa\b/i.test(String(answer)) ? salaryOption(options, value) : numericOption(options, value, { unitDays: /day|immediate/i.test(String(answer)) });
+    if (pick) {
+      await scope.nth(options.indexOf(pick)).click({ timeout: 5000 }).catch(() => {});
+      await page.waitForTimeout(250);
+      const shown = norm(await field.evaluate((el) => `${el.value || ""} ${(el.closest("[class*=control]") || el.closest("[class*=container]") || el.parentElement?.parentElement)?.innerText || ""}`).catch(() => ""));
+      if (shown.includes(norm(pick).slice(0, 15))) return { ok: true };
+    }
+    await field.press("Escape").catch(() => {});
+  }
   return { ok: false, why: `None of the dropdown's choices matches your answer "${String(answer).slice(0, 40)}"` };
 }
 
@@ -238,6 +260,21 @@ async function uploadVerdict(page, fileName, { timeoutMs = 4000 } = {}) {
     }
   }
   return { ok: true, unconfirmed: !seenName };
+}
+
+// Waits (up to timeoutMs) for the network to go quiet and the list of fields to
+// stop changing between two looks.
+async function waitForSettledForm(page, { timeoutMs = 10000 } = {}) {
+  await page.waitForLoadState("networkidle", { timeout: Math.min(6000, timeoutMs) }).catch(() => {});
+  const shape = async () => (await page.evaluate(extractFieldsInPage).catch(() => ({ questions: [] }))).questions.map((q) => `${q.type}:${q.label}`).join("|");
+  const end = Date.now() + timeoutMs;
+  let last = await shape();
+  while (Date.now() < end) {
+    await page.waitForTimeout(1000);
+    const now = await shape();
+    if (now === last) return;
+    last = now;
+  }
 }
 
 // present: the form has a resume field. ok: your resume is attached and uploaded.
@@ -406,9 +443,34 @@ async function fillApplication(browser, store, userKey, app, options = {}) {
     //    (see attachResume): a form that takes a resume never goes without yours.
     const attach = resume ? await attachResume(page, ctx, resume) : { present: false };
     const resumeAttached = Boolean(attach.ok);
+    // Some sites read the resume and redraw the form with what they found (Ashby):
+    // fill only once it has settled, or a field can vanish mid-way.
+    if (resumeAttached) await waitForSettledForm(page);
 
     // 2. Fill every other field whose answer comes from your facts.
     let found = await page.evaluate(extractFieldsInPage, { mark: true });
+    // A site can redraw its form mid-way (Ashby, after reading the resume): the
+    // field we were filling is gone. Then the form is read again and each field
+    // found by its question; answers typed before the redraw are checked at the end.
+    let current = found;
+    let redrawn = false;
+    const answers = new Map();
+    const whereNow = (question) => (redrawn ? current.questions.find((q) => q.label === question.label && q.type === question.type) || null : question);
+    const failedFill = (error) => ({ ok: false, why: `The form wouldn't take your answer (${String(error.message).split("\n")[0].slice(0, 80)})` });
+    const fill = async (question, answer) => {
+      let result = await fillFieldDetailed(page, whereNow(question) || question, answer).catch(failedFill);
+      if (!result.ok && /disappeared|Timeout/i.test(result.why || "")) {
+        await page.waitForTimeout(1500);
+        const again = await page.evaluate(extractFieldsInPage, { mark: true }).catch(() => null);
+        if (again?.questions?.length) {
+          current = again;
+          redrawn = true;
+        }
+        const target = whereNow(question);
+        if (target) result = await fillFieldDetailed(page, target, answer).catch(failedFill);
+      }
+      return result;
+    };
     const items = [];
     for (const question of found.questions) {
       if (!question.options?.length && storedOptions.has(apps.questionKey(question.label))) question.options = storedOptions.get(apps.questionKey(question.label));
@@ -429,7 +491,8 @@ async function fillApplication(browser, store, userKey, app, options = {}) {
         items.push({ index: question.index, label: question.label, type: question.type, required: question.required || isResume, state, need, unfillable });
         continue;
       } else if (item.status === "answered") {
-        const result = await fillFieldDetailed(page, question, String(item.answer)).catch((error) => ({ ok: false, why: `The form wouldn't take your answer (${String(error.message).split("\n")[0].slice(0, 80)})` }));
+        const result = await fill(question, String(item.answer));
+        if (result.ok) answers.set(question, String(item.answer));
         state = result.ok ? "filled" : question.required ? "needs" : "skip";
         if (!result.ok) {
           unfillable = true;
@@ -439,6 +502,25 @@ async function fillApplication(browser, store, userKey, app, options = {}) {
         state = "needs";
       }
       items.push({ index: question.index, label: question.label, type: question.type, required: question.required, state, need, unfillable });
+    }
+    // After a redraw, answers typed before it may be gone: check each once and
+    // type it again where the field is empty (or a dropdown is back to "Select...").
+    if (redrawn) {
+      const again = await page.evaluate(extractFieldsInPage, { mark: true }).catch(() => null);
+      if (again?.questions?.length) current = again;
+      for (const [question, answer] of answers) {
+        const target = whereNow(question);
+        if (!target) continue;
+        const empty = await page.locator(`[data-nextoffer-q="${target.index}"]`).first().evaluate((el) => {
+          if (el.type === "radio" || el.type === "checkbox" || el.type === "file") return false;
+          if (el.getAttribute("role") === "combobox") {
+            const shown = String((el.closest("[class*=control]") || el.parentElement)?.innerText || "").trim();
+            return !shown || /^(select|choose)\b/i.test(shown);
+          }
+          return !String(el.value || "").trim();
+        }).catch(() => false);
+        if (empty) await fillFieldDetailed(page, target, answer).catch(() => {});
+      }
     }
     // The upload failed and the site then hid its file field: still blocked.
     if (attach.present && !attach.ok && !items.some((i) => i.type === "file" && i.state === "needs")) {

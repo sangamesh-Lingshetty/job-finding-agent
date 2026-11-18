@@ -145,3 +145,36 @@ test("cards say whether a remote job is open to India, and alerts mention it", (
   assert.equal(eligibilityLabel({ ...yes, mode: "hybrid" }), "", "only remote jobs get the label");
   assert.match(renderEmail([yes]).html, /Open to India/);
 });
+
+test("after an apply run, the person hears what was sent for them and what needs their answers", async () => {
+  const { store } = await setup([]);
+  const messages = [];
+  const deliver = {
+    email: async (to, cards, options) => { messages.push({ channel: "email", to, ...options }); return { sent: 0 }; },
+    telegram: async (chat, cards, options) => { messages.push({ channel: "telegram", chat, ...options }); return { sent: 0 }; },
+  };
+  const startedAt = hoursAgo(1);
+  const add = async (company, status) => (await store.run(
+    `INSERT INTO applications (user_key, job_id, company, company_key, title, url, ats, mode, score, lane, status, created_at, updated_at, applied_at)
+     VALUES ('u1', ?, ?, ?, 'Backend Engineer', 'https://example.com', 'greenhouse', 'remote', 80, 'auto', ?, ?, ?, ?)`,
+    [`gh:${company}`, company, company.toLowerCase(), status, startedAt, startedAt, status === "applied" ? hoursAgo(0.5) : null],
+  )).lastInsertRowid;
+  const sentNow = await add("Acme", "applied");
+  await apps.logApplicationEvent(store, sentNow, "auto_submitted", "Submitted on its own");
+  // Applied by hand on the Jobs page: not something the agent sent.
+  await add("ByHand", "applied");
+
+  // Nothing sent and nothing new to answer: no message at all.
+  assert.deepEqual(await alerts.notifyApplyRun(store, "u1", { startedAt, applied: 0, needsYou: 0 }, { deliver }), { skipped: "nothing to report" });
+  assert.equal(messages.length, 0);
+
+  const result = await alerts.notifyApplyRun(store, "u1", { startedAt, applied: 1, needsYou: 2 }, { deliver });
+  assert.equal(result.applied, 1);
+  assert.equal(messages.length, 1, "email is on by default; Telegram isn't linked");
+  assert.equal(messages[0].to, "asha@example.com");
+  assert.equal(messages[0].subject, "Applied for you: 1 application");
+  assert.match(messages[0].text, /NextOffer applied for you:\n• Backend Engineer · Acme/);
+  assert.doesNotMatch(messages[0].text, /ByHand/);
+  assert.match(messages[0].text, /2 applications need your answers before they can be sent: https:\/\/\S+\/#\/apply/);
+  assert.equal(result.telegram, undefined);
+});

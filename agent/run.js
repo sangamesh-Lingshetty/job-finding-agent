@@ -26,6 +26,7 @@ const { OUT_DIR, renderHtml, renderPublicPage, sendTelegram, writeDigest } = req
 const { notifyAll } = require("./lib/alerts");
 const { recordRun } = require("./lib/admin");
 const { discoverBoards } = require("./lib/discover");
+const { linkFeedCompanies, listedFeedCompanies } = require("./lib/feedLink");
 const { FEED_SOURCES } = require("./lib/feeds");
 const { publicStats } = require("./lib/publicStats");
 const { sendEmail } = require("./lib/email");
@@ -158,8 +159,12 @@ async function rank(db, store, profile, args, log) {
     boardsWithIndiaJobs: db.prepare("SELECT COUNT(*) AS n FROM boards WHERE india_jobs > 0").get().n,
   };
   const { htmlPath, digest } = writeDigest({ evaluations: matches, summary, profile, feedback, tracker: marks, db, now });
+  // On the shared database the owner is an account. Without AGENT_USER_KEY this
+  // would file a list and an apply queue under a made-up "me" account nobody can
+  // sign in to; every real account gets its own list from `refresh-users`.
+  const ownerless = Boolean(process.env.SUPABASE_DB_URL) && LAPTOP_USER === "me";
   // The live site shows exactly this list.
-  await saveDigest(store, LAPTOP_USER, digest);
+  if (!ownerless) await saveDigest(store, LAPTOP_USER, digest);
 
   log(`\n${matches.length} matches (of ${rows.length} open India/remote jobs; ${shortlisted.length} passed your filters).`);
   for (const item of matches.slice(0, 15)) {
@@ -167,9 +172,13 @@ async function rank(db, store, profile, args, log) {
   }
   log(`\nDigest: ${htmlPath}`);
   // Refresh the auto-apply queue from today's matches (database only; nothing is submitted).
-  const plan = await planFromDigest(store, { crawlDb: db, digest });
-  if (plan.added || plan.closed) {
-    log(`Auto-apply queue: +${plan.auto || 0} to auto-apply, +${plan.manual || 0} to apply yourself, ${plan.skippedCompany || 0} skipped (same company), ${plan.closed || 0} closed`);
+  if (ownerless) {
+    log("Owner list not saved: AGENT_USER_KEY isn't set, so each account's list comes from the 'refresh every account' step.");
+  } else {
+    const plan = await planFromDigest(store, { crawlDb: db, digest });
+    if (plan.added || plan.closed) {
+      log(`Auto-apply queue: +${plan.auto || 0} to auto-apply, +${plan.manual || 0} to apply yourself, ${plan.skippedCompany || 0} skipped (same company), ${plan.closed || 0} closed`);
+    }
   }
 
   if (!args["no-telegram"]) {
@@ -317,7 +326,7 @@ async function main() {
   try {
     // Your own data: Turso when TURSO_DATABASE_URL is set, else this database.
     if (["daily", "rank", "serve", "read-forms", "apply", "refresh-users", "notify-users"].includes(command)) store = await openStore({ db });
-    const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db", "sources-report", "eval-ranking"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
+    const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db", "sources-report", "eval-ranking", "link-feeds"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
     if (profile) log(`Profile: ${profile.sourcePath}`);
 
     if (command === "boards" || (command === "daily" && !db.prepare("SELECT 1 FROM boards LIMIT 1").get())) {
@@ -343,9 +352,21 @@ async function main() {
       // Companies linked from feed postings become boards of their own.
       summary.discovery = discoverBoards(db, { since: new Date(Date.now() - 2 * 86400000).toISOString(), log });
       summary.discovery.fromCrawl = summary.crawl.discovered;
+      // Companies seen only on remote-job feeds: find their own ATS board, so the
+      // employer's listing (which auto-apply can fill) replaces the feed copy today.
+      if (!args.ats) {
+        // Companies in someone's current list go first.
+        const priority = store ? await listedFeedCompanies(store).catch(() => new Set()) : new Set();
+        summary.feedLinks = await linkFeedCompanies(db, { limit: Number(args["link-limit"] || 80), priority, log }).catch((error) => ({ error: error.message, boards: [] }));
+        if (summary.feedLinks.boards?.length) {
+          summary.feedLinks.crawl = await crawlBoards(db, { ids: summary.feedLinks.boards, limit: summary.feedLinks.boards.length, concurrency: 6, log });
+        }
+      }
       if (store) {
         const feeds = Object.fromEntries(Object.entries(summary.crawl.byAts).filter(([ats]) => FEED_SOURCES.has(ats)).map(([ats, s]) => [ats, s.ok ? s.relevant || 0 : "failed"]));
-        await recordRun(store, "crawl", { boards: summary.crawl.boards, failed: summary.crawl.failed, newBoards: summary.crawl.discovered + summary.discovery.added, ...feeds }).catch(() => {});
+        // gone / refused / resting and the per-site line say which sites failed and why.
+        const { boards, failed, gone, refused, resting, bySite } = summary.crawl;
+        await recordRun(store, "crawl", { boards, failed, gone, refused, resting, bySite, newBoards: summary.crawl.discovered + summary.discovery.added, ...feeds }).catch(() => {});
       }
     }
     if (command === "rank" || command === "daily") summary.rank = await rank(db, store, profile, args, log);
@@ -387,6 +408,24 @@ async function main() {
       }
       log(`Refreshed ${users.length} account${users.length === 1 ? "" : "s"}`);
       await recordRun(store, "refresh", { accounts: users.length, failed: Object.values(summary.users).filter((item) => item.error).length });
+    }
+    if (command === "link-feeds") {
+      // By hand: what `daily` does after its crawl (lib/feedLink.js), then crawls what it found.
+      // --user=ID: that account's current feed matches first.
+      let priority = new Set();
+      if (args.user) {
+        const { buildProfile } = require("./lib/match");
+        const { canonicalCompany } = require("./lib/canonical");
+        const live = await openStore();
+        const answers = await require("./lib/applications").getSetting(live, String(args.user), "searchAnswers", null);
+        await live.close();
+        if (!answers) throw new Error("That account has no saved resume answers yet.");
+        const items = new JobPool(db).match(buildProfile(answers), { limit: 5000 }).matches;
+        priority = new Set(items.filter((item) => FEED_SOURCES.has(item.job.ats)).map((item) => canonicalCompany(item.job.company)));
+        log(`${priority.size} companies in that account's matches are known only from feeds`);
+      }
+      summary.feedLinks = await linkFeedCompanies(db, { limit: Number(args.limit || 80), priority, log });
+      if (summary.feedLinks.boards.length) summary.feedLinks.crawl = await crawlBoards(db, { ids: summary.feedLinks.boards, limit: summary.feedLinks.boards.length, concurrency: 6, log });
     }
     if (command === "sources-report") {
       const { buildProfile } = require("./lib/match");
@@ -472,8 +511,13 @@ async function main() {
       const owner = process.env.AGENT_USER_KEY;
       const legacy = [process.env.AGENT_TELEGRAM_CHAT_ID && "telegram", process.env.AGENT_EMAIL_USER && "email"].filter(Boolean);
       summary.alerts = await notifyAll(store, { log, skipOwner: owner && legacy.length ? { user: owner, channels: legacy } : null });
-      await recordRun(store, "alerts", summary.alerts);
-      log(`Alerts: ${summary.alerts.emails} email, ${summary.alerts.telegrams} Telegram, ${summary.alerts.reminders} follow-up reminders, ${summary.alerts.failed} failed`);
+      // Whether this sender could send at all: the site shows it (lib/alerts.js alertsState).
+      await recordRun(store, "alerts", { ...summary.alerts, emailReady: Boolean(process.env.AGENT_EMAIL_USER && process.env.AGENT_EMAIL_APP_PASSWORD), telegramReady: Boolean(process.env.TELEGRAM_TOKEN) });
+      log(`Alerts: ${summary.alerts.emails} email, ${summary.alerts.telegrams} Telegram, ${summary.alerts.reminders} follow-up reminders, ${summary.alerts.failed} failed, ${summary.alerts.skipped} not sent (reasons above)`);
+      // A yellow warning on the GitHub run, not a quiet "0 email".
+      if (!process.env.AGENT_EMAIL_USER || !process.env.AGENT_EMAIL_APP_PASSWORD) {
+        log("::warning::No morning email can be sent to anyone: add the AGENT_EMAIL_USER (a Gmail address) and AGENT_EMAIL_APP_PASSWORD (its 16-letter app password) secrets in GitHub.");
+      }
     }
     if (command === "telegram-webhook") {
       const { telegramApi } = require("./lib/alerts");
@@ -488,16 +532,28 @@ async function main() {
       // --user=ID: one person (Apply now). --all-users: everyone who turned on
       // Auto-submit (the daily run). Default: this laptop's owner.
       const options = { dryRun: Boolean(args["dry-run"]), limit: Number(args.limit || 30), log };
+      // Then tell the person: what was sent for them, what waits for their answers.
+      const { notifyApplyRun } = require("./lib/alerts");
+      const report = async (user, run) => {
+        if (options.dryRun || !run || run.error) return;
+        const told = await notifyApplyRun(store, user, run).catch((error) => ({ error: error.message }));
+        const how = ["email", "telegram"].filter((channel) => told[channel]?.sent !== undefined && !told[channel].skipped);
+        const why = ["email", "telegram"].map((channel) => told[channel]?.skipped).filter(Boolean);
+        if (!told.skipped) log(`  told them: ${how.length ? how.join(" + ") : "nothing sent"}${why.length ? ` (${why.join("; ")})` : ""}${told.error ? ` (${told.error})` : ""}`);
+      };
       if (args["all-users"]) {
         summary.apply = {};
         const people = await autoSubmitUsers(store);
         for (const user of people) {
           log(`User ${user}:`);
           summary.apply[user] = await runApplyWorker(store, user, options).catch((error) => ({ error: error.message }));
+          await report(user, summary.apply[user]);
         }
         await recordRun(store, "apply", { accounts: people.length, applied: Object.values(summary.apply).reduce((sum, item) => sum + (item.applied || 0), 0), failed: Object.values(summary.apply).filter((item) => item.error).length });
       } else {
-        summary.apply = await runApplyWorker(store, String(args.user || LAPTOP_USER), options);
+        const user = String(args.user || LAPTOP_USER);
+        summary.apply = await runApplyWorker(store, user, options);
+        await report(user, summary.apply);
       }
     }
     if (command === "migrate-owner") {
@@ -516,7 +572,7 @@ async function main() {
         await findCompanyBoards(db, name, { log });
       }
     }
-    if (!["daily", "boards", "crawl", "rank", "why", "status", "serve", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db", "sources-report", "eval-ranking"].includes(command)) {
+    if (!["daily", "boards", "crawl", "rank", "why", "status", "serve", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db", "sources-report", "eval-ranking", "link-feeds"].includes(command)) {
       log(HELP);
       process.exitCode = 1;
     }

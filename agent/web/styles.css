@@ -496,6 +496,15 @@ code { font: 13px var(--mono); background: var(--surface-2); padding: 1px 6px; b
 .auto-switch { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 13.5px; line-height: 1.5; cursor: pointer; }
 .auto-switch input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex: none; }
 .auto-note { margin: 10px 0 0; font-size: 12.5px; }
+.agent-status { display: grid; gap: 8px; }
+.agent-row { display: grid; grid-template-columns: 10px 130px 1fr; gap: 10px; align-items: baseline; padding: 11px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); text-decoration: none; font-size: 13.5px; line-height: 1.45; transition: border-color .15s; }
+.agent-row:hover { border-color: var(--accent); }
+.agent-row .agent-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); align-self: center; }
+.agent-row--warn .agent-dot { background: var(--warn); }
+.agent-row--off .agent-dot { background: var(--muted); }
+.agent-row > span:last-child { color: var(--muted); }
+.agent-row--warn > span:last-child { color: var(--warn); }
+@media (max-width: 560px) { .agent-row { grid-template-columns: 10px 1fr; } .agent-row > span:last-child { grid-column: 2; } }
 .auto-score { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 14px; font-size: 13.5px; font-weight: 600; }
 .auto-score select { font: inherit; font-weight: 500; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
 .auto-score .muted { font-weight: 400; font-size: 12.5px; }

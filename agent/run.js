@@ -294,6 +294,9 @@ function exportSite(db, outDir, log, stats = null) {
   fs.writeFileSync(path.join(out, "data", "pool.json.gz"), pool);
   fs.mkdirSync(path.join(out, "public"), { recursive: true });
   if (stats) fs.writeFileSync(path.join(out, "public", "stats.json"), JSON.stringify(stats));
+  // The link-preview image (agent/tools/og-image.js), served at /og.png.
+  const ogImage = path.join(__dirname, "web", "og.png");
+  if (fs.existsSync(ogImage)) fs.copyFileSync(ogImage, path.join(out, "public", "og.png"));
   fs.writeFileSync(path.join(out, "public", "index.html"), renderPublicPage({ db, openJobs: jobs.length, generatedAt, maxUploadMb: SITE_MAX_UPLOAD_MB }));
   log(`Site built in ${out}: ${jobs.length.toLocaleString("en-IN")} open jobs (${(pool.length / 1e6).toFixed(1)} MB)`);
   return { jobs: jobs.length, poolBytes: pool.length, out };

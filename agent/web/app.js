@@ -833,16 +833,43 @@ function startApp() {
       <p class="lede">This page was opened as a file. Run <code>npm start</code> in the project folder, then open <code>http://localhost:4321</code>.</p></div>`;
   }
 
+  // A made-up person for "Try a sample resume": a visitor (a recruiter, say) sees
+  // the whole flow on today's real jobs without uploading anything of their own.
+  const SAMPLE_RESUME = `Asha Rao
+Backend Engineer
+Bengaluru, India | asha.rao@example.com
+
+SUMMARY
+Backend engineer with 2 years of experience building Node.js and TypeScript services on AWS for a payments product.
+
+EXPERIENCE
+Software Engineer, Acme Payments | Jan 2024 - Present | Bengaluru
+- Built REST APIs in Node.js and Express backed by PostgreSQL and Redis, serving 2M requests a day
+- Moved nightly batch jobs to AWS Lambda and SQS, cutting run time by 60%
+- Added CI with GitHub Actions and Docker; on-call for the payments API
+
+Software Engineer Intern, Brightline Labs | Jun 2023 - Dec 2023 | Bengaluru
+- Built React dashboards on a GraphQL API
+
+SKILLS
+JavaScript, TypeScript, Node.js, Express, PostgreSQL, Redis, AWS, Lambda, SQS, Docker, React, GraphQL, CI/CD
+
+EDUCATION
+B.E. Computer Science, 2023`;
+
   // ---------- step 1: upload ----------
   function viewStart() {
     if (!SERVER) return needsServer();
     const st = STATS || {};
     const hasPrevious = Boolean(guest.answers);
+    // Hiring platforms only: the remote-job feeds are stored as boards too.
+    const FEED_ATS = ["himalayas", "jobicy", "remoteok", "remotive", "weworkremotely", "hn"];
+    const platforms = (st.byAts || []).filter((s) => s.total > 0 && !FEED_ATS.includes(s.ats));
     main.innerHTML = `<div class="view start">
       <section class="hero">
-        <p class="eyebrow"><span class="dot dot--live"></span>Free · No sign-up · Results in under a minute</p>
-        <h1>Upload your resume.<br><span class="num">See jobs that actually fit you.</span></h1>
-        <p class="lede">We read your resume, ask three quick questions, and match you against ${fmt(SUMMARY.openJobs || st.indiaJobs)} open jobs from company career pages: remote roles open to India, and hybrid or onsite roles in your city.</p>
+        <p class="eyebrow"><span class="dot dot--live"></span>Free · No sign-up to try · Results in under a minute</p>
+        <h1>Your job search,<br><span class="num">on autopilot.</span></h1>
+        <p class="lede">An agent that reads ${fmt(st.boardsTotal)} company career pages every morning, ranks every opening against your resume with the reason it fits, and fills the applications for you. Remote roles you can take from India, plus hybrid and onsite roles in your city.</p>
       </section>
       <label class="dropzone" id="dropzone" tabindex="0">
         <input type="file" id="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
@@ -850,16 +877,73 @@ function startApp() {
         <span class="dropzone__title">Drop your resume here, or <u>choose a file</u></span>
         <span class="dropzone__sub">PDF, DOCX or TXT · up to ${MAX_UPLOAD_MB} MB</span>
       </label>
+      <div class="sample-row" id="sampleRow">
+        <span>No resume handy?</span>
+        <button type="button" class="btn" id="trySample">${I.spark} Try a sample resume</button>
+        <span class="muted">A made-up backend engineer, matched against today's real jobs.</span>
+      </div>
       <div id="uploadState"></div>
-      <p class="privacy">${I.lock}<span>Your file is read in memory and thrown away. We never store your resume, name, email or phone number.</span></p>
+      <p class="privacy">${I.lock}<span>Your file is read in memory and thrown away. We never store your resume, name, email or phone number unless you create an account.</span></p>
       ${hasPrevious ? `<p class="resume-again"><a class="link" href="#/matches">Continue with your last profile ${I.arrow}</a></p>` : ""}
+
+      <div class="stat-band reveal">
+        <div><b>${fmt(st.boardsTotal)}</b><span>company career pages watched</span></div>
+        <div><b>${fmt(platforms.length || 13)} + 6</b><span>hiring platforms + remote-job feeds</span></div>
+        <div><b>${fmt(SUMMARY.openJobs)}</b><span>fresh openings ready to match</span></div>
+        <div><b>${esc(timeAgo(st.lastCrawlAt || S.generatedAt))}</b><span>since the last crawl</span></div>
+      </div>
+
+      <section class="section showcase">
+        <div class="section__head"><div><h2>An agent, not a job board</h2><p>What it does for you every morning, before you wake up.</p></div></div>
+        <div class="showcase__grid">
+          <article class="feature reveal">
+            <div class="feature__head"><span class="feature__icon">${I.radar}</span><h3>Finds jobs at the source</h3></div>
+            <p>Reads company career pages directly, not reposts, and keeps only roles you can actually take: remote-open to India, or in your city.</p>
+            <div class="mini mini--chips">${(platforms.length ? platforms.slice(0, 8).map((s) => s.label) : ["Greenhouse", "Lever", "Ashby", "Workday", "SmartRecruiters", "Workable"]).map((label) => `<span class="mini-chip">${esc(label)}</span>`).join("")}<span class="mini-chip mini-chip--soft">+ Himalayas, HN, WWR…</span></div>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__head"><span class="feature__icon">${I.brain}</span><h3>Ranks with reasons</h3></div>
+            <p>Every job says why it fits and what to double-check. No black box: the score is built from your title, skills, years and location.</p>
+            <div class="mini mini--job" aria-hidden="true">
+              <div class="mini-job__top"><b>Backend Engineer</b><span class="mini-score">86</span></div>
+              <div class="mini-job__meta">Example Co · Remote, open to India</div>
+              <div class="mini-job__chips"><span>✓ Title matches</span><span>✓ Node.js, AWS</span><span>✓ Asks 1-3 yrs</span></div>
+            </div>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__head"><span class="feature__icon">${I.checkCircle}</span><h3>Fills the applications</h3></div>
+            <p>Opens the real form in a browser and types only facts you gave it. Never guesses an answer, never solves a CAPTCHA: those come back to you.</p>
+            <ul class="mini mini--steps" aria-hidden="true">
+              <li class="ok">Name, email, phone</li>
+              <li class="ok">Resume attached and verified</li>
+              <li class="ok">Notice period → "30 days or less"</li>
+              <li class="ask">"Why this company?" → asks you once, remembers it</li>
+            </ul>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__head"><span class="feature__icon">${I.clock}</span><h3>Tells you what happened</h3></div>
+            <p>A morning list of new matches, a status card that says what worked and what needs you, and a tracker for every application.</p>
+            <ul class="mini mini--status" aria-hidden="true">
+              <li><i class="ok"></i>Today's search: new matches ready</li>
+              <li><i class="ok"></i>Morning alert sent</li>
+              <li><i class="warn"></i>Auto-apply: 1 application needs you</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
       <div class="how3">
         <div class="how3__item reveal"><span class="how3__n">1</span><h3>Upload</h3><p>We pull out your role, years of experience, skills and city.</p></div>
         <div class="how3__item reveal"><span class="how3__n">2</span><h3>Confirm in 30 seconds</h3><p>Fix anything we got wrong and tell us where you want to work.</p></div>
-        <div class="how3__item reveal"><span class="how3__n">3</span><h3>Get your matches</h3><p>Ranked jobs with the reason each one fits, straight from company sites.</p></div>
+        <div class="how3__item reveal"><span class="how3__n">3</span><h3>Get your matches</h3><p>Ranked jobs with the reason each one fits. Sign up to get them every morning and let the agent apply.</p></div>
       </div>
-      <p class="proof">${I.db}<span>${fmt(st.boardsTotal)} company job boards watched · ${fmt(st.boardsWithIndia)} companies hiring in India right now · updated ${esc(timeAgo(st.lastCrawlAt || S.generatedAt))}</span></p>
+
+      <a class="built-teaser card-surface reveal" href="#/built">
+        <div><p class="eyebrow">For engineers</p><h2>How it's built</h2><p>A crawler for ${fmt(st.boardsTotal)} career pages, an explainable matching engine, a Postgres work queue and a browser agent, on ₹0-a-month infrastructure.</p></div>
+        <span class="btn btn--primary">See the architecture ${I.arrow}</span>
+      </a>
     </div>`;
+    document.getElementById("trySample").addEventListener("click", () => uploadResume(new File([SAMPLE_RESUME], "sample-resume.txt", { type: "text/plain" }), { sample: true }));
     const zone = document.getElementById("dropzone");
     const input = document.getElementById("file");
     const pick = (file) => file && uploadResume(file);
@@ -880,20 +964,25 @@ function startApp() {
     });
   }
 
-  async function uploadResume(file) {
+  // sample: the made-up resume behind "Try a sample resume"; it is matched like any
+  // other but never saved as anyone's resume for applications.
+  async function uploadResume(file, { sample = false } = {}) {
     const state = document.getElementById("uploadState");
     const zone = document.getElementById("dropzone");
+    const sampleRow = document.getElementById("sampleRow");
     if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
       state.innerHTML = `<p class="form-error" role="alert">${I.warn}<span>That file is over ${MAX_UPLOAD_MB} MB. Please upload a smaller PDF or DOCX.</span></p>`;
       return;
     }
     zone.hidden = true;
-    const loader = loadingSteps(state, [`Reading ${file.name}`, "Finding your skills", "Working out your experience", "Getting your questions ready"]);
+    if (sampleRow) sampleRow.hidden = true;
+    const loader = loadingSteps(state, [sample ? "Reading the sample resume" : `Reading ${file.name}`, "Finding the skills", "Working out the experience", "Getting the questions ready"]);
     try {
       const data = await readAsDataUrl(file);
       const { draft } = await api("/api/resume", { filename: file.name, data });
-      // Logged in: the same file is your resume for applications too.
-      if (HOSTED) {
+      guest.sample = sample;
+      // Logged in: the same file is your resume for applications too (never the sample).
+      if (HOSTED && !sample) {
         await api("/api/apply/resume", { filename: file.name, data })
           .then((res) => { applyUi.suggestions = res.suggestions || {}; })
           .catch(() => {});
@@ -907,6 +996,7 @@ function startApp() {
     } catch (error) {
       loader.stop();
       zone.hidden = false;
+      if (sampleRow) sampleRow.hidden = false;
       state.innerHTML = `<p class="form-error" role="alert">${I.warn}<span>${esc(error.message)}</span></p>`;
     }
   }
@@ -938,6 +1028,7 @@ function startApp() {
       <p class="eyebrow">Step 2 of 3</p>
       <h1>Here's what we found</h1>
       <p class="lede">Fix anything that's off, then tell us where you want to work. This takes about 30 seconds.</p>
+      ${guest.sample ? `<div class="callout callout--ok">${I.spark}<div><p><b>You're trying a sample resume</b> (Asha, a made-up backend engineer with 2 years' experience). The jobs you'll see are today's real openings. <a href="#/start" data-reload>Upload your own</a> any time.</p></div></div>` : ""}
       ${(d.warnings || []).length ? `<div class="callout">${I.info}<div>${d.warnings.map((w) => `<p>${esc(w)}</p>`).join("")}</div></div>` : ""}
       <form id="reviewForm" class="form" novalidate>
         <section class="panel card-surface">
@@ -1730,6 +1821,73 @@ function startApp() {
     main.querySelectorAll("[data-delete-answer]").forEach((b) => b.addEventListener("click", () => refresh("/api/apply/answer", { question: b.dataset.deleteAnswer, delete: true }, "Answer removed")));
   }
 
+  // ---------- How it's built (public: for engineers and hiring managers) ----------
+  function viewBuilt() {
+    const st = STATS || {};
+    const box = (title, lines, tone = "") => `<div class="arch__box ${tone}"><b>${esc(title)}</b>${lines.map((line) => `<span>${esc(line)}</span>`).join("")}</div>`;
+    const decision = (title, why, how) => `<article class="decision reveal"><h3>${esc(title)}</h3><p class="decision__why">${esc(why)}</p><p>${esc(how)}</p></article>`;
+    const results = [
+      ["Remote feeds + one identity per job", "168 matches, 21 remote", "252 matches, 105 remote"],
+      ["Employer listing for evergreen roles", "3 remote matches auto-apply could fill", "11"],
+      ["Strict matching (a week of jobs)", "200 matches", "68, every 70+ match kept"],
+      ["Per-site crawl diagnostics", "\"41% of boards failed\"", "one platform throttling CI; fixed with lanes + backoff"],
+      ["On-time trigger", "runs started 13:00-15:30 IST", "06:44 IST"],
+    ];
+    main.innerHTML = `<div class="view built">
+      <p class="eyebrow">Engineering</p>
+      <h1>How NextOffer is built</h1>
+      <p class="lede">A multi-user product with two very different workloads. Reading (match a resume, open your list) must be instant, so it runs as stateless serverless functions. Working (crawl ${fmt(st.boardsTotal)} sites, drive a real browser) is slow and bursty, so it runs as scheduled batch jobs. Postgres is the only thing they share, and the whole thing runs on free tiers.</p>
+
+      <section class="section">
+        <div class="arch" role="img" aria-label="Architecture: sources feed a work plane on GitHub Actions; a read plane on Vercel serves people; both share Postgres">
+          <div class="arch__col">${box("Sources", [`${fmt(st.boardsTotal)} company career pages`, "13 hiring platforms", "6 remote-job feeds"], "arch__box--soft")}</div>
+          <div class="arch__arrow" aria-hidden="true">${I.arrow}</div>
+          <div class="arch__col">${box("Work plane · GitHub Actions", ["Crawler: a lane per platform, adaptive backoff", "Matcher: explainable rules + strict gates", "Apply worker: Playwright, Postgres queue"])}</div>
+          <div class="arch__arrow" aria-hidden="true">${I.arrow}</div>
+          <div class="arch__col">${box("Postgres · Supabase", ["Users, lists, apply queue", "Row-level security on", "Transaction pooler"], "arch__box--accent")}</div>
+          <div class="arch__arrow arch__arrow--back" aria-hidden="true">${I.arrow}</div>
+          <div class="arch__col">${box("Read plane · Vercel", ["Stateless API, job pool in memory", "Google / email sign-in", "06:30 IST trigger"])}</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__head"><div><h2>Design decisions</h2><p>Each one came from a real problem in production.</p></div></div>
+        <div class="decisions">
+          ${decision("A lane per platform", "One shared worker pool queued behind the slowest, rate-limited platform; a heavy day overran the 150-minute job.", "Each platform crawls with its own concurrency. A refusal slows that platform and retries; repeated refusals trigger a cool-down, then a circuit breaker that defers boards instead of failing them. A time budget keeps the rest of the pipeline on schedule.")}
+          ${decision("One identity per job", "The same role appears on the company's page and on remote-job feeds, often with different dates.", "A canonical key (company + title + mode) merges copies. The employer's listing wins: it's the source of truth and the form the agent can fill.")}
+          ${decision("Explainable, strict matching", "A good list is short. Gig work, contracts and unrelated roles were slipping in.", "Scores are built from named parts (title, skills, years, location, freshness) so every job says why. Hard gates reject what can't fit; a blind labelling harness measures precision@10.")}
+          ${decision("A queue, not a loop", "An application must never be sent twice, even if a worker dies mid-form.", "Applications are Postgres jobs claimed with FOR UPDATE SKIP LOCKED, held by a lease with fencing, retried with backoff and dead-lettered. Unconfirmed submits are never retried.")}
+          ${decision("Private by construction", "Many people, one database.", "The user id comes only from the verified session; every query is scoped to it through one store interface; row-level security is on. A two-user test proves one can't read the other.")}
+          ${decision("Honest at the last step", "Some sites show a CAPTCHA or email a code after Submit.", "The agent never solves either. It records “filled, finish it yourself” with a screenshot, or, in watch mode, waits while you clear the check and then confirms.")}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__head"><div><h2>Measured, not assumed</h2><p>Every number comes from a real run.</p></div></div>
+        <div class="table-wrap card-surface"><table class="results">
+          <thead><tr><th>Change</th><th>Before</th><th>After</th></tr></thead>
+          <tbody>${results.map(([change, before, after]) => `<tr><td>${esc(change)}</td><td>${esc(before)}</td><td><b>${esc(after)}</b></td></tr>`).join("")}</tbody>
+        </table></div>
+      </section>
+
+      <section class="section">
+        <div class="section__head"><div><h2>Stack</h2><p>No paid services. 200+ automated tests on every push.</p></div></div>
+        <div class="stack">${["Node.js", "PostgreSQL", "Supabase Auth", "Playwright", "SQLite", "Vercel serverless", "GitHub Actions", "Vanilla JS, no build step"].map((name) => `<span class="mini-chip">${esc(name)}</span>`).join("")}</div>
+      </section>
+
+      <section class="section built-by card-surface">
+        <div><p class="eyebrow">Designed and built by</p><h2>Sangamesh Lingshetty</h2><p>Backend and full-stack engineer. I built NextOffer end to end: crawler, matching, queue, browser agent, product and operations.</p></div>
+        <div class="built-by__links">
+          <a class="btn btn--primary" href="https://sangamesh.vercel.app/" target="_blank" rel="noopener">Portfolio ${I.external}</a>
+          <a class="btn" href="https://linkedin.com/in/sangamesh-lingshetty" target="_blank" rel="noopener">LinkedIn ${I.external}</a>
+          <a class="btn" href="https://github.com/sangamesh-Lingshetty" target="_blank" rel="noopener">GitHub ${I.external}</a>
+        </div>
+      </section>
+      <p class="resume-again"><a class="link" href="#/start">Try it with a sample resume ${I.arrow}</a></p>
+    </div>`;
+    animateIn(main);
+  }
+
   // ---------- router ----------
   const ROUTES = { start: viewStart, review: viewReview, matches: viewMatches, apply: viewApply, today: viewToday, jobs: viewJobs, tracker: viewTracker, how: viewHow, profile: viewProfile };
   // The guest flow's three steps all light up the "Find jobs" nav item.
@@ -1745,6 +1903,7 @@ function startApp() {
   }
   ROUTES.privacy = viewPrivacy;
   ROUTES.numbers = viewNumbers;
+  ROUTES.built = viewBuilt;
   if (S.admin) ROUTES.admin = viewAdmin;
 
   // Log in, or create an account: the same page, two modes.

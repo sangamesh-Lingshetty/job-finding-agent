@@ -1,8 +1,8 @@
 "use strict";
 
 // Remote-job feeds (Himalayas, Remote OK, ...) link to the feed's own page, which
-// the apply agent can't fill, and most remote matches come from feeds (18 Nov
-// 2026: 77 of one profile's 105 remote matches were Himalayas-only). Many of
+// the apply agent can't fill, and many matches exist only there (18 Nov 2026:
+// 84 of one profile's 259 matches, 78 of them on Himalayas). Many of
 // those companies hire through a public ATS board. This finds it by name and keeps
 // it only when it lists the SAME job (same canonical title): proof it's the right
 // company, not a namesake. The board is then crawled like any other; the

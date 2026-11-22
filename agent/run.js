@@ -347,6 +347,9 @@ async function main() {
         limit: Number(args.limit || 24000),
         concurrency: Number(args.concurrency || 24),
         ats: args.ats || null,
+        // No new board after this, so ranking, alerts, auto-apply and the deploy always
+        // run inside the 150-minute job; the rest stay due for tomorrow.
+        budgetMinutes: Number(args["crawl-minutes"] || 75),
         log,
       });
       // Companies linked from feed postings become boards of their own.
@@ -531,7 +534,9 @@ async function main() {
       // is on and every required answer is yours (--dry-run never submits).
       // --user=ID: one person (Apply now). --all-users: everyone who turned on
       // Auto-submit (the daily run). Default: this laptop's owner.
-      const options = { dryRun: Boolean(args["dry-run"]), limit: Number(args.limit || 30), log };
+      // --watch (your laptop): a visible window; at a CAPTCHA or an emailed code after
+      // Submit the agent waits for you to finish it, then records the application.
+      const options = { dryRun: Boolean(args["dry-run"]), limit: Number(args.limit || 30), watch: Boolean(args.watch), log };
       // Then tell the person: what was sent for them, what waits for their answers.
       const { notifyApplyRun } = require("./lib/alerts");
       const report = async (user, run) => {

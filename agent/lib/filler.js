@@ -223,7 +223,10 @@ async function fillFieldDetailed(page, question, answer) {
   }
   if (kind === "combobox") return pickFromCombobox(page, first, answer);
   if (kind === "number") {
-    // Only a plain number is typed; "3000 to 4000" or "16 LPA" is never rewritten.
+    // Only a plain number is typed; "3000 to 4000" is never rewritten. "16 LPA" becomes
+    // 16 only when the question itself asks in lakhs ("Current CTC (LPA)").
+    const lakhs = String(answer).match(/^\s*(\d+(?:\.\d+)?)\s*LPA\s*$/i);
+    if (lakhs && /\b(?:lpa|lakhs?|lacs?)\b/i.test(question.label || "")) answer = lakhs[1];
     if (!/^\s*-?\d+(?:\.\d+)?\s*$/.test(answer)) return { ok: false, why: `This field takes a number only; your answer is "${String(answer).slice(0, 40)}"` };
     await first.fill(answer.trim(), { timeout: 5000 });
     return { ok: (await first.inputValue().catch(() => "")).trim().length > 0 };
@@ -350,24 +353,54 @@ function markSubmitInPage() {
 
 // Presses the form's own Submit button and waits for the site to confirm.
 // Only called when every required field has an answer from your facts.
-async function submitAndConfirm(page, { timeoutMs = 45000 } = {}) {
+// A challenge drawn in the page: any visible CAPTCHA frame asking for a puzzle
+// (hCaptcha images on Lever, reCAPTCHA, Cloudflare). Seen live: Lever showed one
+// after Submit from GitHub servers and the frame-selector check missed it.
+function challengeInPage() {
+  return [...document.querySelectorAll("iframe")].some((frame) => {
+    const where = `${frame.src || ""} ${frame.title || ""}`;
+    if (!/hcaptcha|recaptcha|turnstile|challenges.cloudflare|arkoselabs|funcaptcha/i.test(where)) return false;
+    if (!/challenge|bframe/i.test(where)) return false;
+    const box = frame.getBoundingClientRect();
+    const style = getComputedStyle(frame);
+    return box.width > 80 && box.height > 80 && style.visibility !== "hidden" && style.display !== "none" && Number(style.opacity || 1) > 0.1;
+  });
+}
+
+// Greenhouse: "A verification code was sent to you@... enter the 8-character code".
+const EMAIL_CODE = /verification code (?:was|has been) sent|enter the d+[- ]character code|security code to (?:confirm|submit)/i;
+
+// Presses the form's own Submit button and waits for the site to confirm.
+// Only called when every required field has an answer from your facts.
+// waitForPerson (watch mode, a window you can see): a CAPTCHA or an emailed code
+// after Submit is left for you to finish in that window; the agent waits up to
+// personMinutes for the confirmation. Unattended, it stops there and says why.
+async function submitAndConfirm(page, { timeoutMs = 45000, waitForPerson = false, personMinutes = 10, onUpdate = () => {} } = {}) {
   if (!(await page.evaluate(markSubmitInPage).catch(() => false))) return { outcome: "no_submit_button" };
   const button = page.locator("[data-nextoffer-submit='1']").first();
   const formUrl = page.url();
   await button.click({ timeout: 10000 });
-  const deadline = Date.now() + timeoutMs;
+  let deadline = Date.now() + timeoutMs;
+  let gate = null;
   while (Date.now() < deadline) {
     await wait(1500);
-    if (await visibleChallenge(page)) return { outcome: "captcha_challenge" };
     const snap = await page.evaluate(snapshotInPage, []).catch(() => null);
-    if (!snap) continue; // navigating to the confirmation page
     let urlConfirmed = false;
     try {
-      const now = new URL(snap.url);
-      urlConfirmed = snap.url !== formUrl && CONFIRM_URL.test(now.pathname + now.search);
+      const now = new URL(snap?.url || page.url());
+      urlConfirmed = Boolean(snap) && snap.url !== formUrl && CONFIRM_URL.test(now.pathname + now.search);
     } catch (_) {}
-    if (urlConfirmed || (snap.marked === 0 && CONFIRM_TEXT.test(snap.text))) return { outcome: "submitted" };
+    if (snap && (urlConfirmed || (snap.marked === 0 && CONFIRM_TEXT.test(snap.text)))) return { outcome: "submitted", gate };
+    const found = (await visibleChallenge(page)) || (await page.evaluate(challengeInPage).catch(() => false)) ? "captcha_challenge" : snap && EMAIL_CODE.test(snap.text) ? "email_code" : null;
+    if (found && !gate) {
+      gate = found;
+      if (!waitForPerson) return { outcome: found };
+      onUpdate({ phase: "waiting", message: found === "email_code" ? "The site emailed you a code: type it into the form in this window, then submit." : "The site wants a CAPTCHA solved: please solve it in this window. The agent waits." });
+      deadline = Date.now() + personMinutes * 60000;
+    }
+    if (!snap) continue; // navigating to the confirmation page
   }
+  if (gate) return { outcome: gate };
   // The form is still there: usually a field the site rejected.
   return { outcome: "submit_unconfirmed" };
 }
@@ -541,7 +574,7 @@ async function fillApplication(browser, store, userKey, app, options = {}) {
       if (!options.autoSubmit || needs.length) return { outcome: needs.length ? "needs_you" : "dry_run", ...summary, items, form };
       // Remove the agent's own banner and outlines so the site sees only the form.
       await page.evaluate(() => document.getElementById("nextoffer-banner")?.remove()).catch(() => {});
-      const sent = await submitAndConfirm(page);
+      const sent = await submitAndConfirm(page, { waitForPerson: Boolean(options.waitForPerson), onUpdate });
       const proof = path.join(screenDir, `app-${app.id}-${sent.outcome === "submitted" ? "submitted" : "after-submit"}.jpg`);
       await page.screenshot({ path: proof, type: "jpeg", quality: 60 }).catch(() => {});
       return { ...summary, items, form, outcome: sent.outcome, confirmation: proof };

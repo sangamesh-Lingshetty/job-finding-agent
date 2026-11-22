@@ -147,6 +147,16 @@ function titleStackConflict(title, profile) {
 // Gates run cheapest first: ~90% of stored jobs fail on the title alone, so
 // description parsing only happens for the survivors.
 // context.hiddenByCompany: Map of normalized company -> jobs you hid there.
+// Strict mode (on unless profile.strict === false): only roles that fit how you
+// want to work and what you know. Each was a real match before (Nov 2026 list):
+// "C Software Developer | Upto $130/task", "Full-Stack AI Logic Expert (AI
+// Community)", "Developer Research Coordinator (Contract)", "Specialist,
+// Editorial Developer", "Solidity Smart Contract Developer" for a Node.js profile.
+const GIG_TITLE = /\/\s*task\b|\btask[- ]?based?\b|\bper task\b|\bai (?:trainer|tutor|community)\b|\bannotat|\brlhf\b/i;
+const GIG_TEXT = /\bpaid per (?:task|hour)\b|\$\s?\d+\s*(?:\/|per)\s*task\b|\btask[- ]based (?:pay|work|compensation|role)\b/i;
+const NOT_FULL_TIME = /(?<!smart )\bcontract(?:ual|or)?\b|\bfreelance\b|\bfractional\b|\bpart[- ]time\b|\binternship\b|\bc2c\b|\b1099\b|\btemporary\b/i;
+const NOT_ENGINEERING = /\b(?:coordinator|editorial|instructor|trainer|tutor|writer|recruiter|evangelist|advocate|specialist)\b|\bdeveloper relations\b|\bdevrel\b/i;
+
 function evaluateJob(row, profile, now = Date.now(), context = {}) {
   const job = rowToJob(row);
   const family = classifyFamily(job.title);
@@ -179,6 +189,12 @@ function evaluateJob(row, profile, now = Date.now(), context = {}) {
   result.location = analyzeLocation(job);
   const gate = locationGate(result.location, profile);
   if (!gate.ok) return reject(gate.why, "location");
+
+  if (profile.strict !== false) {
+    if (GIG_TITLE.test(job.title) || GIG_TEXT.test(String(job.description || "").slice(0, 4000))) return reject("Gig or per-task work, not a job", "strict");
+    if (!profile.allowContract && NOT_FULL_TIME.test(job.title)) return reject("Contract, freelance, part-time or internship role", "strict");
+    if (NOT_ENGINEERING.test(job.title)) return reject("Not a software engineering role", "strict");
+  }
 
   result.experience = experienceRange(job);
   const experience = result.experience;
@@ -225,6 +241,14 @@ function evaluateJob(row, profile, now = Date.now(), context = {}) {
   }
 
   const conflict = titleStackConflict(job.title, profile);
+  // Strict: a posting we could read that shares none of your skills, or whose title
+  // names a stack you don't have with none of your core skills, isn't a match.
+  const hasSkills = profile.skills.primary.length + profile.skills.secondary.length > 0;
+  if (profile.strict !== false && hasSkills && String(job.description || "").length > 400) {
+    // General "Software Engineer" postings (big companies) are language-neutral on purpose: not this rule.
+    if (!primary.length && !secondary.length && family !== "software") return reject("None of your skills in the posting", "strict");
+    if (conflict && !primary.length) return reject(`Title asks for ${conflict.join("/")}; none of your core skills`, "strict");
+  }
   if (conflict) {
     score -= 18;
     cautions.push(`Title asks for ${conflict.join("/")}`);

@@ -22,6 +22,9 @@ const ATS_LIMITS = {
   recruitee: { concurrency: 4, gapMs: 200 },
   smartrecruiters: { concurrency: 6, gapMs: 100 },
   oracle: { concurrency: 4, gapMs: 0 },
+  // Workday throttles shared servers (22 Nov 2026: 429s from GitHub after a few
+  // seconds at 24 parallel requests): three at a time, a little apart.
+  workday: { concurrency: 3, gapMs: 300 },
   keka: { concurrency: 4, gapMs: 0 },
   // Remote-job feeds: one request at a time each (they page internally, politely).
   himalayas: { concurrency: 1, gapMs: 0 },
@@ -41,7 +44,9 @@ const DEADLINES = { himalayas: 2400000, microsoft: 300000, google: 300000, amazo
 // refusals in a row the site rests until the next run: its remaining boards stay
 // due instead of being marked failed. GitHub's shared servers meet this far more
 // than a home connection (18 Nov 2026: 41% of boards failed there, 4% on a laptop).
-const BACKOFF = { startGapMs: 1000, maxGapMs: 8000, restAfter: 8 };
+const BACKOFF = { startGapMs: 1000, maxGapMs: 8000, restAfter: 8, coolDowns: 2, coolDownMs: 60000 };
+// Parallel requests per platform when ATS_LIMITS says nothing (Greenhouse, Lever, Ashby...).
+const LANE_LIMIT = 8;
 const isRefusal = (error) => error?.status === 429 || error?.status === 403;
 
 function failureKind(error) {
@@ -54,7 +59,7 @@ function failureKind(error) {
 function createLimiter(limits, backoff = BACKOFF) {
   const state = new Map();
   const slotFor = (key) => {
-    if (!state.has(key)) state.set(key, { active: 0, queue: [], last: 0, throttled: false, extraGapMs: 0 });
+    if (!state.has(key)) state.set(key, { active: 0, queue: [], last: 0, throttled: false, extraGapMs: 0, pausedUntil: 0 });
     return state.get(key);
   };
   async function limited(key, task) {
@@ -62,6 +67,7 @@ function createLimiter(limits, backoff = BACKOFF) {
     const slot = slotFor(key);
     const concurrency = () => (slot.throttled ? 1 : limit?.concurrency ?? Infinity);
     while (slot.active >= concurrency()) await new Promise((resolve) => slot.queue.push(resolve));
+    if (slot.pausedUntil > Date.now()) await sleep(slot.pausedUntil - Date.now());
     slot.active += 1;
     const gapMs = Math.max(limit?.gapMs || 0, slot.extraGapMs);
     const wait = slot.last + gapMs - Date.now();
@@ -80,6 +86,10 @@ function createLimiter(limits, backoff = BACKOFF) {
     slot.throttled = true;
     slot.extraGapMs = Math.min(backoff.maxGapMs, Math.max(backoff.startGapMs, slot.extraGapMs * 2));
     return slot.extraGapMs;
+  };
+  // Nothing new starts on this platform for ms.
+  limited.pause = (key, ms) => {
+    slotFor(key).pausedUntil = Date.now() + ms;
   };
   return limited;
 }
@@ -212,102 +222,128 @@ function storeBoardFailure(db, board, error) {
 // Boards currently being fetched, so a stuck crawl can say exactly where it is.
 const inFlight = new Map();
 
-async function crawlBoards(db, { limit = 3000, concurrency = 24, ats = null, ids = null, log = console.log, backoff = BACKOFF } = {}) {
+// Each platform is its own lane with its own workers (LANE_LIMIT, or its
+// ATS_LIMITS concurrency), so a slow, rate-limited platform never holds up the
+// fast ones. Before: 24 shared workers queued behind Workable's 2-at-a-time limit,
+// about 60 boards a minute, and a 15,500-board day ran past the 150-minute job
+// limit (21 Nov 2026: cancelled, nothing after the crawl ran).
+//
+// budgetMinutes: no new board starts after this; the rest stay due for the next
+// run, so ranking, alerts, auto-apply and the deploy always get their turn.
+async function crawlBoards(db, { limit = 3000, concurrency = 24, ats = null, ids = null, log = console.log, backoff = BACKOFF, budgetMinutes = null } = {}) {
   // Remote-job feeds are part of every crawl, also on databases made before they existed.
   upsertBoards(db, FEED_BOARDS, "feeds");
   const boards = selectDueBoards(db, { limit, ats, ids });
   const startedAt = new Date().toISOString();
-  const stats = { boards: boards.length, ok: 0, failed: 0, gone: 0, refused: 0, resting: 0, relevantJobs: 0, indiaJobs: 0, discovered: 0, byAts: {} };
-  log(`Crawling ${boards.length} due boards (concurrency ${concurrency})...`);
-  let lastLogged = 0;
-  const limited = createLimiter(ATS_LIMITS, backoff);
-  const refusedInRow = new Map();
-  const resting = new Set();
-  // Interleave platforms so rate-limited ones don't stall every worker at once.
+  const stopStartingAt = budgetMinutes ? Date.now() + budgetMinutes * 60000 : Infinity;
+  const stats = { boards: boards.length, ok: 0, failed: 0, gone: 0, refused: 0, resting: 0, deferred: 0, relevantJobs: 0, indiaJobs: 0, discovered: 0, byAts: {} };
   const byAts = new Map();
   for (const board of boards) {
     if (!byAts.has(board.ats)) byAts.set(board.ats, []);
     byAts.get(board.ats).push(board);
   }
-  const interleaved = [];
-  for (let index = 0; interleaved.length < boards.length; index += 1) {
-    for (const list of byAts.values()) if (list[index]) interleaved.push(list[index]);
-  }
+  const laneSize = (name) => Math.max(1, Math.min(ATS_LIMITS[name]?.concurrency ?? LANE_LIMIT, concurrency));
+  log(`Crawling ${boards.length} due boards in ${byAts.size} lanes${budgetMinutes ? ` (no new board after ${budgetMinutes} min)` : ""}...`);
+  let done = 0;
+  let lastLogged = 0;
+  const limited = createLimiter(ATS_LIMITS, backoff);
+  const refusedInRow = new Map();
+  const coolDowns = new Map();
+  const resting = new Set();
+  const progress = () => {
+    done += 1;
+    if (done - lastLogged >= 250 || done === boards.length) {
+      lastLogged = done;
+      const memoryMb = Math.round(process.memoryUsage().rss / 1048576);
+      log(`  ${done}/${boards.length} boards, ${stats.indiaJobs} India jobs, ${stats.relevantJobs} India+remote stored, ${stats.failed} failed (${stats.gone} gone, ${stats.refused} refused)${stats.resting ? `, ${stats.resting} resting` : ""}${stats.deferred ? `, ${stats.deferred} left for the next run` : ""}, ${memoryMb} MB`);
+    }
+  };
 
-  await pool(
-    interleaved,
-    concurrency,
-    async (board) => {
-      const adapter = ADAPTERS[board.ats];
-      const atsStats = (stats.byAts[board.ats] ||= { boards: 0, ok: 0, failed: 0, indiaJobs: 0 });
-      atsStats.boards += 1;
-      if (!adapter) {
-        storeBoardFailure(db, board, new Error(`No adapter for ${board.ats}`));
-        return;
-      }
-      // The site kept refusing us: leave its boards due for the next run, untouched.
-      if (resting.has(board.ats)) {
-        stats.resting += 1;
-        atsStats.resting = (atsStats.resting || 0) + 1;
-        return;
-      }
-      inFlight.set(board.id, Date.now());
+  const crawlOne = async (board) => {
+    const adapter = ADAPTERS[board.ats];
+    const atsStats = (stats.byAts[board.ats] ||= { boards: 0, ok: 0, failed: 0, indiaJobs: 0 });
+    atsStats.boards += 1;
+    if (!adapter) {
+      storeBoardFailure(db, board, new Error(`No adapter for ${board.ats}`));
+      return;
+    }
+    // The site kept refusing us, or the time is up: leave the board due, untouched.
+    if (resting.has(board.ats)) {
+      stats.resting += 1;
+      atsStats.resting = (atsStats.resting || 0) + 1;
+      return;
+    }
+    if (Date.now() > stopStartingAt) {
+      stats.deferred += 1;
+      atsStats.deferred = (atsStats.deferred || 0) + 1;
+      return;
+    }
+    inFlight.set(board.id, Date.now());
+    try {
+      // Big paged boards (Microsoft, Workday, SmartRecruiters) get longer.
+      const deadlineMs = DEADLINES[board.ats] || 120000;
+      const fetchBoard = () => limited(board.ats, () => withDeadline(adapter.list(board), deadlineMs, board.id));
+      let result;
       try {
-        // Big paged boards (Microsoft, Workday, SmartRecruiters) get longer.
-        const deadlineMs = DEADLINES[board.ats] || 120000;
-        const fetchBoard = () => limited(board.ats, () => withDeadline(adapter.list(board), deadlineMs, board.id));
-        let result;
-        try {
-          result = await fetchBoard();
-        } catch (error) {
-          if (!isRefusal(error)) throw error;
-          // Refused: slow this site down and try the board once more, politely.
-          limited.slowDown(board.ats);
-          result = await fetchBoard();
-        }
-        refusedInRow.set(board.ats, 0);
-        const stored = storeBoardResult(db, board, result, startedAt);
-        stats.ok += 1;
-        atsStats.ok += 1;
-        stats.relevantJobs += stored.relevant;
-        stats.indiaJobs += stored.indiaJobs;
-        stats.discovered += stored.discovered;
-        atsStats.indiaJobs += stored.indiaJobs;
-        atsStats.relevant = (atsStats.relevant || 0) + stored.relevant;
+        result = await fetchBoard();
       } catch (error) {
-        stats.failed += 1;
-        atsStats.failed += 1;
-        const kind = failureKind(error);
-        atsStats[kind] = (atsStats[kind] || 0) + 1;
-        if (kind === "gone") stats.gone += 1;
-        if (kind === "refused") {
-          stats.refused += 1;
-          const inRow = (refusedInRow.get(board.ats) || 0) + 1;
-          refusedInRow.set(board.ats, inRow);
-          limited.slowDown(board.ats);
-          if (inRow >= backoff.restAfter && !resting.has(board.ats)) {
+        if (!isRefusal(error)) throw error;
+        // Refused: slow this site down and try the board once more, politely.
+        limited.slowDown(board.ats);
+        result = await fetchBoard();
+      }
+      refusedInRow.set(board.ats, 0);
+      const stored = storeBoardResult(db, board, result, startedAt);
+      stats.ok += 1;
+      atsStats.ok += 1;
+      stats.relevantJobs += stored.relevant;
+      stats.indiaJobs += stored.indiaJobs;
+      stats.discovered += stored.discovered;
+      atsStats.indiaJobs += stored.indiaJobs;
+      atsStats.relevant = (atsStats.relevant || 0) + stored.relevant;
+    } catch (error) {
+      stats.failed += 1;
+      atsStats.failed += 1;
+      const kind = failureKind(error);
+      atsStats[kind] = (atsStats[kind] || 0) + 1;
+      if (kind === "gone") stats.gone += 1;
+      if (kind === "refused") {
+        stats.refused += 1;
+        const inRow = (refusedInRow.get(board.ats) || 0) + 1;
+        refusedInRow.set(board.ats, inRow);
+        limited.slowDown(board.ats);
+        if (inRow >= backoff.restAfter && !resting.has(board.ats)) {
+          // A run of refusals: cool down (1 min, then 2) and try again slowly;
+          // only after that does the site rest until the next run.
+          const round = (coolDowns.get(board.ats) || 0) + 1;
+          coolDowns.set(board.ats, round);
+          refusedInRow.set(board.ats, 0);
+          if (round > backoff.coolDowns) {
             resting.add(board.ats);
-            log(`  ${board.ats}: refused ${inRow} times in a row (HTTP ${error.status}); its other boards wait for the next run`);
+            log(`  ${board.ats}: still refusing after ${backoff.coolDowns} cool-downs (HTTP ${error.status}); its other boards wait for the next run`);
+          } else {
+            const pauseMs = backoff.coolDownMs * round;
+            log(`  ${board.ats}: refused ${inRow} times in a row (HTTP ${error.status}); pausing it ${Math.round(pauseMs / 1000)} s, then one request at a time`);
+            limited.pause(board.ats, pauseMs);
           }
         }
-        // A 429 is about us (too fast), not the board: retried within the hour,
-        // never counted against it. A 403 can be the board's own rule (some
-        // Darwinbox boards always answer 403), so it backs off like other failures.
-        storeBoardFailure(db, board, error.status === 429 ? Object.assign(error, { retrySoon: true }) : error);
-      } finally {
-        inFlight.delete(board.id);
       }
-    },
-    (done, total) => {
-      if (done - lastLogged >= 250 || done === total) {
-        lastLogged = done;
-        const memoryMb = Math.round(process.memoryUsage().rss / 1048576);
-        log(`  ${done}/${total} boards, ${stats.indiaJobs} India jobs, ${stats.relevantJobs} India+remote stored, ${stats.failed} failed (${stats.gone} gone, ${stats.refused} refused)${stats.resting ? `, ${stats.resting} resting` : ""}, ${memoryMb} MB`);
-      }
-    },
-  );
+      // A 429 is about us (too fast), not the board: retried within the hour,
+      // never counted against it. A 403 can be the board's own rule (some
+      // Darwinbox boards always answer 403), so it backs off like other failures.
+      storeBoardFailure(db, board, error.status === 429 ? Object.assign(error, { retrySoon: true }) : error);
+    } finally {
+      inFlight.delete(board.id);
+    }
+  };
+
+  await Promise.all([...byAts.entries()].map(([name, list]) => pool(list, laneSize(name), async (board) => {
+    await crawlOne(board);
+    progress();
+  })));
   stats.bySite = siteSummary(stats.byAts);
   log(`By site (ok of checked): ${stats.bySite}`);
+  if (stats.deferred) log(`Time budget reached: ${stats.deferred} boards left for the next run`);
   return stats;
 }
 
@@ -316,7 +352,7 @@ function siteSummary(byAts) {
   return Object.entries(byAts)
     .sort((a, b) => b[1].boards - a[1].boards)
     .map(([ats, s]) => {
-      const notes = ["gone", "refused", "slow", "other", "resting"].filter((kind) => s[kind]).map((kind) => `${s[kind]} ${kind}`);
+      const notes = ["gone", "refused", "slow", "other", "resting", "deferred"].filter((kind) => s[kind]).map((kind) => `${s[kind]} ${kind}`);
       return `${ats} ${s.ok}/${s.boards}${notes.length ? ` (${notes.join(", ")})` : ""}`;
     })
     .join(" | ");

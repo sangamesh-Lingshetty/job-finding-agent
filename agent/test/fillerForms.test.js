@@ -270,3 +270,63 @@ test("filler on a Lever-style form: the question above the options, and a years 
     server.close();
   }
 });
+
+// After Submit, the site puts up a gate the agent must not get past on its own.
+const GATED = (gate) => `<!doctype html><html><head><meta charset="utf-8"></head><body><form id="f" onsubmit="event.preventDefault(); gate();">
+  <label for="first_name">First Name*</label><input id="first_name" aria-label="First Name" required>
+  <label for="email">Email*</label><input id="email" aria-label="Email" required>
+  <button type="submit">Submit application</button></form><div id="after"></div>
+<script>
+  function gate() {
+    ${gate === "code"
+      ? `document.getElementById("after").innerHTML = '<p>A verification code was sent to you. To submit your application, enter the 8-character code to confirm you are a human.</p><input id="code">';
+         document.getElementById("code").addEventListener("input", (e) => { if (e.target.value === "ABCD1234") location.href = "/thanks"; });`
+      : `const f = document.createElement("iframe"); f.title = "Main content of the hCaptcha challenge"; f.src = "about:blank#hcaptcha-challenge"; f.style.cssText = "width:400px;height:500px;border:1px solid #ccc"; document.body.appendChild(f);`}
+  }
+</script></body></html>`;
+
+test("after Submit: a CAPTCHA or an emailed code stops an unattended run; with you watching, it waits for you", { timeout: 240000 }, async (t) => {
+  let browser;
+  try {
+    browser = await launchBrowser({ headless: true });
+  } catch (_) {
+    t.skip("Edge or Chrome is not installed");
+    return;
+  }
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    if (req.url.startsWith("/thanks")) return res.end("<h1>Thank you for applying!</h1>");
+    res.end(GATED(req.url.includes("code") ? "code" : "captcha"));
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "nextoffer-gate-"));
+  const port = server.address().port;
+  try {
+    const store = await storeWith();
+    const run = (route, id, extra = {}) => fillApplication(browser, store, "me", appAt(port, route, id), { profile: PROFILE, resume: null, keepOpen: false, autoSubmit: true, screenDir: tmp, ...extra });
+    assert.equal((await run("code", 21)).outcome, "email_code");
+    assert.equal((await run("captcha", 22)).outcome, "captcha_challenge");
+    // Watching: the person types the emailed code; the agent waits and sees the confirmation.
+    const messages = [];
+    const pending = run("code", 23, { waitForPerson: true, onUpdate: (update) => messages.push(update.message) });
+    const deadline = Date.now() + 30000;
+    let typed = false;
+    while (!typed && Date.now() < deadline) {
+      await new Promise((r) => setTimeout(r, 500));
+      for (const context of browser.contexts()) for (const page of context.pages()) {
+        // Like a person: after the agent says what it needs.
+        if (messages.some((m) => /emailed you a code/.test(m || "")) && (await page.locator("#code").count().catch(() => 0))) {
+          await page.fill("#code", "ABCD1234");
+          typed = true;
+        }
+      }
+    }
+    assert.ok(typed, "the code field appeared");
+    const done = await pending;
+    assert.equal(done.outcome, "submitted");
+    assert.ok(messages.some((m) => /emailed you a code/.test(m || "")));
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});

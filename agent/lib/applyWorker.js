@@ -121,7 +121,9 @@ async function runApplyWorker(store, userKey, options = {}) {
   }
 }
 
-async function runQueue(store, userKey, { dryRun = false, limit = 30, log = console.log, launch = null }, startedAt, progress) {
+// watch: a browser window you can see; at a CAPTCHA or an emailed code after Submit
+// the agent waits for you to finish it there (it never solves one itself).
+async function runQueue(store, userKey, { dryRun = false, limit = 30, log = console.log, launch = null, watch = false }, startedAt, progress) {
   const settings = await apps.getApplySettings(store, userKey);
   const submit = settings.autoSubmit && !dryRun;
   const counts = { applied: 0, needsYou: 0, readyNotSent: 0, moved: 0, closed: 0, failed: 0, retrying: 0, opened: 0 };
@@ -155,7 +157,7 @@ async function runQueue(store, userKey, { dryRun = false, limit = 30, log = cons
 
   const { fillApplication } = require("./filler");
   await progress({ total: rows.length, current: "Opening the browser" });
-  const browser = await (launch || (() => require("./forms").launchBrowser({ headless: true })))();
+  const browser = await (launch || (() => require("./forms").launchBrowser({ headless: !watch })))();
   const screenDir = fs.mkdtempSync(path.join(os.tmpdir(), "nextoffer-proof-"));
   let failuresInRow = 0;
   let note = "";
@@ -196,7 +198,7 @@ async function runQueue(store, userKey, { dryRun = false, limit = 30, log = cons
       await apps.logApplicationEvent(store, row.id, "worker_started", submit ? "Filling, and submitting if every answer is yours" : "Filling (Auto-submit is off)");
       let result;
       try {
-        result = await fillApplication(browser, store, userKey, row, { keepOpen: false, autoSubmit: submit, screenDir });
+        result = await fillApplication(browser, store, userKey, row, { keepOpen: false, autoSubmit: submit, screenDir, waitForPerson: watch, onUpdate: (update) => update.message && watch && log(`    ${update.message}`) });
       } catch (error) {
         result = { outcome: "error", error: error.message.split("\n")[0] };
       }
@@ -230,8 +232,8 @@ async function runQueue(store, userKey, { dryRun = false, limit = 30, log = cons
         await apps.recordFillOutcome(store, row.id, "closed", "The form says this job is closed");
         counts.closed += 1;
         failuresInRow = 0;
-      } else if (["bot_check", "captcha_challenge"].includes(result.outcome)) {
-        await apps.recordFillOutcome(store, row.id, "manual", result.outcome === "bot_check" ? "The site shows a bot check, so apply yourself" : "The site asked for a CAPTCHA after Submit, so finish it yourself");
+      } else if (["bot_check", "captcha_challenge", "email_code"].includes(result.outcome)) {
+        await apps.recordFillOutcome(store, row.id, "manual", { bot_check: "The site shows a bot check, so apply yourself", captcha_challenge: "Filled; after Submit the site asked for a CAPTCHA, so it was not sent. Finish it yourself, or run Apply with --watch on your laptop", email_code: "Filled; after Submit the site emailed you a code to type in, so it was not sent. Finish it yourself, or run Apply with --watch on your laptop" }[result.outcome]);
         if (proof) await apps.saveProof(store, userKey, row.id, proof);
         counts.moved += 1;
         failuresInRow = 0;

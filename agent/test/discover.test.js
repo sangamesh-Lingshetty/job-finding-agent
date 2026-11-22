@@ -141,7 +141,7 @@ function siteBoards(db, ats, count) {
   const add = db.prepare("INSERT INTO boards (id, ats, slug, name, source, added_at) VALUES (?, ?, ?, ?, 'seed', ?)");
   for (let i = 0; i < count; i += 1) add.run(`${ats}:co${i}`, ats, `co${i}`, `Co ${i}`, stamp);
 }
-const FAST = { startGapMs: 5, maxGapMs: 20, restAfter: 3 };
+const FAST = { startGapMs: 5, maxGapMs: 20, restAfter: 3, coolDowns: 1, coolDownMs: 10 };
 
 test("crawl: a site that says 'too many requests' is slowed down and the board retried", async (t) => {
   const db = openDb(":memory:");
@@ -168,12 +168,14 @@ test("crawl: a site that keeps refusing rests until the next run; its boards sta
   ADAPTERS.lever.list = async () => { throw Object.assign(new Error("HTTP 403"), { status: 403 }); };
   const lines = [];
   const stats = await crawlBoards(db, { ats: "lever", concurrency: 1, backoff: FAST, log: (line) => lines.push(line) });
-  assert.equal(stats.refused, 3);
-  assert.equal(stats.resting, 9, "the other nine weren't touched");
-  assert.ok(lines.some((line) => /lever: refused 3 times in a row \(HTTP 403\)/.test(line)));
-  assert.match(stats.bySite, /lever 0\/12 \(3 refused, 9 resting\)/);
+  // Three refusals: a cool-down, then three more: the site rests.
+  assert.equal(stats.refused, 6);
+  assert.equal(stats.resting, 6, "the other six weren't touched");
+  assert.ok(lines.some((line) => /lever: refused 3 times in a row \(HTTP 403\); pausing it/.test(line)));
+  assert.ok(lines.some((line) => /lever: still refusing after 1 cool-downs/.test(line)));
+  assert.match(stats.bySite, /lever 0\/12 \(6 refused, 6 resting\)/);
   const untouched = db.prepare("SELECT COUNT(*) AS n FROM boards WHERE ats = 'lever' AND last_checked_at IS NULL").get().n;
-  assert.equal(untouched, 9, "still due on the next run");
+  assert.equal(untouched, 6, "still due on the next run");
   // A 404 is a board that's gone, counted apart from refusals.
   ADAPTERS.lever.list = async () => { throw Object.assign(new Error("HTTP 404"), { status: 404 }); };
   const gone = await crawlBoards(db, { ats: "lever", concurrency: 1, backoff: FAST, log: () => {} });
@@ -206,4 +208,26 @@ test("feed companies: their own ATS board is found by name, kept only when it li
   assert.equal(db.prepare("SELECT source FROM boards WHERE id = 'lever:termgrid'").get().source, "feed-match");
   // Checked once: not again for a month (it's in the registry now anyway).
   assert.equal(companiesToCheck(db).length, 0);
+});
+
+test("crawl: each platform is its own lane (a slow one doesn't hold up the rest), and a time budget leaves the rest due", async (t) => {
+  const db = openDb(":memory:");
+  siteBoards(db, "workable", 6);
+  siteBoards(db, "greenhouse", 40);
+  const saved = { workable: ADAPTERS.workable.list, greenhouse: ADAPTERS.greenhouse.list };
+  t.after(() => Object.assign(ADAPTERS.workable, { list: saved.workable }) && Object.assign(ADAPTERS.greenhouse, { list: saved.greenhouse }));
+  const finished = [];
+  ADAPTERS.workable.list = async (board) => { await new Promise((r) => setTimeout(r, 300)); finished.push(board.id); return { jobs: [], complete: true, totalJobs: 0 }; };
+  ADAPTERS.greenhouse.list = async (board) => { await new Promise((r) => setTimeout(r, 5)); finished.push(board.id); return { jobs: [], complete: true, totalJobs: 0 }; };
+  await crawlBoards(db, { limit: 100, ats: "workable,greenhouse", log: () => {} });
+  // All 40 Greenhouse boards finish before Workable's (2 at a time, 300 ms each) are done.
+  const lastGreenhouse = finished.map((id) => id.startsWith("greenhouse")).lastIndexOf(true);
+  assert.ok(lastGreenhouse < finished.length - 2, `greenhouse waited behind workable: ${finished.join(",")}`);
+  // A budget that's already spent: nothing new starts; every board stays due.
+  db.prepare("UPDATE boards SET next_check_at = NULL, last_checked_at = NULL").run();
+  const lines = [];
+  const late = await crawlBoards(db, { limit: 100, ats: "workable,greenhouse", budgetMinutes: -1, log: (line) => lines.push(line) });
+  assert.equal(late.deferred, 46);
+  assert.equal(late.ok, 0);
+  assert.ok(lines.some((line) => /Time budget reached: 46 boards left for the next run/.test(line)));
 });

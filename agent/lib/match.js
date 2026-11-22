@@ -83,7 +83,8 @@ function buildProfile(answers = {}) {
       titleKeywords: years >= 1 ? ["intern", "internship", "trainee", "campus", "graduate program", "new grad", "new graduate"] : [],
       companies: [],
     },
-    digest: { minScore: 45, maxJobs: 150 },
+    // Strict: a match must score 55+ to be listed (was 45; the tail was weak fits).
+    digest: { minScore: 55, maxJobs: 150 },
     llm: { ...DEFAULTS.llm, enabled: false },
     telegram: { ...DEFAULTS.telegram, enabled: false },
   });

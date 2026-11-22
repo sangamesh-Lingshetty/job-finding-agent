@@ -188,6 +188,8 @@ function numericOption(options = [], value, { unitDays = false } = {}) {
   return fits[0]?.option ?? null;
 }
 
+const DEMONYMS = { india: "indian", "united states": "american", "united kingdom": "british", canada: "canadian", australia: "australian", germany: "german", singapore: "singaporean" };
+
 // The number in a stored answer: "1.8" -> 1.8, "30 days" -> 30, "Immediate" -> 0.
 const numberIn = (answer) => (/^immediate/i.test(String(answer)) ? 0 : Number((String(answer).match(/\d+(?:\.\d+)?/) || [])[0]));
 
@@ -227,6 +229,13 @@ function classifyQuestion(question, ctx) {
         && !options.some((option) => option.toLowerCase() === String(result.answer).toLowerCase())) {
       const ranged = salaryOption(options, numberIn(result.answer));
       if (ranged) result.answer = ranged;
+    }
+    // A country asked as a nationality: "India" is the choice "Indian".
+    if (result.answer !== undefined && options.length && (rule.id === "passport" || rule.id === "residence")
+        && !options.some((option) => option.toLowerCase() === String(result.answer).toLowerCase())) {
+      const people = DEMONYMS[String(result.answer).trim().toLowerCase()];
+      const hit = people && options.find((option) => option.trim().toLowerCase() === people);
+      if (hit) result.answer = hit;
     }
     // Years and notice: the choice whose range holds your number ("1-3 years").
     if (result.answer !== undefined && options.length && (rule.id === "years" || rule.id === "notice")

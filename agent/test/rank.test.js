@@ -262,3 +262,26 @@ test("apply-link liveness only closes on clear signals", () => {
   assert.equal(liveStatusFromPage(200, "<h1>Sorry, this position is no longer accepting applications</h1>"), "closed");
   assert.equal(liveStatusFromPage(200, "<h1>Backend Engineer</h1><p>Apply now. Remote position.</p>"), "live");
 });
+
+test("strict: gigs, contracts, non-engineering roles and postings with none of your skills are not matches", () => {
+  const p = profile();
+  const verdict = (overrides, prof = p) => {
+    const item = evaluateJob(row(overrides), prof, NOW);
+    return item.ok ? "ok" : `${item.stage}: ${item.why}`;
+  };
+  // Real titles from a November 2026 list.
+  assert.match(verdict({ title: "C Software Developer - Fully Remote | Upto $130/task Task base" }), /^strict: Gig/);
+  assert.match(verdict({ title: "Software Engineer – AI Evaluation Expert (Contractual)" }), /^strict: Contract/);
+  assert.match(verdict({ title: "Developer Research Coordinator" }), /^strict: Not a software engineering role|^role/);
+  assert.match(verdict({ title: "Fractional Ruby Developer - India - Remote" }), /^strict: Contract|^strict|^role|^platform/);
+  // "Smart contract" is a technology, not a contract role.
+  assert.doesNotMatch(verdict({ title: "Backend Engineer (Smart Contract tooling)" }), /Contract, freelance/);
+  // A backend posting we could read that names none of your skills.
+  const unrelated = "We build trading systems in Haskell and OCaml on bare metal. ".repeat(12);
+  assert.equal(verdict({ title: "Backend Engineer", description: unrelated }), "strict: None of your skills in the posting");
+  // A general "Software Engineer" posting is language-neutral on purpose: kept.
+  assert.equal(verdict({ title: "Software Engineer", description: unrelated }), "ok");
+  // Strict off (a profile can opt out), and contracts allowed by choice.
+  assert.equal(verdict({ title: "Backend Engineer", description: unrelated }, { ...p, strict: false }), "ok");
+  assert.equal(verdict({ title: "Backend Engineer (Contract)" }, { ...p, allowContract: true }), "ok");
+});

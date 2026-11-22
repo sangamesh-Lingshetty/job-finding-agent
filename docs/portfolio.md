@@ -1,6 +1,8 @@
 # NextOffer: an autonomous job-search agent
 
-*Case study · Solo project, designed, built and operated end to end · Live at nextjoboffer.vercel.app*
+*Case study · Solo project, designed, built and operated end to end*
+
+**Live:** https://nextjoboffer.vercel.app · **Code:** https://github.com/sangamesh-Lingshetty/job-finding-agent · **How it's built:** https://nextjoboffer.vercel.app/#/built · **LinkedIn:** https://www.linkedin.com/in/sangamesh-lingshetty-5a6647279/
 
 ## In one line
 

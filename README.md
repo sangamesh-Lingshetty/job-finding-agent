@@ -5,7 +5,9 @@ remote-job feeds every morning, ranks every open role against your resume with e
 applications in a real browser, and tells you what it did. Multi-user, private per person, and it runs on free
 infrastructure end to end.
 
-**Live:** https://nextjoboffer.vercel.app · [Numbers](https://nextjoboffer.vercel.app/#/numbers) · [Design decisions](docs/adr) · [Measurements](docs/measurements)
+**Live:** https://nextjoboffer.vercel.app · [How it's built](https://nextjoboffer.vercel.app/#/built) · [Design decisions](docs/adr) · [Measurements](docs/measurements) · [Case study](docs/portfolio.md)
+
+*Designed and built end to end by **Sangamesh Lingshetty** · [LinkedIn](https://www.linkedin.com/in/sangamesh-lingshetty-5a6647279/) · [Portfolio](https://sangamesh.vercel.app/)*
 
 | ~33,000 | ~127,000 | 13 + 6 | 200+ | ₹0 |
 |---|---|---|---|---|

@@ -1871,7 +1871,7 @@ B.E. Computer Science, 2023`;
       </section>
 
       <section class="section">
-        <div class="section__head"><div><h2>Stack</h2><p>No paid services. 200+ automated tests on every push.</p></div></div>
+        <div class="section__head"><div><h2>Stack</h2><p>No paid services. 200+ automated tests on every push.</p></div><a class="link" href="https://github.com/sangamesh-Lingshetty/job-finding-agent" target="_blank" rel="noopener">Source on GitHub ${I.arrow}</a></div>
         <div class="stack">${["Node.js", "PostgreSQL", "Supabase Auth", "Playwright", "SQLite", "Vercel serverless", "GitHub Actions", "Vanilla JS, no build step"].map((name) => `<span class="mini-chip">${esc(name)}</span>`).join("")}</div>
       </section>
 
@@ -1879,11 +1879,11 @@ B.E. Computer Science, 2023`;
         <div><p class="eyebrow">Designed and built by</p><h2>Sangamesh Lingshetty</h2><p>Backend and full-stack engineer. I built NextOffer end to end: crawler, matching, queue, browser agent, product and operations.</p></div>
         <div class="built-by__links">
           <a class="btn btn--primary" href="https://sangamesh.vercel.app/" target="_blank" rel="noopener">Portfolio ${I.external}</a>
-          <a class="btn" href="https://linkedin.com/in/sangamesh-lingshetty" target="_blank" rel="noopener">LinkedIn ${I.external}</a>
-          <a class="btn" href="https://github.com/sangamesh-Lingshetty" target="_blank" rel="noopener">GitHub ${I.external}</a>
+          <a class="btn" href="https://www.linkedin.com/in/sangamesh-lingshetty-5a6647279/" target="_blank" rel="noopener">LinkedIn ${I.external}</a>
+          <a class="btn" href="https://github.com/sangamesh-Lingshetty/job-finding-agent" target="_blank" rel="noopener">View the code ${I.external}</a>
         </div>
       </section>
-      <p class="resume-again"><a class="link" href="#/start">Try it with a sample resume ${I.arrow}</a></p>
+      <p class="resume-again"><a class="link" href="#/start">Try it with a sample resume ${I.arrow}</a> &nbsp;·&nbsp; <a class="link" href="https://github.com/sangamesh-Lingshetty/job-finding-agent" target="_blank" rel="noopener">Read the code, README and design docs on GitHub ${I.external}</a></p>
     </div>`;
     animateIn(main);
   }

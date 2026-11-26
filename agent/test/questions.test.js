@@ -170,7 +170,10 @@ test("questions: real form wording gets the right fact, and a yes/no question ne
   const resigned = choice("Have you resigned from your current employer?", ["Yes", "No"]);
   assert.equal(resigned.status, "needs_you");
   assert.equal(resigned.answer, undefined);
-  assert.equal(classifyQuestion(q("Do you have 3+ years of experience with Node.js?"), ctx()).status, "needs_you");
+  // "3+ years of X?": No when your total is under 3; yours when it's 3 or more; your total first if it's missing.
+  assert.equal(classifyQuestion(q("Do you have 3+ years of experience with Node.js?"), ctx()).status, "missing_fact");
+  assert.equal(classifyQuestion(q("Do you have 3+ years of experience with Node.js?"), ctx({ profile: { ...PROFILE, totalYears: "1.8" } })).answer, "No");
+  assert.equal(classifyQuestion(q("Do you have 3+ years of experience with Node.js?"), ctx({ profile: { ...PROFILE, totalYears: "5" } })).status, "needs_you");
   // An Indian passport holder isn't an OCI cardholder.
   assert.equal(choice("Are you an Overseas Citizen of India (OCI) cardholder holding a foreign passport?", ["Yes", "No"]).answer, "No");
   assert.equal(classifyQuestion(q("Are you an OCI cardholder?", { type: "choice", options: ["Yes", "No"] }), ctx({ profile: { ...PROFILE, nationality: "Canada" } })).status, "needs_you");

@@ -328,8 +328,8 @@ async function main() {
   let store = null;
   try {
     // Your own data: Turso when TURSO_DATABASE_URL is set, else this database.
-    if (["daily", "rank", "serve", "read-forms", "apply", "refresh-users", "notify-users"].includes(command)) store = await openStore({ db });
-    const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db", "sources-report", "eval-ranking", "link-feeds"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
+    if (["daily", "rank", "serve", "read-forms", "apply", "refresh-users", "notify-users", "schedule-apply"].includes(command)) store = await openStore({ db });
+    const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db", "sources-report", "eval-ranking", "link-feeds", "schedule-apply"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
     if (profile) log(`Profile: ${profile.sourcePath}`);
 
     if (command === "boards" || (command === "daily" && !db.prepare("SELECT 1 FROM boards LIMIT 1").get())) {
@@ -539,7 +539,17 @@ async function main() {
       // Auto-submit (the daily run). Default: this laptop's owner.
       // --watch (your laptop): a visible window; at a CAPTCHA or an emailed code after
       // Submit the agent waits for you to finish it, then records the application.
-      const options = { dryRun: Boolean(args["dry-run"]), limit: Number(args.limit || 30), watch: Boolean(args.watch), log };
+      // --local (your laptop): a browser profile kept between runs, on your own
+      // connection, where job sites ask for far fewer CAPTCHAs (--show to watch it).
+      const local = Boolean(args.local || args.watch);
+      const options = { dryRun: Boolean(args["dry-run"]), limit: Number(args.limit || 30), watch: Boolean(args.watch), local, log };
+      if (local) {
+        const profileDir = path.join(__dirname, "data", "browser-profile");
+        fs.mkdirSync(profileDir, { recursive: true });
+        options.launch = () => require("./lib/forms").launchPersistentBrowser({ userDataDir: profileDir, headless: !(args.watch || args.show) });
+      }
+      // The posting text (crawl database), so answers the AI writes can speak to the job.
+      options.describeJob = (jobId) => db.prepare("SELECT description FROM jobs WHERE id = ?").get(jobId)?.description || "";
       // Then tell the person: what was sent for them, what waits for their answers.
       const { notifyApplyRun } = require("./lib/alerts");
       const report = async (user, run) => {
@@ -564,6 +574,36 @@ async function main() {
         await report(user, summary.apply);
       }
     }
+    if (command === "schedule-apply") {
+      // Your laptop applies on a schedule (Windows Task Scheduler) from your own
+      // connection, and the cloud run leaves your queue to it. --times=10:00,19:00.
+      // --remove: back to applying from the cloud.
+      const user = String(args.user || LAPTOP_USER);
+      if (!/^[A-Za-z0-9-]{1,64}$/.test(user)) throw new Error("Pass --user=<your account id>");
+      if (process.platform !== "win32") throw new Error("schedule-apply sets up Windows Task Scheduler. On Mac or Linux add a cron line instead: 0 10,19 * * * cd <this folder> && node agent/run.js apply --local --user=<id>");
+      const { batchFile, clockTime, runPowerShell, taskCommand, taskName } = require("./lib/laptopSchedule");
+      const times = String(args.times || "10:00,19:00").split(",").map(clockTime);
+      if (!times.length || times.includes(null)) throw new Error("Pass --times=HH:MM[,HH:MM] (24-hour clock)");
+      const { execFileSync } = require("node:child_process");
+      const { saveApplySettings } = require("./lib/applications");
+      if (args.remove) {
+        for (const time of times) {
+          try {
+            execFileSync("schtasks", ["/Delete", "/F", "/TN", taskName(time)], { stdio: "pipe" });
+          } catch (_) {}
+        }
+        await saveApplySettings(store, user, { runner: "cloud" });
+        log(`Removed the laptop schedule (${times.join(", ")}); the daily cloud run applies for you again.`);
+      } else {
+        const script = path.join(__dirname, "data", "apply-local.cmd");
+        fs.mkdirSync(path.dirname(script), { recursive: true });
+        fs.writeFileSync(script, batchFile({ repoDir: path.join(__dirname, ".."), nodePath: process.execPath, user }));
+        for (const time of times) runPowerShell(taskCommand({ script, time }));
+        await saveApplySettings(store, user, { runner: "laptop" });
+        log(`Your laptop now applies every day at ${times.join(" and ")} (Task Scheduler: "${taskName(times[0])}"...). Log: agent/data/apply-local.log`);
+        log("Runs on battery too, and catches up after sleep. You need to be signed in to Windows. The cloud run still finds and ranks jobs, and leaves applying to the laptop.");
+      }
+    }
     if (command === "migrate-owner") {
       // One time: copy your data on this laptop up to Turso.
       if (!process.env.SUPABASE_DB_URL && !process.env.TURSO_DATABASE_URL) throw new Error("Set SUPABASE_DB_URL in .env first.");
@@ -580,7 +620,7 @@ async function main() {
         await findCompanyBoards(db, name, { log });
       }
     }
-    if (!["daily", "boards", "crawl", "rank", "why", "status", "serve", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db", "sources-report", "eval-ranking", "link-feeds"].includes(command)) {
+    if (!["daily", "boards", "crawl", "rank", "why", "status", "serve", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db", "sources-report", "eval-ranking", "link-feeds", "schedule-apply"].includes(command)) {
       log(HELP);
       process.exitCode = 1;
     }

@@ -33,6 +33,10 @@ function site() {
     if (url === "/job/complete" || url === "/job/second") return res.end(page("", `/submit/${url.split("/")[2]}`));
     if (url === "/job/needs") return res.end(page(`<label for="why">Why do you want to join us? *</label><textarea id="why" name="why" required></textarea>`, "/submit/needs"));
     if (url === "/job/unconfirmed") return res.end(page("", "/submit/unconfirmed"));
+    if (url === "/job/essay") {
+      return res.end(page(`<label for="remote">Tell us about your experience working in a remote team *</label><textarea id="remote" name="remote" required></textarea>
+        <label for="why">Why do you want to join us? *</label><textarea id="why" name="why" required></textarea>`, "/submit/essay"));
+    }
     if (url === "/job/closed") return res.end("<h1>This position has been filled.</h1>");
     res.end("not found");
   });
@@ -317,4 +321,69 @@ test("auto-apply settings: you choose the minimum match score; lowering it queue
   const row = await store.get("SELECT lane, status FROM applications WHERE job_id = 'greenhouse:acme:1'");
   assert.deepEqual([row.lane, row.status], ["auto", "queued"]);
   assert.equal((await call({ minScore: 10 })).status, 400);
+});
+
+test("apply worker: AI-written answers are in the history; ones not about one company go to your answer bank", { timeout: 180000 }, async (t) => {
+  let probe;
+  try {
+    probe = await launchBrowser({ headless: true });
+  } catch (_) {
+    t.skip("Edge or Chrome is not installed");
+    return;
+  }
+  await probe.close();
+  const server = site();
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const before = sent.essay || 0;
+  try {
+    const store = await setup(server.address().port, ["essay"], { autoSubmit: true });
+    await apps.saveApplyProfile(store, "me", { aiAnswers: "yes" });
+    const writeAnswer = async (question) => ({ answer: /why/i.test(question.label) ? "I build payment APIs, the work your team does." : "Two years fully remote across three time zones.", provider: "test/model" });
+    const run = await runApplyWorker(store, "me", { launch: () => launchBrowser({ headless: true }), log: () => {}, writeAnswer });
+    assert.equal(run.applied, 1);
+    assert.equal(sent.essay, before + 1);
+    const row = await store.get("SELECT id, status FROM applications WHERE job_id = 'test:essay'");
+    assert.equal(row.status, "applied");
+    const events = await store.all("SELECT type, detail FROM application_events WHERE application_id = ?", [row.id]);
+    assert.equal(events.filter((e) => e.type === "ai_answered").length, 2);
+    assert.match(events.find((e) => e.type === "auto_submitted").detail, /2 written from your resume/);
+    const bank = (await store.all("SELECT question FROM answer_bank WHERE user_key = 'me'")).map((r) => r.question);
+    assert.ok(bank.some((q) => /remote team/.test(q)), "a general answer is reused next time");
+    assert.ok(!bank.some((q) => /why do you want/i.test(q)), "an answer about one company isn't");
+  } finally {
+    server.close();
+  }
+});
+
+test("apply worker: with your laptop as the runner the cloud leaves your queue alone; the laptop retries a gated form once", async () => {
+  const store = await setup(1, ["gated"], { autoSubmit: true, runner: "laptop" });
+  const was = process.env.GITHUB_ACTIONS;
+  process.env.GITHUB_ACTIONS = "true";
+  try {
+    const run = await runApplyWorker(store, "me", { launch: () => { throw new Error("must not open a browser"); }, log: () => {} });
+    assert.match(run.note, /laptop/);
+    assert.equal(run.opened, 0);
+  } finally {
+    if (was === undefined) delete process.env.GITHUB_ACTIONS;
+    else process.env.GITHUB_ACTIONS = was;
+  }
+  // In the cloud it stopped at an emailed code: the laptop run tries it again...
+  const GATED = "Filled; after Submit the site emailed you a code to type in, so it was not sent. Finish it yourself, or run Apply with --watch on your laptop";
+  await store.run("UPDATE applications SET lane = 'manual', status = 'todo', reason = ? WHERE job_id = 'test:gated'", [GATED]);
+  const first = await runApplyWorker(store, "me", { local: true, launch: async () => ({ close: async () => {} }), log: () => {} });
+  assert.equal(first.opened, 1);
+  // ...and when it stops at the same gate there too (the job is done, the form is yours), it stays with you.
+  const stoppedAtGate = async () => {
+    await store.run("UPDATE applications SET lane = 'manual', status = 'todo', reason = ? WHERE job_id = 'test:gated'", [GATED]);
+    await store.run("UPDATE apply_jobs SET status = 'done', locked_until = NULL WHERE application_id = (SELECT id FROM applications WHERE job_id = 'test:gated')");
+  };
+  await stoppedAtGate();
+  const second = await runApplyWorker(store, "me", { local: true, launch: async () => ({ close: async () => {} }), log: () => {} });
+  assert.equal(second.opened, 0);
+  const row = await store.get("SELECT lane, status FROM applications WHERE job_id = 'test:gated'");
+  assert.deepEqual([row.lane, row.status], ["manual", "todo"]);
+  // With you watching (you solve the CAPTCHA), it comes back every time.
+  await stoppedAtGate();
+  const watching = await runApplyWorker(store, "me", { local: true, watch: true, launch: async () => ({ close: async () => {} }), log: () => {} });
+  assert.equal(watching.opened, 1);
 });

@@ -88,7 +88,8 @@ const realDeliver = {
     if (!gmailConfigured()) return { skipped: "email isn't set up on the server (AGENT_EMAIL_USER, AGENT_EMAIL_APP_PASSWORD)" };
     const message = cards.length ? renderEmail(cards, { siteUrl: siteUrl(), date: new Date(now) }) : { subject: subject || "NextOffer test alert", html: `<p style="font:14px/1.6 Arial,sans-serif;white-space:pre-line">${escapeHtml(text)}</p>`, text };
     const manage = siteUrl() ? `<p style="font:12px Arial,sans-serif;color:#9ca3af;margin:12px 16px">Don't want these? Turn them off in <a href="${escapeHtml(siteUrl())}/#/profile">Profile → Morning alerts</a>.</p>` : "";
-    const transport = require("nodemailer").createTransport({ service: "gmail", auth: { user: process.env.AGENT_EMAIL_USER, pass: process.env.AGENT_EMAIL_APP_PASSWORD } });
+    // Google shows app passwords in groups of four ("abcd efgh ..."); the login wants them without spaces.
+    const transport = require("nodemailer").createTransport({ service: "gmail", auth: { user: process.env.AGENT_EMAIL_USER.trim(), pass: process.env.AGENT_EMAIL_APP_PASSWORD.replace(/\s+/g, "") } });
     await transport.sendMail({ from: `NextOffer <${process.env.AGENT_EMAIL_USER}>`, to, ...message, html: message.html + manage });
     return { sent: cards.length };
   },

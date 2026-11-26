@@ -53,8 +53,9 @@ function renderEmail(cards, { siteUrl = "", date = new Date() } = {}) {
 }
 
 async function sendEmail(db, evaluations, profile, { log = console.log, now = Date.now() } = {}) {
-  const user = process.env.AGENT_EMAIL_USER;
-  const pass = process.env.AGENT_EMAIL_APP_PASSWORD;
+  const user = String(process.env.AGENT_EMAIL_USER || "").trim();
+  // Google shows app passwords in groups of four; the login wants them without spaces.
+  const pass = String(process.env.AGENT_EMAIL_APP_PASSWORD || "").replace(/\s+/g, "");
   if (profile.email?.enabled === false) return { skipped: "disabled in profile" };
   if (!user || !pass) return { skipped: "AGENT_EMAIL_USER or AGENT_EMAIL_APP_PASSWORD not set" };
 

@@ -137,7 +137,11 @@ function extractFieldsInPage(opts) {
     const rawLabel = labelFor(el);
     if (type === "radio" || type === "checkbox") {
       const key = el.name || rawLabel;
-      const container = el.closest("fieldset, [role=radiogroup], [role=group]") || el.parentElement?.parentElement;
+      // The block around the options, if it holds only this question's options: a
+      // checkbox sitting straight in the form would otherwise borrow the first label
+      // on the page ("First Name") as its question.
+      const ownOnly = (box) => box && [...box.querySelectorAll("input, select, textarea")].every((f) => f === el || f.type === "hidden" || (el.name && f.name === el.name));
+      const container = el.closest("fieldset, [role=radiogroup], [role=group]") || [el.parentElement?.parentElement, el.parentElement].find(ownOnly) || null;
       const root = el.getRootNode();
       const groupLabel =
         clean(byIds(root, container?.getAttribute?.("aria-labelledby"))) ||
@@ -210,6 +214,46 @@ async function launchBrowser({ headless = true } = {}) {
   throw new Error(`Couldn't start Edge or Chrome: ${lastError?.message?.split("\n")[0]}`);
 }
 
+// A browser with a profile that persists between runs (cookies, history), on your
+// own machine: to a job site it looks like a returning visitor on a home
+// connection, which sees far fewer CAPTCHAs than a fresh cloud browser. To the
+// filler it looks like an ordinary browser: each "context" is a set of tabs in the
+// one profile, closed tab by tab.
+async function launchPersistentBrowser({ userDataDir, headless = true } = {}) {
+  const { chromium } = require("playwright-core");
+  let context = null;
+  let lastError;
+  for (const channel of BROWSER_CHANNELS) {
+    try {
+      context = await chromium.launchPersistentContext(userDataDir, { channel, headless, locale: "en-IN", viewport: { width: 1280, height: 900 } });
+      break;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  if (!context) throw new Error(`Couldn't start Edge or Chrome: ${lastError?.message?.split("\n")[0]}`);
+  return {
+    contexts: () => [context],
+    async newContext() {
+      const pages = [];
+      return {
+        async newPage() {
+          const page = await context.newPage();
+          pages.push(page);
+          return page;
+        },
+        pages: () => pages,
+        async close() {
+          for (const page of pages) await page.close().catch(() => {});
+        },
+      };
+    },
+    async close() {
+      await context.close().catch(() => {});
+    },
+  };
+}
+
 async function readInBrowser(browser, app) {
   const context = await browser.newContext({ locale: "en-IN", viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
@@ -239,4 +283,4 @@ async function readInBrowser(browser, app) {
   }
 }
 
-module.exports = { extractFieldsInPage, formUrlFor, launchBrowser, readGreenhouse, readInBrowser };
+module.exports = { extractFieldsInPage, formUrlFor, launchBrowser, launchPersistentBrowser, readGreenhouse, readInBrowser };

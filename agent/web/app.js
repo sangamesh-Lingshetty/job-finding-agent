@@ -1399,7 +1399,7 @@ B.E. Computer Science, 2023`;
   }
 
   function profileForm(st) {
-    const groups = [["contact", "Contact"], ["links", "Links"], ["work", "Work and pay"], ["answers", "Standard questions"]];
+    const groups = [["contact", "Contact"], ["links", "Links"], ["work", "Work and pay"], ["education", "Education"], ["answers", "Standard questions"], ["agent", "Let the agent finish forms without you"]];
     const field = (f) => {
       // Facts read from your resume fill empty fields, marked until you save.
       const suggested = st.profile[f.key] === undefined && applyUi.suggestions[f.key] !== undefined;
@@ -1472,7 +1472,7 @@ B.E. Computer Science, 2023`;
         <span><b>Pause everything</b> · stops all auto-apply for you, including the morning run. A form already being filled is finished; nothing new starts.</span>
       </label>
       ${queueNote(st.queue)}
-      <p class="muted auto-note">Runs by itself every morning after the 8:00 IST search. At most ${fmt(st.settings.dailyCap)} a day, one per company every ${fmt(st.settings.companyCooldownDays)} days. Never solves CAPTCHAs or logs in.</p>`;
+      <p class="muted auto-note">${st.settings.runner === "laptop" ? "Runs from your laptop at the times you scheduled (fewer CAPTCHAs on a home connection); the morning cloud run leaves your queue to it." : "Runs by itself every morning after the 8:00 IST search."} At most ${fmt(st.settings.dailyCap)} a day, one per company every ${fmt(st.settings.companyCooldownDays)} days. Never solves CAPTCHAs or logs in.</p>`;
   }
 
   // While a run is going, check back every few seconds and refresh when it ends.

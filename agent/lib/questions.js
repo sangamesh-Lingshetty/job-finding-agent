@@ -44,7 +44,104 @@ const has = (v) => v !== undefined && v !== null && String(v).trim() !== "";
 // Each rule: test(label) -> resolve(ctx) returning { answer } | { missing: "profile field label" } | { needsYou: reason }.
 // Questions about you run first, so a yes/no question that happens to mention
 // "email" or "company" is never answered with a contact detail.
+// Helpers for the one-time-facts rules.
+const AFFIRM = /^(?:yes|i agree|agree|i acknowledge|acknowledged?|i confirm|confirm(?:ed)?|i understand|understood|accept(?:ed)?|i have read|i accept|i consent)\b/i;
+const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+// A skill that names (or implies) a programming language.
+const LANGUAGE_OF = {
+  javascript: "JavaScript", "node.js": "JavaScript", nodejs: "JavaScript", node: "JavaScript", typescript: "TypeScript",
+  python: "Python", java: "Java", go: "Go", golang: "Go", "c#": "C#", ".net": "C#", "c++": "C++", ruby: "Ruby",
+  kotlin: "Kotlin", rust: "Rust", php: "PHP", scala: "Scala", swift: "Swift", elixir: "Elixir",
+};
+const COUNTRY_NAMES = {
+  india: ["india"],
+  "united kingdom": ["uk", "u k", "united kingdom", "england", "britain", "great britain", "scotland", "wales"],
+  "united states": ["us", "u s", "usa", "united states", "america"],
+  canada: ["canada"], germany: ["germany"], singapore: ["singapore"], australia: ["australia"], ireland: ["ireland"],
+  netherlands: ["netherlands"], france: ["france"], spain: ["spain"], uae: ["uae", "united arab emirates", "dubai"],
+};
+function countryKey(text) {
+  const words = ` ${String(text).toLowerCase().replace(/[^a-z ]+/g, " ").replace(/\s+/g, " ").trim()} `;
+  return Object.entries(COUNTRY_NAMES).find(([, names]) => names.some((name) => words.includes(` ${name} `)))?.[0] || null;
+}
+
 const RULES = [
+  // ---- One-time facts and consents. On 26 Nov 2026 these were most of the 47
+  // questions holding 13 real applications: privacy acknowledgements, "do you know
+  // anyone here", education, "how did you hear about us", "over 5 years of Java?".
+  { id: "consent", test: /\bi (?:have read|acknowledge|agree|consent|confirm|certify|understand)\b|please (?:confirm|acknowledge|review)\b.*\b(?:agree|privacy|policy|notice|terms|nda|declaration)|\backnowledg|privacy (?:notice|policy|statement)|^privacy$|terms (?:and|&) conditions|lie detector|indicate your agreement/i,
+    resolve: ({ profile, options, label }) => {
+      if (!has(profile.acceptConsents)) return { missing: "Agree to standard privacy notices (apply profile)" };
+      if (!yes(profile.acceptConsents)) return { needsYou: "Asks for your agreement" };
+      if (/typ(?:e|ing) your (?:full )?name|full name below|signature/i.test(label)) return has(profile.fullName) ? { answer: profile.fullName } : { missing: "Full name" };
+      if (options.length) {
+        const agree = options.find((option) => AFFIRM.test(String(option).trim()));
+        return agree ? { answer: agree } : { needsYou: "Couldn't find the option that agrees" };
+      }
+      return { answer: "Yes" };
+    } },
+  { id: "knows_employees", test: /\b(?:do you (?:know|have)|are you (?:related|friends?)|any (?:family|friends|relatives))\b.*\b(?:employ|work(?:s|ing)? (?:at|for|with)|current|former|staff|consultant)|\brelatives? (?:employed|working)|referred by (?:a|an) (?:current )?employee/i,
+    resolve: ({ profile, options }) => {
+      if (!has(profile.knowsEmployees)) return { missing: "Do you know anyone at the companies you apply to? (apply profile)" };
+      if (yes(profile.knowsEmployees)) return { needsYou: "You know people at some companies: answer this one yourself" };
+      const option = pickOption(options, "no");
+      return option ? { answer: option } : { needsYou: "Couldn't match the answer options" };
+    } },
+  // "Have you been working with Java for over five years?" with 1.8 years in total
+  // is a plain no. Asked for fewer years than you have, it's yours to answer.
+  { id: "years_over", test: /\b(?:over|more than|at least|minimum of|in excess of)\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*\+?\s*years?|\b\d+\s*\+\s*years?/i,
+    resolve: ({ profile, options, label }) => {
+      if (!YES_NO_QUESTION.test(label)) return null;
+      const said = (label.match(/\b(?:over|more than|at least|minimum of|in excess of)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten)|\b(\d+)\s*\+\s*years?/i) || []).slice(1).find(Boolean);
+      const wanted = Number(NUMBER_WORDS[String(said).toLowerCase()] ?? said);
+      if (!Number.isFinite(wanted)) return null;
+      if (!has(profile.totalYears)) return { missing: "Total experience (years)" };
+      if (wanted <= Number(profile.totalYears)) return null;
+      const option = pickOption(options, "no");
+      return option ? { answer: option } : { needsYou: "Couldn't match the answer options" };
+    } },
+  // The agent applies from the company's own careers page, so that is the true answer.
+  { id: "how_heard", test: /how did you (?:first )?(?:hear|learn|find out|come across|find|discover|get to know)|where did you (?:first )?(?:hear|find|see|learn)|source of (?:your )?application|referral source/i,
+    resolve: ({ options }) => {
+      if (!options.length) return { answer: "Company careers page" };
+      for (const prefer of [/company (?:web ?site|careers?)|careers? (?:page|site|website)|corporate (?:web)?site/i, /web ?site/i, /job board|online|internet/i, /^other\b/i]) {
+        const hit = options.find((option) => prefer.test(option));
+        if (hit) return { answer: hit };
+      }
+      return { needsYou: "Couldn't match the answer options" };
+    } },
+  { id: "university", test: /^(?:name of (?:your )?)?(?:university|college|institution)(?: name| attended)?\b|which (?:university|college)|where did you (?:study|graduate)/i,
+    resolve: ({ profile }) => (has(profile.university) ? { answer: profile.university } : { missing: "University / college" }) },
+  { id: "degree", test: /^(?:highest )?(?:degree|qualification|level of education|education level)\b|field of study|^major\b|what (?:is|was) your degree/i,
+    resolve: ({ profile }) => (has(profile.degree) ? { answer: profile.degree } : { missing: "Degree and field" }) },
+  { id: "graduation_year", test: /graduation (?:year|date)|year of (?:graduation|passing)|(?:when|what year) did you graduate|passing year/i,
+    resolve: ({ profile }) => (has(profile.graduationYear) ? { answer: String(profile.graduationYear) } : { missing: "Graduation year" }) },
+  { id: "cgpa", test: /\bc?gpa\b|grade point average|degree (?:result|classification|grade)|indicate your result|score degrees/i,
+    resolve: ({ profile }) => (has(profile.cgpa) ? { answer: `${profile.cgpa}/10` } : { missing: "CGPA (10-point scale)" }) },
+  // A short "strongest language?" comes from your skills; a long one is an essay.
+  { id: "strongest_language", test: /(?:strongest|primary|main|preferred|best|favou?rite|most (?:comfortable|proficient|experienced|familiar))\s+(?:programming |coding )?languages?/i,
+    resolve: ({ skills = [], question }) => {
+      if (question?.type === "long_text") return null;
+      const languages = skills.map((skill) => LANGUAGE_OF[String(skill).toLowerCase()]).filter(Boolean);
+      const unique = [...new Set(languages)];
+      if (!unique.length) return { needsYou: "No programming language in your skills" };
+      return { answer: unique.slice(0, 2).join(" / ") };
+    } },
+  { id: "country_work", test: /(?:which|what) country (?:do|are) you (?:currently )?(?:work|live|reside|based|located)|in which country do you (?:currently )?(?:work|live|reside)|where will you be (?:located|based|working)|where are you (?:currently )?(?:located|based|working) from/i,
+    resolve: ({ profile, label }) => {
+      if (!has(profile.country)) return { missing: "Country you live in" };
+      if (/^where/i.test(label) || /where will you be/i.test(label)) return { answer: [profile.city, profile.country].filter(Boolean).join(", ") };
+      return { answer: profile.country };
+    } },
+  // "Are you based in the UK?" follows from the country you live in (cities: based_in_city).
+  { id: "based_in_country", test: /^(?:are you|do you)\s+(?:currently\s+)?(?:based|located|living|residing|live|reside)\s+in\s+(?:the\s+)?[a-z .]+\??$/i,
+    resolve: ({ profile, options, label }) => {
+      const asked = countryKey(label.replace(/^(?:are you|do you)\s+(?:currently\s+)?(?:based|located|living|residing|live|reside)\s+in\s+/i, ""));
+      if (!asked) return null;
+      if (!has(profile.country)) return { missing: "Country you live in" };
+      const option = pickOption(options, countryKey(profile.country) === asked ? "yes" : "no");
+      return option ? { answer: option } : { needsYou: "Couldn't match the answer options" };
+    } },
   { id: "based_in_city", test: /are you (?:currently )?(?:based|located|living) in|do you (?:currently )?live in|willing to work from (?:our )?(\w+) office/i,
     resolve: ({ profile, label, options }) => {
       const asked = cityKey(label);
@@ -92,10 +189,10 @@ const RULES = [
       const option = pickOption(options, worked ? "yes" : "no");
       return option ? { answer: option } : { needsYou: "Couldn't match the answer options" };
     } },
-  { id: "notice", test: /notice period|how soon can you (?:join|start)|earliest (?:start|joining) date|when can you (?:join|start)|when (?:are|would) you (?:be )?available to (?:start|join)|(?:availability|available) to (?:start|join)/i, resolve: ({ profile }) => (has(profile.noticeDays) ? { answer: Number(profile.noticeDays) === 0 ? "Immediate" : `${profile.noticeDays} days` } : { missing: "Notice period" }) },
+  { id: "notice", test: /notice period|earliest (?:by when |date )?(?:you )?can (?:you )?(?:join|start)|how soon can you (?:join|start)|earliest (?:start|joining) date|when can you (?:join|start)|when (?:are|would) you (?:be )?available to (?:start|join)|(?:availability|available) to (?:start|join)/i, resolve: ({ profile }) => (has(profile.noticeDays) ? { answer: Number(profile.noticeDays) === 0 ? "Immediate" : `${profile.noticeDays} days` } : { missing: "Notice period" }) },
   { id: "current_ctc", test: /current (?:total )?(?:annual |yearly )?(?:ctc|salary|compensation|package|pay)|current annual|present (?:ctc|salary)/i, resolve: ({ profile }) => (has(profile.currentCtcLpa) ? { answer: `${profile.currentCtcLpa} LPA` } : { missing: "Current CTC" }) },
   { id: "expected_ctc", test: /(?:expected|desired) (?:total )?(?:annual |yearly )?(?:ctc|salary|compensation|package|pay)|salary expectation/i, resolve: ({ profile }) => (has(profile.expectedCtcLpa) ? { answer: `${profile.expectedCtcLpa} LPA` } : { missing: "Expected CTC" }) },
-  { id: "years", test: /years of (?:professional |relevant |total )?experience|how many years|total experience/i, resolve: ({ profile }) => (has(profile.totalYears) ? { answer: String(profile.totalYears) } : { missing: "Total experience (years)" }) },
+  { id: "years", test: /duration of (?:your )?(?:relevant |total )?(?:work )?experience|experience \(in years\)|years of (?:professional |relevant |total )?experience|how many years|total experience/i, resolve: ({ profile }) => (has(profile.totalYears) ? { answer: String(profile.totalYears) } : { missing: "Total experience (years)" }) },
   { id: "relocate", test: /relocat/i,
     resolve: ({ profile, options }) => {
       if (!has(profile.willingToRelocate)) return { missing: "Willing to relocate?" };
@@ -120,9 +217,19 @@ const RULES = [
       return option ? { answer: option } : options.length ? { needsYou: "Couldn't match the answer options" } : { answer: choice };
     } },
   { id: "diversity", test: /race|ethnic|veteran|disabilit|sexual orientation|transgender|hispanic|latino/i,
-    resolve: ({ options }) => {
+    resolve: ({ options, profile, label }) => {
       const option = pickOption(options, "decline");
-      return option ? { answer: option } : { needsYou: "Diversity question without a 'prefer not to say' option" };
+      if (option) return { answer: option };
+      // Veteran status is also a fact: "not a veteran" when you said so.
+      if (/veteran/i.test(label) && profile.veteran === "no") {
+        const not = options.find((o) => /not a (?:protected )?veteran|^i am not\b|^no\b/i.test(String(o).trim()));
+        if (not) return { answer: not };
+        if (!options.length) return { answer: "I am not a protected veteran" };
+      }
+      // A searchable dropdown's choices are only known once it opens: the filler
+      // picks its "decline" choice there, and stops if there isn't one.
+      if (!options.length) return { answer: "Prefer not to say" };
+      return { needsYou: "Diversity question without a 'prefer not to say' option" };
     } },
   // Contact and identity fields; anchored so they only match the field itself.
   { id: "first_name", test: /^(?:preferred\s+)?first\s*name|^given name|^forename/i, resolve: ({ profile }) => (has(profile.fullName) ? { answer: nameParts(profile.fullName).first } : { missing: "Full name" }) },
@@ -222,7 +329,7 @@ function classifyQuestion(question, ctx) {
     // A yes/no question about a fact ("Have you resigned from your current employer?",
     // "Do you have 3+ years of experience?") isn't answered with the fact itself.
     if (FACT_RULES.has(rule.id) && YES_NO_QUESTION.test(label)) continue;
-    const result = rule.resolve({ ...ctx, label, options });
+    const result = rule.resolve({ ...ctx, label, options, question });
     if (!result) continue;
     // Pay: the choice whose range holds your figure ("16,00,000 to 20,00,000 per year").
     if (result.answer !== undefined && options.length && (rule.id === "current_ctc" || rule.id === "expected_ctc")

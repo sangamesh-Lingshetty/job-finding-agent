@@ -12,6 +12,7 @@ const apps = require("./applications");
 const { classifyQuestion, numberIn, numericOption, salaryOption } = require("./questions");
 const { extractFieldsInPage, formUrlFor, launchBrowser } = require("./forms");
 const { INDIA_CITIES } = require("./location");
+const { formForbidsAi, providerFrom, reusable, writeAnswer } = require("./answerWriter");
 
 const SCREEN_DIR = path.join(__dirname, "..", "data", "screens");
 // Bumped whenever filling changes in a way that can turn an earlier "needs you"
@@ -187,8 +188,33 @@ async function pickFromCombobox(page, field, answer) {
     }
     await field.press("Escape").catch(() => {});
   }
+  // A consent answered "Yes" picks the choice that agrees ("I acknowledge"); a
+  // diversity answer picks the choice that declines, or "not a veteran". Never
+  // anything else: no matching choice, no answer.
+  const kindOf = /^yes$/i.test(String(answer).trim()) ? AGREE_CHOICE : /^prefer not to say$/i.test(String(answer).trim()) ? DECLINE_CHOICE : /not a protected veteran/i.test(String(answer)) ? NOT_VETERAN_CHOICE : null;
+  if (kindOf) {
+    await field.focus().catch(() => {});
+    await field.fill("").catch(() => {});
+    if ((await field.getAttribute("aria-expanded").catch(() => null)) !== "true") await field.press("ArrowDown").catch(() => {});
+    await page.waitForTimeout(600);
+    const list = await field.getAttribute("aria-controls").catch(() => null);
+    const scope = list ? page.locator(`[id="${list}"] [role=option]`) : page.locator("[role=option]:visible");
+    const options = (await scope.evaluateAll((els) => els.slice(0, 80).map((el) => el.innerText || el.textContent || "")).catch(() => [])).map((text) => text.replace(/\s+/g, " ").trim());
+    const index = options.findIndex((option) => kindOf.test(option));
+    if (index >= 0) {
+      await scope.nth(index).click({ timeout: 5000 }).catch(() => {});
+      await page.waitForTimeout(250);
+      const shown = norm(await field.evaluate((el) => `${el.value || ""} ${(el.closest("[class*=control]") || el.closest("[class*=container]") || el.parentElement?.parentElement)?.innerText || ""}`).catch(() => ""));
+      if (shown.includes(norm(options[index]).slice(0, 15))) return { ok: true };
+    }
+    await field.press("Escape").catch(() => {});
+  }
   return { ok: false, why: `None of the dropdown's choices matches your answer "${String(answer).slice(0, 40)}"` };
 }
+
+const AGREE_CHOICE = /^(?:yes|i agree|agree|i acknowledge|acknowledged?|i confirm|confirm(?:ed)?|i understand|understood|accept(?:ed)?|i have read|i accept|i consent)\b/i;
+const DECLINE_CHOICE = /decline|prefer not|rather not|do not wish|don'?t wish|not to (?:say|answer|disclose|self-identify)|choose not/i;
+const NOT_VETERAN_CHOICE = /not a (?:protected )?veteran|^i am not\b/i;
 
 // Returns { ok, why } (why: what stopped it, in words for the person).
 async function fillFieldDetailed(page, question, answer) {
@@ -227,6 +253,9 @@ async function fillFieldDetailed(page, question, answer) {
     // 16 only when the question itself asks in lakhs ("Current CTC (LPA)").
     const lakhs = String(answer).match(/^\s*(\d+(?:\.\d+)?)\s*LPA\s*$/i);
     if (lakhs && /\b(?:lpa|lakhs?|lacs?)\b/i.test(question.label || "")) answer = lakhs[1];
+    // A CGPA kept as "8.2/10" goes into a number box as 8.2.
+    const outOfTen = String(answer).match(/^\s*(\d+(?:\.\d+)?)\s*\/\s*10\s*$/);
+    if (outOfTen) answer = outOfTen[1];
     if (!/^\s*-?\d+(?:\.\d+)?\s*$/.test(answer)) return { ok: false, why: `This field takes a number only; your answer is "${String(answer).slice(0, 40)}"` };
     await first.fill(answer.trim(), { timeout: 5000 });
     return { ok: (await first.inputValue().catch(() => "")).trim().length > 0 };
@@ -368,20 +397,25 @@ function challengeInPage() {
 }
 
 // Greenhouse: "A verification code was sent to you@... enter the 8-character code".
-const EMAIL_CODE = /verification code (?:was|has been) sent|enter the d+[- ]character code|security code to (?:confirm|submit)/i;
+const EMAIL_CODE = /verification code (?:was|has been) sent|enter the \d+[- ]character code|security code to (?:confirm|submit)/i;
 
 // Presses the form's own Submit button and waits for the site to confirm.
 // Only called when every required field has an answer from your facts.
 // waitForPerson (watch mode, a window you can see): a CAPTCHA or an emailed code
 // after Submit is left for you to finish in that window; the agent waits up to
 // personMinutes for the confirmation. Unattended, it stops there and says why.
-async function submitAndConfirm(page, { timeoutMs = 45000, waitForPerson = false, personMinutes = 10, onUpdate = () => {} } = {}) {
+// codeReader (lib/mailCodes.js): when the site emails a security code, read it from
+// your inbox, type it in and submit again. company narrows which email is the one.
+async function submitAndConfirm(page, { timeoutMs = 45000, waitForPerson = false, personMinutes = 10, onUpdate = () => {}, codeReader = null, company = "" } = {}) {
   if (!(await page.evaluate(markSubmitInPage).catch(() => false))) return { outcome: "no_submit_button" };
   const button = page.locator("[data-nextoffer-submit='1']").first();
   const formUrl = page.url();
+  const clickedAt = Date.now();
   await button.click({ timeout: 10000 });
   let deadline = Date.now() + timeoutMs;
   let gate = null;
+  let codeTried = false;
+  let codeEntered = false;
   while (Date.now() < deadline) {
     await wait(1500);
     const snap = await page.evaluate(snapshotInPage, []).catch(() => null);
@@ -392,6 +426,20 @@ async function submitAndConfirm(page, { timeoutMs = 45000, waitForPerson = false
     } catch (_) {}
     if (snap && (urlConfirmed || (snap.marked === 0 && CONFIRM_TEXT.test(snap.text)))) return { outcome: "submitted", gate };
     const found = (await visibleChallenge(page)) || (await page.evaluate(challengeInPage).catch(() => false)) ? "captcha_challenge" : snap && EMAIL_CODE.test(snap.text) ? "email_code" : null;
+    if (found === "email_code" && codeReader && !codeTried) {
+      codeTried = true;
+      onUpdate({ phase: "code", message: "The site emailed a security code: reading it from your Gmail" });
+      const code = await codeReader({ since: clickedAt, company }).catch(() => null);
+      if (code && (await enterCode(page, code))) {
+        // "After you enter the code, resubmit your application."
+        if (await page.evaluate(markSubmitInPage).catch(() => false)) await page.locator("[data-nextoffer-submit='1']").first().click({ timeout: 10000 }).catch(() => {});
+        deadline = Date.now() + timeoutMs;
+        codeEntered = true;
+        continue;
+      }
+    }
+    // Code typed and resubmitted: the notice can linger while the site confirms.
+    if (found === "email_code" && codeEntered) continue;
     if (found && !gate) {
       gate = found;
       if (!waitForPerson) return { outcome: found };
@@ -403,6 +451,26 @@ async function submitAndConfirm(page, { timeoutMs = 45000, waitForPerson = false
   if (gate) return { outcome: gate };
   // The form is still there: usually a field the site rejected.
   return { outcome: "submit_unconfirmed" };
+}
+
+// Types a one-time code: into eight single-character boxes (Greenhouse), or one
+// code field. True when the boxes hold exactly the code.
+async function enterCode(page, code) {
+  const boxes = page.locator("input[maxlength='1']:visible");
+  const count = await boxes.count().catch(() => 0);
+  if (count >= code.length) {
+    for (let i = 0; i < code.length; i += 1) {
+      await boxes.nth(i).click({ timeout: 3000 }).catch(() => {});
+      await boxes.nth(i).fill("").catch(() => {});
+      await boxes.nth(i).pressSequentially(code[i], { delay: 40 }).catch(() => {});
+    }
+    const typed = (await boxes.evaluateAll((els) => els.map((el) => el.value || "")).catch(() => [])).join("");
+    return typed.slice(0, code.length).toUpperCase() === code.toUpperCase();
+  }
+  const single = page.locator("input[autocomplete='one-time-code']:visible, input[id*='security' i]:visible, input[name*='security' i]:visible, input[aria-label*='code' i]:visible, input[id*='code' i]:visible").first();
+  if (!(await single.count().catch(() => 0))) return false;
+  await single.fill(code).catch(() => {});
+  return (await single.inputValue().catch(() => "")).trim().toUpperCase() === code.toUpperCase();
 }
 
 function pageState(page) {
@@ -458,7 +526,10 @@ async function fillApplication(browser, store, userKey, app, options = {}) {
   const storedResume = options.resume !== undefined ? options.resume : await apps.resumeFilePath(store, userKey);
   const resume = storedResume && fs.existsSync(storedResume.file) ? storedResume : null;
   const answerBank = await apps.answerBankMap(store, userKey);
-  const ctx = { profile, resume, answerBank, job: { company: app.company, location: app.job_location || "", mode: app.mode } };
+  // Your skills (from the resume answers you saved) answer "strongest language?".
+  const searchAnswers = options.skills ? null : await apps.getSetting(store, userKey, "searchAnswers", {}).catch(() => ({}));
+  const skills = options.skills || [...(searchAnswers?.skillsPrimary || []), ...(searchAnswers?.skillsSecondary || [])];
+  const ctx = { profile, resume, answerBank, skills, job: { company: app.company, location: app.job_location || "", mode: app.mode } };
   // Greenhouse's API lists every dropdown's choices; the page often hides them.
   const stored = app.questions_json ? JSON.parse(app.questions_json).questions || [] : [];
   const storedOptions = new Map(stored.filter((q) => q.options?.length).map((q) => [apps.questionKey(q.label), q.options]));
@@ -505,6 +576,11 @@ async function fillApplication(browser, store, userKey, app, options = {}) {
       return result;
     };
     const items = [];
+    // AI-written answers: only if you turned them on, a provider key is set, and
+    // this form doesn't ask for answers in your own words without AI.
+    const writer = options.writeAnswer || writeAnswer;
+    const aiOn = profile.aiAnswers === "yes" && (Boolean(options.writeAnswer) || Boolean(providerFrom())) && !formForbidsAi(found.questions);
+    const aiAnswers = [];
     for (const question of found.questions) {
       if (!question.options?.length && storedOptions.has(apps.questionKey(question.label))) question.options = storedOptions.get(apps.questionKey(question.label));
       const item = classifyQuestion(question, ctx);
@@ -530,6 +606,24 @@ async function fillApplication(browser, store, userKey, app, options = {}) {
         if (!result.ok) {
           unfillable = true;
           need = result.why || "The form wouldn't take your saved answer";
+        }
+      } else if (question.required && item.status === "needs_you" && aiOn) {
+        // An open question nothing you saved answers: the AI writes it from your
+        // resume, or says it can't (then it's yours, as before).
+        const written = await writer(question, { profile, skills, resumeText: options.resumeText, job: { title: app.title, company: app.company, description: options.jobDescription } }).catch((error) => ({ needsPerson: true, why: error.message }));
+        if (written.answer) {
+          const result = await fill(question, written.answer);
+          state = result.ok ? "filled" : "needs";
+          if (result.ok) {
+            answers.set(question, written.answer);
+            aiAnswers.push({ question: question.label, answer: written.answer, provider: written.provider, reusable: reusable(question, app.company) });
+          } else {
+            unfillable = true;
+            need = result.why || "The form wouldn't take the written answer";
+          }
+        } else {
+          state = "needs";
+          need = written.why || need;
         }
       } else if (question.required) {
         state = "needs";
@@ -567,14 +661,14 @@ async function fillApplication(browser, store, userKey, app, options = {}) {
     fs.mkdirSync(screenDir, { recursive: true });
     const screenshot = path.join(screenDir, `app-${app.id}-filled.png`);
     await page.screenshot({ path: screenshot, fullPage: true }).catch(() => {});
-    const summary = { filled, total: items.length, needs: needs.map((i) => i.label), needsWhy: needs.map((i) => ({ label: i.label, why: i.need || "" })), unfilled: items.filter((i) => i.unfillable && i.required).map((i) => i.label), screenshot };
+    const summary = { aiAnswers, filled, total: items.length, needs: needs.map((i) => i.label), needsWhy: needs.map((i) => ({ label: i.label, why: i.need || "" })), unfilled: items.filter((i) => i.unfillable && i.required).map((i) => i.label), screenshot };
     // What the form asked, for the Auto-apply page's question list.
     const form = { questions: found.questions, captcha: found.captcha, formUrl: page.url() };
     if (!keepOpen) {
       if (!options.autoSubmit || needs.length) return { outcome: needs.length ? "needs_you" : "dry_run", ...summary, items, form };
       // Remove the agent's own banner and outlines so the site sees only the form.
       await page.evaluate(() => document.getElementById("nextoffer-banner")?.remove()).catch(() => {});
-      const sent = await submitAndConfirm(page, { waitForPerson: Boolean(options.waitForPerson), onUpdate });
+      const sent = await submitAndConfirm(page, { waitForPerson: Boolean(options.waitForPerson), onUpdate, codeReader: options.codeReader || null, company: app.company });
       const proof = path.join(screenDir, `app-${app.id}-${sent.outcome === "submitted" ? "submitted" : "after-submit"}.jpg`);
       await page.screenshot({ path: proof, type: "jpeg", quality: 60 }).catch(() => {});
       return { ...summary, items, form, outcome: sent.outcome, confirmation: proof };

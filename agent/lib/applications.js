@@ -61,6 +61,17 @@ const PROFILE_FIELDS = [
   { key: "needsSponsorship", label: "Need visa sponsorship?", group: "answers", type: "select", options: ["no", "yes"] },
   { key: "over18", label: "Are you 18 or older?", group: "answers", type: "select", options: ["yes", "no"] },
   { key: "gender", label: "Gender (diversity forms)", group: "answers", type: "select", options: ["prefer not to say", "male", "female", "non-binary"] },
+  { key: "knowsEmployees", label: "Do you know anyone working at the companies you apply to?", group: "answers", type: "select", options: ["no", "yes"] },
+  { key: "veteran", label: "Have you served in the military (veteran)?", group: "answers", type: "select", options: ["no", "yes"] },
+  // Education: asked on many forms (university, year, CGPA).
+  { key: "university", label: "University / college", group: "education", placeholder: "Visvesvaraya Technological University" },
+  { key: "degree", label: "Degree and field", group: "education", placeholder: "B.E. Computer Science" },
+  { key: "graduationYear", label: "Graduation year", group: "education", type: "number", placeholder: "2023" },
+  { key: "cgpa", label: "CGPA (10-point scale)", group: "education", type: "number", placeholder: "8.2" },
+  // One-time permissions that let the agent finish forms without you.
+  { key: "acceptConsents", label: "Agree to standard privacy notices and acknowledgements on application forms (and type your name where a form asks you to sign)", group: "agent", type: "select", options: ["no", "yes"] },
+  { key: "readCodes", label: "Read the security codes job sites email you (Greenhouse) from your Gmail and type them in", group: "agent", type: "select", options: ["no", "yes"] },
+  { key: "aiAnswers", label: "Let the agent write answers to open questions (\"Why us?\", \"Your experience with...\") from your resume, using a free AI model", group: "agent", type: "select", options: ["no", "yes"] },
 ];
 
 const now = () => new Date().toISOString();
@@ -107,9 +118,16 @@ async function saveApplySettings(store, userKey, input = {}) {
   }
   // The score is stored only once you choose one; until then the default applies,
   // so a better default reaches everyone who never changed it.
+  // Where applications are sent from: "cloud" (GitHub, the default) or "laptop"
+  // (your own connection, set by `run.js schedule-apply`).
+  if (input.runner !== undefined) {
+    if (!["cloud", "laptop"].includes(input.runner)) throw Object.assign(new Error("Runner must be cloud or laptop"), { status: 400 });
+    next.runner = input.runner;
+  }
   const stored = await getSetting(store, userKey, "applySettings", {});
   const saved = { autoSubmit: next.autoSubmit, dailyCap: next.dailyCap };
   if (input.minScore !== undefined || stored.minScore !== undefined) saved.minScore = next.minScore;
+  if (next.runner) saved.runner = next.runner;
   await setSetting(store, userKey, "applySettings", saved);
   return next;
 }

@@ -21,7 +21,7 @@ const FORM = `<!doctype html><html><body><form id="f" action="/thanks" method="g
   <fieldset><legend>Are you legally authorized to work in India? *</legend>
     <label><input type="radio" name="auth" value="1" required> Yes</label><label><input type="radio" name="auth" value="0"> No</label></fieldset>
   <label for="loc">Which city are you in? *</label><input id="loc" role="combobox" required autocomplete="off"><ul id="lb" role="listbox"></ul>
-  <label for="hear">How did you hear about us? *</label><input id="hear" name="hear" required>
+  <label for="hear">What are you most proud of building? *</label><input id="hear" name="hear" required>
   <button type="submit">Submit application</button>
 </form><script>
   window.submits = 0;
@@ -69,7 +69,11 @@ test("filler: types only your facts, never submits, and records your submit", { 
         if (update.phase === "waiting") page = browser.contexts().at(-1).pages()[0];
       },
     });
-    while (!page) await new Promise((resolve) => setTimeout(resolve, 100));
+    // If the agent stops before handing over, say why instead of hanging.
+    let early = null;
+    run.then((result) => { early = result; }, (error) => { early = { outcome: "error", error: error.message }; });
+    while (!page && !early) await new Promise((resolve) => setTimeout(resolve, 100));
+    assert.ok(page, `The agent stopped before waiting for you: ${JSON.stringify(early && { outcome: early.outcome, error: early.error, needs: early.needs, unfilled: early.unfilled })}`);
     const filled = await page.evaluate(() => ({
       name: `${fn.value} ${ln.value}`,
       email: em.value,
@@ -83,12 +87,12 @@ test("filler: types only your facts, never submits, and records your submit", { 
     assert.deepEqual(filled, { name: "Asha Rao", email: "asha@example.com", notice: "30 days", auth: "1", city: "Bengaluru", files: 1, hear: "", submits: 0 });
 
     // You answer the question the agent couldn't, then press Submit.
-    await page.fill("#hear", "A friend");
+    await page.fill("#hear", "A payments API");
     await new Promise((resolve) => setTimeout(resolve, 2500));
     await page.click("button[type=submit]");
     const result = await run;
     assert.equal(result.outcome, "submitted");
-    assert.deepEqual(result.learned, [{ question: "How did you hear about us?", answer: "A friend" }]);
+    assert.deepEqual(result.learned, [{ question: "What are you most proud of building?", answer: "A payments API" }]);
   } finally {
     await browser.close();
     server.close();

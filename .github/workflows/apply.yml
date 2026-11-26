@@ -59,6 +59,9 @@ jobs:
           AGENT_EMAIL_USER: ${{ secrets.AGENT_EMAIL_USER }}
           AGENT_EMAIL_APP_PASSWORD: ${{ secrets.AGENT_EMAIL_APP_PASSWORD }}
           AGENT_SITE_URL: ${{ secrets.AGENT_SITE_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           if [ -z "$SUPABASE_DB_URL" ]; then echo "::error::Add the SUPABASE_DB_URL secret first"; exit 1; fi
           FLAGS=""

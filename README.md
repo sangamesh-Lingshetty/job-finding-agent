@@ -81,9 +81,19 @@ kill switch and per-host advisory locks keep it polite. The filler only ever typ
 maps ranges ("1.8 years" → "1-2 years", "16 LPA" → the right rupee band), verifies the resume upload, picks the
 real Submit button, and never sends a form with a guessed answer.
 
-**Honest at the last step.** Some sites put a CAPTCHA or an emailed code *after* Submit. The agent never solves
-either. Unattended runs record "filled, finish it yourself" with a screenshot; a watch mode on the person's
-laptop fills and submits, waits for them to clear the check, then confirms. Human-in-the-loop by design.
+**Finishing without the person, honestly.** In the first week every complete form stopped after Submit or on
+an open question; screenshots showed why, and each cause has a fix that needs no paid service:
+
+- *Emailed security code (Greenhouse):* read from the person's own Gmail over IMAP, only mail that arrived
+  after this Submit and names this company, typed into the code boxes, form resubmitted.
+- *Open questions ("Tell us about working remotely"):* written from the person's resume by a free model
+  (Gemini, Groq or OpenRouter). Personal facts (pay, dates, visa, grades) never reach the model, a reply that
+  isn't grounded comes back as "needs you", and a form that asks for answers without AI gets none.
+- *CAPTCHA on cloud IPs (Lever's hCaptcha):* a scheduled run on the person's laptop with a persistent browser
+  profile; a form that still shows one waits for a `--watch` run, where the person ticks it. The agent never
+  solves a CAPTCHA, logs in, or automates LinkedIn.
+
+Each of these is opt-in per person, and every AI answer is in the application's history.
 
 **Operable.** The pipeline is idempotent and degrades instead of dying. An on-time trigger starts it at 06:30 IST,
 and GitHub's late schedule skips itself. Every run ends with a per-site crawl line, and every account gets a
@@ -150,6 +160,7 @@ cp agent/profile.example.json agent/profile.json
 node agent/run.js daily                                   # crawl, rank, digest
 node agent/run.js serve                                   # http://localhost:4321
 node agent/run.js apply --user=<id> --watch               # fill + submit; you clear any CAPTCHA
+node agent/run.js schedule-apply --user=<id>              # apply from this laptop at 10:00 and 19:00 (Windows)
 node agent/run.js sources-report --user=<id>              # what each source adds, measured
 node agent/run.js eval-ranking --user=<id>                # precision@10 of both rankers
 ```
@@ -162,7 +173,8 @@ Node 22.5+, no paid services. Hosted setup (Supabase, Vercel, GitHub secrets, Go
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | Vercel | Sign-in, account deletion |
 | `SUPABASE_DB_URL` | Vercel, GitHub, `.env` | All user data (transaction pooler) |
 | `GITHUB_DISPATCH_TOKEN`, `GITHUB_REPOSITORY` | Vercel | "Apply now" and the 06:30 trigger |
-| `AGENT_EMAIL_USER`, `AGENT_EMAIL_APP_PASSWORD` | GitHub | Morning and "applied for you" emails |
+| `AGENT_EMAIL_USER`, `AGENT_EMAIL_APP_PASSWORD` | GitHub, `.env` | Morning emails; reading the owner's security codes |
+| `GEMINI_API_KEY` (or `GROQ_API_KEY`, `OPENROUTER_API_KEY`) | GitHub, `.env` | AI-written answers (free tiers) |
 | `TELEGRAM_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` | Vercel, GitHub | Telegram alerts |
 | `ADMIN_EMAILS`, `CRON_SECRET` (optional) | Vercel | Admin page; locking the trigger |
 

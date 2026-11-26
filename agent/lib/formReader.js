@@ -14,6 +14,8 @@ async function reclassify(store, userKey) {
   const profile = await apps.getApplyProfile(store, userKey);
   const resume = await apps.resumeInfo(store, userKey);
   const answerBank = await apps.answerBankMap(store, userKey);
+  const saved = await apps.getSetting(store, userKey, "searchAnswers", {}).catch(() => ({}));
+  const skills = [...(saved?.skillsPrimary || []), ...(saved?.skillsSecondary || [])];
   const rows = await store.all(
     "SELECT * FROM applications WHERE user_key = ? AND lane = 'auto' AND status IN ('ready', 'needs_you') AND questions_json IS NOT NULL",
     [userKey],
@@ -22,7 +24,7 @@ async function reclassify(store, userKey) {
   for (const row of rows) {
     const form = JSON.parse(row.questions_json);
     if (!form.questions?.length) continue;
-    const result = classifyForm(form.questions, { profile, resume, answerBank, job: { company: row.company, location: row.job_location || "", mode: row.mode } });
+    const result = classifyForm(form.questions, { profile, resume, answerBank, skills, job: { company: row.company, location: row.job_location || "", mode: row.mode } });
     // Sorting the questions can't see what only the browser found: your answer
     // exists but the form wouldn't take it (a dropdown without that choice, a
     // number-only field). Those stay "needs you" until the next browser attempt.

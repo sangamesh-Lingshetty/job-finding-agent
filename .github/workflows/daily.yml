@@ -35,7 +35,7 @@ name: NextOffer daily
 #                                                    16-letter app password; without them no
 #                                                    email goes out at all (the run says so)
 #   TELEGRAM_TOKEN, AGENT_TELEGRAM_CHAT_ID           optional, for Telegram
-# Optional secrets: AGENT_EMAIL_TO, AGENT_SITE_URL, OPENROUTER_API_KEY
+# Optional secrets: AGENT_EMAIL_TO, AGENT_SITE_URL, GEMINI_API_KEY (or GROQ_API_KEY / OPENROUTER_API_KEY)
 
 on:
   schedule:
@@ -208,6 +208,10 @@ jobs:
           AGENT_EMAIL_USER: ${{ secrets.AGENT_EMAIL_USER }}
           AGENT_EMAIL_APP_PASSWORD: ${{ secrets.AGENT_EMAIL_APP_PASSWORD }}
           AGENT_SITE_URL: ${{ secrets.AGENT_SITE_URL }}
+          # Free AI for answers to open questions (only for people who turned it on).
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           if [ -z "$SUPABASE_DB_URL" ]; then echo "::warning::Skipped: the database isn't reachable (see the 'Check the database' step)"; exit 0; fi
           node agent/run.js apply --all-users

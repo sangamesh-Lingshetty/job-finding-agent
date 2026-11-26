@@ -164,7 +164,7 @@ async function runQueue(store, userKey, { dryRun = false, limit = 30, log = cons
   if (await queue.isPaused(store, userKey)) return finish("Auto-apply is paused. Turn it back on to continue.");
   // You apply from your laptop: the cloud run leaves your queue to it (it would only
   // meet the CAPTCHAs that a home connection mostly doesn't).
-  if (settings.runner === "laptop" && process.env.GITHUB_ACTIONS === "true") return finish("You apply from your laptop; the cloud run leaves your queue to it.");
+  if (settings.runner === "laptop" && process.env.GITHUB_ACTIONS === "true" && !local) return finish("You apply from your laptop; the cloud run leaves your queue to it.");
   const completeness = await apps.profileCompleteness(store, userKey);
   if (!completeness.ready) return finish(`Finish your apply profile first: ${completeness.missing.join(", ")}`);
   let room = settings.dailyCap - (await appliedToday(store, userKey));

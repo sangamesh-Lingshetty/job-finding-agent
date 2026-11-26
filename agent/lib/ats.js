@@ -1,7 +1,7 @@
 "use strict";
 
 const path = require("node:path");
-const { clean, htmlToText, parseRelativePosted, requestWithRetry, toIso } = require("./util");
+const { clean, decodeEntities, htmlToText, parseRelativePosted, requestWithRetry, toIso } = require("./util");
 
 // Each adapter returns { jobs, complete, totalJobs }.
 //  - jobs: normalized list rows (description may be empty; see hydrate()).
@@ -262,6 +262,112 @@ const recruitee = {
   },
 };
 
+// "1-3 years", "5+ years", "Fresher", "0 - 1 year" -> { expMin, expMax }.
+function experienceFromText(value) {
+  const text = String(value || "").toLowerCase();
+  const range = text.match(/(\d+(?:\.\d+)?)\s*(?:-|–|to)\s*(\d+(?:\.\d+)?)/);
+  if (range) return { expMin: Number(range[1]), expMax: Number(range[2]) };
+  const plus = text.match(/(\d+(?:\.\d+)?)\s*\+/);
+  if (plus) return { expMin: Number(plus[1]), expMax: null };
+  if (/fresher|entry|no experience/.test(text)) return { expMin: 0, expMax: 1 };
+  return { expMin: null, expMax: null };
+}
+
+const slugify = (text) => String(text || "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "job";
+
+// Zoho Recruit (popular with Indian companies, *.zohorecruit.in/.com): the careers
+// page carries every published job as JSON in <input type="hidden" id="jobs">
+// (checked on real pages, Nov 2026; the RSS feed is off for most companies).
+// null when the page has no job list at all; [] when the company has no openings.
+function parseZohoJobs(html) {
+  for (const input of String(html || "").match(/<input\b[^>]*>/g) || []) {
+    const isList = /\bid="jobs"/.test(input);
+    if (!isList && !/Posting_Title/.test(input)) continue;
+    const value = (input.match(/\bvalue="([^"]*)"/) || [])[1];
+    if (value === undefined || (!isList && !/Posting_Title/.test(value))) continue;
+    try {
+      const rows = JSON.parse(decodeEntities(value) || "[]");
+      if (Array.isArray(rows)) return rows;
+    } catch (_) {
+      // a different hidden field; keep looking
+    }
+  }
+  return null;
+}
+
+const zoho = {
+  async list(board) {
+    const html = await requestWithRetry(board.slug, { as: "text", timeoutMs: 30000 });
+    const rows = parseZohoJobs(html);
+    // A careers page without the job list (portal removed or renamed): gone, not an
+    // error. Only Zoho's own removal wording counts: every page has "Oops" in its images.
+    if (!rows) throw Object.assign(new Error("No Zoho Recruit job list on this page"), { status: /joblist has been removed|portal (?:is )?(?:not available|disabled)|page (?:you are looking for )?(?:does not|doesn't) exist/i.test(html) ? 404 : 0 });
+    const host = new URL(board.slug).host;
+    // Publish is the switch that lists a job; Keep_on_Career_Site=false jobs still show
+    // (checked on a live page, 27 Nov 2026), so it isn't a filter.
+    const jobs = rows
+      .filter((row) => row.Publish !== false && row.id && row.Posting_Title)
+      .map((row) => {
+        const location = clean([row.City, row.State, row.Country].filter(Boolean).join(", "), 300);
+        const remote = row.Remote_Job === true;
+        return {
+          externalId: String(row.id),
+          title: clean(row.Posting_Title, 300),
+          company: board.name || host.split(".")[0],
+          location,
+          locations: unique([location, clean(row.City, 100)]),
+          countryCodes: unique([countryCode(row.Country)]),
+          workplaceType: remote ? "remote" : null,
+          remote: remote ? true : null,
+          url: `${board.slug}/${row.id}/${slugify(row.Posting_Title)}?source=CareerSite`,
+          description: htmlToText(row.Job_Description, 12000),
+          postedAt: toIso(row.Date_Opened),
+          detailRef: null,
+          ...experienceFromText(row.Work_Experience),
+        };
+      });
+    return { jobs, complete: true, totalJobs: jobs.length };
+  },
+};
+
+// Freshteam (Freshworks' ATS, *.freshteam.com): a public jobs widget feed with
+// offices as "branches". A company that left answers with a normal page saying
+// it "couldn't find" the domain: that board is gone.
+function parseFreshteam(text) {
+  const body = String(text || "").trim();
+  if (!body.startsWith("{")) throw Object.assign(new Error("Freshteam board not found"), { status: /couldn't find|could not find/i.test(body) ? 404 : 0 });
+  return JSON.parse(body);
+}
+
+const freshteam = {
+  async list(board) {
+    const data = parseFreshteam(await requestWithRetry(`https://${board.slug}/hire/widgets/jobs.json`, { as: "text" }));
+    const branches = new Map((data.branches || []).map((branch) => [branch.id, branch]));
+    const jobs = (data.jobs || [])
+      .filter((job) => !job.deleted && job.title && job.url)
+      .map((job) => {
+        const branch = branches.get(job.branch_id) || {};
+        const office = clean([branch.city, branch.state].filter(Boolean).join(", ") || branch.location, 300);
+        const remotePlaces = clean(job.preferred_remote_job_locations, 200);
+        return {
+          externalId: String(job.id),
+          title: clean(job.title, 300),
+          company: board.name || board.slug.split(".")[0],
+          location: clean([office, branch.country_code].filter(Boolean).join(", "), 300),
+          locations: unique([office, clean(branch.location, 200), remotePlaces]),
+          countryCodes: unique([countryCode(branch.country_code)]),
+          workplaceType: job.remote ? "remote" : null,
+          remote: job.remote ? true : null,
+          url: job.url,
+          description: htmlToText(job.description, 12000),
+          postedAt: toIso(job.created_at),
+          detailRef: null,
+        };
+      });
+    return { jobs, complete: true, totalJobs: jobs.length };
+  },
+};
+
 function parseWorkdaySlug(slug) {
   const url = new URL(slug);
   return { host: url.host, tenant: url.host.split(".")[0], site: url.pathname.split("/").filter(Boolean)[0] };
@@ -418,8 +524,10 @@ const ADAPTERS = {
   recruitee,
   workday,
   darwinbox,
+  zoho,
+  freshteam,
   keka: radarAdapter("keka", (board) => board.slug),
   oracle: radarAdapter("oracle_cloud", (board) => board.slug),
 };
 
-module.exports = { ADAPTERS, countryCode };
+module.exports = { ADAPTERS, countryCode, experienceFromText, parseFreshteam, parseZohoJobs };

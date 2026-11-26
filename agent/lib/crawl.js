@@ -26,12 +26,16 @@ const ATS_LIMITS = {
   // seconds at 24 parallel requests): three at a time, a little apart.
   workday: { concurrency: 3, gapMs: 300 },
   keka: { concurrency: 4, gapMs: 0 },
+  // Zoho Recruit careers pages are ~360 KB each (the job list is embedded): three at a time.
+  zoho: { concurrency: 3, gapMs: 300 },
+  freshteam: { concurrency: 3, gapMs: 200 },
   // Remote-job feeds: one request at a time each (they page internally, politely).
   himalayas: { concurrency: 1, gapMs: 0 },
   jobicy: { concurrency: 1, gapMs: 0 },
   remoteok: { concurrency: 1, gapMs: 0 },
   remotive: { concurrency: 1, gapMs: 0 },
   weworkremotely: { concurrency: 1, gapMs: 0 },
+  realworkfromanywhere: { concurrency: 1, gapMs: 0 },
   hn: { concurrency: 1, gapMs: 0 },
 };
 // How long one board may take. Himalayas pages ~350 times, 1.5 s apart, waiting out

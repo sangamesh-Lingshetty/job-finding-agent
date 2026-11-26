@@ -311,7 +311,40 @@ const hn = {
   },
 };
 
-const FEED_ADAPTERS = { himalayas, jobicy, remoteok, remotive, weworkremotely, hn };
+// ---------- Real Work From Anywhere ----------
+
+// RSS of remote jobs the companies say can be done from any country (so open to
+// India), ~130 at a time; titles read "Role at Company" (checked 27 Nov 2026).
+function parseRwfa(xml) {
+  return String(xml || "")
+    .split(/<item>/)
+    .slice(1)
+    .map((item) => {
+      const pick = (tag) => (item.match(new RegExp(`<${tag}>\\s*(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?\\s*</${tag}>`)) || [])[1] || "";
+      const heading = clean(decodeEntities(pick("title")), 400);
+      const at = heading.lastIndexOf(" at ");
+      const url = clean(pick("link") || pick("guid"), 500);
+      if (at <= 0 || !/^https?:\/\//.test(url)) return null;
+      return job({
+        id: url.replace(/\/+$/, "").split("/").pop(),
+        title: heading.slice(0, at).replace(/\s*\(remote\)\s*$/i, ""),
+        company: heading.slice(at + 4),
+        where: remoteWhere([]),
+        url,
+        description: htmlToText(pick("description"), 10000),
+        postedAt: toIso(pick("pubDate")),
+      });
+    });
+}
+
+const realworkfromanywhere = {
+  async list() {
+    const jobs = keepOpen(parseRwfa(await get("https://www.realworkfromanywhere.com/rss.xml", { as: "text" })));
+    return { jobs, complete: true, totalJobs: jobs.length };
+  },
+};
+
+const FEED_ADAPTERS = { himalayas, jobicy, remoteok, remotive, weworkremotely, hn, realworkfromanywhere };
 
 const FEED_BOARDS = [
   { id: "himalayas:himalayas", ats: "himalayas", slug: "himalayas", name: "Himalayas", url: "https://himalayas.app/jobs" },
@@ -320,11 +353,12 @@ const FEED_BOARDS = [
   { id: "remotive:remotive", ats: "remotive", slug: "remotive", name: "Remotive", url: "https://remotive.com" },
   { id: "weworkremotely:weworkremotely", ats: "weworkremotely", slug: "weworkremotely", name: "We Work Remotely", url: "https://weworkremotely.com" },
   { id: "hn:whoishiring", ats: "hn", slug: "whoishiring", name: "Hacker News: Who is hiring?", url: "https://news.ycombinator.com/submitted?id=whoishiring" },
+  { id: "realworkfromanywhere:realworkfromanywhere", ats: "realworkfromanywhere", slug: "realworkfromanywhere", name: "Real Work From Anywhere", url: "https://www.realworkfromanywhere.com" },
 ];
 
 // Feeds are aggregators: a job found both here and on the employer's own ATS is
 // the same job, and the employer's copy wins (see lib/canonical.js).
 const FEED_SOURCES = new Set(Object.keys(FEED_ADAPTERS));
-const FEED_LABELS = { himalayas: "Himalayas", jobicy: "Jobicy", remoteok: "Remote OK", remotive: "Remotive", weworkremotely: "We Work Remotely", hn: "HN Who's hiring" };
+const FEED_LABELS = { himalayas: "Himalayas", jobicy: "Jobicy", remoteok: "Remote OK", remotive: "Remotive", weworkremotely: "We Work Remotely", hn: "HN Who's hiring", realworkfromanywhere: "Real Work From Anywhere" };
 
-module.exports = { HIMALAYAS_TIMING, FEED_ADAPTERS, FEED_BOARDS, FEED_LABELS, FEED_SOURCES, fromHimalayas, fromJobicy, fromRemoteOk, fromRemotive, isSeekerPost, parseHnPost, parseWwr, remoteWhere };
+module.exports = { HIMALAYAS_TIMING, FEED_ADAPTERS, FEED_BOARDS, FEED_LABELS, FEED_SOURCES, fromHimalayas, fromJobicy, fromRemoteOk, fromRemotive, isSeekerPost, parseHnPost, parseRwfa, parseWwr, remoteWhere };

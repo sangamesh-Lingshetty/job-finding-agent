@@ -22,12 +22,22 @@ function batchFile({ repoDir, nodePath, user }) {
   return `@echo off\r\ncd /d "${repoDir}"\r\n"${nodePath}" agent\\run.js apply --local --user=${user} >> agent\\data\\apply-local.log 2>&1\r\n`;
 }
 
+// The next time this clock time comes round, as local "YYYY-MM-DD HH:MM". A start
+// already past today would count as missed, and catching up would run it at once.
+function nextAt(time, now = new Date()) {
+  const [hours, minutes] = time.split(":").map(Number);
+  const at = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes);
+  if (at <= now) at.setDate(at.getDate() + 1);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())} ${pad(hours)}:${pad(minutes)}`;
+}
+
 // The task's pieces as PowerShell, without registering (register: true adds it).
-function taskCommand({ script, time, register = true }) {
+function taskCommand({ script, time, register = true, now = new Date() }) {
   const inner = `-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command "& '${script.replace(/'/g, "''")}'"`;
   return [
     `$action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ${psQuote(inner)} -WorkingDirectory ${psQuote(path.dirname(script))}`,
-    `$trigger = New-ScheduledTaskTrigger -Daily -At ${psQuote(time)}`,
+    `$trigger = New-ScheduledTaskTrigger -Daily -At ([datetime]${psQuote(nextAt(time, now))})`,
     "$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2) -MultipleInstances IgnoreNew",
     register
       ? `Register-ScheduledTask -TaskName ${psQuote(taskName(time))} -Action $action -Trigger $trigger -Settings $settings -Description 'NextOffer: applies to your matched jobs from this laptop' -Force | Out-Null`
@@ -39,4 +49,4 @@ function runPowerShell(command, execFileSync = require("node:child_process").exe
   return String(execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", command], { stdio: "pipe" }));
 }
 
-module.exports = { batchFile, clockTime, runPowerShell, taskCommand, taskName };
+module.exports = { batchFile, clockTime, nextAt, runPowerShell, taskCommand, taskName };

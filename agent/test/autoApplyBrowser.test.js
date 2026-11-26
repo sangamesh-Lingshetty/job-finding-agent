@@ -17,20 +17,29 @@ const IDENTITY = `
   <label for="first_name">First Name*</label><input id="first_name" name="first_name" aria-label="First Name" required>
   <label for="email">Email*</label><input id="email" name="email" aria-label="Email" required>`;
 
-// 1. Greenhouse's emailed security code: eight one-character boxes after Submit;
-// "After you enter the code, resubmit your application."
-const CODE_GATE = `<!doctype html><html><head><meta charset="utf-8"></head><body>
+// 1. Greenhouse's emailed security code, as on Cleo's form (26 Nov 2026): the job
+// description first (8400 characters of page), then the form; after Submit, its
+// own markup (fieldset#email-verification, inputs security-input-0..7, Submit
+// disabled until all 8 are typed). "After you enter the code, resubmit."
+const DESCRIPTION = `<h1>Software Engineer</h1>${"<p>We build payment tools used by millions of people. You will design APIs, review code and own services end to end with a small remote team.</p>".repeat(60)}`;
+const CODE_GATE = `<!doctype html><html><head><meta charset="utf-8"></head><body>${DESCRIPTION}
 <form id="f" onsubmit="event.preventDefault(); sent();">${IDENTITY}
-  <button type="submit">Submit application</button></form><div id="after"></div>
+  <div id="after"></div>
+  <button type="submit" id="go">Submit application</button></form>
 <script>
   window.tries = 0;
   function sent() {
-    const boxes = [...document.querySelectorAll("#after input")];
+    const boxes = [...document.querySelectorAll("input[id^='security-input-']")];
     if (boxes.length && boxes.map((b) => b.value).join("") === "92345235") { location.href = "/thanks"; return; }
     window.tries += 1;
     if (!boxes.length) {
-      document.getElementById("after").innerHTML = "<p>Enter the 8-character code we emailed you to confirm you are a human.</p>" +
-        Array.from({ length: 8 }, (_, i) => '<input maxlength="1" aria-label="Security code character ' + (i + 1) + '" style="width:2em">').join("");
+      document.getElementById("after").innerHTML = '<div class="email-verification"><div class="divider" role="separator"></div><fieldset id="email-verification">' +
+        "<legend>A verification code was sent to asha@example.com. To submit your application, enter the 8-character code to confirm you're a human.</legend>" +
+        '<label aria-hidden="true" id="email-verification-label" for="security-input-0">Security code</label><div class="email-verification__wrapper">' +
+        Array.from({ length: 8 }, (_, i) => '<input id="security-input-' + i + '" type="text" maxlength="1" aria-required="true" style="width:2em">').join("") + "</div></fieldset></div>";
+      const go = document.getElementById("go");
+      go.disabled = true;
+      document.getElementById("after").addEventListener("input", () => { go.disabled = boxes.length === 0 && [...document.querySelectorAll("input[id^='security-input-']")].some((b) => !b.value); });
     } else document.getElementById("after").insertAdjacentHTML("beforeend", "<p>That code is not right.</p>");
   }
 </script></body></html>`;
@@ -55,9 +64,10 @@ const DROPDOWNS = `<!doctype html><html><head><meta charset="utf-8"></head><body
 <form id="f" action="/thanks" method="get">${IDENTITY}
   ${combo("q_privacy", "I acknowledge that I have read the Candidate Privacy Notice", "privacy")}
   ${combo("q_hispanic", "Are you Hispanic/Latino?", "hispanic")}
+  ${combo("q_heard", "How did you learn about this position", "heard")}
   <button type="submit">Submit application</button></form>
 <script>
-  const CHOICES = { q_privacy: ["I do not acknowledge", "I acknowledge"], q_hispanic: ["Yes", "No", "Decline to self-identify"] };
+  const CHOICES = { q_privacy: ["I do not acknowledge", "I acknowledge"], q_hispanic: ["Yes", "No", "Decline to self-identify"], q_heard: ["LinkedIn", "Employee referral", "Point72 website", "Other"] };
   for (const [id, all] of Object.entries(CHOICES)) {
     const input = document.getElementById(id);
     const box = input.closest(".select__container");
@@ -185,6 +195,7 @@ test("auto-apply: a consent picks the choice that agrees, a diversity question t
     assert.equal(done.outcome, "submitted", JSON.stringify(done.needsWhy || done.unfilled));
     assert.equal(received.at(-1).privacy, "I acknowledge");
     assert.equal(received.at(-1).hispanic, "Decline to self-identify");
+    assert.equal(received.at(-1).heard, "Point72 website", "the list's own words for the company's site");
   });
 });
 

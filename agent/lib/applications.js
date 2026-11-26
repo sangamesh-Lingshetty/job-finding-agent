@@ -24,9 +24,11 @@ const ACCOUNT_ATS_LABEL = {
   keka: "Keka form not supported yet",
   darwinbox: "Darwinbox needs a candidate account",
   recruitee: "Recruitee form not supported yet",
+  zoho: "Zoho Recruit form not supported yet",
+  freshteam: "Freshteam form not supported yet",
 };
 // Jobs found on a remote-job site link to that site, not to a form the agent can fill.
-const FEED_ATS_NAMES = { himalayas: "Himalayas", jobicy: "Jobicy", remoteok: "Remote OK", remotive: "Remotive", weworkremotely: "We Work Remotely", hn: "Hacker News" };
+const FEED_ATS_NAMES = { himalayas: "Himalayas", jobicy: "Jobicy", remoteok: "Remote OK", remotive: "Remotive", weworkremotely: "We Work Remotely", hn: "Hacker News", realworkfromanywhere: "Real Work From Anywhere" };
 for (const [ats, name] of Object.entries(FEED_ATS_NAMES)) ACCOUNT_ATS_LABEL[ats] = `Found on ${name}: apply through their link`;
 
 // autoSubmit: the apply worker sends an application on its own only when this

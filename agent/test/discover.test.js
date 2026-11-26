@@ -74,7 +74,7 @@ test("crawl: a feed stores its jobs with canonical keys, registers linked boards
   ]);
   assert.ok(db.prepare("SELECT 1 FROM boards WHERE id = 'ashby:acme' AND source = 'discovered'").get());
   // Every feed board exists, even on a database made before feeds.
-  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM boards WHERE source = 'feeds'").get().n, 6);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM boards WHERE source = 'feeds'").get().n, require("../lib/feeds").FEED_BOARDS.length);
 
   // Next month: job 2 is gone from the thread, so it is closed.
   ADAPTERS.hn.list = async () => ({ jobs: [feedJob("1", "Senior Backend Engineer (Remote)", "Acme, Inc.")], complete: true, totalJobs: 1, boards: [] });

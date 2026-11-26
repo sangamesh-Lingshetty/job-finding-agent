@@ -22,6 +22,8 @@ const PATTERNS = [
   { ats: "smartrecruiters", re: /https?:\/\/(?:jobs|careers)\.smartrecruiters\.com\/([A-Za-z0-9_-]+)/g },
   { ats: "recruitee", re: /https?:\/\/([a-z0-9-]+)\.recruitee\.com/g },
   { ats: "workday", re: /https?:\/\/[a-z0-9-]+\.wd\d+\.myworkdayjobs\.com\/(?:[a-z]{2}-[A-Z]{2}\/)?[A-Za-z0-9_-]+/g, whole: true },
+  { ats: "zoho", re: /https?:\/\/[a-z0-9-]+\.zohorecruit\.(?:com|in|eu)\/jobs\/[A-Za-z0-9_-]+/g, whole: true },
+  { ats: "freshteam", re: /https?:\/\/[a-z0-9-]+\.freshteam\.com/g, whole: true },
 ];
 
 // Every ATS board linked from a piece of text, as registry rows.

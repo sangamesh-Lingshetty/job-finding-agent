@@ -15,7 +15,7 @@
 
 const { ageDays } = require("./util");
 
-const FEEDS = new Set(["himalayas", "jobicy", "remoteok", "remotive", "weworkremotely", "hn"]);
+const FEEDS = new Set(["himalayas", "jobicy", "remoteok", "remotive", "weworkremotely", "hn", "realworkfromanywhere"]);
 const LISTED_RECENTLY_DAYS = 3;
 
 // job: a jobs row (posted_at, first_seen, last_seen, ats) or a light pool entry

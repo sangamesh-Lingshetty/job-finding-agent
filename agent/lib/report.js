@@ -85,6 +85,8 @@ const ATS_LABELS = {
   oracle: "Oracle Cloud",
   keka: "Keka",
   darwinbox: "Darwinbox",
+  zoho: "Zoho Recruit",
+  freshteam: "Freshteam",
   amazon: "Amazon",
   microsoft: "Microsoft",
   google: "Google",

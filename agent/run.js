@@ -332,10 +332,20 @@ async function main() {
     const profile = ["boards", "crawl", "status", "find", "read-forms", "export-site", "migrate-owner", "apply", "refresh-users", "notify-users", "telegram-webhook", "check-db", "sources-report", "eval-ranking", "link-feeds", "schedule-apply"].includes(command) ? null : loadProfile(args.profile && path.resolve(args.profile));
     if (profile) log(`Profile: ${profile.sourcePath}`);
 
-    if (command === "boards" || (command === "daily" && !db.prepare("SELECT 1 FROM boards LIMIT 1").get())) {
+    // Weekly (and on an empty registry): re-import the open company lists, which grow
+    // and gained platforms (Zoho Recruit), and find careers pages they lack in Common
+    // Crawl's URL index (Freshteam). Recorded in `runs` as "board-refresh".
+    const lastRefresh = db.prepare("SELECT MAX(started_at) AS at FROM runs WHERE command = 'board-refresh'").get()?.at;
+    const refreshDue = command === "daily" && !args.ats && (!lastRefresh || Date.now() - Date.parse(lastRefresh) > 7 * 86400000);
+    if (command === "boards" || refreshDue || (command === "daily" && !db.prepare("SELECT 1 FROM boards LIMIT 1").get())) {
+      const startedAt = new Date().toISOString();
       log("Importing company boards...");
       summary.boards = await importBoards(db, { log });
-      log(`Registry: ${summary.boards.totalBoards} boards ${JSON.stringify(summary.boards.byAts)}`);
+      const { discoverFromCommonCrawl } = require("./lib/ccDiscover");
+      summary.boards.commonCrawl = await discoverFromCommonCrawl(db, { log }).catch((error) => ({ error: error.message }));
+      if (summary.boards.commonCrawl.error) log(`Common Crawl: skipped (${summary.boards.commonCrawl.error})`);
+      db.prepare("INSERT INTO runs (command, started_at, finished_at, summary_json) VALUES ('board-refresh', ?, ?, ?)").run(startedAt, new Date().toISOString(), JSON.stringify({ byAts: summary.boards.byAts, commonCrawl: summary.boards.commonCrawl }));
+      log(`Registry: ${db.prepare("SELECT COUNT(*) AS n FROM boards").get().n} boards ${JSON.stringify(summary.boards.byAts)}`);
     }
     if (command === "crawl" || command === "daily") {
       // 3000 was too low to keep up with the board list's own refresh cadence:

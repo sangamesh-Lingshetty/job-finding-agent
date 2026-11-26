@@ -65,6 +65,17 @@ function countryKey(text) {
   return Object.entries(COUNTRY_NAMES).find(([, names]) => names.some((name) => words.includes(` ${name} `)))?.[0] || null;
 }
 
+// "How did you hear about us?": the agent applies from the company's own careers
+// page. The closest choice a list offers, in this order; null if none is close.
+const HOW_HEARD = "Company careers page";
+function howHeardOption(options = []) {
+  for (const prefer of [/company (?:web ?site|careers?)|careers? (?:page|site|website)|corporate (?:web)?site/i, /web ?site/i, /job board|online|internet/i, /^other\b/i]) {
+    const hit = options.find((option) => prefer.test(option));
+    if (hit) return hit;
+  }
+  return null;
+}
+
 const RULES = [
   // ---- One-time facts and consents. On 26 Nov 2026 these were most of the 47
   // questions holding 13 real applications: privacy acknowledgements, "do you know
@@ -103,12 +114,9 @@ const RULES = [
   // The agent applies from the company's own careers page, so that is the true answer.
   { id: "how_heard", test: /how did you (?:first )?(?:hear|learn|find out|come across|find|discover|get to know)|where did you (?:first )?(?:hear|find|see|learn)|source of (?:your )?application|referral source/i,
     resolve: ({ options }) => {
-      if (!options.length) return { answer: "Company careers page" };
-      for (const prefer of [/company (?:web ?site|careers?)|careers? (?:page|site|website)|corporate (?:web)?site/i, /web ?site/i, /job board|online|internet/i, /^other\b/i]) {
-        const hit = options.find((option) => prefer.test(option));
-        if (hit) return { answer: hit };
-      }
-      return { needsYou: "Couldn't match the answer options" };
+      if (!options.length) return { answer: HOW_HEARD };
+      const hit = howHeardOption(options);
+      return hit ? { answer: hit } : { needsYou: "Couldn't match the answer options" };
     } },
   { id: "university", test: /^(?:name of (?:your )?)?(?:university|college|institution)(?: name| attended)?\b|which (?:university|college)|where did you (?:study|graduate)/i,
     resolve: ({ profile }) => (has(profile.university) ? { answer: profile.university } : { missing: "University / college" }) },
@@ -376,4 +384,4 @@ function classifyForm(questions, ctx) {
   };
 }
 
-module.exports = { PLACEHOLDER_LABEL, RULES, classifyForm, classifyQuestion, nameParts, numberIn, numericOption, pickOption, salaryOption };
+module.exports = { HOW_HEARD, PLACEHOLDER_LABEL, RULES, classifyForm, classifyQuestion, howHeardOption, nameParts, numberIn, numericOption, pickOption, salaryOption };

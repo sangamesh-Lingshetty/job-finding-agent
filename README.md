@@ -9,7 +9,7 @@ infrastructure end to end.
 
 *Designed and built end to end by **Sangamesh Lingshetty** · [LinkedIn](https://www.linkedin.com/in/sangamesh-lingshetty-5a6647279/) · [Portfolio](https://sangamesh.vercel.app/)*
 
-| ~33,000 | ~127,000 | 13 + 6 | 200+ | ₹0 |
+| ~33,000 | ~127,000 | 15 + 7 | 200+ | ₹0 |
 |---|---|---|---|---|
 | company boards crawled | open India / remote jobs indexed | ATS platforms + remote feeds | automated tests | monthly infra cost |
 
@@ -20,8 +20,8 @@ infrastructure end to end.
 ```mermaid
 flowchart LR
   subgraph Sources
-    ATS["~33,000 ATS boards<br/>Greenhouse · Lever · Ashby · Workday<br/>SmartRecruiters · Workable · +7"]
-    FEEDS["6 remote feeds<br/>Himalayas · HN Who's hiring · WWR · ..."]
+    ATS["~33,000 ATS boards<br/>Greenhouse · Lever · Ashby · Workday<br/>Zoho Recruit · Freshteam · +9"]
+    FEEDS["7 remote feeds<br/>Himalayas · HN Who's hiring · WWR · ..."]
   end
   subgraph Batch["Work plane · GitHub Actions"]
     CRAWL["Crawler<br/>per-platform lanes, adaptive backoff"]
@@ -109,7 +109,8 @@ sequenceDiagram
   participant P as People
   C->>G: dispatch (at most once per 12 h)
   G->>D: check-db, fail loudly if unreachable
-  G->>G: crawl due boards (lanes, 75-min budget), sync feeds, link feed companies
+  G->>G: weekly: refresh board lists + Common Crawl discovery
+  G->>G: crawl due boards (lanes, 120-min budget), sync feeds, link feed companies
   G->>D: re-match every account from its saved answers
   G->>P: morning alerts, new jobs only, never twice
   G->>D: auto-apply each queue, then "applied for you" note

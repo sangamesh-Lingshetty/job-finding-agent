@@ -18,7 +18,8 @@ const FAMILY_RULES = [
   ["security", /\b(security engineer|application security|appsec|cyber ?security|penetration|soc analyst)\b/],
   ["qa", /\b(qa|sdet|quality assurance|quality engineer|test engineer|automation tester|tester|testing|test automation|(?:engineer|engineering|developer)s?,?\s+(?:in\s+)?test)\b/],
   ["mobile", /\b(android|ios|mobile|flutter|react native|swift|kotlin)\b/],
-  ["fullstack", /\b(full ?stack|mern|mean stack)\b/],
+  // "Full-Stack Engineer" too (it fell through to other_engineer, Nov 2026).
+  ["fullstack", /\b(full[ -]?stack|mern|mean[ -]stack)\b/],
   ["backend", /\b(back ?-?end|backend|api|server[- ]side|node(?:\.?js)?|golang|ruby|rails|django|spring|microservices?|integration engineer|(?:python|java|go|scala|typescript|javascript|\.net|c#|kotlin|elixir|rust) (?:engineer|developer))\b/],
   ["frontend", /\b(front ?-?end|react(?:\.?js)? developer|angular|vue|ui engineer|ui developer|web developer)\b/],
   ["software", /\b(software|sde|swe|developer|programmer|member of technical staff|mts|product engineer|founding engineer|web engineer|open source engineer|engineer,? (?:applications|product|platform|tools))\b/],

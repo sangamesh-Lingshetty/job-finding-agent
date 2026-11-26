@@ -119,7 +119,7 @@ function startApp() {
   const cap = (s) => String(s || "").charAt(0).toUpperCase() + String(s || "").slice(1);
   const CITY = { bengaluru: "Bengaluru", hyderabad: "Hyderabad", pune: "Pune", mumbai: "Mumbai", chennai: "Chennai", "delhi-ncr": "Delhi NCR", kolkata: "Kolkata" };
   const cityName = (c) => CITY[c] || cap(String(c).replace(/-/g, " "));
-  const ATS = { greenhouse: "Greenhouse", lever: "Lever", ashby: "Ashby", smartrecruiters: "SmartRecruiters", workable: "Workable", recruitee: "Recruitee", workday: "Workday", oracle: "Oracle Cloud", keka: "Keka", darwinbox: "Darwinbox", amazon: "Amazon Jobs", microsoft: "Microsoft Careers", google: "Google Careers", himalayas: "via Himalayas", jobicy: "via Jobicy", remoteok: "via Remote OK", remotive: "via Remotive", weworkremotely: "via We Work Remotely", hn: "via HN Who's hiring" };
+  const ATS = { greenhouse: "Greenhouse", lever: "Lever", ashby: "Ashby", smartrecruiters: "SmartRecruiters", workable: "Workable", recruitee: "Recruitee", workday: "Workday", oracle: "Oracle Cloud", keka: "Keka", darwinbox: "Darwinbox", zoho: "Zoho Recruit", freshteam: "Freshteam", amazon: "Amazon Jobs", microsoft: "Microsoft Careers", google: "Google Careers", himalayas: "via Himalayas", jobicy: "via Jobicy", remoteok: "via Remote OK", remotive: "via Remotive", weworkremotely: "via We Work Remotely", hn: "via HN Who's hiring", realworkfromanywhere: "via Real Work From Anywhere" };
   // What happened after you applied — the real proof-of-work data.
   const OUTCOMES = ["interview", "offer", "rejected", "ghosted"];
   const OUTCOME_LABEL = { interview: "Interview", offer: "Offer", rejected: "Rejected", ghosted: "No response" };
@@ -863,7 +863,7 @@ B.E. Computer Science, 2023`;
     const st = STATS || {};
     const hasPrevious = Boolean(guest.answers);
     // Hiring platforms only: the remote-job feeds are stored as boards too.
-    const FEED_ATS = ["himalayas", "jobicy", "remoteok", "remotive", "weworkremotely", "hn"];
+    const FEED_ATS = ["himalayas", "jobicy", "remoteok", "remotive", "weworkremotely", "hn", "realworkfromanywhere"];
     const platforms = (st.byAts || []).filter((s) => s.total > 0 && !FEED_ATS.includes(s.ats));
     main.innerHTML = `<div class="view start">
       <section class="hero">

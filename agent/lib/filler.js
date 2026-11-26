@@ -9,7 +9,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const apps = require("./applications");
-const { classifyQuestion, numberIn, numericOption, salaryOption } = require("./questions");
+const { HOW_HEARD, classifyQuestion, howHeardOption, numberIn, numericOption, salaryOption } = require("./questions");
 const { extractFieldsInPage, formUrlFor, launchBrowser } = require("./forms");
 const { INDIA_CITIES } = require("./location");
 const { formForbidsAi, providerFrom, reusable, writeAnswer } = require("./answerWriter");
@@ -191,7 +191,8 @@ async function pickFromCombobox(page, field, answer) {
   // A consent answered "Yes" picks the choice that agrees ("I acknowledge"); a
   // diversity answer picks the choice that declines, or "not a veteran". Never
   // anything else: no matching choice, no answer.
-  const kindOf = /^yes$/i.test(String(answer).trim()) ? AGREE_CHOICE : /^prefer not to say$/i.test(String(answer).trim()) ? DECLINE_CHOICE : /not a protected veteran/i.test(String(answer)) ? NOT_VETERAN_CHOICE : null;
+  // "How did you hear": the closest of its choices (company website, any website, job board, Other).
+  const kindOf = /^yes$/i.test(String(answer).trim()) ? AGREE_CHOICE : /^prefer not to say$/i.test(String(answer).trim()) ? DECLINE_CHOICE : /not a protected veteran/i.test(String(answer)) ? NOT_VETERAN_CHOICE : String(answer).trim() === HOW_HEARD ? HOW_HEARD_CHOICE : null;
   if (kindOf) {
     await field.focus().catch(() => {});
     await field.fill("").catch(() => {});
@@ -200,7 +201,7 @@ async function pickFromCombobox(page, field, answer) {
     const list = await field.getAttribute("aria-controls").catch(() => null);
     const scope = list ? page.locator(`[id="${list}"] [role=option]`) : page.locator("[role=option]:visible");
     const options = (await scope.evaluateAll((els) => els.slice(0, 80).map((el) => el.innerText || el.textContent || "")).catch(() => [])).map((text) => text.replace(/\s+/g, " ").trim());
-    const index = options.findIndex((option) => kindOf.test(option));
+    const index = kindOf === HOW_HEARD_CHOICE ? options.indexOf(howHeardOption(options)) : options.findIndex((option) => kindOf.test(option));
     if (index >= 0) {
       await scope.nth(index).click({ timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
@@ -215,6 +216,7 @@ async function pickFromCombobox(page, field, answer) {
 const AGREE_CHOICE = /^(?:yes|i agree|agree|i acknowledge|acknowledged?|i confirm|confirm(?:ed)?|i understand|understood|accept(?:ed)?|i have read|i accept|i consent)\b/i;
 const DECLINE_CHOICE = /decline|prefer not|rather not|do not wish|don'?t wish|not to (?:say|answer|disclose|self-identify)|choose not/i;
 const NOT_VETERAN_CHOICE = /not a (?:protected )?veteran|^i am not\b/i;
+const HOW_HEARD_CHOICE = /how-heard/; // marker: picked by howHeardOption, not by a pattern
 
 // Returns { ok, why } (why: what stopped it, in words for the person).
 async function fillFieldDetailed(page, question, answer) {
@@ -425,7 +427,7 @@ async function submitAndConfirm(page, { timeoutMs = 45000, waitForPerson = false
       urlConfirmed = Boolean(snap) && snap.url !== formUrl && CONFIRM_URL.test(now.pathname + now.search);
     } catch (_) {}
     if (snap && (urlConfirmed || (snap.marked === 0 && CONFIRM_TEXT.test(snap.text)))) return { outcome: "submitted", gate };
-    const found = (await visibleChallenge(page)) || (await page.evaluate(challengeInPage).catch(() => false)) ? "captcha_challenge" : snap && EMAIL_CODE.test(snap.text) ? "email_code" : null;
+    const found = (await visibleChallenge(page)) || (await page.evaluate(challengeInPage).catch(() => false)) ? "captcha_challenge" : (await codeAsked(page)) ? "email_code" : null;
     if (found === "email_code" && codeReader && !codeTried) {
       codeTried = true;
       onUpdate({ phase: "code", message: "The site emailed a security code: reading it from your Gmail" });
@@ -453,10 +455,21 @@ async function submitAndConfirm(page, { timeoutMs = 45000, waitForPerson = false
   return { outcome: "submit_unconfirmed" };
 }
 
+// Is the page asking for an emailed code? The whole page is read: on Greenhouse the
+// notice sits below the job description, past the first 4000 characters that the
+// confirmation check reads (missed on a real form, 26 Nov 2026). Greenhouse's own
+// markup: <fieldset id="email-verification"> with inputs security-input-0..7.
+function codeAsked(page) {
+  return page
+    .evaluate((source) => Boolean(document.querySelector("#email-verification, input[id^='security-input-']")) || new RegExp(source, "i").test(document.body?.innerText || ""), EMAIL_CODE.source)
+    .catch(() => false);
+}
+
 // Types a one-time code: into eight single-character boxes (Greenhouse), or one
 // code field. True when the boxes hold exactly the code.
 async function enterCode(page, code) {
-  const boxes = page.locator("input[maxlength='1']:visible");
+  const own = page.locator("#email-verification input:visible, input[id^='security-input-']:visible");
+  const boxes = (await own.count().catch(() => 0)) >= code.length ? own : page.locator("input[maxlength='1']:visible");
   const count = await boxes.count().catch(() => 0);
   if (count >= code.length) {
     for (let i = 0; i < code.length; i += 1) {

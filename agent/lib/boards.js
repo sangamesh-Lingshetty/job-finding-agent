@@ -43,6 +43,8 @@ const OPEN_LISTS = [
     url: `https://raw.githubusercontent.com/Feashliaa/job-board-aggregator/main/data/${ats}_companies.json`,
     format: "slug-array",
   })),
+  // Zoho Recruit: ~4,400 companies, ~770 on Zoho's India data centre (Nov 2026).
+  { ats: "zoho", source: "kalil0321/ats-scrapers", url: "https://raw.githubusercontent.com/kalil0321/ats-scrapers/main/ats-companies/zoho_recruit.csv", format: "csv" },
 ];
 
 const REPO_ATS_ALIASES = {
@@ -57,6 +59,9 @@ const REPO_ATS_ALIASES = {
   darwinbox: "darwinbox",
   oracle_cloud: "oracle",
   oracle: "oracle",
+  zoho_recruit: "zoho",
+  zoho: "zoho",
+  freshteam: "freshteam",
 };
 
 function parseCsv(text = "") {
@@ -132,6 +137,20 @@ function normalizeBoard(ats, { slug = "", url = "", name = "" } = {}) {
   } else if (ats === "oracle") {
     const source = rawUrl || rawSlug;
     canonical = /oraclecloud\.com/i.test(source) && source.startsWith("http") ? source : "";
+  } else if (ats === "zoho") {
+    // The careers page itself: https://acme.zohorecruit.in/jobs/Careers
+    try {
+      const source = rawUrl || rawSlug;
+      const parsed = new URL(source.startsWith("http") ? source : `https://${source}`);
+      const host = parsed.host.toLowerCase();
+      const portal = parsed.pathname.match(/^\/jobs\/([^/?#]+)/)?.[1] || "Careers";
+      canonical = /^[a-z0-9-]+\.zohorecruit\.(?:com|in|eu|com\.au|jp|com\.cn)$/.test(host) && /^[A-Za-z0-9_-]+$/.test(portal) ? `https://${host}/jobs/${portal}` : "";
+    } catch (_) {
+      canonical = "";
+    }
+  } else if (ats === "freshteam") {
+    const host = hostOf(rawUrl || rawSlug);
+    canonical = /^[a-z0-9-]+\.freshteam\.com$/.test(host) && !host.startsWith("www.") ? host : "";
   } else {
     canonical = rawSlug.replace(/^\/+|\/+$/g, "");
     if (!canonical && rawUrl) canonical = rawUrl.split("/").filter(Boolean).pop() || "";

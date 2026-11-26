@@ -77,6 +77,9 @@ test("crawl-time relevance keeps India and remote listings only", () => {
 test("role family and seniority come from the title", () => {
   assert.equal(classifyFamily("Backend Engineer (Node.js)"), "backend");
   assert.equal(classifyFamily("Full Stack Developer"), "fullstack");
+  // Hyphenated, as most employers write it (it fell through to other_engineer before).
+  assert.equal(classifyFamily("Full-Stack Engineer"), "fullstack");
+  assert.equal(classifyFamily("Senior Associate Full-Stack Engineer"), "fullstack");
   assert.equal(classifyFamily("Software Engineer II"), "software");
   assert.equal(classifyFamily("Account Executive, APAC"), "non_engineering");
   assert.equal(classifyFamily("Engineering Manager, Platform"), "management");

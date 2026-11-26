@@ -98,7 +98,9 @@ jobs:
     # needed (~24,000), which measured about 8 min per 3,000 boards, so a
     # full run is roughly an hour; a caught-up day is much faster since far
     # fewer boards are due. Generous headroom for rank + export + deploy too.
-    timeout-minutes: 150
+    # Crawl budget 120 min (was 75: ~1,350 Workday boards were left over each day,
+    # Nov 2026). Free: Actions minutes cost nothing on a public repository.
+    timeout-minutes: 200
 
     steps:
       - name: Checkout repo
@@ -168,7 +170,7 @@ jobs:
         run: |
           FLAGS=""
           if [ "${{ github.event.inputs.notify }}" = "false" ]; then FLAGS="$FLAGS --no-telegram --no-email"; fi
-          node agent/run.js daily $FLAGS
+          node agent/run.js daily --crawl-minutes=120 $FLAGS
 
       # Every account's own list, from the resume answers they saved.
       - name: Refresh every account's matches

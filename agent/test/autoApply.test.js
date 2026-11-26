@@ -188,7 +188,13 @@ test("email codes: only a code sent after this Submit, for this company", async 
 });
 
 test("laptop schedule: 24-hour times, a batch file for one user, a task that runs on battery and catches up", () => {
-  const { batchFile, clockTime, taskCommand, taskName } = require("../lib/laptopSchedule");
+  const { batchFile, clockTime, nextAt, taskCommand, taskName } = require("../lib/laptopSchedule");
+  // Set up at 23:25: today's 10:00 and 19:00 have passed, so both start tomorrow (never "missed" and run at once).
+  const late = new Date(2026, 10, 26, 23, 25);
+  assert.equal(nextAt("19:00", late), "2026-11-27 19:00");
+  assert.equal(nextAt("10:00", new Date(2026, 10, 26, 9, 0)), "2026-11-26 10:00");
+  assert.equal(nextAt("10:00", new Date(2026, 11, 31, 22, 0)), "2027-01-01 10:00", "across the year end");
+  assert.match(taskCommand({ script: "x.cmd", time: "19:00", now: late }), /-Daily -At \(\[datetime\]'2026-11-27 19:00'\)/);
   assert.deepEqual(["9:00", "19:30", "24:00", "7pm"].map(clockTime), ["09:00", "19:30", null, null]);
   assert.equal(taskName("09:00"), "NextOffer auto-apply 0900");
   const bat = batchFile({ repoDir: String.raw`D:\job hunting agent`, nodePath: String.raw`C:\Program Files\nodejs\node.exe`, user: "abc-123" });

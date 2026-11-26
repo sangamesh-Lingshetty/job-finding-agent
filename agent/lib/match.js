@@ -77,14 +77,17 @@ function buildProfile(answers = {}) {
       hybrid: { accept: Boolean(modes.hybrid), cities: anyCityOk },
       onsite: { accept: Boolean(modes.onsite), cities: anyCityOk },
     },
-    freshness: { maxAgeDays: 21, stillOpenMaxAgeDays: 45, undatedMaxSeenDays: 3 },
+    // Still listed on the employer's own careers page: open, whatever its posting date (up to 90 days).
+    freshness: { maxAgeDays: 21, stillOpenMaxAgeDays: 90, undatedMaxSeenDays: 3 },
     // Internships and campus programs only make sense before your first full-time job.
     exclude: {
       titleKeywords: years >= 1 ? ["intern", "internship", "trainee", "campus", "graduate program", "new grad", "new graduate"] : [],
       companies: [],
     },
-    // Strict: a match must score 55+ to be listed (was 45; the tail was weak fits).
-    digest: { minScore: 55, maxJobs: 150 },
+    // 45+: generic "Software Engineer II" roles in your city that don't name your stack
+    // score 45-54 and are real fits (Amex, Zscaler, Rubrik, Nov 2026); the strict gates,
+    // not this number, keep weak fits out now. Ranked by score, so stack matches lead.
+    digest: { minScore: 45, maxJobs: 200 },
     llm: { ...DEFAULTS.llm, enabled: false },
     telegram: { ...DEFAULTS.telegram, enabled: false },
   });

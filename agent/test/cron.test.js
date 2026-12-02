@@ -61,7 +61,21 @@ test("cron: with CRON_SECRET set, only the secret works (the user agent alone do
     assert.equal(gh.dispatched.length, 1);
   }));
 
-test("cron: at most one run per 12 hours, so a repeated call doesn't start another", () =>
+test("cron: a late-night backup run belongs to yesterday and never blocks this morning's", () =>
+  withEnv({ ...BASE, CRON_SECRET: undefined }, async () => {
+    const agent = { "user-agent": "vercel-cron/1.0" };
+    // 23:38 IST the evening before, seven hours ago (the real 1 Dec 2026 case).
+    let gh = github([{ created_at: "2026-11-18T18:08:00Z", status: "completed", conclusion: "success" }]);
+    let res = await call(createCron({ fetchImpl: gh.fetchImpl, now: () => NOW }), agent);
+    assert.equal(res.body, "Daily run started");
+    // A run that finished after 05:00 IST today does count.
+    gh = github([{ created_at: "2026-11-19T00:00:00Z", status: "completed", conclusion: "success" }]);
+    res = await call(createCron({ fetchImpl: gh.fetchImpl, now: () => NOW }), agent);
+    assert.match(res.body, /already started/);
+    assert.equal(gh.dispatched.length, 0);
+  }));
+
+test("cron: one run a day, so a repeated call doesn't start another", () =>
   withEnv({ ...BASE, CRON_SECRET: undefined }, async () => {
     const agent = { "user-agent": "vercel-cron/1.0" };
     // Started three hours ago, still running: nothing new.

@@ -147,6 +147,12 @@ test("AI answers: providers, the no-AI pledge, and which answers are reused", ()
 const BODY = "Copy and paste this code into the security code field on your application:\n# 92345235\n\nAfter you enter the code, resubmit your application.";
 
 test("email codes: read from the real Greenhouse message format", () => {
+  // The real message is HTML only: no "#", the code alone in a heading (made-up codes).
+  const html = (code) => `<html><head><style>h1{color:#123456}</style></head><body><p>Hi Asha,</p><p>Copy and paste this code into the security code field on your application:</p>\r\n<h1>${code}</h1>\r\n<p style="color:#333333">After you enter the code, resubmit your application.</p><img src="cid:logo"><p>&#169; 2026 Greenhouse 18 West 18th Street</p></body></html>`;
+  assert.equal(codeFromText(html("48213907")), "48213907");
+  assert.equal(codeFromText(html("QWxzRtPk")), "QWxzRtPk", "letters only is still the code");
+  assert.equal(codeFromText("<style>a{color:#1a2b3c}</style><p>Your application was received. &#8203;</p>"), null, "colours and entities are not codes");
+  assert.equal(codeFromText("Your security code is required to continue"), null);
   assert.equal(codeFromText(BODY), "92345235");
   assert.equal(codeFromText("Your verification code is: AB12CD34"), "AB12CD34");
   assert.equal(codeFromText("Thanks for applying to Acme"), null);

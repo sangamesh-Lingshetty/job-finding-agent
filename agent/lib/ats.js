@@ -1,7 +1,7 @@
 "use strict";
 
 const path = require("node:path");
-const { clean, decodeEntities, htmlToText, parseRelativePosted, requestWithRetry, toIso } = require("./util");
+const { clean, decodeEntities, htmlToText, parseRelativePosted, requestWithRetry, sleep, toIso } = require("./util");
 
 // Each adapter returns { jobs, complete, totalJobs }.
 //  - jobs: normalized list rows (description may be empty; see hydrate()).
@@ -375,6 +375,8 @@ function parseWorkdaySlug(slug) {
 
 // Workday keyword search matches location text, so one "India" search returns
 // the India subset of even 2,000-job global tenants.
+const WORKDAY_TIMING = { pageGapMs: 500 };
+
 const workday = {
   async list(board) {
     const { host, tenant, site } = parseWorkdaySlug(board.slug);
@@ -382,6 +384,8 @@ const workday = {
     const jobs = [];
     let total = 0;
     for (let offset = 0; offset < 200; offset += 20) {
+      // Workday counts requests, not boards: a big board's pages aren't fired back to back.
+      if (offset) await sleep(WORKDAY_TIMING.pageGapMs);
       const data = await requestWithRetry(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -530,4 +534,4 @@ const ADAPTERS = {
   oracle: radarAdapter("oracle_cloud", (board) => board.slug),
 };
 
-module.exports = { ADAPTERS, countryCode, experienceFromText, parseFreshteam, parseZohoJobs };
+module.exports = { ADAPTERS, WORKDAY_TIMING, countryCode, experienceFromText, parseFreshteam, parseZohoJobs };

@@ -51,10 +51,12 @@ keep alive, nothing paid.
 
 **Crawler: throughput without getting blocked.** Each ATS platform crawls in its own lane with its own concurrency,
 so a rate-limited platform never stalls the fast ones. A refusal (429/403) slows that platform to one request at
-a time with a doubling gap and retries the board; a run of refusals triggers a cool-down, and only then a circuit
-breaker that leaves its boards due for tomorrow instead of failed. No new board starts after a 75-minute budget, so
-the rest of the pipeline always runs. Boards are re-checked on a schedule by yield (8 h if they post India roles,
-up to 6 months if gone), which keeps a 33K-board registry affordable.
+a time with a doubling gap and retries the board; a run of refusals triggers short cool-downs, then 10-minute
+breaks while the time budget allows, and only then a circuit breaker that leaves its boards due for tomorrow
+instead of failed. Boards that couldn't be read go first next time, and on sites that often refuse, jobs stay
+open for a week instead of 3 days. No new board starts after a 120-minute budget, so the rest of the pipeline
+always runs. Boards are re-checked on a schedule by yield (8 h if they post India roles, up to 6 months if gone),
+which keeps a 33K-board registry affordable.
 
 **One job, one identity.** A canonical key (normalized company + title + mode) merges the same role across
 sources. The employer's listing always wins: it's the source of truth and the form auto-apply can fill. Feeds

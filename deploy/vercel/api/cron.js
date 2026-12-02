@@ -1,21 +1,31 @@
 "use strict";
 
 // Starts the daily run on time. GitHub's own schedule fires hours late (in
-// November 2026 every scheduled run started between 13:00 and 15:30 IST instead
+// November 2026 every scheduled run started between 13:00 and 23:40 IST instead
 // of 07:17), so Vercel's cron calls this at 06:30 IST and it asks GitHub to run
 // daily.yml right away. The late scheduled run then sees today's run and skips.
 //
 // Who may call it:
 //   CRON_SECRET set in Vercel  -> only a request carrying it (Vercel sends it).
 //   not set                    -> Vercel's scheduler (user agent "vercel-cron").
-// Either way it starts at most one run per 12 hours (it asks GitHub first), so
-// the worst a stranger can do is start today's run a little early.
+// Either way it starts at most one run a day (it asks GitHub first), so the
+// worst a stranger can do is start today's run a little early.
+//
+// A "day" starts at 05:00 IST, the same rule as the gate in daily.yml. A plain
+// "not within 12 hours" cost a whole day: on 1 Dec 2026 GitHub's backup fired at
+// 23:38 IST, and the next morning's 06:30 start saw it and did nothing.
 //
 //   GITHUB_DISPATCH_TOKEN, GITHUB_REPOSITORY   same ones Apply now uses
 
 const crypto = require("node:crypto");
 
-const WINDOW_MS = 12 * 3600000;
+const DAY_MS = 24 * 3600000;
+// 05:00 IST is 23:30 UTC the evening before.
+const DAY_SHIFT_MS = 30 * 60000;
+// A run still going after this long is stuck (the job itself stops at 200 minutes).
+const STILL_GOING_MS = 6 * 3600000;
+
+const dayStart = (now) => Math.floor((now + DAY_SHIFT_MS) / DAY_MS) * DAY_MS - DAY_SHIFT_MS;
 
 function sameSecret(header) {
   const want = `Bearer ${process.env.CRON_SECRET || ""}`;
@@ -29,12 +39,16 @@ function authorised(req) {
   return /^vercel-cron\//i.test(String(req.headers["user-agent"] || ""));
 }
 
-// A daily run that started in the last 12 hours and is still going or succeeded.
+// A daily run that is going right now, or that succeeded since today began.
 async function recentRun(repo, headers, fetchImpl, now) {
   const result = await fetchImpl(`https://api.github.com/repos/${repo}/actions/workflows/daily.yml/runs?per_page=10`, { headers });
   if (!result.ok) throw Object.assign(new Error(`GitHub answered ${result.status} listing runs`), { status: result.status });
   const { workflow_runs: runs = [] } = await result.json();
-  return runs.find((run) => now - Date.parse(run.created_at) < WINDOW_MS && (run.status !== "completed" || run.conclusion === "success")) || null;
+  return runs.find((run) => {
+    const started = Date.parse(run.created_at);
+    if (run.status !== "completed") return now - started < STILL_GOING_MS;
+    return run.conclusion === "success" && started >= dayStart(now);
+  }) || null;
 }
 
 function createCron({ fetchImpl = fetch, now = () => Date.now() } = {}) {

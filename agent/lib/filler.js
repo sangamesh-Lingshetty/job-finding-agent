@@ -10,14 +10,14 @@ const fs = require("node:fs");
 const path = require("node:path");
 const apps = require("./applications");
 const { HOW_HEARD, classifyQuestion, howHeardOption, numberIn, numericOption, salaryOption } = require("./questions");
-const { extractFieldsInPage, formUrlFor, launchBrowser } = require("./forms");
+const { declineCookies, extractFieldsInPage, formUrlFor, launchBrowser } = require("./forms");
 const { INDIA_CITIES } = require("./location");
 const { formForbidsAi, providerFrom, reusable, writeAnswer } = require("./answerWriter");
 
 const SCREEN_DIR = path.join(__dirname, "..", "data", "screens");
 // Bumped whenever filling changes in a way that can turn an earlier "needs you"
 // or a filler failure into a complete form: those forms get one fresh attempt.
-const FILLER_VERSION = 3;
+const FILLER_VERSION = 4;
 // "Current openings at X": Greenhouse sends a closed job's form link to the
 // company's job list. Lever: "couldn't find anything here ... might have closed".
 const CLOSED_TEXT = /no longer (accepting|available|open)|position (has been )?(filled|closed)|job (is )?(closed|expired)|page not found|couldn'?t find anything here|might have closed|has been removed|current openings at\b/i;
@@ -412,6 +412,8 @@ async function submitAndConfirm(page, { timeoutMs = 45000, waitForPerson = false
   if (!(await page.evaluate(markSubmitInPage).catch(() => false))) return { outcome: "no_submit_button" };
   const button = page.locator("[data-nextoffer-submit='1']").first();
   const formUrl = page.url();
+  // A banner that appeared late would swallow the click.
+  await declineCookies(page);
   const clickedAt = Date.now();
   await button.click({ timeout: 10000 });
   let deadline = Date.now() + timeoutMs;
@@ -553,6 +555,7 @@ async function fillApplication(browser, store, userKey, app, options = {}) {
     onUpdate({ phase: "opening", message: "Opening the application form…" });
     const opened = await openForm(page, app, onUpdate);
     if (!opened.ok) return { outcome: opened.outcome };
+    await declineCookies(page);
     onUpdate({ phase: "filling", message: "Filling in your details…" });
 
     // 1. Attach the resume first: some sites read it and pre-fill fields,

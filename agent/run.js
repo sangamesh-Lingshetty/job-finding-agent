@@ -28,6 +28,7 @@ const { recordRun } = require("./lib/admin");
 const { discoverBoards } = require("./lib/discover");
 const { linkFeedCompanies, listedFeedCompanies } = require("./lib/feedLink");
 const { FEED_SOURCES } = require("./lib/feeds");
+const { seenRecentlySql } = require("./lib/freshness");
 const { publicStats } = require("./lib/publicStats");
 const { sendEmail } = require("./lib/email");
 const { exportPoolRows } = require("./lib/match");
@@ -69,12 +70,11 @@ Options:
   --no-live-check  Skip re-opening apply links before showing jobs
 `;
 
-// Jobs whose board has not been seen recently may have closed; don't show them.
-const OPEN_JOB_MAX_UNSEEN_DAYS = 3;
-
+// Jobs whose board has not been seen recently may have closed; don't show them
+// (lib/freshness.js: 3 days, a week for sites that often refuse the crawl).
 function loadOpenJobs(db) {
-  const cutoff = new Date(Date.now() - OPEN_JOB_MAX_UNSEEN_DAYS * 86400000).toISOString();
-  return db.prepare("SELECT * FROM jobs WHERE status = 'open' AND last_seen >= ?").all(cutoff);
+  const seen = seenRecentlySql();
+  return db.prepare(`SELECT * FROM jobs WHERE status = 'open' AND ${seen.sql}`).all(...seen.params);
 }
 
 // Gates that a fetched description cannot change; everything else is worth re-checking.

@@ -16,10 +16,12 @@ function nameParts(fullName = "") {
   return { first: parts.slice(0, -1).join(" "), last: parts[parts.length - 1] };
 }
 
-function cityKey(text = "") {
+function citiesIn(text = "") {
   const normalized = ` ${String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ")} `;
-  return Object.entries(INDIA_CITIES).find(([, aliases]) => aliases.some((alias) => normalized.includes(` ${alias} `)))?.[0] || null;
+  return Object.entries(INDIA_CITIES).filter(([, aliases]) => aliases.some((alias) => normalized.includes(` ${alias} `))).map(([city]) => city);
 }
+
+const cityKey = (text) => citiesIn(text)[0] || null;
 
 function employers(profile) {
   return [profile.currentCompany, ...String(profile.pastEmployers || "").split(/[,;\n]/)]
@@ -80,8 +82,15 @@ const RULES = [
   // ---- One-time facts and consents. On 26 Nov 2026 these were most of the 47
   // questions holding 13 real applications: privacy acknowledgements, "do you know
   // anyone here", education, "how did you hear about us", "over 5 years of Java?".
-  { id: "consent", test: /\bi (?:have read|acknowledge|agree|consent|confirm|certify|understand)\b|please (?:confirm|acknowledge|review)\b.*\b(?:agree|privacy|policy|notice|terms|nda|declaration)|\backnowledg|privacy (?:notice|policy|statement)|^privacy$|terms (?:and|&) conditions|lie detector|indicate your agreement/i,
-    resolve: ({ profile, options, label }) => {
+  { id: "consent", test: /\bi (?:have read|acknowledge|agree|consent|confirm|certify|understand)\b|please (?:confirm|acknowledge|review)\b.*\b(?:agree|privacy|policy|notice|terms|nda|declaration)|\backnowledg|privacy (?:notice|policy|statement)|^privacy$|terms (?:and|&) conditions|lie detector|indicate your agreement|^(?:applicant |application |candidate )?declaration\b|please (?:only )?(?:submit|upload|attach)\b.{0,40}\bpdf\b/i,
+    resolve: ({ profile, options, label, question, resume }) => {
+      // "Please only submit a PDF version of your resume above" is a box to agree
+      // to, true only when your resume is a PDF. On the upload field itself, it
+      // is just the resume.
+      if (/please (?:only )?(?:submit|upload|attach)\b.{0,40}\bpdf\b/i.test(label)) {
+        if (question?.type === "file") return null;
+        if (!/\.pdf$/i.test(String(resume?.name || ""))) return { needsYou: "Asks for a PDF resume: yours isn't one" };
+      }
       if (!has(profile.acceptConsents)) return { missing: "Agree to standard privacy notices (apply profile)" };
       if (!yes(profile.acceptConsents)) return { needsYou: "Asks for your agreement" };
       if (/typ(?:e|ing) your (?:full )?name|full name below|signature/i.test(label)) return has(profile.fullName) ? { answer: profile.fullName } : { missing: "Full name" };
@@ -197,7 +206,7 @@ const RULES = [
       const option = pickOption(options, worked ? "yes" : "no");
       return option ? { answer: option } : { needsYou: "Couldn't match the answer options" };
     } },
-  { id: "notice", test: /notice period|earliest (?:by when |date )?(?:you )?can (?:you )?(?:join|start)|how soon can you (?:join|start)|earliest (?:start|joining) date|when can you (?:join|start)|when (?:are|would) you (?:be )?available to (?:start|join)|(?:availability|available) to (?:start|join)/i, resolve: ({ profile }) => (has(profile.noticeDays) ? { answer: Number(profile.noticeDays) === 0 ? "Immediate" : `${profile.noticeDays} days` } : { missing: "Notice period" }) },
+  { id: "notice", test: /notice period|earliest (?:by when |date )?(?:you )?can (?:you )?(?:join|start)|how (?:soon|quickly) (?:can|could|would) you (?:be able to )?(?:join|start)|earliest (?:start|joining) date|when can you (?:join|start)|when (?:are|would) you (?:be )?available to (?:start|join)|(?:availability|available) to (?:start|join)/i, resolve: ({ profile }) => (has(profile.noticeDays) ? { answer: Number(profile.noticeDays) === 0 ? "Immediate" : `${profile.noticeDays} days` } : { missing: "Notice period" }) },
   { id: "current_ctc", test: /current (?:total )?(?:annual |yearly )?(?:ctc|salary|compensation|package|pay)|current annual|present (?:ctc|salary)/i, resolve: ({ profile }) => (has(profile.currentCtcLpa) ? { answer: `${profile.currentCtcLpa} LPA` } : { missing: "Current CTC" }) },
   { id: "expected_ctc", test: /(?:expected|desired) (?:total )?(?:annual |yearly )?(?:ctc|salary|compensation|package|pay)|salary expectation/i, resolve: ({ profile }) => (has(profile.expectedCtcLpa) ? { answer: `${profile.expectedCtcLpa} LPA` } : { missing: "Expected CTC" }) },
   { id: "years", test: /duration of (?:your )?(?:relevant |total )?(?:work )?experience|experience \(in years\)|years of (?:professional |relevant |total )?experience|how many years|total experience/i, resolve: ({ profile }) => (has(profile.totalYears) ? { answer: String(profile.totalYears) } : { missing: "Total experience (years)" }) },
@@ -207,14 +216,33 @@ const RULES = [
       const option = pickOption(options, yes(profile.willingToRelocate) ? "yes" : "no");
       return option ? { answer: option } : { needsYou: "Couldn't match the answer options" };
     } },
-  { id: "over_18", test: /over (?:the age of )?18|at least 18|18 years (?:of age )?or older/i,
+  // "This role requires you to be in Bengaluru. Are you okay with that?",
+  // "Comfortable working from office 3 days a week (Pune)?": yes when you live
+  // there, or said you'd relocate. Otherwise the answer stays yours.
+  { id: "office_city", test: /(?:requires? you to (?:be|work)|\b(?:comfortable|okay|ok|fine|willing|open)\b.{0,60}\b(?:work(?:ing)?|com(?:e|ing)|office|on[- ]?site|hybrid))/i,
+    resolve: ({ profile, options, label }) => {
+      const asked = citiesIn(label);
+      // Hours and shifts are a different question, whatever city they mention.
+      if (!asked.length || /\b(?:hours|shifts?|time ?zones?|night)\b/i.test(label)) return null;
+      if (!YES_NO_QUESTION.test(label) && !/\bare you (?:okay|ok|comfortable|fine|willing|open)\b/i.test(label)) return null;
+      if (!has(profile.city)) return { missing: "Current city" };
+      if (!asked.includes(cityKey(profile.city))) {
+        if (!has(profile.willingToRelocate)) return { missing: "Willing to relocate?" };
+        if (!yes(profile.willingToRelocate)) return { needsYou: "Asks you to work in a city you don't live in" };
+      }
+      const option = pickOption(options, "yes");
+      return option ? { answer: option } : { needsYou: "Couldn't match the answer options" };
+    } },
+  { id: "over_18", test:/over (?:the age of )?18|at least 18|18 years (?:of age )?or older/i,
     resolve: ({ profile, options }) => {
       if (!has(profile.over18)) return { missing: "Are you 18 or older?" };
       const option = pickOption(options, yes(profile.over18) ? "yes" : "no");
       return option ? { answer: option } : options.length ? { needsYou: "Couldn't match the answer options" } : { answer: yes(profile.over18) ? "checked" : "unchecked" };
     } },
   // Diversity questions: only ever answered with "prefer not to say", or your stated gender.
-  { id: "gender", test: /gender|pronoun/i,
+  // \b: "transgender" is not a question about your gender (30 Nov 2026 it was
+  // answered "male"); the diversity rule below declines it.
+  { id: "gender", test: /\bgender|pronoun/i,
     resolve: ({ profile, options }) => {
       const choice = profile.gender || "prefer not to say";
       if (choice === "prefer not to say") {
@@ -245,7 +273,8 @@ const RULES = [
   { id: "full_name", test: /^(?:full\s+)?name$|^your name|^legal name|^full name/i, resolve: ({ profile }) => (has(profile.fullName) ? { answer: profile.fullName } : { missing: "Full name" }) },
   { id: "email", test: /^(?:personal |work |your |primary )?e-?mail(?: address| id)?\b/i, resolve: ({ profile }) => (has(profile.email) ? { answer: profile.email } : { missing: "Email" }) },
   { id: "phone", test: /^(?:your |primary |mobile |contact )?(?:phone|mobile|contact number|whatsapp|cell)(?: number| no.?)?\b/i, resolve: ({ profile }) => (has(profile.phone) ? { answer: profile.phone } : { missing: "Phone" }) },
-  { id: "resume", test: /resume|\bcv\b|curriculum vitae/i, kind: "file", resolve: ({ resume }) => (resume ? { answer: `File: ${resume.name}`, file: true } : { missing: "Resume file" }) },
+  // A long written question that mentions your resume isn't the upload field.
+  { id: "resume", test: /resume|\bcv\b|curriculum vitae/i, kind: "file", resolve: ({ resume, question, label }) => (question?.type && question.type !== "file" && label.length > 60 ? null : resume ? { answer: `File: ${resume.name}`, file: true } : { missing: "Resume file" }) },
   { id: "cover_letter", test: /cover letter/i, resolve: () => ({ needsYou: "Cover letter" }) },
   { id: "linkedin", test: /linked\s*in/i, resolve: ({ profile }) => (has(profile.linkedin) ? { answer: profile.linkedin } : { missing: "LinkedIn URL" }) },
   { id: "github", test: /git\s*hub/i, resolve: ({ profile }) => (has(profile.github) ? { answer: profile.github } : { missing: "GitHub URL" }) },

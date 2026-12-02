@@ -17,14 +17,17 @@ const ATS_LIMITS = {
   microsoft: { concurrency: 1, gapMs: 1500 },
   google: { concurrency: 1, gapMs: 0 },
   amazon: { concurrency: 1, gapMs: 0 },
-  workable: { concurrency: 2, gapMs: 700 },
+  // Workable refused two at a time too (29 Nov - 1 Dec 2026: ~120 of 4,600
+  // boards read per run): one at a time still covers them all in the time budget.
+  workable: { concurrency: 1, gapMs: 1200 },
   darwinbox: { concurrency: 1, gapMs: 1500 },
   recruitee: { concurrency: 4, gapMs: 200 },
   smartrecruiters: { concurrency: 6, gapMs: 100 },
   oracle: { concurrency: 4, gapMs: 0 },
   // Workday throttles shared servers (22 Nov 2026: 429s from GitHub after a few
-  // seconds at 24 parallel requests): three at a time, a little apart.
-  workday: { concurrency: 3, gapMs: 300 },
+  // seconds at 24 parallel requests; three at a time was still refused on every
+  // run, 28 Nov - 1 Dec): one at a time, a second apart.
+  workday: { concurrency: 1, gapMs: 1000 },
   keka: { concurrency: 4, gapMs: 0 },
   // Zoho Recruit careers pages are ~360 KB each (the job list is embedded): three at a time.
   zoho: { concurrency: 3, gapMs: 300 },
@@ -42,13 +45,17 @@ const ATS_LIMITS = {
 // rate limits; it stops itself at 30 minutes, inside this.
 const DEADLINES = { himalayas: 2400000, microsoft: 300000, google: 300000, amazon: 300000, workday: 300000, smartrecruiters: 300000, oracle: 300000 };
 
-// A site that refuses us (429 "too many requests", 403 "forbidden") is slowed down
-// for the rest of the run: one request at a time, with a gap that doubles on each
-// refusal, and the refused board is tried once more. After BACKOFF.restAfter
-// refusals in a row the site rests until the next run: its remaining boards stay
-// due instead of being marked failed. GitHub's shared servers meet this far more
-// than a home connection (18 Nov 2026: 41% of boards failed there, 4% on a laptop).
-const BACKOFF = { startGapMs: 1000, maxGapMs: 8000, restAfter: 8, coolDowns: 2, coolDownMs: 60000 };
+// A site that refuses us (429 "too many requests", 403 "forbidden") is slowed down:
+// one request at a time, with a gap that doubles on each refusal, and the refused
+// board is tried once more. After BACKOFF.restAfter refusals in a row it cools
+// down (1 min, then 2). A site still saying "too many requests" then gets a long
+// break (10 min, up to longRests times, while the time budget allows) before it
+// rests until the next run: its remaining boards stay due instead of being marked
+// failed. After easeAfter good answers in a row the gap shrinks again.
+// GitHub's shared servers meet this far more than a home connection (18 Nov 2026:
+// 41% of boards failed there, 4% on a laptop). Without the long break, Workday
+// and Workable were given up for the day after three minutes (28 Nov - 1 Dec).
+const BACKOFF = { startGapMs: 1000, maxGapMs: 8000, restAfter: 8, coolDowns: 2, coolDownMs: 60000, longRests: 6, longRestMs: 10 * 60000, easeAfter: 25 };
 // Parallel requests per platform when ATS_LIMITS says nothing (Greenhouse, Lever, Ashby...).
 const LANE_LIMIT = 8;
 const isRefusal = (error) => error?.status === 429 || error?.status === 403;
@@ -91,6 +98,15 @@ function createLimiter(limits, backoff = BACKOFF) {
     slot.extraGapMs = Math.min(backoff.maxGapMs, Math.max(backoff.startGapMs, slot.extraGapMs * 2));
     return slot.extraGapMs;
   };
+  // The site is answering again: half the extra gap, until there is none.
+  limited.ease = (key) => {
+    const slot = slotFor(key);
+    slot.extraGapMs = Math.floor(slot.extraGapMs / 2);
+    if (slot.extraGapMs < backoff.startGapMs) {
+      slot.extraGapMs = 0;
+      slot.throttled = false;
+    }
+  };
   // Nothing new starts on this platform for ms.
   limited.pause = (key, ms) => {
     slotFor(key).pausedUntil = Date.now() + ms;
@@ -117,12 +133,16 @@ function selectDueBoards(db, { limit = 3000, ats = null, ids = null, now = new D
   if (ids) return ids.length ? db.prepare(`SELECT * FROM boards WHERE id IN (${ids.map(() => "?").join(",")}) LIMIT ?`).all(...ids, limit) : [];
   const atsList = ats ? String(ats).split(",").map((value) => value.trim()).filter(Boolean) : null;
   const filter = atsList ? `AND ats IN (${atsList.map(() => "?").join(",")})` : "";
-  // Known India producers first, then never-checked boards, then the rest by due time.
+  // Known India producers first, then never-checked boards, then the rest by due
+  // time. Producers go in the order they were last read (by day), so on a site that
+  // refuses part-way through, yesterday's unread boards come first, not the same
+  // biggest ones every time.
   return db
     .prepare(
       `SELECT * FROM boards
        WHERE (next_check_at IS NULL OR next_check_at <= ?) ${filter}
        ORDER BY CASE WHEN india_jobs > 0 THEN 0 WHEN last_checked_at IS NULL THEN 1 ELSE 2 END,
+                CASE WHEN india_jobs > 0 THEN substr(COALESCE(last_ok_at, ''), 1, 10) END ASC,
                 india_jobs DESC, next_check_at ASC
        LIMIT ?`,
     )
@@ -252,7 +272,9 @@ async function crawlBoards(db, { limit = 3000, concurrency = 24, ats = null, ids
   let lastLogged = 0;
   const limited = createLimiter(ATS_LIMITS, backoff);
   const refusedInRow = new Map();
+  const goodInRow = new Map();
   const coolDowns = new Map();
+  const longRests = new Map();
   const resting = new Set();
   const progress = () => {
     done += 1;
@@ -297,6 +319,12 @@ async function crawlBoards(db, { limit = 3000, concurrency = 24, ats = null, ids
         result = await fetchBoard();
       }
       refusedInRow.set(board.ats, 0);
+      goodInRow.set(board.ats, (goodInRow.get(board.ats) || 0) + 1);
+      if (backoff.easeAfter && goodInRow.get(board.ats) >= backoff.easeAfter) {
+        goodInRow.set(board.ats, 0);
+        coolDowns.set(board.ats, 0);
+        limited.ease(board.ats);
+      }
       const stored = storeBoardResult(db, board, result, startedAt);
       stats.ok += 1;
       atsStats.ok += 1;
@@ -313,22 +341,28 @@ async function crawlBoards(db, { limit = 3000, concurrency = 24, ats = null, ids
       if (kind === "gone") stats.gone += 1;
       if (kind === "refused") {
         stats.refused += 1;
+        goodInRow.set(board.ats, 0);
         const inRow = (refusedInRow.get(board.ats) || 0) + 1;
         refusedInRow.set(board.ats, inRow);
         limited.slowDown(board.ats);
         if (inRow >= backoff.restAfter && !resting.has(board.ats)) {
-          // A run of refusals: cool down (1 min, then 2) and try again slowly;
-          // only after that does the site rest until the next run.
+          // A run of refusals: cool down (1 min, then 2), then long breaks for
+          // "too many requests"; only after that does the site rest.
           const round = (coolDowns.get(board.ats) || 0) + 1;
           coolDowns.set(board.ats, round);
           refusedInRow.set(board.ats, 0);
-          if (round > backoff.coolDowns) {
-            resting.add(board.ats);
-            log(`  ${board.ats}: still refusing after ${backoff.coolDowns} cool-downs (HTTP ${error.status}); its other boards wait for the next run`);
-          } else {
+          const breaks = longRests.get(board.ats) || 0;
+          if (round <= backoff.coolDowns) {
             const pauseMs = backoff.coolDownMs * round;
             log(`  ${board.ats}: refused ${inRow} times in a row (HTTP ${error.status}); pausing it ${Math.round(pauseMs / 1000)} s, then one request at a time`);
             limited.pause(board.ats, pauseMs);
+          } else if (error.status === 429 && breaks < (backoff.longRests || 0) && Date.now() + backoff.longRestMs < stopStartingAt) {
+            longRests.set(board.ats, breaks + 1);
+            log(`  ${board.ats}: still refusing; a ${Math.round(backoff.longRestMs / 1000)} s break (${breaks + 1} of ${backoff.longRests}), then it carries on`);
+            limited.pause(board.ats, backoff.longRestMs);
+          } else {
+            resting.add(board.ats);
+            log(`  ${board.ats}: still refusing after ${backoff.coolDowns} cool-downs${breaks ? ` and ${breaks} long breaks` : ""} (HTTP ${error.status}); its other boards wait for the next run`);
           }
         }
       }

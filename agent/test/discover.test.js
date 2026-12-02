@@ -182,6 +182,62 @@ test("crawl: a site that keeps refusing rests until the next run; its boards sta
   assert.equal(gone.gone, gone.boards);
 });
 
+test("crawl: 'too many requests' gets long breaks before the site is given up for the day", async (t) => {
+  const db = openDb(":memory:");
+  siteBoards(db, "lever", 12);
+  const original = ADAPTERS.lever.list;
+  t.after(() => { ADAPTERS.lever.list = original; });
+  // Refuses the first nine requests, then answers: the two short cool-downs
+  // aren't enough, the long break is.
+  let calls = 0;
+  ADAPTERS.lever.list = async () => {
+    calls += 1;
+    if (calls <= 12) throw Object.assign(new Error("HTTP 429"), { status: 429 });
+    return { jobs: [], complete: true, totalJobs: 0 };
+  };
+  const lines = [];
+  const patient = { ...FAST, longRests: 2, longRestMs: 15, easeAfter: 2 };
+  const stats = await crawlBoards(db, { ats: "lever", concurrency: 1, backoff: patient, log: (line) => lines.push(line) });
+  assert.ok(lines.some((line) => /lever: still refusing; a 0 s break \(1 of 2\)/.test(line)));
+  assert.equal(stats.resting, 0, "it carried on");
+  assert.equal(stats.ok, 6, "every board after the six refused ones was read");
+  // A break that wouldn't end inside the time budget isn't started.
+  const second = openDb(":memory:");
+  siteBoards(second, "lever", 12);
+  calls = -1000;
+  ADAPTERS.lever.list = async () => { throw Object.assign(new Error("HTTP 429"), { status: 429 }); };
+  const short = await crawlBoards(second, { ats: "lever", concurrency: 1, budgetMinutes: 1, backoff: { ...FAST, longRests: 2, longRestMs: 5 * 60000 }, log: () => {} });
+  assert.equal(short.resting, 6);
+});
+
+test("crawl: producers not read recently go first, so a refusing site rotates through them", () => {
+  const db = openDb(":memory:");
+  const add = db.prepare("INSERT INTO boards (id, ats, slug, name, source, added_at, india_jobs, last_checked_at, last_ok_at) VALUES (?, 'workday', ?, ?, 'seed', ?, ?, ?, ?)");
+  const stamp = "2026-11-20T00:00:00.000Z";
+  add.run("big-read-today", "a", "A", stamp, 150, "2026-12-01T01:00:00.000Z", "2026-12-01T01:00:00.000Z");
+  add.run("small-unread", "b", "B", stamp, 3, "2026-12-01T01:00:00.000Z", "2026-11-27T01:00:00.000Z");
+  add.run("big-unread", "c", "C", stamp, 90, "2026-12-01T01:00:00.000Z", "2026-11-27T05:00:00.000Z");
+  add.run("never", "d", "D", stamp, 0, null, null);
+  const { selectDueBoards } = require("../lib/crawl");
+  assert.deepEqual(selectDueBoards(db, { now: new Date("2026-12-02T01:00:00Z") }).map((board) => board.id), ["big-unread", "small-unread", "big-read-today", "never"]);
+});
+
+test("open jobs: a site that often refuses the crawl keeps its jobs a week, others 3 days", () => {
+  const { freshnessOf, seenRecently, seenRecentlySql } = require("../lib/freshness");
+  const db = openDb(":memory:");
+  const now = Date.parse("2026-12-02T00:00:00Z");
+  const day = (n) => new Date(now - n * 86400000).toISOString();
+  const add = db.prepare("INSERT INTO jobs (id, board_id, ats, company, title, url, first_seen, last_seen, status) VALUES (?, 'b', ?, 'Co', 'Engineer', 'https://x', ?, ?, 'open')");
+  db.prepare("INSERT INTO boards (id, ats, slug, name, source, added_at) VALUES ('b', 'workday', 'b', 'Co', 'seed', ?)").run(day(30));
+  for (const [id, ats, unseen] of [["wd5", "workday", 5], ["wd9", "workday", 9], ["gh1", "greenhouse", 1], ["gh5", "greenhouse", 5]]) add.run(id, ats, day(30), day(unseen));
+  const seen = seenRecentlySql(now);
+  assert.deepEqual(db.prepare(`SELECT id FROM jobs WHERE ${seen.sql} ORDER BY id`).all(...seen.params).map((row) => row.id), ["gh1", "wd5"]);
+  assert.deepEqual(db.prepare("SELECT * FROM jobs ORDER BY id").all().filter((row) => seenRecently(row, now)).map((row) => row.id), ["gh1", "wd5"]);
+  const rules = { maxAgeDays: 21, stillOpenMaxAgeDays: 90, undatedMaxSeenDays: 3 };
+  assert.equal(freshnessOf({ ats: "workday", posted_at: day(40), first_seen: day(30), last_seen: day(5) }, rules, now).ok, true);
+  assert.equal(freshnessOf({ ats: "greenhouse", posted_at: day(40), first_seen: day(30), last_seen: day(5) }, rules, now).ok, false);
+});
+
 test("feed companies: their own ATS board is found by name, kept only when it lists the same job", async () => {
   const { companiesToCheck, linkFeedCompanies, slugsFor } = require("../lib/feedLink");
   const db = openDb(":memory:");

@@ -20,9 +20,12 @@
 //   GROQ_API_KEY        Groq              (GROQ_MODEL, default llama-3.3-70b-versatile)
 //   OPENROUTER_API_KEY  OpenRouter        (OPENROUTER_MODEL, a ":free" model)
 
-const PERSONAL_FACT = /salary|ctc|compensation|pay\b|notice|visa|sponsor|authori[sz]|relocat|\bdate\b|when can you|earliest|start(?:ing)? date|gender|pronoun|race|ethnic|veteran|disab|criminal|convict|\bage\b|birth|citizen|nationality|passport|referen|referr|video|loom|youtube|\burl\b|\blink\b|phone|e-?mail|address|c?gpa|grade|percentage|marks|\bscore|password|social security|aadhaar|\bpan\b|bank|signature|full name/i;
-// "Please use only your own words... the use of AI will disqualify you."
-const NO_AI_PLEDGE = /own words|without (?:the )?(?:use of )?(?:ai|chatgpt)|use of (?:ai|generative|chatgpt|llm)|ai[- ](?:generated|written|assisted|tools?)|chatgpt|large language model|plagiari/i;
+const PERSONAL_FACT = /salary|ctc|compensation|pay\b|notice|visa|sponsor|authori[sz]|relocat|\bdate\b|when can you|earliest|start(?:ing)? date|(?:employment|career) gaps?|gaps? in (?:your )?(?:employment|work|career|resume)|gender|pronoun|race|ethnic|veteran|disab|criminal|convict|\bage\b|birth|citizen|nationality|passport|referen|referr|video|loom|youtube|\burl\b|\blink\b|phone|e-?mail|address|c?gpa|grade|percentage|marks|\bscore|password|social security|aadhaar|\bpan\b|bank|signature|full name/i;
+// "Please use only your own words... the use of AI will disqualify you." Only an
+// instruction about how to answer counts: a question that merely mentions AI
+// ("tell us about something you've built on LLMs; AI-assisted coding doesn't
+// count", seen 30 Nov 2026) used to switch the writer off for the whole form.
+const NO_AI_PLEDGE = /own words|without (?:the )?(?:use of |using |help of |assistance (?:of|from) )?(?:any )?(?:ai|chatgpt|generative)\b|(?:do not|don'?t|refrain from) (?:use|using) (?:any )?(?:ai|chatgpt|generative|llms?)\b|\bno (?:ai|chatgpt) (?:tools?|assistance|help|answers?|responses?)\b|use of (?:ai|generative|chatgpt|llms?)\b.{0,100}\b(?:disqualif|reject|not (?:be )?(?:allowed|permitted|accepted|tolerated|considered)|prohibit)|(?:answers?|responses?|applications?|submissions?)\b.{0,80}\b(?:ai|chatgpt|llm)[- ](?:generated|written|assisted)|\b(?:ai|chatgpt|llm)[- ](?:generated|written|assisted) (?:answers?|responses?|applications?|submissions?|content|text)|plagiari/i;
 
 const SYSTEM = [
   "You answer job application questions for one candidate, in the first person, as the candidate.",

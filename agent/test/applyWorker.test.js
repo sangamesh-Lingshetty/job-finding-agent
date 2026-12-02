@@ -7,6 +7,7 @@ const { ensureOwnerSchema, localStore } = require("../lib/store");
 const apps = require("../lib/applications");
 const { launchBrowser } = require("../lib/forms");
 const { runApplyWorker } = require("../lib/applyWorker");
+const { FILLER_VERSION } = require("../lib/filler");
 
 // A local site with the four kinds of application the worker meets. Nothing
 // leaves this machine. `sent` counts real submissions per job.
@@ -353,6 +354,29 @@ test("apply worker: AI-written answers are in the history; ones not about one co
   } finally {
     server.close();
   }
+});
+
+test("apply worker: a form that stopped at an emailed code before the reader was fixed gets one more try", async (t) => {
+  const store = await setup(1, ["coded"], { autoSubmit: true });
+  const saved = { user: process.env.AGENT_EMAIL_USER, pass: process.env.AGENT_EMAIL_APP_PASSWORD };
+  process.env.AGENT_EMAIL_USER = "asha@example.com";
+  process.env.AGENT_EMAIL_APP_PASSWORD = "made-up";
+  t.after(() => {
+    for (const [key, value] of [["AGENT_EMAIL_USER", saved.user], ["AGENT_EMAIL_APP_PASSWORD", saved.pass]]) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+  await apps.saveApplyProfile(store, "me", { ...(await apps.getApplyProfile(store, "me")), readCodes: "yes" });
+  const GATED = "Filled; after Submit the site emailed you a code to type in, so it was not sent. Finish it yourself, or run Apply with --watch on your laptop";
+  const stoppedAt = (version) => store.run("UPDATE applications SET lane = 'manual', status = 'todo', reason = ?, questions_json = ? WHERE job_id = 'test:coded'", [GATED, JSON.stringify({ questions: [], fill: { v: version, at: new Date().toISOString() } })]);
+  const launch = async () => ({ close: async () => {} });
+  await stoppedAt(FILLER_VERSION - 1);
+  assert.equal((await runApplyWorker(store, "me", { launch, log: () => {} })).opened, 1);
+  // Stopped there with today's reader: it stays with you.
+  await stoppedAt(FILLER_VERSION);
+  await store.run("UPDATE apply_jobs SET status = 'done', locked_until = NULL");
+  assert.equal((await runApplyWorker(store, "me", { launch, log: () => {} })).opened, 0);
 });
 
 test("apply worker: with your laptop as the runner the cloud leaves your queue alone; the laptop retries a gated form once", async () => {

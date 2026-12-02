@@ -254,6 +254,23 @@ async function launchPersistentBrowser({ userDataDir, headless = true } = {}) {
   };
 }
 
+// A cookie banner over the page swallows clicks (Workable's covers the Submit
+// button: "locator.click: Timeout", 1 Dec 2026). Closed by declining: only a
+// "Decline all" / "Only necessary" button, never accepting anything.
+const COOKIE_DECLINE = /^(?:decline|reject|refuse|deny)(?: all)?(?: (?:optional |non-essential )?cookies)?$|^(?:only |use )?(?:strictly )?(?:necessary|essential)(?: cookies)?(?: only)?$/i;
+async function declineCookies(page) {
+  const buttons = page.locator("[data-ui*='cookie' i] button, button[data-ui*='cookie' i], [id*='cookie' i] button, [class*='cookie' i] button, #onetrust-reject-all-handler").filter({ hasText: COOKIE_DECLINE });
+  const count = await buttons.count().catch(() => 0);
+  for (let i = 0; i < Math.min(count, 5); i += 1) {
+    const button = buttons.nth(i);
+    if (!(await button.isVisible().catch(() => false))) continue;
+    if (!(await button.click({ timeout: 3000 }).then(() => true, () => false))) continue;
+    await page.waitForTimeout(500);
+    return true;
+  }
+  return false;
+}
+
 async function readInBrowser(browser, app) {
   const context = await browser.newContext({ locale: "en-IN", viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
@@ -283,4 +300,4 @@ async function readInBrowser(browser, app) {
   }
 }
 
-module.exports = { extractFieldsInPage, formUrlFor, launchBrowser, launchPersistentBrowser, readGreenhouse, readInBrowser };
+module.exports = { declineCookies, extractFieldsInPage, formUrlFor, launchBrowser, launchPersistentBrowser, readGreenhouse, readInBrowser };

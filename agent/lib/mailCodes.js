@@ -2,11 +2,11 @@
 
 // Reads the security code a job site emails you after you press Submit, from your
 // own Gmail, so the agent can type it in and finish the application. Real example
-// (Greenhouse, Nov 2026):
+// (Greenhouse, read over IMAP, 2 Dec 2026; the message is HTML only):
 //   From: no-reply@us.greenhouse-mail.io
 //   Subject: Security code for your application to Cleo (India)
-//   Body: "Copy and paste this code into the security code field on your
-//          application:\n# 92345235\n\nAfter you enter the code, resubmit..."
+//   Body: "<p>Copy and paste this code into the security code field on your
+//          application:</p><h1>AB12CD34</h1><p>After you enter the code, resubmit..."
 // Every Greenhouse application whose form ended in "enter the 8-character code"
 // stopped there before (19-22 Nov 2026).
 //
@@ -16,10 +16,25 @@
 
 const SENDERS = ["greenhouse-mail.io"];
 
-// "# 92345235" (Greenhouse), or "code: AB12CD34".
+// The message as words: HTML tags, styles and spacing taken out.
+const plain = (body) =>
+  body
+    .replace(/<(style|script|head)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<\/?[a-z!][^>]*>/gi, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/\s+/g, " ");
+
+// "...security code field on your application: AB12CD34" (Greenhouse), "code:
+// AB12CD34", or a code set apart as "# 92345235". Takes the message as sent,
+// HTML or plain text. A code found by the loose patterns must hold a digit, so
+// an ordinary word is never typed into the form.
 function codeFromText(text) {
-  const body = String(text || "").replace(/=\r?\n/g, "");
-  const match = body.match(/#\s*([A-Za-z0-9]{6,12})\b/) || body.match(/\b(?:security|verification) code(?: is)?\s*:?\s*([A-Za-z0-9]{6,12})\b/i);
+  const body = plain(String(text || "").replace(/=\r?\n/g, ""));
+  const named = body.match(/\bsecurity code field on your application\s*:?\s*([A-Za-z0-9]{8})\b/i);
+  if (named) return named[1];
+  const match =
+    body.match(/\b(?:security|verification) code(?: is)?\s*:?\s*((?=[A-Za-z]{0,11}\d)[A-Za-z0-9]{6,12})\b/i) ||
+    body.match(/(?<!&)#\s*((?=[A-Za-z]{0,11}\d)[A-Za-z0-9]{6,12})\b/);
   return match ? match[1] : null;
 }
 
@@ -69,7 +84,7 @@ function createCodeReader({ user, pass, host = "imap.gmail.com", port = 993, Ima
               } else {
                 text = String((await client.fetchOne(uid, { source: true }, { uid: true }))?.source || "");
               }
-              const code = codeFromText(text.replace(/<[^>]+>/g, " "));
+              const code = codeFromText(text);
               if (code) return code;
             }
           }

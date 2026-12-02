@@ -1,6 +1,6 @@
 "use strict";
 
-const { freshnessOf } = require("./freshness");
+const { freshnessOf, seenRecently, seenRecentlySql } = require("./freshness");
 // Multi-user matching on top of the single-profile engine:
 //   resume draft + answers -> profile (same shape as profile.json)
 //   profile -> ranked jobs from the shared pool, in about a second.
@@ -141,7 +141,6 @@ function applyPreferences(item, preferences = {}) {
 
 // ---------- the shared pool ----------
 
-const OPEN_JOB_MAX_UNSEEN_DAYS = 3;
 const LIGHT_COLUMNS = "id, ats, title, company, posted_at, first_seen, last_seen, live_status, canonical_key";
 
 // In memory: only the title-level facts of every open job (~130k rows). Each
@@ -164,8 +163,8 @@ function couldMatchAnyProfile(title) {
 function exportPoolRows(db, { now = Date.now(), descriptionChars = 8000 } = {}) {
   const { freshness } = buildProfile({});
   const slack = { maxAgeDays: freshness.maxAgeDays + 1, stillOpenMaxAgeDays: freshness.stillOpenMaxAgeDays + 1, undatedMaxSeenDays: freshness.undatedMaxSeenDays + 1 };
-  const cutoff = new Date(now - OPEN_JOB_MAX_UNSEEN_DAYS * 86400000).toISOString();
-  const open = db.prepare("SELECT * FROM jobs WHERE status = 'open' AND last_seen >= ? AND (live_status IS NULL OR live_status != 'closed')").all(cutoff);
+  const seen = seenRecentlySql(now);
+  const open = db.prepare(`SELECT * FROM jobs WHERE status = 'open' AND ${seen.sql} AND (live_status IS NULL OR live_status != 'closed')`).all(...seen.params);
   const kept = open.filter((row) => freshnessOf(row, slack, now).ok && couldMatchAnyProfile(row.title));
   // The employer's own copy of an exported feed job, even when its own posting
   // date is old: JobPool.match then shows the employer's listing for it.
@@ -249,10 +248,10 @@ class JobPool {
   ensureFresh() {
     const version = this.currentVersion();
     if (this.light.length && version === this.version && Date.now() - this.loadedAt < 30 * 60000) return false;
-    const cutoff = new Date(Date.now() - OPEN_JOB_MAX_UNSEEN_DAYS * 86400000).toISOString();
+    const seen = seenRecentlySql();
     const rows = this.memory
-      ? [...this.memory.values()].filter((row) => row.status === "open" && row.last_seen >= cutoff)
-      : this.db.prepare(`SELECT ${LIGHT_COLUMNS} FROM jobs WHERE status = 'open' AND last_seen >= ?`).all(cutoff);
+      ? [...this.memory.values()].filter((row) => row.status === "open" && seenRecently(row))
+      : this.db.prepare(`SELECT ${LIGHT_COLUMNS} FROM jobs WHERE status = 'open' AND ${seen.sql}`).all(...seen.params);
     this.byFamily = new Map();
     // Employers' own listings by job identity (company|title), whatever their age,
     // so a feed copy can show the employer's listing (employerListings).

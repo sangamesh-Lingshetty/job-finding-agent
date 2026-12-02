@@ -89,6 +89,21 @@ async function retryGatedOnLaptop(store, userKey, { watching = false } = {}) {
   return rows.length;
 }
 
+// Forms filled completely but stopped at an emailed code were never sent. With a
+// code reader that has since been fixed (a newer FILLER_VERSION; until 2 Dec 2026
+// it found no code in Greenhouse's HTML-only email) each gets one more try.
+async function retryCodeGated(store, userKey) {
+  const rows = await store.all("SELECT id, questions_json FROM applications WHERE user_key = ? AND lane = 'manual' AND status = 'todo' AND reason LIKE 'Filled; after Submit the site emailed%'", [userKey]);
+  let count = 0;
+  for (const row of rows) {
+    if ((lastFill(row)?.v || 0) >= FILLER_VERSION) continue;
+    await store.run("UPDATE applications SET lane = 'auto', status = 'queued', reason = ?, updated_at = ? WHERE id = ?", ["Trying again: reading the emailed code was fixed since this stopped", now(), row.id]);
+    await apps.logApplicationEvent(store, row.id, "requeued", "Not sent last time (the emailed code wasn't read); the code reader has been fixed, so one more try");
+    count += 1;
+  }
+  return count;
+}
+
 async function retryFillerFailures(store, userKey) {
   const rows = await store.all("SELECT id, error, questions_json FROM applications WHERE user_key = ? AND lane = 'auto' AND status = 'failed' AND error IS NOT NULL", [userKey]);
   let count = 0;
@@ -176,6 +191,10 @@ async function runQueue(store, userKey, { dryRun = false, limit = 30, log = cons
   }
   const retried = await retryFillerFailures(store, userKey);
   if (retried) log(`  ${retried} earlier filler failure${retried === 1 ? "" : "s"} queued for one more try`);
+  if (submit && codeReaderFor(await apps.getApplyProfile(store, userKey))) {
+    const coded = await retryCodeGated(store, userKey);
+    if (coded) log(`  ${coded} form${coded === 1 ? "" : "s"} that stopped at an emailed code queued for one more try`);
+  }
   const changedAt = await factsChangedAt(store, userKey);
   const rows = (await store.all("SELECT * FROM applications WHERE user_key = ? AND lane = 'auto' AND status IN ('ready', 'queued', 'needs_you')", [userKey]))
     .filter((row) => !/linkedin\.com/i.test(String(row.url)))
